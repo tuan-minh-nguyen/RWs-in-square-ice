@@ -1,0 +1,348 @@
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion : {Ω : Type u_1} → (ℕ → Set Ω) → ℕ → Set Ω
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion' does not depend on any axioms
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_zero : ∀ {Ω : Type u_1} [MeasurableSpace Ω]
+  (S : ℕ → Set Ω), SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S 0 = ∅
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_succ : ∀ {Ω : Type u_1} [MeasurableSpace Ω]
+  (S : ℕ → Set Ω) (n : ℕ),
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S (n + 1) =
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n ∪ S n
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_succ' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mem_sliceUnion_of_lt : ∀ {Ω : Type u_1} [MeasurableSpace Ω]
+  {S : ℕ → Set Ω} {n k : ℕ} {x : Ω},
+  k < n → x ∈ S k → x ∈ SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mem_sliceUnion_of_lt' does not depend on any axioms
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_subset : ∀ {Ω : Type u_1} [MeasurableSpace Ω]
+  {S : ℕ → Set Ω} {B : Set Ω},
+  (∀ (n : ℕ), S n ⊆ B) → ∀ (n : ℕ), SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n ⊆ B
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_subset' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measurableSet_sliceUnion : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {S : ℕ → Set Ω},
+  (∀ (n : ℕ), MeasurableSet (S n)) →
+    ∀ (n : ℕ), MeasurableSet (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measurableSet_sliceUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mul_measureReal_le_inter_of_le_cond : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] {s t : Set Ω},
+  MeasurableSet s → ∀ {ε : ℝ}, ε ≤ μ[|s].real t → ε * μ.real s ≤ μ.real (s ∩ t)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mul_measureReal_le_inter_of_le_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measureReal_compl_sliceUnion_le : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (S : ℕ → Set Ω),
+  (∀ (n : ℕ), MeasurableSet (S n)) →
+    ∀ {ε : ℝ},
+      ε ≤ 1 →
+        ∀ (n : ℕ),
+          (∀ k < n, ε ≤ μ[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real (S k)) →
+            μ.real (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n)ᶜ ≤ (1 - ε) ^ n
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measureReal_compl_sliceUnion_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.one_sub_pow_le_measureReal_of_slice_subset : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (S : ℕ → Set Ω),
+  (∀ (n : ℕ), MeasurableSet (S n)) →
+    ∀ {ε : ℝ},
+      ε ≤ 1 →
+        ∀ {B : Set Ω},
+          MeasurableSet B →
+            (∀ (n : ℕ), S n ⊆ B) →
+              ∀ (n : ℕ),
+                (∀ k < n, ε ≤ μ[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real (S k)) →
+                  1 - (1 - ε) ^ n ≤ μ.real B
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.one_sub_pow_le_measureReal_of_slice_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.tendsto_measureReal_sliceUnion : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (S : ℕ → Set Ω),
+  (∀ (n : ℕ), MeasurableSet (S n)) →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ε ≤ 1 →
+          (∀ (n : ℕ), ε ≤ μ[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n)ᶜ].real (S n)) →
+            Filter.Tendsto (fun n => μ.real (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S n))
+              Filter.atTop (nhds 1)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.tendsto_measureReal_sliceUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.RectBalanced : {M L : ℕ} →
+  [NeZero M] → [NeZero L] → SquareIce.TorusLimit.RectIceEnvironment M L → Prop
+'SquareIce.TorusLimit.RectBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.RectBalancedEnvironment : (M L : ℕ) → [NeZero M] → [NeZero L] → Type
+'SquareIce.TorusLimit.RectBalancedEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedEnvironmentFintype : (M L : ℕ) →
+  [inst : NeZero M] → [inst_1 : NeZero L] → Fintype (SquareIce.TorusLimit.RectBalancedEnvironment M L)
+'SquareIce.TorusLimit.rectBalancedEnvironmentFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSpace : (M L : ℕ) →
+  [inst : NeZero M] → [inst_1 : NeZero L] → MeasurableSpace (SquareIce.TorusLimit.RectBalancedEnvironment M L)
+'SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSingletonClass : ∀ (M L : ℕ) [inst : NeZero M]
+  [inst_1 : NeZero L], MeasurableSingletonClass (SquareIce.TorusLimit.RectBalancedEnvironment M L)
+'SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectBalancedProbability : (M L : ℕ) → [NeZero M] → [NeZero L] → ℝ
+'SquareIce.TorusLimit.rectBalancedProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedProbability_eq_card : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L],
+  SquareIce.TorusLimit.rectBalancedProbability M L =
+    ↑(Fintype.card (SquareIce.TorusLimit.RectBalancedEnvironment M L)) /
+      ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment M L))
+'SquareIce.TorusLimit.rectBalancedProbability_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.rectBalanced_square_iff : ∀ {n : ℕ} [inst : NeZero n]
+  (ω : SquareIce.TorusLimit.RectIceEnvironment n n),
+  SquareIce.TorusLimit.Balanced ((SquareIce.TorusLimit.squareIceEnvironmentEquiv n) ω) ↔
+    SquareIce.TorusLimit.RectBalanced ω
+'SquareIce.TorusLimit.rectBalanced_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  (S : ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment M L)) {ε : ℝ},
+  ε ≤ 1 →
+    (∀ (n : ℕ), S n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+      ∀ (n : ℕ),
+        (∀ k < n,
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure M
+                      L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real
+                (S k)) →
+          1 - (1 - ε) ^ n ≤ SquareIce.TorusLimit.rectBalancedProbability M L
+'SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor : ∀ (L : ℕ) [inst : NeZero L]
+  (S : (m : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) L)) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m k : ℕ),
+          k < m + 1 →
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                      L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m) k)ᶜ].real
+                (S m k)) →
+        (∀ (m n : ℕ), S m n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+          Filter.Tendsto (fun m => SquareIce.TorusLimit.rectBalancedProbability (m + 1) L) Filter.atTop (nhds 1)
+'SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure : (M L : ℕ) →
+  [NeZero M] → [NeZero L] → MeasureTheory.Measure SquareIce.Environment
+'SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedChargedProbability : (M L : ℕ) →
+  [NeZero M] → [NeZero L] → Set SquareIce.Environment → ℝ
+'SquareIce.TorusLimit.rectBalancedChargedProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectNonbalancedError : (M L : ℕ) → [NeZero M] → [NeZero L] → Set SquareIce.Environment → ℝ
+'SquareIce.TorusLimit.rectNonbalancedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_real_apply : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    (SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure M L).real C =
+      SquareIce.TorusLimit.rectBalancedChargedProbability M L C / SquareIce.TorusLimit.rectBalancedProbability M L
+'SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_real_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectBalancedProbability_pos_of_slice_floor : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  (S : ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment M L)) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (n : ℕ), S n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ k < 1,
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure M
+                      L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real
+                (S k)) →
+          0 < SquareIce.TorusLimit.rectBalancedProbability M L
+'SquareIce.TorusLimit.rectBalancedProbability_pos_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_isProbability : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L],
+  (SquareIce.TorusLimit.rectUniformMeasure M L) {ω | SquareIce.TorusLimit.RectBalanced ω} ≠ 0 →
+    MeasureTheory.IsProbabilityMeasure (SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure M L)
+'SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectFiniteVolumeMeasure_real_preimage : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    (SquareIce.TorusLimit.rectFiniteVolumeMeasure M L).real C =
+      (SquareIce.TorusLimit.rectUniformMeasure M L).real (SquareIce.TorusLimit.rectPeriodicLift ⁻¹' C)
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure_real_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectCharged_eq_raw_sub_error : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    SquareIce.TorusLimit.rectBalancedChargedProbability M L C =
+      (SquareIce.TorusLimit.rectFiniteVolumeMeasure M L).real C - SquareIce.TorusLimit.rectNonbalancedError M L C
+'SquareIce.TorusLimit.rectCharged_eq_raw_sub_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectNonbalancedError_le_one_sub_probability : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  (C : Set SquareIce.Environment),
+  SquareIce.TorusLimit.rectNonbalancedError M L C ≤ 1 - SquareIce.TorusLimit.rectBalancedProbability M L
+'SquareIce.TorusLimit.rectNonbalancedError_le_one_sub_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor : ∀ (L : ℕ) [inst : NeZero L]
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+      Filter.Tendsto (fun m => (SquareIce.TorusLimit.rectFiniteVolumeMeasure (m + 1) L).real C) Filter.atTop
+        (nhds ((↑π).real C))) →
+    ∀ (S : (m : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) L)) {ε : ℝ},
+      0 < ε →
+        ε ≤ 1 →
+          (∀ (m k : ℕ),
+              k < m + 1 →
+                ε ≤
+                  (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                          L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m) k)ᶜ].real
+                    (S m k)) →
+            (∀ (m n : ℕ), S m n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+              ∀ {C : Set SquareIce.Environment},
+                C ∈ SquareIce.TorusLimit.finiteArrowCylinders →
+                  Filter.Tendsto (fun m => (SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure (m + 1) L).real C)
+                    Filter.atTop (nhds ((↑π).real C))
+'SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.rectBalancedProbabilityMeasure : (M L : ℕ) →
+  [inst : NeZero M] →
+    [inst_1 : NeZero L] →
+      (SquareIce.TorusLimit.rectUniformMeasure M L) {ω | SquareIce.TorusLimit.RectBalanced ω} ≠ 0 →
+        MeasureTheory.ProbabilityMeasure SquareIce.Environment
+'SquareIce.TorusLimit.rectBalancedProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rectBalancedProbabilityMeasure_toMeasure : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  (hq : (SquareIce.TorusLimit.rectUniformMeasure M L) {ω | SquareIce.TorusLimit.RectBalanced ω} ≠ 0),
+  ↑(SquareIce.TorusLimit.rectBalancedProbabilityMeasure M L hq) =
+    SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure M L
+'SquareIce.TorusLimit.rectBalancedProbabilityMeasure_toMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.tendsto_rectBalancedProbabilityMeasure_of_slice_floor : ∀ (L : ℕ) [inst : NeZero L]
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+      Filter.Tendsto (fun m => (SquareIce.TorusLimit.rectFiniteVolumeMeasure (m + 1) L).real C) Filter.atTop
+        (nhds ((↑π).real C))) →
+    ∀ (S : (m : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) L)) {ε : ℝ},
+      0 < ε →
+        ε ≤ 1 →
+          (∀ (m k : ℕ),
+              k < m + 1 →
+                ε ≤
+                  (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                          L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m) k)ᶜ].real
+                    (S m k)) →
+            (∀ (m n : ℕ), S m n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+              ∃ (hq :
+                ∀ (m : ℕ),
+                  (SquareIce.TorusLimit.rectUniformMeasure (m + 1) L) {ω | SquareIce.TorusLimit.RectBalanced ω} ≠ 0),
+                Filter.Tendsto (fun m => SquareIce.TorusLimit.rectBalancedProbabilityMeasure (m + 1) L ⋯) Filter.atTop
+                  (nhds π)
+'SquareIce.TorusLimit.tendsto_rectBalancedProbabilityMeasure_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_iceEnvironment_two : Fintype.card
+    (SquareIce.Environment.Torus.IceEnvironment 2) =
+  18
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_iceEnvironment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectIceEnvironment_two : Fintype.card
+    (SquareIce.TorusLimit.RectIceEnvironment 2 2) =
+  18
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectIceEnvironment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectBalancedEnvironment_two : Fintype.card
+    (SquareIce.TorusLimit.RectBalancedEnvironment 2 2) =
+  10
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectBalancedEnvironment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.rectBalancedProbability_two : SquareIce.TorusLimit.rectBalancedProbability
+    2 2 =
+  5 / 9
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.rectBalancedProbability_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample : SquareIce.TorusLimit.RectIceEnvironment 2 2
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.square_twoTorusSample : (SquareIce.TorusLimit.squareIceEnvironmentEquiv
+      2)
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample =
+  SquareIce.TorusLimit.checkerEnvironment 2
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.square_twoTorusSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_balanced : SquareIce.TorusLimit.RectBalanced
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_balanced : SquareIce.TorusLimit.RectBalanced
+  (SquareIce.TorusLimit.rectReverse SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_ne : SquareIce.TorusLimit.rectReverse
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample ≠
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_real_mass : (SquareIce.TorusLimit.rectUniformMeasure
+        2 2).real
+    {SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample} =
+  1 / 18
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_real_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_real_mass : (SquareIce.TorusLimit.rectUniformMeasure
+        2 2).real
+    {SquareIce.TorusLimit.rectReverse SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample} =
+  1 / 18
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_real_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples : ℕ →
+  Set (SquareIce.TorusLimit.RectIceEnvironment 2 2)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_zero : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples
+    0 =
+  {SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample}
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_one : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples
+    1 =
+  {SquareIce.TorusLimit.rectReverse SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample}
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.sliceUnion_twoTorusSamples_one : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples 1 =
+  {SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample}
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.sliceUnion_twoTorusSamples_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_subset_balanced : ∀ (n : ℕ),
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_subset_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_cond_floor : ∀ k < 2,
+  1 / 18 ≤
+    (SquareIce.TorusLimit.rectUniformMeasure 2
+            2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples k)ᶜ].real
+      (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples k)
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_cond_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lower_bound : 35 / 324 ≤
+  SquareIce.TorusLimit.rectBalancedProbability 2 2
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lt_exact : 35 / 324 < 5 / 9
+'SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lt_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

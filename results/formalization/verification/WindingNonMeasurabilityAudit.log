@@ -1,0 +1,124 @@
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle : ℤ → ℤ
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_zero : SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle
+    0 =
+  0
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_one : SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle
+    1 =
+  1
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_two : SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle
+    2 =
+  2
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_three : SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle
+    3 =
+  1
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_add_four_mul : ∀ (z k : ℤ),
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle (z + 4 * k) =
+    SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle z
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle_add_four_mul' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.abs_triangle_succ_sub : ∀ (z : ℤ),
+  |SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle (z + 1) -
+        SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle z| =
+    1
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.abs_triangle_succ_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.abs_triangle_prev_sub : ∀ (z : ℤ),
+  |SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle (z - 1) -
+        SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.triangle z| =
+    1
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.abs_triangle_prev_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight : SquareIce.InfiniteVolume.Lattice → ℤ
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_zero : SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight
+    0 =
+  0
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_oneLipschitz : SquareIce.OneLipschitz
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_oneLipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_eq_add_periods : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (a b : ℤ),
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight (x + (8 * a, 8 * b)) =
+    SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight x
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_eq_add_periods' depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.evenSpin_periodicHeight_eq_diagonalHeight : ∀
+  {x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.EvenFace x →
+    SquareIce.evenSpin SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight x =
+      SquareIce.evenSpin SquareIce.TorusLimit.diagonalHeight x
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.evenSpin_periodicHeight_eq_diagonalHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_eq_of_vertexMod_eq : ∀
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod 8 x = SquareIce.TorusLimit.vertexMod 8 y →
+    SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight y =
+      SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight x
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight_eq_of_vertexMod_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.eight_dvd_diagonalHeight_sub_of_vertexMod_eq : ∀
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod 8 x = SquareIce.TorusLimit.vertexMod 8 y →
+    8 ∣ SquareIce.TorusLimit.diagonalHeight y - SquareIce.TorusLimit.diagonalHeight x
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.eight_dvd_diagonalHeight_sub_of_vertexMod_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.exists_iceEnvironment_periodicLift_eq : ∀ {L : ℕ}
+  [NeZero L] (h : SquareIce.InfiniteVolume.Lattice → ℤ) (hh : SquareIce.OneLipschitz h),
+  (∀ (x y : ℤ × ℤ), SquareIce.TorusLimit.vertexMod L x = SquareIce.TorusLimit.vertexMod L y → 8 ∣ h y - h x) →
+    ∃ ω, SquareIce.TorusLimit.periodicLift ω = SquareIce.arrowOfHeight h hh
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.exists_iceEnvironment_periodicLift_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.normalizedHeight_periodicLift_eq_of_height : ∀ {L : ℕ}
+  [NeZero L] {h : SquareIce.InfiniteVolume.Lattice → ℤ} {hh : SquareIce.OneLipschitz h},
+  h 0 = 0 →
+    ∀ {ω : SquareIce.Environment.Torus.IceEnvironment L},
+      SquareIce.TorusLimit.periodicLift ω = SquareIce.arrowOfHeight h hh →
+        SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ω) = h
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.normalizedHeight_periodicLift_eq_of_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.exists_states_sameEvenSpins_edges_winding_collision : ∃ a b,
+  a.2 = b.2 ∧
+    SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins (SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin a.1)
+        (SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin b.1) ∧
+      a ∈ SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent 8 ∧
+        b ∉ SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent 8 ∧
+          SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight 1 a = 1 ∧
+            SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight 1 b = 1
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.exists_states_sameEvenSpins_edges_winding_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.zeroWindingEvent_not_determined_by_sameEvenSpins_edges : ¬∀
+    (a b : SquareIce.TorusLimit.DKKLMAuxiliary.State 8),
+    SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins (SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin a.1)
+        (SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin b.1) →
+      a.2 = b.2 →
+        (a ∈ SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent 8 ↔
+          b ∈ SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent 8)
+'SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.zeroWindingEvent_not_determined_by_sameEvenSpins_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

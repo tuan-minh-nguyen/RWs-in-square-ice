@@ -1,0 +1,474 @@
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableRectBalanced : {M L : ℕ} →
+  [inst : NeZero M] →
+    [inst_1 : NeZero L] →
+      (ω : SquareIce.TorusLimit.RectIceEnvironment M L) → Decidable (SquareIce.TorusLimit.RectBalanced ω)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableRectBalanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard : (n : ℕ) →
+  Set (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2) → ℕ
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard_eq_fintype_card : ∀ {n : ℕ}
+  (s : Set (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2)) [inst : Fintype ↑s],
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n s = Fintype.card ↑s
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard_eq_fintype_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight : {N : ℕ} → (Fin N → Bool) → ℕ
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight : {N : ℕ} →
+  (P : (Fin N → Bool) → Prop) → [DecidablePred P] → ℕ
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix : {N : ℕ} → [NeZero N] → (Fin N → Bool) → ℕ → Prop
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix' depends on axioms: [propext]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableEqualPrefix : {N : ℕ} →
+  [inst : NeZero N] →
+    (h : Fin N → Bool) → (j : ℕ) → Decidable (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableEqualPrefix' depends on axioms: [propext]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedData_subtype : ∀ {N : ℕ} (P : (Fin N → Bool) → Prop)
+  [inst : DecidablePred P],
+  Fintype.card { d // P d.fst } = SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight P
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedData_subtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_cons_succ : ∀ {n j : ℕ} (a : Bool)
+  (x : Fin (n + 1) → Bool),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix (Fin.cons a x) (j + 1) ↔
+    x 0 = a ∧ SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix x j
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_cons_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight_cons_of_eq : ∀ {n : ℕ} (a : Bool)
+  (x : Fin (n + 1) → Bool),
+  x 0 = a →
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight (Fin.cons a x) =
+      2 * SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight x
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.cycleWeight_cons_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix_succ : ∀ {n j : ℕ},
+  (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight fun h =>
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h (j + 1)) =
+    2 *
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight fun h =>
+        SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_zero : ∀ {N : ℕ} [inst : NeZero N] (h : Fin N → Bool),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h 0
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_zero' depends on axioms: [propext]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix_zero : ∀ {N : ℕ} [inst : NeZero N],
+  (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight fun h =>
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h 0) =
+    3 ^ N + 1
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix : ∀ {n j : ℕ},
+  j ≤ n →
+    (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight fun h =>
+        SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j) =
+      2 ^ j * (3 ^ (n + 1 - j) + 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_equalPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt : {N : ℕ} →
+  [NeZero N] → (Fin N → Bool) → (j : ℕ) → j + 1 < N → Prop
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt' depends on axioms: [propext]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableFirstChangeAt : {N : ℕ} →
+  [inst : NeZero N] →
+    (h : Fin N → Bool) →
+      (j : ℕ) → (hj : j + 1 < N) → Decidable (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt h j hj)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.decidableFirstChangeAt' depends on axioms: [propext]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_succ_iff : ∀ {N : ℕ} [inst : NeZero N] (h : Fin N → Bool)
+  (j : ℕ) (hj : j + 1 < N),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h (j + 1) ↔
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j ∧ h ⟨j + 1, hj⟩ = h 0
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_succ_iff' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_iff_succ_or_firstChangeAt : ∀ {N : ℕ} [inst : NeZero N]
+  (h : Fin N → Bool) (j : ℕ) (hj : j + 1 < N),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j ↔
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h (j + 1) ∨
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt h j hj
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_iff_succ_or_firstChangeAt' depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.not_equalPrefix_succ_and_firstChangeAt : ∀ {N : ℕ} [inst : NeZero N]
+  (h : Fin N → Bool) (j : ℕ) (hj : j + 1 < N),
+  ¬(SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h (j + 1) ∧
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt h j hj)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.not_equalPrefix_succ_and_firstChangeAt' depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_partition : ∀ {N : ℕ} (P Q R : (Fin N → Bool) → Prop)
+  [inst : DecidablePred P] [inst_1 : DecidablePred Q] [inst_2 : DecidablePred R],
+  (∀ (h : Fin N → Bool), P h ↔ Q h ∨ R h) →
+    (∀ (h : Fin N → Bool), ¬(Q h ∧ R h)) →
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight P =
+        SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight Q +
+          SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight R
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_firstChangeAt : ∀ {n j : ℕ} (hj : j < n),
+  (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight fun h =>
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt h j ⋯) =
+    2 ^ j * (3 ^ (n - j) - 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight_firstChangeAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit : {n : ℕ} →
+  SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2 → Fin (n + 1) → Bool
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rootBalancedDataEquiv : (n : ℕ) →
+  SquareIce.TorusLimit.RectBalancedEnvironment (n + 1) 2 ≃
+    SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedData (n + 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rootBalancedDataEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedPredicateSet : {n : ℕ} →
+  ((Fin (n + 1) → Bool) → Prop) → Set (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedPredicateSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet : ∀ {n : ℕ}
+  (P : (Fin (n + 1) → Bool) → Prop) [inst : DecidablePred P],
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedPredicateSet P) =
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedWeight P
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_not_rectBalanced : ∀ (n : ℕ),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n {ω | ¬SquareIce.TorusLimit.RectBalanced ω} = 2 ^ (n + 2)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_not_rectBalanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet_equalPrefix : ∀ {n j : ℕ},
+  j ≤ n →
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedPredicateSet fun h =>
+          SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix h j) =
+      2 ^ j * (3 ^ (n + 1 - j) + 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet_equalPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet_firstChangeAt : ∀ {n j : ℕ} (hj : j < n),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.balancedPredicateSet fun h =>
+        SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.FirstChangeAt h j ⋯) =
+    2 ^ j * (3 ^ (n - j) - 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_balancedPredicateSet_firstChangeAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices : (n : ℕ) →
+  ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_subset_balanced : ∀ (n j : ℕ),
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_subset_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_orderedSlices_pos_of_lt : ∀ {n j : ℕ},
+  j < n →
+    0 <
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_orderedSlices_pos_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_orderedSlices_terminal : ∀ {n : ℕ},
+  SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n n) =
+    2 ^ (n + 2)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.card_orderedSlices_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_of_not_mem_sliceUnion : ∀ {n j : ℕ},
+  j ≤ n →
+    ∀ (ω : SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2),
+      SquareIce.TorusLimit.RectBalanced ω →
+        ω ∉
+            SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j →
+          SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix
+            (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit ω) j
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.equalPrefix_of_not_mem_sliceUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.not_mem_sliceUnion_of_equalPrefix : ∀ {n j : ℕ},
+  j ≤ n →
+    ∀ (ω : SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2),
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix
+          (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit ω) j →
+        ω ∉
+          SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+            (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.not_mem_sliceUnion_of_equalPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.compl_sliceUnion_orderedSlices : ∀ {n j : ℕ},
+  j ≤ n →
+    (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+          (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ =
+      {ω |
+        ¬SquareIce.TorusLimit.RectBalanced ω ∨
+          SquareIce.TorusLimit.RectBalanced ω ∧
+            SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix
+              (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit ω) j}
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.compl_sliceUnion_orderedSlices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlice_subset_compl_sliceUnion : ∀ {n j : ℕ},
+  j ≤ n →
+    SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j ⊆
+      (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+          (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlice_subset_compl_sliceUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.compl_sliceUnion_inter_orderedSlice : ∀ {n j : ℕ},
+  j ≤ n →
+    (SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+            (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ ∩
+        SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j =
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.compl_sliceUnion_inter_orderedSlice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.sliceUnion_orderedSlices_terminal : ∀ (n : ℕ),
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) (n + 1) =
+    {ω | SquareIce.TorusLimit.RectBalanced ω}
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.sliceUnion_orderedSlices_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_real_stateCard : ∀ (n : ℕ)
+  (s : Set (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2)),
+  (SquareIce.TorusLimit.rectUniformMeasure (n + 1) 2).real s =
+    ↑(SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n s) /
+      ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_real_stateCard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_total_real_pos : ∀ (n : ℕ),
+  0 < ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_total_real_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_prefixFailure_real : ∀ {n j : ℕ},
+  j ≤ n →
+    (SquareIce.TorusLimit.rectUniformMeasure (n + 1) 2).real
+        {ω |
+          ¬SquareIce.TorusLimit.RectBalanced ω ∨
+            SquareIce.TorusLimit.RectBalanced ω ∧
+              SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.EqualPrefix
+                (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.horizontalBit ω) j} =
+      ↑(2 ^ (n + 2) + 2 ^ j * (3 ^ (n + 1 - j) + 1)) /
+        ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment (n + 1) 2))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.rectUniformMeasure_prefixFailure_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_early_conditional : ∀ {n j : ℕ},
+  j < n →
+    (SquareIce.TorusLimit.rectUniformMeasure (n + 1)
+              2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+                (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ].real
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j) =
+      ↑(2 ^ j * (3 ^ (n - j) - 1)) / ↑(2 ^ (n + 2) + 2 ^ j * (3 ^ (n + 1 - j) + 1))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_early_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_terminal_conditional : ∀ (n : ℕ),
+  (SquareIce.TorusLimit.rectUniformMeasure (n + 1)
+            2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) n)ᶜ].real
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n n) =
+    1 / 2
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_terminal_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.two_pow_add_two_add_five_le_three_pow_add_two : ∀ (s : ℕ),
+  2 ^ (s + 2) + 5 ≤ 3 ^ (s + 2)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.two_pow_add_two_add_five_le_three_pow_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.two_pow_succ_add_five_le_three_pow_succ : ∀ {r : ℕ},
+  0 < r → 2 ^ (r + 1) + 5 ≤ 3 ^ (r + 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.two_pow_succ_add_five_le_three_pow_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.early_denominator_le_nine_mul : ∀ {n j : ℕ},
+  j < n → 2 ^ (n + 2) + 2 ^ j * (3 ^ (n + 1 - j) + 1) ≤ 9 * (2 ^ j * (3 ^ (n - j) - 1))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.early_denominator_le_nine_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.one_ninth_le_orderedSlices_early_conditional : ∀ {n j : ℕ},
+  j < n →
+    1 / 9 ≤
+      (SquareIce.TorusLimit.rectUniformMeasure (n + 1)
+              2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+                (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ].real
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.one_ninth_le_orderedSlices_early_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_conditional_floor : ∀ (n j : ℕ),
+  j < n + 1 →
+    1 / 9 ≤
+      (SquareIce.TorusLimit.rectUniformMeasure (n + 1)
+              2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+                (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n) j)ᶜ].real
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_conditional_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.one_sub_eight_ninths_pow_le_rectBalancedProbability_twoRow : ∀ (n : ℕ),
+  1 - (8 / 9) ^ (n + 1) ≤ SquareIce.TorusLimit.rectBalancedProbability (n + 1) 2
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.one_sub_eight_ninths_pow_le_rectBalancedProbability_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.tendsto_rectBalancedProbability_twoRow_of_orderedSlices : Filter.Tendsto
+  (fun n => SquareIce.TorusLimit.rectBalancedProbability (n + 1) 2) Filter.atTop (nhds 1)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.tendsto_rectBalancedProbability_twoRow_of_orderedSlices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_penultimate_conditional : ∀ (n : ℕ),
+  (SquareIce.TorusLimit.rectUniformMeasure (n + 2)
+            2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices (n + 1)) n)ᶜ].real
+      (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices (n + 1) n) =
+    1 / 9
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices_penultimate_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard_orderedSlices_pos : ∀ {n j : ℕ},
+  j < n + 1 →
+    0 <
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard_orderedSlices_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.tendsto_rectBalancedFiniteVolumeMeasure_twoRow_of_raw : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+      Filter.Tendsto (fun n => (SquareIce.TorusLimit.rectFiniteVolumeMeasure (n + 1) 2).real C) Filter.atTop
+        (nhds ((↑π).real C))) →
+    ∀ {C : Set SquareIce.Environment},
+      C ∈ SquareIce.TorusLimit.finiteArrowCylinders →
+        Filter.Tendsto (fun n => (SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure (n + 1) 2).real C) Filter.atTop
+          (nhds ((↑π).real C))
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.tendsto_rectBalancedFiniteVolumeMeasure_twoRow_of_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_early_conditional : (SquareIce.TorusLimit.rectUniformMeasure
+          2
+          2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+            (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1) 0)ᶜ].real
+    (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1 0) =
+  1 / 9
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_early_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_terminal_conditional : (SquareIce.TorusLimit.rectUniformMeasure
+          2
+          2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+            (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1) 1)ᶜ].real
+    (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1 1) =
+  1 / 2
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_terminal_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_slices_eq_balanced : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+    (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1) 2 =
+  {ω | SquareIce.TorusLimit.RectBalanced ω}
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_slices_eq_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_terminal_card : SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard
+    1 (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices 1 1) =
+  8
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_terminal_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.all_active_slices_pos : ∀ {n j : ℕ},
+  j < n + 1 →
+    0 <
+      SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.stateCard n
+        (SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.orderedSlices n j)
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.all_active_slices_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_slice_product_lower_bound : 17 / 81 ≤
+  SquareIce.TorusLimit.rectBalancedProbability 2 2
+'SquareIce.TorusLimit.NativeBalancedOrderedTwoRow.Client.two_by_two_slice_product_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability : ∀ (M L : ℕ) [inst : NeZero M] [inst_1 : NeZero L]
+  (S : ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment M L)) {ε : ℝ},
+  ε ≤ 1 →
+    (∀ (n : ℕ), S n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+      ∀ (n : ℕ),
+        (∀ k < n,
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure M
+                      L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real
+                (S k)) →
+          1 - (1 - ε) ^ n ≤ SquareIce.TorusLimit.rectBalancedProbability M L
+'SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor : ∀ (L : ℕ) [inst : NeZero L]
+  (S : (m : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) L)) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m k : ℕ),
+          k < m + 1 →
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                      L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m) k)ᶜ].real
+                (S m k)) →
+        (∀ (m n : ℕ), S m n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+          Filter.Tendsto (fun m => SquareIce.TorusLimit.rectBalancedProbability (m + 1) L) Filter.atTop (nhds 1)
+'SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor : ∀ (L : ℕ) [inst : NeZero L]
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+      Filter.Tendsto (fun m => (SquareIce.TorusLimit.rectFiniteVolumeMeasure (m + 1) L).real C) Filter.atTop
+        (nhds ((↑π).real C))) →
+    ∀ (S : (m : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) L)) {ε : ℝ},
+      0 < ε →
+        ε ≤ 1 →
+          (∀ (m k : ℕ),
+              k < m + 1 →
+                ε ≤
+                  (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                          L)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m) k)ᶜ].real
+                    (S m k)) →
+            (∀ (m n : ℕ), S m n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+              ∀ {C : Set SquareIce.Environment},
+                C ∈ SquareIce.TorusLimit.finiteArrowCylinders →
+                  Filter.Tendsto (fun m => (SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure (m + 1) L).real C)
+                    Filter.atTop (nhds ((↑π).real C))
+'SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_pow : ∀ (N : ℕ),
+  (SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer ^ N).trace = 3 ^ N + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedTwoRowExact.balancedDataEquiv : (N : ℕ) →
+  { ω // SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowBalanced ↑ω } ≃
+    SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedData N
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.balancedDataEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

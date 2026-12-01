@@ -1,0 +1,183 @@
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_quadratic_nonneg : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν P P
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_young : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2),
+  2 * inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+    SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν P P +
+      SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν Q Q
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_young' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_smul_left : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (t : ℝ) (R S : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν (t • R) S =
+    t * SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν R S
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_smul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_smul_right : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (t : ℝ) (R S : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν R (t • S) =
+    t * SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν R S
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_smul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.one_le_fairCentreResponse_pp00_mul_qq00 : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  1 ≤
+    SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν
+        (SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 0)
+        (SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 0) *
+      SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν
+        (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+        (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.one_le_fairCentreResponse_pp00_mul_qq00' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_qq00_pos : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  0 <
+    SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν
+      (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+      (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_qq00_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_zeroTrial_qq_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (q : EuclideanSpace ℝ (Fin 2)),
+  SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν (SquareIce.FiniteCell.pair 0 q)
+      (SquareIce.FiniteCell.pair 0 q) ≤
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.fairCentreResponse_zeroTrial_qq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.nu_le_fairCentreResponse_qq00_inv : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  ν ≤
+    (SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse B hN ν hν
+        (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+        (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0))⁻¹
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.nu_le_fairCentreResponse_qq00_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.one_le_ppFairScalar_mul_qqFairScalar : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  1 ≤
+    SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar B hN ν hν *
+      SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN ν hν
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.one_le_ppFairScalar_mul_qqFairScalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.ppFairScalar_pos_of_duality : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν), 0 < SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar B hN ν hν
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.ppFairScalar_pos_of_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.qqFairScalar_pos_of_duality : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν), 0 < SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN ν hν
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.qqFairScalar_pos_of_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.qqFairScalar_zeroTrial_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN ν hν ≤ ν⁻¹
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.qqFairScalar_zeroTrial_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.nu_le_qqFairScalar_inv : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  ν ≤ (SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN ν hν)⁻¹
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.nu_le_qqFairScalar_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEFairMeanCellDuality.Client.symmetricBand_zero_fairMeanCellDuality : ∀ {N : ℕ} (hN : 0 < N)
+  (ν : ℝ) (hν : 0 < ν),
+  1 ≤
+      SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν
+          (SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 0)
+          (SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 0) *
+        SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν
+          (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+          (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0) ∧
+    0 <
+        SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν
+          (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+          (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0) ∧
+      ν ≤
+          (SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse
+              (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν
+              (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+              (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0))⁻¹ ∧
+        1 ≤
+            SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν *
+              SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν ∧
+          0 <
+              SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν ∧
+            0 <
+                SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar
+                  (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν ∧
+              SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar
+                    (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν ≤
+                  ν⁻¹ ∧
+                ν ≤
+                  (SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar
+                      (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0) hN ν hν)⁻¹
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.Client.symmetricBand_zero_fairMeanCellDuality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CelisoDuality.AEFairMeanCellDuality.Client.symmetricBand_zero_fairDuality_nonzero_client : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (hν : 0 < 1) (a : SquareIce.InfiniteVolume.Axis),
+  have B := SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0;
+  have hN := ⋯;
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 hN;
+  have R := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  Nonempty SquareIce.ComponentBandBridge.OddFaceIndex ∧
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π,
+          SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+      B.IsSeedSaturated ∧
+        0 <
+            SquareIce.CelisoDuality.AEChangingCellResidual.localGradientMoment U
+                (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                1 hν R +
+              SquareIce.CelisoDuality.AEChangingCellResidual.localResidualMoment U
+                (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                1 hν R ∧
+          0 ≤
+              2 *
+                (SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar B hN 1 hν *
+                    SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN 1 hν -
+                  1) ∧
+            0 < SquareIce.CelisoDuality.AESaturatedFairMeanCell.ppFairScalar B hN 1 hν ∧
+              0 < SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN 1 hν ∧
+                SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN 1 hν ≤ 1 ∧
+                  1 ≤ (SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar B hN 1 hν)⁻¹
+'SquareIce.CelisoDuality.AEFairMeanCellDuality.Client.symmetricBand_zero_fairDuality_nonzero_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

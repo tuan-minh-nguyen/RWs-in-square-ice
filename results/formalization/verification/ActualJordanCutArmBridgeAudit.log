@@ -1,0 +1,356 @@
+O1_PUBLIC SquareIce.actualJordanCutArmK
+O1_PUBLIC SquareIce.actualJordanCutArmK.eq_1
+O1_PUBLIC SquareIce.actualJordanCutArmK_eq_zero_iff
+O1_PUBLIC SquareIce.actualRadiusCircuitInterface_of_jordanCutArmK_eq
+O1_PUBLIC SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure
+O1_PUBLIC SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure._proof_1_1
+O1_PUBLIC SquareIce.componentRadiusTop_tail_of_jordanCutArmTails
+O1_PUBLIC SquareIce.measure_twoOrientation_compl_le_of_jordanCutArmTails
+O1_SIGNATURE @SquareIce.actualJordanCutArmK : SquareIce.Environment →
+  SquareIce.InfiniteVolume.Lattice → Real → Real → Nat
+SquareIce.actualJordanCutArmK : SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Real → Real → Nat
+'SquareIce.actualJordanCutArmK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualJordanCutArmK: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE @SquareIce.actualJordanCutArmK.eq_1 : ∀ (ω : SquareIce.Environment)
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+  @Eq.{1} Nat (SquareIce.actualJordanCutArmK ω seed R r)
+    (@Max.max.{0} Nat Nat.instMax
+      (@ite.{1} Nat
+        (Nonempty.{1}
+          (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+            (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+        (Classical.propDecidable
+          (Nonempty.{1}
+            (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+              (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (SquareIce.alternatingArmNumber (SquareIce.normalizedHeight ω) seed
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+SquareIce.actualJordanCutArmK.eq_1 : ∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice)
+  (R r : Real),
+  @Eq.{1} Nat (SquareIce.actualJordanCutArmK ω seed R r)
+    (@Max.max.{0} Nat Nat.instMax
+      (@ite.{1} Nat
+        (Nonempty.{1}
+          (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+            (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+        (Classical.propDecidable
+          (Nonempty.{1}
+            (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+              (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (SquareIce.alternatingArmNumber (SquareIce.normalizedHeight ω) seed
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SquareIce.actualJordanCutArmK.eq_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualJordanCutArmK.eq_1: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE @SquareIce.actualJordanCutArmK_eq_zero_iff : ∀ (ω : SquareIce.Environment)
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+  Iff
+    (@Eq.{1} Nat (SquareIce.actualJordanCutArmK ω seed R r)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (And
+      (Nonempty.{1}
+        (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+          (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+      (@Eq.{1} Nat
+        (SquareIce.alternatingArmNumber (SquareIce.normalizedHeight ω) seed
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+SquareIce.actualJordanCutArmK_eq_zero_iff : ∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice)
+  (R r : Real),
+  Iff
+    (@Eq.{1} Nat (SquareIce.actualJordanCutArmK ω seed R r)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (And
+      (Nonempty.{1}
+        (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) seed
+          (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+      (@Eq.{1} Nat
+        (SquareIce.alternatingArmNumber (SquareIce.normalizedHeight ω) seed
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+'SquareIce.actualJordanCutArmK_eq_zero_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualJordanCutArmK_eq_zero_iff: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE @SquareIce.actualRadiusCircuitInterface_of_jordanCutArmK_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualRadiusCircuitInterface D E
+SquareIce.actualRadiusCircuitInterface_of_jordanCutArmK_eq : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualRadiusCircuitInterface D E
+'SquareIce.actualRadiusCircuitInterface_of_jordanCutArmK_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualRadiusCircuitInterface_of_jordanCutArmK_eq: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE @SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : Nat),
+  @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+    (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+      (SquareIce.actualTwoOrientationNestedCircuitEvent seed r R))
+    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+          (@Nat.cast.{0} Real Real.instNatCast r)))
+SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+    (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+      (SquareIce.actualTwoOrientationNestedCircuitEvent seed r R))
+    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+          (@Nat.cast.{0} Real Real.instNatCast r)))
+'SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure: [propext,
+ Classical.choice,
+ Quot.sound]
+O1_SIGNATURE @SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure._proof_1_1 : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : Nat) ⦃ω : SquareIce.Environment⦄,
+  Not
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+          (@Nat.cast.{0} Real Real.instNatCast r))) →
+    Not
+        (@Eq.{1} Nat
+          (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      False
+SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure._proof_1_1 : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : Nat) ⦃ω : SquareIce.Environment⦄,
+  Not
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+          (@Nat.cast.{0} Real Real.instNatCast r))) →
+    Not
+        (@Eq.{1} Nat
+          (SquareIce.actualJordanCutArmK ω seed (@Nat.cast.{0} Real Real.instNatCast R)
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      False
+'SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.actualTwoOrientation_compl_subset_jordanCutArm_failure._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+O1_SIGNATURE @SquareIce.componentRadiusTop_tail_of_jordanCutArmTails : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (L : Real),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            D.π
+            (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+              @LT.lt.{0} ENNReal
+                (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                (ENNReal.ofReal L)
+                (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+          (ENNReal.ofReal
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                  (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)))
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) L
+                (@Neg.neg.{0} Real Real.instNeg
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)))))
+SquareIce.componentRadiusTop_tail_of_jordanCutArmTails : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (L : Real),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            D.π
+            (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+              @LT.lt.{0} ENNReal
+                (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                (ENNReal.ofReal L)
+                (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+          (ENNReal.ofReal
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                  (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)))
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) L
+                (@Neg.neg.{0} Real Real.instNeg
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)))))
+'SquareIce.componentRadiusTop_tail_of_jordanCutArmTails' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.componentRadiusTop_tail_of_jordanCutArmTails: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE @SquareIce.measure_twoOrientation_compl_le_of_jordanCutArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) {R r : Real},
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+        @LE.le.{0} Real Real.instLE r
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+          @LE.le.{0} ENNReal ENNReal.instLE
+            (@DFunLike.coe.{1, 1, 1}
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              D.π
+              (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+                  (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                  (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+            (ENNReal.ofReal
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E))))
+SquareIce.measure_twoOrientation_compl_le_of_jordanCutArmTails : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) {R r : Real},
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+        @LE.le.{0} Real Real.instLE r
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+          @LE.le.{0} ENNReal ENNReal.instLE
+            (@DFunLike.coe.{1, 1, 1}
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              D.π
+              (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+                  (@Nat.ceil.{0} Real Real.semiring Real.partialOrder
+                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                  (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+            (ENNReal.ofReal
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                  (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E))))
+'SquareIce.measure_twoOrientation_compl_le_of_jordanCutArmTails' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+O1_AXIOM_GUARD @SquareIce.measure_twoOrientation_compl_le_of_jordanCutArmTails: [propext, Classical.choice, Quot.sound]
+O1_DISCOVERY_COUNTS total=8 public=8 private=0

@@ -1,0 +1,521 @@
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+        SquareIce.InfiniteVolume.Lattice → U.Face → ℝ
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedJointTranslate : (U : SquareIce.CellGrid.Rect) →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+      SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData_translate : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (z x : SquareIce.InfiniteVolume.Lattice)
+      (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedJointTranslate U z a) (x - z) =
+        SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a x
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellDataFixedMap : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+        SquareIce.InfiniteVolume.Lattice →
+          SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (U.Face → ℝ)
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellDataFixedMap_toFun : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellDataFixedMap B U θ x).toFun a =
+    SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U θ x a.1
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.Lattice →
+        SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap
+          (SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          (U.Face → ℝ)
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap_toFun : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (x : SquareIce.InfiniteVolume.Lattice)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap B U x).toFun a =
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a x
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedPhaseCellObservable_fixedOffset : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (Φ : (U.Face → ℝ) → ℝ)
+      (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+          Φ
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U θ x
+              a.1) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D =
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+          Φ
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0
+              a.1) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmented_horizontalCellIncidence : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (Φ : (U.Face → ℝ) → U.HEdge → ℝ) (x : SquareIce.InfiniteVolume.Lattice),
+      MeasureTheory.Integrable
+          (fun a =>
+            SquareIce.CellGrid.Rect.coordWeight U.n (SquareIce.InfiniteVolume.StationaryCellTrial.gridHEdge U a.2 x).2 *
+                Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2 x a.1.1)
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.gridHEdge U a.2 x) +
+              if SquareIce.InfiniteVolume.StationaryCellTrial.localCoordinate a.2.2 x.2 = 0 then
+                SquareIce.CellGrid.Rect.coordWeight U.n
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellTopHEdge U a.2 x).2 *
+                  Φ
+                    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2
+                      (x - SquareIce.InfiniteVolume.step 1) a.1.1)
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellTopHEdge U a.2 x)
+              else 0)
+          ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            SquareIce.CellGrid.Rect.coordWeight U.n (SquareIce.InfiniteVolume.StationaryCellTrial.gridHEdge U a.2 x).2 *
+                Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2 x a.1.1)
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.gridHEdge U a.2 x) +
+              if SquareIce.InfiniteVolume.StationaryCellTrial.localCoordinate a.2.2 x.2 = 0 then
+                SquareIce.CellGrid.Rect.coordWeight U.n
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellTopHEdge U a.2 x).2 *
+                  Φ
+                    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2
+                      (x - SquareIce.InfiniteVolume.step 1) a.1.1)
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellTopHEdge U a.2 x)
+              else
+                0 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+          U.area⁻¹ *
+            ∑ e,
+              SquareIce.CellGrid.Rect.coordWeight U.n e.2 *
+                ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+                  Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0 a.1)
+                    e ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmented_verticalCellIncidence : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (Φ : (U.Face → ℝ) → U.VEdge → ℝ) (x : SquareIce.InfiniteVolume.Lattice),
+      MeasureTheory.Integrable
+          (fun a =>
+            SquareIce.CellGrid.Rect.coordWeight U.m (SquareIce.InfiniteVolume.StationaryCellTrial.gridVEdge U a.2 x).1 *
+                Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2 x a.1.1)
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.gridVEdge U a.2 x) +
+              if SquareIce.InfiniteVolume.StationaryCellTrial.localCoordinate a.2.1 x.1 = 0 then
+                SquareIce.CellGrid.Rect.coordWeight U.m
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellRightVEdge U a.2 x).1 *
+                  Φ
+                    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2
+                      (x - SquareIce.InfiniteVolume.step 0) a.1.1)
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellRightVEdge U a.2 x)
+              else 0)
+          ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            SquareIce.CellGrid.Rect.coordWeight U.m (SquareIce.InfiniteVolume.StationaryCellTrial.gridVEdge U a.2 x).1 *
+                Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2 x a.1.1)
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.gridVEdge U a.2 x) +
+              if SquareIce.InfiniteVolume.StationaryCellTrial.localCoordinate a.2.1 x.1 = 0 then
+                SquareIce.CellGrid.Rect.coordWeight U.m
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellRightVEdge U a.2 x).1 *
+                  Φ
+                    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.1.2 U a.2
+                      (x - SquareIce.InfiniteVolume.step 0) a.1.1)
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellRightVEdge U a.2 x)
+              else
+                0 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+          U.area⁻¹ *
+            ∑ e,
+              SquareIce.CellGrid.Rect.coordWeight U.m e.1 *
+                ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+                  Φ (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0 a.1)
+                    e ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedPhaseCellObservable_atZero_eq_fixedOffset : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (Φ : (U.Face → ℝ) → ℝ),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          Φ
+            (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a
+              0) ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+          Φ
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0
+              a.1) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      (ν : ℝ) →
+        0 < ν →
+          SquareIce.FiniteCell.Datum2 →
+            SquareIce.InfiniteVolume.Axis →
+              SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+                SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentZeroSqData : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      (ν : ℝ) →
+        0 < ν →
+          SquareIce.FiniteCell.Datum2 →
+            SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+              SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentOneSqData : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      (ν : ℝ) →
+        0 < ν →
+          SquareIce.FiniteCell.Datum2 →
+            SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+              SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue_zero_sq_le_incident : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P 0 a x ^ 2 ≤
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentZeroSqData B U ν hν P a x
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue_one_sq_le_incident : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P 1 a x ^ 2 ≤
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentOneSqData B U ν hν P a x
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedIncidentZeroSqData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun a => SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentZeroSqData B U ν hν P a x)
+    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedIncidentOneSqData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun a => SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentOneSqData B U ν hν P a x)
+    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedIncidentZeroSqData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+      (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentZeroSqData B U ν hν P a
+            x ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+        U.area⁻¹ *
+          ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+            U.horizontalEnergy
+              (SquareIce.InfiniteVolume.StationaryCellTrial.localDifference U ν hν
+                (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0 a.1)
+                P) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedIncidentOneSqData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+      (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentOneSqData B U ν hν P a
+            x ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+        U.area⁻¹ *
+          ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+            U.verticalEnergy
+              (SquareIce.InfiniteVolume.StationaryCellTrial.localDifference U ν hν
+                (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B a.2 U 0 0 a.1)
+                P) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.transversePredecessor : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedCellPairMap : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.Lattice →
+        SquareIce.InfiniteVolume.Lattice →
+          SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap
+            (SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            ((U.Face → ℝ) × (U.Face → ℝ))
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.incidentGluedResidualData : (U : SquareIce.CellGrid.Rect) →
+  (ν : ℝ) →
+    0 < ν →
+      SquareIce.FiniteCell.Datum2 →
+        SquareIce.InfiniteVolume.Axis →
+          SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+            SquareIce.InfiniteVolume.Lattice → (U.Face → ℝ) × (U.Face → ℝ) → ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZFiniteMap : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    (U : SquareIce.CellGrid.Rect) →
+      (ν : ℝ) →
+        0 < ν →
+          SquareIce.FiniteCell.Datum2 →
+            SquareIce.InfiniteVolume.Axis →
+              SquareIce.InfiniteVolume.Lattice →
+                SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap
+                  (SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                    SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                  ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZFiniteMap_toFun : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i : SquareIce.InfiniteVolume.Axis)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZFiniteMap B U ν hν P i x).toFun a =
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P i a x
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedResidualZValue_sq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun a => SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P i a x ^ 2)
+    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_zero_sq_le_localDifference_energy : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+      (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P 0 a x ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.localDifference U ν hν
+                (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a 0) P‖ ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_one_sq_le_localDifference_energy : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+      (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U ν hν P 1 a x ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.localDifference U ν hν
+                (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a 0) P‖ ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedLocalDifference_eq_phase_integral : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      ‖SquareIce.InfiniteVolume.StationaryCellTrial.localDifference U ν hν
+            (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a 0) P‖ ^
+        2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+        (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+    ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      SquareIce.CelisoDuality.AEChangingCellResidual.localDifferenceMoment U
+        (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+        (D.π.prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) ν hν
+        P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedLocalDifference_le_phaseOrbitMean : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  {η : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure η],
+  16⁻¹ • D.π ≤ η →
+    ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+      ν *
+          ∫ (a :
+            SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+              SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.localDifference
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν
+                  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) a 0)
+                  P‖ ^
+              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) ≤
+        64 *
+            ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+              SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean η
+                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P
+                P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+          2 * inner ℝ (WithLp.fst P) (WithLp.snd P)
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZ_sq_le_phaseOrbitMean : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ {η : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure η],
+      16⁻¹ • D.π ≤ η →
+        ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+          (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+          ν *
+              ∫ (a :
+                SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+                SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν P i a x ^
+                  2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) ≤
+            64 *
+                ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+                  SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean η
+                    (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P
+                    P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+              2 * inner ℝ (WithLp.fst P) (WithLp.snd P)
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.Client.invSixteen_smul_stationaryMeasure_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel), 16⁻¹ • D.π ≤ D.π
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.Client.dyadicBand_unitDatum_twoByTwo_localEnergy_pos_and_residualZ_sq_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (hν : 0 < 1) (i : SquareIce.InfiniteVolume.Axis),
+  have B := SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n;
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 ⋯;
+  have P := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  0 <
+      SquareIce.CelisoDuality.AEChangingCellResidual.localGradientMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B 0 U 0)
+          (D.π.prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) 1 hν P +
+        SquareIce.CelisoDuality.AEChangingCellResidual.localResidualMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B 0 U 0)
+          (D.π.prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) 1 hν P ∧
+    ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U 1 hν P i a 0 ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≥
+        0 ∧
+      1 *
+          ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U 1 hν P i a 0 ^
+              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+        64 *
+            ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+              SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean D.π
+                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) ⋯ 1 hν P
+                P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+          2 * inner ℝ SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedJointTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellDataFixedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellDataFixedMap_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedPhaseCellObservable_fixedOffset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmented_horizontalCellIncidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmented_verticalCellIncidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedPhaseCellObservable_atZero_eq_fixedOffset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentZeroSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedIncidentOneSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue_zero_sq_le_incident' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue_one_sq_le_incident' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedIncidentZeroSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedIncidentOneSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedIncidentZeroSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedIncidentOneSqData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.transversePredecessor' depends on axioms: [propext]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedCellPairMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.incidentGluedResidualData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZFiniteMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZFiniteMap_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integrable_augmentedResidualZValue_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_zero_sq_le_localDifference_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_one_sq_le_localDifference_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedLocalDifference_eq_phase_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedLocalDifference_le_phaseOrbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZ_sq_le_phaseOrbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.Client.invSixteen_smul_stationaryMeasure_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.Client.dyadicBand_unitDatum_twoByTwo_localEnergy_pos_and_residualZ_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

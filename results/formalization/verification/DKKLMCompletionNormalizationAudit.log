@@ -1,0 +1,585 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{u_1} : {α : Type u_1} →
+  [Fintype.{u_1} α] → (α → NNReal) → Set.{u_1} α → NNReal
+'SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount.{u_1} : {α : Type u_1} →
+  [Fintype.{u_1} α] → Set.{u_1} α → (α → Prop) → Nat
+'SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_pos_of_mem.{u_1} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α]
+  (w : α → NNReal) (E : Set.{u_1} α) {a : α},
+  @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) E a →
+    @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+        (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) (w a) →
+      @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+        (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{u_1} α inst w E)
+'SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_pos_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_eq_base_mul_count.{u_1} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α]
+  (w : α → NNReal) (E : Set.{u_1} α) (Q : α → Prop) (v : NNReal),
+  (∀ (a : α),
+      @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) E a → Q a → @Eq.{1} NNReal (w a) v) →
+    (∀ (a : α),
+        @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) E a →
+          Not (Q a) →
+            @Eq.{1} NNReal (w a) (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))) →
+      @Eq.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{u_1} α inst w E)
+        (@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+          (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) v
+          (@Nat.cast.{0} NNReal
+            (@AddMonoidWithOne.toNatCast.{0} NNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                  (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount.{u_1} α inst E Q)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_eq_base_mul_count' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_of_apply_eq_weight.{u_1} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α]
+  (p : PMF.{u_1} α) (w : α → NNReal) (Z : NNReal),
+  (∀ (a : α),
+      @Eq.{1} ENNReal
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α) p a)
+        (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid)) ↑(w a) ↑Z)) →
+    ∀ (E : Set.{u_1} α),
+      @Eq.{1} ENNReal
+        (@tsum.{0, u_1} ENNReal α ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+          (fun a =>
+            @Set.indicator.{u_1, 0} α ENNReal ENNReal.instZero E
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α) p) a)
+          (SummationFilter.unconditional.{u_1} α))
+        (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{u_1} α inst w E) ↑Z)
+'SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_of_apply_eq_weight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.filter_apply_of_apply_eq_weight.{u_1} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α]
+  (p : PMF.{u_1} α) (w : α → NNReal) (Z : NNReal),
+  @Ne.{1} NNReal Z (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) →
+    (∀ (a : α),
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α) p a)
+          (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid)) ↑(w a) ↑Z)) →
+      ∀ (E : Set.{u_1} α)
+        (hE :
+          ∃ a,
+            And (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) E a)
+              (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) (@PMF.support.{u_1} α p) a))
+        (a : α),
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α)
+            (@PMF.filter.{u_1} α p E hE) a)
+          (@Set.indicator.{u_1, 0} α ENNReal ENNReal.instZero E
+            (fun a =>
+              @HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid)) ↑(w a)
+                ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{u_1} α inst w E))
+            a)
+'SquareIce.TorusLimit.DKKLMAuxiliary.filter_apply_of_apply_eq_weight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins : {L : Nat} →
+  (SquareIce.Environment.Torus.Vertex L → Bool) → (SquareIce.Environment.Torus.Vertex L → Bool) → Prop
+'SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins' does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent : {L : Nat} →
+  (SquareIce.Environment.Torus.Vertex L → Bool) →
+    Finset.{0} (SquareIce.Environment.Torus.Vertex L) → Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent' depends on axioms: [propext, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L → Prop
+'SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (SquareIce.Environment.Torus.Vertex L → Bool) → Finset.{0} (SquareIce.Environment.Torus.Vertex L) → Nat
+'SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    NNReal → (SquareIce.Environment.Torus.Vertex L → Bool) → Finset.{0} (SquareIce.Environment.Torus.Vertex L) → NNReal
+'SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_of_same_vertexMod✝ : ∀ {L : Nat},
+  @Even.{0} Nat instAddNat L →
+    ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+      @Eq.{1} (SquareIce.Environment.Torus.Vertex L) (SquareIce.TorusLimit.vertexMod L x)
+          (SquareIce.TorusLimit.vertexMod L y) →
+        Iff (SquareIce.EvenFace x) (SquareIce.EvenFace y)
+'_private.SquareIce.TorusLimit.DKKLMCompletionNormalization.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_of_same_vertexMod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_fst✝ : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (x : SquareIce.Environment.Torus.Vertex L),
+      SquareIce.EvenFace
+        (SquareIce.TorusLimit.vertexRep L
+          (SquareIce.TorusLimit.vertexMod L
+            (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+              (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'_private.SquareIce.TorusLimit.DKKLMCompletionNormalization.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_fst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_snd✝ : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (x : SquareIce.Environment.Torus.Vertex L),
+      SquareIce.EvenFace
+        (SquareIce.TorusLimit.vertexRep L
+          (SquareIce.TorusLimit.vertexMod L
+            (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+              (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'_private.SquareIce.TorusLimit.DKKLMCompletionNormalization.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_snd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements_eq_of_sameEvenSpins : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ {σ τ : SquareIce.Environment.Torus.Vertex L → Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins L τ σ →
+        @Eq.{1} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements L inst σ)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements L inst τ)
+'SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements_eq_of_sameEvenSpins' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight_of_validOnFixedEvenSpinEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal) (τ : SquareIce.Environment.Torus.Vertex L → Bool)
+      (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (s : SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L),
+      @Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion L inst s →
+          @Eq.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight_of_validOnFixedEvenSpinEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight_of_notValidOnFixedEvenSpinEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal) (τ : SquareIce.Environment.Torus.Vertex L → Bool)
+      (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (s : SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L),
+      @Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s →
+        Not (@SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion L inst s) →
+          @Eq.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+            (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))
+'SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight_of_notValidOnFixedEvenSpinEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_spinStateWeight_fixedEvenSpinEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal) (τ : SquareIce.Environment.Torus.Vertex L → Bool)
+      (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+      @Eq.{1} NNReal
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+              (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst)) fun a =>
+              Bool.fintype)
+            (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B))
+        (@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+          (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+          (@Nat.cast.{0} NNReal
+            (@AddMonoidWithOne.toNatCast.{0} NNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                  (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight_spinStateWeight_fixedEvenSpinEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount_eq_card_subtype.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] (E : Set.{u_1} α) (Q : α → Prop),
+  @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount.{u_1} α inst E Q)
+    (Nat.card.{u_1}
+      (@Subtype.{u_1 + 1} α fun a =>
+        And (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) E a) (Q a)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.validCompletionCount_eq_card_subtype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount_eq_card_subtype : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)
+    (Nat.card.{0}
+      (@Subtype.{1} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) fun s =>
+        And
+          (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+            (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+            (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion L inst s)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount_eq_card_subtype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_spinPMF_fixedEvenSpinEvent : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal)
+      (hc :
+        @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+      (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+      @Eq.{1} ENNReal
+        (@tsum.{0, 0} ENNReal (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) ENNReal.instAddCommMonoid
+          ENNReal.instTopologicalSpace
+          (fun s =>
+            @Set.indicator.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) ENNReal ENNReal.instZero
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B)
+              (@DFunLike.coe.{1, 1, 1} (PMF.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) (fun x => ENNReal)
+                (@PMF.instFunLike.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.spinPMF L inst inst_1 c hc))
+              s)
+          (SummationFilter.unconditional.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)))
+        (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+          ↑(@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+              (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+              (@Nat.cast.{0} NNReal
+                (@AddMonoidWithOne.toNatCast.{0} NNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                      (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.normalizer L inst c))
+'SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_spinPMF_fixedEvenSpinEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_spinPMF_fixedEvenSpinEvent_of_count : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal)
+      (hc :
+        @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+      (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (fPlus fMinus : Nat),
+      @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) fPlus fMinus)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        @Eq.{1} ENNReal
+          (@tsum.{0, 0} ENNReal (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) ENNReal.instAddCommMonoid
+            ENNReal.instTopologicalSpace
+            (fun s =>
+              @Set.indicator.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) ENNReal ENNReal.instZero
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B)
+                (@DFunLike.coe.{1, 1, 1} (PMF.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) (fun x => ENNReal)
+                  (@PMF.instFunLike.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.spinPMF L inst inst_1 c hc))
+                s)
+            (SummationFilter.unconditional.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)))
+          (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+            ↑(@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+                (@instHMul.{0} NNReal
+                  (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+                (@Nat.cast.{0} NNReal
+                  (@AddMonoidWithOne.toNatCast.{0} NNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                      (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                        (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) fPlus fMinus)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+            ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.normalizer L inst c))
+'SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_spinPMF_fixedEvenSpinEvent_of_count' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.fixedEvenSpinEvent_meets_support : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal)
+      (hc :
+        @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+      (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+      (∃ s,
+          And
+            (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+              (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+            (@Ne.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+              (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)))) →
+        ∃ s,
+          And
+            (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+              (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+            (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+              (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+              (@PMF.support.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.spinPMF L inst inst_1 c hc))
+              s)
+'SquareIce.TorusLimit.DKKLMAuxiliary.fixedEvenSpinEvent_meets_support' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.fixedEvenSpinEvent_normalizedDenominator_pos : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ (c : NNReal),
+      @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c →
+        ∀ (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+          (∃ s,
+              And
+                (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+                  (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                  (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+                (@Ne.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+                  (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)))) →
+            @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+              (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))
+              (@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+                (@instHMul.{0} NNReal
+                  (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+                (@Nat.cast.{0} NNReal
+                  (@AddMonoidWithOne.toNatCast.{0} NNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                      (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                        (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.fixedEvenSpinEvent_normalizedDenominator_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.filter_spinPMF_fixedEvenSpinEvent_apply : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (hL : @Even.{0} Nat instAddNat L)
+  (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+  (hs :
+    ∃ s,
+      And
+        (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+        (@Ne.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+          (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))))
+  (s : SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1} (PMF.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+      (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) (fun x => ENNReal)
+      (@PMF.instFunLike.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+      (@PMF.filter.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.spinPMF L inst inst_1 c hc)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) ⋯)
+      s)
+    (@Set.indicator.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) ENNReal ENNReal.instZero
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B)
+      (fun s =>
+        @HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+          ↑(@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+              (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+              (@Nat.cast.{0} NNReal
+                (@AddMonoidWithOne.toNatCast.{0} NNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                      (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B))))
+      s)
+'SquareIce.TorusLimit.DKKLMAuxiliary.filter_spinPMF_fixedEvenSpinEvent_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.filter_spinPMF_fixedEvenSpinEvent_apply_of_valid : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (hL : @Even.{0} Nat instAddNat L)
+  (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+  (hs :
+    ∃ s,
+      And
+        (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s)
+        (@Ne.{1} NNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c s)
+          (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero))))
+  (s : SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L),
+  @Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+      (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+      (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) s →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion L inst s →
+      @Eq.{1} ENNReal
+        (@DFunLike.coe.{1, 1, 1} (PMF.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L) (fun x => ENNReal)
+          (@PMF.instFunLike.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@PMF.filter.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.spinPMF L inst inst_1 c hc)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L τ B) ⋯)
+          s)
+        (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+          ↑(@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+              (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B)
+              (@Nat.cast.{0} NNReal
+                (@AddMonoidWithOne.toNatCast.{0} NNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                      (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.filter_spinPMF_fixedEvenSpinEvent_apply_of_valid' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.filter_zeroWindingEvent_weight_apply : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1} (PMF.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+      (SquareIce.TorusLimit.DKKLMAuxiliary.State L) (fun x => ENNReal)
+      (@PMF.instFunLike.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+      (@PMF.filter.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF L inst inst_1 c hc)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent L inst) ⋯)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+    (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+      ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+      ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingNormalizer L inst c))
+'SquareIce.TorusLimit.DKKLMAuxiliary.filter_zeroWindingEvent_weight_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_zeroWindingPMF : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  (E : Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)),
+  @Eq.{1} ENNReal
+    (@tsum.{0, 0} ENNReal (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) ENNReal.instAddCommMonoid
+      ENNReal.instTopologicalSpace
+      (fun a =>
+        @Set.indicator.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) ENNReal ENNReal.instZero E
+          (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (fun x => ENNReal)
+            (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1 c hc))
+          a)
+      (SummationFilter.unconditional.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)))
+    (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+      ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+          (@instFintypeProd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@instFintypeProd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool
+              (@SquareIce.TorusLimit.zeroWindingFintype L inst) Bool.fintype)
+            (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+          (fun a =>
+            @SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+          E)
+      ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingNormalizer L inst c))
+'SquareIce.TorusLimit.DKKLMAuxiliary.tsum_indicator_zeroWindingPMF' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.filter_zeroWindingPMF_apply : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  (E : Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+  (hE :
+    ∃ a,
+      And
+        (@Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+          (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+          (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) E a)
+        (@Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+          (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+          (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+          (@PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1 c hc))
+          a))
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (fun x => ENNReal)
+      (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@PMF.filter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1 c hc) E hE)
+      a)
+    (@Set.indicator.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) ENNReal ENNReal.instZero E
+      (fun a =>
+        @HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+          ↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0}
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+              (@instFintypeProd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@instFintypeProd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool
+                  (@SquareIce.TorusLimit.zeroWindingFintype L inst) Bool.fintype)
+                (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+                  (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+              (fun a =>
+                @SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+              E))
+      a)
+'SquareIce.TorusLimit.DKKLMAuxiliary.filter_zeroWindingPMF_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,0 +1,1931 @@
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.InfiniteVolume.Lattice → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceValue : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  @Measurable.{0, 0} SquareIce.InfiniteVolume.Lattice Real
+    (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace) Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceValue' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.norm_observedNextChoiceValue_le : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (x : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Real Real.instLE
+    (@norm.{0} Real Real.norm
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F x))
+    F.bound
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.norm_observedNextChoiceValue_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue_eq_integral_re : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  {a : Nat}
+  (h :
+    ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+          (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+            Nat.instOrderBot)
+          a) →
+      SquareIce.FullPlaneWalk.Choice),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F
+      (@SquareIce.FullPlaneWalk.prefixState start a h))
+    (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.Choice Complex Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+          (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          Bool.instMeasurableSpace)
+        (@DFunLike.coe.{1, 1, 1}
+          (@ProbabilityTheory.Kernel.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            SquareIce.FullPlaneWalk.Choice
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (fun x =>
+            @MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.Choice
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            SquareIce.FullPlaneWalk.Choice
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+          (SquareIce.FullPlaneWalk.nextChoiceKernel ω start a) h)
+        fun c => @SquareIce.FullPlaneWalk.nextObservableSummand F ω start a h c).re
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue_eq_integral_re' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedPrefixTerminalState : {n : Nat} →
+  (i :
+      ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+          (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+            Nat.instOrderBot)
+          n)) →
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedPrefix n
+        (@Subtype.val.{1} Nat
+          (fun x =>
+            @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+              (@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n)
+              x)
+          i) →
+      SquareIce.InfiniteVolume.Lattice
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedPrefixTerminalState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedPrefixTerminalState : ∀ {n : Nat}
+  (i :
+    ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+        (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+          Nat.instOrderBot)
+        n)),
+  @Measurable.{0, 0}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedPrefix n
+      (@Subtype.val.{1} Nat
+        (fun x =>
+          @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+            (@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n)
+            x)
+        i))
+    SquareIce.InfiniteVolume.Lattice
+    (@Prod.instMeasurableSpace.{0, 0}
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedClockPrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i) →
+        Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedStatePrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i) →
+        SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedClockPrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i))
+        (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedStatePrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i))
+        (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedPrefixTerminalState n i)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedPrefixTerminalState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    (n : Nat) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedCoefficientFamily n
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceCoefficientFamily : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (n : Nat)
+  (i :
+    ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+        (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+          Nat.instOrderBot)
+        n)),
+  @Measurable.{0, 0}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedPrefix n
+      (@Subtype.val.{1} Nat
+        (fun x =>
+          @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+            (@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n)
+            x)
+        i))
+    Real
+    (@Prod.instMeasurableSpace.{0, 0}
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedClockPrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i) →
+        Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedStatePrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i) →
+        SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedClockPrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i))
+        (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedStatePrefix n
+          (@Subtype.val.{1} Nat
+            (fun x =>
+              @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+                (@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n)
+                x)
+            i))
+        (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n i)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceCoefficientFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.norm_observedNextChoiceCoefficientFamily_le : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (n : Nat)
+  (i :
+    ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+        (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+          Nat.instOrderBot)
+        n))
+  (p :
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedPrefix n
+      (@Subtype.val.{1} Nat
+        (fun x =>
+          @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+            (@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n)
+            x)
+        i)),
+  @LE.le.{0} Real Real.instLE
+    (@norm.{0} Real Real.norm
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n i p))
+    F.bound
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.norm_observedNextChoiceCoefficientFamily_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedCoefficientFamilyRestrict_nextChoice : ∀
+  {m n : Nat} (hmn : @LE.le.{0} Nat instLENat m n) (ω : SquareIce.Environment)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  @Eq.{1} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedCoefficientFamily m)
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedCoefficientFamilyRestrict m n hmn
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F m)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedCoefficientFamilyRestrict_nextChoice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily_observedPrefix : ∀
+  {n : Nat} (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (i :
+    ↥(@Finset.Iic.{0} Nat Nat.instPreorder
+        (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+          Nat.instOrderBot)
+        n))
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n i
+      (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedPrefix n
+        (@Subtype.val.{1} Nat
+          (fun x =>
+            @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+              (@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n)
+              x)
+          i)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z)))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F
+      (@Prod.snd.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice) z
+        (@Subtype.val.{1} Nat
+          (fun x =>
+            @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat))
+              (@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n)
+              x)
+          i)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily_observedPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    Nat → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    Nat → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    Nat → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket : SquareIce.Environment →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    Nat → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile : Real →
+  SquareIce.Environment →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      Nat → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Prod.{0, 0} Real Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation_eq_finiteAt : ∀ {n : Nat}
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) {k : Nat},
+  @LT.lt.{0} Nat instLTNat k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+      @Eq.{1} Real
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation ω F k z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteInnovationAt n
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n) k
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation_eq_finiteAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement_eq_finiteAt : ∀
+  {n : Nat} (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) {k : Nat},
+  @LT.lt.{0} Nat instLTNat k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+      @Eq.{1} Real
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement ω F k z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteBracketIncrementAt n
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n) k
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement_eq_finiteAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess_eq_finite : ∀ {n t : Nat},
+  @LE.le.{0} Nat instLENat t
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+      (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+      @Eq.{1} Real (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess ω F t z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteProcess n
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n) t
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess_eq_finite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket_eq_finite : ∀ {n t : Nat},
+  @LE.le.{0} Nat instLENat t
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+      (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+      @Eq.{1} Real (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket ω F t z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteBracket n
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n) t
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket_eq_finite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile_eq_finite : ∀
+  {n t : Nat},
+  @LE.le.{0} Nat instLENat t
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+      (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+      @Eq.{1} (Prod.{0, 0} Real Real)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile scale ω F
+          t z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile n scale
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n) t
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile_eq_finite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFiniteKernel_map_normalizedNextChoiceProfile : ∀
+  {m n : Nat},
+  @LE.le.{0} Nat instLENat m n →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a : Nat)
+      (p :
+        Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+      (scale : Real) (F : SquareIce.FullPlaneWalk.BoundedObservable) {t : Nat},
+      @LE.le.{0} Nat instLENat t
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @Eq.{1}
+          (@MeasureTheory.Measure.{0} (Prod.{0, 0} Real Real)
+            (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+          (@DFunLike.coe.{1, 1, 1}
+            (@ProbabilityTheory.Kernel.{0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (Prod.{0, 0}
+              (↥(Finset.range
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                Real)
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                    (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      Nat.instOrderBot)
+                    a) →
+                SquareIce.FullPlaneWalk.Choice))
+            (fun x =>
+              @MeasureTheory.Measure.{0} (Prod.{0, 0} Real Real)
+                (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (@ProbabilityTheory.Kernel.map.{0, 0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      n))
+                  (fun i => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      n))
+                  (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace)
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n)
+              (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile n scale
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n)
+                t))
+            p)
+          (@DFunLike.coe.{1, 1, 1}
+            (@ProbabilityTheory.Kernel.{0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (Prod.{0, 0}
+              (↥(Finset.range
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                Real)
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                    (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      Nat.instOrderBot)
+                    a) →
+                SquareIce.FullPlaneWalk.Choice))
+            (fun x =>
+              @MeasureTheory.Measure.{0} (Prod.{0, 0} Real Real)
+                (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace))
+            (@ProbabilityTheory.Kernel.map.{0, 0, 0}
+              (Prod.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice))
+              (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment m)
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment m))
+              (@Prod.instMeasurableSpace.{0, 0}
+                (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                  Real)
+                (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a) →
+                  SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(Finset.range
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      a))
+                  (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment m)
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment m)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      m))
+                  (fun i => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0}
+                  (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                      (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        Nat.instOrderBot)
+                      m))
+                  (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+              (Prod.{0, 0} Real Real)
+              (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace)
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a m)
+              (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile m scale
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F m)
+                t))
+            p)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFiniteKernel_map_normalizedNextChoiceProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.martingale_normalizedObservedNextChoiceProcess : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : Nat)
+  (p :
+    Prod.{0, 0}
+      (↥(Finset.range
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        Real)
+      (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+            (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              Nat.instOrderBot)
+            a) →
+        SquareIce.FullPlaneWalk.Choice))
+  (scale : Real) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  @MeasureTheory.Martingale.{0, 0, 0}
+    (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+    Real Nat Nat.instPreorder
+    (@inferInstance.{1}
+      (MeasurableSpace.{0}
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)))
+      (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+        (@MeasurableSpace.pi.{0, 0}
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n))
+          (fun i => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0}
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n))
+          (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+    Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.normalizedObservedFiniteProcess n scale
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteFiltration n)
+    (@DFunLike.coe.{1, 1, 1}
+      (@ProbabilityTheory.Kernel.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (Prod.{0, 0}
+        (↥(Finset.range
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+          Real)
+        (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              a) →
+          SquareIce.FullPlaneWalk.Choice))
+      (fun x =>
+        @MeasureTheory.Measure.{0}
+          (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+          (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n))
+              (fun i => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n))
+              (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.martingale_normalizedObservedNextChoiceProcess' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.martingale_normalizedObservedNextChoiceCompensatedSquare : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : Nat)
+  (p :
+    Prod.{0, 0}
+      (↥(Finset.range
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        Real)
+      (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+            (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              Nat.instOrderBot)
+            a) →
+        SquareIce.FullPlaneWalk.Choice))
+  (scale : Real) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  @MeasureTheory.Martingale.{0, 0, 0}
+    (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+    Real Nat Nat.instPreorder
+    (@inferInstance.{1}
+      (MeasurableSpace.{0}
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)))
+      (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+        (@MeasurableSpace.pi.{0, 0}
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n))
+          (fun i => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0}
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              n))
+          (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+    Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.normalizedObservedFiniteCompensatedSquare n scale
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteFiltration n)
+    (@DFunLike.coe.{1, 1, 1}
+      (@ProbabilityTheory.Kernel.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (Prod.{0, 0}
+        (↥(Finset.range
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+          Real)
+        (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              a) →
+          SquareIce.FullPlaneWalk.Choice))
+      (fun x =>
+        @MeasureTheory.Measure.{0}
+          (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+          (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n))
+              (fun i => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  n))
+              (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@Prod.instMeasurableSpace.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                n))
+            (fun i => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.martingale_normalizedObservedNextChoiceCompensatedSquare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap : Nat →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullGap : ∀ (i : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap i)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullGap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime : Nat →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullArrivalTime : ∀ (n : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime n)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullArrivalTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount : Real →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Nat
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullArrivalCount : ∀ (t : Real),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Nat
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Nat.instMeasurableSpace (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedFullArrivalCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile : Real →
+  SquareIce.Environment →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      Real → SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment → Prod.{0, 0} Real Real
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullInnovation : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (i : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullInnovation ω F i)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullInnovation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullBracketIncrement : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (i : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracketIncrement ω F i)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullBracketIncrement' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullProcess : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullProcess ω F t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullProcess' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullBracket : ∀
+  (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Real
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    Real.measurableSpace
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceFullBracket ω F t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_observedNextChoiceFullBracket' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_normalizedObservedNextChoiceFullProfile : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment (Prod.{0, 0} Real Real)
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile scale ω F t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_normalizedObservedNextChoiceFullProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_normalizedObservedNextChoiceRealTimeProfile : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Real),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment (Prod.{0, 0} Real Real)
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@Prod.instMeasurableSpace.{0, 0} Real Real Real.measurableSpace Real.measurableSpace)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω F
+      t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.measurable_normalizedObservedNextChoiceRealTimeProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_expand : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Real)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @Eq.{1} (Prod.{0, 0} Real Real)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω F
+      t z)
+    (@Prod.mk.{0, 0} Real Real
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) scale
+        (∑ i ∈ Finset.range (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t z),
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+              (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice) z i))
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F
+              (@Prod.snd.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice) z i))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) scale
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (∑ i ∈ Finset.range (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t z),
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue ω F
+                (@Prod.snd.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice) z i))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_expand' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeBracket_nonneg : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable) (t : Real)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@Prod.snd.{0, 0} Real Real
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω
+        F t z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeBracket_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullKernel_map_clock : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a : Nat)
+  (p :
+    Prod.{0, 0}
+      (↥(Finset.range
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        Real)
+      (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+            (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              Nat.instOrderBot)
+            a) →
+        SquareIce.FullPlaneWalk.Choice)),
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (Nat → Real)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+    (@DFunLike.coe.{1, 1, 1}
+      (@ProbabilityTheory.Kernel.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Nat → Real)
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (Prod.{0, 0}
+        (↥(Finset.range
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+          Real)
+        (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+              (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                Nat.instOrderBot)
+              a) →
+          SquareIce.FullPlaneWalk.Choice))
+      (fun x =>
+        @MeasureTheory.Measure.{0} (Nat → Real)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (Nat → Real)
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (@ProbabilityTheory.Kernel.map.{0, 0, 0}
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@Prod.instMeasurableSpace.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0}
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a))
+            (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+        (Nat → Real) (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel ω start a)
+        (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)))
+      p)
+    SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullKernel_map_clock' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.goodPath_observedFullSegment_of_clock : ∀
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) (w : Nat → SquareIce.InfiniteVolume.Lattice),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace (fun i g => g i) g →
+    @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap
+      (@Prod.mk.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice) g w)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.goodPath_observedFullSegment_of_clock' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.ae_goodPath_observedFullKernel : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a : Nat)
+  (p :
+    Prod.{0, 0}
+      (↥(Finset.range
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        Real)
+      (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+            (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              Nat.instOrderBot)
+            a) →
+        SquareIce.FullPlaneWalk.Choice)),
+  @Filter.Eventually.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+    (fun z =>
+      @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z)
+    (@MeasureTheory.ae.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0}
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      ⋯
+      (@DFunLike.coe.{1, 1, 1}
+        (@ProbabilityTheory.Kernel.{0, 0}
+          (Prod.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice))
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+          (@Prod.instMeasurableSpace.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (fun x =>
+          @MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+            (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+          (Prod.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice))
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+          (@Prod.instMeasurableSpace.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel ω start a) p))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.ae_goodPath_observedFullKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount_arrivalTime : ∀
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z →
+    ∀ (n : Nat),
+      @Eq.{1} Nat
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            z)
+          z)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount_arrivalTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_arrivalTime : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z →
+    ∀ (n : Nat),
+      @Eq.{1} (Prod.{0, 0} Real Real)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale
+          ω F
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            z)
+          z)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceFullProfile scale ω F
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_arrivalTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_arrivalTime_eq_finite : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z →
+    ∀ (n : Nat),
+      @Eq.{1} (Prod.{0, 0} Real Real)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale
+          ω F
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            z)
+          z)
+        (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile n scale
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceCoefficientFamily ω F n)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_arrivalTime_eq_finite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_zero : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z →
+    @Eq.{1} (Prod.{0, 0} Real Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω
+        F (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) z)
+      (@Prod.mk.{0, 0} Real Real (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.isCadlagPath_normalizedObservedNextChoiceRealTimeProfile : ∀
+  (scale : Real) (ω : SquareIce.Environment) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (z : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment),
+  @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap z →
+    @SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath.{0} (Prod.{0, 0} Real Real)
+      (@instTopologicalSpaceProd.{0, 0} Real Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+      fun t =>
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω F
+        t z
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.isCadlagPath_normalizedObservedNextChoiceRealTimeProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.ae_isCadlagPath_normalizedObservedNextChoiceRealTimeProfile : ∀
+  (scale : Real) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a : Nat)
+  (p :
+    Prod.{0, 0}
+      (↥(Finset.range
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        Real)
+      (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+            (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              Nat.instOrderBot)
+            a) →
+        SquareIce.FullPlaneWalk.Choice))
+  (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  @Filter.Eventually.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+    (fun z =>
+      @SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath.{0} (Prod.{0, 0} Real Real)
+        (@instTopologicalSpaceProd.{0, 0} Real Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+        fun t =>
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile scale ω
+          F t z)
+    (@MeasureTheory.ae.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0}
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+      ⋯
+      (@DFunLike.coe.{1, 1, 1}
+        (@ProbabilityTheory.Kernel.{0, 0}
+          (Prod.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice))
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+          (@Prod.instMeasurableSpace.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (Prod.{0, 0}
+          (↥(Finset.range
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            Real)
+          (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  Nat.instOrderBot)
+                a) →
+            SquareIce.FullPlaneWalk.Choice))
+        (fun x =>
+          @MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+            (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (@ProbabilityTheory.Kernel.instFunLike.{0, 0}
+          (Prod.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice))
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+          (@Prod.instMeasurableSpace.{0, 0}
+            (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+              Real)
+            (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a) →
+              SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(Finset.range
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0}
+              (↥(@Finset.Iic.{0} Nat Nat.instPreorder
+                  (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    Nat.instOrderBot)
+                  a))
+              (fun i => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel ω start a) p))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.ae_isCadlagPath_normalizedObservedNextChoiceRealTimeProfile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.translate_exitVisibilityDiagonalEnvironment : ∀
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} SquareIce.Environment
+    (SquareIce.translate z
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment)
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.translate_exitVisibilityDiagonalEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedNextChoiceValue_diagonalArrow : ∀
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable x)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedNextChoiceValue_diagonalArrow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedNextChoiceValue_diagonalArrow_ne_zero : ∀
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Ne.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedNextChoiceValue
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable x)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedNextChoiceValue_diagonalArrow_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment : SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.goodPath_unitPhysicalSegment : @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.goodPath_unitPhysicalSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedFullArrivalTime_unitPhysicalSegment : ∀
+  (n : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast n)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.observedFullArrivalTime_unitPhysicalSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_one : @Eq.{1}
+  (Prod.{0, 0} Real Real)
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+  (@Prod.mk.{0, 0} Real Real (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_three_halves : @Eq.{1}
+  (Prod.{0, 0} Real Real)
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+  (@Prod.mk.{0, 0} Real Real (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_three_halves' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_two : @Eq.{1}
+  (Prod.{0, 0} Real Real)
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+  (@Prod.mk.{0, 0} Real Real
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeProfile_diagonal_time_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeBracket_diagonal_time_two_pos : @LT.lt.{0}
+  Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@Prod.snd.{0, 0} Real Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.normalizedObservedNextChoiceRealTimeProfile
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.normalizedRealTimeBracket_diagonal_time_two_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

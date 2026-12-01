@@ -1,0 +1,300 @@
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.vertexInner_self_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment_le_radius_sq_mul_cellGradientMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellGradientMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment_le_two_add_nu_mul_cellGradientMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.integral_fairMatchedCellCoarse_eq_celiso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellGradientMoment_le_two_inv_nu_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellPotentialMoment_le_commonScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellMassivePrimalMoment_le_commonScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualCurrentSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualSeamSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualTransverseSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualFullSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.nu_mul_fairMatchedResidualFullSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.eight_nu_mul_fairMatchedResidualCurrentSq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.Client.symmetricBand_zero_localMass_conditional_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment : {α : Type u_1} →
+  [inst : MeasurableSpace α] →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ) →
+        MeasureTheory.Measure α → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment : {α : Type u_1} →
+  [inst : MeasurableSpace α] →
+    (U : SquareIce.CellGrid.Rect) →
+      SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ) →
+        MeasureTheory.Measure α → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ → ℝ
+SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.vertexInner_self_nonneg : ∀ (U : SquareIce.CellGrid.Rect)
+  (f : U.Vertex → ℝ), 0 ≤ U.vertexInner f f
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment_nonneg : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment U A μ ν hν P
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment_le_radius_sq_mul_cellGradientMoment : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α)
+  [MeasureTheory.IsFiniteMeasure μ] (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment U A μ ν hν P ≤
+    ↑U.m ^ 2 * SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U A μ ν hν P
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellGradientMoment_nonneg : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U A μ ν hν P
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment_nonneg : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2) {lambda : ℝ},
+  0 ≤ lambda → 0 ≤ SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment U A μ ν hν P lambda
+@SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment_le_two_add_nu_mul_cellGradientMoment : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α)
+  [MeasureTheory.IsFiniteMeasure μ] (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2) {lambda : ℝ},
+  0 ≤ lambda →
+    SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment U A μ ν hν P lambda ≤
+      (2 * lambda * ↑U.m ^ 2 + ν) * SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U A μ ν hν P
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.integral_fairMatchedCellCoarse_eq_celiso : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (i : Fin 2),
+            have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+            have d := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν;
+            have p :=
+              ![SquareIce.CelisoReflection.AEObservableResponse.e0, SquareIce.CelisoReflection.AEObservableResponse.e1]
+                i;
+            have P := SquareIce.FiniteCell.pair p (s • p);
+            have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+            ∫ (a :
+                SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+                inner ℝ P
+                  ((SquareIce.CelisoDuality.cellCoarse U
+                      ((SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap B U
+                            0).toFun
+                        a)
+                      ν hν)
+                    P) ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+              2 * s + s * d / 2
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellGradientMoment_le_two_inv_nu_mul : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+            SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν ≤ 1 →
+              ∀ (i : Fin 2),
+                have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+                have p :=
+                  ![SquareIce.CelisoReflection.AEObservableResponse.e0,
+                      SquareIce.CelisoReflection.AEObservableResponse.e1]
+                    i;
+                have P := SquareIce.FiniteCell.pair p (s • p);
+                have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+                SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U
+                    (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap B U 0)
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                    ν hν P ≤
+                  2 * ν⁻¹ * s
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellPotentialMoment_le_commonScale : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+            SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν ≤ 1 →
+              ∀ (i : Fin 2),
+                have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+                have p :=
+                  ![SquareIce.CelisoReflection.AEObservableResponse.e0,
+                      SquareIce.CelisoReflection.AEObservableResponse.e1]
+                    i;
+                have P := SquareIce.FiniteCell.pair p (s • p);
+                have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+                SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment U
+                    (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap B U 0)
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                    ν hν P ≤
+                  ↑N ^ 2 * (2 * ν⁻¹ * s)
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairMatchedCellMassivePrimalMoment_le_commonScale : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+            SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν ≤ 1 →
+              1 ≤ SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν →
+                ∀ (i : Fin 2) {lambda : ℝ},
+                  0 < lambda →
+                    lambda * ↑N ^ 2 * SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν ^ 2 = 1 →
+                      have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+                      have p :=
+                        ![SquareIce.CelisoReflection.AEObservableResponse.e0,
+                            SquareIce.CelisoReflection.AEObservableResponse.e1]
+                          i;
+                      have P := SquareIce.FiniteCell.pair p (s • p);
+                      have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+                      SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment U
+                          (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap B U
+                            0)
+                          ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                          ν hν P lambda ≤
+                        (2 + ν) * (2 * ν⁻¹) * s
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualCurrentSq : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualSeamSq : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualTransverseSq : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualFullSq : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → SquareIce.InfiniteVolume.Lattice → ℝ
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.nu_mul_fairMatchedResidualFullSq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (i : Fin 2) (x : SquareIce.InfiniteVolume.Lattice),
+            have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+            have d := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν;
+            have p :=
+              ![SquareIce.CelisoReflection.AEObservableResponse.e0, SquareIce.CelisoReflection.AEObservableResponse.e1]
+                i;
+            have P := SquareIce.FiniteCell.pair p (s • p);
+            have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+            ν * SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualFullSq B U ν hν P x = s * d
+@SquareIce.CelisoDuality.AESaturatedFairLocalMass.eight_nu_mul_fairMatchedResidualCurrentSq_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (i : Fin 2) (x : SquareIce.InfiniteVolume.Lattice),
+            have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+            have d := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν;
+            have p :=
+              ![SquareIce.CelisoReflection.AEObservableResponse.e0, SquareIce.CelisoReflection.AEObservableResponse.e1]
+                i;
+            have P := SquareIce.FiniteCell.pair p (s • p);
+            have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+            8 * ν * SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualCurrentSq B U ν hν P x ≤ 8 * s * d
+SquareIce.CelisoDuality.AESaturatedFairLocalMass.Client.symmetricBand_zero_localMass_conditional_client : ∀ (i : Fin 2)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  have B := SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0;
+  have hN := ⋯;
+  let ν := 1;
+  have hν := ⋯;
+  have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+  have d := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν;
+  have p := ![SquareIce.CelisoReflection.AEObservableResponse.e0, SquareIce.CelisoReflection.AEObservableResponse.e1] i;
+  have P := SquareIce.FiniteCell.pair p (s • p);
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 hN;
+  have lambda := (4 * s ^ 2)⁻¹;
+  Nonempty SquareIce.ComponentBandBridge.OddFaceIndex ∧
+    (∀ (j : SquareIce.ComponentBandBridge.OddFaceIndex),
+        ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π,
+          SquareIce.ComponentBandBridge.FiniteComponentAt (↑j) ω) ∧
+      B.IsSeedSaturated ∧
+        0 < SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairLocalEnergy B hN ν hν P ∧
+          0 < s ∧
+            0 ≤ d ∧
+              1 ≤ s ∧
+                0 < lambda ∧
+                  lambda * 2 ^ 2 * s ^ 2 = 1 ∧
+                    ν * SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualFullSq B U ν hν P x = s * d ∧
+                      8 * ν * SquareIce.CelisoDuality.AESaturatedFairLocalMass.augmentedResidualCurrentSq B U ν hν P x ≤
+                          8 * s * d ∧
+                        (d ≤ 1 →
+                          SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U
+                                (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+                                  B U 0)
+                                ((SquareIce.InfiniteVolume.PhaseAugmented.law
+                                      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel).prod
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                                ν hν P ≤
+                              2 * ν⁻¹ * s ∧
+                            SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellPotentialMoment U
+                                  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+                                    B U 0)
+                                  ((SquareIce.InfiniteVolume.PhaseAugmented.law
+                                        SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel).prod
+                                    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                                  ν hν P ≤
+                                2 ^ 2 * (2 * ν⁻¹ * s) ∧
+                              SquareIce.CelisoDuality.AEChangingCellResidual.LocalMass.cellMassivePrimalMoment U
+                                  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+                                    B U 0)
+                                  ((SquareIce.InfiniteVolume.PhaseAugmented.law
+                                        SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel).prod
+                                    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                                  ν hν P lambda ≤
+                                (2 + ν) * (2 * ν⁻¹) * s)
+SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairLocalMassOffsetProbability : ∀ (U : SquareIce.CellGrid.Rect),
+  MeasureTheory.IsProbabilityMeasure (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+'SquareIce.CelisoDuality.AESaturatedFairLocalMass.fairLocalMassOffsetProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

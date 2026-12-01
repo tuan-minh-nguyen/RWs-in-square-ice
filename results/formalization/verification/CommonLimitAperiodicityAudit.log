@@ -1,0 +1,726 @@
+SquareIce.TorusLimit.Entropy.halfBoxIndex✝ : (n : Nat) →
+  @Set.Elem.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+      (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+        (@Nat.cast.{0} Int instNatCastInt n)) →
+    Prod.{0, 0}
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'_private.SquareIce.TorusLimit.Entropy.PositiveBoxEntropy.0.SquareIce.TorusLimit.Entropy.halfBoxIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.evenBoxSite✝ : (n : Nat) →
+  Prod.{0, 0}
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    @Set.Elem.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+      (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+        (@Nat.cast.{0} Int instNatCastInt n))
+'_private.SquareIce.TorusLimit.Entropy.PositiveBoxEntropy.0.SquareIce.TorusLimit.Entropy.evenBoxSite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.halfBoxIndex_evenBoxSite✝ : ∀ (n : Nat)
+  (v :
+    Prod.{0, 0}
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))),
+  @Eq.{1}
+    (Prod.{0, 0}
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Fin
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+    (SquareIce.TorusLimit.Entropy.halfBoxIndex✝ n (SquareIce.TorusLimit.Entropy.evenBoxSite✝ n v)) v
+'_private.SquareIce.TorusLimit.Entropy.PositiveBoxEntropy.0.SquareIce.TorusLimit.Entropy.halfBoxIndex_evenBoxSite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.coloringOfEvenBoxChoices✝ : (n : Nat) →
+  (Prod.{0, 0}
+        (Fin
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (Fin
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Bool) →
+    SquareIce.TorusLimit.Entropy.BoxColoring n
+'_private.SquareIce.TorusLimit.Entropy.PositiveBoxEntropy.0.SquareIce.TorusLimit.Entropy.coloringOfEvenBoxChoices' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.coloringOfEvenBoxChoices_injective✝ : ∀ (n : Nat),
+  @Function.Injective.{1, 1}
+    (Prod.{0, 0}
+        (Fin
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (Fin
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Bool)
+    (SquareIce.TorusLimit.Entropy.BoxColoring n) (SquareIce.TorusLimit.Entropy.coloringOfEvenBoxChoices✝ n)
+'_private.SquareIce.TorusLimit.Entropy.PositiveBoxEntropy.0.SquareIce.TorusLimit.Entropy.coloringOfEvenBoxChoices_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.pow_le_card_boxColoring : ∀ (n : Nat),
+  @LE.le.{0} Nat instLENat
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Fintype.card.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n) (SquareIce.TorusLimit.Entropy.boxColoringFintype n))
+'SquareIce.TorusLimit.Entropy.pow_le_card_boxColoring' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.log_two_div_four_le_boxEntropyRatio : ∀ (n : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+    (SquareIce.TorusLimit.Entropy.boxEntropyRatio n)
+'SquareIce.TorusLimit.Entropy.log_two_div_four_le_boxEntropyRatio' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.boxTopologicalEntropy_pos : @LT.lt.{0} Real Real.instLT
+  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+'SquareIce.TorusLimit.Entropy.boxTopologicalEntropy_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.HasBoxPeriod : (n : Nat) →
+  Prod.{0, 0} Int Int → SquareIce.TorusLimit.Entropy.BoxColoring n → Prop
+'SquareIce.TorusLimit.Entropy.HasBoxPeriod' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.periodicBoxColorings : (n : Nat) →
+  Prod.{0, 0} Int Int → Finset.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n)
+'SquareIce.TorusLimit.Entropy.periodicBoxColorings' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.Entropy.mem_periodicBoxColorings : ∀ {n : Nat} {z : Prod.{0, 0} Int Int}
+  {c : SquareIce.TorusLimit.Entropy.BoxColoring n},
+  Iff
+    (@Membership.mem.{0, 0} (SquareIce.TorusLimit.Entropy.BoxColoring n)
+      (Finset.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n))
+        (SquareIce.TorusLimit.Entropy.BoxColoring n)
+        (@Finset.instSetLike.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n)))
+      (SquareIce.TorusLimit.Entropy.periodicBoxColorings n z) c)
+    (SquareIce.TorusLimit.Entropy.HasBoxPeriod n z c)
+'SquareIce.TorusLimit.Entropy.mem_periodicBoxColorings' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.boundaryStrips✝ : Nat → Nat → Finset.{0} (Prod.{0, 0} Int Int)
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.boundaryStrips' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.card_boundaryStrips_le✝ : ∀ (n w : Nat),
+  @LE.le.{0} Nat instLENat (@Finset.card.{0} (Prod.{0, 0} Int Int) (SquareIce.TorusLimit.Entropy.boundaryStrips✝ n w))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) w)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.card_boundaryStrips_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.mem_boundaryStrips_of_sub_notMem✝ : ∀ (n : Nat) (z : Prod.{0, 0} Int Int)
+  (v :
+    @Set.Elem.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+      (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+        (@Nat.cast.{0} Int instNatCastInt n))),
+  @HSub.hSub.{0, 0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (Prod.{0, 0} Int Int)
+        SquareIce.RaySpinkaFiniteRectangles.Pt✝
+        (@instHSub.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+        (@Subtype.val.{1} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+          (fun x =>
+            @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+              (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+              (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+              (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+                (@Nat.cast.{0} Int instNatCastInt n))
+              x)
+          v)
+        z ∉
+      SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+        (@Nat.cast.{0} Int instNatCastInt n) →
+    @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.TorusLimit.Entropy.boundaryStrips✝ n
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int z).natAbs
+          (@Prod.snd.{0, 0} Int Int z).natAbs))
+      (@Subtype.val.{1} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+            (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+            (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+            (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+              (@Nat.cast.{0} Int instNatCastInt n))
+            x)
+        v)
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.mem_boundaryStrips_of_sub_notMem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.periodRank✝ : Nat → Prod.{0, 0} Int Int → Prod.{0, 0} Int Int → Nat
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.periodRank' does not depend on any axioms
+SquareIce.TorusLimit.Entropy.periodRank_sub_lt✝ : ∀ (n : Nat) (z : Prod.{0, 0} Int Int),
+  @Ne.{1} (Prod.{0, 0} Int Int) z
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+    ∀
+      (v :
+        @Set.Elem.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+          (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+            (@Nat.cast.{0} Int instNatCastInt n))),
+      @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+          (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+          (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+            (@Nat.cast.{0} Int instNatCastInt n))
+          (@HSub.hSub.{0, 0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (Prod.{0, 0} Int Int)
+            SquareIce.RaySpinkaFiniteRectangles.Pt✝
+            (@instHSub.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+              (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+            (@Subtype.val.{1} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+              (fun x =>
+                @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+                  (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                  (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                  (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+                    (@Nat.cast.{0} Int instNatCastInt n))
+                  x)
+              v)
+            z) →
+        @LT.lt.{0} Nat instLTNat
+          (SquareIce.TorusLimit.Entropy.periodRank✝ n z
+            (@HSub.hSub.{0, 0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝ (Prod.{0, 0} Int Int)
+              SquareIce.RaySpinkaFiniteRectangles.Pt✝
+              (@instHSub.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+                (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+              (@Subtype.val.{1} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+                    (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                    (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                    (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+                      (@Nat.cast.{0} Int instNatCastInt n))
+                    x)
+                v)
+              z))
+          (SquareIce.TorusLimit.Entropy.periodRank✝ n z
+            (@Subtype.val.{1} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+              (fun x =>
+                @Membership.mem.{0, 0} SquareIce.RaySpinkaFiniteRectangles.Pt✝
+                  (Set.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                  (@Set.instMembership.{0} SquareIce.RaySpinkaFiniteRectangles.Pt✝)
+                  (SquareIce.RaySpinkaFiniteRectangles.Rectangle (@Nat.cast.{0} Int instNatCastInt n)
+                    (@Nat.cast.{0} Int instNatCastInt n))
+                  x)
+              v))
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.periodRank_sub_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.restrictToBoundaryStrips✝ : (n w : Nat) →
+  SquareIce.TorusLimit.Entropy.BoxColoring n →
+    ↥(SquareIce.TorusLimit.Entropy.boundaryStrips✝ n w) →
+      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.restrictToBoundaryStrips' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.eq_of_restrictToBoundaryStrips_eq✝ : ∀ (n : Nat) {z : Prod.{0, 0} Int Int},
+  @Ne.{1} (Prod.{0, 0} Int Int) z
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+    ∀ {c d : SquareIce.TorusLimit.Entropy.BoxColoring n},
+      SquareIce.TorusLimit.Entropy.HasBoxPeriod n z c →
+        SquareIce.TorusLimit.Entropy.HasBoxPeriod n z d →
+          @Eq.{1}
+              (↥(SquareIce.TorusLimit.Entropy.boundaryStrips✝ n
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int z).natAbs
+                      (@Prod.snd.{0, 0} Int Int z).natAbs)) →
+                ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.TorusLimit.Entropy.restrictToBoundaryStrips✝ n
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int z).natAbs
+                  (@Prod.snd.{0, 0} Int Int z).natAbs)
+                c)
+              (SquareIce.TorusLimit.Entropy.restrictToBoundaryStrips✝ n
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int z).natAbs
+                  (@Prod.snd.{0, 0} Int Int z).natAbs)
+                d) →
+            @Eq.{1} (SquareIce.TorusLimit.Entropy.BoxColoring n) c d
+'_private.SquareIce.TorusLimit.Entropy.PeriodicBoxCount.0.SquareIce.TorusLimit.Entropy.eq_of_restrictToBoundaryStrips_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.Entropy.card_periodicBoxColorings_le : ∀ (n : Nat) {z : Prod.{0, 0} Int Int},
+  @Ne.{1} (Prod.{0, 0} Int Int) z
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+    @LE.le.{0} Nat instLENat
+      (@Finset.card.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n)
+        (SquareIce.TorusLimit.Entropy.periodicBoxColorings n z))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int z).natAbs
+              (@Prod.snd.{0, 0} Int Int z).natAbs))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SquareIce.TorusLimit.Entropy.card_periodicBoxColorings_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy_le_of_card_le_of_le_measureReal.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [Nonempty.{u_1 + 1} α] [inst_2 : MeasurableSpace.{u_1} α]
+  [inst_3 : @MeasurableSingletonClass.{u_1} α inst_2] (ν : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_2)
+  (s : Finset.{u_1} α) (B : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) B →
+    @LE.le.{0} Nat instLENat (@Finset.card.{u_1} α s) B →
+      ∀ {p : Real},
+        @LE.le.{0} Real Real.instLE p
+            (@MeasureTheory.Measure.real.{u_1} α inst_2 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} α inst_2 ν)
+              (@SetLike.coe.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α) s)) →
+          @LE.le.{0} Real Real.instLE
+            (@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{u_1} α inst inst_2 inst_3 ν)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (Real.log
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                (Real.log (@Nat.cast.{0} Real Real.instNatCast B)))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) p)
+                (Real.log (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst)))))
+'SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy_le_of_card_le_of_le_measureReal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.M7.boxRestriction_mem_periodicBoxColorings✝ : ∀ (n : Nat) {z : SquareIce.InfiniteVolume.Lattice}
+  {c : SquareIce.TorusLimit.M7.ProperColoring},
+  @Eq.{1} SquareIce.TorusLimit.M7.ProperColoring (SquareIce.TorusLimit.M7.nativeColorTranslate z c) c →
+    @Membership.mem.{0, 0} (SquareIce.TorusLimit.Entropy.BoxColoring n)
+      (Finset.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n))
+        (SquareIce.TorusLimit.Entropy.BoxColoring n)
+        (@Finset.instSetLike.{0} (SquareIce.TorusLimit.Entropy.BoxColoring n)))
+      (SquareIce.TorusLimit.Entropy.periodicBoxColorings n z) (SquareIce.TorusLimit.M7.boxRestriction n c)
+'_private.SquareIce.TorusLimit.CommonLimit.PeriodicColoringEntropy.0.SquareIce.TorusLimit.M7.boxRestriction_mem_periodicBoxColorings' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.M7.measure_fixedColorings_eq_zero_of_isMaxEntropyColoringLaw : ∀
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))},
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy μ →
+    ∀ {z : SquareIce.InfiniteVolume.Lattice},
+      @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.TorusLimit.M7.ProperColoring
+              (@Subtype.instMeasurableSpace.{0}
+                (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (fun c => SquareIce.IsProperColoring c)
+                (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                  (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                  ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (Set.{0} SquareIce.TorusLimit.M7.ProperColoring) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.TorusLimit.M7.ProperColoring
+              (@Subtype.instMeasurableSpace.{0}
+                (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (fun c => SquareIce.IsProperColoring c)
+                (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                  (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                  ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+              (@Subtype.instMeasurableSpace.{0}
+                (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (fun c => SquareIce.IsProperColoring c)
+                (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                  (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                  ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              μ)
+            (@Set.ofPred.{0} SquareIce.TorusLimit.M7.ProperColoring fun c =>
+              @Eq.{1} SquareIce.TorusLimit.M7.ProperColoring (SquareIce.TorusLimit.M7.nativeColorTranslate z c) c))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.M7.measure_fixedColorings_eq_zero_of_isMaxEntropyColoringLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.M7.ae_no_translation_period_of_isMaxEntropyColoringLaw : ∀
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))},
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy μ →
+    @Filter.Eventually.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (fun c =>
+        ∀ (z : SquareIce.InfiniteVolume.Lattice),
+          @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+            @Ne.{1} SquareIce.TorusLimit.M7.ProperColoring (SquareIce.TorusLimit.M7.nativeColorTranslate z c) c)
+      (@MeasureTheory.ae.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (@MeasureTheory.Measure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        ⋯
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          μ))
+'SquareIce.TorusLimit.M7.ae_no_translation_period_of_isMaxEntropyColoringLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.M7.nativeColorTranslate_three_nsmul_eq_of_translate_eq✝ : ∀
+  (p : Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  {z : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} SquareIce.Environment
+      (SquareIce.translate z
+        (@Prod.fst.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) p))
+      (@Prod.fst.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) p) →
+    @Eq.{1} SquareIce.TorusLimit.M7.ProperColoring
+      (SquareIce.TorusLimit.M7.nativeColorTranslate
+        (@HSMul.hSMul.{0, 0, 0} Nat SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+          (@instHSMul.{0, 0} Nat SquareIce.InfiniteVolume.Lattice
+            (@NSMul.toSMul.{0} SquareIce.InfiniteVolume.Lattice
+              (@AddMonoid.toNSMul.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instAddMonoid.{0, 0} Int Int Int.instAddMonoid Int.instAddMonoid))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) z)
+        (SquareIce.TorusLimit.M7.shiftedIceColoring p))
+      (SquareIce.TorusLimit.M7.shiftedIceColoring p)
+'_private.SquareIce.TorusLimit.CommonLimit.NativeAperiodicity.0.SquareIce.TorusLimit.M7.nativeColorTranslate_three_nsmul_eq_of_translate_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.M7.three_nsmul_ne_zero✝ : ∀ {z : SquareIce.InfiniteVolume.Lattice},
+  @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+    @Ne.{1} SquareIce.InfiniteVolume.Lattice
+      (@HSMul.hSMul.{0, 0, 0} Nat SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        (@instHSMul.{0, 0} Nat SquareIce.InfiniteVolume.Lattice
+          (@NSMul.toSMul.{0} SquareIce.InfiniteVolume.Lattice
+            (@AddMonoid.toNSMul.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instAddMonoid.{0, 0} Int Int Int.instAddMonoid Int.instAddMonoid))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) z)
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+'_private.SquareIce.TorusLimit.CommonLimit.NativeAperiodicity.0.SquareIce.TorusLimit.M7.three_nsmul_ne_zero' depends on axioms: [propext,
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.M7.measure_fixedEnvironments_eq_zero_of_isMaxEntropyColoringLaw : ∀
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+      (SquareIce.TorusLimit.M7.shiftedColoringLaw π) →
+    ∀ {z : SquareIce.InfiniteVolume.Lattice},
+      @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+            (@Set.ofPred.{0} SquareIce.Environment fun ω => @Eq.{1} SquareIce.Environment (SquareIce.translate z ω) ω))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.M7.measure_fixedEnvironments_eq_zero_of_isMaxEntropyColoringLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.M7.ae_no_translation_period_of_shifted_maxEntropy : ∀
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+      (SquareIce.TorusLimit.M7.shiftedColoringLaw π) →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        ∀ (z : SquareIce.InfiniteVolume.Lattice),
+          @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+            @Ne.{1} SquareIce.Environment (SquareIce.translate z ω) ω)
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π))
+'SquareIce.TorusLimit.M7.ae_no_translation_period_of_shifted_maxEntropy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.evenBoxIndex_add_one : ∀ (k : Nat),
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (SquareIce.TorusLimit.Entropy.evenTorusSide k)
+'SquareIce.TorusLimit.CommonLimit.Bridge.evenBoxIndex_add_one' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower : Nat → Real
+'SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_sub_two_mul_log_two_div_sq : ∀ {a : Nat → Real} {s : Nat → Nat}
+  {h : Real},
+  @Filter.Tendsto.{0, 0} Nat Real
+      (fun k =>
+        @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (a k)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Nat.cast.{0} Real Real.instNatCast (s k)) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        h) →
+    @Filter.Tendsto.{0, 0} Nat Real (fun k => @Nat.cast.{0} Real Real.instNatCast (s k))
+        (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Real Real.instPreorder) →
+      (∀ (k : Nat), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (s k)) →
+        @Filter.Tendsto.{0, 0} Nat Real
+          (fun k =>
+            @HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (a k)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast.{0} Real Real.instNatCast (s k)))
+                  (Real.log
+                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@Nat.cast.{0} Real Real.instNatCast (s k))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            h)
+'SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_sub_two_mul_log_two_div_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_iceEntropyLower_div : @Filter.Tendsto.{0, 0} Nat Real
+  (fun k =>
+    @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower k)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+  (@Filter.atTop.{0} Nat Nat.instPreorder)
+  (@nhds.{0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+'SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_iceEntropyLower_div' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower_le_probabilityEntropy : ∀ (k : Nat),
+  @LE.le.{0} Real Real.instLE (SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower k)
+    (@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{0}
+      (SquareIce.TorusLimit.Entropy.BoxColoring
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (SquareIce.TorusLimit.Entropy.boxColoringFintype
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (SquareIce.TorusLimit.M7.boxColoringMeasurableSpace
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      ⋯
+      (SquareIce.TorusLimit.M7.boxLaw
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw
+          (SquareIce.TorusLimit.torusProbability
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower_le_probabilityEntropy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_torusProbability : ∀ (k : Nat)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    (SquareIce.translate z)
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.torusProbability k))
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.torusProbability k))
+'SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_torusProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.isMaxEntropyColoringLaw_shifted_rectangularLimit : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+    (SquareIce.TorusLimit.M7.shiftedColoringLaw H.law)
+'SquareIce.TorusLimit.CommonLimit.Bridge.isMaxEntropyColoringLaw_shifted_rectangularLimit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.ae_no_translation_period_rectangularLimit : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  @Filter.Eventually.{0} SquareIce.Environment
+    (fun ω =>
+      ∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+          @Ne.{1} SquareIce.Environment (SquareIce.translate z ω) ω)
+    (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+      (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      ⋯
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law))
+'SquareIce.TorusLimit.CommonLimit.Bridge.ae_no_translation_period_rectangularLimit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CommonLimit.Bridge.ae_no_augmented_translation_period_rectangularLimit : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  @Filter.Eventually.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+    (fun p =>
+      ∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Ne.{1} SquareIce.InfiniteVolume.Lattice z
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) →
+          @Ne.{1} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z p)
+            p)
+    (@MeasureTheory.ae.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      (@MeasureTheory.Measure.instFunLike.{0}
+        (Prod.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      ⋯
+      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+        SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw))
+'SquareIce.TorusLimit.CommonLimit.Bridge.ae_no_augmented_translation_period_rectangularLimit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,0 +1,344 @@
+def SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand.{u_1} : {ι : Type u_1} →
+  [DecidableEq ι] → Finset ι → (ι → ℂ) → (ι → Bool) → ℂ :=
+fun {ι} [DecidableEq ι] s a ε => ∑ i ∈ s, a i * ↑(SquareIce.ComponentSigns.spin (ε i))
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_complexSignedBand_mul_conj : ∀
+  {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s t : Finset ι) (a b : ι → ℂ),
+  (Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand s a ε *
+        (starRingEnd ℂ)
+          (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand t b ε)) =
+    ∑ i ∈ s ∩ t, a i * (starRingEnd ℂ) (b i)
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_complexSignedBand_mul_conj_of_disjoint : ∀
+  {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {s t : Finset ι},
+  Disjoint s t →
+    ∀ (a b : ι → ℂ),
+      (Finset.univ.expect fun ε =>
+          SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand s a ε *
+            (starRingEnd ℂ)
+              (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand t b ε)) =
+        0
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_comp_sign_complex : ∀ {ι : Type u_1}
+  {Ω : Type u_2} [inst : DecidableEq ι] [inst_1 : Fintype ι] [inst_2 : Fintype Ω] [Nonempty Ω]
+  (D : SquareIce.FiniteSignAction.Data ι Ω) (f : (ι → Bool) → ℂ),
+  (Finset.univ.expect fun h => f (D.sign h)) = Finset.univ.expect fun ε => f ε
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_eq_unsignedCrossKernel : ∀
+  (t u : ℝ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  (Finset.univ.expect fun ε =>
+      ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε) *
+        (starRingEnd ℂ)
+          ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand u s hgood y ε)) =
+    ↑(SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel t u s hgood x y)
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_of_ne : ∀
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      (Finset.univ.expect fun ε =>
+          ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                (SquareIce.ComponentBandBridge.dyadicScale m) s hgood x ε) *
+            (starRingEnd ℂ)
+              ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                  (SquareIce.ComponentBandBridge.dyadicScale n) s hgood y ε)) =
+        0
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_of_sameComponent : ∀
+  (t u : ℝ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (i₀ : ↥s),
+  (∀ (i : ↥s),
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood i =
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood i₀) →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      (Finset.univ.expect fun ε =>
+          ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε) *
+            (starRingEnd ℂ)
+              ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand u s hgood y
+                  ε)) =
+        ↑((∑ i, SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm t (↑i) x ω) *
+            ∑ j, SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm u (↑j) y ω)
+def SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand.{u_1} : {ι :
+    Type u_1} →
+  {seeds : ι → SquareIce.InfiniteVolume.Lattice} →
+    (E : SquareIce.HeightEnsemble seeds) → Finset ι → (ι → ℂ) → E.Config → ℂ :=
+fun {ι} {seeds} E s a h => ∑ i ∈ s, a i * ↑(E.sign h i)
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_mul_conj : ∀
+  {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  (E : SquareIce.HeightEnsemble seeds) (g : SquareIce.InfiniteVolume.Lattice → ℤ) [Nonempty (E.condition g).Config]
+  (s t : Finset ι) (a b : ι → ℂ),
+  (Finset.univ.expect fun h =>
+      SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+          (E.condition g) s a h *
+        (starRingEnd ℂ)
+          (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+            (E.condition g) t b h)) =
+    ∑ i ∈ s ∩ t, a i * (starRingEnd ℂ) (b i)
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_mul_conj_of_disjoint : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  (E : SquareIce.HeightEnsemble seeds) (g : SquareIce.InfiniteVolume.Lattice → ℤ) [Nonempty (E.condition g).Config]
+  {s t : Finset ι},
+  Disjoint s t →
+    ∀ (a b : ι → ℂ),
+      (Finset.univ.expect fun h =>
+          SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+              (E.condition g) s a h *
+            (starRingEnd ℂ)
+              (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+                (E.condition g) t b h)) =
+        0
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_self : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  (E : SquareIce.HeightEnsemble seeds) (g : SquareIce.InfiniteVolume.Lattice → ℤ) [Nonempty (E.condition g).Config]
+  (s : Finset ι) (a : ι → ℂ),
+  (Finset.univ.expect fun h =>
+      SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+          (E.condition g) s a h *
+        (starRingEnd ℂ)
+          (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+            (E.condition g) s a h)) =
+    ↑(∑ i ∈ s, Complex.normSq (a i))
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.integral_conditioned_native_hermitianBand : ∀
+  {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  (E : SquareIce.HeightEnsemble seeds) (g : SquareIce.InfiniteVolume.Lattice → ℤ)
+  [inst_2 : Nonempty (E.condition g).Config] [inst_3 : MeasurableSpace (E.condition g).Config]
+  [MeasurableSingletonClass (E.condition g).Config] (tm tn : ℝ) (x y : SquareIce.InfiniteVolume.Lattice),
+  have μ := (PMF.uniformOfFintype (E.condition g).Config).toMeasure;
+  MeasureTheory.Integrable
+      (fun h =>
+        ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds (E.condition g)) x
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+          (starRingEnd ℂ)
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds (E.condition g))
+                y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)))
+      μ ∧
+    MeasureTheory.Integrable
+        (fun h =>
+          Finset.univ.expect fun ε =>
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                    (E.condition g))
+                  ⋯ x ε) *
+              (starRingEnd ℂ)
+                ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                      (E.condition g))
+                    ⋯ y ε))
+        μ ∧
+      ∫ (h : (E.condition g).Config),
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                    (E.condition g))
+                  x (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+              (starRingEnd ℂ)
+                ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                      (E.condition g))
+                    y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) ∂μ =
+          ∫ (h : (E.condition g).Config),
+            Finset.univ.expect fun ε =>
+              ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                      (E.condition g))
+                    ⋯ x ε) *
+                (starRingEnd ℂ)
+                  ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                        (E.condition g))
+                      ⋯ y ε) ∂μ ∧
+        ∫ (h : (E.condition g).Config),
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                    (E.condition g))
+                  x (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+              (starRingEnd ℂ)
+                ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                      (E.condition g))
+                    y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) ∂μ =
+          ∫ (h : (E.condition g).Config),
+            ↑(SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel tm tn
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds (E.condition g))
+                ⋯ x y) ∂μ
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.integral_conditioned_native_hermitianBand_of_ne : ∀
+  {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  (E : SquareIce.HeightEnsemble seeds) (g : SquareIce.InfiniteVolume.Lattice → ℤ)
+  [inst_2 : Nonempty (E.condition g).Config] [inst_3 : MeasurableSpace (E.condition g).Config]
+  [MeasurableSingletonClass (E.condition g).Config] {m n : ℕ},
+  m ≠ n →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      have μ := (PMF.uniformOfFintype (E.condition g).Config).toMeasure;
+      ∫ (h : (E.condition g).Config),
+          ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+                (SquareIce.ComponentBandBridge.dyadicScale m)
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds (E.condition g))
+                x (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+            (starRingEnd ℂ)
+              ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+                  (SquareIce.ComponentBandBridge.dyadicScale n)
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                    (E.condition g))
+                  y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) ∂μ =
+        0
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_inner_child_hermitian_covariance_zero : (Finset.univ.expect
+    fun h =>
+    SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+        Finset.univ
+        SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.innerCoefficient h *
+      (starRingEnd ℂ)
+        (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+          Finset.univ
+          SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.childCoefficient h)) =
+  0
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_inner_hermitian_self_eq_four : (Finset.univ.expect
+    fun h =>
+    SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+        Finset.univ
+        SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.innerCoefficient h *
+      (starRingEnd ℂ)
+        (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+          Finset.univ
+          SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.innerCoefficient h)) =
+  4
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_child_hermitian_self_eq_nine : (Finset.univ.expect
+    fun h =>
+    SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+        Finset.univ
+        SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.childCoefficient h *
+      (starRingEnd ℂ)
+        (SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand
+          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+          Finset.univ
+          SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.childCoefficient h)) =
+  9
+SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_native_dyadic_hermitian_covariance_zero : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  have μ :=
+    (PMF.uniformOfFintype
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry).Config).toMeasure;
+  MeasureTheory.Integrable
+      (fun h =>
+        ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+              (SquareIce.ComponentBandBridge.dyadicScale 0)
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              x (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+          (starRingEnd ℂ)
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+                (SquareIce.ComponentBandBridge.dyadicScale 1)
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)))
+      μ ∧
+    ∫ (h :
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry).Config),
+        ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+              (SquareIce.ComponentBandBridge.dyadicScale 0)
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              x (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) *
+          (starRingEnd ℂ)
+            ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+                (SquareIce.ComponentBandBridge.dyadicScale 1)
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble.condition
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                y (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment ↑h)) ∂μ =
+      0
+@SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.DuplicateMarks.defectTwoMarks_hermitian_covariance : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder) (t u : ℝ)
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  (Finset.univ.expect fun ε =>
+      ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t
+            SquareIce.FiniteOrbitExample.defectTwoMarks ⋯ x ε) *
+        (starRingEnd ℂ)
+          ↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand u
+              SquareIce.FiniteOrbitExample.defectTwoMarks ⋯ y ε)) =
+    ↑((SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm t
+            SquareIce.FiniteOrbitExample.defectSeedMark x ω +
+          SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm t
+            SquareIce.FiniteOrbitExample.defectOuterMark x ω) *
+        (SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm u
+            SquareIce.FiniteOrbitExample.defectSeedMark y ω +
+          SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.markedTerm u
+            SquareIce.FiniteOrbitExample.defectOuterMark y ω))
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.complexSignedBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_complexSignedBand_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_complexSignedBand_mul_conj_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_comp_sign_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.expect_conditionalNormalizedBand_mul_conj_of_sameComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.complexActualSpinBand_eq_complexSignedBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_mul_conj_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.conditional_complexActualSpinBand_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.integral_conditioned_native_hermitianBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.HeightEnsembleBridge.integral_conditioned_native_hermitianBand_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.innerCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.childCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_inner_child_hermitian_covariance_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_inner_hermitian_self_eq_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_child_hermitian_self_eq_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.Nested.nested_native_dyadic_hermitian_covariance_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.HermitianComponentCovariance.Client.DuplicateMarks.defectTwoMarks_hermitian_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

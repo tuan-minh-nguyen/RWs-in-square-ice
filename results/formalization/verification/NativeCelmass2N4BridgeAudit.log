@@ -1,0 +1,256 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeRealTail4 : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → ↥(MeasureTheory.Lp ℝ 4 D.π)
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4 : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  ↥(MeasureTheory.Lp ℝ 4 D.π) → ↥(MeasureTheory.Lp ℂ 4 D.π)
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_complexifyLp4 : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (v : ↥(MeasureTheory.Lp ℝ 4 D.π)),
+  ↑↑(SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4 v) =ᵐ[D.π] fun ω => ↑(↑↑v ω)
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.norm_complexifyLp4 : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (v : ↥(MeasureTheory.Lp ℝ 4 D.π)),
+  ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4 v‖ = ‖v‖
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeFullSum_eq_height_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice)
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      ↑↑(∑' (j : ℕ),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementLp4 D ⋯ j
+                x) =ᵐ[D.π]
+        fun ω => ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeRealTail4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (N : ℕ)
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      ↑↑(SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeRealTail4 D ⋯ N x) =ᵐ[D.π] fun ω =>
+        ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0) -
+          SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → ↥(MeasureTheory.Lp ℂ 4 D.π)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeComplexTail4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (N : ℕ)
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      ↑↑(SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N x) =ᵐ[D.π] fun ω =>
+        ↑(↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0) -
+            SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.norm_nativeComplexTail4_le_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (N : ℕ),
+      ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N x‖ ≤
+        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthFactor
+              E.beta *
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthRate
+                E.beta ^
+              (N + 1) /
+          (1 -
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthRate
+              E.beta)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 : ℝ → ℕ → ℝ
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4_nonneg : ∀ {β : ℝ},
+  18 < β → ∀ (N : ℕ), 0 ≤ SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 β N
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegYFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N),
+      (D.omittedNegYFace (D.cutoffFace G)).toLp 4 =
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+          (-SquareIce.InfiniteVolume.step 1)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegXFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N),
+      (D.omittedNegXFace (D.cutoffFace G)).toLp 4 =
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+          (-SquareIce.InfiniteVolume.step 0)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegDiagonalFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N),
+      (D.omittedNegDiagonalFace (D.cutoffFace G)).toLp 4 =
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+          (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1))
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2N4_eq_native_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  18 < E.beta →
+    ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G =
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+                (-SquareIce.InfiniteVolume.step 1)‖ +
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+                (-SquareIce.InfiniteVolume.step 0)‖ +
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4 D ⋯ N
+              (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1))‖
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2N4_le_three_nativeShiftedTailBound4_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    18 < E.beta →
+      ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+        (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N),
+        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G ≤
+          3 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.commonScale_celmass2N4_sq_le_native_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    18 < E.beta →
+      ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+        (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N)
+        {ν r s : ℝ},
+        0 < ν →
+          0 ≤ r * s →
+            256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤
+              256 / ν *
+                (r * s *
+                    (3 *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N)) ^
+                  2
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2_hN4_of_native_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    18 < E.beta →
+      ∀ (N : ℕ) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+        (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.CumulativeCutoffDictionary D G N)
+        {ν r s B4 T : ℝ},
+        0 < ν →
+          0 ≤ r * s →
+            256 / ν *
+                  (r * s *
+                      (3 *
+                        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta
+                          N)) ^
+                    2 ≤
+                B4 * T →
+              256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤ B4 * T
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeRealTail4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_complexifyLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.norm_complexifyLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeFullSum_eq_height_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeRealTail4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeComplexTail4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.coeFn_nativeComplexTail4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.norm_nativeComplexTail4_le_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegYFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegXFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.omittedNegDiagonalFace_toLp4_eq_nativeComplexTail4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2N4_eq_native_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2N4_le_three_nativeShiftedTailBound4_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.commonScale_celmass2N4_sq_le_native_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.celmass2_hN4_of_native_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.complexified_nativeIncrementLp4_norm_pow_four : ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4
+        (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.normalizedIncrementLp4
+          SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed)‖ ^
+    4 =
+  3 / 4
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.complexified_nativeIncrementLp4_ne_zero : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4
+    (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.normalizedIncrementLp4
+      SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed) ≠
+  0
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.coeFn_complexified_nativeIncrementLp4 : ↑↑(SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4
+        (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.normalizedIncrementLp4
+          SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed)) =ᵐ[SquareIce.FiniteOrbitExample.model.π]
+  fun ω =>
+  ↑(SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+      SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed ω)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.complexified_nativeIncrementLp4_norm_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.complexified_nativeIncrementLp4_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.Client.coeFn_complexified_nativeIncrementLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

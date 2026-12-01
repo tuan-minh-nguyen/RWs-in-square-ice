@@ -1,0 +1,371 @@
+ae_phaseLaw_iff : ∀ (p : SquareIce.InfiniteVolume.PhaseAugmented.Phase → Prop),
+  (∀ᵐ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw, p σ) ↔
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase), p σ
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseLaw_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ae_phaseZero_of_ae : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {p : SquareIce.InfiniteVolume.PhaseAugmented.Ω → Prop},
+  (∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D, p a) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π, p (ω, 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseZero_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ae_phaseOne_of_ae : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {p : SquareIce.InfiniteVolume.PhaseAugmented.Ω → Prop},
+  (∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D, p a) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π, p (ω, 1)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseOne_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@norm_Lp_two : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  (v : ↥(MeasureTheory.Lp ℂ 2 μ)), ‖v‖ ^ 2 = ∫ (x : X), ‖↑↑v x‖ ^ 2 ∂μ
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.norm_Lp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_phaseLaw_eq_sector_average : ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℝ) (ω : SquareIce.Environment),
+  ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase), f (ω, σ) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+    (f (ω, 0) + f (ω, 1)) / 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.integral_phaseLaw_eq_sector_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseZero_moment_two_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(MeasureTheory.Lp ℂ 2 D.π))
+  (v : ↥(MeasureTheory.Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 2 ≤ 2 * ‖v‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseZero_moment_four_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(MeasureTheory.Lp ℂ 4 D.π))
+  (v : ↥(MeasureTheory.Lp ℂ 4 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 4 ≤ 2 * ‖v‖ ^ 4
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_two_mul_of_sq_le_two_mul_sq : ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → a ^ 2 ≤ 2 * b ^ 2 → a ≤ 2 * b
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.le_two_mul_of_sq_le_two_mul_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_two_mul_of_pow_four_le_two_mul_pow_four : ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → a ^ 4 ≤ 2 * b ^ 4 → a ≤ 2 * b
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.le_two_mul_of_pow_four_le_two_mul_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PhaseZeroScalarFaceAgreement : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField → Prop
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_height_sub_of_agreement : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, F.toFun 0 ω 0 = G.data.toFun ω 0) →
+    (∀ᵐ (ω : SquareIce.Environment) ∂D.π, F.toFun 0 ω x = G.data.toFun ω x) →
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+            (ω, 0) =
+          ↑(SquareIce.normalizedHeight ω x) - (↑(G.data.toFun ω x) - ↑(G.data.toFun ω 0))
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_height_sub_of_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegY : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-SquareIce.InfiniteVolume.step 1) (ω, 0) =
+        (D.omittedNegYFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegX : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-SquareIce.InfiniteVolume.step 0) (ω, 0) =
+        (D.omittedNegXFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegDiagonal : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1)) (ω, 0) =
+        (D.omittedNegDiagonalFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scalar_toLp_two_moment_le_phaseOmittedIncrementLp : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  {x : SquareIce.InfiniteVolume.Lattice} (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x)
+  (hgradient :
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        F.toFun σ ω x - F.toFun σ ω 0 =
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.cumulativePhasePathSum D N σ ω p)
+  (χ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+          (ω, 0) =
+        χ.complex ω) →
+    ‖χ.toLp 2‖ ^ 2 ≤
+      2 *
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrementLp D E
+              hradius hβ N F p hgradient‖ ^
+          2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.scalar_toLp_two_moment_le_phaseOmittedIncrementLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scalar_toLp_four_moment_le_phaseOmittedIncrementLp4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  {x : SquareIce.InfiniteVolume.Lattice} (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x)
+  (hgradient :
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        F.toFun σ ω x - F.toFun σ ω 0 =
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.cumulativePhasePathSum D N σ ω p)
+  (χ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+          (ω, 0) =
+        χ.complex ω) →
+    ‖χ.toLp 4‖ ^ 4 ≤
+      2 *
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedIncrementLp4 D E
+              hradius hβ N F p hgradient‖ ^
+          4
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.scalar_toLp_four_moment_le_phaseOmittedIncrementLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_scalar_threeFace_two_le_phase : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ‖(D.omittedNegYFace (D.cutoffFace G)).toLp 2‖ ≤
+        2 *
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegYLp D E
+              hradius hβ N F C‖ ∧
+      ‖(D.omittedNegXFace (D.cutoffFace G)).toLp 2‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegXLp D E
+                hradius hβ N F C‖ ∧
+        ‖(D.omittedNegDiagonalFace (D.cutoffFace G)).toLp 2‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegDiagonalLp
+                D E hradius hβ N F C‖
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_scalar_threeFace_two_le_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_scalar_threeFace_four_le_phase : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ‖(D.omittedNegYFace (D.cutoffFace G)).toLp 4‖ ≤
+        2 *
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegYLp4 D E
+              hradius hβ N F C‖ ∧
+      ‖(D.omittedNegXFace (D.cutoffFace G)).toLp 4‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegXLp4 D E
+                hradius hβ N F C‖ ∧
+        ‖(D.omittedNegDiagonalFace (D.cutoffFace G)).toLp 4‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegDiagonalLp4 D
+                E hradius hβ N F C‖
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_scalar_threeFace_four_le_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+celmass2N2xi_le_two_mul_phaseCelmass2N2xi : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ (P : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G P ≤
+        2 *
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi D E hradius
+            hβ N F C P
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N2xi_le_two_mul_phaseCelmass2N2xi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+celmass2N4_le_two_mul_phaseCelmass2N4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G ≤
+      2 *
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+          hradius hβ N F C
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N4_le_two_mul_phaseCelmass2N4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN2_of_phase_hN2 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ (P : SquareIce.FiniteCell.Datum2) {r s C2 T : ℝ},
+      4 *
+            (r * s *
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi D E
+                  hradius hβ N F C P) ^
+              2 ≤
+          C2 * T →
+        4 * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G P) ^ 2 ≤ 4 * (C2 * T)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN2_of_phase_hN2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN4_of_phase_hN4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ {ν r s B4 T : ℝ},
+      0 < ν →
+        256 / ν *
+              (r * s *
+                  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                    D E hradius hβ N F C) ^
+                2 ≤
+            B4 * T →
+          256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤ 4 * (B4 * T)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN4_of_phase_hN4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN2_hN4_of_leastNativeCommonDyadicCutoff : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ (hβ : 18 < E.beta) {ν r s d : ℝ} (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+      (C :
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+            s)),
+      PhaseZeroScalarFaceAgreement D G F →
+        ∀ (p : EuclideanSpace ℝ (Fin 2)),
+          ‖p‖ ^ 2 = 1 →
+            0 < ν →
+              0 < r →
+                1 ≤ s →
+                  0 ≤ d →
+                    4 *
+                          (r * s *
+                              SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G
+                                (SquareIce.FiniteCell.pair p (s • p))) ^
+                            2 ≤
+                        4 *
+                            (160 *
+                              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                                E.beta) *
+                          (s * d + s⁻¹) ∧
+                      256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤
+                        4 *
+                            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                              ν E.beta *
+                          (s * d + s⁻¹)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN2_hN4_of_leastNativeCommonDyadicCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+balancedPlane_celmass2_coefficients_le_two_mul_phase : ∀ (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N) →
+    ∀ (Q : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G Q ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi P.model E
+              hradius ⋯ N (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+              Q ∧
+        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+              P.model E hradius hβ N
+              (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_celmass2_coefficients_le_two_mul_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+balancedPlane_legacy_hN2_hN4_explicit_constants : ∀ (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+          s)) →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        0 < ν →
+          0 < r →
+            1 ≤ s →
+              0 ≤ d →
+                4 *
+                      (r * s *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G
+                            (SquareIce.FiniteCell.pair p (s • p))) ^
+                        2 ≤
+                    640 *
+                        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                          E.beta *
+                      (s * d + s⁻¹) ∧
+                  256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G) ^ 2 ≤
+                    36864 / ν *
+                        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.nativeFourthDyadicAmplitude
+                            E.beta ^
+                          2 *
+                      (s * d + s⁻¹)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_legacy_hN2_hN4_explicit_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,577 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst →
+      SquareIce.Environment.Torus.Vertex L → @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_self : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (q : SquareIce.Environment.Torus.Vertex L),
+  Iff
+    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+      (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+        (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q))
+      q)
+    (q ∉
+      @Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+        (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_of_ne : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) {q q' : SquareIce.Environment.Torus.Vertex L},
+  @Ne.{1} (SquareIce.Environment.Torus.Vertex L) q' q →
+    Iff
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a
+            q))
+        q')
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+        q')
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (q : SquareIce.Environment.Torus.Vertex L),
+  @Ne.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q) a
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_mem_polarExteriorFibre : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst} {q : SquareIce.Environment.Torus.Vertex L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare L D q →
+    @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) a →
+      @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q)
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_not_mem_support : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯))
+      a →
+    ∀ (q : SquareIce.Environment.Torus.Vertex L),
+      @SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q ∉
+        @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯)
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_support_of_mem_lift : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] {g : Bool}
+  {A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)}
+  {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A) b →
+    @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯))
+      b
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.positive_negative_conditioning_ne_fibre_inter_lift : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      {S : Set.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.ExteriorObservationCircuitSupport L inst D γ →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.CrossingBoundaryScars
+            L D S →
+          ∀ {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+            @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L inst γ) a →
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L inst S) a →
+                ∀ {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+                  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) b →
+                    b ∉
+                        @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+                            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯) →
+                      ∀ (g : Bool) (A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+                        @Ne.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L
+                              inst γ)
+                            (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L
+                                inst S)
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A))
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.contour_scars_history_conditioning_ne_fibre_inter_lift : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      {S : Set.{0} (SquareIce.Environment.Torus.Vertex L)}
+      {P : List.{0} (Prod.{0, 0} Bool (List.{0} SquareIce.InfiniteVolume.Lattice))},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.ExteriorObservationCircuitSupport L inst D γ →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.CrossingBoundaryScars
+            L D S →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.ExteriorSignedPathHistorySupport
+              L inst D P →
+            ∀ {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L inst γ) a →
+                @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                    (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L inst S) a →
+                  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.fixedSignedPathHistoryEvent
+                        L inst P)
+                      a →
+                    ∀ {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+                      @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                          (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) b →
+                        b ∉
+                            @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+                                (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯) →
+                          ∀ (g : Bool) (A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+                            @Ne.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L
+                                  inst γ)
+                                (@Inter.inter.{0}
+                                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                  (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage
+                                    L inst S)
+                                  (@Inter.inter.{0}
+                                    (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                    (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                    (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.fixedSignedPathHistoryEvent
+                                      L inst P)
+                                    (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a))))
+                              (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare : SquareIce.Environment.Torus.Vertex
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare_inside : @SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+  SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+  SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_mem_polarExteriorFibre : @Membership.mem.{0,
+      0}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+    ⋯)
+  (Set.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState
+    SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_not_mem_support : @SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState
+    SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare ∉
+  @PMF.support.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      ⋯ SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteEnvironmentNonempty
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finite_fibre_ne_fibre_inter_lift : ∀
+  (A :
+    Set.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)),
+  @Ne.{1}
+    (Set.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+    (@Inter.inter.{0}
+      (Set.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+      (@Set.instInter.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ Bool.false A))
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.contour_scars_history_conditioning_ne_fibre_inter_lift : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      {S : Set.{0} (SquareIce.Environment.Torus.Vertex L)}
+      {P : List.{0} (Prod.{0, 0} Bool (List.{0} SquareIce.InfiniteVolume.Lattice))},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.ExteriorObservationCircuitSupport L inst D γ →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.CrossingBoundaryScars
+            L D S →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.ExteriorSignedPathHistorySupport
+              L inst D P →
+            ∀ {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L inst γ) a →
+                @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                    (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L inst S) a →
+                  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.fixedSignedPathHistoryEvent
+                        L inst P)
+                      a →
+                    ∀ {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+                      @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                          (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) b →
+                        b ∉
+                            @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+                                (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯) →
+                          ∀ (g : Bool) (A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+                            @Ne.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L
+                                  inst γ)
+                                (@Inter.inter.{0}
+                                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                  (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage
+                                    L inst S)
+                                  (@Inter.inter.{0}
+                                    (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                    (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                    (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.fixedSignedPathHistoryEvent
+                                      L inst P)
+                                    (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a))))
+                              (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.contour_scars_history_conditioning_ne_fibre_inter_lift depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_mem_polarExteriorFibre : @Membership.mem.{0,
+      0}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+    ⋯)
+  (Set.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState
+    SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_mem_polarExteriorFibre depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_not_mem_support : @SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState
+    SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare ∉
+  @PMF.support.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      ⋯ SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteEnvironmentNonempty
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteFlip_not_mem_support depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare : SquareIce.Environment.Torus.Vertex
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare._closed_0 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare._closed_1 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare._closed_2 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare._closed_3 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare_inside : @SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+  SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+  SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finiteInteriorSquare_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finite_fibre_ne_fibre_inter_lift : ∀
+  (A :
+    Set.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)),
+  @Ne.{1}
+    (Set.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+    (@Inter.inter.{0}
+      (Set.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+      (@Set.instInter.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.finiteState)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ Bool.false A))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.finite_fibre_ne_fibre_inter_lift depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst →
+      SquareIce.Environment.Torus.Vertex L → @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge._redArg does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge._redArg._lam_0 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge._redArg._lam_0._boxed does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge.eq_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (q : SquareIce.Environment.Torus.Vertex L),
+  @Eq.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q)
+    (@Prod.mk.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@Prod.fst.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+        (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+      (@ite.{1} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+          q)
+        (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b) q
+          (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a))
+        (@Finset.erase.{0} (SquareIce.Environment.Torus.Vertex L)
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+          q)
+        (@Insert.insert.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Finset.instInsert.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+            @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          q
+          (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_mem_polarExteriorFibre : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst} {q : SquareIce.Environment.Torus.Vertex L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare L D q →
+    @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) a →
+      @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_mem_polarExteriorFibre depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (q : SquareIce.Environment.Torus.Vertex L),
+  @Ne.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q) a
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_ne depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_not_mem_support : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯))
+      a →
+    ∀ (q : SquareIce.Environment.Torus.Vertex L),
+      @SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q ∉
+        @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge_not_mem_support depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_of_ne : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) {q q' : SquareIce.Environment.Torus.Vertex L},
+  @Ne.{1} (SquareIce.Environment.Torus.Vertex L) q' q →
+    Iff
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a
+            q))
+        q')
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+        q')
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_of_ne depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_self : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) (q : SquareIce.Environment.Torus.Vertex L),
+  Iff
+    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+      (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+        (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.flipAuxiliaryEdge L inst a q))
+      q)
+    (q ∉
+      @Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+        (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_flipAuxiliaryEdge_self depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_support_of_mem_lift : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] {g : Bool}
+  {A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)}
+  {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A) b →
+    @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+      (@PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+          (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯))
+      b
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.mem_support_of_mem_lift depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.positive_negative_conditioning_ne_fibre_inter_lift : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)],
+  @Even.{0} Nat instAddNat L →
+    ∀ {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      {S : Set.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.ExteriorObservationCircuitSupport L inst D γ →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry.CrossingBoundaryScars
+            L D S →
+          ∀ {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+            @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L inst γ) a →
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L inst S) a →
+                ∀ {b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+                  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                      (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@Set.instMembership.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a) b →
+                    b ∉
+                        @PMF.support.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1
+                            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯) →
+                      ∀ (g : Bool) (A : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+                        @Ne.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.positiveBoundaryPreimage L
+                              inst γ)
+                            (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.negativeBoundaryPreimage L
+                                inst S)
+                              (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.lift L inst g A))
+SquareIce.TorusLimit.DKKLMAuxiliary.SquareIceAdaptivePolarFibre.SupportBoundary.positive_negative_conditioning_ne_fibre_inter_lift depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 22 declarations in SquareIce.TorusLimit.AdaptivePolarFibreSupportObstruction

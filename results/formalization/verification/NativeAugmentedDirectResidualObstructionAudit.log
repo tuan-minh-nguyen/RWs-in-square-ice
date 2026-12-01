@@ -1,0 +1,254 @@
+augmentedDirect_mass_add_dualStream_le_commonScale_of_cellGradient : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s d lambda r B4 C2 CG N4 N2 : ℝ},
+  0 < lambda →
+    0 < r →
+      1 ≤ s →
+        0 ≤ d →
+          lambda * r ^ 2 * s ^ 2 = 1 →
+            ↑U.m = r →
+              U.n = U.m →
+                ∀ (p : EuclideanSpace ℝ (Fin 2)),
+                  ‖p‖ ^ 2 = 1 →
+                    0 ≤ CG →
+                      ∫ (a :
+                            SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                              SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+                            ‖U.dirichletGradient
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+                                    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                                      G U a 0)
+                                    (SquareIce.FiniteCell.pair p (s • p)))‖ ^
+                              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+                          CG * s →
+                        256 / ν * (r * s * N4) ^ 2 ≤ B4 * (s * d + s⁻¹) →
+                          4 * (r * s * N2) ^ 2 ≤ C2 * (s * d + s⁻¹) →
+                            4 * lambda *
+                                  ∫ (a :
+                                    SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                                      SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+                                    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialValue
+                                        G U ν hν (SquareIce.FiniteCell.pair p (s • p)) a 0 ^
+                                      2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                                      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) +
+                                (8 *
+                                    ((4 * √2 * N4 *
+                                          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialL4
+                                              G U ν hν (SquareIce.FiniteCell.pair p (s • p)) 0‖) ^
+                                        2 /
+                                      ν) +
+                                  8 * ((2 * lambda)⁻¹ * N2 ^ 2)) ≤
+                              (4 * CG + 4 * SquareIce.CellGrid.Rect.correctorGradientConstant ν G.bound * B4 + C2) *
+                                (s * d + s⁻¹)
+residualObstructionNeZeroM : ∀ (U : SquareIce.CellGrid.Rect), NeZero U.m
+residualObstructionNeZeroN : ∀ (U : SquareIce.CellGrid.Rect), NeZero U.n
+residualObstructionOffsetProbability : ∀ (U : SquareIce.CellGrid.Rect),
+  MeasureTheory.IsProbabilityMeasure (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+residualObstructionJointProbability : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (U : SquareIce.CellGrid.Rect),
+  MeasureTheory.IsProbabilityMeasure
+    ((SquareIce.InfiniteVolume.PhaseAugmented.law D).prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+constantAugmentedField : ℝ →
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField
+constantAugmentedField_apply : ∀ (c : ℝ) (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω)
+  (x : SquareIce.InfiniteVolume.Lattice), (constantAugmentedField c).toFun a x = c
+augmentedCellFaceData_constant : ∀ (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (c : ℝ),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+      (constantAugmentedField c) U a x =
+    fun x => c
+augmentedResidualZValue : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField →
+  (U : SquareIce.CellGrid.Rect) →
+    (ν : ℝ) →
+      0 < ν →
+        SquareIce.FiniteCell.Datum2 →
+          SquareIce.InfiniteVolume.Axis →
+            SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+              SquareIce.InfiniteVolume.Lattice → ℝ
+augmentedResidualCurrentSq : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ
+augmentedResidualZValue_eq_physical : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i : SquareIce.InfiniteVolume.Axis)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  augmentedResidualZValue G U ν hν P i a x =
+    ν⁻¹ *
+      (ν * SquareIce.InfiniteVolume.StationaryCellTrial.tiledGradientData U ν hν P (G.toFun a.1) i a.2 x +
+          SquareIce.InfiniteVolume.StationaryCellTrial.fullStreamData (G.toFun a.1)
+            (fun j y => SquareIce.InfiniteVolume.StationaryCellTrial.tiledGradientData U ν hν P (G.toFun a.1) j a.2 y) i
+            x -
+        SquareIce.InfiniteVolume.StationaryCellTrial.tiledFluxData U ν hν P i (G.toFun a.1) a.2 x)
+augmentedResidualZValue_eq_glued : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i : SquareIce.InfiniteVolume.Axis)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  augmentedResidualZValue G U ν hν P i a x =
+    SquareIce.InfiniteVolume.StationaryCellTrial.gluedCellData U
+      (fun θ y =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.cellGradientData U ν hν P (G.toFun a.1) θ y -
+          SquareIce.InfiniteVolume.StationaryCellTrial.cellResidualData U ν hν P (G.toFun a.1) θ y)
+      i a.2 x
+localPotential_constantStream_zero : ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (c : ℝ)
+  (P : SquareIce.FiniteCell.Datum2),
+  SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (fun x => c) P = 0
+augmentedTiledPotentialValue_constant_zero : ∀ (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (c : ℝ)
+  (P : SquareIce.FiniteCell.Datum2)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialValue
+      (constantAugmentedField c) U ν hν P a x =
+    0
+integral_augmentedTiledPotential_constant_zero : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (c : ℝ) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialValue
+          (constantAugmentedField c) U ν hν P a 0 ^
+        2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+        (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+    0
+integral_dirichletGradient_constant_zero : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (c : ℝ) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      ‖U.dirichletGradient
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                (constantAugmentedField c) U a 0)
+              P)‖ ^
+        2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+        (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) =
+    0
+augmentedResidualZValue_unit_constant : ∀ (U : SquareIce.CellGrid.Rect) (c : ℝ) (p : EuclideanSpace ℝ (Fin 2))
+  (i : SquareIce.InfiniteVolume.Axis)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  augmentedResidualZValue (constantAugmentedField c) U 1 ⋯ (SquareIce.FiniteCell.pair p p) i a x =
+    SquareIce.CellGrid.Rect.gaugeMap c p.ofLp i
+augmentedResidualCurrentSq_unit_constant : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (U : SquareIce.CellGrid.Rect) (c : ℝ) (p : EuclideanSpace ℝ (Fin 2)),
+  augmentedResidualCurrentSq D (constantAugmentedField c) U 1 ⋯ (SquareIce.FiniteCell.pair p p) = 4 * c ^ 2 * ‖p‖ ^ 2
+augmentedResidualCurrentSq_unit_constant_of_unit : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (U : SquareIce.CellGrid.Rect) (c : ℝ) (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    augmentedResidualCurrentSq D (constantAugmentedField c) U 1 ⋯ (SquareIce.FiniteCell.pair p p) = 4 * c ^ 2
+constantStream_commonScale_zero_directBudget_and_positive_current : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    have U := SquareIce.CelisoReflection.GridTranspose.squareRect 1 ⋯;
+    have G := constantAugmentedField 1;
+    have P := SquareIce.FiniteCell.pair p p;
+    have directBudget :=
+      4 * 1 *
+          ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialValue
+                G U 1 ⋯ P a 0 ^
+              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) +
+        (8 *
+            ((4 * √2 * 0 *
+                  ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialL4
+                      G U 1 ⋯ P 0‖) ^
+                2 /
+              1) +
+          8 * ((2 * 1)⁻¹ * 0 ^ 2));
+    have directUpper :=
+      (4 * 0 + 4 * SquareIce.CellGrid.Rect.correctorGradientConstant 1 G.bound * 0 + 0) * (1 * 0 + 1⁻¹);
+    directBudget = 0 ∧
+      directUpper = 0 ∧
+        8 * 1 * augmentedResidualCurrentSq D G U 1 ⋯ P = 32 ∧
+          ¬directBudget + 8 * 1 * augmentedResidualCurrentSq D G U 1 ⋯ P ≤ directUpper
+clientOffsetProbability : ∀ (U : SquareIce.CellGrid.Rect),
+  MeasureTheory.IsProbabilityMeasure (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+clientFiniteOrbitJointProbability : ∀ (U : SquareIce.CellGrid.Rect),
+  MeasureTheory.IsProbabilityMeasure
+    ((SquareIce.InfiniteVolume.PhaseAugmented.law SquareIce.FiniteOrbitExample.model).prod
+      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+finiteOrbit_unitX_directTheorem_zero_endpoint_and_current_32 : have p := !₂[1, 0];
+have U := SquareIce.CelisoReflection.GridTranspose.squareRect 1 ⋯;
+have G := constantAugmentedField 1;
+have P := SquareIce.FiniteCell.pair p p;
+4 * 1 *
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialValue
+              G U 1 ⋯ P a 0 ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law SquareIce.FiniteOrbitExample.model).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) +
+      (8 *
+          ((4 * √2 * 0 *
+                ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.augmentedTiledPotentialL4
+                    G U 1 ⋯ P 0‖) ^
+              2 /
+            1) +
+        8 * ((2 * 1)⁻¹ * 0 ^ 2)) ≤
+    0 ∧
+  8 * 1 * augmentedResidualCurrentSq SquareIce.FiniteOrbitExample.model G U 1 ⋯ P = 32
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.residualObstructionNeZeroM' depends on axioms: [propext]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.residualObstructionNeZeroN' depends on axioms: [propext]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.residualObstructionOffsetProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.residualObstructionJointProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedCellFaceData_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualZValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualCurrentSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualZValue_eq_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualZValue_eq_glued' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.localPotential_constantStream_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedTiledPotentialValue_constant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.integral_augmentedTiledPotential_constant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.integral_dirichletGradient_constant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualZValue_unit_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualCurrentSq_unit_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.augmentedResidualCurrentSq_unit_constant_of_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantStream_commonScale_zero_directBudget_and_positive_current' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.Client.clientOffsetProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.Client.clientFiniteOrbitJointProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.Client.finiteOrbit_unitX_directTheorem_zero_endpoint_and_current_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,17 @@
+SquareIce.isHeight_iff_adjacent (h : ℤ × ℤ → ℤ) : IsHeight h ↔ ∀ (v w : ℤ × ℤ), ColoringAdjacent v w → |h v - h w| = 1
+SquareIce.isProperColoring_iff_adjacent (c : ℤ × ℤ → ZMod 3) :
+  IsProperColoring c ↔ ∀ (v w : ℤ × ℤ), ColoringAdjacent v w → c v ≠ c w
+SquareIce.height_isProperColoring (h : ℤ × ℤ → ℤ) (hh : IsHeight h) : IsProperColoring fun v => ↑(h v)
+SquareIce.existsUnique_height_of_properColoring (c : ℤ × ℤ → ZMod 3) (hc : IsProperColoring c) (h₀ : ℤ)
+  (hanchor : ↑h₀ = c (0, 0)) : ∃! h, IsHeight h ∧ h (0, 0) = h₀ ∧ ∀ (v : ℤ × ℤ), ↑(h v) = c v
+SquareIce.existsUnique_zero_height_of_properColoring (c : ℤ × ℤ → ZMod 3) (hc : IsProperColoring c)
+  (hc₀ : c (0, 0) = 0) : ∃! h, IsHeight h ∧ h (0, 0) = 0 ∧ ∀ (v : ℤ × ℤ), ↑(h v) = c v
+'SquareIce.colorIncrement_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.lift_east_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.lift_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.lift_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.height_isProperColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.height_ext_of_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.existsUnique_height_of_properColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.existsUnique_zero_height_of_properColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.lift_standardColor' depends on axioms: [propext, Classical.choice, Quot.sound]

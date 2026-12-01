@@ -1,0 +1,422 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (E :
+      SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        D.π) →
+    SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+      18 < E.beta →
+        (N : ℕ) →
+          (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField) →
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  0 ≤
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+      hradius hβ N F C
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_eq_native : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+      hradius hβ N F C =
+    ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4 D E hradius
+            N (-SquareIce.InfiniteVolume.step 1)‖ +
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4 D E
+            hradius N (-SquareIce.InfiniteVolume.step 0)‖ +
+      ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4 D E
+          hradius N (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1))‖
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_le_three_two_nativeShiftedTailBound4 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+      hradius hβ N F C ≤
+    3 * (2 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.commonScale_phaseCelmass2N4_sq_le_native_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N)
+  {ν r s : ℝ},
+  0 < ν →
+    0 ≤ r * s →
+      256 / ν *
+          (r * s *
+              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                D E hradius hβ N F C) ^
+            2 ≤
+        256 / ν *
+          (r * s *
+              (3 *
+                (2 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N))) ^
+            2
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_native_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N)
+  {ν r s B4 T : ℝ},
+  0 < ν →
+    0 ≤ r * s →
+      256 / ν *
+            (r * s *
+                (3 *
+                  (2 *
+                    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N))) ^
+              2 ≤
+          B4 * T →
+        256 / ν *
+            (r * s *
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                  D E hradius hβ N F C) ^
+              2 ≤
+          B4 * T
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant : ℝ →
+  ℝ → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_eq_four_scalar : ∀
+  (ν β : ℝ),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+      ν β =
+    4 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.nativeFourthBudgetConstant ν β
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_pos : ∀
+  {ν β : ℝ},
+  0 < ν →
+    18 < β →
+      0 <
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+          ν β
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_nonneg : ∀
+  {ν β : ℝ},
+  0 < ν →
+    18 < β →
+      0 ≤
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+          ν β
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_amplitude_sq_le_of_dyadic_scale : ∀
+  {ν r s d R K B4 : ℝ},
+  0 < ν →
+    0 < r →
+      1 ≤ s →
+        0 ≤ d →
+          0 < R →
+            0 ≤ K →
+              r * s ^ 2 ≤ R → 9216 / ν * K ^ 2 ≤ B4 → 256 / ν * (r * s * (3 * (2 * (K / R)))) ^ 2 ≤ B4 * (s * d + s⁻¹)
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_hbudget_of_rate_scale : ∀
+  {β ν r s d B4 : ℝ},
+  18 < β →
+    0 < ν →
+      ∀ (N : ℕ),
+        0 < r →
+          1 ≤ s →
+            0 ≤ d →
+              r * s ^ 2 ≤
+                  (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthRate
+                        β)⁻¹ ^
+                    N →
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                      ν β ≤
+                    B4 →
+                  256 / ν *
+                      (r * s *
+                          (3 *
+                            (2 *
+                              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 β
+                                N))) ^
+                        2 ≤
+                    B4 * (s * d + s⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_rate_scale : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N)
+  {ν r s d B4 : ℝ},
+  0 < ν →
+    0 < r →
+      1 ≤ s →
+        0 ≤ d →
+          r * s ^ 2 ≤
+              (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthRate
+                    E.beta)⁻¹ ^
+                N →
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                  ν E.beta ≤
+                B4 →
+              256 / ν *
+                  (r * s *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                        D E hradius hβ N F C) ^
+                    2 ≤
+                B4 * (s * d + s⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_leastNativeCommonDyadicCutoff : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+        s)),
+  0 < ν →
+    0 < r →
+      1 ≤ s →
+        0 ≤ d →
+          256 / ν *
+              (r * s *
+                  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                    D E hradius hβ
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff
+                      hβ r s)
+                    F C) ^
+                2 ≤
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                ν E.beta *
+              (s * d + s⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN2_hN4_of_leastNativeCommonDyadicCutoff : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r s))
+  (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    0 < ν →
+      0 < r →
+        1 ≤ s →
+          0 ≤ d →
+            4 *
+                  (r * s *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi
+                        D E hradius ⋯
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff
+                          hβ r s)
+                        F C (SquareIce.FiniteCell.pair p (s • p))) ^
+                    2 ≤
+                160 *
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                      E.beta *
+                  (s * d + s⁻¹) ∧
+              256 / ν *
+                  (r * s *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                        D E hradius hβ
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff
+                          hβ r s)
+                        F C) ^
+                    2 ≤
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                    ν E.beta *
+                  (s * d + s⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_twentySix : ∀
+  (ν : ℝ),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+      ν 26 =
+    9216 / ν *
+      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementFourthFactor 26 ^
+        2
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_hbudget_twentySix_zero : ∀
+  {ν : ℝ},
+  0 < ν →
+    256 / ν *
+        (1 * 1 *
+            (3 * (2 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 26 0))) ^
+          2 =
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+          ν 26 *
+        (1 * 0 + 1⁻¹)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_eq_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4_le_three_two_nativeShiftedTailBound4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.commonScale_phaseCelmass2N4_sq_le_native_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_native_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_eq_four_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_amplitude_sq_le_of_dyadic_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_hbudget_of_rate_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_rate_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN4_of_leastNativeCommonDyadicCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2_hN2_hN4_of_leastNativeCommonDyadicCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant_twentySix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseFourth_hbudget_twentySix_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.balancedPlane_phaseCelmass2N4_eq_native_and_le : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) (N : ℕ),
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 P.model E
+        hradius hβ N (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary P E
+          hradius N) =
+      ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4 P.model E
+              hradius N (-SquareIce.InfiniteVolume.step 1)‖ +
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4
+              P.model E hradius N (-SquareIce.InfiniteVolume.step 0)‖ +
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.nativePhaseComplexTail4 P.model
+            E hradius N (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1))‖ ∧
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 P.model
+        E hradius hβ N (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary P E
+          hradius N) ≤
+      3 * (2 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 E.beta N)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.balancedPlane_phaseCelmass2_hN2_hN4 : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    0 < ν →
+      0 < r →
+        1 ≤ s →
+          0 ≤ d →
+            have N :=
+              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff
+                hβ r s;
+            let F := SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N;
+            have C :=
+              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N;
+            4 *
+                  (r * s *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi
+                        P.model E hradius ⋯ N F C (SquareIce.FiniteCell.pair p (s • p))) ^
+                    2 ≤
+                160 *
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                      E.beta *
+                  (s * d + s⁻¹) ∧
+              256 / ν *
+                  (r * s *
+                      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                        P.model E hradius hβ N F C) ^
+                    2 ≤
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                    ν E.beta *
+                  (s * d + s⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_value : 256 /
+      1 *
+    (2 * 2 * (3 * (2 * (4 / 16)))) ^ 2 =
+  9216
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_sq_le : 256 /
+      1 *
+    (2 * 2 * (3 * (2 * (4 / 16)))) ^ 2 ≤
+  147456 * (2 * 0 + 2⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_zero_value : 256 /
+      1 *
+    (2 * 2 * (3 * (2 * (0 / 16)))) ^ 2 =
+  0
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_zero_budget : 256 /
+      1 *
+    (2 * 2 * (3 * (2 * (0 / 16)))) ^ 2 ≤
+  0 * (2 * 0 + 2⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_hbudget_twentySix_four : 256 /
+      1 *
+    (2 * 2 * (3 * (2 * SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 26 4))) ^
+      2 ≤
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+      1 26 *
+    (2 * 0 + 2⁻¹)
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.phaseNativeFourthBudgetConstant_one_twentySix_ne_zero : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+    1 26 ≠
+  0
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.actual_native_increment_and_nonzero_phase_budget : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.complexifyLp4
+      (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.normalizedIncrementLp4
+        SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed) ≠
+    0 ∧
+  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+      1 26 ≠
+    0
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.balancedPlane_phaseCelmass2N4_eq_native_and_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.balancedPlane_phaseCelmass2_hN2_hN4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_zero_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_amplitude_zero_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.numeric_phaseFourth_hbudget_twentySix_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.phaseNativeFourthBudgetConstant_one_twentySix_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.Client.actual_native_increment_and_nonzero_phase_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

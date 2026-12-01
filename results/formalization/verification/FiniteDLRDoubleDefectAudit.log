@@ -1,0 +1,498 @@
+SquareIce.TorusLimit.FiniteDoubleDefect.DefectSpinData : SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData → Prop
+'SquareIce.TorusLimit.FiniteDoubleDefect.DefectSpinData' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.EnvironmentFibre : SquareIce.TorusLimit.ZeroWindingEnvironment 4 → Prop
+'SquareIce.TorusLimit.FiniteDoubleDefect.EnvironmentFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.Fibre : Type
+'SquareIce.TorusLimit.FiniteDoubleDefect.Fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.FibreData : SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData → Prop
+'SquareIce.TorusLimit.FiniteDoubleDefect.FibreData' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.FixedZeroData : SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData → Prop
+'SquareIce.TorusLimit.FiniteDoubleDefect.FixedZeroData' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.HeightFibre : SquareIce.TorusLimit.TorusHeight 4 → Prop
+'SquareIce.TorusLimit.FiniteDoubleDefect.HeightFibre' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.actualComponentSigns_fibreLift : ∀
+  (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre) (i : Bool),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns ⋯
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+        (SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex i)) =
+    SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns (↑ω) i
+'SquareIce.TorusLimit.FiniteDoubleDefect.actualComponentSigns_fibreLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw : MeasureTheory.Measure
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 4)
+'SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw_isProbability : MeasureTheory.IsProbabilityMeasure
+  SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditional_sign_probability : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw.real
+      {ω | SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ω = s} =
+    1 / 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditional_sign_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight : SquareIce.TorusLimit.TorusHeight 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.baseSigns : Bool → Bool
+'SquareIce.TorusLimit.FiniteDoubleDefect.baseSigns' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.card_fibre : Fintype.card SquareIce.TorusLimit.FiniteDoubleDefect.Fibre = 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.card_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.card_fibreSignData_signFiber : ∀ (s : Bool → Bool),
+  Fintype.card { ω // SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ↑ω = s } = 1
+'SquareIce.TorusLimit.FiniteDoubleDefect.card_fibreSignData_signFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_base_seedA : SquareIce.complementComponent
+    (↑↑SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight) SquareIce.TorusLimit.FiniteDoubleDefect.seedA =
+  ↑SquareIce.TorusLimit.FiniteDoubleDefect.componentA
+'SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_base_seedA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_base_seedB : SquareIce.complementComponent
+    (↑↑SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight) SquareIce.TorusLimit.FiniteDoubleDefect.seedB =
+  ↑SquareIce.TorusLimit.FiniteDoubleDefect.componentB
+'SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_base_seedB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_state_seedA : ∀ (s : Bool → Bool),
+  SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedA =
+    ↑SquareIce.TorusLimit.FiniteDoubleDefect.componentA
+'SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_state_seedA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_state_seedB : ∀ (s : Bool → Bool),
+  SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedB =
+    ↑SquareIce.TorusLimit.FiniteDoubleDefect.componentB
+'SquareIce.TorusLimit.FiniteDoubleDefect.complementComponent_state_seedB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.componentA : Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteDoubleDefect.componentA' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.componentB : Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteDoubleDefect.componentB' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.components_separated_state : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.seedB ∉
+      SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedA ∧
+    SquareIce.TorusLimit.FiniteDoubleDefect.seedA ∉
+      SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedB
+'SquareIce.TorusLimit.FiniteDoubleDefect.components_separated_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.defectSpinDataDecidable : (d :
+    SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData) →
+  Decidable (SquareIce.TorusLimit.FiniteDoubleDefect.DefectSpinData d)
+'SquareIce.TorusLimit.FiniteDoubleDefect.defectSpinDataDecidable' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex : Bool →
+  ↥SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds : Finset SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleSeeds : Bool → SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleSeeds' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleSelectedSignObservable : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable
+  SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds 9
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleSelectedSignObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable : (Bool → Bool) → ℝ
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable_values : (SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable
+      fun x => false) =
+    3 ∧
+  (SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable fun b => !b) = 1 ∧
+    (SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable fun b => b) = 7 ∧
+      (SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable fun x => true) = 9
+'SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.double_native_integral_eq_five : MeasureTheory.Integrable
+    (fun ω =>
+      SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable fun i =>
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns ⋯
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+            (SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex i)))
+    SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw ∧
+  MeasureTheory.Integrable (fun x => 5) SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw ∧
+    ∫ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+        SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable fun i =>
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns ⋯
+            (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+              (SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex
+                i)) ∂SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw =
+      5
+'SquareIce.TorusLimit.FiniteDoubleDefect.double_native_integral_eq_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.double_native_sign_probability : ∀ (σ : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw.real
+      {ω |
+        (fun i =>
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns ⋯
+              (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+                (SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex i))) =
+          σ} =
+    1 / 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.double_native_sign_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteDoubleDefect.environmentFibre_cases : ∀ {ω : SquareIce.TorusLimit.ZeroWindingEnvironment 4},
+  SquareIce.TorusLimit.FiniteDoubleDefect.EnvironmentFibre ω →
+    ∃ a b, ω = SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns a b)
+'SquareIce.TorusLimit.FiniteDoubleDefect.environmentFibre_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.environmentFibre_stateEnv : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.EnvironmentFibre (SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.environmentFibre_stateEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteDoubleDefect.evenFace_iff_of_vertexMod_eq : ∀ {u : SquareIce.InfiniteVolume.Lattice}
+  {v : SquareIce.Environment.Torus.Vertex 4},
+  SquareIce.TorusLimit.vertexMod 4 u = v → (SquareIce.EvenFace u ↔ Even (↑v.1.val + ↑v.2.val))
+'SquareIce.TorusLimit.FiniteDoubleDefect.evenFace_iff_of_vertexMod_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.evenSpin_stateHeight : ∀ (s : Bool → Bool)
+  {u : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.EvenFace u →
+    SquareIce.evenSpin (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s)) u =
+      SquareIce.evenSpin (↑↑SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight) u
+'SquareIce.TorusLimit.FiniteDoubleDefect.evenSpin_stateHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.expect_doubleTestObservable : (Finset.univ.expect fun ε =>
+    SquareIce.TorusLimit.FiniteDoubleDefect.doubleTestObservable ε) =
+  5
+'SquareIce.TorusLimit.FiniteDoubleDefect.expect_doubleTestObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreDataDecidable : (d :
+    SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData) →
+  Decidable (SquareIce.TorusLimit.FiniteDoubleDefect.FibreData d)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreDataDecidable' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreData_cases_of_mem_allData : ∀
+  d ∈ SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.allData,
+  SquareIce.TorusLimit.FiniteDoubleDefect.FibreData d →
+    ∃ a b, d = SquareIce.TorusLimit.FiniteDoubleDefect.stateData (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns a b)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreData_cases_of_mem_allData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreData_stateData : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.FibreData (SquareIce.TorusLimit.FiniteDoubleDefect.stateData s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreData_stateData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv : (Bool → Bool) ≃ SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreFintype : Fintype SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip : Bool → Equiv.Perm SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip_apply_state : ∀ (i : Bool) (s : Bool → Bool),
+  (SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i) (SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv s) =
+    SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv (SquareIce.TorusLimit.FiniteDoubleDefect.signFlip i s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip_apply_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip_preserves_components_state : ∀ (i : Bool) (s : Bool → Bool),
+  SquareIce.complementComponent
+        (↑↑(SquareIce.TorusLimit.zeroWindingHeight
+              ↑((SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i)
+                  (SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv s))))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedA =
+      SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedA ∧
+    SquareIce.complementComponent
+        (↑↑(SquareIce.TorusLimit.zeroWindingHeight
+              ↑((SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i)
+                  (SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv s))))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedB =
+      SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedB
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip_preserves_components_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw : MeasureTheory.Measure SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw_isProbability : MeasureTheory.IsProbabilityMeasure
+  SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw_sign_probability : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw.real
+      {ω | SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ↑ω = s} =
+    1 / 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw_sign_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre →
+  SquareIce.Environment
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift_eq_stateLift : ∀ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+  SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift ω =
+    SquareIce.TorusLimit.FiniteDoubleDefect.stateLift (SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ↑ω)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift_eq_stateLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreMeasurableSingletonClass : MeasurableSingletonClass
+  SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreMeasurableSpace : MeasurableSpace
+  SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreNonempty : Nonempty SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fibreSignData : SquareIce.FiniteSignAction.Data Bool
+  SquareIce.TorusLimit.FiniteDoubleDefect.Fibre
+'SquareIce.TorusLimit.FiniteDoubleDefect.fibreSignData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.finite_component_state_A : ∀ (s : Bool → Bool),
+  (SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedA).Finite
+'SquareIce.TorusLimit.FiniteDoubleDefect.finite_component_state_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.finite_component_state_B : ∀ (s : Bool → Bool),
+  (SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedB).Finite
+'SquareIce.TorusLimit.FiniteDoubleDefect.finite_component_state_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.fixedZeroDataDecidable : (d :
+    SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData) →
+  Decidable (SquareIce.TorusLimit.FiniteDoubleDefect.FixedZeroData d)
+'SquareIce.TorusLimit.FiniteDoubleDefect.fixedZeroDataDecidable' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.goodSeeds_fibreLift : ∀ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+    SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds (SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift ω)
+'SquareIce.TorusLimit.FiniteDoubleDefect.goodSeeds_fibreLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.goodSeeds_stateLift : ∀ (s : Bool → Bool),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+    SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedSeeds (SquareIce.TorusLimit.FiniteDoubleDefect.stateLift s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.goodSeeds_stateLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FiniteDoubleDefect.heightFibre_cases : ∀ {h : SquareIce.TorusLimit.TorusHeight 4},
+  SquareIce.TorusLimit.FiniteDoubleDefect.HeightFibre h →
+    h =
+        SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight
+          (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns false false) ∨
+      h =
+          SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight
+            (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns false true) ∨
+        h =
+            SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight
+              (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns true false) ∨
+          h =
+            SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight
+              (SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns true true)
+'SquareIce.TorusLimit.FiniteDoubleDefect.heightFibre_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.heightFibre_stateHeight : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.HeightFibre (SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.heightFibre_stateHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteDoubleDefect.height_eq_stateHeight_of_dataOf_eq : ∀ {h : SquareIce.TorusLimit.TorusHeight 4}
+  {s : Bool → Bool},
+  SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.dataOf h =
+      SquareIce.TorusLimit.FiniteDoubleDefect.stateData s →
+    h = SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s
+'SquareIce.TorusLimit.FiniteDoubleDefect.height_eq_stateHeight_of_dataOf_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.integrable_signObservable : ∀
+  (F : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre → (Bool → Bool) → ℝ),
+  MeasureTheory.Integrable (fun ω => F ω (SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ↑ω))
+      SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw ∧
+    MeasureTheory.Integrable (fun ω => Finset.univ.expect fun ε => F ω ε)
+      SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.integrable_signObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.integral_signObservable_of_flip_coherent : ∀
+  (F : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre → (Bool → Bool) → ℝ),
+  (∀ (i : Bool) (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre) (ε : Bool → Bool),
+      F ((SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i) ω) ε = F ω ε) →
+    ∫ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+        F ω
+          (SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns ↑ω) ∂SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw =
+      ∫ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+        Finset.univ.expect fun ε => F ω ε ∂SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.integral_signObservable_of_flip_coherent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.map_fibreFlip : ∀ (i : Bool),
+  MeasureTheory.Measure.map (⇑(SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i))
+      SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw =
+    SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.map_fibreFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.map_fibreVal : MeasureTheory.Measure.map Subtype.val
+    SquareIce.TorusLimit.FiniteDoubleDefect.fibreLaw =
+  SquareIce.TorusLimit.FiniteDoubleDefect.ambientConditionalLaw
+'SquareIce.TorusLimit.FiniteDoubleDefect.map_fibreVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns : Bool → Bool → Bool → Bool
+'SquareIce.TorusLimit.FiniteDoubleDefect.mkSigns' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.ncard_component_state_A : ∀ (s : Bool → Bool),
+  (SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedA).ncard =
+    4
+'SquareIce.TorusLimit.FiniteDoubleDefect.ncard_component_state_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.ncard_component_state_B : ∀ (s : Bool → Bool),
+  (SquareIce.complementComponent (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+        SquareIce.TorusLimit.FiniteDoubleDefect.seedB).ncard =
+    4
+'SquareIce.TorusLimit.FiniteDoubleDefect.ncard_component_state_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.normalizedHeight_fibreLift : ∀
+  (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+  SquareIce.normalizedHeight (SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift ω) =
+    ↑↑(SquareIce.TorusLimit.zeroWindingHeight ↑ω)
+'SquareIce.TorusLimit.FiniteDoubleDefect.normalizedHeight_fibreLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.normalizedHeight_stateLift : ∀ (s : Bool → Bool),
+  SquareIce.normalizedHeight (SquareIce.TorusLimit.FiniteDoubleDefect.stateLift s) =
+    ↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.normalizedHeight_stateLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_doubleSeeds : ∀ (i : Bool),
+  SquareIce.OddFace (SquareIce.TorusLimit.FiniteDoubleDefect.doubleSeeds i)
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_doubleSeeds' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_seedA : SquareIce.OddFace SquareIce.TorusLimit.FiniteDoubleDefect.seedA
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_seedA' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_seedB : SquareIce.OddFace SquareIce.TorusLimit.FiniteDoubleDefect.seedB
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddFace_seedB' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddOpenStep_state_iff : ∀ (s : Bool → Bool)
+  {v w : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddOpenStep (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s)) v w ↔
+    SquareIce.OddOpenStep (↑↑SquareIce.TorusLimit.FiniteDoubleDefect.baseHeight) v w
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddOpenStep_state_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddSpin_stateHeight_seedA : ∀ (s : Bool → Bool),
+  SquareIce.oddSpin (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedA =
+    if s true = true then 1 else -1
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddSpin_stateHeight_seedA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.oddSpin_stateHeight_seedB : ∀ (s : Bool → Bool),
+  SquareIce.oddSpin (↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s))
+      SquareIce.TorusLimit.FiniteDoubleDefect.seedB =
+    if s false = true then 1 else -1
+'SquareIce.TorusLimit.FiniteDoubleDefect.oddSpin_stateHeight_seedB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns : SquareIce.TorusLimit.ZeroWindingEnvironment 4 → Bool → Bool
+'SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns_fibreFlip : ∀ (i j : Bool)
+  (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+  SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns (↑((SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i) ω)) j =
+    if i = j then !SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns (↑ω) j
+    else SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns (↑ω) j
+'SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns_fibreFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns_stateEnv : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns (SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv s) = s
+'SquareIce.TorusLimit.FiniteDoubleDefect.physicalSigns_stateEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.seedA : SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteDoubleDefect.seedA' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.seedA_mem_componentA : SquareIce.TorusLimit.FiniteDoubleDefect.seedA ∈
+  SquareIce.TorusLimit.FiniteDoubleDefect.componentA
+'SquareIce.TorusLimit.FiniteDoubleDefect.seedA_mem_componentA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.seedB : SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteDoubleDefect.seedB' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.seedB_mem_componentB : SquareIce.TorusLimit.FiniteDoubleDefect.seedB ∈
+  SquareIce.TorusLimit.FiniteDoubleDefect.componentB
+'SquareIce.TorusLimit.FiniteDoubleDefect.seedB_mem_componentB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.selectedFieldCoherent_doubleMarkedSignPullback : ∀ (G : (Bool → Bool) → ℝ),
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent fun {ω} h ε =>
+    G fun i =>
+      ε
+        (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex h
+          (SquareIce.TorusLimit.FiniteDoubleDefect.doubleMarkedIndex i))
+'SquareIce.TorusLimit.FiniteDoubleDefect.selectedFieldCoherent_doubleMarkedSignPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.selectedField_fibreLift : ∀ (ω : SquareIce.TorusLimit.FiniteDoubleDefect.Fibre),
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField (SquareIce.TorusLimit.FiniteDoubleDefect.fibreLift ω) =
+    SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+      (SquareIce.TorusLimit.FiniteDoubleDefect.stateLift SquareIce.TorusLimit.FiniteDoubleDefect.baseSigns)
+'SquareIce.TorusLimit.FiniteDoubleDefect.selectedField_fibreLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.selectedField_stateLift : ∀ (s : Bool → Bool),
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField (SquareIce.TorusLimit.FiniteDoubleDefect.stateLift s) =
+    SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+      (SquareIce.TorusLimit.FiniteDoubleDefect.stateLift SquareIce.TorusLimit.FiniteDoubleDefect.baseSigns)
+'SquareIce.TorusLimit.FiniteDoubleDefect.selectedField_stateLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.signFlip : Bool → (Bool → Bool) → Bool → Bool
+'SquareIce.TorusLimit.FiniteDoubleDefect.signFlip' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.signFlipEquiv : Bool → Equiv.Perm (Bool → Bool)
+'SquareIce.TorusLimit.FiniteDoubleDefect.signFlipEquiv' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.signFlip_involutive : ∀ (i : Bool) (s : Bool → Bool),
+  SquareIce.TorusLimit.FiniteDoubleDefect.signFlip i (SquareIce.TorusLimit.FiniteDoubleDefect.signFlip i s) = s
+'SquareIce.TorusLimit.FiniteDoubleDefect.signFlip_involutive' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.stateData : (Bool → Bool) →
+  SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateData' does not depend on any axioms
+SquareIce.TorusLimit.FiniteDoubleDefect.stateData_valid : ∀ (s : Bool → Bool),
+  (SquareIce.TorusLimit.FiniteDoubleDefect.stateData s).Valid
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateData_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv : (Bool → Bool) → SquareIce.TorusLimit.ZeroWindingEnvironment 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight : (Bool → Bool) → SquareIce.TorusLimit.TorusHeight 4
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight_apply : ∀ (s : Bool → Bool) (z : SquareIce.InfiniteVolume.Lattice),
+  ↑↑(SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s) z =
+    (SquareIce.TorusLimit.FiniteDoubleDefect.stateData s).value (SquareIce.TorusLimit.vertexMod 4 z)
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.stateLift : (Bool → Bool) → SquareIce.Environment
+'SquareIce.TorusLimit.FiniteDoubleDefect.stateLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingFourNonempty : Nonempty
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 4)
+'SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingFourNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingHeight_fibreFlip_state : ∀ (i : Bool) (s : Bool → Bool),
+  SquareIce.TorusLimit.zeroWindingHeight
+      ↑((SquareIce.TorusLimit.FiniteDoubleDefect.fibreFlip i) (SquareIce.TorusLimit.FiniteDoubleDefect.fibreEquiv s)) =
+    SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight (SquareIce.TorusLimit.FiniteDoubleDefect.signFlip i s)
+'SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingHeight_fibreFlip_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingHeight_stateEnv : ∀ (s : Bool → Bool),
+  SquareIce.TorusLimit.zeroWindingHeight (SquareIce.TorusLimit.FiniteDoubleDefect.stateEnv s) =
+    SquareIce.TorusLimit.FiniteDoubleDefect.stateHeight s
+'SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingHeight_stateEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingMeasure_fibre_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingMeasure 4).real {ω | SquareIce.TorusLimit.FiniteDoubleDefect.EnvironmentFibre ω}
+'SquareIce.TorusLimit.FiniteDoubleDefect.zeroWindingMeasure_fibre_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,270 @@
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoTorusArrowEquiv : SquareIce.TorusLimit.RectIceEnvironment 2 2 ≃
+  { ω // ω.IceRule }
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZeroData : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig
+    2 2 →
+  Prop
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOneData : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig
+    2 2 →
+  Prop
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero : SquareIce.TorusLimit.RectIceEnvironment 2 2 → Prop
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne : SquareIce.TorusLimit.RectIceEnvironment 2 2 → Prop
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceZeroData : (ω :
+    SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig 2 2) →
+  Decidable (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZeroData ω)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceOneData : (ω :
+    SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig 2 2) →
+  Decidable (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOneData ω)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceZero : (ω :
+    SquareIce.TorusLimit.RectIceEnvironment 2 2) →
+  Decidable (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceOne : (ω :
+    SquareIce.TorusLimit.RectIceEnvironment 2 2) →
+  Decidable (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableRectBalancedTwo : (ω :
+    SquareIce.TorusLimit.RectIceEnvironment 2 2) →
+  Decidable (SquareIce.TorusLimit.RectBalanced ω)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.card_twoSliceZero : Fintype.card
+    { ω // SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω } =
+  6
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.card_twoSliceOne : Fintype.card
+    { ω // SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω } =
+  4
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.balanced_of_twoSliceZero : ∀
+  (ω : SquareIce.TorusLimit.RectIceEnvironment 2 2),
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω → SquareIce.TorusLimit.RectBalanced ω
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.balanced_of_twoSliceOne : ∀
+  (ω : SquareIce.TorusLimit.RectIceEnvironment 2 2),
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω → SquareIce.TorusLimit.RectBalanced ω
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_or_twoSliceOne_of_balanced : ∀
+  (ω : SquareIce.TorusLimit.RectIceEnvironment 2 2),
+  SquareIce.TorusLimit.RectBalanced ω →
+    SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω ∨
+      SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.not_twoSliceOne_of_twoSliceZero : ∀
+  (ω : SquareIce.TorusLimit.RectIceEnvironment 2 2),
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω →
+    ¬SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices : ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment 2 2)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_zero : SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices
+    0 =
+  {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_one : SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices
+    1 =
+  {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_subset_balanced : ∀ (n : ℕ),
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sliceUnion_sharpTwoSlices_two : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+    SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices 2 =
+  {ω | SquareIce.TorusLimit.RectBalanced ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sliceUnion_sharpTwoSlices_one : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+    SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices 1 =
+  {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.rectUniformMeasure_real_apply_card_two : ∀
+  (s : Set (SquareIce.TorusLimit.RectIceEnvironment 2 2)) [inst : Fintype ↑s],
+  (SquareIce.TorusLimit.rectUniformMeasure 2 2).real s =
+    ↑(Fintype.card ↑s) / ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 2))
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_real_probability : (SquareIce.TorusLimit.rectUniformMeasure
+        2 2).real
+    {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω} =
+  1 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne_real_probability : (SquareIce.TorusLimit.rectUniformMeasure
+        2 2).real
+    {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω} =
+  2 / 9
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_complement_real_probability : (SquareIce.TorusLimit.rectUniformMeasure
+        2 2).real
+    {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}ᶜ =
+  2 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne_subset_zero_complement : {ω |
+    SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω} ⊆
+  {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}ᶜ
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.zeroComplement_inter_twoSliceOne : {ω |
+        SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}ᶜ ∩
+    {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω} =
+  {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω}
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_conditional_probability : ∀ k < 2,
+  (SquareIce.TorusLimit.rectUniformMeasure 2
+            2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices k)ᶜ].real
+      (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices k) =
+    1 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_cond_floor : ∀ k < 2,
+  1 / 3 ≤
+    (SquareIce.TorusLimit.rectUniformMeasure 2
+            2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+              SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices k)ᶜ].real
+      (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices k)
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoTorus_common_twoSlice_floor_le_one_third : ∀
+  (S : ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment 2 2)) {ε : ℝ},
+  ε ≤ 1 →
+    (∀ (n : ℕ), S n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+      (∀ k < 2,
+          ε ≤
+            (SquareIce.TorusLimit.rectUniformMeasure 2
+                    2)[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion S k)ᶜ].real
+              (S k)) →
+        ε ≤ 1 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.uniform_native_slice_floor_le_one_third : ∀
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  ε ≤ 1 →
+    (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+      (∀ (m l j : ℕ),
+          j < m + 1 →
+            ε ≤
+              (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                      (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                (S m l j)) →
+        ε ≤ 1 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_product_bound_eq_actual : 1 - (1 - 1 / 3) ^ 2 =
+  SquareIce.TorusLimit.rectBalancedProbability 2 2
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_product_bound_application : 5 / 9 ≤
+  SquareIce.TorusLimit.rectBalancedProbability 2 2
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_mem_second_slice : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample ∈
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices 1
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.reversed_checkerboard_mem_first_slice : SquareIce.TorusLimit.rectReverse
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample ∈
+  SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices 0
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.second_slice_nonempty : (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices
+    1).Nonempty
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.first_slice_nonempty : (SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices
+    0).Nonempty
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_clients_distinct : SquareIce.TorusLimit.rectReverse
+    SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample ≠
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.second_slice_conditional_probability_client : (SquareIce.TorusLimit.rectUniformMeasure
+          2 2)[|{ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero ω}ᶜ].real
+    {ω | SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne ω} =
+  1 / 3
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_mem_sliceUnion : SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample ∈
+  SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+    SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices 2
+SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.uniform_family_client : ∀
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          0 < ε ∧ ε ≤ 1 / 3
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoTorusArrowEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZeroData' depends on axioms: [propext]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOneData' depends on axioms: [propext]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceZeroData' depends on axioms: [propext]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceOneData' depends on axioms: [propext]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableTwoSliceOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.decidableRectBalancedTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.card_twoSliceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.card_twoSliceOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.balanced_of_twoSliceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.balanced_of_twoSliceOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_or_twoSliceOne_of_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.not_twoSliceOne_of_twoSliceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_subset_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sliceUnion_sharpTwoSlices_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sliceUnion_sharpTwoSlices_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.rectUniformMeasure_real_apply_card_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_real_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne_real_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceZero_complement_real_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoSliceOne_subset_zero_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.zeroComplement_inter_twoSliceOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_conditional_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_cond_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.twoTorus_common_twoSlice_floor_le_one_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.uniform_native_slice_floor_le_one_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_product_bound_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.sharpTwoSlices_product_bound_application' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_mem_second_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.reversed_checkerboard_mem_first_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.second_slice_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.first_slice_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_clients_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.second_slice_conditional_probability_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.checkerboard_mem_sliceUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeBalancedSliceSharpTwo.Client.uniform_family_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

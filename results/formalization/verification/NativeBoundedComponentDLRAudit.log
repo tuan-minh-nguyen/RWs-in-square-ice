@@ -1,0 +1,349 @@
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip : (seed :
+    SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.OddFace seed → SquareIce.Environment → SquareIce.Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.selectedField_boundedComponentFlip : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) =
+    SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.selectedField_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.complementComponent_boundedComponentFlip : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment)
+  (other : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.complementComponent
+      (SquareIce.normalizedHeight
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω))
+      other =
+    SquareIce.complementComponent (SquareIce.normalizedHeight ω) other
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.complementComponent_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.finiteComponentAt_boundedComponentFlip_iff : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment)
+  (other : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.ComponentBandBridge.FiniteComponentAt other
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) ↔
+    SquareIce.ComponentBandBridge.FiniteComponentAt other ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.finiteComponentAt_boundedComponentFlip_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.mem_boundedComponentFlip_iff : ∀
+  {A : Set SquareIce.Environment},
+  MeasurableSet A →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+      SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω ∈ A ↔ ω ∈ A
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.mem_boundedComponentFlip_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.normalizedHeight_boundedComponentFlip_of_finite : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment)
+  (hC : SquareIce.ComponentBandBridge.FiniteComponentAt seed ω),
+  SquareIce.normalizedHeight
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) =
+    SquareIce.componentFlip (SquareIce.normalizedHeight ω) seed hC
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.normalizedHeight_boundedComponentFlip_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip_boundedComponentFlip : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) =
+    ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oddSpin_boundedComponentFlip_seed : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+  SquareIce.oddSpin
+      (SquareIce.normalizedHeight
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω))
+      seed =
+    if SquareIce.ComponentBandBridge.FiniteComponentAt seed ω then
+      -SquareIce.oddSpin (SquareIce.normalizedHeight ω) seed
+    else SquareIce.oddSpin (SquareIce.normalizedHeight ω) seed
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oddSpin_boundedComponentFlip_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.Environment → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign_boundedComponentFlip : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign seed
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) =
+    if SquareIce.ComponentBandBridge.FiniteComponentAt seed ω then
+      !SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign seed ω
+    else SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign seed ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.nativeOddSign_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual : (SquareIce.Environment →
+    Bool → ℝ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFlipped : (SquareIce.Environment →
+    Bool → ℝ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFlipped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair : (SquareIce.Environment → Bool → ℝ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent : (SquareIce.Environment →
+    Bool → ℝ) →
+  Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignCoherent_boundedComponentFlip : ∀
+  {F : SquareIce.Environment → Bool → ℝ},
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent F →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment) (ε : Bool),
+      F (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) ε =
+        F ω ε
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignCoherent_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.indicator_oneSignActual_boundedComponentFlip : ∀
+  {F : SquareIce.Environment → Bool → ℝ},
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent F →
+    ∀ {A : Set SquareIce.Environment},
+      MeasurableSet A →
+        ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) (ω : SquareIce.Environment),
+          A.indicator (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual F seed)
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) =
+            A.indicator (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFlipped F seed) ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.indicator_oneSignActual_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.indicator_oneSign_average : ∀
+  {F : SquareIce.Environment → Bool → ℝ} {A : Set SquareIce.Environment} (seed : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  A.indicator (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair F seed) ω =
+    (A.indicator (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual F seed) ω +
+        A.indicator (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFlipped F seed) ω) /
+      2
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.indicator_oneSign_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.integrable_oneSignFair_and_integral : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} {F : SquareIce.Environment → Bool → ℝ},
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent F →
+    ∀ {A : Set SquareIce.Environment},
+      MeasurableSet A →
+        ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed),
+          MeasureTheory.MeasurePreserving
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed) μ
+              μ →
+            MeasureTheory.Integrable
+                (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual F seed)
+                (μ.restrict A) →
+              MeasureTheory.Integrable
+                  (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair F seed)
+                  (μ.restrict A) ∧
+                ∫ (ω : SquareIce.Environment) in A,
+                    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual F seed ω ∂μ =
+                  ∫ (ω : SquareIce.Environment) in A,
+                    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair F seed ω ∂μ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.integrable_oneSignFair_and_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.goodSeeds_singleton_iff : ∀
+  (i : SquareIce.ComponentBandBridge.OddFaceIndex) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω ↔
+    SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.goodSeeds_singleton_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.physicalComponents_singleton : ∀
+  (i : SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents {i} hgood =
+    {SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood ⟨i, ⋯⟩}
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.physicalComponents_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.subsingleton_physicalComponents_singleton : ∀
+  (i : SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω),
+  Subsingleton ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents {i} hgood)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.subsingleton_physicalComponents_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.expect_constant_signs : ∀ {P : Type u_1}
+  [inst : DecidableEq P] [inst_1 : Fintype P] [Subsingleton P] [Nonempty P] (G : (P → Bool) → ℝ),
+  (Finset.univ.expect fun ε => G ε) = ((G fun x => false) + G fun x => true) / 2
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.expect_constant_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.singletonSignCoefficient : {i :
+    SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {K : ℝ} →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable {i} K →
+      SquareIce.Environment → Bool → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.singletonSignCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignCoherent_singletonSignCoefficient : ∀
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} {K : ℝ}
+  (F : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable {i} K),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent
+    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.singletonSignCoefficient F)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignCoherent_singletonSignCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual_singletonSignCoefficient : ∀
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} {K : ℝ}
+  (F : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable {i} K) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.singletonSignCoefficient F) (↑i) ω =
+    if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+      F.apply h (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+    else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual_singletonSignCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair_singletonSignCoefficient : ∀
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} {K : ℝ}
+  (F : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable {i} K) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.singletonSignCoefficient F) (↑i) ω =
+    if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+      Finset.univ.expect fun ε => F.apply h ε
+    else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair_singletonSignCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.fair_sign_observable_singleton_of_flip : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (i : SquareIce.ComponentBandBridge.OddFaceIndex) {K : ℝ}
+  (F : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable {i} K),
+  MeasureTheory.MeasurePreserving
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip ↑i ⋯) D.π D.π →
+    ∀ {A : Set SquareIce.Environment},
+      MeasurableSet A →
+        MeasureTheory.Integrable
+            (fun ω =>
+              if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+                F.apply h (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+              else 0)
+            (D.π.restrict A) →
+          MeasureTheory.Integrable
+              (fun ω =>
+                if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+                  Finset.univ.expect fun ε => F.apply h ε
+                else 0)
+              (D.π.restrict A) ∧
+            ∫ (ω : SquareIce.Environment) in A,
+                if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+                  F.apply h (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+                else 0 ∂D.π =
+              ∫ (ω : SquareIce.Environment) in A,
+                if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {i} ω then
+                  Finset.univ.expect fun ε => F.apply h ε
+                else 0 ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.fair_sign_observable_singleton_of_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.measurable_boundedOddSpin : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.measurable_boundedOddSpin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.abs_boundedOddSpin_le_one : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  |SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed ω| ≤ 1
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.abs_boundedOddSpin_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.integrable_boundedOddSpin : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure μ]
+  (seed : SquareIce.InfiniteVolume.Lattice) (A : Set SquareIce.Environment),
+  MeasureTheory.Integrable
+    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed) (μ.restrict A)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.integrable_boundedOddSpin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignCoherent_spin : SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.OneSignCoherent
+  fun x ε => SquareIce.ComponentSigns.spin ε
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignCoherent_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignActual_spin_eq_boundedOddSpin : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignActual
+      (fun x ε => SquareIce.ComponentSigns.spin ε) seed ω =
+    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed ω
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignActual_spin_eq_boundedOddSpin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignFair_spin_eq_zero : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.oneSignFair
+      (fun x ε => SquareIce.ComponentSigns.spin ε) seed ω =
+    0
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oneSignFair_spin_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.integrable_boundedOddSpin_and_integral_eq_zero : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed),
+  MeasureTheory.MeasurePreserving
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed) D.π D.π →
+    ∀ {A : Set SquareIce.Environment},
+      MeasurableSet A →
+        MeasureTheory.Integrable
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed)
+            (D.π.restrict A) ∧
+          ∫ (ω : SquareIce.Environment) in A,
+              SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.boundedOddSpin seed ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.integrable_boundedOddSpin_and_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace : SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace' does not depend on any axioms
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace_mem_component : ∀
+  {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace ∈
+      SquareIce.complementComponent (SquareIce.normalizedHeight ω) SquareIce.FiniteOrbitExample.seed
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace_mem_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oddSpin_boundedComponentFlip_defect_pair : ∀
+  {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    SquareIce.oddSpin
+          (SquareIce.normalizedHeight
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+              SquareIce.FiniteOrbitExample.seed SquareIce.FiniteOrbitExample.odd_seed ω))
+          SquareIce.FiniteOrbitExample.seed =
+        -SquareIce.oddSpin (SquareIce.normalizedHeight ω) SquareIce.FiniteOrbitExample.seed ∧
+      SquareIce.oddSpin
+          (SquareIce.normalizedHeight
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+              SquareIce.FiniteOrbitExample.seed SquareIce.FiniteOrbitExample.odd_seed ω))
+          SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace =
+        -SquareIce.oddSpin (SquareIce.normalizedHeight ω)
+            SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.outerDefectFace
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.Client.oddSpin_boundedComponentFlip_defect_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

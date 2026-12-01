@@ -1,0 +1,198 @@
+SquareIce.TorusLimit.adaptiveZeroWindingPropDecidable : (p : Prop) → Decidable p
+'SquareIce.TorusLimit.adaptiveZeroWindingPropDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule : {n : ℕ} →
+  [inst : NeZero n] →
+    {ι : Type u_1} →
+      (SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) → (ι → Set SquareIce.InfiniteVolume.Lattice) → Prop
+'SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior : {n : ℕ} →
+  [inst : NeZero n] →
+    {ι : Type u_1} →
+      (SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) →
+        (ι → Set SquareIce.InfiniteVolume.Lattice) →
+          SquareIce.TorusLimit.ZeroWindingEnvironment n → SquareIce.TorusLimit.ZeroWindingEnvironment n → Prop
+'SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_refl : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  (summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) (domain : ι → Set SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω ω
+'SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_symm : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω η →
+    SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain η ω
+'SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_trans : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  {ω η ζ : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω η →
+    SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain η ζ →
+      SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω ζ
+'SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_iff : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule summary domain →
+    ∀ (ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+      SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω η ↔
+        SquareIce.TorusLimit.SameZeroWindingExterior (domain (summary ω)) ω η
+'SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber : {n : ℕ} →
+  [inst : NeZero n] →
+    {ι : Type u_1} →
+      (SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) →
+        (ι → Set SquareIce.InfiniteVolume.Lattice) → SquareIce.TorusLimit.ZeroWindingEnvironment n → Type
+'SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorFiberEquiv : {n : ℕ} →
+  [inst : NeZero n] →
+    {ι : Type u_1} →
+      {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} →
+        {domain : ι → Set SquareIce.InfiniteVolume.Lattice} →
+          SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule summary domain →
+            (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n) →
+              SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber summary domain ω ≃
+                SquareIce.TorusLimit.ZeroWindingExteriorFiber (domain (summary ω)) ω
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.card_adaptiveZeroWindingExteriorFiber : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule summary domain →
+    ∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+      Fintype.card (SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber summary domain ω) =
+        Fintype.card (SquareIce.TorusLimit.ZeroWindingExteriorFiber (domain (summary ω)) ω)
+'SquareIce.TorusLimit.card_adaptiveZeroWindingExteriorFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw : {n : ℕ} →
+  [inst : NeZero n] →
+    {ι : Type u_1} →
+      (SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) →
+        (ι → Set SquareIce.InfiniteVolume.Lattice) →
+          SquareIce.TorusLimit.ZeroWindingEnvironment n → PMF (SquareIce.TorusLimit.ZeroWindingEnvironment n)
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule summary domain →
+    ∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+      SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω =
+        SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw n (domain (summary ω)) ω
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_apply : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  (ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω) η =
+    if SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain η ω then
+      (↑(Fintype.card (SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber summary domain η)))⁻¹
+    else 0
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_of_mem_support : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  η ∈ (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω).support →
+    SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω η
+'SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_of_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_pos : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain η ω →
+    0 < (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω) η
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq_of_related : ∀ {n : ℕ} [inst : NeZero n]
+  {ι : Type u_1} {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι}
+  {domain : ι → Set SquareIce.InfiniteVolume.Lattice} {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior summary domain ω η →
+    SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω =
+      SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain η
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq_of_related' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.zeroWindingMeasure_bind_adaptiveExteriorConditionalLaw : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  (PMF.uniformOfFintype (SquareIce.TorusLimit.ZeroWindingEnvironment n)).bind
+      (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain) =
+    PMF.uniformOfFintype (SquareIce.TorusLimit.ZeroWindingEnvironment n)
+'SquareIce.TorusLimit.zeroWindingMeasure_bind_adaptiveExteriorConditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.zeroWindingMeasure_adaptiveExteriorDLR : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  ((SquareIce.TorusLimit.zeroWindingMeasure n).bind fun ω =>
+      (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω).toMeasure) =
+    SquareIce.TorusLimit.zeroWindingMeasure n
+'SquareIce.TorusLimit.zeroWindingMeasure_adaptiveExteriorDLR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.ZeroWindingExteriorStable : {n : ℕ} →
+  [inst : NeZero n] → Set SquareIce.InfiniteVolume.Lattice → Set (SquareIce.TorusLimit.ZeroWindingEnvironment n) → Prop
+'SquareIce.TorusLimit.ZeroWindingExteriorStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.mem_boundary_of_mem_adaptiveConditionalSupport : ∀ {n : ℕ} [inst : NeZero n] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice}
+  {B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment n)} {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.ZeroWindingExteriorStable (domain (summary ω)) B →
+    ω ∈ B → η ∈ (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω).support → η ∈ B
+'SquareIce.TorusLimit.mem_boundary_of_mem_adaptiveConditionalSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_toMeasure_boundary : ∀ {n : ℕ} [inst : NeZero n]
+  {ι : Type u_1} {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι}
+  {domain : ι → Set SquareIce.InfiniteVolume.Lattice} {B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment n)}
+  {ω : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.ZeroWindingExteriorStable (domain (summary ω)) B →
+    ω ∈ B → (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw summary domain ω).toMeasure B = 1
+'SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_toMeasure_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ZeroWindingExteriorBoundaryFiber : {n : ℕ} →
+  [inst : NeZero n] →
+    Set SquareIce.InfiniteVolume.Lattice →
+      Set (SquareIce.TorusLimit.ZeroWindingEnvironment n) → SquareIce.TorusLimit.ZeroWindingEnvironment n → Type
+'SquareIce.TorusLimit.ZeroWindingExteriorBoundaryFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.card_zeroWindingExteriorBoundaryFiber_of_stable : ∀ {n : ℕ} [inst : NeZero n]
+  {D : Set SquareIce.InfiniteVolume.Lattice} {B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment n)}
+  {ω : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.ZeroWindingExteriorStable D B →
+    ω ∈ B →
+      Fintype.card (SquareIce.TorusLimit.ZeroWindingExteriorBoundaryFiber D B ω) =
+        Fintype.card (SquareIce.TorusLimit.ZeroWindingExteriorFiber D ω)
+'SquareIce.TorusLimit.card_zeroWindingExteriorBoundaryFiber_of_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure : {n : ℕ} →
+  [inst : NeZero n] →
+    [Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] →
+      {ι : Type u_1} →
+        (SquareIce.TorusLimit.ZeroWindingEnvironment n → ι) →
+          (ι → Set SquareIce.InfiniteVolume.Lattice) → MeasureTheory.Measure SquareIce.Environment
+'SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure_eq : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment n → ι} {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure summary domain =
+    SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n
+'SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability : (k : ℕ) →
+  {ι : Type u_1} →
+    (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * (k + 1)) → ι) →
+      (ι → Set SquareIce.InfiniteVolume.Lattice) → MeasureTheory.ProbabilityMeasure SquareIce.Environment
+'SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability_eq : ∀ (k : ℕ) {ι : Type u_1}
+  {summary : SquareIce.TorusLimit.ZeroWindingEnvironment (2 * (k + 1)) → ι}
+  {domain : ι → Set SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability k summary domain =
+    SquareIce.TorusLimit.zeroWindingProbability k
+'SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

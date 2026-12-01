@@ -1,0 +1,134 @@
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.wnorm_streamGradientKernelOne_zero_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+      MeasureTheory.MemLp f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.wnorm
+            (fun x =>
+              ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne μ 0 z *
+                  f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+            1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+          2 *
+              (‖-↑SquareIce.Stream.faceScale‖ₑ *
+                (2 *
+                  (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+                    SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+            MeasureTheory.eLpNorm f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.wnorm_streamGradientKernelOne_two_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+      MeasureTheory.MemLp f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.wnorm
+            (fun x =>
+              ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne μ 2 z *
+                  f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+            1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+          2 *
+              (‖↑SquareIce.Stream.faceScale‖ₑ *
+                (2 *
+                  (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+                    SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+            MeasureTheory.eLpNorm f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.hasWeakType_streamGradientKernelOne_zero_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType
+      (fun f x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne μ 0 z *
+            f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+      1 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (2 *
+        (‖-↑SquareIce.Stream.faceScale‖ₑ *
+          (2 *
+            (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+              SquareIce.MassiveMultiplier.b2A2LowWeakConstant))))
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.hasWeakType_streamGradientKernelOne_two_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType
+      (fun f x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne μ 2 z *
+            f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+      1 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (2 *
+        (‖↑SquareIce.Stream.faceScale‖ₑ *
+          (2 *
+            (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+              SquareIce.MassiveMultiplier.b2A2LowWeakConstant))))
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.memLp_clientPhaseSign_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  MeasureTheory.MemLp SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign 1
+    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.eLpNorm_clientPhaseSign_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  MeasureTheory.eLpNorm SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign 1
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) =
+    1
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.clientPhaseSign_eLpNorm_ne_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  MeasureTheory.eLpNorm SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign 1
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≠
+    0
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.clientPhaseSign_nonconstant_witness : ∃ a b,
+  SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign a ≠ SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign b
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.twoTorus_clientPhaseSign_b1A1East_weak_one : MeasureTheory.wnorm
+    (fun x =>
+      ∑' (z : SquareIce.InfiniteVolume.Lattice),
+        SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne 1 0 z *
+          SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+            (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+    1 (SquareIce.InfiniteVolume.PhaseAugmented.law (SquareIce.TorusLimit.finiteVolumeStationaryModel 2)) ≤
+  2 *
+      (‖-↑SquareIce.Stream.faceScale‖ₑ *
+        (2 *
+          (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+            SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+    1
+SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.twoTorus_clientPhaseSign_b1A1Diagonal_weak_one : MeasureTheory.wnorm
+    (fun x =>
+      ∑' (z : SquareIce.InfiniteVolume.Lattice),
+        SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelOne 1 2 z *
+          SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+            (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+    1 (SquareIce.InfiniteVolume.PhaseAugmented.law (SquareIce.TorusLimit.finiteVolumeStationaryModel 2)) ≤
+  2 *
+      (‖↑SquareIce.Stream.faceScale‖ₑ *
+        (2 *
+          (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+            SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+    1
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.wnorm_streamGradientKernelOne_zero_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.wnorm_streamGradientKernelOne_two_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.hasWeakType_streamGradientKernelOne_zero_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.hasWeakType_streamGradientKernelOne_two_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.memLp_clientPhaseSign_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.eLpNorm_clientPhaseSign_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.clientPhaseSign_eLpNorm_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.clientPhaseSign_nonconstant_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.twoTorus_clientPhaseSign_b1A1East_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.B1A1WeakOneTransference.Client.twoTorus_clientPhaseSign_b1A1Diagonal_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

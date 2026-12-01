@@ -1,0 +1,521 @@
+@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows_card_eq_of_ice : ∀ {N m : Nat}
+  {ω :
+    SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))},
+  @SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      ω →
+    ∀
+      (j :
+        Fin
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+      @Eq Nat
+        (@Finset.card (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            j))
+        (@Finset.card (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            (@OfNat.ofNat
+              (Fin
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (nat_lit 0)
+              (@Fin.instOfNat
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ (nat_lit 0)))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_trace : ∀ {N : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real) (m k : Nat),
+      @Eq Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+        (@Matrix.trace (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+          (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+            (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k) (@Finset.fintype (Fin N) (Fin.fintype N)))
+          Real.instAddCommMonoid
+          (@HPow.hPow
+            (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            Nat
+            (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            (@instHPow
+              (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+              Nat
+              (@NPow.toPow
+                (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                (@Monoid.toNPow
+                  (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                  (@Semiring.toMonoid
+                    (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                    (@Matrix.semiring (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real Real.semiring
+                      (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k)
+                        (@Finset.fintype (Fin N) (Fin.fintype N)))
+                      fun a b =>
+                      @Subtype.instDecidableEq (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a b => @Finset.decidableEq (Fin N) (instDecidableEqFin N) a b) a b)))))
+            (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)] (m : Nat),
+          have ρ := @SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst;
+          And
+            (@LE.le Real Real.instLE
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)) ρ)
+            (And
+              (@LE.le Real Real.instLE
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) ρ m))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+              (@LE.le Real Real.instLE (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@Nat.cast Real Real.instNatCast
+                    (@Fintype.card (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k)
+                        (@Finset.fintype (Fin N) (Fin.fintype N)))))
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) ρ
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius_isGreatest_eigenvalue : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @IsGreatest Real Real.instLE
+            (@Set.range Real (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (@Matrix.IsHermitian.eigenvalues Real Real.instRCLike
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                  (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k) (@Finset.fintype (Fin N) (Fin.fintype N)))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+                (fun a b =>
+                  @Subtype.instDecidableEq (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                    (fun a b => @Finset.decidableEq (Fin N) (instDecidableEqFin N) a b) a b)
+                ⋯))
+            (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst)
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_density : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @Filter.Tendsto Nat Real
+            (fun m =>
+              @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast N)
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast m)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+            (@Filter.atTop Nat Nat.instPreorder)
+            (@nhds Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                (@Nat.cast Real Real.instNatCast N)))
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_ratio : ∀ {N k j : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)]
+          [inst_1 : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N j)],
+          @Filter.Tendsto Nat Real
+            (fun m =>
+              @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m j)))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast N)
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast m)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+            (@Filter.atTop Nat Nat.instPreorder)
+            (@nhds Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N j c inst_1)))
+                (@Nat.cast Real Real.instNatCast N)))
+@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.above.eq_1 : ∀ {N M : Nat}
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M) (v : Prod (Fin N) (Fin M)),
+  @Eq Bool (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.above N M ω v)
+    (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N M ω v)
+SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.above.eq_1 does not depend on any axioms
+@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.below.eq_1 : ∀ {N M : Nat}
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M) (v : Prod (Fin N) (Fin M)),
+  @Eq Bool (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.below N M ω v)
+    (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N M ω
+      (@Prod.mk (Fin N) (Fin M) (@Prod.fst (Fin N) (Fin M) v)
+        (@SquareIce.Environment.Torus.SixVertexBridge.prv M (@Prod.snd (Fin N) (Fin M) v))))
+SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.below.eq_1 depends on axioms: [propext, Quot.sound]
+@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.left.eq_1 : ∀ {N M : Nat}
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M) (v : Prod (Fin N) (Fin M)),
+  @Eq Bool (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.left N M ω v)
+    (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.horiz N M ω
+      (@Prod.mk (Fin N) (Fin M) (@SquareIce.Environment.Torus.SixVertexBridge.prv N (@Prod.fst (Fin N) (Fin M) v))
+        (@Prod.snd (Fin N) (Fin M) v)))
+SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.left.eq_1 depends on axioms: [propext, Quot.sound]
+@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.right.eq_1 : ∀ {N M : Nat}
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M) (v : Prod (Fin N) (Fin M)),
+  @Eq Bool (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.right N M ω v)
+    (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.horiz N M ω v)
+SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.right.eq_1 does not depend on any axioms
+@SquareIce.Environment.Torus.SixVertexRowTrace.RowSector : Nat → Nat → Type
+SquareIce.Environment.Torus.SixVertexRowTrace.RowSector depends on axioms: [propext, Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty : ∀ {N k : Nat},
+  @LE.le Nat instLENat k N → Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition : Real → Nat → Nat → Nat → Real
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._boxed does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._closed_0 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_0 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_0._boxed does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_0._closed_0 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_0._closed_1 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_1 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_2 does not depend on any axioms
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._lam_2._boxed does not depend on any axioms
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._proof_1 : ∀ (m : Nat),
+  @NeZero Nat (@Zero.ofOfNat0 Nat (instOfNatNat (nat_lit 0)))
+    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition._proof_1 depends on axioms: [propext]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)] (m : Nat),
+          have ρ := @SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst;
+          And
+            (@LE.le Real Real.instLE
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)) ρ)
+            (And
+              (@LE.le Real Real.instLE
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) ρ m))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+              (@LE.le Real Real.instLE (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@Nat.cast Real Real.instNatCast
+                    (@Fintype.card (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k)
+                        (@Finset.fintype (Fin N) (Fin.fintype N)))))
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) ρ
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds._proof_1_1 : ∀ {N : Nat} (m j : Nat),
+  @Eq Nat m
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat (@Distrib.toAdd Nat (@instDistribOfSemiring Nat Nat.instSemiring)))
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat (@Distrib.toMul Nat (@instDistribOfSemiring Nat Nat.instSemiring)))
+          (@OfNat.ofNat Nat (nat_lit 2)
+            (@instOfNatAtLeastTwo Nat (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast Nat
+                (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                  (@NonAssocSemiring.toAddCommMonoidWithOne Nat (@Semiring.toNonAssocSemiring Nat Nat.instSemiring))))
+              Odd._proof_1))
+          j)
+        (@OfNat.ofNat Nat (nat_lit 1)
+          (@One.toOfNat1 Nat
+            (@AddMonoidWithOne.toOne Nat
+              (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                  (@Semiring.toNonAssocSemiring Nat Nat.instSemiring))))))) →
+    Not
+        (@Eq Nat
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))) →
+      False
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds._proof_1_1 depends on axioms: [propext, Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_trace : ∀ {N : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real) (m k : Nat),
+      @Eq Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+        (@Matrix.trace (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+          (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+            (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k) (@Finset.fintype (Fin N) (Fin.fintype N)))
+          Real.instAddCommMonoid
+          (@HPow.hPow
+            (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            Nat
+            (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            (@instHPow
+              (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+              Nat
+              (@NPow.toPow
+                (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                (@Monoid.toNPow
+                  (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                  (@Semiring.toMonoid
+                    (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                    (@Matrix.semiring (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real Real.semiring
+                      (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k)
+                        (@Finset.fintype (Fin N) (Fin.fintype N)))
+                      fun a b =>
+                      @Subtype.instDecidableEq (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                        (fun a b => @Finset.decidableEq (Fin N) (instDecidableEqFin N) a b) a b)))))
+            (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_trace depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius : (N k : Nat) →
+  Real → [Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)] → Real
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius._proof_1 : ∀ (N k : Nat)
+  [Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+  @Finset.Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+    (@Finset.univ (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+      (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+        (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k) (@Finset.fintype (Fin N) (Fin.fintype N))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius.congr_simp : ∀ (N N_1 : Nat) (e_N : @Eq Nat N N_1)
+  (k k_1 : Nat) (e_k : @Eq Nat k k_1) (c c_1 : Real),
+  @Eq Real c c_1 →
+    ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+      @Eq Real (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst)
+        (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N_1 k_1 c_1 ⋯)
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius_isGreatest_eigenvalue : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @IsGreatest Real Real.instLE
+            (@Set.range Real (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (@Matrix.IsHermitian.eigenvalues Real Real.instRCLike
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (@Subtype.fintype (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                  (fun a => instDecidableEqNat (@Finset.card (Fin N) a) k) (@Finset.fintype (Fin N) (Fin.fintype N)))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+                (fun a b =>
+                  @Subtype.instDecidableEq (Finset (Fin N)) (fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+                    (fun a b => @Finset.decidableEq (Fin N) (instDecidableEqFin N) a b) a b)
+                ⋯))
+            (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst)
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius_isGreatest_eigenvalue depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix : (N k : Nat) →
+  Real →
+    Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix.eq_1 : ∀ (N k : Nat) (c : Real),
+  @Eq
+    (Matrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+    (@Matrix.submatrix (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) (Finset (Fin N)) (Finset (Fin N))
+      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+      (SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix N c)
+      (@Subtype.val (Finset (Fin N)) fun x => @Eq Nat (@Finset.card (Fin N) x) k)
+      (@Subtype.val (Finset (Fin N)) fun x => @Eq Nat (@Finset.card (Fin N) x) k))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix_isHermitian : ∀ (N k : Nat) (c : Real),
+  @Matrix.IsHermitian Real (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+    (@InvolutiveStar.toStar Real
+      (@StarAddMonoid.toInvolutiveStar Real
+        (@AddCommMonoid.toAddMonoid Real
+          (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                  (@CommRing.toNonUnitalCommRing Real Real.commRing))))))
+        (@StarRing.toStarAddMonoid Real
+          (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real (@CommRing.toNonUnitalCommRing Real Real.commRing))))
+          instStarRingReal)))
+    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix_isHermitian depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows_card_eq_of_ice : ∀ {N m : Nat}
+  {ω :
+    SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))},
+  @SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      ω →
+    ∀
+      (j :
+        Fin
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+      @Eq Nat
+        (@Finset.card (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            j))
+        (@Finset.card (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            (@OfNat.ofNat
+              (Fin
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (nat_lit 0)
+              (@Fin.instOfNat
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ (nat_lit 0)))))
+SquareIce.Environment.Torus.SixVertexRowTrace.stateRows_card_eq_of_ice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_density : ∀ {N k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @Filter.Tendsto Nat Real
+            (fun m =>
+              @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast N)
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast m)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+            (@Filter.atTop Nat Nat.instPreorder)
+            (@nhds Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                (@Nat.cast Real Real.instNatCast N)))
+SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_density depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_ratio : ∀ {N k j : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+        ∀ [inst : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)]
+          [inst_1 : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N j)],
+          @Filter.Tendsto Nat Real
+            (fun m =>
+              @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (Real.log
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m j)))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast N)
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast m)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+            (@Filter.atTop Nat Nat.instPreorder)
+            (@nhds Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N j c inst_1)))
+                (@Nat.cast Real Real.instNatCast N)))
+SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_ratio depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.SixVertexSectorTrace.0.SquareIce.Environment.Torus.SixVertexRowTrace.trace_pow_eq_eigenvalue_sum : ∀
+  {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {A : Matrix I I Real}
+  (hA :
+    @Matrix.IsHermitian Real I
+      (@InvolutiveStar.toStar Real
+        (@StarAddMonoid.toInvolutiveStar Real
+          (@AddCommMonoid.toAddMonoid Real
+            (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                    (@CommRing.toNonUnitalCommRing Real Real.commRing))))))
+          (@StarRing.toStarAddMonoid Real
+            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                  (@CommRing.toNonUnitalCommRing Real Real.commRing))))
+            instStarRingReal)))
+      A)
+  (m : Nat),
+  @Eq Real
+    (@Matrix.trace I Real inst Real.instAddCommMonoid
+      (@HPow.hPow (Matrix I I Real) Nat (Matrix I I Real)
+        (@instHPow (Matrix I I Real) Nat
+          (@NPow.toPow (Matrix I I Real)
+            (@Monoid.toNPow (Matrix I I Real)
+              (@Semiring.toMonoid (Matrix I I Real) (@Matrix.semiring I Real Real.semiring inst inst_1)))))
+        A m))
+    (∑ i,
+      @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@Matrix.IsHermitian.eigenvalues Real Real.instRCLike I inst A inst_1 hA i) m)
+_private.SquareIce.SixVertexSectorTrace.0.SquareIce.Environment.Torus.SixVertexRowTrace.trace_pow_eq_eigenvalue_sum depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.SixVertexSectorTrace.0.SquareIce.Environment.Torus.SixVertexRowTrace.w6V1_zero_of_not_ice : ∀
+  {N M : Nat} (c : Real) {ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M},
+  Not (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N M ω) →
+    @Eq Real (@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 N M c ω)
+      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+_private.SquareIce.SixVertexSectorTrace.0.SquareIce.Environment.Torus.SixVertexRowTrace.w6V1_zero_of_not_ice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 32 declarations in SquareIce.SixVertexSectorTrace

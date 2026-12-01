@@ -1,0 +1,764 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryHeight_of_signedArcs : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  {γ η : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.SignedAgreementPath (@SquareIce.TorusLimit.twoGaugeHeight L inst a)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) γ →
+    SquareIce.SignedAgreementPath (@SquareIce.TorusLimit.twoGaugeHeight L inst a)
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) η →
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D) →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) η
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.minusFace L D) →
+          (∀ (x : Prod.{0, 0} Int Int),
+              @Eq.{1} (Option.{0} Bool)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.boundarySign L D
+                    (SquareIce.TorusLimit.vertexMod L x))
+                  (@Option.some.{0} Bool Bool.true) →
+                ∃ y,
+                  And
+                    (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ y)
+                    (@Eq.{1} (SquareIce.Environment.Torus.Vertex L) (SquareIce.TorusLimit.vertexMod L x)
+                      (SquareIce.TorusLimit.vertexMod L y))) →
+            (∀ (x : Prod.{0, 0} Int Int),
+                @Eq.{1} (Option.{0} Bool)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.boundarySign L D
+                      (SquareIce.TorusLimit.vertexMod L x))
+                    (@Option.some.{0} Bool Bool.false) →
+                  ∃ y,
+                    And
+                      (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                        (List.{0} SquareIce.InfiniteVolume.Lattice)
+                        (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) η y)
+                      (@Eq.{1} (SquareIce.Environment.Torus.Vertex L) (SquareIce.TorusLimit.vertexMod L x)
+                        (SquareIce.TorusLimit.vertexMod L y))) →
+              ∀ {u v : SquareIce.InfiniteVolume.Lattice},
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ u →
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) η v →
+                    SquareIce.DiagonalAdjacent u v →
+                      @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight L D
+                        (@SquareIce.TorusLimit.twoGaugeHeight L inst a)
+@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight_mul_polarSplice : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} (c : NNReal)
+  {a b : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst}
+  (ha : @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary L inst D a)
+  (hb : @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary L inst D b),
+  @Eq.{1} NNReal
+    (@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+      (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState L inst D a b ha hb)))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState L inst D b a hb ha))))
+    (@HMul.hMul.{0, 0, 0} NNReal NNReal NNReal
+      (@instHMul.{0} NNReal (@Distrib.toMul.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst a))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight L inst c
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst b)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_conditional_fibre : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  {U : Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent L inst D U →
+    ∀ {a : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary L inst D a →
+        @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+            (@DFunLike.coe.{1, 1, 1}
+              (MeasureTheory.OuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+              (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) (fun x => ENNReal)
+              (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0}
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+              (@PMF.toOuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1 c hc))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)) →
+          have P :=
+            @Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) fun b =>
+              @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary L inst D b;
+          have μ :=
+            @PMF.toOuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF L inst inst_1 c hc);
+          @Eq.{1} ENNReal
+            (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+              (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+              (@DFunLike.coe.{1, 1, 1}
+                (MeasureTheory.OuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0}
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                μ
+                (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) U
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)))
+              (@DFunLike.coe.{1, 1, 1}
+                (MeasureTheory.OuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0}
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                μ (@SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre L inst D a)))
+            (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+              (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+              (@DFunLike.coe.{1, 1, 1}
+                (MeasureTheory.OuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0}
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                μ
+                (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) P U))
+              (@DFunLike.coe.{1, 1, 1}
+                (MeasureTheory.OuterMeasure.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0}
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                μ P))
+@SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_polar_conditional_bothZero : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (c : NNReal)
+  (hc :
+    @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c)
+  {U V : Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent L inst D U →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarExteriorEvent L inst D V →
+      have P :=
+        @Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) fun a =>
+          @SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary L inst D a;
+      have μ :=
+        @PMF.toOuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+          (@PMF.filter.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF L inst inst_1 c hc)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent L inst) ⋯);
+      @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+          (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+            (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+            (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+            (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst) P)) →
+        @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+            (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+              (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+              (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+              (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst)
+                (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                  (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) P V))) →
+          @Eq.{1} ENNReal
+            (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+              (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+              (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+                (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+                (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst)
+                  (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) P
+                    (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                      (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) U V))))
+              (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+                (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+                (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst)
+                  (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) P V))))
+            (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+              (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+              (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+                (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+                (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst)
+                  (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst))
+                    (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)) P U)))
+              (@DFunLike.coe.{1, 1, 1} (MeasureTheory.OuterMeasure.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L))
+                (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) (fun x => ENNReal)
+                (@MeasureTheory.OuterMeasure.instFunLikeSetENNReal.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.State L)) μ
+                (@Set.image.{0, 0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.State L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding L inst) P)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition_lattice.{u_1,
+    u_2} : ∀ {V : Type u_1} {E : Type u_2} [inst : DecidableEq.{u_1 + 1} V] [inst_1 : Fintype.{u_2} E]
+  [inst_2 : Fintype.{u_1} V] (u v : E → V) {a a' : E → Real},
+  @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE)
+      (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 0)
+        (@Zero.toOfNat0.{u_2} (E → Real) (@Pi.instZero.{u_2, 0} E (fun a => Real) fun i => Real.instZero)))
+      a →
+    @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE) a
+        (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 1)
+          (@One.toOfNat1.{u_2} (E → Real) (@Pi.instOne.{u_2, 0} E (fun a => Real) fun i => Real.instOne))) →
+      @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE)
+          (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 0)
+            (@Zero.toOfNat0.{u_2} (E → Real) (@Pi.instZero.{u_2, 0} E (fun a => Real) fun i => Real.instZero)))
+          a' →
+        @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE) a'
+            (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 1)
+              (@One.toOfNat1.{u_2} (E → Real) (@Pi.instOne.{u_2, 0} E (fun a => Real) fun i => Real.instOne))) →
+          @LE.le.{0} Real Real.instLE
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_2 u v a)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_2 u v a'))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_2 u v
+                (@Min.min.{u_2} (E → Real) (@Pi.instMinForall_mathlib.{u_2, 0} E (fun a => Real) fun i => Real.instMin)
+                  a a'))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_2 u v
+                (@Max.max.{u_2} (E → Real) (@Pi.instMaxForall_mathlib.{u_2, 0} E (fun a => Real) fun i => Real.instMax)
+                  a a')))
+@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_fkg.{u_1,
+    u_2} : ∀ {V : Type u_1} {E : Type u_2} [inst : DecidableEq.{u_1 + 1} V] [inst_1 : Fintype.{u_2} E]
+  [inst_2 : DecidableEq.{u_2 + 1} E] [inst_3 : Fintype.{u_1} V] (u v : E → V) {a : E → Real},
+  @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE)
+      (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 0)
+        (@Zero.toOfNat0.{u_2} (E → Real) (@Pi.instZero.{u_2, 0} E (fun a => Real) fun i => Real.instZero)))
+      a →
+    @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE) a
+        (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 1)
+          (@One.toOfNat1.{u_2} (E → Real) (@Pi.instOne.{u_2, 0} E (fun a => Real) fun i => Real.instOne))) →
+      ∀ {f g : (E → Bool) → Real},
+        @LE.le.{u_2} ((E → Bool) → Real) (@Pi.hasLe.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instLE)
+            (@OfNat.ofNat.{u_2} ((E → Bool) → Real) (nat_lit 0)
+              (@Zero.toOfNat0.{u_2} ((E → Bool) → Real)
+                (@Pi.instZero.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instZero)))
+            f →
+          @LE.le.{u_2} ((E → Bool) → Real) (@Pi.hasLe.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instLE)
+              (@OfNat.ofNat.{u_2} ((E → Bool) → Real) (nat_lit 0)
+                (@Zero.toOfNat0.{u_2} ((E → Bool) → Real)
+                  (@Pi.instZero.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instZero)))
+              g →
+            @Monotone.{u_2, 0} (E → Bool) Real
+                (@Pi.preorder.{u_2, 0} E (fun a => Bool) fun i =>
+                  @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                Real.instPreorder f →
+              @Monotone.{u_2, 0} (E → Bool) Real
+                  (@Pi.preorder.{u_2, 0} E (fun a => Bool) fun i =>
+                    @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                  Real.instPreorder g →
+                @LE.le.{0} Real Real.instLE
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (∑ b,
+                      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{u_1, u_2} V E inst_1 u v a b) (f b))
+                    (∑ b,
+                      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{u_1, u_2} V E inst_1 u v a b) (g b)))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_3 u v a)
+                    (∑ b,
+                      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{u_1, u_2} V E inst_1 u v a b)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f b) (g b))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingExpectation_le_of_le.{u_1,
+    u_2} : ∀ {V : Type u_1} {E : Type u_2} [inst : DecidableEq.{u_1 + 1} V] [inst_1 : Fintype.{u_2} E]
+  [inst_2 : DecidableEq.{u_2 + 1} E] [inst_3 : Fintype.{u_1} V] (u v : E → V) {a a' : E → Real},
+  @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE)
+      (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 0)
+        (@Zero.toOfNat0.{u_2} (E → Real) (@Pi.instZero.{u_2, 0} E (fun a => Real) fun i => Real.instZero)))
+      a →
+    @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE) a'
+        (@OfNat.ofNat.{u_2} (E → Real) (nat_lit 1)
+          (@One.toOfNat1.{u_2} (E → Real) (@Pi.instOne.{u_2, 0} E (fun a => Real) fun i => Real.instOne))) →
+      @LE.le.{u_2} (E → Real) (@Pi.hasLe.{u_2, 0} E (fun a => Real) fun i => Real.instLE) a a' →
+        ∀ {f : (E → Bool) → Real},
+          @LE.le.{u_2} ((E → Bool) → Real) (@Pi.hasLe.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instLE)
+              (@OfNat.ofNat.{u_2} ((E → Bool) → Real) (nat_lit 0)
+                (@Zero.toOfNat0.{u_2} ((E → Bool) → Real)
+                  (@Pi.instZero.{u_2, 0} (E → Bool) (fun a => Real) fun i => Real.instZero)))
+              f →
+            @Monotone.{u_2, 0} (E → Bool) Real
+                (@Pi.preorder.{u_2, 0} E (fun a => Bool) fun i =>
+                  @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                Real.instPreorder f →
+              @LE.le.{0} Real Real.instLE
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{u_1, u_2} V E inst_1 u v a b) (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_3 u v a))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{u_1, u_2} V E inst_1 u v a' b) (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.{u_1, u_2} V E inst inst_1 inst_3 u v a'))
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight_lattice : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (c : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) c →
+    ∀ (R Q Qplus Qminus : Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (ξ σ τ : SquareIce.Environment.Torus.Vertex L → Bool),
+      have w := @SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight L inst hL c R Q Qplus Qminus ξ;
+      @LE.le.{0} Real Real.instLE (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w σ) (w τ))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (w
+            (@Min.min.{0} (SquareIce.Environment.Torus.Vertex L → Bool)
+              (@Pi.instMinForall_mathlib.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                Bool.instMin)
+              σ τ))
+          (w
+            (@Max.max.{0} (SquareIce.Environment.Torus.Vertex L → Bool)
+              (@Pi.instMaxForall_mathlib.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                Bool.instMax)
+              σ τ)))
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.casesOn depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.gap depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.minus_eq depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.mk depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.mk._flat_ctor depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.plus_dvd depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.plus_eq depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.rec depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryHeight.recOn depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.Inside depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.Inside.eq_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain._sizeOf_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain._sizeOf_inst depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.adjacent_boundary depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.boundarySign depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.boundary_even depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.boundary_outside depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.casesOn depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.ctorIdx depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.interior depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.minusFace depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.minus_sign depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk._flat_ctor depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk.inj depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk.injEq depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk.noConfusion depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.mk.sizeOf_spec depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.noConfusion depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.noConfusionType depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.origin_outside depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plus_sign depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.rec depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.recOn depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_polarAlign depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_polarAlign._proof_1_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_polarAlign._proof_1_2 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_polarSplice_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.oneLipschitz_polarSpliceHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign._redArg does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign._redArg._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign.eq_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_abs_sub depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_abs_sub._abel_1_2 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_2 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_3 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_4 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_5 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_6 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_7 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_boundary._proof_1_8 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_cancel depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_cancel._abel_1_2 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_cancel._abel_1_3 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_eq_iff depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_eq_iff._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarAlign_eq_iff._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryHeight_of_signedArcs depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryHeight_of_signedArcs._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryHeight_of_signedArcs._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryHeight_polarSpliceHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSplice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight_boundary depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight_inside depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight_outside depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_injective depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_injective._simp_1_1 depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_polarSplice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.even_twoGaugeHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight_period depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceTorusHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceTorusHeight._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceTorusHeight._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_eq_of_mem_signedAgreementPath depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarDomain.0.SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_eq_of_vertexMod_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 84 declarations in SquareIce.TorusLimit.DKKLMPolarDomain
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundary.of_agree_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarBoundaryEdges depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.CrossingSquare depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.auxiliarySquareWeight depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.auxiliarySquareWeight.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.auxiliarySquareWeight.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.auxiliaryWeight_eq_prod depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.auxiliaryWeight_eq_prod._simp_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.mem_polarSpliceState_edges depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryEdges_of_zeroWindingPMF_one_ne_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundary_polarSpliceState depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundary_polarSpliceState._simp_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSplice.congr_simp depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight_mul_polarSplice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.stateWeight_mul_polarSplice._simp_1_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.twoGaugeHeight_polarSpliceState depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_crossing depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_inside._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_inside._simp_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_inside._simp_1_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_outside._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingSquareWeight_polarSplice_outside._simp_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingStateWeight_eq_prod depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingHeight.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.adjacent_diagonals depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.adjacent_diagonals._abel_1_1 depends on axioms: [propext,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.adjacent_diagonals._abel_1_2 depends on axioms: [propext,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.even_endpoint_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.even_endpoints_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.even_endpoints_outside_left depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.even_endpoints_outside_right depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.mem_evenAgreements_iff_twoGaugeHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.mem_oddAgreements_iff_twoGaugeHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.not_inside_crossing depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.odd_faces_of_oddDiagonal depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarWeight.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceHeight_eq_align_of_adjacent_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 47 declarations in SquareIce.TorusLimit.DKKLMPolarWeight
+PMF.filter.congr_simp depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarExteriorEvent depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarExteriorEvent.polarSpliceState_mem_iff depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent.polarSpliceState_mem_iff depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_filter_zeroWindingEvent_image depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_polar_conditional_bothZero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isPolarExteriorEvent_fibre depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarBoundaryFintype depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_2 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_3 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_4 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_5 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_6 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_7 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_8 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExchange._proof_9 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.polarExteriorFibre depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingEvent.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_conditional depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_conditional_fibre depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_markov depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_markov._simp_1_1 depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_markov._simp_1_2 depends on axioms: [propext]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.includeZeroWinding_injective depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.mul_pmfToOuterMeasure_inter_polarBoundary depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.pmfToOuterMeasure_inter_polarBoundary depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState_height_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState_splice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.polarSpliceState_splice._simp_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_mul_polarSplice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMPolarMarkov.0.SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_mul_polarSplice._simp_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 34 declarations in SquareIce.TorusLimit.DKKLMPolarMarkov
+SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount_lattice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount_lattice._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount_lattice._simp_1_1 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingExpectation_le_of_le depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_fkg depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_lattice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_monotone_expectation depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_monotone_expectation._simp_1_2 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight_nonneg depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition._proof_1 depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.congr_simp depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition_eq_sum_dualIsingWeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition_lattice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition_le_of_le depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.isingPartition_pos depends on axioms: [propext, Classical.choice, Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount_eq_pow depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount_eq_sum depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule._boxed does not depend on any axioms
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule_inf depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinSubmodule_sup_le depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMIsingLattice.0.SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor_nonneg depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 35 declarations in SquareIce.TorusLimit.DKKLMIsingLattice
+SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementPow_lattice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementPow_lattice._simp_1_1 depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.oddTorusFaceFintype depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusFactorizedEvenSpinWeight_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusMinusCoupling_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal._proof_2 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal._proof_3 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusPlusCoupling_lattice depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling_mem_Icc depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementFactor depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementFactor._boxed does not depend on any axioms
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementFactor.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementFactor_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreementPow_eq_prod depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.oddFace_of_vertexMod_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.oddFace_of_vertexMod_eq._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.oddTorusFace_vertexMod depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.sameSignCoupling depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.sameSignCoupling._boxed does not depend on any axioms
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.sameSignCoupling.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.sameSignCoupling_minus_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.SquareIce.TorusLimit.DKKLMTorusIsingFactors.0.SquareIce.TorusLimit.DKKLMAuxiliary.sameSignCoupling_plus_lattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 33 declarations in SquareIce.TorusLimit.DKKLMTorusIsingFactors

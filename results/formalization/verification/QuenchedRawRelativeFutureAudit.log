@@ -1,0 +1,146 @@
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture : SquareIce.InfiniteVolume.Lattice →
+  (s : NNReal) →
+    SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+      ↑(Set.Ici s) → SquareIce.InfiniteVolume.Lattice
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull : (s : NNReal) →
+  ℕ →
+    SquareIce.InfiniteVolume.Lattice →
+      (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ↑(Set.Ici s) → SquareIce.InfiniteVolume.Lattice
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel : SquareIce.Environment →
+  SquareIce.InfiniteVolume.Lattice →
+    (s : NNReal) →
+      (a : ℕ) →
+        ProbabilityTheory.Kernel ((↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice))
+          (↑(Set.Ici s) → SquareIce.InfiniteVolume.Lattice)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel_isMarkov : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (a : ℕ),
+  ProbabilityTheory.IsMarkovKernel
+    (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel ω start s a)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel_isMarkov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.measurable_quenchedRawRelativeFuture : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start s)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.measurable_quenchedRawRelativeFuture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.measurable_rawRelativeFutureOfFull : ∀ (s : NNReal) (k : ℕ)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull s k start)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.measurable_rawRelativeFutureOfFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture_at_base : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start s z ⟨s, ⋯⟩ = 0
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture_at_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture_eq_rawRelativeFutureOfFull : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    z ∈ SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k →
+      SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start s z =
+        SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull s k start
+          (fun i => SquareIce.PoissonRestart.futureGap SquareIce.FullPlaneWalk.DeterministicTime.quenchedGap (↑s) k i z,
+            z.2)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture_eq_rawRelativeFutureOfFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.ae_quenchedRawRelativeFuture_eq_realTimeFullFuture : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} (a : ℕ),
+  SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start
+      s =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+        start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)]]
+    SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull s (a + 1) start ∘
+      SquareIce.FullPlaneWalk.RealTimeFullSkeleton.realTimeFullFuture (↑s) a
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.ae_quenchedRawRelativeFuture_eq_realTimeFullFuture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.ae_quenchedRawRelativeFuture_eq_initialFullFuture : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start
+      s =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+        start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) 0]]
+    SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull s 0 start ∘
+      SquareIce.FullPlaneWalk.RealTimeFullSkeleton.initialRealTimeFullFuture ↑s
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.ae_quenchedRawRelativeFuture_eq_initialFullFuture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.hasLaw_quenchedCanonicalFutureProcess_succ : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      ProbabilityTheory.HasLaw
+        (fun z => SquareIce.FixedTimePoisson.IncrementDeconditioning.canonicalFutureProcess s z.1)
+        (SquareIce.FixedTimePoisson.IncrementDeconditioning.canonicalFutureLaw s)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)]
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.hasLaw_quenchedCanonicalFutureProcess_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.map_past_quenchedRawRelativeFuture_succ : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      MeasureTheory.Measure.map
+          (fun z =>
+            (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z,
+              SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start s z))
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)] =
+        (MeasureTheory.Measure.map (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                  start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)]).compProd
+          (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureKernel ω start s a)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.map_past_quenchedRawRelativeFuture_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.hasLaw_quenchedRawRelativeFuture_zero : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ProbabilityTheory.HasLaw (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.quenchedRawRelativeFuture start s)
+      (MeasureTheory.Measure.map (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull s 0 start)
+        (SquareIce.FullPlaneWalk.rateTwoGapLaw.prod (SquareIce.FullPlaneWalk.skeletonLaw ω start)))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) 0]
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.hasLaw_quenchedRawRelativeFuture_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.rawRelativeFutureOfFull_unitClock_base : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+  SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull (1 / 2) 0 start
+      (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.unitClock✝, C) ⟨1 / 2, ⋯⟩ =
+    0
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.rawRelativeFutureOfFull_unitClock_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.rawRelativeFutureOfFull_unitClock_firstJump : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+  SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull (1 / 2) 0 start
+      (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.unitClock✝, C) ⟨3 / 2, ⋯⟩ =
+    SquareIce.FullPlaneWalk.spatialJump (C 0)
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.rawRelativeFutureOfFull_unitClock_firstJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.sqNorm_rawRelativeFutureOfFull_unitClock_firstJump : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+  SquareIce.sqNorm
+      (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.rawRelativeFutureOfFull (1 / 2) 0 start
+        (SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.unitClock✝, C) ⟨3 / 2, ⋯⟩) =
+    1
+'SquareIce.FullPlaneWalk.QuenchedRawRelativeFuture.Client.sqNorm_rawRelativeFutureOfFull_unitClock_firstJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

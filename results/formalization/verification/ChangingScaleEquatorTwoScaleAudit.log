@@ -1,0 +1,237 @@
+oldScaleEquatorResidual_eq_oldDefect_add_mixed : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
+  oldScaleEquatorResidual M₀ M =
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M₀ / 2 +
+        SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ *
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M -
+            SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M₀) +
+      oldScaleCurrentResidual M₀ M
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_eq_oldDefect_add_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+oldScaleEquatorResidual_eq_defect_add_current_sq_div_flux : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
+  SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ ≠ 0 →
+    oldScaleFlux M₀ M ≠ 0 →
+      oldScaleEquatorResidual M₀ M =
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M / 2 +
+            oldScaleCurrentResidual M₀ M ^ 2) /
+          oldScaleFlux M₀ M
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_eq_defect_add_current_sq_div_flux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+oldScaleEquatorResidual_nonneg : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
+  SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ ≠ 0 →
+    0 < oldScaleFlux M₀ M →
+      0 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M →
+        0 ≤ oldScaleEquatorResidual M₀ M
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+oldScaleEquatorResidual_eq_zero_iff : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
+  SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ ≠ 0 →
+    0 < oldScaleFlux M₀ M →
+      0 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M →
+        (oldScaleEquatorResidual M₀ M = 0 ↔
+          SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M = 0 ∧
+            oldScaleCurrentResidual M₀ M = 0)
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+oldScaleEquatorResidual_nonpos_iff : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
+  SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ ≠ 0 →
+    0 < oldScaleFlux M₀ M →
+      0 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M →
+        (oldScaleEquatorResidual M₀ M ≤ 0 ↔
+          SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M = 0 ∧
+            oldScaleCurrentResidual M₀ M = 0)
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_nonpos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+oldScaleEquatorResidual_le_oldDefect_add_mixed_bound : ∀ (M₀ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ) {η κ : ℝ},
+  0 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ →
+    |SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M -
+            SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M₀| ≤
+        η →
+      |oldScaleCurrentResidual M₀ M| ≤ κ →
+        oldScaleEquatorResidual M₀ M ≤
+          SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M₀ / 2 +
+              SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ * η +
+            κ
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.oldScaleEquatorResidual_le_oldDefect_add_mixed_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cumulativeNormalized_oldScaleEquatorResidual_nonneg : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N₀ N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell₀ Ncell : ℕ} (hNcell₀ : 0 < Ncell₀)
+  (hNcell : 0 < Ncell) (ν : ℝ) (hν : 0 < ν),
+  0 ≤
+    oldScaleEquatorResidual
+      (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N₀ σ
+        hNcell₀ ν hν)
+      (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N σ
+        hNcell ν hν)
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.cumulativeNormalized_oldScaleEquatorResidual_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cumulativeNormalized_oldScaleEquatorResidual_nonpos_iff : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N₀ N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell₀ Ncell : ℕ} (hNcell₀ : 0 < Ncell₀)
+  (hNcell : 0 < Ncell) (ν : ℝ) (hν : 0 < ν),
+  oldScaleEquatorResidual
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N₀ σ
+          hNcell₀ ν hν)
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N σ
+          hNcell ν hν) ≤
+      0 ↔
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N
+            σ hNcell ν hν) =
+        0 ∧
+      oldScaleCurrentResidual
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N₀
+            σ hNcell₀ ν hν)
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N
+            σ hNcell ν hν) =
+        0
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.cumulativeNormalized_oldScaleEquatorResidual_nonpos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cumulativeNormalized_oldScaleEquatorResidual_le_mixed : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N₀ N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell₀ Ncell : ℕ} (hNcell₀ : 0 < Ncell₀)
+  (hNcell : 0 < Ncell) (ν : ℝ) (hν : 0 < ν) {η κ : ℝ},
+  |SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00
+            (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite
+              N σ hNcell ν hν) -
+          SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00
+            (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite
+              N₀ σ hNcell₀ ν hν)| ≤
+      η →
+    |oldScaleCurrentResidual
+            (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite
+              N₀ σ hNcell₀ ν hν)
+            (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite
+              N σ hNcell ν hν)| ≤
+        κ →
+      oldScaleEquatorResidual
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N₀
+            σ hNcell₀ ν hν)
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite N
+            σ hNcell ν hν) ≤
+        SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect
+                (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D
+                  hfinite N₀ σ hNcell₀ ν hν) /
+              2 +
+            SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00
+                (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D
+                  hfinite N₀ σ hNcell₀ ν hν) *
+              η +
+          κ
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.cumulativeNormalized_oldScaleEquatorResidual_le_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+symmetricModel_zero_one_cutoff_two_four_two_scale_client : ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+  have hN₀ := ⋯;
+  have hN := ⋯;
+  have hν := ⋯;
+  have M₀ :=
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 0 σ hN₀ 1 hν;
+  have M :=
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 1 σ hN 1 hν;
+  have R₀ :=
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 0 σ hN₀ 1 hν;
+  have R :=
+    SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 1 σ hN 1 hν;
+  0 <
+      ∫ (ω : SquareIce.Environment),
+        SquareIce.FiniteOrbitExample.actualBand.value SquareIce.FiniteOrbitExample.seed ω ^
+          2 ∂SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π ∧
+    0 ≤ oldScaleEquatorResidual M₀ M ∧
+      (oldScaleEquatorResidual M₀ M ≤ 0 ↔
+          SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M = 0 ∧
+            oldScaleCurrentResidual M₀ M = 0) ∧
+        (∀ {η κ : ℝ},
+            |SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M -
+                    SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 M₀| ≤
+                η →
+              |oldScaleCurrentResidual M₀ M| ≤ κ →
+                oldScaleEquatorResidual M₀ M ≤
+                  SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M₀ / 2 +
+                      SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M₀ * η +
+                    κ) ∧
+          oldScaleEquatorResidual R₀ R =
+              (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect R / 2 +
+                  oldScaleCurrentResidual R₀ R ^ 2) /
+                oldScaleFlux R₀ R ∧
+            R₀ =
+                SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.scalarMeanCellFourBlock
+                  (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 R₀)
+                  (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 R₀) ∧
+              R =
+                  SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.scalarMeanCellFourBlock
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellPP00 R)
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 R) ∧
+                1 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux R₀ ∧
+                  1 ≤ SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux R
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.Client.symmetricModel_zero_one_cutoff_two_four_two_scale_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+symmetricModel_weakEquator_obstruction : ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+  0 <
+        SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 1 σ ⋯ 1 ⋯) ∨
+      oldScaleCurrentResidual
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 0 σ ⋯ 1 ⋯)
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 1 σ ⋯ 1 ⋯) ≠
+        0 →
+    ¬oldScaleEquatorResidual
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 0 σ ⋯ 1 ⋯)
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricOddFiniteField 1 σ ⋯ 1 ⋯) ≤
+        0
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.Client.symmetricModel_weakEquator_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.meanCellDefect_eq_oldScale_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix_qq00_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellDefect_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix_qq00_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix_eq_scalarFourBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.nu_le_cumulativeNormalizedOrbitMeanCell_inverseFlux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.augmented_actualBand_source_second_moment_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

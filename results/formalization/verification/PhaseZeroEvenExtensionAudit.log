@@ -1,0 +1,159 @@
+evenAnchorExtension : Lattice → (Environment → ℝ) → (Environment → ℝ) → Environment → Lattice → ℝ
+evenAnchorExtension_zero : ∀ (a : Lattice) (v₀ vₐ : Environment → ℝ) (ω : Environment),
+  evenAnchorExtension a v₀ vₐ ω 0 = v₀ ω
+@evenAnchorExtension_self : ∀ {a : Lattice},
+  OddFace a → ∀ (v₀ vₐ : Environment → ℝ) (ω : Environment), evenAnchorExtension a v₀ vₐ ω a = vₐ ω
+evenAnchorExtension_translate_even : ∀ (a : Lattice) (v₀ vₐ : Environment → ℝ) {z : Lattice},
+  EvenFace z →
+    ∀ (x : Lattice) (ω : Environment),
+      evenAnchorExtension a v₀ vₐ (translate z ω) x = evenAnchorExtension a v₀ vₐ ω (x + z)
+@evenAnchorExtensionField : {a : Lattice} →
+  OddFace a →
+    (v₀ vₐ : Environment → ℝ) →
+      {C : ℝ} →
+        Measurable v₀ →
+          Measurable vₐ →
+            (∀ (ω : Environment), ‖v₀ ω‖ ≤ C) → (∀ (ω : Environment), ‖vₐ ω‖ ≤ C) → BoundedEvenCovariantFaceField
+@evenAnchorExtensionField_zero : ∀ {a : Lattice} (ha : OddFace a) (v₀ vₐ : Environment → ℝ) {C : ℝ} (h₀ : Measurable v₀)
+  (hₐ : Measurable vₐ) (hb₀ : ∀ (ω : Environment), ‖v₀ ω‖ ≤ C) (hbₐ : ∀ (ω : Environment), ‖vₐ ω‖ ≤ C)
+  (ω : Environment), (evenAnchorExtensionField ha v₀ vₐ h₀ hₐ hb₀ hbₐ).toFun ω 0 = v₀ ω
+@evenAnchorExtensionField_self : ∀ {a : Lattice} (ha : OddFace a) (v₀ vₐ : Environment → ℝ) {C : ℝ} (h₀ : Measurable v₀)
+  (hₐ : Measurable vₐ) (hb₀ : ∀ (ω : Environment), ‖v₀ ω‖ ≤ C) (hbₐ : ∀ (ω : Environment), ‖vₐ ω‖ ≤ C)
+  (ω : Environment), (evenAnchorExtensionField ha v₀ vₐ h₀ hₐ hb₀ hbₐ).toFun ω a = vₐ ω
+phaseFieldOfEven : BoundedEvenCovariantFaceField → BoundedCovariantPhaseFaceField
+phaseZeroEvenField : BoundedCovariantPhaseFaceField → BoundedEvenCovariantFaceField
+scalarBoundedCovariantField : FiniteRangeFaceField → BoundedCovariantFaceField
+ae_scalar_eq_phaseZero_of_faceAgreement : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (F : BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F → ∀ (x : Lattice), ∀ᵐ (ω : Environment) ∂D.π, G.data.toFun ω x = F.toFun 0 ω x
+ae_phaseOne_eq_phaseZero_of_faceAgreement : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (F : BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F → ∀ (x : Lattice), ∀ᵐ (ω : Environment) ∂D.π, F.toFun 1 ω x = F.toFun 0 ω x
+ae_phaseZero_covariant_of_phaseOne_eq_zero : ∀ (D : StationaryModel) (F : BoundedCovariantPhaseFaceField),
+  (∀ (x : Lattice), ∀ᵐ (ω : Environment) ∂D.π, F.toFun 1 ω x = F.toFun 0 ω x) →
+    ∀ (z x : Lattice), ∀ᵐ (ω : Environment) ∂D.π, F.toFun 0 (translate z ω) x = F.toFun 0 ω (x + z)
+ae_nativePhaseOne_eq_unphased_of_faceAgreement : ∀ (D : StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (N : ℕ)
+  (G : FiniteRangeFaceField),
+  PhaseZeroScalarFaceAgreement D G (cumulativeNormalizedPhaseField D hfinite N) →
+    ∀ (x : Lattice),
+      ∀ᵐ (ω : Environment) ∂D.π,
+        (cumulativeNormalizedPhaseField D hfinite N).toFun 1 ω x = (cumulativeUnphasedFaceField D hfinite N).toFun ω x
+phaseFieldOfEven_zero_apply : ∀ (H : BoundedEvenCovariantFaceField) (ω : Environment) (x : Lattice),
+  (phaseFieldOfEven H).toFun 0 ω x = H.toFun ω x
+phaseFieldOfEven_one_apply : ∀ (H : BoundedEvenCovariantFaceField) (ω : Environment) (x : Lattice),
+  (phaseFieldOfEven H).toFun 1 ω x = H.toFun (translate phaseOneAnchor ω) (x - phaseOneAnchor)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtension_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtension_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtension_translate_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtensionField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtensionField_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.evenAnchorExtensionField_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseFieldOfEven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZeroEvenField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.scalarBoundedCovariantField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_scalar_eq_phaseZero_of_faceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseOne_eq_phaseZero_of_faceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseZero_covariant_of_phaseOne_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_nativePhaseOne_eq_unphased_of_faceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseFieldOfEven_zero_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseFieldOfEven_one_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finiteOrbitNormalizedEvenField : BoundedEvenCovariantFaceField
+finiteOrbitNormalizedPhaseField : BoundedCovariantPhaseFaceField
+finiteOrbitNormalizedEvenField_zero : ∀ (ω : Environment),
+  finiteOrbitNormalizedEvenField.toFun ω 0 = ComponentNormalized.AEActualBandData.normalizedValue actualBand 0 ω
+finiteOrbitNormalizedEvenField_anchor : ∀ (ω : Environment),
+  finiteOrbitNormalizedEvenField.toFun ω phaseOneAnchor =
+    ComponentNormalized.AEActualBandData.normalizedValue actualBand phaseOneAnchor ω
+finiteOrbitNormalizedPhaseField_zero_anchor : ∀ (ω : Environment),
+  finiteOrbitNormalizedPhaseField.toFun 0 ω phaseOneAnchor =
+    ComponentNormalized.AEActualBandData.normalizedValue actualBand phaseOneAnchor ω
+finiteOrbitNormalizedPhaseField_one_anchor : ∀ (ω : Environment),
+  finiteOrbitNormalizedPhaseField.toFun 1 ω phaseOneAnchor =
+    ComponentNormalized.AEActualBandData.normalizedValue actualBand 0 (translate phaseOneAnchor ω)
+translate_sampleEnv_mod : ∀ (w : Lattice) (z : Vertex 4),
+  translate w (sampleEnv z) = sampleEnv (TorusLimit.vertexMod 4 w + z)
+@normalizedValue_eq_zero_of_nonSingleton_at : ∀ {z : Vertex 4},
+  nonSingleton z → ∀ (x : Lattice), ComponentNormalized.AEActualBandData.normalizedValue actualBand x (sampleEnv z) = 0
+normalizedValue_origin_sampleEnv : ∀ (z : Vertex 4),
+  ComponentNormalized.AEActualBandData.normalizedValue actualBand 0 (sampleEnv z) = 0
+normalizedValue_anchor_sample01_ne_zero : ComponentNormalized.AEActualBandData.normalizedValue actualBand phaseOneAnchor
+    (sampleEnv (0, 1)) ≠
+  0
+orbitUniform_sample01_singleton_ne_zero : orbitUniform {(0, 1)} ≠ 0
+not_ae_phaseOne_eq_phaseZero_anchor : ¬∀ᵐ (ω : Environment) ∂model.π,
+    finiteOrbitNormalizedPhaseField.toFun 1 ω phaseOneAnchor = finiteOrbitNormalizedPhaseField.toFun 0 ω phaseOneAnchor
+no_finiteRangeScalarFaceAgreement : ∀ (G : FiniteRangeFaceField),
+  IsEmpty (PhaseZeroScalarFaceAgreement model G finiteOrbitNormalizedPhaseField)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedEvenField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedPhaseField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedEvenField_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedEvenField_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedPhaseField_zero_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.finiteOrbitNormalizedPhaseField_one_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.translate_sampleEnv_mod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.normalizedValue_eq_zero_of_nonSingleton_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.normalizedValue_origin_sampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.normalizedValue_anchor_sample01_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitUniform_sample01_singleton_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.not_ae_phaseOne_eq_phaseZero_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.no_finiteRangeScalarFaceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

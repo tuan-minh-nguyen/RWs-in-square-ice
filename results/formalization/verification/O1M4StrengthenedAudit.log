@@ -1,0 +1,1847 @@
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary_admissible : ∀ (a m : Int),
+  @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m →
+    @SquareIce.RaySpinkaPlanarFKG.Admissible (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeter_abs_le_one_real : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m),
+  @Eq.{1} Real
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@Fintype.ofFinite.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          ⋯)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        ⋯)
+      (@Set.ofPred.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        fun g =>
+        ∀
+          (v :
+            @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeter a m)
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) x)
+                v) →
+            @LE.le.{0} Int Int.instLEInt
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@Subtype.val.{1}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                    Int)
+                  (fun x =>
+                    @Membership.mem.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                        Int)
+                      (@Sublattice.{0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                          Int)
+                        (@Pi.instLattice.{0, 0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                          (fun a => Int) fun i => instLatticeInt))
+                      (@SetLike.instMembership.{0, 0}
+                        (@Sublattice.{0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                            Int)
+                          (@Pi.instLattice.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                            (fun a => Int) fun i => instLatticeInt))
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                          Int)
+                        (@Sublattice.instSetLike.{0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                            Int)
+                          (@Pi.instLattice.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                            (fun a => Int) fun i => instLatticeInt)))
+                      (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                      x)
+                  (@Subtype.val.{1}
+                    (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+                        h)
+                    g)
+                  v))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterWalk_abs_le_one_real : ∀ (a : Int) (m : Nat)
+  (hm : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m),
+  @Eq.{1} Real
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m))))
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m))))
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+        (@Fintype.ofFinite.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m)))
+          ⋯)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+        ⋯)
+      (@Set.ofPred.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m))))
+        fun g =>
+        ∀
+          (v :
+            @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterWalk a m)
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                v) →
+            @LE.le.{0} Int Int.instLEInt
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@Subtype.val.{1}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (fun x =>
+                    @Membership.mem.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Sublattice.{0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                              (@Nat.cast.{0} Int instNatCastInt m)) →
+                          Int)
+                        (@Pi.instLattice.{0, 0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                              (@Nat.cast.{0} Int instNatCastInt m)))
+                          (fun a => Int) fun i => instLatticeInt))
+                      (@SetLike.instMembership.{0, 0}
+                        (@Sublattice.{0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                                (@Nat.cast.{0} Int instNatCastInt m)) →
+                            Int)
+                          (@Pi.instLattice.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                                (@Nat.cast.{0} Int instNatCastInt m)))
+                            (fun a => Int) fun i => instLatticeInt))
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                              (@Nat.cast.{0} Int instNatCastInt m)) →
+                          Int)
+                        (@Sublattice.instSetLike.{0}
+                          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                                (@Nat.cast.{0} Int instNatCastInt m)) →
+                            Int)
+                          (@Pi.instLattice.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                                (@Nat.cast.{0} Int instNatCastInt m)))
+                            (fun a => Int) fun i => instLatticeInt)))
+                      (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      x)
+                  (@Subtype.val.{1}
+                    (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m))
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m))
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        h)
+                    g)
+                  v))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.dkklmSquare_mem_domain_of_faceCentre_mem_region : ∀ (n : Nat)
+  {V : Set.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (w : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V w →
+        And
+          (@LE.le.{0} Real Real.instLE
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre w)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast n))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+          (@LE.le.{0} Real Real.instLE
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre w)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast n))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))) →
+    (∀ (w : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V w →
+          SquareIce.RaySpinka.EvenVertex w) →
+      ∀ (G : SimpleGraph.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V)),
+        (∀ (u v : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V),
+            @SimpleGraph.Adj.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V) G u v →
+              And
+                (@Eq.{1} Int
+                  (@abs.{0} Int instLatticeInt Int.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                      (@Prod.fst.{0, 0} Int Int
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                          (fun x =>
+                            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                              (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V x)
+                          v))
+                      (@Prod.fst.{0, 0} Int Int
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                          (fun x =>
+                            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                              (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V x)
+                          u))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@Eq.{1} Int
+                  (@abs.{0} Int instLatticeInt Int.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                      (@Prod.snd.{0, 0} Int Int
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                          (fun x =>
+                            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                              (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V x)
+                          v))
+                      (@Prod.snd.{0, 0} Int Int
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                          (fun x =>
+                            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                              (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) V x)
+                          u))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+          ∀ {v : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V}
+            {p : @SimpleGraph.Walk.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V) G v v},
+            @SimpleGraph.Walk.IsCycle.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice V) G v p →
+              ∀ {z : SquareIce.InfiniteVolume.Lattice},
+                @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                    (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                    (@Union.union.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instUnion.{0} (Prod.{0, 0} Real Real))
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace V G v v p)
+                      (@closure.{0} (Prod.{0, 0} Real Real)
+                        (@instTopologicalSpaceProd.{0, 0} Real Real
+                          (@UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                          (@UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace V G v v p))))
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre z) →
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces
+                      (@Neg.neg.{0} Int Int.instNegInt
+                        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                            (@Nat.cast.{0} Int instNatCastInt n))
+                          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                          (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+                          (@Nat.cast.{0} Int instNatCastInt n))
+                        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                    z
+SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_squareEvenBoundaryDiagonalCycle : ∀ (a : Int) (m : Nat),
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∃ u p,
+      And
+        (@SimpleGraph.Walk.IsCycle.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+            (@Nat.cast.{0} Int instNatCastInt m))
+          u p)
+        (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.map.{0, 0}
+            (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)) x)
+            SquareIce.InfiniteVolume.Lattice
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)) x)
+            (@SimpleGraph.Walk.support.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                (@Nat.cast.{0} Int instNatCastInt m))
+              u u p))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_squareEvenBoundaryDiagonalTrace : ∀ (a : Int) (m : Nat),
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∃ u p,
+      And
+        (@SimpleGraph.Walk.IsCycle.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+            (@Nat.cast.{0} Int instNatCastInt m))
+          u p)
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          Iff
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                  (@Nat.cast.{0} Int instNatCastInt m))
+                u u p)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre z))
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)) z))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCentre_mem_closed_boundedRegion_iff : ∀ {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀
+      {u :
+        @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))}
+      (p :
+        @SimpleGraph.Walk.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+            (@Nat.cast.{0} Int instNatCastInt m))
+          u u),
+      @SimpleGraph.Walk.IsCycle.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+            (@Nat.cast.{0} Int instNatCastInt m))
+          u p →
+        @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.map.{0, 0}
+              (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                  x)
+              SquareIce.InfiniteVolume.Lattice
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                  x)
+              (@SimpleGraph.Walk.support.{0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                  (@Nat.cast.{0} Int instNatCastInt m))
+                u u p))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) →
+          have r :=
+            @Prod.mk.{0, 0} Real Real
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)));
+          have C :=
+            @connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+              (@instTopologicalSpaceProd.{0, 0} Real Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+              (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                    (@Nat.cast.{0} Int instNatCastInt m))
+                  u u p))
+              r;
+          And
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                    (@Nat.cast.{0} Int instNatCastInt m))
+                  u u p))
+              r)
+            (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              Iff
+                (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (@closure.{0} (Prod.{0, 0} Real Real)
+                    (@instTopologicalSpaceProd.{0, 0} Real Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                    C)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre z))
+                (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m))
+                  z))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_dkklmSquare_cycle_enclosing_domain : ∀ (n : Nat),
+  have a :=
+    @Neg.neg.{0} Int Int.instNegInt
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@Nat.cast.{0} Int instNatCastInt n))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))));
+  have m :=
+    @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) n)
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)));
+  ∃ u p,
+    And
+      (@SimpleGraph.Walk.IsCycle.{0}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+          (@Nat.cast.{0} Int instNatCastInt m))
+        u p)
+      (And
+        (∀ (w : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)) w →
+            And
+              (@LE.le.{0} Real Real.instLE
+                (@abs.{0} Real Real.lattice Real.instAddGroup
+                  (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre w)))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast.{0} Real Real.instNatCast n))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+              (@LE.le.{0} Real Real.instLE
+                (@abs.{0} Real Real.lattice Real.instAddGroup
+                  (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre w)))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast.{0} Real Real.instNatCast n))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+        (have r :=
+          @Prod.mk.{0, 0} Real Real
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)));
+        have C :=
+          @connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+            (@instTopologicalSpaceProd.{0, 0} Real Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+            (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                  (@Nat.cast.{0} Int instNatCastInt m))
+                u u p))
+            r;
+        And
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                  (@Nat.cast.{0} Int instNatCastInt m))
+                u u p))
+            r)
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            Iff
+              (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                (@closure.{0} (Prod.{0, 0} Real Real)
+                  (@instTopologicalSpaceProd.{0, 0} Real Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                  C)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre z))
+              (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+                z))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent_restrict_iff : ∀ (a m : Int) (r R : Real)
+  (k : Int)
+  (h : SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)),
+  Iff
+    (@Membership.mem.{0, 0}
+      (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m))
+      (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)))
+      (@Set.instMembership.{0}
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m) r R k)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.planarHeightRestrict
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) ⋯ h))
+    (@Membership.mem.{0, 0}
+      (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      (Set.{0}
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)))
+      (@Set.instMembership.{0}
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) r R k)
+      h)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary_admissible : ∀ (a m : Int),
+  @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m →
+    @SquareIce.RaySpinkaPlanarFKG.Admissible (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary a m))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability_le_conditioned_perimeter : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m) (r R : Real)
+  (k : Int)
+  (H :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))),
+  have this :=
+    @Fintype.ofFinite.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      ⋯;
+  have this_1 := ⋯;
+  have μ :=
+    @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+      this_1;
+  have E :=
+    @Set.preimage.{0, 0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      (fun g =>
+        @Subtype.val.{1}
+          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          (fun h =>
+            @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+              h)
+          g)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) r R k);
+  have T :=
+    @SquareIce.RaySpinka.DCKMOBoundaryPushing.boundaryTraceEvent
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+      ⋯
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary a m))
+      H;
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability a m hm r R
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) k
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@MeasureTheory.Measure.real.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        μ
+        (@Inter.inter.{0}
+          (Set.{0}
+            (@SquareIce.RaySpinkaPlanarFKG.SignedHom
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))))
+          (@Set.instInter.{0}
+            (@SquareIce.RaySpinkaPlanarFKG.SignedHom
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))))
+          E T))
+      (@MeasureTheory.Measure.real.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        μ T))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability_le_outer : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m) (r R : Real)
+  (k : Int),
+  have this :=
+    @Fintype.ofFinite.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      ⋯;
+  have this_1 := ⋯;
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability a m hm r R
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) k
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        this_1)
+      (@Set.preimage.{0, 0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+        (fun g =>
+          @Subtype.val.{1}
+            (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+                h)
+            g)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) r R k)))
+@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows_card_eq_of_ice : ∀ {N m : Nat}
+  {ω :
+    SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))},
+  @SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      ω →
+    ∀
+      (j :
+        Fin
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+      @Eq.{1} Nat
+        (@Finset.card.{0} (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            j))
+        (@Finset.card.{0} (Fin N)
+          (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            (@OfNat.ofNat.{0}
+              (Fin
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (nat_lit 0)
+              (@Fin.instOfNat
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ (nat_lit 0)))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_trace : ∀ {N : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real) (m k : Nat),
+      @Eq.{1} Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+        (@Matrix.trace.{0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+          (@Subtype.fintype.{0} (Finset.{0} (Fin N)) (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+            (fun a => instDecidableEqNat (@Finset.card.{0} (Fin N) a) k) (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+          Real.instAddCommMonoid
+          (@HPow.hPow.{0, 0, 0}
+            (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            Nat
+            (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+            (@instHPow.{0, 0}
+              (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+              Nat
+              (@NPow.toPow.{0}
+                (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                (@Monoid.toNPow.{0}
+                  (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                  (@Semiring.toMonoid.{0}
+                    (Matrix.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real)
+                    (@Matrix.semiring.{0, 0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) Real
+                      Real.semiring
+                      (@Subtype.fintype.{0} (Finset.{0} (Fin N)) (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card.{0} (Fin N) a) k)
+                        (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+                      fun a b =>
+                      @Subtype.instDecidableEq.{1} (Finset.{0} (Fin N))
+                        (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+                        (fun a b => @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b) a b)))))
+            (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds : ∀ {N k : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+        ∀ [inst : Nonempty.{1} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)] (m : Nat),
+          have ρ := @SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst;
+          And
+            (@LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ρ)
+            (And
+              (@LE.le.{0} Real Real.instLE
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ m))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+              (@LE.le.{0} Real Real.instLE (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@Nat.cast.{0} Real Real.instNatCast
+                    (@Fintype.card.{0} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                      (@Subtype.fintype.{0} (Finset.{0} (Fin N)) (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+                        (fun a => instDecidableEqNat (@Finset.card.{0} (Fin N) a) k)
+                        (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius_isGreatest_eigenvalue : ∀ {N k : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+        ∀ [inst : Nonempty.{1} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @IsGreatest.{0} Real Real.instLE
+            (@Set.range.{0, 1} Real (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+              (@Matrix.IsHermitian.eigenvalues.{0, 0} Real Real.instRCLike
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)
+                (@Subtype.fintype.{0} (Finset.{0} (Fin N)) (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+                  (fun a => instDecidableEqNat (@Finset.card.{0} (Fin N) a) k)
+                  (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N k c)
+                (fun a b =>
+                  @Subtype.instDecidableEq.{1} (Finset.{0} (Fin N))
+                    (fun x => @Eq.{1} Nat (@Finset.card.{0} (Fin N) x) k)
+                    (fun a b => @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b) a b)
+                ⋯))
+            (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst)
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_density : ∀ {N k : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+        ∀ [inst : Nonempty.{1} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)],
+          @Filter.Tendsto.{0, 0} Nat Real
+            (fun m =>
+              @HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@Nat.cast.{0} Real Real.instNatCast N)
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@Nat.cast.{0} Real Real.instNatCast m)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                (@Nat.cast.{0} Real Real.instNatCast N)))
+@SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_ratio : ∀ {N k j : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+        ∀ [inst : Nonempty.{1} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k)]
+          [inst_1 : Nonempty.{1} (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N j)],
+          @Filter.Tendsto.{0, 0} Nat Real
+            (fun m =>
+              @HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (Real.log
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m j)))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@Nat.cast.{0} Real Real.instNatCast N)
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@Nat.cast.{0} Real Real.instNatCast m)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k c inst))
+                  (Real.log (@SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N j c inst_1)))
+                (@Nat.cast.{0} Real Real.instNatCast N)))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt : ∀ (c : Real) {N k : Nat},
+  @LT.lt.{0} Nat instLTNat N k →
+    ∀ (m : Nat),
+      @Eq.{1} Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition : ∀ (c : Real) (N m : Nat),
+  @Eq.{1} Real
+    (∑ k,
+      SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m
+        (@Fin.val
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V1 c N
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition_one : ∀ (N m : Nat),
+  @Eq.{1} Real
+    (∑ k,
+      SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) N m
+        (@Fin.val
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0}
+        (@Subtype.{1}
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ω)
+        (@Subtype.fintype.{0}
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@SquareIce.Environment.Torus.SixVertexBridge.instDecidableIceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.instFintype N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+@SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorTransferMatrix_trace : ∀ {N : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real) (m : Nat),
+      @Eq.{1} Real
+        (∑ k,
+          @Matrix.trace.{0, 0}
+            (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+              (@Fin.val
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k))
+            Real
+            (@Subtype.fintype.{0} (Finset.{0} (Fin N))
+              (fun x =>
+                @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+              (fun a =>
+                instDecidableEqNat (@Finset.card.{0} (Fin N) a)
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+              (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+            Real.instAddCommMonoid
+            (@HPow.hPow.{0, 0, 0}
+              (Matrix.{0, 0, 0}
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                Real)
+              Nat
+              (Matrix.{0, 0, 0}
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                Real)
+              (@instHPow.{0, 0}
+                (Matrix.{0, 0, 0}
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                  Real)
+                Nat
+                (@NPow.toPow.{0}
+                  (Matrix.{0, 0, 0}
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                      (@Fin.val
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        k))
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                      (@Fin.val
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        k))
+                    Real)
+                  (@Monoid.toNPow.{0}
+                    (Matrix.{0, 0, 0}
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                        (@Fin.val
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          k))
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                        (@Fin.val
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          k))
+                      Real)
+                    (@Semiring.toMonoid.{0}
+                      (Matrix.{0, 0, 0}
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        Real)
+                      (@Matrix.semiring.{0, 0}
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        Real Real.semiring
+                        (@Subtype.fintype.{0} (Finset.{0} (Fin N))
+                          (fun x =>
+                            @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (fun a =>
+                            instDecidableEqNat (@Finset.card.{0} (Fin N) a)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+                        fun a b =>
+                        @Subtype.instDecidableEq.{1} (Finset.{0} (Fin N))
+                          (fun x =>
+                            @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (fun a b => @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b) a b)))))
+              (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N
+                (@Fin.val
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k)
+                c)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Matrix.trace.{0, 0} (Finset.{0} (Fin N)) Real (@Finset.fintype.{0} (Fin N) (Fin.fintype N))
+          Real.instAddCommMonoid
+          (@HPow.hPow.{0, 0, 0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real) Nat
+            (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+            (@instHPow.{0, 0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real) Nat
+              (@NPow.toPow.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                (@Monoid.toNPow.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                  (@Semiring.toMonoid.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                    (@Matrix.semiring.{0, 0} (Finset.{0} (Fin N)) Real Real.semiring
+                      (@Finset.fintype.{0} (Fin N) (Fin.fintype N)) fun a b =>
+                      @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b)))))
+            (SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix N c)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterTrace_probability_pos : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m)
+  (H :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))),
+  have this :=
+    @Fintype.ofFinite.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      ⋯;
+  have this_1 := ⋯;
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        this_1)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.boundaryTraceEvent
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        ⋯
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary a m))
+        H))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.square_height100_circuit_probability_lower_of_flat_height102 : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m) (r R c : Real),
+  @LE.le.{0} Real Real.instLE c
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability a m hm r R
+        (@OfNat.ofNat.{0} Int (nat_lit 102) (@instOfNat (nat_lit 102)))) →
+    have this :=
+      @Fintype.ofFinite.{0}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+        ⋯;
+    have this_1 := ⋯;
+    @LE.le.{0} Real Real.instLE c
+      (@MeasureTheory.Measure.real.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+          this_1)
+        (@Set.preimage.{0, 0}
+          (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          (fun g =>
+            @Subtype.val.{1}
+              (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+              (fun h =>
+                @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+                  h)
+              g)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) r R
+            (@OfNat.ofNat.{0} Int (nat_lit 100) (@instOfNat (nat_lit 100))))))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace_subset_annulus_of_ordinarySquareAnnulusCircuit : ∀
+  {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r →
+    ∀ {v : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)}
+      {p :
+        @SimpleGraph.Walk.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice))
+          (SquareIce.RaySpinkaPlanarFKG.planarGraph (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)) v v},
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.ordinarySquareAnnulusCircuit r R v p →
+        @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinkaPlanarFKG.planarGraph (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)) v v p)
+          (@SDiff.sdiff.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instSDiff.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare R)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary_admissible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeter_abs_le_one_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterWalk_abs_le_one_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.dkklmSquare_mem_domain_of_faceCentre_mem_region' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_squareEvenBoundaryDiagonalCycle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_squareEvenBoundaryDiagonalTrace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCentre_mem_closed_boundedRegion_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_dkklmSquare_cycle_enclosing_domain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent_restrict_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary_admissible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability_le_conditioned_perimeter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability_le_outer' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.stateRows_card_eq_of_ice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_bounds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius_isGreatest_eigenvalue' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_density' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.tendsto_sectorPartition_log_ratio' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorTransferMatrix_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterTrace_probability_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.square_height100_circuit_probability_lower_of_flat_height102' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace_subset_annulus_of_ordinarySquareAnnulusCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition.eq_1 : ∀ (c : Real) (N m k : Nat),
+  @Eq.{1} Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+    (∑ ω,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@ite.{1} Real
+          (@Eq.{1} Nat
+            (@Finset.card.{0} (Fin N)
+              (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ω)
+                (@OfNat.ofNat.{0}
+                  (Fin
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (nat_lit 0)
+                  (@Fin.instOfNat
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯ (nat_lit 0)))))
+            k)
+          (instDecidableEqNat
+            (@Finset.card.{0} (Fin N)
+              (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ω)
+                (@OfNat.ofNat.{0}
+                  (Fin
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (nat_lit 0)
+                  (@Fin.instOfNat
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯ (nat_lit 0)))))
+            k)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        (@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 N
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          c ω))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition.eq_1 recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt : ∀ (c : Real) {N k : Nat},
+  @LT.lt.{0} Nat instLTNat N k →
+    ∀ (m : Nat),
+      @Eq.{1} Real (SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m k)
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt._proof_1_1 : ∀ {N k : Nat},
+  @LT.lt.{0} Nat instLTNat N k →
+    ∀ (m : Nat)
+      (ω :
+        SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+      @LE.le.{0} Nat instLENat
+          (@Finset.card.{0} (Fin N)
+            (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ω)
+              (@OfNat.ofNat.{0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (nat_lit 0)
+                (@Fin.instOfNat
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯ (nat_lit 0)))))
+          N →
+        @Eq.{1} Nat
+            (@Finset.card.{0} (Fin N)
+              (@SquareIce.Environment.Torus.SixVertexRowTrace.stateRows N
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.vert N
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ω)
+                (@OfNat.ofNat.{0}
+                  (Fin
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (nat_lit 0)
+                  (@Fin.instOfNat
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯ (nat_lit 0)))))
+            k →
+          False
+SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition_eq_zero_of_lt._proof_1_1 recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition : ∀ (c : Real) (N m : Nat),
+  @Eq.{1} Real
+    (∑ k,
+      SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition c N m
+        (@Fin.val
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V1 c N
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition_one : ∀ (N m : Nat),
+  @Eq.{1} Real
+    (∑ k,
+      SquareIce.Environment.Torus.SixVertexRowTrace.sectorPartition
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) N m
+        (@Fin.val
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0}
+        (@Subtype.{1}
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ω)
+        (@Subtype.fintype.{0}
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.IceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@SquareIce.Environment.Torus.SixVertexBridge.instDecidableIceRule N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig.instFintype N
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorPartition_one recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorTransferMatrix_trace : ∀ {N : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+    ∀ (c : Real) (m : Nat),
+      @Eq.{1} Real
+        (∑ k,
+          @Matrix.trace.{0, 0}
+            (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+              (@Fin.val
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k))
+            Real
+            (@Subtype.fintype.{0} (Finset.{0} (Fin N))
+              (fun x =>
+                @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+              (fun a =>
+                instDecidableEqNat (@Finset.card.{0} (Fin N) a)
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+              (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+            Real.instAddCommMonoid
+            (@HPow.hPow.{0, 0, 0}
+              (Matrix.{0, 0, 0}
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                Real)
+              Nat
+              (Matrix.{0, 0, 0}
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                  (@Fin.val
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    k))
+                Real)
+              (@instHPow.{0, 0}
+                (Matrix.{0, 0, 0}
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                  (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                  Real)
+                Nat
+                (@NPow.toPow.{0}
+                  (Matrix.{0, 0, 0}
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                      (@Fin.val
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        k))
+                    (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                      (@Fin.val
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        k))
+                    Real)
+                  (@Monoid.toNPow.{0}
+                    (Matrix.{0, 0, 0}
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                        (@Fin.val
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          k))
+                      (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                        (@Fin.val
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          k))
+                      Real)
+                    (@Semiring.toMonoid.{0}
+                      (Matrix.{0, 0, 0}
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        Real)
+                      (@Matrix.semiring.{0, 0}
+                        (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N
+                          (@Fin.val
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            k))
+                        Real Real.semiring
+                        (@Subtype.fintype.{0} (Finset.{0} (Fin N))
+                          (fun x =>
+                            @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (fun a =>
+                            instDecidableEqNat (@Finset.card.{0} (Fin N) a)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (@Finset.fintype.{0} (Fin N) (Fin.fintype N)))
+                        fun a b =>
+                        @Subtype.instDecidableEq.{1} (Finset.{0} (Fin N))
+                          (fun x =>
+                            @Eq.{1} Nat (@Finset.card.{0} (Fin N) x)
+                              (@Fin.val
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                k))
+                          (fun a b => @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b) a b)))))
+              (SquareIce.Environment.Torus.SixVertexRowTrace.sectorTransferMatrix N
+                (@Fin.val
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k)
+                c)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Matrix.trace.{0, 0} (Finset.{0} (Fin N)) Real (@Finset.fintype.{0} (Fin N) (Fin.fintype N))
+          Real.instAddCommMonoid
+          (@HPow.hPow.{0, 0, 0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real) Nat
+            (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+            (@instHPow.{0, 0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real) Nat
+              (@NPow.toPow.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                (@Monoid.toNPow.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                  (@Semiring.toMonoid.{0} (Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) Real)
+                    (@Matrix.semiring.{0, 0} (Finset.{0} (Fin N)) Real Real.semiring
+                      (@Finset.fintype.{0} (Fin N) (Fin.fintype N)) fun a b =>
+                      @Finset.decidableEq.{0} (Fin N) (instDecidableEqFin N) a b)))))
+            (SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix N c)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+SquareIce.Environment.Torus.SixVertexRowTrace.sum_sectorTransferMatrix_trace recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1.eq_1 : ∀ {N M : Nat} (c : Real)
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  @Eq.{1} Real (@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 N M c ω)
+    (@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V N M
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) c ω)
+SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1.eq_1 recursive axioms: [propext, Classical.choice, Quot.sound]
+Audited 7 declarations in SquareIce.SixVertexSectorEnsemble
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterTrace_probability_pos : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m)
+  (H :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))),
+  have this :=
+    @Fintype.ofFinite.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+      ⋯;
+  have this_1 := ⋯;
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        this_1)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.boundaryTraceEvent
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+        ⋯
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFaces a m)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareFlatBoundary a m))
+        H))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squarePerimeterTrace_probability_pos recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.square_height100_circuit_probability_lower_of_flat_height102 : ∀ (a m : Int)
+  (hm : @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) m) (r R c : Real),
+  @LE.le.{0} Real Real.instLE c
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareCircuitProbability a m hm r R
+        (@OfNat.ofNat.{0} Int (nat_lit 102) (@instOfNat (nat_lit 102)))) →
+    have this :=
+      @Fintype.ofFinite.{0}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+        ⋯;
+    have this_1 := ⋯;
+    @LE.le.{0} Real Real.instLE c
+      (@MeasureTheory.Measure.real.{0}
+        (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+        (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) this
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+          this_1)
+        (@Set.preimage.{0, 0}
+          (@SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          (fun g =>
+            @Subtype.val.{1}
+              (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+              (fun h =>
+                @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+                  h)
+              g)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.positiveSquareAnnulusCircuitEvent
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) r R
+            (@OfNat.ofNat.{0} Int (nat_lit 100) (@instOfNat (nat_lit 100))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.square_height100_circuit_probability_lower_of_flat_height102 recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 2 declarations in SquareIce.Probability.DKKLMSquareHeight100Client
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace_subset_annulus_of_ordinarySquareAnnulusCircuit : ∀
+  {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r →
+    ∀ {v : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)}
+      {p :
+        @SimpleGraph.Walk.{0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice))
+          (SquareIce.RaySpinkaPlanarFKG.planarGraph (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)) v v},
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.ordinarySquareAnnulusCircuit r R v p →
+        @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinkaPlanarFKG.planarGraph (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)) v v p)
+          (@SDiff.sdiff.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instSDiff.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare R)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace_subset_annulus_of_ordinarySquareAnnulusCircuit recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.centre_adjacent_coordinates : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.ColoringAdjacent u v →
+    Or
+      (And
+        (@Eq.{1} Real
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre u))
+              (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre v))))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Eq.{1} Real (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre u))
+          (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre v))))
+      (And
+        (@Eq.{1} Real (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre u))
+          (@Prod.fst.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre v)))
+        (@Eq.{1} Real
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre u))
+              (@Prod.snd.{0, 0} Real Real (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareIceFaceCentre v))))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.centre_adjacent_coordinates recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.convex_closedSquare : ∀
+  (r : Real),
+  @Convex.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+    (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+    (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+      (@instSMulOfMul.{0} Real Real.instMul))
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r)
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.convex_closedSquare recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment : ∀
+  {u v z r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r →
+    @Eq.{1} Real
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) u v))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+          (@segment.{0, 0} Real Real Real.semiring Real.partialOrder Real.instAddCommMonoid
+            (@instSMulOfMul.{0} Real Real.instMul) u v)
+          z →
+        @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+            (@Set.Icc.{0} Real Real.instPreorder (@Neg.neg.{0} Real Real.instNeg r) r) z →
+          Or
+            (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Icc.{0} Real Real.instPreorder (@Neg.neg.{0} Real Real.instNeg r) r) u)
+            (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Icc.{0} Real Real.instPreorder (@Neg.neg.{0} Real Real.instNeg r) r) v)
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_1 : ∀
+  {α : Type u_1} [inst : Preorder.{u_1} α] {a b x : α},
+  @Eq.{1} Prop (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) (@Set.Icc.{u_1} α inst a b) x)
+    (And (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) a x) (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) x b))
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_1 recursive axioms: [propext]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_2 : ∀
+  {a b : Prop}, @Eq.{1} Prop (Not (And a b)) (Or (Not a) (Not b))
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_2 recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_3 : ∀
+  {α : Type u_1} [inst : LinearOrder.{u_1} α] {a b : α},
+  @Eq.{1} Prop
+    (Not
+      (@LE.le.{u_1} α
+        (@Preorder.toLE.{u_1} α (@PartialOrder.toPreorder.{u_1} α (@LinearOrder.toPartialOrder.{u_1} α inst))) a b))
+    (@LT.lt.{u_1} α
+      (@Preorder.toLT.{u_1} α (@PartialOrder.toPreorder.{u_1} α (@LinearOrder.toPartialOrder.{u_1} α inst))) b a)
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_Icc_of_mem_segment._simp_1_3 recursive axioms: [propext]
+@_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_closedSquare_of_mem_segment : ∀
+  {u v z : Prod.{0, 0} Real Real} {r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r →
+    Or
+        (And
+          (@Eq.{1} Real
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.fst.{0, 0} Real Real u)
+                (@Prod.fst.{0, 0} Real Real v)))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@Eq.{1} Real (@Prod.snd.{0, 0} Real Real u) (@Prod.snd.{0, 0} Real Real v)))
+        (And (@Eq.{1} Real (@Prod.fst.{0, 0} Real Real u) (@Prod.fst.{0, 0} Real Real v))
+          (@Eq.{1} Real
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.snd.{0, 0} Real Real u)
+                (@Prod.snd.{0, 0} Real Real v)))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@segment.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+            (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+            (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+              (@instSMulOfMul.{0} Real Real.instMul))
+            u v)
+          z →
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r)
+            z →
+          Or
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r) u)
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.closedSquare r) v)
+_private.SquareIce.Probability.DKKLMSquareEmbeddedSupport.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.endpoint_mem_closedSquare_of_mem_segment recursive axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 8 declarations in SquareIce.Probability.DKKLMSquareEmbeddedSupport

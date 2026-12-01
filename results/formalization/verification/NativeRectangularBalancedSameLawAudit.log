@@ -1,0 +1,224 @@
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds H.law) ∧
+                    Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds H.law)
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds H.law)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor : ∀
+  {μ : ℕ → MeasureTheory.ProbabilityMeasure SquareIce.Environment}
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto μ Filter.atTop (nhds π) →
+    ∀ {C : Set SquareIce.Environment},
+      IsClopen C → ∀ {δ : ℝ}, (∀ᶠ (k : ℕ) in Filter.atTop, δ ≤ (↑(μ k)).real C) → δ ≤ (↑π).real C
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice) {δ : ℝ},
+      0 < δ →
+        (∀ᶠ (k : ℕ) in Filter.atTop,
+            δ ≤
+              (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+          0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit : ∀
+  {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+            (2 ^ Fintype.card ι)⁻¹ * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) →
+            (↑π)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds].real
+                (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+              (2 ^ Fintype.card ι)⁻¹
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+                        MeasureTheory.Measure.map
+                            (fun ω =>
+                              SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                (seeds i) hseed ↑ω)
+                            (MeasureTheory.Measure.comap Subtype.val ↑H.law) =
+                          (↑H.law).restrict (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) {δ : ℝ},
+                        0 < δ →
+                          (∀ᶠ (k : ℕ) in Filter.atTop,
+                              δ ≤
+                                (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                                  (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+                            δ ≤ (↑H.law).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) ∧
+                              MeasureTheory.MeasurePreserving
+                                  (fun ω =>
+                                    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                      (seeds i) hseed ↑ω)
+                                  ((↑H.law (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds))⁻¹ •
+                                    MeasureTheory.Measure.comap Subtype.val ↑H.law)
+                                  (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds] ∧
+                                (∀ (s : ι → Bool),
+                                    (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds].real
+                                        (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+                                      (2 ^ Fintype.card ι)⁻¹) ∧
+                                  ∀ (s : ι → Bool),
+                                    0 < (↑H.law).real (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s)
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) {δ : ℝ},
+                    0 < δ →
+                      (∀ᶠ (k : ℕ) in Filter.atTop,
+                          δ ≤
+                            (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                              (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed)) →
+                        0 <
+                            (↑H.law).real
+                              (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) ∧
+                          MeasureTheory.MeasurePreserving
+                              (fun ω =>
+                                SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                  seed hseed ↑ω)
+                              ((↑H.law (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed))⁻¹ •
+                                MeasureTheory.Measure.comap Subtype.val ↑H.law)
+                              (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed] ∧
+                            (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed].real
+                                (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) =
+                              1 / 2
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

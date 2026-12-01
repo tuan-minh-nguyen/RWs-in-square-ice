@@ -1,0 +1,157 @@
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.uniformPmfMeasure_real_pos_of_nonempty : ∀ {α : Type u_1}
+  [inst : Fintype α] [inst_1 : Nonempty α] [inst_2 : MeasurableSpace α] [MeasurableSingletonClass α] {s : Set α},
+  MeasurableSet s → s.Nonempty → 0 < (PMF.uniformOfFintype α).toMeasure.real s
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.uniformPmfMeasure_real_pos_of_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.zeroWindingMeasure_flatFamily_pos : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (n : ℕ) [inst : NeZero n] [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)]
+  (seeds : ι → SquareIce.InfiniteVolume.Lattice)
+  [Nonempty (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)],
+  0 <
+    (SquareIce.TorusLimit.zeroWindingMeasure n).real
+      {ω | SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) seeds}
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.zeroWindingMeasure_flatFamily_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.flatFamilyFlipEquiv : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      (n : ℕ) →
+        [inst : NeZero n] →
+          (seeds : ι → SquareIce.InfiniteVolume.Lattice) →
+            ι →
+              SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds ≃
+                SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.flatFamilyFlipEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.measurePreserving_flatFamilyFlip : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] (n : ℕ) [inst_2 : NeZero n] (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι)
+  [inst_3 : Nonempty (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)],
+  MeasureTheory.MeasurePreserving (⇑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatFamilyFlipEquiv n seeds i))
+    (PMF.uniformOfFintype (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)).toMeasure
+    (PMF.uniformOfFintype (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)).toMeasure
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.measurePreserving_flatFamilyFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.map_periodicLift_flatFamilyFlip : ∀ {ι : Type u_1} [Fintype ι]
+  [inst : DecidableEq ι] (n : ℕ) [inst_1 : NeZero n] (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι)
+  [inst_2 : Nonempty (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)],
+  MeasureTheory.Measure.map
+      (fun ω => SquareIce.TorusLimit.periodicLift ↑↑(SquareIce.TorusLimit.FlatStar.flipFamily n seeds i ω))
+      (PMF.uniformOfFintype (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)).toMeasure =
+    MeasureTheory.Measure.map (fun ω => SquareIce.TorusLimit.periodicLift ↑↑ω)
+      (PMF.uniformOfFintype (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds)).toMeasure
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.map_periodicLift_flatFamilyFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FiniteComponentFlipDLR.normalizedHeight_boundedComponentFlip_flatStar_apply : ∀
+  {ω : SquareIce.Environment} {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed),
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed →
+    ∀ (z : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.normalizedHeight
+          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω) z =
+        if z = seed then -SquareIce.normalizedHeight ω z else SquareIce.normalizedHeight ω z
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.normalizedHeight_boundedComponentFlip_flatStar_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample : (m : ℕ) →
+  [inst : NeZero (2 * m)] → SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m)
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.normalizedHeight_flatOddSample : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  SquareIce.normalizedHeight
+      (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample m)) =
+    SquareIce.TorusLimit.flatOddHeight
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.normalizedHeight_flatOddSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.boundedComponentFlip_flatOddSample_apply : ∀ (m : ℕ) [inst : NeZero (2 * m)]
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) (z : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.normalizedHeight
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed
+        (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample m)))
+      z =
+    if z = seed then -SquareIce.TorusLimit.flatOddHeight z else SquareIce.TorusLimit.flatOddHeight z
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.boundedComponentFlip_flatOddSample_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.boundedComponentFlip_flatOddSample_ne_periodicLift : ∀ (m : ℕ)
+  [inst : NeZero (2 * m)] {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed)
+  (η : SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m)),
+  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed
+      (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample m)) ≠
+    SquareIce.TorusLimit.periodicLift ↑η
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.boundedComponentFlip_flatOddSample_ne_periodicLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.not_measurePreserving_boundedComponentFlip_zeroWindingMeasure : ∀ (m : ℕ)
+  [inst : NeZero (2 * m)] [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m))]
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed),
+  ¬MeasureTheory.MeasurePreserving
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed)
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure (2 * m))
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure (2 * m))
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.not_measurePreserving_boundedComponentFlip_zeroWindingMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed : SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed' does not depend on any axioms
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.oddFace_clientSeed : SquareIce.OddFace
+  SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.oddFace_clientSeed' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds : Unit → SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds' does not depend on any axioms
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientOdd : ∀ (i : Unit),
+  SquareIce.OddFace (SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds i)
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientOdd' depends on axioms: [propext]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeparated : Pairwise fun i j =>
+  SquareIce.TorusLimit.vertexMod 2 (SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds i) ≠
+    SquareIce.TorusLimit.vertexMod 2 (SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds j)
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeparated' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_flatFamily_conditioning_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingMeasure 2).real
+    {ω |
+      SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt 2 (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω))
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds}
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_flatFamily_conditioning_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_measurePreserving_periodized_flatFamilyFlip : MeasureTheory.MeasurePreserving
+  (⇑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatFamilyFlipEquiv 2
+      SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds ()))
+  (PMF.uniformOfFintype
+      (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment 2
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds)).toMeasure
+  (PMF.uniformOfFintype
+      (SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment 2
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeeds)).toMeasure
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_measurePreserving_periodized_flatFamilyFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_not_all_nativeFlips : ¬∀
+    (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+    MeasureTheory.MeasurePreserving
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip ↑i ⋯)
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2).π
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2).π
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_not_all_nativeFlips' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_nativeFlip_period_values : SquareIce.normalizedHeight
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.oddFace_clientSeed
+        (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample 1)))
+      SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed =
+    -1 ∧
+  SquareIce.normalizedHeight
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed
+        SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.oddFace_clientSeed
+        (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample 1)))
+      (SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.clientSeed + (2, 0)) =
+    1
+'SquareIce.TorusLimit.FiniteComponentFlipDLR.Client.two_nativeFlip_period_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

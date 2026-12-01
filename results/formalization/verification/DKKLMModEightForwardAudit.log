@@ -1,0 +1,1142 @@
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus : Int → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus' does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus : Int → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus' does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.odd_mod_eight : ∀ {n : Int},
+  @Odd.{0} Int Int.instSemiring n →
+    Or
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (Or
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+        (Or
+          (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+              (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+            (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+          (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+              (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+            (@OfNat.ofNat.{0} Int (nat_lit 7) (@instOfNat (nat_lit 7))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.odd_mod_eight' depends on axioms: [propext, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.even_mod_eight : ∀ {n : Int},
+  @Even.{0} Int Int.instAdd n →
+    Or
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      (Or
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (Or
+          (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+              (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+            (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))))
+          (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+              (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+            (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.even_mod_eight' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_or : ∀ (n : Int),
+  Or
+    (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_or' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_or : ∀ (n : Int),
+  Or
+    (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_or' depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_of_eight_dvd_sub : ∀ {a b : Int},
+  @Dvd.dvd.{0} Int Int.instDvd (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8)))
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a) →
+    @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_of_eight_dvd_sub' depends on axioms: [propext, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_of_eight_dvd_sub : ∀ {a b : Int},
+  @Dvd.dvd.{0} Int Int.instDvd (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8)))
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a) →
+    @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_of_eight_dvd_sub' depends on axioms: [propext, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zeta_pair_and_signPow_of_odd : ∀ {n : Int},
+  @Odd.{0} Int Int.instSemiring n →
+    And
+      (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+        And
+          (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (And
+            (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@Eq.{1} Int
+              (SquareIce.signPow
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) n
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+      (And
+        (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+              (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+            (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))) →
+          And
+            (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (And
+              (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) n
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+        (And
+          (@Eq.{1} Int
+              (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+                (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))) →
+            And
+              (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (And
+                (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int
+                  (SquareIce.signPow
+                    (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) n
+                        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+          (@Eq.{1} Int
+              (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+                (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+              (@OfNat.ofNat.{0} Int (nat_lit 7) (@instOfNat (nat_lit 7))) →
+            And
+              (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (And
+                (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@Eq.{1} Int
+                  (SquareIce.signPow
+                    (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) n
+                        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeta_pair_and_signPow_of_odd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpin_eq_zetaPlus_mul_zetaMinus : ∀ {n : Int},
+  @Odd.{0} Int Int.instSemiring n →
+    @Eq.{1} Int
+      (SquareIce.signPow
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) n
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus n)
+        (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus n))
+'SquareIce.TorusLimit.DKKLMAuxiliary.oddSpin_eq_zetaPlus_mul_zetaMinus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_eq_one_of_mod_eight_eq_zero_or_four : ∀ {n : Int},
+  Or
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))) →
+    @Eq.{1} Int
+      (SquareIce.signPow
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) n
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_eq_one_of_mod_eight_eq_zero_or_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_eq_neg_one_of_mod_eight_eq_two_or_six : ∀ {n : Int},
+  Or
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+          (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))) →
+    @Eq.{1} Int
+      (SquareIce.signPow
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) n
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.evenSpin_eq_neg_one_of_mod_eight_eq_two_or_six' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_and_midpoint_of_zetaPlus_ne : ∀ {a b : Int},
+  @Odd.{0} Int Int.instSemiring a →
+    @Odd.{0} Int Int.instSemiring b →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+        @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b) →
+          And
+            (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b))
+            (Or
+              (@Eq.{1} Int
+                (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a b)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (@Eq.{1} Int
+                (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a b)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+                (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_and_midpoint_of_zetaPlus_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_and_midpoint_of_zetaMinus_ne : ∀ {a b : Int},
+  @Odd.{0} Int Int.instSemiring a →
+    @Odd.{0} Int Int.instSemiring b →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+        @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b) →
+          And
+            (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b))
+            (Or
+              (@Eq.{1} Int
+                (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a b)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+              (@Eq.{1} Int
+                (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a b)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+                (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_and_midpoint_of_zetaMinus_ne' depends on axioms: [propext,
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.signPow_ne_of_zetaPlus_ne : ∀ {a b : Int},
+  @Odd.{0} Int Int.instSemiring a →
+    @Odd.{0} Int Int.instSemiring b →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+        @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b) →
+          @Ne.{1} Int
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.signPow_ne_of_zetaPlus_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.signPow_ne_of_zetaMinus_ne : ∀ {a b : Int},
+  @Odd.{0} Int Int.instSemiring a →
+    @Odd.{0} Int Int.instSemiring b →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+        @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b) →
+          @Ne.{1} Int
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.signPow_ne_of_zetaMinus_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mod_eight_eq_zero_or_four_of_evenSpin_eq_one : ∀ {n : Int},
+  @Even.{0} Int Int.instAdd n →
+    @Eq.{1} Int
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) n
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Or
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.mod_eight_eq_zero_or_four_of_evenSpin_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mod_eight_eq_two_or_six_of_evenSpin_eq_neg_one : ∀ {n : Int},
+  @Even.{0} Int Int.instAdd n →
+    @Eq.{1} Int
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) n
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Or
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@Eq.{1} Int
+          (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) n
+            (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.mod_eight_eq_two_or_six_of_evenSpin_eq_neg_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_of_evenSpin_eq_one : ∀ {e a b : Int},
+  @Even.{0} Int Int.instAdd e →
+    @Eq.{1} Int
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+        Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e)
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e)
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+          @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus_eq_of_evenSpin_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_of_evenSpin_eq_neg_one : ∀ {e a b : Int},
+  @Even.{0} Int Int.instAdd e →
+    @Eq.{1} Int
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Or
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+        Or
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e)
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e)
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+          @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a) (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus_eq_of_evenSpin_eq_neg_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.square_zetaPlus_ne : ∀ {e₀ e₁ a b : Int},
+  @Even.{0} Int Int.instAdd e₀ →
+    @Even.{0} Int Int.instAdd e₁ →
+      @Odd.{0} Int Int.instSemiring a →
+        @Odd.{0} Int Int.instSemiring b →
+          Or
+              (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e₀)
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+              (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e₀)
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+            Or
+                (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e₀)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e₀)
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+              Or
+                  (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ a)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                  (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ a)
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+                Or
+                    (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ b)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                    (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ b)
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+                  @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a)
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b) →
+                    And (@Eq.{1} Int e₀ e₁)
+                      (And
+                        (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+                          (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b))
+                        (And
+                          (@Eq.{1} Int
+                            (SquareIce.signPow
+                              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e₀
+                                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                          (And
+                            (@Eq.{1} Int
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e₁
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                            (@Ne.{1} Int
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b
+                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.square_zetaPlus_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.square_zetaMinus_ne : ∀ {e₀ e₁ a b : Int},
+  @Even.{0} Int Int.instAdd e₀ →
+    @Even.{0} Int Int.instAdd e₁ →
+      @Odd.{0} Int Int.instSemiring a →
+        @Odd.{0} Int Int.instSemiring b →
+          Or
+              (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e₀)
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+              (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a e₀)
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+            Or
+                (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e₀)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b e₀)
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+              Or
+                  (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ a)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                  (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ a)
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+                Or
+                    (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ b)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                    (@Eq.{1} Int (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) e₁ b)
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+                  @Ne.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus a)
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinus b) →
+                    And (@Eq.{1} Int e₀ e₁)
+                      (And
+                        (@Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus a)
+                          (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlus b))
+                        (And
+                          (@Eq.{1} Int
+                            (SquareIce.signPow
+                              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e₀
+                                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                            (@Neg.neg.{0} Int Int.instNegInt
+                              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                          (And
+                            (@Eq.{1} Int
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) e₁
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (@Neg.neg.{0} Int Int.instNegInt
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                            (@Ne.{1} Int
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b
+                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.square_zetaMinus_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.even_height_of_even_zero : ∀ {h : Prod.{0, 0} Int Int → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h → ∀ {x : Prod.{0, 0} Int Int}, SquareIce.EvenFace x → @Even.{0} Int Int.instAdd (h x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.even_height_of_even_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.odd_height_of_even_zero : ∀ {h : Prod.{0, 0} Int Int → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h → ∀ {x : Prod.{0, 0} Int Int}, SquareIce.OddFace x → @Odd.{0} Int Int.instSemiring (h x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.odd_height_of_even_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField' does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField' does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpin_eq_zetaFields : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h →
+      ∀ {x : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.OddFace x →
+          @Eq.{1} Int (SquareIce.oddSpin h x)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h x)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h x))
+'SquareIce.TorusLimit.DKKLMAuxiliary.oddSpin_eq_zetaFields' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField_eq_of_evenSpin_eq_one : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h →
+      ∀ {x u v : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.EvenFace x →
+          @Eq.{1} Int (SquareIce.evenSpin h x) (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+            SquareIce.Adjacent x u →
+              SquareIce.Adjacent x v →
+                @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h u)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h v)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField_eq_of_evenSpin_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField_eq_of_evenSpin_eq_neg_one : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h →
+      ∀ {x u v : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.EvenFace x →
+          @Eq.{1} Int (SquareIce.evenSpin h x)
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+            SquareIce.Adjacent x u →
+              SquareIce.Adjacent x v →
+                @Eq.{1} Int (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h u)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h v)
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField_eq_of_evenSpin_eq_neg_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField_ne_on_oddDiagonal : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Ne.{1} Int
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x))) →
+          And
+            (@Eq.{1} Int
+              (h
+                (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+              (h
+                (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x))))
+            (And
+              (@Eq.{1} Int
+                (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h
+                  (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+                (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h
+                  (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x))))
+              (And
+                (@Eq.{1} Int
+                  (SquareIce.evenSpin h
+                    (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (And
+                  (@Eq.{1} Int
+                    (SquareIce.evenSpin h
+                      (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                  (@Ne.{1} Int
+                    (SquareIce.oddSpin h
+                      (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+                    (SquareIce.oddSpin h
+                      (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField_ne_on_oddDiagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField_ne_on_oddDiagonal : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int},
+  @Even.{0} Int Int.instAdd
+      (h
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+    SquareIce.OneLipschitz h →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Ne.{1} Int
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField h
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x))) →
+          And
+            (@Eq.{1} Int
+              (h
+                (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+              (h
+                (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x))))
+            (And
+              (@Eq.{1} Int
+                (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h
+                  (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+                (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField h
+                  (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x))))
+              (And
+                (@Eq.{1} Int
+                  (SquareIce.evenSpin h
+                    (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (And
+                  (@Eq.{1} Int
+                    (SquareIce.evenSpin h
+                      (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal x)))
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Ne.{1} Int
+                    (SquareIce.oddSpin h
+                      (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))
+                    (SquareIce.oddSpin h
+                      (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal x)))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField_ne_on_oddDiagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight_zero_even : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool),
+  @Even.{0} Int Int.instAdd
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight_zero_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight_oneLipschitz : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool),
+  SquareIce.OneLipschitz (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a)
+'SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight_oneLipschitz' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.even_gaugeHeight : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool) {x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.EvenFace x → @Even.{0} Int Int.instAdd (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.even_gaugeHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.odd_gaugeHeight : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool) {x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x → @Odd.{0} Int Int.instSemiring (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.odd_gaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool → SquareIce.Environment.Torus.Vertex L → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool → SquareIce.Environment.Torus.Vertex L → Int
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_vertexMod : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a (SquareIce.TorusLimit.vertexMod L x))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zetaPlusField (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a) x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_vertexMod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_vertexMod : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a (SquareIce.TorusLimit.vertexMod L x))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zetaMinusField (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a) x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_vertexMod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool →
+      Finset.{0} (SquareIce.Environment.Torus.Vertex L) → Finset.{0} (SquareIce.Environment.Torus.Vertex L)
+'SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges : {L : Nat} →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool →
+      Finset.{0} (SquareIce.Environment.Torus.Vertex L) → Finset.{0} (SquareIce.Environment.Torus.Vertex L)
+'SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mem_openPlusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (x : SquareIce.Environment.Torus.Vertex L),
+  Iff
+    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x)
+    (And
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        B x)
+      (And
+        (@Eq.{1} Bool
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          Bool.true)
+        (@Eq.{1} Bool
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          Bool.true)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.mem_openPlusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mem_openMinusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (x : SquareIce.Environment.Torus.Vertex L),
+  Iff
+    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x)
+    (And
+      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+        B x)
+      (And
+        (@Eq.{1} Bool
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          Bool.false)
+        (@Eq.{1} Bool
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          Bool.false)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.mem_openMinusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges_subset : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+    (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) B
+'SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges_subset : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+    (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) B
+'SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.disjoint_openPlusEdges_openMinusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @Disjoint.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+    (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))
+    (@Finset.instOrderBot.{0} (SquareIce.Environment.Torus.Vertex L))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.disjoint_openPlusEdges_openMinusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges_union_openMinusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        @Eq.{1} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Union.union.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Finset.instUnion.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+              @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B))
+          B
+'SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges_union_openMinusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin_eq_true_of_evenSpin_eq_one : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {x : SquareIce.InfiniteVolume.Lattice},
+      SquareIce.EvenFace x →
+        @Eq.{1} Int (SquareIce.evenSpin (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a) x)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+          @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a (SquareIce.TorusLimit.vertexMod L x))
+            Bool.true
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin_eq_true_of_evenSpin_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin_eq_false_of_evenSpin_eq_neg_one : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {x : SquareIce.InfiniteVolume.Lattice},
+      SquareIce.EvenFace x →
+        @Eq.{1} Int (SquareIce.evenSpin (@SquareIce.TorusLimit.DKKLMAuxiliary.gaugeHeight L a) x)
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+          @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a (SquareIce.TorusLimit.vertexMod L x))
+            Bool.false
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin_eq_false_of_evenSpin_eq_neg_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_fst : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (x : SquareIce.Environment.Torus.Vertex L),
+  SquareIce.EvenFace
+    (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_fst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_snd : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (x : SquareIce.Environment.Torus.Vertex L),
+  SquareIce.EvenFace
+    (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.evenFace_evenDiagonal_snd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mem_openPlusEdges_of_torusZetaPlusField_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Admissible.{0} (SquareIce.Environment.Torus.Vertex L)
+          (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.oddAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          B →
+        ∀ (x : SquareIce.Environment.Torus.Vertex L),
+          @Ne.{1} Int
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+                (SquareIce.TorusLimit.vertexMod L
+                  (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+                (SquareIce.TorusLimit.vertexMod L
+                  (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))) →
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+              (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x
+'SquareIce.TorusLimit.DKKLMAuxiliary.mem_openPlusEdges_of_torusZetaPlusField_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.mem_openMinusEdges_of_torusZetaMinusField_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Admissible.{0} (SquareIce.Environment.Torus.Vertex L)
+          (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.oddAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          B →
+        ∀ (x : SquareIce.Environment.Torus.Vertex L),
+          @Ne.{1} Int
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+                (SquareIce.TorusLimit.vertexMod L
+                  (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+                (SquareIce.TorusLimit.vertexMod L
+                  (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))) →
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+              (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x
+'SquareIce.TorusLimit.DKKLMAuxiliary.mem_openMinusEdges_of_torusZetaMinusField_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_eq_of_torusZetaPlusField_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (x : SquareIce.Environment.Torus.Vertex L),
+  @Ne.{1} Int
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))) →
+    @Eq.{1} Int
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_eq_of_torusZetaPlusField_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_eq_of_torusZetaMinusField_ne : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (x : SquareIce.Environment.Torus.Vertex L),
+  @Ne.{1} Int
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))) →
+    @Eq.{1} Int
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+        (SquareIce.TorusLimit.vertexMod L
+          (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_eq_of_torusZetaMinusField_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_eq_of_not_mem_openPlusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Admissible.{0} (SquareIce.Environment.Torus.Vertex L)
+          (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.oddAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          B →
+        ∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B,
+          @Eq.{1} Int
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+              (SquareIce.TorusLimit.vertexMod L
+                (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField L inst a
+              (SquareIce.TorusLimit.vertexMod L
+                (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaPlusField_eq_of_not_mem_openPlusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_eq_of_not_mem_openMinusEdges : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Admissible.{0} (SquareIce.Environment.Torus.Vertex L)
+          (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.oddAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+          B →
+        ∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B,
+          @Eq.{1} Int
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+              (SquareIce.TorusLimit.vertexMod L
+                (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField L inst a
+              (SquareIce.TorusLimit.vertexMod L
+                (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.torusZetaMinusField_eq_of_not_mem_openMinusEdges' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

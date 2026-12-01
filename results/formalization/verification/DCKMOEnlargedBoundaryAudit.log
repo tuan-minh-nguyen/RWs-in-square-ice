@@ -1,0 +1,2112 @@
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [@SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_lower : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @LE.le Int Int.instLEInt (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_eq_on_boundary : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+    @Eq Int (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.ξ D X v)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D) →
+          (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) →
+            (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                @LE.le Int Int.instLEInt
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+                  (u v)) →
+              SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_condition_iff : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (hu :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v))
+  (g : SquareIce.RaySpinkaPlanarFKG.PlanarHeight D),
+  Iff
+    (@SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B' u
+        hu)
+      g)
+    (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+          (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+        And
+          (@LE.le Int Int.instLEInt
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              g v))
+          (@LE.le Int Int.instLEInt
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              g v)
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) →
+          @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+            (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) →
+              (hu :
+                  ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                    @LE.le Int Int.instLEInt
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+                      (u v)) →
+                (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                    @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+                        (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                        (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+                      @Eq Int (u v)
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                          v)) →
+                  @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst
+                        X inst_1 B' u hu) →
+                    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_admissible : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)),
+  @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+    ∀ (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+      (hu :
+        ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @LE.le Int Int.instLEInt
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v)),
+      (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+              (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+            @Eq Int (u v)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)) →
+        @SquareIce.RaySpinkaPlanarFKG.Admissible D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+            u hu)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D →
+          (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) →
+            @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+              Equiv
+                (@Subtype
+                  (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  fun h =>
+                  @Membership.mem
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                    (Set
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@Set.instMembership
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                      inst_1 B')
+                    (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                    inst_1 B'
+                    (fun v =>
+                      @abs Int instLatticeInt Int.instAddGroup
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                          v))
+                    ⋯))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumBoundary_compare : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (F : SquareIce.RaySpinkaPlanarFKG.PlanarHeight D → Real),
+  @Monotone (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) Real
+      (@Subtype.preorder (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+        (@Pi.preorder (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+          @PartialOrder.toPreorder Int
+            (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+              (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+                (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                  (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                    Int.instConditionallyCompleteLinearOrder)))))
+        fun x =>
+        @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+          (@SetLike.instMembership
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt)))
+          (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+      Real.instPreorder F →
+    let C :=
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1) ⋯;
+    let C' :=
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯;
+    @LE.le Real Real.instLE
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (∑ g,
+          F
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) g))
+        (@Nat.cast Real Real.instNatCast
+          (@Fintype.card (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+            (@SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype D C ⋯))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (∑ g,
+          F
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C' h) g))
+        (@Nat.cast Real Real.instNatCast
+          (@Fintype.card (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C')
+            (@SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype D C' ⋯))))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum.congr_simp : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (m m_1 : Int) (e_m : @Eq Int m m_1)
+  (hm :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+          (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+        @LE.le Int Int.instLEInt m (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.ξ D X v)),
+  @Eq
+    (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1 m hm)
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1 m_1 ⋯)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [@SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue.congr_simp : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X X_1 : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  (e_X : @Eq (SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) X X_1)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v v_1 : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Eq (@Set.Elem SquareIce.InfiniteVolume.Lattice D) v v_1 →
+    @Eq Int (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X_1 ⋯ v_1)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue.eq_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Eq Int (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+    (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+      (fun x =>
+        @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+          (@SetLike.instMembership
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt)))
+          (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+      (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+        (fun h =>
+          @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1
+          (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) ⋯))
+      v)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_eq_on_boundary : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+    @Eq Int (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.ξ D X v)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_eq_on_boundary depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_lower : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @LE.le Int Int.instLEInt (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue_lower depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D) →
+          (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) →
+            (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                @LE.le Int Int.instLEInt
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+                  (u v)) →
+              SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @LE.le Int Int.instLEInt
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v) →
+    Not
+        (@LE.le Int
+          (@Preorder.toLE Int
+            (@PartialOrder.toPreorder Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+      False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_2 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D) ⦃z : Int⦄,
+  @LE.le Int
+      (@Preorder.toLE Int
+        (@PartialOrder.toPreorder Int
+          (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                  Int.instConditionallyCompleteLinearOrder))))))
+      (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+        (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      z →
+    @LE.le Int Int.instLEInt (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) →
+      Not (@LE.le Int Int.instLEInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))) z) → False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_3 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int),
+  (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v)) →
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le (WithBotTop Int)
+        (@WithBot.instLE (WithTop Int)
+          (@WithTop.instLE Int
+            (@Preorder.toLE Int
+              (@PartialOrder.toPreorder Int
+                (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                        Int.instConditionallyCompleteLinearOrder))))))))
+        (@WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_4 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)),
+  @Disjoint (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+    (@SemilatticeInf.toPartialOrder (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Lattice.toSemilatticeInf (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+        (@DistribLattice.toLattice (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instDistribLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))))
+    (@BoundedOrder.toOrderBot (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Preorder.toLE (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+        (@PartialOrder.toPreorder (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@SemilatticeInf.toPartialOrder (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+            (@Lattice.toSemilatticeInf (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@DistribLattice.toLattice (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                (@Set.instDistribLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))))))
+      (@Set.instBoundedOrder (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))
+    B'
+    (@EmptyCollection.emptyCollection (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instEmptyCollection (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_4 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_5 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+    ∀ ⦃z : Int⦄,
+      @Membership.mem Int (Set Int) (@Set.instMembership Int)
+          (SquareIce.RaySpinkaPlanarFKG.IntegerInterval
+            (@WithBotTop.coe Int
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+                (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (@WithBotTop.coe Int
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+                (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+          z →
+        @Membership.mem Int (Set Int) (@Set.instMembership Int)
+          (@Set.Ici Int
+            (@PartialOrder.toPreorder Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                      Int.instConditionallyCompleteLinearOrder)))))
+            (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          z
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_6 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) (a : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@EmptyCollection.emptyCollection (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+        (@Set.instEmptyCollection (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))
+      a →
+    @Eq (Set Int)
+      (SquareIce.RaySpinkaPlanarFKG.IntegerInterval
+        (@WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 a)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u a)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+      (@Neg.neg (Set Int)
+        (@InvolutiveNeg.toNeg (Set Int)
+          (@Set.involutiveNeg Int
+            (@HasDistribNeg.toInvolutiveNeg Int
+              (@Distrib.toMul Int
+                (@NonUnitalNonAssocSemiring.toDistrib Int
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Int
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Int
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Int
+                        (@CommRing.toNonUnitalCommRing Int Int.instCommRing))))))
+              (@NonUnitalNonAssocRing.toHasDistribNeg Int
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Int
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Int
+                    (@CommRing.toNonUnitalCommRing Int Int.instCommRing)))))))
+        (SquareIce.RaySpinkaPlanarFKG.IntegerInterval
+          (@WithBotTop.coe Int
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 a)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (@WithBotTop.coe Int
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u a)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData._proof_6 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData.eq_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (hu :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v)),
+  @Eq (SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B' u hu)
+    (@SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.mk D B'
+      (@EmptyCollection.emptyCollection (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+        (@Set.instEmptyCollection (@Set.Elem SquareIce.InfiniteVolume.Lattice D)))
+      (fun v =>
+        @WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (fun v =>
+        @WithBotTop.coe Int
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      ⋯ ⋯ ⋯ ⋯)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_admissible : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)),
+  @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+    ∀ (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+      (hu :
+        ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @LE.le Int Int.instLEInt
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v)),
+      (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+              (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+            @Eq Int (u v)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)) →
+        @SquareIce.RaySpinkaPlanarFKG.Admissible D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+            u hu)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_admissible depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_admissible._proof_1_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (hu :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v))
+  ⦃g k :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B' u
+        hu)⦄
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Eq Int
+      (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B' u hu)
+                h)
+            g)
+          v)
+        (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B' u hu)
+                h)
+            k)
+          v)
+        (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+    Not
+        (@Eq Int
+          (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (fun x =>
+              @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@SetLike.instMembership
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt)))
+                (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun x =>
+                @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                    inst_1 B' u hu)
+                  x)
+              g)
+            v)
+          (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (fun x =>
+              @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@SetLike.instMembership
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt)))
+                (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun x =>
+                @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                    inst_1 B' u hu)
+                  x)
+              k)
+            v)) →
+      False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_admissible._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_condition_iff : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (hu :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v))
+  (g : SquareIce.RaySpinkaPlanarFKG.PlanarHeight D),
+  Iff
+    (@SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B' u
+        hu)
+      g)
+    (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+          (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+        And
+          (@LE.le Int Int.instLEInt
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              g v))
+          (@LE.le Int Int.instLEInt
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              g v)
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData_condition_iff depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D →
+          (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) →
+            @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+              Equiv
+                (@Subtype
+                  (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  fun h =>
+                  @Membership.mem
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                    (Set
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@Set.instMembership
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                      inst_1 B')
+                    (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                    inst_1 B'
+                    (fun v =>
+                      @abs Int instLatticeInt Int.instAddGroup
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                          v))
+                    ⋯))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  And
+      (@LE.le Int Int.instLEInt
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B'
+                  (fun v =>
+                    @abs Int instLatticeInt Int.instAddGroup
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                        v))
+                  ⋯)
+                h)
+            g)
+          v))
+      (@LE.le Int Int.instLEInt
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B'
+                  (fun v =>
+                    @abs Int instLatticeInt Int.instAddGroup
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                        v))
+                  ⋯)
+                h)
+            g)
+          v)
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+    @LE.le Int
+        (@Preorder.toLE Int
+          (@PartialOrder.toPreorder Int
+            (@SemilatticeInf.toPartialOrder Int
+              (@Lattice.toSemilatticeInf Int
+                (@DistribLattice.toLattice Int (@instDistribLatticeOfLinearOrder Int Int.instLinearOrder))))))
+        (@Neg.neg Int
+          (@NegZeroClass.toNeg Int
+            (@SubNegZeroMonoid.toNegZeroClass Int
+              (@SubtractionMonoid.toSubNegZeroMonoid Int (@AddGroup.toSubtractionMonoid Int Int.instAddGroup))))
+          (@abs Int (@DistribLattice.toLattice Int (@instDistribLatticeOfLinearOrder Int Int.instLinearOrder))
+            Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) →
+      Not
+          (And
+            (@LE.le Int
+              (@Preorder.toLE Int
+                (@PartialOrder.toPreorder Int
+                  (@SemilatticeInf.toPartialOrder Int
+                    (@Lattice.toSemilatticeInf Int
+                      (@DistribLattice.toLattice Int (@instDistribLatticeOfLinearOrder Int Int.instLinearOrder))))))
+              (@Neg.neg Int
+                (@NegZeroClass.toNeg Int
+                  (@SubNegZeroMonoid.toNegZeroClass Int
+                    (@SubtractionMonoid.toSubNegZeroMonoid Int
+                      (@SubtractionCommMonoid.toSubtractionMonoid Int
+                        (@AddCommGroup.toDivisionAddCommMonoid Int Int.instAddCommGroup)))))
+                (@abs Int instLatticeInt Int.instAddGroup
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)))
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+                (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (fun x =>
+                    @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                          instLatticeInt))
+                      (@SetLike.instMembership
+                        (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt))
+                        (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt)))
+                      (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+                  (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D
+                          inst X inst_1 B'
+                          (fun v =>
+                            @abs Int instLatticeInt Int.instAddGroup
+                              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X
+                                inst_1 v))
+                          ⋯)
+                        h)
+                    g)
+                  v)
+                (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+            (@LE.le Int
+              (@Preorder.toLE Int
+                (@PartialOrder.toPreorder Int
+                  (@SemilatticeInf.toPartialOrder Int
+                    (@Lattice.toSemilatticeInf Int
+                      (@DistribLattice.toLattice Int (@instDistribLatticeOfLinearOrder Int Int.instLinearOrder))))))
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+                (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (fun x =>
+                    @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                          instLatticeInt))
+                      (@SetLike.instMembership
+                        (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt))
+                        (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt)))
+                      (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+                  (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D
+                          inst X inst_1 B'
+                          (fun v =>
+                            @abs Int instLatticeInt Int.instAddGroup
+                              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X
+                                inst_1 v))
+                          ⋯)
+                        h)
+                    g)
+                  v)
+                (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              (@abs Int instLatticeInt Int.instAddGroup
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)))) →
+        False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_10 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (hD : SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D)
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (h :
+    @Subtype
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+      fun h =>
+      @Membership.mem
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+        (Set
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@Set.instMembership
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+        (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)),
+  @Eq
+    (@Subtype
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+      fun x =>
+      @Membership.mem
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+        (Set
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@Set.instMembership
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+        (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) x))
+    (@Subtype.mk
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+      (fun h =>
+        @Membership.mem
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+          (Set
+            (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+          (@Set.instMembership
+            (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+          (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X inst_1 B' hB
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯ ⋯
+        (@Subtype.mk (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (fun h =>
+            @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1
+                B'
+                (fun v =>
+                  @abs Int instLatticeInt Int.instAddGroup
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+                ⋯)
+              h)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun h =>
+                @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+              (@Subtype.val
+                (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                (fun h =>
+                  @Membership.mem
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                    (Set
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@Set.instMembership
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                      inst_1 B')
+                    (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                h)))
+          ⋯))
+      ⋯)
+    h
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_10 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_11 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+    @LE.le Int Int.instLEInt
+      (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+        (fun x =>
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@SetLike.instMembership
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                  instLatticeInt)))
+            (SquareIce.RaySpinkaPlanarFKG.planarProfileSublattice D) x)
+        (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarProfile D)
+          (fun x =>
+            @SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) x)
+          (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X inst_1
+              B' hB
+              (fun v =>
+                @abs Int instLatticeInt Int.instAddGroup
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+              ⋯ ⋯ g)))
+        v)
+      (@abs Int instLatticeInt Int.instAddGroup
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) ⋯))
+          v))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_11 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_12 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)],
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D →
+    ∀ (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (hB :
+        @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+            (fun v =>
+              @abs Int instLatticeInt Int.instAddGroup
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+            ⋯)),
+      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+          (fun v =>
+            @abs Int instLatticeInt Int.instAddGroup
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+          ⋯)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@Subtype.val
+              (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+              (fun h =>
+                @Membership.mem
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  (Set
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@Set.instMembership
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                    inst_1 B')
+                  (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+              (@Subtype.mk
+                (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                (fun h =>
+                  @Membership.mem
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                    (Set
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@Set.instMembership
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                      inst_1 B')
+                    (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X
+                  inst_1 B' hB
+                  (fun v =>
+                    @abs Int instLatticeInt Int.instAddGroup
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                        v))
+                  ⋯ ⋯ g)
+                ⋯))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_12 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_13 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (hD : SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D)
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯)),
+  @Eq
+    (@Subtype (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) fun x =>
+      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+          (fun v =>
+            @abs Int instLatticeInt Int.instAddGroup
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+          ⋯)
+        x)
+    (@Subtype.mk (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (fun h =>
+        @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+            (fun v =>
+              @abs Int instLatticeInt Int.instAddGroup
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+            ⋯)
+          h)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+        (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+        SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5
+        (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (fun h =>
+            @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+          (@Subtype.val
+            (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+            (fun h =>
+              @Membership.mem
+                (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                (Set
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                (@Set.instMembership
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1
+                  B')
+                (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+            (@Subtype.mk
+              (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+              (fun h =>
+                @Membership.mem
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  (Set
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@Set.instMembership
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                    inst_1 B')
+                  (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X inst_1
+                B' hB
+                (fun v =>
+                  @abs Int instLatticeInt Int.instAddGroup
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+                ⋯ ⋯ g)
+              ⋯))))
+      ⋯)
+    g
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_13 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_2 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (h :
+    @Subtype
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+      fun h =>
+      @Membership.mem
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+        (Set
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@Set.instMembership
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+        (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  Not
+      (@Eq Int
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+                (@Subtype.val
+                  (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  (fun h =>
+                    @Membership.mem
+                      (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                      (Set
+                        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                      (@Set.instMembership
+                        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                        inst_1 B')
+                      (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                  h))
+              v)
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@Subtype.val
+              (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+              (fun h =>
+                @Membership.mem
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  (Set
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@Set.instMembership
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                    inst_1 B')
+                  (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+              h))
+          v)) →
+    False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_3 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  Not
+      (@Eq Int
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+            (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (fun x =>
+                @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                      instLatticeInt))
+                  (@SetLike.instMembership
+                    (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt))
+                    (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                    (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                        instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+              (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                      inst_1 B'
+                      (fun v =>
+                        @abs Int instLatticeInt Int.instAddGroup
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X
+                            inst_1 v))
+                      ⋯)
+                    h)
+                g)
+              v)
+            (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B'
+                  (fun v =>
+                    @abs Int instLatticeInt Int.instAddGroup
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                        v))
+                  ⋯)
+                h)
+            g)
+          v)) →
+    False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_4 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @LE.le Int
+    (@Preorder.toLE Int
+      (@PartialOrder.toPreorder Int
+        (@SemilatticeInf.toPartialOrder Int (@Lattice.toSemilatticeInf Int instLatticeInt))))
+    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+    (@abs Int instLatticeInt Int.instAddGroup
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5 : @Bool.rec
+  (fun x => Prop) (Not (@Even Int Int.instAdd (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+  (@Even Int Int.instAdd (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))) Bool.true
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_6 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)],
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D →
+    ∀ (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (h :
+        @Subtype
+          (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+          fun h =>
+          @Membership.mem
+            (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+            (Set
+              (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+            (@Set.instMembership
+              (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+            (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)),
+      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+          (fun v =>
+            @abs Int instLatticeInt Int.instAddGroup
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+          ⋯)
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@Subtype.val
+              (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+              (fun h =>
+                @Membership.mem
+                  (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                  (Set
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@Set.instMembership
+                    (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X
+                    inst_1 B')
+                  (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+              h)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_6 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_7 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+    @Eq Int
+      (@abs Int instLatticeInt Int.instAddGroup
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_7 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_8 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯))
+  (huB :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+          (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+        @Eq Int
+          (@abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+    @LE.le Int Int.instLEInt
+      (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+        (fun x =>
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@SetLike.instMembership
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                  instLatticeInt)))
+            (SquareIce.RaySpinkaPlanarFKG.planarProfileSublattice D) x)
+        (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarProfile D)
+          (fun x =>
+            @SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) x)
+          (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X inst_1
+              B' hB
+              (fun v =>
+                @abs Int instLatticeInt Int.instAddGroup
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+              ⋯ huB g)))
+        v)
+      (@abs Int instLatticeInt Int.instAddGroup
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) ⋯))
+          v))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_8 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_9 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (hD : SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating D)
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (h :
+    @Subtype
+      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+      fun h =>
+      @Membership.mem
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+        (Set
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@Set.instMembership
+          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D inst X inst_1 B')
+        (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) B' v →
+    @LE.le Int Int.instLEInt
+      (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+        (fun x =>
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@SetLike.instMembership
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                  instLatticeInt)))
+            (SquareIce.RaySpinkaPlanarFKG.planarProfileSublattice D) x)
+        (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarProfile D)
+          (fun x =>
+            @SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) x)
+          (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom D inst X inst_1
+              B' hB
+              (fun v =>
+                @abs Int instLatticeInt Int.instAddGroup
+                  (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+              ⋯ ⋯
+              (@Subtype.mk (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                      inst_1 B'
+                      (fun v =>
+                        @abs Int instLatticeInt Int.instAddGroup
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X
+                            inst_1 v))
+                      ⋯)
+                    h)
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+                  (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                  SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_5
+                  (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+                    (@Subtype.val
+                      (@SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                      (fun h =>
+                        @Membership.mem
+                          (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X))
+                          (Set
+                            (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                          (@Set.instMembership
+                            (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D
+                              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)))
+                          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimumAbsoluteEvent D
+                            inst X inst_1 B')
+                          (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D
+                            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h))
+                      h)))
+                ⋯))))
+        v)
+      (@abs Int instLatticeInt Int.instAddGroup
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X) h)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.levelRaisedMinimum D X inst inst_1
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) ⋯))
+          v))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumAbsoluteEquiv._proof_9 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumBoundary_compare : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+  (hB :
+    @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B')
+  (F : SquareIce.RaySpinkaPlanarFKG.PlanarHeight D → Real),
+  @Monotone (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) Real
+      (@Subtype.preorder (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+        (@Pi.preorder (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+          @PartialOrder.toPreorder Int
+            (@ConditionallyCompletePartialOrderSup.toPartialOrder Int
+              (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup Int
+                (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder Int
+                  (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Int
+                    Int.instConditionallyCompleteLinearOrder)))))
+        fun x =>
+        @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+          (@SetLike.instMembership
+            (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+            (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt)))
+          (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+      Real.instPreorder F →
+    let C :=
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1) ⋯;
+    let C' :=
+      @SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B'
+        (fun v =>
+          @abs Int instLatticeInt Int.instAddGroup
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v))
+        ⋯;
+    @LE.le Real Real.instLE
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (∑ g,
+          F
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) g))
+        (@Nat.cast Real Real.instNatCast
+          (@Fintype.card (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+            (@SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype D C ⋯))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (∑ g,
+          F
+            (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C' h) g))
+        (@Nat.cast Real Real.instNatCast
+          (@Fintype.card (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C')
+            (@SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype D C' ⋯))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedMinimumBoundary_compare depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)] →
+    (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D) →
+      [inst_1 :
+          @SquareIce.RaySpinkaPlanarFKG.Admissible D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)] →
+        (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) →
+          @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+            (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int) →
+              (hu :
+                  ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                    @LE.le Int Int.instLEInt
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+                      (u v)) →
+                (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+                    @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+                        (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                        (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+                      @Eq Int (u v)
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1
+                          v)) →
+                  @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst
+                        X inst_1 B' u hu) →
+                    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+                      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._boxed does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_1 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)) (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+  (hu :
+    ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+      @LE.le Int Int.instLEInt
+        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v))
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1 B' u
+        hu))
+  (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+  And
+      (@LE.le Int Int.instLEInt
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B' u hu)
+                h)
+            g)
+          v))
+      (@LE.le Int Int.instLEInt
+        (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+          (fun x =>
+            @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+              (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i => instLatticeInt))
+              (@SetLike.instMembership
+                (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt))
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                    instLatticeInt)))
+              (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+          (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h =>
+              @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                  inst_1 B' u hu)
+                h)
+            g)
+          v)
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (u v)
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))) →
+    @Eq Int (u v) (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) →
+      @Eq Int (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.ξ D X v) →
+        Not
+            (@Eq Int
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+                (@Subtype.val (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                  (fun x =>
+                    @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                      (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                          instLatticeInt))
+                      (@SetLike.instMembership
+                        (@Sublattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt))
+                        (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                        (@Sublattice.instSetLike (@Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+                          (@Pi.instLattice (@Set.Elem SquareIce.InfiniteVolume.Lattice D) (fun a => Int) fun i =>
+                            instLatticeInt)))
+                      (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice D) x)
+                  (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (fun h =>
+                      @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                        (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D
+                          inst X inst_1 B' u hu)
+                        h)
+                    g)
+                  v)
+                (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.ξ D X v)) →
+          False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_2 : @Bool.rec
+  (fun x => Prop)
+  (Not (@Even Int Int.instAdd (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+  (@Even Int Int.instAdd (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+  Bool.true
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_3 : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype (@Set.Elem SquareIce.InfiniteVolume.Lattice D)]
+  (X : SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary D)
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)]
+  (B' : Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D)),
+  @LE.le (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@Set.instLE (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) B' →
+    ∀ (u : @Set.Elem SquareIce.InfiniteVolume.Lattice D → Int)
+      (hu :
+        ∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @LE.le Int Int.instLEInt
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v) (u v)),
+      (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice D),
+          @Membership.mem (@Set.Elem SquareIce.InfiniteVolume.Lattice D)
+              (Set (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@Set.instMembership (@Set.Elem SquareIce.InfiniteVolume.Lattice D))
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.B D X) v →
+            @Eq Int (u v)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.raisedValue D inst X inst_1 v)) →
+        ∀
+          (g :
+            @SquareIce.RaySpinkaPlanarFKG.SignedHom D
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X inst_1
+                B' u hu)),
+          @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data D X)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.heightTranslate D
+              (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+              SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_2
+              (@Subtype.val (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition D
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.translatedBoundaryData D inst X
+                      inst_1 B' u hu)
+                    h)
+                g))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._redArg does not depend on any axioms
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._redArg._closed_0 does not depend on any axioms
+SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.untranslateBoundaryHom._redArg._closed_1 does not depend on any axioms
+Audited 40 declarations in SquareIce.Probability.DCKMOEnlargedBoundary

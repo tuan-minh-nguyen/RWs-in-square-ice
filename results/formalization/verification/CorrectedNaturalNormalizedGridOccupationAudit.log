@@ -1,0 +1,200 @@
+@SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.isStronglyPredictable_of_stronglyAdapted_of_isLeftContinuous : ∀
+  {Ω : Type u_1} {E : Type u_2} {m : MeasurableSpace Ω} [inst : TopologicalSpace E]
+  [TopologicalSpace.PseudoMetrizableSpace E] {ℱ : MeasureTheory.Filtration NNReal m} {u : NNReal → Ω → E},
+  MeasureTheory.StronglyAdapted ℱ u →
+    (∀ (ω : Ω) (t : NNReal), ContinuousWithinAt (fun s => u s ω) (Set.Iio t) t) →
+      MeasureTheory.IsStronglyPredictable ℱ u
+@SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.isStronglyPredictable_fixedTimePhysicalBracketOccupation_of_reconstruction : ∀
+  {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable} {ω : SquareIce.Environment}
+  {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start)
+      (SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start)
+@SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.fixedTimePhysicalBracketOccupation_whittPathPackage : ∀
+  {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable} {ω : SquareIce.Environment}
+  {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    MeasureTheory.IsStronglyPredictable
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start)
+        (SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start) ∧
+      (∀ (t : NNReal),
+          MeasureTheory.Integrable
+            (SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+              t)
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)) ∧
+        (∀ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+            LocallyBoundedVariationOn
+              (fun t =>
+                SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                  start t z)
+              Set.univ) ∧
+          (∀ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              Continuous fun t =>
+                SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                  start t z) ∧
+            (∀ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                    start 0 z =
+                  0) ∧
+              ∀ (T : NNReal) (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.realPathMaxJump
+                    (fun t =>
+                      SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F
+                        ω start t z)
+                    T =
+                  0
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.normalizedContinuousWindowGridCovariation_add_one_eq_physicalOccupation_currentResidue : ∀
+  (a : ℝ) {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable}
+  {ω : SquareIce.Environment} {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    ∀ (s δ : NNReal) (n : ℕ),
+      SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a i i F ω
+          start s δ (n + 1) =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+        fun z =>
+        SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a i i F ω
+            start s δ n z +
+          (a ^ 2)⁻¹ •
+            ↑((SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                          start)[SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation
+                          i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) |
+                        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                          (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)]
+                      z -
+                    SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                      start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n) z +
+                  (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                        start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                        i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) |
+                      ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)]
+                    z -
+                (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                      start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                      i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n) |
+                    ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)]
+                  z)
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.normalizedContinuousWindowGridCovariation_eq_sum_physicalOccupation_currentResidue : ∀
+  (a : ℝ) {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable}
+  {ω : SquareIce.Environment} {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    ∀ (s δ : NNReal) (n : ℕ),
+      SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a i i F ω
+          start s δ n =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+        fun z =>
+        ∑ k ∈ Finset.range n,
+          (a ^ 2)⁻¹ •
+            ↑((SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                          start)[SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation
+                          i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (k + 1)) |
+                        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                          (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ k)]
+                      z -
+                    SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                      start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ k) z +
+                  (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                        start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                        i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (k + 1)) |
+                      ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ k)]
+                    z -
+                (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                      start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                      i F ω start (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ k) |
+                    ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ k)]
+                  z)
+@SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.martingale_normSq_sub_occupation_iff_martingale_projectedCurrentResidue : ∀
+  {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable} {ω : SquareIce.Environment}
+  {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    (MeasureTheory.Martingale
+        (fun t z =>
+          Complex.normSq
+              ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start t z).ofLp
+                i) -
+            SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t
+              z)
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) ↔
+      MeasureTheory.Martingale
+        (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.jointNaturalCurrentResidueProjection i F ω
+          start)
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+@SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupationClient.normalizedContinuousWindowGridCovariation_one_two_fifth_oneThird_client : ∀
+  {i : SquareIce.InfiniteVolume.Axis} {F : SquareIce.FullPlaneWalk.BoundedObservable} {ω : SquareIce.Environment}
+  {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i F ω start s),
+  (∀ (s : NNReal) (A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) A = 0 → MeasurableSet A) →
+    SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation 2 i i F ω
+        start (1 / 5) (1 / 3) 1 =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      fun z =>
+      SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation 2 i i F ω
+          start (1 / 5) (1 / 3) 0 z +
+        (1 / 4) •
+          ↑((SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                        start)[SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation
+                        i F ω start (8 / 15) |
+                      ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                        (1 / 5)]
+                    z -
+                  SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω
+                    start (1 / 5) z +
+                (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                      start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                      i F ω start (8 / 15) |
+                    ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                      (1 / 5)]
+                  z -
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                    start)[SquareIce.FullPlaneWalk.PhysicalOccupationConditionalDefect.physicalCurrentResidueCorrection
+                    i F ω start (1 / 5) |
+                  ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+                    (1 / 5)]
+                z)
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.isStronglyPredictable_of_stronglyAdapted_of_isLeftContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.isStronglyPredictable_fixedTimePhysicalBracketOccupation_of_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.fixedTimePhysicalBracketOccupation_whittPathPackage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.normalizedContinuousWindowGridCovariation_add_one_eq_physicalOccupation_currentResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.normalizedContinuousWindowGridCovariation_eq_sum_physicalOccupation_currentResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupation.martingale_normSq_sub_occupation_iff_martingale_projectedCurrentResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridOccupationClient.normalizedContinuousWindowGridCovariation_one_two_fifth_oneThird_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,401 @@
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.expect_conditionalRawBand_mul_of_ne : ∀ {m n : ℕ},
+  m ≠ n →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      (Finset.univ.expect fun ε =>
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.conditionalRawBand
+              (SquareIce.ComponentBandBridge.dyadicScale m) s hgood x ε *
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.conditionalRawBand
+              (SquareIce.ComponentBandBridge.dyadicScale n) s hgood y ε) =
+        0
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.expect_conditionalRawBand_mul_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_rawPhaseValue_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun ω =>
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m).phaseValue σ x ω *
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).phaseValue σ y ω)
+    D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_rawPhaseValue_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_normalizedPhaseValue_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun ω =>
+      SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) σ x ω *
+        SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ y ω)
+    D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_normalizedPhaseValue_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawCrossMoment_of_ne : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m).value x ω *
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).value y ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawPhaseCrossMoment_of_ne : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m).phaseValue σ x ω *
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).phaseValue σ y ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawPhaseCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.PhaseAugmented.Phase → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.PhaseAugmented.Phase → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawSubNormalizedPhaseSameScaleMoment : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).phaseValue σ x ω *
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).phaseValue σ y ω -
+            SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ x ω *
+              SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ y ω ∂D.π =
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.physicalMultiplicityMomentExcess D hfinite n
+            (x - SquareIce.ComponentBandBridge.phaseAnchor σ) (y - SquareIce.ComponentBandBridge.phaseAnchor σ) ω ∂D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_originalRawSubNormalizedPhaseSameScaleMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_cumulativeRawPhaseValue_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun ω =>
+      SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ x ω *
+        SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ y ω)
+    D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_cumulativeRawPhaseValue_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_cumulativeNormalizedPhaseValue_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable
+    (fun ω =>
+      SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ x ω *
+        SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ y ω)
+    D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integrable_cumulativeNormalizedPhaseValue_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeRawSubNormalizedMoment : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ x ω *
+              SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ y ω -
+            SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ x
+                ω *
+              SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ
+                y ω ∂D.π =
+        ∑ m ∈ Finset.range (N + 1),
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.physicalMultiplicityMomentExcess D hfinite m
+              (x - SquareIce.ComponentBandBridge.phaseAnchor σ) (y - SquareIce.ComponentBandBridge.phaseAnchor σ) ω ∂D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeRawSubNormalizedMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeRawMoment_sub_integral_cumulativeNormalizedMoment : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ x ω *
+              SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ y
+                ω ∂D.π -
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ x
+                ω *
+              SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ
+                y ω ∂D.π =
+        ∑ m ∈ Finset.range (N + 1),
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.physicalMultiplicityMomentExcess D hfinite m
+              (x - SquareIce.ComponentBandBridge.phaseAnchor σ) (y - SquareIce.ComponentBandBridge.phaseAnchor σ) ω ∂D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeRawMoment_sub_integral_cumulativeNormalizedMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeNormalizedSecondMoment_le_raw : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ x
+              ω ^
+            2 ∂D.π ≤
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ x ω ^
+            2 ∂D.π
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.integral_cumulativeNormalizedSecondMoment_le_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseField : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseField_apply : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseField D hfinite N).toFun σ ω x =
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseValue D hfinite N σ x ω
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeRawPhaseField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue_eq_canonical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue D hfinite N σ x ω =
+    (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite N).toFun σ ω x
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.cumulativeNormalizedPhaseValue_eq_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand : ℕ →
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+    {ω : SquareIce.Environment} →
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        SquareIce.InfiniteVolume.Lattice →
+          (↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool) → ℝ
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand : ℕ →
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+    {ω : SquareIce.Environment} →
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        SquareIce.InfiniteVolume.Lattice →
+          (↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool) → ℝ
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.not_radiusActive_defectMarks_of_ne : ∀
+  (i : ↥SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks) {n : ℕ},
+  n ≠ SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel →
+    ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+        (SquareIce.ComponentBandBridge.dyadicScale n) (↑i) SquareIce.FiniteOrbitExample.seed
+        (SquareIce.FiniteOrbitExample.sampleEnv 0)
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.not_radiusActive_defectMarks_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand_defect : ∀
+  (ε :
+    ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks) →
+      Bool),
+  SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+      SquareIce.FiniteOrbitExample.seed ε =
+    SquareIce.ComponentBandBridge.RawComponentConditionalMoments.conditionalRawBand
+      (SquareIce.ComponentBandBridge.dyadicScale
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel)
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+      SquareIce.FiniteOrbitExample.seed ε
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand_defect : ∀
+  (ε :
+    ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks) →
+      Bool),
+  SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+      SquareIce.FiniteOrbitExample.seed ε =
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel)
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+      SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+      SquareIce.FiniteOrbitExample.seed ε
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeRawBand_sq : (Finset.univ.expect
+    fun ε =>
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2) =
+  Finset.univ.expect fun ε =>
+    SquareIce.ComponentBandBridge.RawComponentConditionalMoments.conditionalRawBand
+        (SquareIce.ComponentBandBridge.dyadicScale
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel)
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeRawBand_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeNormalizedBand_sq : (Finset.univ.expect
+    fun ε =>
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2) =
+  Finset.univ.expect fun ε =>
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+        (SquareIce.ComponentBandBridge.dyadicScale
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel)
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeNormalizedBand_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeRawBand_sq_eq_sixteen_mul : (Finset.univ.expect
+    fun ε =>
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2) =
+  16 *
+    Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+          SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+          SquareIce.FiniteOrbitExample.seed ε ^
+        2
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeRawBand_sq_eq_sixteen_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeNormalizedBand_sq_lt_raw : (Finset.univ.expect
+    fun ε =>
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2) <
+  Finset.univ.expect fun ε =>
+    SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+        SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+        SquareIce.FiniteOrbitExample.seed ε ^
+      2
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.expect_defect_conditionalCumulativeNormalizedBand_sq_lt_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.defectPositiveLevel_cumulative_client : 2 ≤
+    SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel ∧
+  SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks.card = 4 ∧
+    (Finset.univ.expect fun ε =>
+        SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeNormalizedBand
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+            SquareIce.FiniteOrbitExample.seed ε ^
+          2) <
+      Finset.univ.expect fun ε =>
+        SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.conditionalCumulativeRawBand
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectPositiveLevel
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.defectMarks
+            SquareIce.ComponentBandBridge.RawComponentConditionalMoments.Client.goodSeeds_defectMarks
+            SquareIce.FiniteOrbitExample.seed ε ^
+          2
+'SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison.Client.defectPositiveLevel_cumulative_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

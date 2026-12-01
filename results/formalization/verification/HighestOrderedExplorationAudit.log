@@ -1,0 +1,599 @@
+SquareIce.OrderedRectangleCrossings.orderedStartBound : Nat → Nat
+'SquareIce.OrderedRectangleCrossings.orderedStartBound' does not depend on any axioms
+SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Prop
+'SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HasOrderedCrossingIndices : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Prop
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossingIndices' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.hasOrderedCrossingIndices_iff : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossingIndices h x n d sign m)
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossingIndices_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → List.{0} Nat → Prop
+'SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → List.{0} Nat → Prop
+'SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.lower_le_of_mem_highestStartPrefixFrom : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    ∀ {j : Nat},
+      @Membership.mem.{0, 0} Nat (List.{0} Nat) (@List.instMembership.{0} Nat) l j → @LE.le.{0} Nat instLENat lower j
+'SquareIce.OrderedRectangleCrossings.lower_le_of_mem_highestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.lt_orderedStartBound_of_mem_highestStartPrefixFrom : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    ∀ {j : Nat},
+      @Membership.mem.{0, 0} Nat (List.{0} Nat) (@List.instMembership.{0} Nat) l j →
+        @LT.lt.{0} Nat instLTNat j (SquareIce.OrderedRectangleCrossings.orderedStartBound n)
+'SquareIce.OrderedRectangleCrossings.lt_orderedStartBound_of_mem_highestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.sortedLT_of_highestStartPrefixFrom : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    @List.SortedLT.{0} Nat Nat.instPreorder l
+'SquareIce.OrderedRectangleCrossings.sortedLT_of_highestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasCrossingAtStartIndex_get_of_highestStartPrefixFrom : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    ∀ (i : Fin (@List.length.{0} Nat l)),
+      SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d
+        (@ite.{1} Int
+          (@Eq.{1} Nat
+            (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) (@Fin.val (@List.length.{0} Nat l) i)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          (instDecidableEqNat
+            (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) (@Fin.val (@List.length.{0} Nat l) i)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          sign (@Neg.neg.{0} Int Int.instNegInt sign))
+        (@List.get.{0} Nat l i)
+'SquareIce.OrderedRectangleCrossings.hasCrossingAtStartIndex_get_of_highestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_of_highestStartPrefixFrom : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign (@List.length.{0} Nat l)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_of_highestStartPrefixFrom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.IsHighestStartExploration : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → List.{0} Nat → Prop
+'SquareIce.OrderedRectangleCrossings.IsHighestStartExploration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.isHighestStartExploration_unique : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat}
+  {l₁ l₂ : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign lower l₁ →
+    SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign lower l₂ → @Eq.{1} (List.{0} Nat) l₁ l₂
+'SquareIce.OrderedRectangleCrossings.isHighestStartExploration_unique' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.exists_highestStartPrefixFrom_of_indexFamily : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {m : Nat} (sign : Int) (lower : Nat)
+  (w : Fin m → Nat),
+  @StrictMono.{0, 0} (Fin m) Nat (@PartialOrder.toPreorder.{0} (Fin m) (@Fin.instPartialOrder m)) Nat.instPreorder w →
+    (∀ (i : Fin m), @LT.lt.{0} Nat instLTNat (w i) (SquareIce.OrderedRectangleCrossings.orderedStartBound n)) →
+      (∀ (i : Fin m),
+          SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d
+            (@ite.{1} Int
+              (@Eq.{1} Nat
+                (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) (@Fin.val m i)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+              (instDecidableEqNat
+                (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) (@Fin.val m i)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+              sign (@Neg.neg.{0} Int Int.instNegInt sign))
+            (w i)) →
+        (∀ (i : Fin m), @LE.le.{0} Nat instLENat lower (w i)) →
+          ∃ l,
+            And (@Eq.{1} Nat (@List.length.{0} Nat l) m)
+              (SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l)
+'SquareIce.OrderedRectangleCrossings.exists_highestStartPrefixFrom_of_indexFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_iff_exists_highestStartPrefix : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m)
+    (∃ l,
+      And (@Eq.{1} Nat (@List.length.{0} Nat l) m)
+        (SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) l))
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_iff_exists_highestStartPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat
+'SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_zero : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_maximalOrderedPrefixLength : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign
+    (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_maximalOrderedPrefixLength' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.le_maximalOrderedPrefixLength_iff : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  Iff (@LE.le.{0} Nat instLENat m (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign))
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m)
+'SquareIce.OrderedRectangleCrossings.le_maximalOrderedPrefixLength_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength_le : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  @LE.le.{0} Nat instLENat (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign)
+    (SquareIce.OrderedRectangleCrossings.orderedStartBound n)
+'SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.exists_highestStartPrefix_cons_of_not_noStartAfterPrefix : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l →
+    Not (SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix h x n d sign lower l) →
+      ∃ j,
+        SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower
+          (@HAppend.hAppend.{0, 0, 0} (List.{0} Nat) (List.{0} Nat) (List.{0} Nat)
+            (@instHAppendOfAppend.{0} (List.{0} Nat) (@List.instAppend.{0} Nat)) l
+            (@List.cons.{0} Nat j (@List.nil.{0} Nat)))
+'SquareIce.OrderedRectangleCrossings.exists_highestStartPrefix_cons_of_not_noStartAfterPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.noStartAfterPrefix_at_maximalOrderedPrefixLength : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {l : List.{0} Nat},
+  @Eq.{1} Nat (@List.length.{0} Nat l) (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign) →
+    SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) l →
+      SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix h x n d sign
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) l
+'SquareIce.OrderedRectangleCrossings.noStartAfterPrefix_at_maximalOrderedPrefixLength' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.exists_isHighestStartExploration_at_maximalOrderedPrefixLength : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  ∃ l,
+    And
+      (@Eq.{1} Nat (@List.length.{0} Nat l)
+        (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign))
+      (SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) l)
+'SquareIce.OrderedRectangleCrossings.exists_isHighestStartExploration_at_maximalOrderedPrefixLength' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartObservation : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → List.{0} Nat
+'SquareIce.OrderedRectangleCrossings.highestStartObservation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartObservation_spec : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  And
+    (@Eq.{1} Nat (@List.length.{0} Nat (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign))
+      (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign))
+    (SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign))
+'SquareIce.OrderedRectangleCrossings.highestStartObservation_spec' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.le_length_highestStartObservation_iff : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  Iff
+    (@LE.le.{0} Nat instLENat m
+      (@List.length.{0} Nat (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign)))
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m)
+'SquareIce.OrderedRectangleCrossings.le_length_highestStartObservation_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.highestStart_signedAgreementPath_congr : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {sign : Int} {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (v : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path v →
+        @Eq.{1} Int (h v) (g v)) →
+    SquareIce.SignedAgreementPath h sign path → SquareIce.SignedAgreementPath g sign path
+'SquareIce.OrderedRectangleCrossings.highestStart_signedAgreementPath_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.crossesFrom_highestStart_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    Iff (SquareIce.OrderedRectangleCrossings.CrossesFrom (SquareIce.SignedAgreementPath h) x n d sign z)
+      (SquareIce.OrderedRectangleCrossings.CrossesFrom (SquareIce.SignedAgreementPath g) x n d sign z)
+'SquareIce.OrderedRectangleCrossings.crossesFrom_highestStart_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasCrossingAtStartIndex_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    ∀ (sign : Int) (i : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d sign i)
+        (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex g x n d sign i)
+'SquareIce.OrderedRectangleCrossings.hasCrossingAtStartIndex_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.highestStartPrefixFrom_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  (∀ (s : Int) (i : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d s i)
+        (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex g x n d s i)) →
+    Iff (SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom h x n d sign lower l)
+      (SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom g x n d sign lower l)
+'SquareIce.OrderedRectangleCrossings.highestStartPrefixFrom_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.noStartAfterPrefix_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  (∀ (s : Int) (i : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d s i)
+        (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex g x n d s i)) →
+    Iff (SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix h x n d sign lower l)
+      (SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix g x n d sign lower l)
+'SquareIce.OrderedRectangleCrossings.noStartAfterPrefix_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.isHighestStartExploration_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {lower : Nat} {l : List.{0} Nat},
+  (∀ (s : Int) (i : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h x n d s i)
+        (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex g x n d s i)) →
+    Iff (SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign lower l)
+      (SquareIce.OrderedRectangleCrossings.IsHighestStartExploration g x n d sign lower l)
+'SquareIce.OrderedRectangleCrossings.isHighestStartExploration_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.highestStartObservation_congr : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    @Eq.{1} (List.{0} Nat) (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign)
+      (SquareIce.OrderedRectangleCrossings.highestStartObservation g x n d sign)
+'SquareIce.OrderedRectangleCrossings.highestStartObservation_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartObservation_eq_iff : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (l : List.{0} Nat),
+  Iff (@Eq.{1} (List.{0} Nat) (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign) l)
+    (And
+      (@Eq.{1} Nat (@List.length.{0} Nat l)
+        (SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength h x n d sign))
+      (SquareIce.OrderedRectangleCrossings.IsHighestStartExploration h x n d sign
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) l))
+'SquareIce.OrderedRectangleCrossings.highestStartObservation_eq_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartObservation_eq_nil_iff : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  Iff
+    (@Eq.{1} (List.{0} Nat) (SquareIce.OrderedRectangleCrossings.highestStartObservation h x n d sign)
+      (@List.nil.{0} Nat))
+    (Not
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.OrderedRectangleCrossings.highestStartObservation_eq_nil_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.CrossesFromOnPath : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        Int → SquareIce.InfiniteVolume.Lattice → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.OrderedRectangleCrossings.CrossesFromOnPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.crossesFrom_iff_exists_onPath : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x z : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  Iff (SquareIce.OrderedRectangleCrossings.CrossesFrom (SquareIce.SignedAgreementPath h) x n d sign z)
+    (∃ path, SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path)
+'SquareIce.OrderedRectangleCrossings.crossesFrom_iff_exists_onPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        Int → Nat → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HighestStartPathObservation : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        Int → (l : List.{0} Nat) → (Fin (@List.length.{0} Nat l) → List.{0} SquareIce.InfiniteVolume.Lattice) → Prop
+'SquareIce.OrderedRectangleCrossings.HighestStartPathObservation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.exists_highestStartPathObservation : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  ∃ l paths, SquareIce.OrderedRectangleCrossings.HighestStartPathObservation h x n d sign l paths
+'SquareIce.OrderedRectangleCrossings.exists_highestStartPathObservation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.crossesFromOnPath_highestStart_congr : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    Iff (SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path)
+      (SquareIce.OrderedRectangleCrossings.CrossesFromOnPath g x n d sign z path)
+'SquareIce.OrderedRectangleCrossings.crossesFromOnPath_highestStart_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasPathCrossingAtStartIndex_congr : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    ∀ (sign : Int) (i : Nat) (path : List.{0} SquareIce.InfiniteVolume.Lattice),
+      Iff (SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex h x n d sign i path)
+        (SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex g x n d sign i path)
+'SquareIce.OrderedRectangleCrossings.hasPathCrossingAtStartIndex_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.highestStartPathObservation_congr : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {l : List.{0} Nat}
+  {paths : Fin (@List.length.{0} Nat l) → List.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    Iff (SquareIce.OrderedRectangleCrossings.HighestStartPathObservation h x n d sign l paths)
+      (SquareIce.OrderedRectangleCrossings.HighestStartPathObservation g x n d sign l paths)
+'SquareIce.OrderedRectangleCrossings.highestStartPathObservation_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartPathObservationEvent : SquareIce.InfiniteVolume.Lattice →
+  Nat →
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+      Int →
+        (l : List.{0} Nat) →
+          (Fin (@List.length.{0} Nat l) → List.{0} SquareIce.InfiniteVolume.Lattice) → Set.{0} SquareIce.Environment
+'SquareIce.OrderedRectangleCrossings.highestStartPathObservationEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.isClopen_highestStartPathObservationEvent : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (n : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (l : List.{0} Nat)
+  (paths : Fin (@List.length.{0} Nat l) → List.{0} SquareIce.InfiniteVolume.Lattice),
+  @IsClopen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (SquareIce.OrderedRectangleCrossings.highestStartPathObservationEvent x n d sign l paths)
+'SquareIce.OrderedRectangleCrossings.isClopen_highestStartPathObservationEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.highestStartObservationEvent : SquareIce.InfiniteVolume.Lattice →
+  Nat →
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+      Int → List.{0} Nat → Set.{0} SquareIce.Environment
+'SquareIce.OrderedRectangleCrossings.highestStartObservationEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.isClopen_highestStartObservationEvent : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (n : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (l : List.{0} Nat),
+  @IsClopen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (SquareIce.OrderedRectangleCrossings.highestStartObservationEvent x n d sign l)
+'SquareIce.OrderedRectangleCrossings.isClopen_highestStartObservationEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.highestStartNonemptyEvent : SquareIce.InfiniteVolume.Lattice →
+  Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Set.{0} SquareIce.Environment
+'SquareIce.TorusLimit.highestStartNonemptyEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.highestStartNonemptyEvent_eq_orderedCrossingEvent : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (t : Real) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @Eq.{1} (Set.{0} SquareIce.Environment) (SquareIce.TorusLimit.highestStartNonemptyEvent x t d sign m)
+    (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m)
+'SquareIce.TorusLimit.highestStartNonemptyEvent_eq_orderedCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.highestStartNonemptyEvent_succ_subset : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d sign
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d sign m)
+'SquareIce.TorusLimit.highestStartNonemptyEvent_succ_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.highestStartNonemptyEvent_next_even_subset_odd : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (t : Real) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+  @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.TorusLimit.highestStartNonemptyEvent_next_even_subset_odd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.isClopen_highestStartNonemptyEvent : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @IsClopen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d sign m)
+'SquareIce.TorusLimit.isClopen_highestStartNonemptyEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.highestStartNonemptyEvent_two_mul : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+  @Eq.{1} (Set.{0} SquareIce.Environment)
+    (SquareIce.TorusLimit.highestStartNonemptyEvent x t d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+      @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))
+'SquareIce.TorusLimit.highestStartNonemptyEvent_two_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.zeroWindingProbability_highestStartNonemptyEvent : ∀ (k : Nat)
+  (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    @Eq.{1} ENNReal
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+        (SquareIce.TorusLimit.highestStartNonemptyEvent x t d sign m))
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (@SquareIce.TorusLimit.zeroWindingMeasure
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          ⋯ ⋯)
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          fun ω =>
+          SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn
+            (@SquareIce.TorusLimit.TorusSignedAgreementPath
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              ⋯ ω)
+            x (SquareIce.crossingN t) d sign m))
+'SquareIce.TorusLimit.zeroWindingProbability_highestStartNonemptyEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

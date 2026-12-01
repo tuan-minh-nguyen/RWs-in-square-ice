@@ -1,0 +1,111 @@
+@conditional_inter_le_of_conditional_association : ∀ {α : Type u_1} (μ : PMF α) (Q C B : Set α),
+  0 < μ.toOuterMeasure Q →
+    0 < μ.toOuterMeasure (Q ∩ B) →
+      μ.toOuterMeasure (Q ∩ C) * μ.toOuterMeasure (Q ∩ B) ≤ μ.toOuterMeasure Q * μ.toOuterMeasure (Q ∩ (C ∩ B)) →
+        μ.toOuterMeasure (Q ∩ C) / μ.toOuterMeasure Q ≤ μ.toOuterMeasure (Q ∩ (C ∩ B)) / μ.toOuterMeasure (Q ∩ B)
+@measureReal_conditional_inter_le_of_conditional_association : ∀ {α : Type u_1} [Fintype α] [inst : MeasurableSpace α]
+  [MeasurableSingletonClass α] (μ : PMF α) (Q C B : Set α),
+  0 < μ.toOuterMeasure Q →
+    0 < μ.toOuterMeasure (Q ∩ B) →
+      μ.toOuterMeasure (Q ∩ C) * μ.toOuterMeasure (Q ∩ B) ≤ μ.toOuterMeasure Q * μ.toOuterMeasure (Q ∩ (C ∩ B)) →
+        μ.toMeasure.real (Q ∩ C) / μ.toMeasure.real Q ≤ μ.toMeasure.real (Q ∩ (C ∩ B)) / μ.toMeasure.real (Q ∩ B)
+@zeroWindingPMF_polar_step_329 : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : PolarDomain L) (c : NNReal) (hc : 1 ≤ c)
+  (U Q B V : Set (ZeroWindingState L)),
+  IsPolarInteriorEvent D U →
+    IsPolarExteriorEvent D V →
+      {a | PolarBoundary D a} = Q ∩ B →
+        0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+          0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ V) →
+            (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ (U ∩ V)) /
+                (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ V) =
+              (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ U) / (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B)
+@zeroWindingPMF_polar_step_330 : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (c : NNReal) (hc : 1 ≤ c)
+  (U Q B : Set (ZeroWindingState L)),
+  0 < (zeroWindingPMF L c hc).toOuterMeasure Q →
+    0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+      (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) ≤
+          (zeroWindingPMF L c hc).toOuterMeasure Q * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ (U ∩ B)) →
+        (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) / (zeroWindingPMF L c hc).toOuterMeasure Q ≤
+          (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ U) / (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B)
+@zeroWindingPMF_polar_steps_329_330 : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : PolarDomain L) (c : NNReal) (hc : 1 ≤ c)
+  (U Q B V : Set (ZeroWindingState L)),
+  IsPolarInteriorEvent D U →
+    IsPolarExteriorEvent D V →
+      {a | PolarBoundary D a} = Q ∩ B →
+        0 < (zeroWindingPMF L c hc).toOuterMeasure Q →
+          0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+            0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ V) →
+              (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure Q * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ (U ∩ B)) →
+                (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) / (zeroWindingPMF L c hc).toOuterMeasure Q ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ (U ∩ V)) /
+                    (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ V)
+@zeroWindingPMF_polar_fibre_steps_329_330 : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : PolarDomain L) (c : NNReal) (hc : 1 ≤ c)
+  (U Q B : Set (ZeroWindingState L)) {a : ZeroWindingState L},
+  IsPolarInteriorEvent D U →
+    {b | PolarBoundary D b} = Q ∩ B →
+      PolarBoundary D a →
+        0 < (zeroWindingPMF L c hc).toOuterMeasure (polarExteriorFibre D a) →
+          0 < (zeroWindingPMF L c hc).toOuterMeasure Q →
+            0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+              (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure Q * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ (U ∩ B)) →
+                (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) / (zeroWindingPMF L c hc).toOuterMeasure Q ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure (U ∩ polarExteriorFibre D a) /
+                    (zeroWindingPMF L c hc).toOuterMeasure (polarExteriorFibre D a)
+@zeroWindingPMF_measureReal_polar_fibre_steps_329_330 : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : PolarDomain L) (c : NNReal) (hc : 1 ≤ c)
+  (U Q B : Set (ZeroWindingState L)) {a : ZeroWindingState L},
+  IsPolarInteriorEvent D U →
+    {b | PolarBoundary D b} = Q ∩ B →
+      PolarBoundary D a →
+        0 < (zeroWindingPMF L c hc).toOuterMeasure (polarExteriorFibre D a) →
+          0 < (zeroWindingPMF L c hc).toOuterMeasure Q →
+            0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+              (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure Q * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ (U ∩ B)) →
+                (zeroWindingPMF L c hc).toMeasure.real (Q ∩ U) / (zeroWindingPMF L c hc).toMeasure.real Q ≤
+                  (zeroWindingPMF L c hc).toMeasure.real (U ∩ polarExteriorFibre D a) /
+                    (zeroWindingPMF L c hc).toMeasure.real (polarExteriorFibre D a)
+@e8PMF_polar_steps_329_330_bothZero : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : PolarDomain L) (c : NNReal) (hc : 1 ≤ c)
+  (U Q B V : Set (ZeroWindingState L)),
+  IsPolarInteriorEvent D U →
+    IsPolarExteriorEvent D V →
+      {a | PolarBoundary D a} = Q ∩ B →
+        0 < (zeroWindingPMF L c hc).toOuterMeasure Q →
+          0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) →
+            0 < (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B ∩ V) →
+              (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ U) * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ B) ≤
+                  (zeroWindingPMF L c hc).toOuterMeasure Q * (zeroWindingPMF L c hc).toOuterMeasure (Q ∩ (U ∩ B)) →
+                have μ := ((e8PMF L c hc).filter (zeroWindingEvent L) ⋯).toOuterMeasure;
+                μ (includeZeroWinding '' (Q ∩ U)) / μ (includeZeroWinding '' Q) ≤
+                  μ (includeZeroWinding '' (Q ∩ B ∩ (U ∩ V))) / μ (includeZeroWinding '' (Q ∩ B ∩ V))
+'SquareIce.TorusLimit.DKKLMAuxiliary.conditional_inter_le_of_conditional_association' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.measureReal_conditional_inter_le_of_conditional_association' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_329' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_330' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_steps_329_330' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_fibre_steps_329_330' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_measureReal_polar_fibre_steps_329_330' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_polar_steps_329_330_bothZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

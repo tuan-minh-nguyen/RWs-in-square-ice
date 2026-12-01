@@ -1,0 +1,170 @@
+FutureBlockSpace : ℝ≥0 → List.{0} ℝ≥0 → Type
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.FutureBlockSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+futureBlockSpaceMeasurableSpace : (s : ℝ≥0) → (ts : List.{0} ℝ≥0) → MeasurableSpace.{0} (FutureBlockSpace s ts)
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.futureBlockSpaceMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+futureBlockData : (s : ℝ≥0) → (ts : List.{0} ℝ≥0) → (ℝ≥0 → ℕ) → FutureBlockSpace s ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.futureBlockData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+measurable_futureBlockData : ∀ (s : ℝ≥0) (ts : List.{0} ℝ≥0), Measurable.{0, 0} (futureBlockData s ts)
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.measurable_futureBlockData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+futureBlockTuple : (s : ℝ≥0) → (ts : List.{0} ℝ≥0) → FullPlaneWalk.RateTwoClockSpace → FutureBlockSpace s ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.futureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+futureBlockLaw : (s : ℝ≥0) → (ts : List.{0} ℝ≥0) → Measure.{0} (FutureBlockSpace s ts)
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.futureBlockLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ae_futureBlockData_canonicalFuturePath : ∀ (s : ℝ≥0) (ts : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} s ts) →
+    (fun g => futureBlockData s ts (canonicalFuturePath s g)) =ᵐ[FullPlaneWalk.rateTwoGapLaw] futureBlockTuple s ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.ae_futureBlockData_canonicalFuturePath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@indepFun_canonicalBlockPath_futureBlockTuple : ∀ {s t : ℝ≥0},
+  LE.le.{0} s t →
+    ∀ (ts : List.{0} ℝ≥0),
+      List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} t ts) →
+        canonicalBlockPath s t ⟂ᵢ[FullPlaneWalk.rateTwoGapLaw] futureBlockTuple t ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.indepFun_canonicalBlockPath_futureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+hasLaw_futureBlockTuple : ∀ (s : ℝ≥0) (ts : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} s ts) →
+    HasLaw.{0, 0} (futureBlockTuple s ts) (futureBlockLaw s ts) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.hasLaw_futureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+orderedWholePathTuple : (r : ℝ≥0) →
+  (rs : List.{0} ℝ≥0) → FullPlaneWalk.RateTwoClockSpace → Prod.{0, 0} (↑(Iic.{0} r) → ℕ) (FutureBlockSpace r rs)
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.orderedWholePathTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+orderedWholePathLaw : (r : ℝ≥0) →
+  (rs : List.{0} ℝ≥0) → Measure.{0} (Prod.{0, 0} (↑(Iic.{0} r) → ℕ) (FutureBlockSpace r rs))
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.orderedWholePathLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+indepFun_canonicalPastPath_futureBlockTuple : ∀ (r : ℝ≥0) (rs : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} r rs) →
+    canonicalPastPath r ⟂ᵢ[FullPlaneWalk.rateTwoGapLaw] futureBlockTuple r rs
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.indepFun_canonicalPastPath_futureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+hasLaw_orderedWholePathTuple : ∀ (r : ℝ≥0) (rs : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} r rs) →
+    HasLaw.{0, 0} (orderedWholePathTuple r rs) (orderedWholePathLaw r rs) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.hasLaw_orderedWholePathTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@hasLaw_canonicalPastPath_twoBlockPaths_futurePath : ∀ {r s t : ℝ≥0},
+  LE.le.{0} r s →
+    LE.le.{0} s t →
+      HasLaw.{0, 0}
+        (fun g =>
+          Prod.mk.{0, 0} (canonicalPastPath r g)
+            (Prod.mk.{0, 0} (canonicalBlockPath r s g)
+              (Prod.mk.{0, 0} (canonicalBlockPath s t g) (canonicalFuturePath t g))))
+        (Measure.prod.{0, 0} (canonicalPastPathLaw r)
+          (Measure.prod.{0, 0} (canonicalBlockPathLaw r s)
+            (Measure.prod.{0, 0} (canonicalBlockPathLaw s t) canonicalCountPathLaw)))
+        FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.hasLaw_canonicalPastPath_twoBlockPaths_futurePath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+realizedFutureBlockTuple : (s : ℝ≥0) → (ts : List.{0} ℝ≥0) → FullPlaneWalk.RateTwoClockSpace → FutureBlockSpace s ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.realizedFutureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+realizedOrderedWholePathTuple : (r : ℝ≥0) →
+  (rs : List.{0} ℝ≥0) → FullPlaneWalk.RateTwoClockSpace → Prod.{0, 0} (↑(Iic.{0} r) → ℕ) (FutureBlockSpace r rs)
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.realizedOrderedWholePathTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ae_futureBlockTuple_eq_realizedFutureBlockTuple : ∀ (s : ℝ≥0) (ts : List.{0} ℝ≥0),
+  futureBlockTuple s ts =ᵐ[FullPlaneWalk.rateTwoGapLaw] realizedFutureBlockTuple s ts
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.ae_futureBlockTuple_eq_realizedFutureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ae_orderedWholePathTuple_eq_realized : ∀ (r : ℝ≥0) (rs : List.{0} ℝ≥0),
+  orderedWholePathTuple r rs =ᵐ[FullPlaneWalk.rateTwoGapLaw] realizedOrderedWholePathTuple r rs
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.ae_orderedWholePathTuple_eq_realized' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+hasLaw_realizedOrderedWholePathTuple : ∀ (r : ℝ≥0) (rs : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} r rs) →
+    HasLaw.{0, 0} (realizedOrderedWholePathTuple r rs) (orderedWholePathLaw r rs) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.hasLaw_realizedOrderedWholePathTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+indepFun_realizedPastPath_realizedFutureBlockTuple : ∀ (r : ℝ≥0) (rs : List.{0} ℝ≥0),
+  List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2) (List.cons.{0} r rs) →
+    realizedPastPath r ⟂ᵢ[FullPlaneWalk.rateTwoGapLaw] realizedFutureBlockTuple r rs
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.indepFun_realizedPastPath_realizedFutureBlockTuple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+positiveFourTimeChain : List.IsChain.{0} (fun x1 x2 => LE.le.{0} x1 x2)
+  (List.cons.{0} 1 (List.cons.{0} 3 (List.cons.{0} 6 List.nil.{0})))
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.positiveFourTimeChain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+positiveFourTimeWholePathLawClient : HasLaw.{0, 0}
+  (fun g =>
+    Prod.mk.{0, 0} (canonicalPastPath 1 g)
+      (Prod.mk.{0, 0} (canonicalBlockPath 1 3 g) (Prod.mk.{0, 0} (canonicalBlockPath 3 6 g) (canonicalFuturePath 6 g))))
+  (Measure.prod.{0, 0} (canonicalPastPathLaw 1)
+    (Measure.prod.{0, 0} (canonicalBlockPathLaw 1 3)
+      (Measure.prod.{0, 0} (canonicalBlockPathLaw 3 6) canonicalCountPathLaw)))
+  FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.positiveFourTimeWholePathLawClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+positiveRealizedFourTimeWholePathLawClient : HasLaw.{0, 0}
+  (fun g =>
+    Prod.mk.{0, 0} (realizedPastPath 1 g)
+      (Prod.mk.{0, 0} (realizedBlockPath 1 3 g) (Prod.mk.{0, 0} (realizedBlockPath 3 6 g) (realizedFuturePath 6 g))))
+  (Measure.prod.{0, 0} (canonicalPastPathLaw 1)
+    (Measure.prod.{0, 0} (canonicalBlockPathLaw 1 3)
+      (Measure.prod.{0, 0} (canonicalBlockPathLaw 3 6) canonicalCountPathLaw)))
+  FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.positiveRealizedFourTimeWholePathLawClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+positiveRealizedFourTimeIndependenceClient : realizedPastPath 1 ⟂ᵢ[FullPlaneWalk.rateTwoGapLaw] fun g =>
+  Prod.mk.{0, 0} (realizedBlockPath 1 3 g) (Prod.mk.{0, 0} (realizedBlockPath 3 6 g) (realizedFuturePath 6 g))
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.positiveRealizedFourTimeIndependenceClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+firstInteriorLagMem : Membership.mem.{0, 0} (Iic.{0} (HSub.hSub.{0, 0, 0} 3 1)) 1
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.firstInteriorLagMem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+secondInteriorLagMem : Membership.mem.{0, 0} (Iic.{0} (HSub.hSub.{0, 0, 0} 6 3)) 2
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.secondInteriorLagMem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+firstBlockInteriorLawClient : HasLaw.{0, 0} (fun g => canonicalBlockPath 1 3 g (Subtype.mk.{1} 1 firstInteriorLagMem))
+  Po(2) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.firstBlockInteriorLawClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+secondBlockInteriorLawClient : HasLaw.{0, 0} (fun g => canonicalBlockPath 3 6 g (Subtype.mk.{1} 2 secondInteriorLagMem))
+  Po(4) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.secondBlockInteriorLawClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+twoInteriorCoordinatesJointLawClient : HasLaw.{0, 0}
+  (fun g =>
+    Prod.mk.{0, 0} (canonicalBlockPath 1 3 g (Subtype.mk.{1} 1 firstInteriorLagMem))
+      (canonicalBlockPath 3 6 g (Subtype.mk.{1} 2 secondInteriorLagMem)))
+  (Measure.prod.{0, 0} Po(2) Po(4)) FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient.twoInteriorCoordinatesJointLawClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

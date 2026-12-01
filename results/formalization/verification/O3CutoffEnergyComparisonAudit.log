@@ -1,0 +1,573 @@
+SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → Real)
+  {c E : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) E →
+    (∀ (x : U.Vertex),
+        @LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f x) c))
+          E) →
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (U.vertexMean f) c))
+        E
+'SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.sum_tileVertexMean : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (f : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+  @Eq.{1} Real
+    (∑ q,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+        ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q f)))
+    ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexMean f)
+'SquareIce.CellGrid.Rect.sum_tileVertexMean' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    @LE.le.{0} Real Real.instLE
+      (@abs.{0} Real Real.lattice Real.instAddGroup
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (∑ q,
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.CellGrid.Rect.tileMass N r hN hr) (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+          (@Nat.cast.{0} Real Real.instNatCast r))
+        (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+'SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.localizedEdgeEnergy : (U : SquareIce.CellGrid.Rect) → (U.Vertex → Real) → U.EdgeField → Real
+'SquareIce.FiniteCell.Grid.localizedEdgeEnergy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.localizedEdgeEnergy_eq : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField),
+  @Eq.{1} Real (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Inv.inv.{0} Real Real.instInv U.area)
+      (∑ e,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (U.edgeWeight e)
+            (U.cellEdgeAverage χ e))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (F e)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.FiniteCell.Grid.localizedEdgeEnergy_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.localizedEdgeEnergy_nonneg : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+'SquareIce.FiniteCell.Grid.localizedEdgeEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.localizedEdgeEnergy_le : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) M
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FiniteCell.Grid.localizedEdgeEnergy_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.localizedEdgeEnergy_compare : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F G : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+          (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ G))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+              (@HSub.hSub.{0, 0, 0} U.EdgeField U.EdgeField U.EdgeField
+                (@instHSub.{0} U.EdgeField
+                  (@SubNegMonoid.toSub.{0} U.EdgeField
+                    (@AddGroup.toSubNegMonoid.{0} U.EdgeField
+                      (@AddCommGroup.toAddGroup.{0} U.EdgeField U.instAddCommGroupEdgeField))))
+                F G))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.FiniteCell.Grid.localizedEdgeEnergy_compare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.const_mul_edgeEnergy_le_localized_add : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField) {c E : Real},
+  (∀ (e : U.Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (U.cellEdgeAverage χ e) c))
+        E) →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) E
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+              F)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.FiniteCell.Grid.const_mul_edgeEnergy_le_localized_add' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.sum_tileLocalizedEdgeEnergy : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (χ : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+  (F : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField),
+  @Eq.{1} Real
+    (∑ q,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+        (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q χ)
+          (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F)))
+    (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) χ F)
+'SquareIce.FiniteCell.Grid.sum_tileLocalizedEdgeEnergy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.polynomial_cutoff_localization_compare : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (F : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+      (G : Prod.{0, 0} (Fin N) (Fin N) → (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField),
+      let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+      have χ :=
+        SquareIce.CellGrid.Rect.squareCutoff (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+      have m := SquareIce.CellGrid.Rect.tileMass N r hN hr;
+      @LE.le.{0} Real Real.instLE
+        (∑ q,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+              (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                (G q))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (∑ q,
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                      (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                      (@HSub.hSub.{0, 0, 0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (@instHSub.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                          (@SubNegMonoid.toSub.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                            (@AddGroup.toSubNegMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                              (@AddCommGroup.toAddGroup.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField))))
+                        (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F) (G q)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast r))
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+            (∑ q,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                    (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                      (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                    (G q))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+'SquareIce.FiniteCell.Grid.polynomial_cutoff_localization_compare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    @LE.le.{0} Real Real.instLE
+      (@abs.{0} Real Real.lattice Real.instAddGroup
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (∑ q,
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.CellGrid.Rect.tileMass N r hN hr) (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+          (@Nat.cast.{0} Real Real.instNatCast r))
+        (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le._simp_1_1 : ∀ {α : Type u}
+  [inst : NonUnitalNonAssocRing.{u} α] (a b c : α),
+  @Eq.{u + 1} α
+    (@HSub.hSub.{u, u, u} α α α
+      (@instHSub.{u} α
+        (@SubNegMonoid.toSub.{u} α
+          (@AddGroup.toSubNegMonoid.{u} α
+            (@AddCommGroup.toAddGroup.{u} α (@NonUnitalNonAssocRing.toAddCommGroup.{u} α inst)))))
+      (@HMul.hMul.{u, u, u} α α α
+        (@instHMul.{u} α
+          (@Distrib.toMul.{u} α
+            (@NonUnitalNonAssocSemiring.toDistrib.{u} α
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u} α inst))))
+        a b)
+      (@HMul.hMul.{u, u, u} α α α
+        (@instHMul.{u} α
+          (@Distrib.toMul.{u} α
+            (@NonUnitalNonAssocSemiring.toDistrib.{u} α
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u} α inst))))
+        a c))
+    (@HMul.hMul.{u, u, u} α α α
+      (@instHMul.{u} α
+        (@Distrib.toMul.{u} α
+          (@NonUnitalNonAssocSemiring.toDistrib.{u} α (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u} α inst))))
+      a
+      (@HSub.hSub.{u, u, u} α α α
+        (@instHSub.{u} α
+          (@SubNegMonoid.toSub.{u} α
+            (@AddGroup.toSubNegMonoid.{u} α
+              (@AddCommGroup.toAddGroup.{u} α (@NonUnitalNonAssocRing.toAddCommGroup.{u} α inst)))))
+        b c))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_sum_tileCutoffValue_sub_one_le._simp_1_1: []
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise : ∀ (U : SquareIce.CellGrid.Rect)
+  (f : U.Vertex → Real) {c E : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) E →
+    (∀ (x : U.Vertex),
+        @LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f x) c))
+          E) →
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (U.vertexMean f) c))
+        E
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_1 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_1: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_2 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_2: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_3 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_3: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_4 : ∀ {M₀ : Type u_1}
+  [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_4: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_5 : ∀ {M₀ : Type u_1}
+  [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_5: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_6 : ∀ {G₀ : Type u_3}
+  [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_6: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_7 : ∀ {R : Type u_1}
+  [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_vertexMean_sub_le_of_pointwise._simp_1_7: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.sum_tileVertexMean : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (f : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+  @Eq.{1} Real
+    (∑ q,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+        ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q f)))
+    ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexMean f)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.sum_tileVertexMean: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.const_mul_edgeEnergy_le_localized_add : ∀ (U : SquareIce.CellGrid.Rect)
+  (χ : U.Vertex → Real) (F : U.EdgeField) {c E : Real},
+  (∀ (e : U.Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (U.cellEdgeAverage χ e) c))
+        E) →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) E
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+              F)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.const_mul_edgeEnergy_le_localized_add: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.localizedEdgeEnergy : (U : SquareIce.CellGrid.Rect) →
+  (U.Vertex → Real) → U.EdgeField → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.localizedEdgeEnergy: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_compare : ∀ (U : SquareIce.CellGrid.Rect)
+  (χ : U.Vertex → Real) (F G : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+          (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ G))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+              (@HSub.hSub.{0, 0, 0} U.EdgeField U.EdgeField U.EdgeField
+                (@instHSub.{0} U.EdgeField
+                  (@SubNegMonoid.toSub.{0} U.EdgeField
+                    (@AddGroup.toSubNegMonoid.{0} U.EdgeField
+                      (@AddCommGroup.toAddGroup.{0} U.EdgeField U.instAddCommGroupEdgeField))))
+                F G))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_compare: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_eq : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField),
+  @Eq.{1} Real (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Inv.inv.{0} Real Real.instInv U.area)
+      (∑ e,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (U.edgeWeight e)
+            (U.cellEdgeAverage χ e))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (F e)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_eq: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_le : ∀ (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real)
+  (F : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) M
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_nonneg : ∀ (U : SquareIce.CellGrid.Rect)
+  (χ : U.Vertex → Real) (F : U.EdgeField) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F)
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.localizedEdgeEnergy_nonneg: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localization_compare : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (F : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+      (G : Prod.{0, 0} (Fin N) (Fin N) → (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField),
+      let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+      have χ :=
+        SquareIce.CellGrid.Rect.squareCutoff (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+      have m := SquareIce.CellGrid.Rect.tileMass N r hN hr;
+      @LE.le.{0} Real Real.instLE
+        (∑ q,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+              (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                (G q))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (∑ q,
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                      (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                      (@HSub.hSub.{0, 0, 0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                        (@instHSub.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                          (@SubNegMonoid.toSub.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                            (@AddGroup.toSubNegMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                              (@AddCommGroup.toAddGroup.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField))))
+                        (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F) (G q)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast r))
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+            (∑ q,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                    (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                      (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                    (G q))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localization_compare: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.sum_tileLocalizedEdgeEnergy : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (χ : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+  (F : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField),
+  @Eq.{1} Real
+    (∑ q,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+        (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q χ)
+          (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F)))
+    (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) χ F)
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.sum_tileLocalizedEdgeEnergy: [propext, Classical.choice, Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3CutoffEnergyComparison.0.SquareIce.FiniteCell.Grid.edgeAverage_nonneg_le : ∀
+  (U : SquareIce.CellGrid.Rect) (χ : U.Vertex → Real) {M : Real},
+  (∀ (x : U.Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (χ x))
+        (@LE.le.{0} Real Real.instLE (χ x) M)) →
+    ∀ (e : U.Edge),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (U.cellEdgeAverage χ e))
+        (@LE.le.{0} Real Real.instLE (U.cellEdgeAverage χ e) M)
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3CutoffEnergyComparison.0.SquareIce.FiniteCell.Grid.edgeAverage_nonneg_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_COUNTS declarations=20 public=19 requiredPublic=11 private=1

@@ -1,0 +1,319 @@
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix : Nat → Type
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix' does not depend on any axioms
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix : Nat → Type
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix' does not depend on any axioms
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix : Nat → Type
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix : (t : Nat) →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment →
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix t
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.measurable_observedFullPrefix : ∀
+  (t : Nat),
+  @Measurable.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix t)
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@Prod.instMeasurableSpace.{0, 0}
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix t →
+        Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix t →
+        SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix t)
+        (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix t)
+        (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.measurable_observedFullPrefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict : {s t :
+    Nat} →
+  @LE.le.{0} Nat instLENat s t →
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix t →
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix s
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.measurable_observedFullPrefixRestrict : ∀
+  {s t : Nat} (hst : @LE.le.{0} Nat instLENat s t),
+  @Measurable.{0, 0}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix t)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix s)
+    (@Prod.instMeasurableSpace.{0, 0}
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix t →
+        Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix t →
+        SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix t)
+        (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix t)
+        (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@Prod.instMeasurableSpace.{0, 0}
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix s →
+        Real)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix s →
+        SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullClockPrefix s)
+        (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullStatePrefix s)
+        (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace))
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict s t
+      hst)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.measurable_observedFullPrefixRestrict' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict_comp : ∀
+  {s t : Nat} (hst : @LE.le.{0} Nat instLENat s t),
+  @Eq.{1}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment →
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix s)
+    (@Function.comp.{1, 1, 1} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix t)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix s)
+      (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict s t
+        hst)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix t))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix s)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefixRestrict_comp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma : Nat →
+  MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma_le : ∀ (t : Nat),
+  @LE.le.{0} (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+    (@MeasurableSpace.instLE.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma t)
+    (@inferInstance.{1}
+      (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma_mono : ∀
+  {s t : Nat},
+  @LE.le.{0} Nat instLENat s t →
+    @LE.le.{0} (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+      (@MeasurableSpace.instLE.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma s)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma t)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma_mono' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullFiltration : @MeasureTheory.Filtration.{0,
+      0}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Nat Nat.instPreorder
+  (@inferInstance.{1} (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+    (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullFiltration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment : Real →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.goodPath_observedCounterexampleSegment : ∀
+  {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath.{0}
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullGap
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment r)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.goodPath_observedCounterexampleSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalTime_observedCounterexampleSegment : ∀
+  (r : Real) (n : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalTime n
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+        r))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast n) r)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalTime_observedCounterexampleSegment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalCount_counterexample_self : ∀
+  {t : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+    @Eq.{1} Nat
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+          t))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalCount_counterexample_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalCount_counterexample_add_one : ∀
+  {t : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+    @Eq.{1} Nat
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) t
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullArrivalCount_counterexample_add_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix_zero_counterexample : ∀
+  (t : Real),
+  @Eq.{1}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+        t))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) t
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix_zero_counterexample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedPrefix_zero_observedFullRestrict_counterexample : ∀
+  (n : Nat) (t : Real),
+  @Eq.{1}
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.ObservedPrefix n
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedPrefix n
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+          t)))
+    (@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedPrefix n
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) t
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedPrefix_zero_observedFullRestrict_counterexample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_measurableSet_observedFullArrivalCount_eq_zero_finite_zero : ∀
+  (n : Nat) {t : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+    Not
+      (@MeasurableSet.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (@MeasurableSpace.comap.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+          (Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n))
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PredictableFinite.observedFiniteSigma n
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.ofPred.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment fun z =>
+          @Eq.{1} Nat (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t z)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_measurableSet_observedFullArrivalCount_eq_zero_finite_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_measurableSet_observedFullArrivalCount_eq_zero : ∀
+  {t : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+    Not
+      (@MeasurableSet.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullSigma
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (@Set.ofPred.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment fun z =>
+          @Eq.{1} Nat (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t z)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_measurableSet_observedFullArrivalCount_eq_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_isStoppingTime_observedFullArrivalCount : ∀
+  {t : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+    Not
+      (@MeasureTheory.IsStoppingTime.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+        Nat
+        (@inferInstance.{1}
+          (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+          (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+        Nat.instPreorder
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullFiltration fun z =>
+        @Nat.cast.{0} (WithTop.{0} Nat) (@WithTop.natCast.{0} Nat instNatCastNat)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount t z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.not_isStoppingTime_observedFullArrivalCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.unitPhysicalSegment_eq_observedCounterexampleSegment_one : @Eq.{1}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.unitPhysicalSegment_eq_observedCounterexampleSegment_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.observedFullArrivalCount_time_one_client : And
+  (@Eq.{1} Nat
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  (@Eq.{1} Nat
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.observedFullArrivalCount_time_one_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.observedFullPrefix_zero_time_one_client : @Eq.{1}
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.ObservedFullPrefix
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.Client.unitPhysicalSegment)
+  (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullPrefix
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedCounterexampleSegment
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.observedFullPrefix_zero_time_one_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.not_isStoppingTime_observedFullArrivalCount_time_one : Not
+  (@MeasureTheory.IsStoppingTime.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment Nat
+    (@inferInstance.{1}
+      (MeasurableSpace.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment)
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.InfiniteVolume.Lattice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.InfiniteVolume.Lattice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)))
+    Nat.instPreorder
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.observedFullFiltration fun z =>
+    @Nat.cast.{0} (WithTop.{0} Nat) (@WithTop.natCast.{0} Nat instNatCastNat)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.observedFullArrivalCount
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) z))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.PhysicalCadlag.StoppingObstruction.Client.not_isStoppingTime_observedFullArrivalCount_time_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

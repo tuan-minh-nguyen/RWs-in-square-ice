@@ -1,0 +1,106 @@
+@SquareIce.TorusLimit.FiniteEntropy.IsProbabilityEntropyMaximizerOn.{u_1} : {α : Type u_1} →
+  [Fintype.{u_1} α] →
+    [inst : MeasurableSpace.{u_1} α] →
+      [@DiscreteMeasurableSpace.{u_1} α inst] →
+        Set.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst) →
+          @MeasureTheory.ProbabilityMeasure.{u_1} α inst → Prop
+'SquareIce.TorusLimit.FiniteEntropy.IsProbabilityEntropyMaximizerOn' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FiniteEntropy.tendsto_of_probabilityEntropy_tendsto_of_unique_maximizer.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [inst_1 : TopologicalSpace.{u_1} α] [inst_2 : @DiscreteTopology.{u_1} α inst_1]
+  [inst_3 : MeasurableSpace.{u_1} α] [inst_4 : @DiscreteMeasurableSpace.{u_1} α inst_3]
+  (S : Set.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3))
+  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3),
+  @IsClosed.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} α inst_3 inst_1 ⋯) S →
+    @SquareIce.TorusLimit.FiniteEntropy.IsProbabilityEntropyMaximizerOn.{u_1} α inst inst_3 inst_4 S μ →
+      (∀ (ν : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3),
+          @SquareIce.TorusLimit.FiniteEntropy.IsProbabilityEntropyMaximizerOn.{u_1} α inst inst_3 inst_4 S ν →
+            @Eq.{u_1 + 1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3) ν μ) →
+        ∀ (ν : Nat → @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3),
+          (∀ (n : Nat),
+              @Membership.mem.{u_1, u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)
+                (Set.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3))
+                (@Set.instMembership.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)) S (ν n)) →
+            @Filter.Tendsto.{0, 0} Nat Real
+                (fun n => @SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{u_1} α inst inst_3 ⋯ (ν n))
+                (@Filter.atTop.{0} Nat Nat.instPreorder)
+                (@nhds.{0} Real
+                  (@UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                  (@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{u_1} α inst inst_3 ⋯ μ)) →
+              @Filter.Tendsto.{0, u_1} Nat (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3) ν
+                (@Filter.atTop.{0} Nat Nat.instPreorder)
+                (@nhds.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)
+                  (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} α inst_3 inst_1 ⋯) μ)
+'SquareIce.TorusLimit.FiniteEntropy.tendsto_of_probabilityEntropy_tendsto_of_unique_maximizer' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FiniteEntropy.tendsto_measureMass_of_tendsto.{u_1,
+    u_2} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α] [inst_1 : TopologicalSpace.{u_1} α]
+  [inst_2 : @DiscreteTopology.{u_1} α inst_1] [inst_3 : MeasurableSpace.{u_1} α]
+  [inst_4 : @DiscreteMeasurableSpace.{u_1} α inst_3] {ι : Type u_2} {F : Filter.{u_2} ι}
+  {ν : ι → @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3} {μ : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3},
+  @Filter.Tendsto.{u_2, u_1} ι (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3) ν F
+      (@nhds.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} α inst_3 inst_1 ⋯) μ) →
+    ∀ (a : α),
+      @Filter.Tendsto.{u_2, 0} ι Real
+        (fun i => @SquareIce.TorusLimit.FiniteEntropy.measureMass.{u_1} α inst inst_3 ⋯ (ν i) a) F
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@SquareIce.TorusLimit.FiniteEntropy.measureMass.{u_1} α inst inst_3 ⋯ μ a))
+'SquareIce.TorusLimit.FiniteEntropy.tendsto_measureMass_of_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FiniteEntropy.tendsto_sum_abs_measureMass_sub_of_tendsto.{u_1,
+    u_2} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α] [inst_1 : TopologicalSpace.{u_1} α]
+  [inst_2 : @DiscreteTopology.{u_1} α inst_1] [inst_3 : MeasurableSpace.{u_1} α]
+  [inst_4 : @DiscreteMeasurableSpace.{u_1} α inst_3] {ι : Type u_2} {F : Filter.{u_2} ι}
+  {ν : ι → @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3} {μ : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_3},
+  @Filter.Tendsto.{u_2, u_1} ι (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3) ν F
+      (@nhds.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_3)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} α inst_3 inst_1 ⋯) μ) →
+    @Filter.Tendsto.{u_2, 0} ι Real
+      (fun i =>
+        ∑ a,
+          @abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@SquareIce.TorusLimit.FiniteEntropy.measureMass.{u_1} α inst inst_3 ⋯ (ν i) a)
+              (@SquareIce.TorusLimit.FiniteEntropy.measureMass.{u_1} α inst inst_3 ⋯ μ a)))
+      F
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.TorusLimit.FiniteEntropy.tendsto_sum_abs_measureMass_sub_of_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FiniteEntropy.tendsto_marginal_of_tendsto.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} [inst : TopologicalSpace.{u_1} α] [inst_1 : @DiscreteTopology.{u_1} α inst]
+  [inst_2 : MeasurableSpace.{u_1} α] [inst_3 : @DiscreteMeasurableSpace.{u_1} α inst_2] {β : Type u_2} [Fintype.{u_2} β]
+  [inst_5 : TopologicalSpace.{u_2} β] [inst_6 : @DiscreteTopology.{u_2} β inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [inst_8 : @DiscreteMeasurableSpace.{u_2} β inst_7] {ι : Type u_3} {F : Filter.{u_3} ι}
+  {ν : ι → @MeasureTheory.ProbabilityMeasure.{u_1} α inst_2} {μ : @MeasureTheory.ProbabilityMeasure.{u_1} α inst_2},
+  @Filter.Tendsto.{u_3, u_1} ι (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_2) ν F
+      (@nhds.{u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} α inst_2)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} α inst_2 inst ⋯) μ) →
+    ∀ (f : α → β),
+      @Filter.Tendsto.{u_3, u_2} ι (@MeasureTheory.ProbabilityMeasure.{u_2} β inst_7)
+        (fun i => @SquareIce.TorusLimit.FiniteEntropy.marginal.{u_1, u_2} α β inst_2 inst_3 inst_7 (ν i) f) F
+        (@nhds.{u_2} (@MeasureTheory.ProbabilityMeasure.{u_2} β inst_7)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_2} β inst_7 inst_5 ⋯)
+          (@SquareIce.TorusLimit.FiniteEntropy.marginal.{u_1, u_2} α β inst_2 inst_3 inst_7 μ f))
+'SquareIce.TorusLimit.FiniteEntropy.tendsto_marginal_of_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+probabilityMeasure_fin_one_subsingleton : ∀
+  (ν μ :
+    @MeasureTheory.ProbabilityMeasure.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+  @Eq.{1}
+    (@MeasureTheory.ProbabilityMeasure.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    ν μ
+'probabilityMeasure_fin_one_subsingleton' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

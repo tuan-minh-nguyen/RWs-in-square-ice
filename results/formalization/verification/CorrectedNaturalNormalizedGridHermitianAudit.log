@@ -1,0 +1,159 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℕ → (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℕ → (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectIncrement : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℕ → (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℕ → (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          ℝ → SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          NNReal → SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          NNReal → SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.integral_hermitianOccupationDensity_jumpTime : ∀
+  (clock : SquareIce.FullPlaneWalk.JumpClock) (i j : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)) (n : ℕ),
+  ∫ (u : ℝ) in 0..clock.jumpTime n,
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity i j F ω start
+        (clock.count u) z =
+    SquareIce.FullPlaneWalk.CompletedArrival.PredictableCovariation.completedJumpHermitianCovariation i j F ω start
+        (n + 1) z +
+      ∑ k ∈ Finset.range (n + 1),
+        ↑(2 * (clock.holdingTime k - 1 / 2)) *
+          SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity i j F ω start
+            k z
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.integral_hermitianOccupationDensity_jumpTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation_eq_good_straddle : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ} {k : ℕ},
+      z ∈ SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s k →
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation i j F ω start s
+            z =
+          SquareIce.FullPlaneWalk.CompletedArrival.PredictableCovariation.completedJumpHermitianCovariation i j F ω
+              start (k + 1) z +
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess i j F ω start
+              (k + 1) z
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation_eq_good_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue : ℂ → ℂ → ℂ → ℂ → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue_self : ∀ (M R : ℂ),
+  SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue M M R R =
+    ↑(SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.unfinishedSecondMomentResidue M R)
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.mul_conj_add_unfinished : ∀ (Mi Mj Ri Rj : ℂ),
+  (Mi + Ri) * (starRingEnd ℂ) (Mj + Rj) =
+    Mi * (starRingEnd ℂ) Mj +
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue Mi Mj Ri Rj
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.mul_conj_add_unfinished' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation_eq_fixed_add_current_of_good : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation i j F ω start (↑s)
+          z =
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s z +
+          SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation i j F ω start s
+            z
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation_eq_fixed_add_current_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.realizedHermitianProduct_eq_fixedOccupation_currentResidue_add_residual_of_good : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {k : ℕ},
+      z ∈ SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k →
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.firstArrivalHermitianOccupation i j F ω start
+              (↑s) z =
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s
+                z +
+              SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation i j F ω
+                start s z →
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z).ofLp i *
+              (starRingEnd ((fun x => ℂ) j))
+                ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z).ofLp
+                  j) =
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s
+                  z +
+                SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection i j F
+                  ω start s z +
+              SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω
+                start s z
+'SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.realizedHermitianProduct_eq_fixedOccupation_currentResidue_add_residual_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

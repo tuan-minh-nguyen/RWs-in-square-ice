@@ -1,0 +1,1174 @@
+SquareIce.TorusLimit.twoGaugePropDecidable : (p : Prop) → Decidable p
+'SquareIce.TorusLimit.twoGaugePropDecidable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeOffset : Bool → Int
+'SquareIce.TorusLimit.twoGaugeOffset' does not depend on any axioms
+SquareIce.TorusLimit.twoGaugeOffset_false : @Eq.{1} Int (SquareIce.TorusLimit.twoGaugeOffset Bool.false)
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.TorusLimit.twoGaugeOffset_false' does not depend on any axioms
+SquareIce.TorusLimit.twoGaugeOffset_true : @Eq.{1} Int (SquareIce.TorusLimit.twoGaugeOffset Bool.true)
+  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+'SquareIce.TorusLimit.twoGaugeOffset_true' does not depend on any axioms
+@SquareIce.TorusLimit.twoGaugeHeight : {n : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool → SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_false : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst
+      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false))
+    (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+      (fun h =>
+        And
+          (@Eq.{1} Int
+            (h
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+          (SquareIce.OneLipschitz h))
+      (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+        (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+'SquareIce.TorusLimit.twoGaugeHeight_false' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_true : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst
+      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.true))
+    fun x =>
+    @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+        (fun h =>
+          And
+            (@Eq.{1} Int
+              (h
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (SquareIce.OneLipschitz h))
+        (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+          (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+        x)
+      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+'SquareIce.TorusLimit.twoGaugeHeight_true' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_apply_false : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst
+      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false) x)
+    (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+      (fun h =>
+        And
+          (@Eq.{1} Int
+            (h
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+          (SquareIce.OneLipschitz h))
+      (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+        (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+      x)
+'SquareIce.TorusLimit.twoGaugeHeight_apply_false' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_apply_true : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst
+      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.true) x)
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+        (fun h =>
+          And
+            (@Eq.{1} Int
+              (h
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (SquareIce.OneLipschitz h))
+        (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+          (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+        x)
+      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+'SquareIce.TorusLimit.twoGaugeHeight_apply_true' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_zero : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (SquareIce.TorusLimit.twoGaugeOffset
+      (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))
+'SquareIce.TorusLimit.twoGaugeHeight_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.oneLipschitz_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  SquareIce.OneLipschitz (@SquareIce.TorusLimit.twoGaugeHeight n inst a)
+'SquareIce.TorusLimit.oneLipschitz_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_horizontal_period : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a x)
+'SquareIce.TorusLimit.twoGaugeHeight_horizontal_period' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_vertical_period : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@Nat.cast.{0} Int instNatCastInt n))))
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a x)
+'SquareIce.TorusLimit.twoGaugeHeight_vertical_period' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.evenSpin_add_two : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h x))
+'SquareIce.TorusLimit.evenSpin_add_two' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.oddSpin_add_two : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.oddSpin
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.oddSpin h x))
+'SquareIce.TorusLimit.oddSpin_add_two' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.evenSpin_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x)
+    (@ite.{1} Int
+      (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (@Neg.neg.{0} Int Int.instNegInt
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+            (fun h =>
+              And
+                (@Eq.{1} Int
+                  (h
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (SquareIce.OneLipschitz h))
+            (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+              (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+          x))
+      (SquareIce.evenSpin
+        (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+          (fun h =>
+            And
+              (@Eq.{1} Int
+                (h
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (SquareIce.OneLipschitz h))
+          (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+            (@SquareIce.TorusLimit.zeroWindingHeight n inst
+              (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+        x))
+'SquareIce.TorusLimit.evenSpin_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.oddSpin_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (SquareIce.oddSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x)
+    (@ite.{1} Int
+      (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (@Neg.neg.{0} Int Int.instNegInt
+        (SquareIce.oddSpin
+          (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+            (fun h =>
+              And
+                (@Eq.{1} Int
+                  (h
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (SquareIce.OneLipschitz h))
+            (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+              (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+          x))
+      (SquareIce.oddSpin
+        (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+          (fun h =>
+            And
+              (@Eq.{1} Int
+                (h
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (SquareIce.OneLipschitz h))
+          (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+            (@SquareIce.TorusLimit.zeroWindingHeight n inst
+              (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+        x))
+'SquareIce.TorusLimit.oddSpin_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.spinSignature : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int
+'SquareIce.TorusLimit.spinSignature' depends on axioms: [propext]
+@SquareIce.TorusLimit.spinSignature_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int)
+    (SquareIce.TorusLimit.spinSignature (@SquareIce.TorusLimit.twoGaugeHeight n inst a)) fun x =>
+    @Prod.mk.{0, 0} Int Int
+      (@ite.{1} Int
+        (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (@Neg.neg.{0} Int Int.instNegInt
+          (SquareIce.evenSpin
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                  (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+            x))
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+            (fun h =>
+              And
+                (@Eq.{1} Int
+                  (h
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (SquareIce.OneLipschitz h))
+            (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+              (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+          x))
+      (@ite.{1} Int
+        (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (@Neg.neg.{0} Int Int.instNegInt
+          (SquareIce.oddSpin
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                  (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+            x))
+        (SquareIce.oddSpin
+          (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+            (fun h =>
+              And
+                (@Eq.{1} Int
+                  (h
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (SquareIce.OneLipschitz h))
+            (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+              (@SquareIce.TorusLimit.zeroWindingHeight n inst
+                (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+          x))
+'SquareIce.TorusLimit.spinSignature_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.height_sub_eq_of_spinSignature_eq : ∀ {h g : SquareIce.NormalizedHeight},
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int)
+      (SquareIce.TorusLimit.spinSignature
+        (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+          (fun h =>
+            And
+              (@Eq.{1} Int
+                (h
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (SquareIce.OneLipschitz h))
+          h))
+      (SquareIce.TorusLimit.spinSignature
+        (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+          (fun h =>
+            And
+              (@Eq.{1} Int
+                (h
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (SquareIce.OneLipschitz h))
+          g)) →
+    ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+      SquareIce.Adjacent x y →
+        @Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              h y)
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              h x))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              g y)
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              g x))
+'SquareIce.TorusLimit.height_sub_eq_of_spinSignature_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.spinSignature_injective_normalizedHeight : @Function.Injective.{1, 1} SquareIce.NormalizedHeight
+  (SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int) fun h =>
+  SquareIce.TorusLimit.spinSignature
+    (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+      (fun h =>
+        And
+          (@Eq.{1} Int
+            (h
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+          (SquareIce.OneLipschitz h))
+      h)
+'SquareIce.TorusLimit.spinSignature_injective_normalizedHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.spinSignature_injective_torusHeight : ∀ (n : Nat),
+  @Function.Injective.{1, 1} (SquareIce.TorusLimit.TorusHeight n)
+    (SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int) fun h =>
+    SquareIce.TorusLimit.spinSignature
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+        (fun h =>
+          And
+            (@Eq.{1} Int
+              (h
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (SquareIce.OneLipschitz h))
+        (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h) h))
+'SquareIce.TorusLimit.spinSignature_injective_torusHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.evenSpin_twoGaugeHeight_zero : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} Int
+    (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a)
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@ite.{1} Int
+      (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+'SquareIce.TorusLimit.evenSpin_twoGaugeHeight_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.spinSignature_injective_twoGauge : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n],
+  @Function.Injective.{1, 1} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (SquareIce.InfiniteVolume.Lattice → Prod.{0, 0} Int Int) fun a =>
+    SquareIce.TorusLimit.spinSignature (@SquareIce.TorusLimit.twoGaugeHeight n inst a)
+'SquareIce.TorusLimit.spinSignature_injective_twoGauge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.agreementDiagonal_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} (Prod.{0, 0} Int Int → Prod.{0, 0} Int Int → Prop)
+    (SquareIce.AgreementDiagonal (@SquareIce.TorusLimit.twoGaugeHeight n inst a))
+    (SquareIce.AgreementDiagonal
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+        (fun h =>
+          And
+            (@Eq.{1} Int
+              (h
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (SquareIce.OneLipschitz h))
+        (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+          (@SquareIce.TorusLimit.zeroWindingHeight n inst
+            (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)))))
+'SquareIce.TorusLimit.agreementDiagonal_twoGaugeHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.hasOrderedCrossings_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  Iff
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d sign
+      m)
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+        (fun h =>
+          And
+            (@Eq.{1} Int
+              (h
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (SquareIce.OneLipschitz h))
+        (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+          (@SquareIce.TorusLimit.zeroWindingHeight n inst
+            (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+      x w d
+      (@ite.{1} Int
+        (@Eq.{1} Bool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (instDecidableEqBool (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a) Bool.true)
+        (@Neg.neg.{0} Int Int.instNegInt sign) sign)
+      m)
+'SquareIce.TorusLimit.hasOrderedCrossings_twoGaugeHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.heightRep_twoGaugeHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  SquareIce.HeightRep
+    (@SquareIce.TorusLimit.periodicLift n
+      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+        (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)))
+    (@SquareIce.TorusLimit.twoGaugeHeight n inst a)
+'SquareIce.TorusLimit.heightRep_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.heightRep_sub_origin_eq_zeroWindingHeight : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (h : SquareIce.InfiniteVolume.Lattice → Int),
+  SquareIce.HeightRep
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω))
+      h →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+      @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h x)
+          (h
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+        (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+          (fun h =>
+            And
+              (@Eq.{1} Int
+                (h
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (SquareIce.OneLipschitz h))
+          (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+            (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+          x)
+'SquareIce.TorusLimit.heightRep_sub_origin_eq_zeroWindingHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeHeight_origin_mem : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  Or
+    (@Eq.{1} Int
+      (@SquareIce.TorusLimit.twoGaugeHeight n inst a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Eq.{1} Int
+      (@SquareIce.TorusLimit.twoGaugeHeight n inst a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+'SquareIce.TorusLimit.twoGaugeHeight_origin_mem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.heightRep_eq_twoGaugeHeight_or : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (h : SquareIce.InfiniteVolume.Lattice → Int),
+  SquareIce.HeightRep
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω))
+      h →
+    Or
+        (@Eq.{1} Int
+          (h
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Eq.{1} Int
+          (h
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))) →
+      Or
+        (@Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h
+          (@SquareIce.TorusLimit.twoGaugeHeight n inst
+            (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false)))
+        (@Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h
+          (@SquareIce.TorusLimit.twoGaugeHeight n inst
+            (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.true)))
+'SquareIce.TorusLimit.heightRep_eq_twoGaugeHeight_or' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeArrowField : {n : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool →
+      Prod.{0, 0} SquareIce.InfiniteVolume.Axis SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.twoGaugeArrowField' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeArrowField_eq : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} (Prod.{0, 0} SquareIce.InfiniteVolume.Axis SquareIce.InfiniteVolume.Lattice → Int)
+    (@SquareIce.TorusLimit.twoGaugeArrowField n inst a)
+    (SquareIce.InfiniteVolume.arrowField
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+          (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a))))
+'SquareIce.TorusLimit.twoGaugeArrowField_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.HasFourPeriodGains : Nat → (SquareIce.InfiniteVolume.Lattice → Int) → Prop
+'SquareIce.TorusLimit.HasFourPeriodGains' depends on axioms: [propext]
+SquareIce.TorusLimit.HasEightPeriodGains : Nat → (SquareIce.InfiniteVolume.Lattice → Int) → Prop
+'SquareIce.TorusLimit.HasEightPeriodGains' depends on axioms: [propext]
+@SquareIce.TorusLimit.zeroWinding_hasEightPeriodGains : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  SquareIce.TorusLimit.HasEightPeriodGains n
+    (SquareIce.normalizedHeight
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω)))
+'SquareIce.TorusLimit.zeroWinding_hasEightPeriodGains' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.zeroWinding_hasFourPeriodGains : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  SquareIce.TorusLimit.HasFourPeriodGains n
+    (SquareIce.normalizedHeight
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω)))
+'SquareIce.TorusLimit.zeroWinding_hasFourPeriodGains' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGauge_hasEightPeriodGains : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  SquareIce.TorusLimit.HasEightPeriodGains n (@SquareIce.TorusLimit.twoGaugeHeight n inst a)
+'SquareIce.TorusLimit.twoGauge_hasEightPeriodGains' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.diagonalHeight : SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.diagonalHeight' does not depend on any axioms
+SquareIce.TorusLimit.diagonalHeight_zero : @Eq.{1} Int
+  (SquareIce.TorusLimit.diagonalHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.TorusLimit.diagonalHeight_zero' depends on axioms: [propext]
+SquareIce.TorusLimit.oneLipschitz_diagonalHeight : SquareIce.OneLipschitz SquareIce.TorusLimit.diagonalHeight
+'SquareIce.TorusLimit.oneLipschitz_diagonalHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.hasFourPeriodGains_diagonalHeight_four : SquareIce.TorusLimit.HasFourPeriodGains
+  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) SquareIce.TorusLimit.diagonalHeight
+'SquareIce.TorusLimit.hasFourPeriodGains_diagonalHeight_four' depends on axioms: [propext]
+SquareIce.TorusLimit.not_hasEightPeriodGains_diagonalHeight_four : Not
+  (SquareIce.TorusLimit.HasEightPeriodGains (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    SquareIce.TorusLimit.diagonalHeight)
+'SquareIce.TorusLimit.not_hasEightPeriodGains_diagonalHeight_four' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeMeasure : (n : Nat) →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] →
+      @MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+'SquareIce.TorusLimit.twoGaugeMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeMeasure_isProbability : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @MeasureTheory.IsProbabilityMeasure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+'SquareIce.TorusLimit.twoGaugeMeasure_isProbability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeFiniteVolumeMeasure : (n : Nat) →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] →
+      @MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+'SquareIce.TorusLimit.twoGaugeFiniteVolumeMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeMeasure_map_fst : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst))
+    (@MeasureTheory.Measure.map.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+      (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1))
+    (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1)
+'SquareIce.TorusLimit.twoGaugeMeasure_map_fst' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeFiniteVolumeMeasure_eq : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @Eq.{1} (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@SquareIce.TorusLimit.twoGaugeFiniteVolumeMeasure n inst inst_1)
+    (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+'SquareIce.TorusLimit.twoGaugeFiniteVolumeMeasure_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.integral_twoGaugeMeasure : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  (f : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a => f a)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (∑ ω,
+        @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (f (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.true))
+          (f (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false)))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingFintype n inst)))))
+'SquareIce.TorusLimit.integral_twoGaugeMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.integral_twoGaugeHeight : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  (F : (SquareIce.InfiniteVolume.Lattice → Int) → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a => F (@SquareIce.TorusLimit.twoGaugeHeight n inst a))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (∑ ω,
+          F
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))))
+        (∑ ω,
+          F fun x =>
+            @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                (fun h =>
+                  And
+                    (@Eq.{1} Int
+                      (h
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (SquareIce.OneLipschitz h))
+                (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                  (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+                x)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingFintype n inst)))))
+'SquareIce.TorusLimit.integral_twoGaugeHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.integral_twoGaugeHeight_average : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  (F : (SquareIce.InfiniteVolume.Lattice → Int) → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a => F (@SquareIce.TorusLimit.twoGaugeHeight n inst a))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@MeasureTheory.integral.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Real
+          Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1) fun ω =>
+          F
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))))
+        (@MeasureTheory.integral.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Real
+          Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1) fun ω =>
+          F fun x =>
+            @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                (fun h =>
+                  And
+                    (@Eq.{1} Int
+                      (h
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (SquareIce.OneLipschitz h))
+                (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                  (@SquareIce.TorusLimit.zeroWindingHeight n inst ω))
+                x)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.TorusLimit.integral_twoGaugeHeight_average' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.integral_twoGaugeMeasure_of_gauge_invariant : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  (f : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool → Real),
+  (∀ (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+      @Eq.{1} Real (f (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.true))
+        (f (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false))) →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+        Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+        (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a => f a)
+      (@MeasureTheory.integral.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+        (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1) fun ω =>
+        f (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool ω Bool.false))
+'SquareIce.TorusLimit.integral_twoGaugeMeasure_of_gauge_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.integral_twoGauge_orderedCrossing : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a =>
+      @ite.{1} Real
+        (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          sign m)
+        (SquareIce.TorusLimit.twoGaugePropDecidable
+          (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+            sign m))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (∑ ω,
+          @ite.{1} Real
+            (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+              (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                (fun h =>
+                  And
+                    (@Eq.{1} Int
+                      (h
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (SquareIce.OneLipschitz h))
+                (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                  (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+              x w d (@Neg.neg.{0} Int Int.instNegInt sign) m)
+            (SquareIce.TorusLimit.twoGaugePropDecidable
+              (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+                (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                  (fun h =>
+                    And
+                      (@Eq.{1} Int
+                        (h
+                          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int
+                                  (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                      (SquareIce.OneLipschitz h))
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                    (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+                x w d (@Neg.neg.{0} Int Int.instNegInt sign) m))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        (∑ ω,
+          @ite.{1} Real
+            (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+              (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                (fun h =>
+                  And
+                    (@Eq.{1} Int
+                      (h
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (SquareIce.OneLipschitz h))
+                (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                  (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+              x w d sign m)
+            (SquareIce.TorusLimit.twoGaugePropDecidable
+              (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+                (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+                  (fun h =>
+                    And
+                      (@Eq.{1} Int
+                        (h
+                          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int
+                                  (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                      (SquareIce.OneLipschitz h))
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                    (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+                x w d sign m))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingFintype n inst)))))
+'SquareIce.TorusLimit.integral_twoGauge_orderedCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.pinned_orderedCrossing_le_two_mul_twoGauge : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1)
+      fun ω =>
+      @ite.{1} Real
+        (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+          (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+            (fun h =>
+              And
+                (@Eq.{1} Int
+                  (h
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (SquareIce.OneLipschitz h))
+            (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+              (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+          x w d sign m)
+        (SquareIce.TorusLimit.twoGaugePropDecidable
+          (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+              (fun h =>
+                And
+                  (@Eq.{1} Int
+                    (h
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                  (SquareIce.OneLipschitz h))
+              (@Subtype.val.{1} SquareIce.NormalizedHeight (fun h => SquareIce.TorusLimit.PeriodicHeight n h)
+                (@SquareIce.TorusLimit.zeroWindingHeight n inst ω)))
+            x w d sign m))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@MeasureTheory.integral.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) Real
+        Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+        (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1) fun a =>
+        @ite.{1} Real
+          (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+            sign m)
+          (SquareIce.TorusLimit.twoGaugePropDecidable
+            (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w
+              d sign m))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+'SquareIce.TorusLimit.pinned_orderedCrossing_le_two_mul_twoGauge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.integral_ite_mem_real.{u_1} : ∀ {α : Type u_1} [inst : MeasurableSpace.{u_1} α]
+  (μ : @MeasureTheory.Measure.{u_1} α inst) (s : Set.{u_1} α),
+  @MeasurableSet.{u_1} α inst s →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        inst μ fun x =>
+        @ite.{1} Real (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) s x)
+          (SquareIce.TorusLimit.twoGaugePropDecidable
+            (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) s x))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+      (@MeasureTheory.Measure.real.{u_1} α inst μ s)
+'SquareIce.TorusLimit.integral_ite_mem_real' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.pinnedOrderedCrossingEvent : {n : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    SquareIce.InfiniteVolume.Lattice →
+      Nat →
+        Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+          Int → Nat → Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+'SquareIce.TorusLimit.pinnedOrderedCrossingEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent : {n : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    SquareIce.InfiniteVolume.Lattice →
+      Nat →
+        Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+          Int → Nat → Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+'SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent_real : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @Eq.{1} Real
+    (@MeasureTheory.Measure.real.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+      (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent n inst x w d sign m))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1)
+          (@SquareIce.TorusLimit.pinnedOrderedCrossingEvent n inst x w d sign m))
+        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1)
+          (@SquareIce.TorusLimit.pinnedOrderedCrossingEvent n inst x w d (@Neg.neg.{0} Int Int.instNegInt sign) m)))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.pinnedOrderedCrossingEvent_real_le_two_mul : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) (@SquareIce.TorusLimit.zeroWindingMeasure n inst inst_1)
+      (@SquareIce.TorusLimit.pinnedOrderedCrossingEvent n inst x w d sign m))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@MeasureTheory.Measure.real.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+        (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+        (@SquareIce.TorusLimit.twoGaugeOrderedCrossingEvent n inst x w d sign m)))
+'SquareIce.TorusLimit.pinnedOrderedCrossingEvent_real_le_two_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

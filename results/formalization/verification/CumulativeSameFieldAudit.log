@@ -1,0 +1,574 @@
+SquareIce.ComponentBandBridge.CumulativeSameField.componentMultiplicity_transposeEnvironment : ∀
+  (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+      (SquareIce.normalizedHeight (SquareIce.TorusLimit.transposeEnvironment ω)) (SquareIce.TorusLimit.swapPoint seed))
+    (SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω) seed)
+'SquareIce.ComponentBandBridge.CumulativeSameField.componentMultiplicity_transposeEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.normalizedSummand_transposeEnvironment_twice : ∀
+  (ω : SquareIce.Environment) (i : SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real
+    (SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand
+      (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x)
+        (SquareIce.TorusLimit.swapPoint
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i))
+        ⋯)
+      x ω)
+    (@Neg.neg.{0} Real Real.instNeg
+      (SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand i (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.transposeEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedSummand_transposeEnvironment_twice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.componentMultiplicity_reflectEnvironment : ∀
+  (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+      (SquareIce.normalizedHeight (SquareIce.CelisoReflection.reflectEnvironment ω))
+      (SquareIce.CelisoReflection.reflectPoint seed))
+    (SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω) seed)
+'SquareIce.ComponentBandBridge.CumulativeSameField.componentMultiplicity_reflectEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.normalizedSummand_reflectEnvironment_twice : ∀
+  (ω : SquareIce.Environment) (i : SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real
+    (SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand
+      (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x)
+        (SquareIce.CelisoReflection.reflectPoint
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i))
+        ⋯)
+      x ω)
+    (SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand i (SquareIce.CelisoReflection.reflectPoint x)
+      (SquareIce.CelisoReflection.reflectEnvironment ω))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedSummand_reflectEnvironment_twice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedValue_transpose.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (htransData :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{u_1} D ι
+      (@SquareIce.ComponentBandBridge.AEActualBandData.transpose.{u_1} D ι B htransData) x ω)
+    (@Neg.neg.{0} Real Real.instNeg
+      (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{u_1} D ι B
+        (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.transposeEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedValue_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedValue_reflect.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (hreflectData :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{u_1} D ι
+      (@SquareIce.ComponentBandBridge.AEActualBandData.reflect.{u_1} D hreflectData ι B) x ω)
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{u_1} D ι B
+      (SquareIce.CelisoReflection.reflectPoint x) (SquareIce.CelisoReflection.reflectEnvironment ω))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedValue_reflect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transpose_reanchor : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (htransData :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.ComponentBandBridge.AEActualBandData.transpose.{0} D SquareIce.ComponentBandBridge.OddFaceIndex B
+        htransData)
+      σ x ω)
+    (@Neg.neg.{0} Real Real.instNeg
+      (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+        (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int)
+          (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+          (SquareIce.TorusLimit.swapPoint x) (SquareIce.CelisoTranspose.BandResponse.transpositionAnchorDisplacement σ))
+        (SquareIce.translate (SquareIce.CelisoTranspose.BandResponse.transpositionAnchorDisplacement σ)
+          (SquareIce.TorusLimit.transposeEnvironment ω))))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transpose_reanchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_phaseTranslatedData_translate : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (z x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.ComponentBandBridge.AEActualBandData.phaseTranslatedData.{0} D
+        SquareIce.ComponentBandBridge.OddFaceIndex B σ z)
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (@instHAdd.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          (@Distrib.toAdd.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            (@instDistribOfSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              (@DivisionSemiring.toSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@Semifield.toDivisionSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@Field.toSemifield.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      Nat.fact_prime_two)))))))
+        σ (SquareIce.InfiniteVolume.PhaseAugmented.phaseIncrement z))
+      x (SquareIce.translate z ω))
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x z)
+      ω)
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_phaseTranslatedData_translate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_phaseTransposedData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (htransData :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.ComponentBandBridge.AEActualBandData.phaseTransposedData.{0} D
+        SquareIce.ComponentBandBridge.OddFaceIndex B htransData σ)
+      σ x ω)
+    (@Neg.neg.{0} Real Real.instNeg
+      (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.transposeEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_phaseTransposedData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transposedSaturatedData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B)
+  (htrans :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData D B hs htrans σ) σ x
+      ω)
+    (@Neg.neg.{0} Real Real.instNeg
+      (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.transposeEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transposedSaturatedData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transpose_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex),
+  @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+        (ω : SquareIce.Environment),
+        @Eq.{1} Real (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ x ω)
+          (@Neg.neg.{0} Real Real.instNeg
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+              (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.transposeEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_transpose_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflect_reanchor : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hreflectData :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.ComponentBandBridge.AEActualBandData.reflect.{0} D hreflectData
+        SquareIce.ComponentBandBridge.OddFaceIndex B)
+      σ x ω)
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice
+        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+        (SquareIce.CelisoReflection.reflectPoint x)
+        (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ))
+      (SquareIce.translate (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+        (SquareIce.CelisoReflection.reflectEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflect_reanchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflectedSaturatedData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B)
+  (hreflect :
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D
+      (@SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData D B hs hreflect) σ x ω)
+    (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice
+        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+        (SquareIce.CelisoReflection.reflectPoint x)
+        (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ))
+      (SquareIce.translate (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+        (SquareIce.CelisoReflection.reflectEnvironment ω)))
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflectedSaturatedData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflect_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex),
+  @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+        (ω : SquareIce.Environment),
+        @Eq.{1} Real
+          (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ
+            (SquareIce.CelisoReflection.reflectPoint x) (SquareIce.CelisoReflection.reflectEnvironment ω))
+          (@SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue D B σ x ω)
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseValue_reflect_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase → SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+'SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_normalizedPhaseObservable_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex),
+  @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+          (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable
+            (@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable D B σ))
+          (@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable D B σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_normalizedPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_normalizedPhaseObservable_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{0} D SquareIce.ComponentBandBridge.OddFaceIndex),
+  @SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated D B →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+          (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable
+            (@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable D B σ))
+          (@SquareIce.ComponentBandBridge.CumulativeSameField.normalizedPhaseObservable D B σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_normalizedPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_cumulativeRawPhaseObservable_eq_self : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+    ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+        (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeRawPhaseObservable D hfinite Ncut σ))
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeRawPhaseObservable D hfinite Ncut σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_cumulativeRawPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_cumulativeNormalizedPhaseObservable_eq_self : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+    ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+        (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable D hfinite
+            Ncut σ))
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable D hfinite
+          Ncut σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.transposeObservable_cumulativeNormalizedPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_cumulativeRawPhaseObservable_eq_self : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+        (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeRawPhaseObservable D hfinite Ncut σ))
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeRawPhaseObservable D hfinite Ncut σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_cumulativeRawPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_cumulativeNormalizedPhaseObservable_eq_self : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+        (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable
+          (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable D hfinite
+            Ncut σ))
+        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable D hfinite
+          Ncut σ)
+'SquareIce.ComponentBandBridge.CumulativeSameField.reflectObservable_cumulativeNormalizedPhaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix : @MeasureTheory.Measure.{0}
+    SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment →
+  SquareIce.CelisoReflection.AEObservableResponse.FaceObservable →
+    {N : Nat} →
+      @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N →
+        (ν : Real) →
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+            Matrix.{0, 0, 0}
+              (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              Real
+'SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix_eq_scalarFourBlock_of_dihedral : ∀
+  {μ : @MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {H : SquareIce.CelisoReflection.AEObservableResponse.FaceObservable},
+  (∀ (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+      @Eq.{1} Real (H x (SquareIce.reverse ω)) (@Neg.neg.{0} Real Real.instNeg (H x ω))) →
+    @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+        (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable H) H →
+      @Eq.{1} SquareIce.CelisoReflection.AEObservableResponse.FaceObservable
+          (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable H) H →
+        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.CelisoReflection.reflectEnvironment μ μ →
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.TorusLimit.transposeEnvironment μ μ →
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse μ μ →
+              ∀ {N : Nat}
+                (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+                (ν : Real)
+                (hν :
+                  @LT.lt.{0} Real Real.instLT
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+                @Eq.{1}
+                  (Matrix.{0, 0, 0}
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Real)
+                  (@SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix μ H N hN ν hν)
+                  (SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.scalarMeanCellFourBlock
+                    (@SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix μ H N hN ν hν
+                      (@Sum.inl.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                      (@Sum.inl.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 0)))))
+                    (@SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix μ H N hN ν hν
+                      (@Sum.inr.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                      (@Sum.inr.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 0))))))
+'SquareIce.ComponentBandBridge.CumulativeSameField.fixedPhaseMeanCellMatrix_eq_scalarFourBlock_of_dihedral' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.cumulativeRawMeanCellMatrix_celiso_fixedPhase : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+        ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+          (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+          (ν : Real)
+          (hν :
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+          have M :=
+            @SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeRawMeanCellMatrix D hfinite Ncut σ
+              Ncell hNcell ν hν;
+          And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M))
+            (And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M))
+              (And
+                (@LE.le.{0} Real Real.instLE ν
+                  (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux M))
+                (@Eq.{1}
+                  (Matrix.{0, 0, 0}
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Real)
+                  M
+                  (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux M)
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M)))))
+'SquareIce.ComponentBandBridge.CumulativeSameField.cumulativeRawMeanCellMatrix_celiso_fixedPhase' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeSameField.cumulativeNormalizedMeanCellMatrix_celiso_fixedPhase : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+        ∀ (Ncut : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+          (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+          (ν : Real)
+          (hν :
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+          have M :=
+            @SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix D hfinite
+              Ncut σ Ncell hNcell ν hν;
+          And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M))
+            (And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellQQ00 M))
+              (And
+                (@LE.le.{0} Real Real.instLE ν
+                  (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux M))
+                (@Eq.{1}
+                  (Matrix.{0, 0, 0}
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (Sum.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Real)
+                  M
+                  (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellInverseFlux M)
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.meanCellDefect M)))))
+'SquareIce.ComponentBandBridge.CumulativeSameField.cumulativeNormalizedMeanCellMatrix_celiso_fixedPhase' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

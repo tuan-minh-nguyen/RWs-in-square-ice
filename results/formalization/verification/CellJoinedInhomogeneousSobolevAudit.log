@@ -1,0 +1,249 @@
+SquareIce.CellGrid.Rect.joinedFourth_eq_sum_vertexFourth : ∀ (U : SquareIce.CellGrid.Rect)
+  (fminus fplus : U.Vertex → Real),
+  U.BoundaryAgree fminus fplus →
+    @Eq Real
+      (∑ x,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (U.pairToJoined fminus fplus x) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (U.vertexFourth fminus) (U.vertexFourth fplus))
+'SquareIce.CellGrid.Rect.joinedFourth_eq_sum_vertexFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.joinedEnergy_eq_two_sum_cellEnergy : ∀ (U : SquareIce.CellGrid.Rect)
+  (fminus fplus : U.Vertex → Real),
+  U.BoundaryAgree fminus fplus →
+    @Eq Real
+      (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex U.joinedConductance
+        (U.pairToJoined fminus fplus))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (U.unnormalizedEnergy
+            (@DFunLike.coe
+              (@LinearMap Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) (U.Vertex → Real) U.EdgeField
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField)
+              (U.Vertex → Real) (fun x => U.EdgeField)
+              (@LinearMap.instFunLike Real Real (U.Vertex → Real) U.EdgeField Real.semiring Real.semiring
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)))
+              U.gradient fminus))
+          (U.unnormalizedEnergy
+            (@DFunLike.coe
+              (@LinearMap Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) (U.Vertex → Real) U.EdgeField
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField)
+              (U.Vertex → Real) (fun x => U.EdgeField)
+              (@LinearMap.instFunLike Real Real (U.Vertex → Real) U.EdgeField Real.semiring Real.semiring
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)))
+              U.gradient fplus))))
+'SquareIce.CellGrid.Rect.joinedEnergy_eq_two_sum_cellEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.joinedFourth_le_inhomogeneous_square : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE
+        (∑ x,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (f x) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@SquareIce.CellGrid.Rect.orderedVertexMoment U.JoinedVertex U.instFintypeJoinedVertex U.joinedWeight f)
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 16) (@instOfNatAtLeastTwo Real (nat_lit 16) Real.instNatCast ⋯))
+              (@SquareIce.CellGrid.Rect.orderedVertexMoment U.JoinedVertex U.instFintypeJoinedVertex U.joinedWeight f))
+            (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+              U.joinedConductance f)))
+'SquareIce.CellGrid.Rect.joinedFourth_le_inhomogeneous_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) (b : Real) (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE
+        (U.joinedShiftPowerMoment
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            n)
+          b f)
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (U.joinedShiftPowerMoment
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                b f)
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 16) (@instOfNatAtLeastTwo Real (nat_lit 16) Real.instNatCast ⋯))
+              (U.joinedShiftPowerMoment
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                b f))
+            (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+              U.joinedConductance fun x =>
+              @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (SquareIce.CellMoserConvex.shift b (f x)) n)))
+'SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedEnergy_eq_two_sum_cellEnergy : ∀ (U : SquareIce.CellGrid.Rect)
+  (fminus fplus : U.Vertex → Real),
+  U.BoundaryAgree fminus fplus →
+    @Eq Real
+      (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex U.joinedConductance
+        (U.pairToJoined fminus fplus))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (U.unnormalizedEnergy
+            (@DFunLike.coe
+              (@LinearMap Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) (U.Vertex → Real) U.EdgeField
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField)
+              (U.Vertex → Real) (fun x => U.EdgeField)
+              (@LinearMap.instFunLike Real Real (U.Vertex → Real) U.EdgeField Real.semiring Real.semiring
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)))
+              U.gradient fminus))
+          (U.unnormalizedEnergy
+            (@DFunLike.coe
+              (@LinearMap Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) (U.Vertex → Real) U.EdgeField
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField)
+              (U.Vertex → Real) (fun x => U.EdgeField)
+              (@LinearMap.instFunLike Real Real (U.Vertex → Real) U.EdgeField Real.semiring Real.semiring
+                (@Pi.addCommMonoid U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                (@AddCommGroup.toAddCommMonoid U.EdgeField U.instAddCommGroupEdgeField)
+                (@Pi.Function.module U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                  (@Semiring.toModule Real Real.semiring))
+                U.instModuleRealEdgeField (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)))
+              U.gradient fplus))))
+SquareIce.CellGrid.Rect.joinedEnergy_eq_two_sum_cellEnergy axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedFourth_eq_sum_vertexFourth : ∀ (U : SquareIce.CellGrid.Rect)
+  (fminus fplus : U.Vertex → Real),
+  U.BoundaryAgree fminus fplus →
+    @Eq Real
+      (∑ x,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (U.pairToJoined fminus fplus x) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (U.vertexFourth fminus) (U.vertexFourth fplus))
+SquareIce.CellGrid.Rect.joinedFourth_eq_sum_vertexFourth axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedFourth_le_inhomogeneous_square : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE
+        (∑ x,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (f x) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@SquareIce.CellGrid.Rect.orderedVertexMoment U.JoinedVertex U.instFintypeJoinedVertex U.joinedWeight f)
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 16) (@instOfNatAtLeastTwo Real (nat_lit 16) Real.instNatCast ⋯))
+              (@SquareIce.CellGrid.Rect.orderedVertexMoment U.JoinedVertex U.instFintypeJoinedVertex U.joinedWeight f))
+            (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+              U.joinedConductance f)))
+SquareIce.CellGrid.Rect.joinedFourth_le_inhomogeneous_square axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) (b : Real) (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE
+        (U.joinedShiftPowerMoment
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            n)
+          b f)
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (U.joinedShiftPowerMoment
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                b f)
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 16) (@instOfNatAtLeastTwo Real (nat_lit 16) Real.instNatCast ⋯))
+              (U.joinedShiftPowerMoment
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                b f))
+            (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+              U.joinedConductance fun x =>
+              @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (SquareIce.CellMoserConvex.shift b (f x)) n)))
+SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le._simp_1_2 : ∀ {M : Type u_2} [inst : Monoid M] (a : M)
+  (m n : Nat),
+  @Eq M
+    (@HPow.hPow M Nat M (@instHPow M Nat (@NPow.toPow M (@Monoid.toNPow M inst)))
+      (@HPow.hPow M Nat M (@instHPow M Nat (@NPow.toPow M (@Monoid.toNPow M inst))) a m) n)
+    (@HPow.hPow M Nat M (@instHPow M Nat (@NPow.toPow M (@Monoid.toNPow M inst))) a
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) m n))
+SquareIce.CellGrid.Rect.joinedShiftPowerMoment_four_mul_le._simp_1_2 axioms: []
+@SquareIce.CellGrid.Rect.orderedVertexMoment.eq_1 : ∀ {ι : Type u_1} [inst : Fintype ι] (m f : ι → Real),
+  @Eq Real (@SquareIce.CellGrid.Rect.orderedVertexMoment ι inst m f)
+    (∑ x,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (m x)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) (f x)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+SquareIce.CellGrid.Rect.orderedVertexMoment.eq_1 axioms: [propext, Classical.choice, Quot.sound]
+@_private.SquareIce.Analysis.CellJoinedInhomogeneousSobolev.0.SquareIce.CellGrid.Rect.vertexSq_nonneg_ijs : ∀
+  (U : SquareIce.CellGrid.Rect) (f : U.Vertex → Real),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (SquareIce.FiniteCell.Response.Grid.vertexSq U f)
+_private.SquareIce.Analysis.CellJoinedInhomogeneousSobolev.0.SquareIce.CellGrid.Rect.vertexSq_nonneg_ijs axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 7 declarations in SquareIce.Analysis.CellJoinedInhomogeneousSobolev

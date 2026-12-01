@@ -1,0 +1,507 @@
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.saturatedSummand_eq_multiplicity_mul_normalizedSummand_of_mem_components : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment} {i : ι},
+  i ∈ B.components x ω →
+    SquareIce.ComponentBandBridge.AEActualBandData.saturatedSummand ⟨B.seed i, ⋯⟩ x ω =
+      ↑(SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω)
+            (B.seed i)) *
+        SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand ⟨B.seed i, ⋯⟩ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.saturatedSummand_eq_multiplicity_mul_normalizedSummand_of_mem_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_eq_sum_multiplicity_mul_normalizedSummand : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  B.value x ω =
+    ∑ i ∈ B.components x ω,
+      ↑(SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω)
+            (B.seed i)) *
+        SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand ⟨B.seed i, ⋯⟩ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_eq_sum_multiplicity_mul_normalizedSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.normalizedValue_eq_sum_inv_multiplicity_mul_valueSummand : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω =
+    ∑ i ∈ B.components x ω,
+      (↑(SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω)
+              (B.seed i)))⁻¹ *
+        (↑(SquareIce.oddSpin (SquareIce.normalizedHeight ω) (B.seed i)) *
+          ↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) (B.seed i) x))
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.normalizedValue_eq_sum_inv_multiplicity_mul_valueSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.componentMultiplicity_eq_one_of_dualRadius_le_one : ∀
+  {ω : SquareIce.Environment} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ (hC : SquareIce.ComponentBandBridge.FiniteComponentAt seed ω),
+      SquareIce.dualRadius (SquareIce.normalizedHeight ω) seed hC ≤ 1 →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω) seed = 1
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.componentMultiplicity_eq_one_of_dualRadius_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.componentMultiplicity_eq_one_of_isActiveAt_dyadic_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).IsActiveAt i x ω →
+    SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω)
+        ((SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).seed i) =
+      1
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.componentMultiplicity_eq_one_of_isActiveAt_dyadic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_eq_normalizedValue_of_unitMultiplicity_on_active : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  (∀ (i : ι),
+      B.IsActiveAt i x ω →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity (SquareIce.normalizedHeight ω)
+            (B.seed i) =
+          1) →
+    B.value x ω = SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_eq_normalizedValue_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseValue_eq_normalizedPhaseValue_of_unitMultiplicity_on_active : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {x : SquareIce.InfiniteVolume.Lattice}
+  {ω : SquareIce.Environment},
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      B.IsActiveAt i (x - SquareIce.ComponentBandBridge.phaseAnchor σ)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω))
+            (B.seed i) =
+          1) →
+    B.phaseValue σ x ω = SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue B σ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseValue_eq_normalizedPhaseValue_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseCellFaceData_eq_normalized_of_unitMultiplicity_on_active : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      B.IsActiveAt i (y - SquareIce.ComponentBandBridge.phaseAnchor σ)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω))
+            (B.seed i) =
+          1) →
+    SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData B σ U θ x ω =
+      SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U θ x fun y =>
+        SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue B σ y ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseCellFaceData_eq_normalized_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_normalized_of_unitMultiplicity_on_active : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      B.IsActiveAt i (y - SquareIce.ComponentBandBridge.phaseAnchor a.1.2)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1))
+            (B.seed i) =
+          1) →
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B U a x =
+      SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+        SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue B a.1.2 y a.1.1
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_normalized_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.cumulativeNormalizedPhaseField_zero_apply : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun σ ω x =
+    SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) σ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.cumulativeNormalizedPhaseField_zero_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_cumulative_zero_of_unitMultiplicity_on_active : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).IsActiveAt i
+          (y - SquareIce.ComponentBandBridge.phaseAnchor a.1.2)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1))
+            ((SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).seed i) =
+          1) →
+    SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U a x =
+      SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+        (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2 a.1.1
+          y
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_cumulative_zero_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseJointCellDataMap_zero_eq_cumulative_of_unitMultiplicity_on_active : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).IsActiveAt i
+          (y - SquareIce.ComponentBandBridge.phaseAnchor a.1.2)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1))
+            ((SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).seed i) =
+          1) →
+    (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+        a =
+      SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+        (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2 a.1.1
+          y
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseJointCellDataMap_zero_eq_cumulative_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.localPotential_augmented_zero_eq_cumulative_of_unitMultiplicity_on_active : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).IsActiveAt i
+          (y - SquareIce.ComponentBandBridge.phaseAnchor a.1.2)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1))
+            ((SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).seed i) =
+          1) →
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+        ((SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+          a)
+        P =
+      SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+        (SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+          (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2
+            a.1.1 y)
+        P
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.localPotential_augmented_zero_eq_cumulative_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.dirichletGradient_augmented_zero_eq_cumulative_of_unitMultiplicity_on_active : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  (∀ (y : SquareIce.InfiniteVolume.Lattice) (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).IsActiveAt i
+          (y - SquareIce.ComponentBandBridge.phaseAnchor a.1.2)
+          (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1) →
+        SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+            (SquareIce.normalizedHeight (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor a.1.2) a.1.1))
+            ((SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).seed i) =
+          1) →
+    U.dirichletGradient
+        (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+          ((SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+            a)
+          P) =
+      U.dirichletGradient
+        (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+          (SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+            (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2
+              a.1.1 y)
+          P)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.dirichletGradient_augmented_zero_eq_cumulative_of_unitMultiplicity_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_dyadic_zero_eq_normalizedValue : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).value x ω =
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.value_dyadic_zero_eq_normalizedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseValue_dyadic_zero_eq_normalizedPhaseValue : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0).phaseValue σ x ω =
+    SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) σ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.phaseValue_dyadic_zero_eq_normalizedPhaseValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_cumulative_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U a x =
+    SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2 a.1.1 y
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseCellFaceData_eq_cumulative_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseJointCellDataMap_zero_eq_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+      a =
+    SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2 a.1.1 y
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.augmentedPhaseJointCellDataMap_zero_eq_cumulative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.localPotential_augmented_zero_eq_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+      ((SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+        a)
+      P =
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+        (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun a.1.2 a.1.1
+          y)
+      P
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.localPotential_augmented_zero_eq_cumulative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.integral_dirichletGradient_augmented_zero_eq_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect)
+  (μ :
+    MeasureTheory.Measure
+      (SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      ‖U.dirichletGradient
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+              ((SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseJointCellDataMap
+                    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) U x).toFun
+                a)
+              P)‖ ^
+        2 ∂μ =
+    ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      ‖U.dirichletGradient
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 x fun y =>
+                (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite 0).toFun
+                  a.1.2 a.1.1 y)
+              P)‖ ^
+        2 ∂μ
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.integral_dirichletGradient_augmented_zero_eq_cumulative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.abs_nativeCumulativeZeroGradientMoment_sub_celiso_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω),
+  MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+        ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+          SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0) hN ν hν ≤
+              1 →
+            ∀ (i : Fin 2),
+              have B := SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite 0;
+              have s := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairSbar B hN ν hν;
+              have d := SquareIce.CelisoDuality.AESaturatedFairPhysical.fairDefect B hN ν hν;
+              have p :=
+                ![SquareIce.CelisoReflection.AEObservableResponse.e0,
+                    SquareIce.CelisoReflection.AEObservableResponse.e1]
+                  i;
+              have P := SquareIce.FiniteCell.pair p (s • p);
+              have U := SquareIce.CelisoReflection.GridTranspose.squareRect N hN;
+              |ν *
+                      ∫ (a :
+                        SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                          SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+                        ‖U.dirichletGradient
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+                                (SquareIce.InfiniteVolume.StationaryCellTrial.cellFaceData U a.2 0 fun y =>
+                                  (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D
+                                        hfinite 0).toFun
+                                    a.1.2 a.1.1 y)
+                                P)‖ ^
+                          2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) -
+                    (s - ν)| ≤
+                s * √d
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.abs_nativeCumulativeZeroGradientMoment_sub_celiso_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.cumulativeNormalizedPhaseField_succ_apply : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite (N + 1)).toFun σ ω x =
+    (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField D hfinite N).toFun σ ω x +
+      SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (N + 1)) σ x ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.cumulativeNormalizedPhaseField_succ_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_dyadicZero_active : (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand
+      SquareIce.FiniteOrbitExample.model
+      SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).IsActiveAt
+  ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+  (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_dyadicZero_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbit_dyadicZero_raw_eq_normalized : ∀
+  (z : SquareIce.Environment.Torus.Vertex 4) (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+          SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).value
+      x (SquareIce.FiniteOrbitExample.sampleEnv z) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+        SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0)
+      x (SquareIce.FiniteOrbitExample.sampleEnv z)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbit_dyadicZero_raw_eq_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_raw_dyadicZero_ne_zero : (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand
+        SquareIce.FiniteOrbitExample.model
+        SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).value
+    SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ≠
+  0
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_raw_dyadicZero_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_compatible_nonzero_client : Nonempty
+    SquareIce.ComponentBandBridge.OddFaceIndex ∧
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+          SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).IsActiveAt
+      ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ∧
+    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+              SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).value
+          SquareIce.FiniteOrbitExample.seed
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) =
+        SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0)
+          SquareIce.FiniteOrbitExample.seed
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ∧
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+              SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField 0).value
+          SquareIce.FiniteOrbitExample.seed
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ≠
+        0
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.orbitGoodSample_compatible_nonzero_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_saturatedSummand_ne_zero : SquareIce.ComponentBandBridge.AEActualBandData.saturatedSummand
+    ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv 0) ≠
+  0
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_saturatedSummand_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedSummand_eq_quarter_saturatedSummand : SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand
+    ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv 0) =
+  1 / 4 *
+    SquareIce.ComponentBandBridge.AEActualBandData.saturatedSummand
+      ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+      (SquareIce.FiniteOrbitExample.sampleEnv 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedSummand_eq_quarter_saturatedSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedSummand_ne_saturatedSummand : SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand
+    ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv 0) ≠
+  SquareIce.ComponentBandBridge.AEActualBandData.saturatedSummand
+    ⟨SquareIce.FiniteOrbitExample.seed, SquareIce.FiniteOrbitExample.odd_seed⟩ SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedSummand_ne_saturatedSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_componentSeeds_card : (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds
+      SquareIce.FiniteOrbitExample.odd_seed ⋯).card =
+  4
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_componentSeeds_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedComplete_eq_quarter_rawComplete : SquareIce.ComponentBandBridge.ComponentNormalized.normalizedCompleteCylinder
+    (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds SquareIce.FiniteOrbitExample.odd_seed ⋯)
+    SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv 0) =
+  1 / 4 *
+    SquareIce.ComponentBandBridge.AEActualBandData.completeCylinder
+      (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds SquareIce.FiniteOrbitExample.odd_seed ⋯)
+      SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_normalizedComplete_eq_quarter_rawComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_rawComplete_ne_normalizedComplete : SquareIce.ComponentBandBridge.AEActualBandData.completeCylinder
+    (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds SquareIce.FiniteOrbitExample.odd_seed ⋯)
+    SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv 0) ≠
+  SquareIce.ComponentBandBridge.ComponentNormalized.normalizedCompleteCylinder
+    (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds SquareIce.FiniteOrbitExample.odd_seed ⋯)
+    SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseJointFidelity.Client.defectSample_rawComplete_ne_normalizedComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

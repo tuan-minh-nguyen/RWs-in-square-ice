@@ -1,0 +1,985 @@
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion : (D :
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) →
+  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool) →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_mem_lowHeightFamily : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+          z) →
+    (∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+          SquareIce.EvenFace z) →
+      @Membership.mem.{0, 0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+        (Set.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+        (@Set.instMembership.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+          (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) γ)
+          (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_mem_lowHeightFamily : @Membership.mem.{0, 0}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+  (Set.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+    (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+      (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+    (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain)))
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_positive_innerCircuit : Not
+  (SquareIce.SignedAgreementCircuit
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_negative_innerCircuit : Not
+  (SquareIce.SignedAgreementCircuit
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent_of_two_vertices : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D →
+    ∀ (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+              z) →
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+              SquareIce.EvenFace z) →
+          ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ x →
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ y →
+                @Ne.{1}
+                    (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+                    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x)
+                    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) y) →
+                  Not
+                    (@LE.le.{0}
+                      (Set.{0}
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+                      (@Set.instLE.{0}
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+                        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+                        (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+                          (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                          γ)
+                        (@SquareIce.TorusLimit.twoGaugeHeight
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+                            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent
+                        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 γ))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent : Not
+  (@LE.le.{0}
+    (Set.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+    (@Set.instLE.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+      (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain)))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.inv_two_pow_32_le_innerCircuit_lowHeight_ratio : @LE.le.{0}
+  Real Real.instLE
+  (@Inv.inv.{0} Real Real.instInv
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))))
+  (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (Nat.card.{0}
+        (@Set.Elem.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+            (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+            (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain))))))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (Nat.card.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+          SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenFace_mem_innerCircuit : ∀
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit z →
+    SquareIce.EvenFace z
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenFace_mem_innerCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_evenSpinHeight : ∀
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  {x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.EvenFace x →
+    @Eq.{1} Int
+      (SquareIce.evenSpin
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ProjectedSignedLaw.evenSpinHeight
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) σ)
+        x)
+      (@ite.{1} Int
+        (@Eq.{1} Bool
+          (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+          Bool.true)
+        (instDecidableEqBool
+          (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+          Bool.true)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_evenSpinHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_lowReflection : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+      x →
+    SquareIce.EvenFace x →
+      @Eq.{1} Int
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀
+                  x ∉
+                    @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+                  @Eq.{1} Int (f x)
+                    (@SquareIce.TorusLimit.twoGaugeHeight
+                      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+            (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ))
+          x)
+        (@ite.{1} Int
+          (@Eq.{1} Bool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (instDecidableEqBool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_lowReflection depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_mixedLow_defect : @Eq.{1} Int
+  (SquareIce.evenSpin
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+      (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16)))))
+  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_mixedLow_defect depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_mixedLow_second : @Eq.{1} Int
+  (SquareIce.evenSpin
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 23) (@instOfNat (nat_lit 23)))
+      (@OfNat.ofNat.{0} Int (nat_lit 17) (@instOfNat (nat_lit 17)))))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_mixedLow_second depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_twoLevelPlanarCompletion : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+      x →
+    SquareIce.EvenFace x →
+      @Eq.{1} Int
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀
+                  x ∉
+                    @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+                  @Eq.{1} Int (f x)
+                    (@SquareIce.TorusLimit.twoGaugeHeight
+                      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+            (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion D σ))
+          x)
+        (@ite.{1} Int
+          (@Eq.{1} Bool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (instDecidableEqBool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.evenSpin_twoLevelPlanarCompletion depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        List.{0} SquareIce.InfiniteVolume.Lattice →
+          Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 : Prod.{0, 0}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯) Bool
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_2 : @NeZero.{0} Nat
+  (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_2 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32_boundaryHeight : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D
+    (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32_boundaryHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32_boundaryLevel : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @Eq.{1} Int
+    (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D))
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32_boundaryLevel depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.innerCircuit_mem_planarInterior : ∀
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit z →
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain)
+      z
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.innerCircuit_mem_planarInterior depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.innerCircuit_toFinset_card : @Eq.{1} Nat
+  (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice
+    (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+      (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit))
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.innerCircuit_toFinset_card depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.inv_two_pow_32_le_innerCircuit_lowHeight_ratio : @LE.le.{0}
+  Real Real.instLE
+  (@Inv.inv.{0} Real Real.instInv
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))))
+  (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (Nat.card.{0}
+        (@Set.Elem.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+            (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+            (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain))))))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (Nat.card.{0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+          SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.inv_two_pow_32_le_innerCircuit_lowHeight_ratio depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent : Not
+  (@LE.le.{0}
+    (Set.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+    (@Set.instLE.{0}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+      (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain)))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent_of_two_vertices : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D →
+    ∀ (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+              z) →
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+              SquareIce.EvenFace z) →
+          ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ x →
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ y →
+                @Ne.{1}
+                    (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+                    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x)
+                    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) y) →
+                  Not
+                    (@LE.le.{0}
+                      (Set.{0}
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+                      (@Set.instLE.{0}
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+                        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+                        (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+                          (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                          γ)
+                        (@SquareIce.TorusLimit.twoGaugeHeight
+                          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+                            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent
+                        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+                        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 γ))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowHeightFamily_not_subset_fixedSignedCircuitEitherEvent_of_two_vertices depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection : (D :
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) →
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D →
+    (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool) →
+      @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+        SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection.eq_1 : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool),
+  @Eq.{1}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1 D hD
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 ⋯
+      (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion D σ))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_apply_inside : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+      x →
+    @Eq.{1} Int
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀
+              x ∉
+                @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+              @Eq.{1} Int (f x)
+                (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ) x)
+      (@Neg.neg.{0} Int Int.instNegInt
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ProjectedSignedLaw.evenSpinHeight
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) σ x))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_apply_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_apply_inside_of_even : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+      x →
+    SquareIce.EvenFace x →
+      @Eq.{1} Int
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀
+                x ∉
+                  @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+                @Eq.{1} Int (f x)
+                  (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                    ⋯ SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+          (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ) x)
+        (@ite.{1} Int
+          (@Eq.{1} Bool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (instDecidableEqBool
+            (σ (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+            Bool.true)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_apply_inside_of_even depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_mem_lowHeightFamily : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  (hD :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool)
+  (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+          z) →
+    (∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+          SquareIce.EvenFace z) →
+      @Membership.mem.{0, 0}
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+        (Set.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+        (@Set.instMembership.{0}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+          (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) γ)
+          (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+            SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection D hD σ)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection_mem_lowHeightFamily depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+  SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow.eq_1 : @Eq.{1}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow
+  (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.lowReflection
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain_interiorMargin
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_mem_lowHeightFamily : @Membership.mem.{0, 0}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+  (Set.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+    (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+      (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+      SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+    (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+        SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain)))
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_mem_lowHeightFamily depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_mem_fixedSignedCircuitEitherEvent : SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow ∉
+  @SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.fixedSignedCircuitEitherEvent
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_mem_fixedSignedCircuitEitherEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_negative_innerCircuit : Not
+  (SquareIce.SignedAgreementCircuit
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_negative_innerCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_positive_innerCircuit : Not
+  (SquareIce.SignedAgreementCircuit
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀
+            x ∉
+              @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+                SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain,
+            @Eq.{1} Int (f x)
+              (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow)
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.innerCircuit)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedLow_not_positive_innerCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin : SquareIce.Environment.Torus.Vertex
+    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) →
+  Bool
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin._closed_0 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin._closed_1 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin._closed_2 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin.eq_1 : ∀
+  (v : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @Eq.{1} Bool (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin v)
+    (@Decidable.decide
+      (@Ne.{1} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.vertexRep (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) v)
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+          (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16)))))
+      (@instDecidableNot
+        (@Eq.{1} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.TorusLimit.vertexRep (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) v)
+          (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16)))))
+        (@instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq
+          (SquareIce.TorusLimit.vertexRep (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) v)
+          (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16)))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin.eq_1 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_at_defect : @Eq.{1} Bool
+  (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin
+    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+        (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16))))))
+  Bool.false
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_at_defect depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_at_second : @Eq.{1} Bool
+  (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin
+    (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 23) (@instOfNat (nat_lit 23)))
+        (@OfNat.ofNat.{0} Int (nat_lit 17) (@instOfNat (nat_lit 17))))))
+  Bool.true
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_at_second depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_eq_false_iff : ∀
+  {v : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))},
+  Iff (@Eq.{1} Bool (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin v) Bool.false)
+    (@Eq.{1} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.vertexRep (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) v)
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24)))
+        (@OfNat.ofNat.{0} Int (nat_lit 16) (@instOfNat (nat_lit 16)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.mixedSpin_eq_false_iff depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt._closed_0 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt.eq_1 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice)
+  (v : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))),
+  @Eq.{1} Bool (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt x v)
+    (@Decidable.decide
+      (@Ne.{1} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) v
+        (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+      (@instDecidableNot
+        (@Eq.{1} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) v
+          (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))
+        (@instDecidableEqProd.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+          (ZMod.decidableEq (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+          (ZMod.decidableEq (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) v
+          (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) x))))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.singleNegativeAt.eq_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoGaugeHeight_flatGauge32 : @Eq.{1}
+  (SquareIce.InfiniteVolume.Lattice → Int)
+  (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+    SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+  SquareIce.TorusLimit.flatOddHeight
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoGaugeHeight_flatGauge32 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion : (D :
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))) →
+  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool) →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+      (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯ D
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion._proof_1 : ∀
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+  (σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool),
+  And
+    (SquareIce.OneLipschitz fun x =>
+      @ite.{1} Int
+        (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+          x)
+        (Classical.propDecidable
+          (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+            x))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ProjectedSignedLaw.evenSpinHeight
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) σ x)
+        (SquareIce.TorusLimit.flatOddHeight x))
+    (∀
+      x ∉
+        @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+          (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+      @Eq.{1} Int
+        (@ite.{1} Int
+          (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+            x)
+          (Classical.propDecidable
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+              x))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.ProjectedSignedLaw.evenSpinHeight
+            (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) σ x)
+          (SquareIce.TorusLimit.flatOddHeight x))
+        (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1
+          SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x))
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion_apply_inside : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  {σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool}
+  {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D)
+      x →
+    @Eq.{1} Int
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀
+              x ∉
+                @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+              @Eq.{1} Int (f x)
+                (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion D σ) x)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.ProjectedSignedLaw.evenSpinHeight
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) σ x)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion_apply_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion_apply_outside : ∀
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))}
+  {σ : SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) → Bool}
+  {x : SquareIce.InfiniteVolume.Lattice},
+  x ∉
+      @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D →
+    @Eq.{1} Int
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀
+              x ∉
+                @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior
+                  (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) D,
+              @Eq.{1} Int (f x)
+                (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+                  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32 x)))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion D σ) x)
+      (SquareIce.TorusLimit.flatOddHeight x)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.twoLevelPlanarCompletion_apply_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 46 declarations in SquareIce.TorusLimit.SignedLowHeightObstruction

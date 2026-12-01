@@ -1,0 +1,224 @@
+@SquareIce.TorusLimit.FrozenFibreObstruction.torusOrderedCrossingEvent_exteriorStable_of_rectangle_disjoint : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    (∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x (SquareIce.crossingN t) d)
+            (SquareIce.Components.integerToPlane z) →
+          z ∉ D) →
+      @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D
+        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x (SquareIce.crossingN t) d
+          sign m)
+'SquareIce.TorusLimit.FrozenFibreObstruction.torusOrderedCrossingEvent_exteriorStable_of_rectangle_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FrozenFibreObstruction.zeroWindingAdaptiveStartSideBlock_exteriorStable_of_rectangle_disjoint : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x (SquareIce.crossingN t) d)
+          (SquareIce.Components.integerToPlane z) →
+        z ∉ D) →
+    @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D
+      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1 x t d j)
+'SquareIce.TorusLimit.FrozenFibreObstruction.zeroWindingAdaptiveStartSideBlock_exteriorStable_of_rectangle_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_fiberwise_block_at_of_exteriorStable_next : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] (D : Set.{0} SquareIce.InfiniteVolume.Lattice)
+  (O N E B : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) (δ : Real),
+  @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D O →
+    @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D N →
+      @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D E →
+        @LE.le.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+            (@Set.instLE.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) N O →
+          @Disjoint.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+              (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                (@CompleteLattice.toCompletePartialOrder.{0}
+                  (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                  (@CompleteBooleanAlgebra.toCompleteLattice.{0}
+                    (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                    (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                      (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                      (@Set.instCompleteAtomicBooleanAlgebra.{0}
+                        (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))))))
+              (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                (@CompleteLattice.toCompletePartialOrder.{0}
+                  (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                  (@CompleteBooleanAlgebra.toCompleteLattice.{0}
+                    (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                    (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                      (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                      (@Set.instCompleteAtomicBooleanAlgebra.{0}
+                        (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))))))
+              B N →
+            ∀ {ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst},
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) N ω →
+                @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                    (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                    (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) E ω →
+                  @LE.le.{0} Real Real.instLE
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+                        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                          (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                            (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L inst D ω))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) O E)))
+                      (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                        (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                          (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L inst D ω))
+                        B) →
+                    @LE.le.{0} Real Real.instLE δ
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_fiberwise_block_at_of_exteriorStable_next' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_startSideBlock_fiberwise_block_at_of_rectangle_disjoint : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat) (δ : Real)
+  (E : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    (∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x (SquareIce.crossingN t) d)
+            (SquareIce.Components.integerToPlane z) →
+          z ∉ D) →
+      @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst D E →
+        ∀ {ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst},
+          @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+              (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+              (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+              (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x
+                (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              ω →
+            @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) E ω →
+              @LE.le.{0} Real Real.instLE
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+                    (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                      (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                        (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L inst D ω))
+                      (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                        (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x
+                          (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        E)))
+                  (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                    (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                    (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                      (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L inst D ω))
+                    (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                      (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1 x
+                        t d j)
+                      E)) →
+                @LE.le.{0} Real Real.instLE δ
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_startSideBlock_fiberwise_block_at_of_rectangle_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_stableAdaptive_startSideBlock_at_of_rectangle_disjoint.{u_1} : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice),
+  @SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule.{u_1} L inst ι summary domain →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat) (δ : Real)
+      (E : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)),
+      @LT.lt.{0} Nat instLTNat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          L →
+        ∀ {ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst},
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.crossingRectangle x (SquareIce.crossingN t) d) (SquareIce.Components.integerToPlane z) →
+                z ∉ domain (summary ω)) →
+            @SquareIce.TorusLimit.ZeroWindingExteriorStable L inst (domain (summary ω)) E →
+              @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                  (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                  (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                  (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x
+                    (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  ω →
+                @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                    (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                    (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)) E ω →
+                  @LE.le.{0} Real Real.instLE
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+                        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                          (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} L inst ι summary
+                              domain ω))
+                          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                            (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                            (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x
+                              (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                            E)))
+                      (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                        (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)
+                          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace L inst)
+                          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} L inst ι summary domain
+                            ω))
+                        (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                          (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst))
+                          (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst
+                            inst_1 x t d j)
+                          E)) →
+                    @LE.le.{0} Real Real.instLE δ
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.FrozenFibreObstruction.delta_nonpos_of_stableAdaptive_startSideBlock_at_of_rectangle_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

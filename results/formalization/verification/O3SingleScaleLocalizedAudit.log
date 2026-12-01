@@ -1,0 +1,1569 @@
+SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (ν : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        ∀ {s C : Real},
+          @LE.le.{0} Real Real.instLE ν s →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+              ∀ (z : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+                @LE.le.{0} Real Real.instLE ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexInner z z)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Nat.cast.{0} Real Real.instNatCast
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                          (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                            (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                  @LE.le.{0} Real Real.instLE
+                      (∑ q,
+                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                          ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexInner
+                            (fun x =>
+                              @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                  (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z)))
+                            fun x =>
+                            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                              (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                              ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z))))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast r)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                            (@DFunLike.coe.{1, 1, 1}
+                              (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  (fun a => Real) fun i => Real.instAddCommMonoid)
+                                (@AddCommGroup.toAddCommMonoid.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  Real Real Real.semiring Real.instAddCommMonoid
+                                  (@Semiring.toModule.{0} Real Real.semiring))
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                              (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                                (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  (fun a => Real) fun i => Real.instAddCommMonoid)
+                                (@AddCommGroup.toAddCommMonoid.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  Real Real Real.semiring Real.instAddCommMonoid
+                                  (@Semiring.toModule.{0} Real Real.semiring))
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                    let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+                    have F :=
+                      @DFunLike.coe.{1, 1, 1}
+                        (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) (U.Vertex → Real)
+                          U.EdgeField
+                          (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                          (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                          (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                            (@Semiring.toModule.{0} Real Real.semiring))
+                          U.instModuleRealEdgeField)
+                        (U.Vertex → Real) (fun x => U.EdgeField)
+                        (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField Real.semiring
+                          Real.semiring
+                          (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                          (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                          (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                            (@Semiring.toModule.{0} Real Real.semiring))
+                          U.instModuleRealEdgeField
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                        U.gradient z;
+                    have χ :=
+                      SquareIce.CellGrid.Rect.squareCutoff
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+                    have V :=
+                      U.cellAverageMul z
+                        (@DFunLike.coe.{1, 1, 1}
+                          (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                            (U.Vertex → Real) U.EdgeField
+                            (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                            (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                              (@Semiring.toModule.{0} Real Real.semiring))
+                            U.instModuleRealEdgeField)
+                          (U.Vertex → Real) (fun x => U.EdgeField)
+                          (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField Real.semiring
+                            Real.semiring
+                            (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                            (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                              (@Semiring.toModule.{0} Real Real.semiring))
+                            U.instModuleRealEdgeField
+                            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                          U.gradient χ);
+                    And
+                      (@LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) s
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) V)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                C)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            ν)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      (@LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) s
+                          (∑ q,
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                  (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                                  ((SquareIce.CellGrid.Rect.smallSquare r hr).centeredEdge
+                                    (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q V)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                  C)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@Nat.cast.{0} Real Real.instNatCast r)
+                                  (@Nat.cast.{0} Real Real.instNatCast
+                                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            ν)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (ν : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        ∀ {s C H : Real},
+          @LE.le.{0} Real Real.instLE ν s →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  H →
+                ∀ (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real),
+                  (∀ (x : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face),
+                      @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (g x)) H) →
+                    ∀ (z : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+                      @Membership.mem.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                          (@Submodule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@NormedAddCommGroup.toAddCommGroup.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                            (@NormedSpace.toModule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.normedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField)))
+                          (@SetLike.instMembership.{0, 0}
+                            (@Submodule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.semiring
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@NormedAddCommGroup.toAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                              (@NormedSpace.toModule.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (@Submodule.setLike.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.semiring
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@NormedAddCommGroup.toAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                              (@NormedSpace.toModule.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField))))
+                          (@SquareIce.FiniteCell.adjointHarmonic.{0}
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField ⋯ ν
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).streamOperator g)
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).pot
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).potZero)
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                            (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z) →
+                        @LE.le.{0} Real Real.instLE ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexInner z z)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (@Nat.cast.{0} Real Real.instNatCast
+                                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (@NormedAddCommGroup.toNorm.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (@DFunLike.coe.{1, 1, 1}
+                                    (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                      (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                        (fun a => Real) fun i => Real.instAddCommMonoid)
+                                      (@AddCommGroup.toAddCommMonoid.{0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                      (@Pi.Function.module.{0, 0, 0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                        Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                                    ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                    (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                                    (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring
+                                      Real.semiring
+                                      (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                        (fun a => Real) fun i => Real.instAddCommMonoid)
+                                      (@AddCommGroup.toAddCommMonoid.{0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                      (@Pi.Function.module.{0, 0, 0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                        Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                          @LE.le.{0} Real Real.instLE
+                              (∑ q,
+                                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                                  ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexInner
+                                    (fun x =>
+                                      @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                        (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                        ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z)))
+                                    fun x =>
+                                    @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                      (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                      ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                        (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z))))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (@Nat.cast.{0} Real Real.instNatCast r)
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                  (@instHPow.{0, 0} Real Nat
+                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                  (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (@NormedAddCommGroup.toNorm.{0}
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                    (@DFunLike.coe.{1, 1, 1}
+                                      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                        ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                          (fun a => Real) fun i => Real.instAddCommMonoid)
+                                        (@AddCommGroup.toAddCommMonoid.{0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                        (@Pi.Function.module.{0, 0, 0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                                      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                        ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring
+                                        Real.semiring
+                                        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                          (fun a => Real) fun i => Real.instAddCommMonoid)
+                                        (@AddCommGroup.toAddCommMonoid.{0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                        (@Pi.Function.module.{0, 0, 0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                            let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+                            let Q := SquareIce.CellGrid.Rect.smallSquare r hr;
+                            have F :=
+                              @DFunLike.coe.{1, 1, 1}
+                                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                  (U.Vertex → Real) U.EdgeField
+                                  (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                                  (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                                    (@Semiring.toModule.{0} Real Real.semiring))
+                                  U.instModuleRealEdgeField)
+                                (U.Vertex → Real) (fun x => U.EdgeField)
+                                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField
+                                  Real.semiring Real.semiring
+                                  (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                                  (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                                    (@Semiring.toModule.{0} Real Real.semiring))
+                                  U.instModuleRealEdgeField
+                                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                U.gradient z;
+                            have χ :=
+                              SquareIce.CellGrid.Rect.squareCutoff
+                                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+                            have J := fun q =>
+                              @SquareIce.FiniteCell.adjointFlux.{0} Q.EdgeField Q.instNormedAddCommGroupEdgeField
+                                Q.instInnerProductSpaceRealEdgeField ⋯ ν
+                                (Q.streamOperator (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g))
+                                (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F);
+                            @LE.le.{0} Real Real.instLE
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                                (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                      C)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                          (@instHPow.{0, 0} Real Nat
+                                            (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                          (@Norm.norm.{0} U.EdgeField
+                                            (@NormedAddCommGroup.toNorm.{0} U.EdgeField
+                                              U.instNormedAddCommGroupEdgeField)
+                                            F)
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))).sqrt)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@Inv.inv.{0} Real Real.instInv s)
+                                      (∑ q,
+                                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                            (@instHPow.{0, 0} Real Nat
+                                              (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                            (@Norm.norm.{0}
+                                              (EuclideanSpace.{0, 0} Real
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                              (@PiLp.instNorm.{0, 0}
+                                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                        ENNReal.instAddCommMonoidWithOne))
+                                                    PiLp.innerProductSpace._proof_1))
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                (fun x => Real)
+                                                (Fin.fintype
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                fun i => Real.norm)
+                                              (@DFunLike.coe.{1, 1, 1}
+                                                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                                  (@RingHom.id.{0} Real
+                                                    (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                                  Q.EdgeField
+                                                  (EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                  (@AddCommGroup.toAddCommMonoid.{0} Q.EdgeField
+                                                    Q.instAddCommGroupEdgeField)
+                                                  (@AddCommGroup.toAddCommMonoid.{0}
+                                                    (EuclideanSpace.{0, 0} Real
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                    (@WithLp.instAddCommGroup.{0}
+                                                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                              ENNReal.instAddCommMonoidWithOne))
+                                                          PiLp.innerProductSpace._proof_1))
+                                                      ((i :
+                                                          Fin
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                              (instOfNatNat (nat_lit 2)))) →
+                                                        (fun x => Real) i)
+                                                      (@Pi.addCommGroup.{0, 0}
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                                                  Q.instModuleRealEdgeField
+                                                  (@WithLp.instModule.{0, 0}
+                                                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                            ENNReal.instAddCommMonoidWithOne))
+                                                        PiLp.innerProductSpace._proof_1))
+                                                    Real
+                                                    ((i :
+                                                        Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                            (instOfNatNat (nat_lit 2)))) →
+                                                      (fun x => Real) i)
+                                                    Real.semiring
+                                                    (@Pi.addCommGroup.{0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      (fun x => Real) fun i => Real.instAddCommGroup)
+                                                    (@Pi.Function.module.{0, 0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      Real Real Real.semiring
+                                                      (@Semiring.toAddCommMonoid.{0} Real
+                                                        (@Ring.toSemiring.{0} Real Real.instRing))
+                                                      (@Semiring.toModule.{0} Real Real.semiring))))
+                                                Q.EdgeField
+                                                (fun x =>
+                                                  EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real Q.EdgeField
+                                                  (EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                  Real.semiring Real.semiring
+                                                  (@AddCommGroup.toAddCommMonoid.{0} Q.EdgeField
+                                                    Q.instAddCommGroupEdgeField)
+                                                  (@AddCommGroup.toAddCommMonoid.{0}
+                                                    (EuclideanSpace.{0, 0} Real
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                    (@WithLp.instAddCommGroup.{0}
+                                                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                              ENNReal.instAddCommMonoidWithOne))
+                                                          PiLp.innerProductSpace._proof_1))
+                                                      ((i :
+                                                          Fin
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                              (instOfNatNat (nat_lit 2)))) →
+                                                        (fun x => Real) i)
+                                                      (@Pi.addCommGroup.{0, 0}
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                                                  Q.instModuleRealEdgeField
+                                                  (@WithLp.instModule.{0, 0}
+                                                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                            ENNReal.instAddCommMonoidWithOne))
+                                                        PiLp.innerProductSpace._proof_1))
+                                                    Real
+                                                    ((i :
+                                                        Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                            (instOfNatNat (nat_lit 2)))) →
+                                                      (fun x => Real) i)
+                                                    Real.semiring
+                                                    (@Pi.addCommGroup.{0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      (fun x => Real) fun i => Real.instAddCommGroup)
+                                                    (@Pi.Function.module.{0, 0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      Real Real Real.semiring
+                                                      (@Semiring.toAddCommMonoid.{0} Real
+                                                        (@Ring.toSemiring.{0} Real Real.instRing))
+                                                      (@Semiring.toModule.{0} Real Real.semiring)))
+                                                  (@RingHom.id.{0} Real
+                                                    (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                                (SquareIce.FiniteCell.Grid.datumMean Q) (J q)))
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))).sqrt)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                            C)
+                                          (@OfNat.ofNat.{0} Real (nat_lit 64)
+                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)))
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                          (@Nat.cast.{0} Real Real.instNatCast r)
+                                          (@Nat.cast.{0} Real Real.instNatCast
+                                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))))
+                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                            H)
+                                          ν)))
+                                    ν)
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (@Norm.norm.{0} U.EdgeField
+                                      (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (ν : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        ∀ {s C H : Real},
+          @LE.le.{0} Real Real.instLE ν s →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  H →
+                ∀ (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real),
+                  (∀ (x : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face),
+                      @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (g x)) H) →
+                    ∀ (z : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+                      @Membership.mem.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                          (@Submodule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@NormedAddCommGroup.toAddCommGroup.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                            (@NormedSpace.toModule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.normedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField)))
+                          (@SetLike.instMembership.{0, 0}
+                            (@Submodule.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.semiring
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@NormedAddCommGroup.toAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                              (@NormedSpace.toModule.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (@Submodule.setLike.{0, 0} Real (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              Real.semiring
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@NormedAddCommGroup.toAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField))
+                              (@NormedSpace.toModule.{0, 0} Real
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField))))
+                          (@SquareIce.FiniteCell.adjointHarmonic.{0}
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instInnerProductSpaceRealEdgeField ⋯ ν
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).streamOperator g)
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).pot
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).potZero)
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                            (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z) →
+                        @LE.le.{0} Real Real.instLE ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexInner z z)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (@Nat.cast.{0} Real Real.instNatCast
+                                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (@NormedAddCommGroup.toNorm.{0}
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                  (@DFunLike.coe.{1, 1, 1}
+                                    (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                      (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                        (fun a => Real) fun i => Real.instAddCommMonoid)
+                                      (@AddCommGroup.toAddCommMonoid.{0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                      (@Pi.Function.module.{0, 0, 0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                        Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                                    ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                    (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                                    (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring
+                                      Real.semiring
+                                      (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                        (fun a => Real) fun i => Real.instAddCommMonoid)
+                                      (@AddCommGroup.toAddCommMonoid.{0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                      (@Pi.Function.module.{0, 0, 0}
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                        Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                          @LE.le.{0} Real Real.instLE
+                              (∑ q,
+                                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                                  ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexInner
+                                    (fun x =>
+                                      @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                        (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                        ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                          (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z)))
+                                    fun x =>
+                                    @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                      (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                      ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                        (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z))))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (@Nat.cast.{0} Real Real.instNatCast r)
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                  (@instHPow.{0, 0} Real Nat
+                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                  (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                    (@NormedAddCommGroup.toNorm.{0}
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                                    (@DFunLike.coe.{1, 1, 1}
+                                      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                        ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                          (fun a => Real) fun i => Real.instAddCommMonoid)
+                                        (@AddCommGroup.toAddCommMonoid.{0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                        (@Pi.Function.module.{0, 0, 0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                                      ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                      (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                                      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                        ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring
+                                        Real.semiring
+                                        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                          (fun a => Real) fun i => Real.instAddCommMonoid)
+                                        (@AddCommGroup.toAddCommMonoid.{0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                        (@Pi.Function.module.{0, 0, 0}
+                                          (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real Real.semiring
+                                          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                                        (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                      (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                            let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+                            let Q := SquareIce.CellGrid.Rect.smallSquare r hr;
+                            have F :=
+                              @DFunLike.coe.{1, 1, 1}
+                                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                  (U.Vertex → Real) U.EdgeField
+                                  (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                                  (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                                    (@Semiring.toModule.{0} Real Real.semiring))
+                                  U.instModuleRealEdgeField)
+                                (U.Vertex → Real) (fun x => U.EdgeField)
+                                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField
+                                  Real.semiring Real.semiring
+                                  (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                                  (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                                    (@Semiring.toModule.{0} Real Real.semiring))
+                                  U.instModuleRealEdgeField
+                                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                U.gradient z;
+                            have χ :=
+                              SquareIce.CellGrid.Rect.squareCutoff
+                                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+                            have J := fun q =>
+                              @SquareIce.FiniteCell.adjointFlux.{0} Q.EdgeField Q.instNormedAddCommGroupEdgeField
+                                Q.instInnerProductSpaceRealEdgeField ⋯ ν
+                                (Q.streamOperator (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g))
+                                (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q F);
+                            @LE.le.{0} Real Real.instLE
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                                (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ F))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                      C)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                          (@instHPow.{0, 0} Real Nat
+                                            (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                          (@Norm.norm.{0} U.EdgeField
+                                            (@NormedAddCommGroup.toNorm.{0} U.EdgeField
+                                              U.instNormedAddCommGroupEdgeField)
+                                            F)
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))).sqrt)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@Inv.inv.{0} Real Real.instInv s)
+                                      (∑ q,
+                                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                            (@instHPow.{0, 0} Real Nat
+                                              (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                            (@Norm.norm.{0}
+                                              (EuclideanSpace.{0, 0} Real
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                              (@PiLp.instNorm.{0, 0}
+                                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                        ENNReal.instAddCommMonoidWithOne))
+                                                    PiLp.innerProductSpace._proof_1))
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                (fun x => Real)
+                                                (Fin.fintype
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                fun i => Real.norm)
+                                              (@DFunLike.coe.{1, 1, 1}
+                                                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                                  (@RingHom.id.{0} Real
+                                                    (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                                  Q.EdgeField
+                                                  (EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                  (@AddCommGroup.toAddCommMonoid.{0} Q.EdgeField
+                                                    Q.instAddCommGroupEdgeField)
+                                                  (@AddCommGroup.toAddCommMonoid.{0}
+                                                    (EuclideanSpace.{0, 0} Real
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                    (@WithLp.instAddCommGroup.{0}
+                                                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                              ENNReal.instAddCommMonoidWithOne))
+                                                          PiLp.innerProductSpace._proof_1))
+                                                      ((i :
+                                                          Fin
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                              (instOfNatNat (nat_lit 2)))) →
+                                                        (fun x => Real) i)
+                                                      (@Pi.addCommGroup.{0, 0}
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                                                  Q.instModuleRealEdgeField
+                                                  (@WithLp.instModule.{0, 0}
+                                                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                            ENNReal.instAddCommMonoidWithOne))
+                                                        PiLp.innerProductSpace._proof_1))
+                                                    Real
+                                                    ((i :
+                                                        Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                            (instOfNatNat (nat_lit 2)))) →
+                                                      (fun x => Real) i)
+                                                    Real.semiring
+                                                    (@Pi.addCommGroup.{0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      (fun x => Real) fun i => Real.instAddCommGroup)
+                                                    (@Pi.Function.module.{0, 0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      Real Real Real.semiring
+                                                      (@Semiring.toAddCommMonoid.{0} Real
+                                                        (@Ring.toSemiring.{0} Real Real.instRing))
+                                                      (@Semiring.toModule.{0} Real Real.semiring))))
+                                                Q.EdgeField
+                                                (fun x =>
+                                                  EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real Q.EdgeField
+                                                  (EuclideanSpace.{0, 0} Real
+                                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                  Real.semiring Real.semiring
+                                                  (@AddCommGroup.toAddCommMonoid.{0} Q.EdgeField
+                                                    Q.instAddCommGroupEdgeField)
+                                                  (@AddCommGroup.toAddCommMonoid.{0}
+                                                    (EuclideanSpace.{0, 0} Real
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                                    (@WithLp.instAddCommGroup.{0}
+                                                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                              ENNReal.instAddCommMonoidWithOne))
+                                                          PiLp.innerProductSpace._proof_1))
+                                                      ((i :
+                                                          Fin
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                              (instOfNatNat (nat_lit 2)))) →
+                                                        (fun x => Real) i)
+                                                      (@Pi.addCommGroup.{0, 0}
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                                                  Q.instModuleRealEdgeField
+                                                  (@WithLp.instModule.{0, 0}
+                                                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                                            ENNReal.instAddCommMonoidWithOne))
+                                                        PiLp.innerProductSpace._proof_1))
+                                                    Real
+                                                    ((i :
+                                                        Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+                                                            (instOfNatNat (nat_lit 2)))) →
+                                                      (fun x => Real) i)
+                                                    Real.semiring
+                                                    (@Pi.addCommGroup.{0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      (fun x => Real) fun i => Real.instAddCommGroup)
+                                                    (@Pi.Function.module.{0, 0, 0}
+                                                      (Fin
+                                                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                                      Real Real Real.semiring
+                                                      (@Semiring.toAddCommMonoid.{0} Real
+                                                        (@Ring.toSemiring.{0} Real Real.instRing))
+                                                      (@Semiring.toModule.{0} Real Real.semiring)))
+                                                  (@RingHom.id.{0} Real
+                                                    (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                                                (SquareIce.FiniteCell.Grid.datumMean Q) (J q)))
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))).sqrt)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                            C)
+                                          (@OfNat.ofNat.{0} Real (nat_lit 64)
+                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)))
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                          (@Nat.cast.{0} Real Real.instNatCast r)
+                                          (@Nat.cast.{0} Real Real.instNatCast
+                                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))))
+                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                            H)
+                                          ν)))
+                                    ν)
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (@Norm.norm.{0} U.EdgeField
+                                      (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_1 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_1: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_2 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_2: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_3 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_3: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_4 : ∀ {M₀ : Type u_1}
+  [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_4: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_5 : ∀ {M₀ : Type u_1}
+  [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_5: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_6 : ∀ {G₀ : Type u_3}
+  [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_6: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_7 : ∀ {R : Type u_1}
+  [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_localized_adjoint_le._simp_1_7: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (ν : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        ∀ {s C : Real},
+          @LE.le.{0} Real Real.instLE ν s →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+              ∀ (z : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real),
+                @LE.le.{0} Real Real.instLE ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).vertexInner z z)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Nat.cast.{0} Real Real.instNatCast
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                          (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                            ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                            (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                (fun a => Real) fun i => Real.instAddCommMonoid)
+                              (@AddCommGroup.toAddCommMonoid.{0}
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real
+                                Real Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                            (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                  @LE.le.{0} Real Real.instLE
+                      (∑ q,
+                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                          ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexInner
+                            (fun x =>
+                              @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                                ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                  (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z)))
+                            fun x =>
+                            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                              (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z x)
+                              ((SquareIce.CellGrid.Rect.smallSquare r hr).vertexMean
+                                (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q z))))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              C (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast r)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) ν s))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Norm.norm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                            (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instNormedAddCommGroupEdgeField)
+                            (@DFunLike.coe.{1, 1, 1}
+                              (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  (fun a => Real) fun i => Real.instAddCommMonoid)
+                                (@AddCommGroup.toAddCommMonoid.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  Real Real Real.semiring Real.instAddCommMonoid
+                                  (@Semiring.toModule.{0} Real Real.semiring))
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                              ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                              (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                              (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                                (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  (fun a => Real) fun i => Real.instAddCommMonoid)
+                                (@AddCommGroup.toAddCommMonoid.{0}
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                                (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex
+                                  Real Real Real.semiring Real.instAddCommMonoid
+                                  (@Semiring.toModule.{0} Real Real.semiring))
+                                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                              (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient z))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                    let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+                    have F :=
+                      @DFunLike.coe.{1, 1, 1}
+                        (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) (U.Vertex → Real)
+                          U.EdgeField
+                          (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                          (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                          (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                            (@Semiring.toModule.{0} Real Real.semiring))
+                          U.instModuleRealEdgeField)
+                        (U.Vertex → Real) (fun x => U.EdgeField)
+                        (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField Real.semiring
+                          Real.semiring
+                          (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                          (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                          (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                            (@Semiring.toModule.{0} Real Real.semiring))
+                          U.instModuleRealEdgeField
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                        U.gradient z;
+                    have χ :=
+                      SquareIce.CellGrid.Rect.squareCutoff
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+                    have V :=
+                      U.cellAverageMul z
+                        (@DFunLike.coe.{1, 1, 1}
+                          (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                            (U.Vertex → Real) U.EdgeField
+                            (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                            (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                              (@Semiring.toModule.{0} Real Real.semiring))
+                            U.instModuleRealEdgeField)
+                          (U.Vertex → Real) (fun x => U.EdgeField)
+                          (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real (U.Vertex → Real) U.EdgeField Real.semiring
+                            Real.semiring
+                            (@Pi.addCommMonoid.{0, 0} U.Vertex (fun a => Real) fun i => Real.instAddCommMonoid)
+                            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                            (@Pi.Function.module.{0, 0, 0} U.Vertex Real Real Real.semiring Real.instAddCommMonoid
+                              (@Semiring.toModule.{0} Real Real.semiring))
+                            U.instModuleRealEdgeField
+                            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                          U.gradient χ);
+                    And
+                      (@LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) s
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) V)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                C)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            ν)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      (@LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) s
+                          (∑ q,
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@Norm.norm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                  (@NormedAddCommGroup.toNorm.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                                    (SquareIce.CellGrid.Rect.smallSquare r hr).instNormedAddCommGroupEdgeField)
+                                  ((SquareIce.CellGrid.Rect.smallSquare r hr).centeredEdge
+                                    (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q V)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 200)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 200) Real.instNatCast ⋯))
+                                  C)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@Nat.cast.{0} Real Real.instNatCast r)
+                                  (@Nat.cast.{0} Real Real.instNatCast
+                                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            ν)
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Norm.norm.{0} U.EdgeField
+                              (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField) F)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_1 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_1: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_2 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_2: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_3 : ∀ {α : Type u_2}
+  [inst : Zero.{u_2} α] [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_3: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_4 : ∀ {M₀ : Type u_1}
+  [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_4: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_5 : ∀ {M₀ : Type u_1}
+  [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_5: [propext]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_6 : ∀ {G₀ : Type u_3}
+  [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_6: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_7 : ∀ {R : Type u_1}
+  [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_oscillation._simp_1_7: [propext]
+AUDIT_COUNTS declarations=16 public=16 requiredPublic=2 private=0

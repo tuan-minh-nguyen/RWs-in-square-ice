@@ -1,0 +1,111 @@
+@iIndepFun_pointMeasure_Ioc_of_pairwise_disjoint : ∀ {ι : Type u_1} (a b : ι → NNReal),
+  Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+    ProbabilityTheory.iIndepFun (fun i g => (pointMeasure g) (Set.Ioc (a i) (b i)))
+      SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_Ioc_of_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@pointMeasure_iUnion_Ioc_countable : ∀ {ι : Type u_1} [Countable ι] (a b : ι → NNReal),
+  Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+    ∀ (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+      (pointMeasure g) (⋃ i, Set.Ioc (a i) (b i)) = ∑' (i : ι), (pointMeasure g) (Set.Ioc (a i) (b i))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure_iUnion_Ioc_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@iIndepFun_blockTsum : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] {κ : ι → Type u_3}
+  [∀ (i : ι), Countable (κ i)] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+  (X : (i : ι) → κ i → Ω → ENNReal),
+  (∀ (i : ι) (j : κ i), Measurable (X i j)) →
+    ProbabilityTheory.iIndepFun (fun p ω => X p.fst p.snd ω) P →
+      ProbabilityTheory.iIndepFun (fun i ω => ∑' (j : κ i), X i j ω) P
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_blockTsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@pairwise_disjoint_Ioc_of_countable_flat_left : ∀ {ι : Type u_1} {κ : ι → Type u_2} (a b : (i : ι) → κ i → NNReal),
+  Pairwise (Function.onFun Disjoint fun p => Set.Ioc (a p.fst p.snd) (b p.fst p.snd)) →
+    ∀ (i : ι), Pairwise (Function.onFun Disjoint fun j => Set.Ioc (a i j) (b i j))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pairwise_disjoint_Ioc_of_countable_flat_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@iIndepFun_pointMeasure_iUnion_Ioc_countable : ∀ {ι : Type u_1} {κ : ι → Type u_2} [∀ (i : ι), Countable (κ i)]
+  (a b : (i : ι) → κ i → NNReal),
+  Pairwise (Function.onFun Disjoint fun p => Set.Ioc (a p.fst p.snd) (b p.fst p.snd)) →
+    ProbabilityTheory.iIndepFun (fun i g => (pointMeasure g) (⋃ j, Set.Ioc (a i j) (b i j)))
+      SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_iUnion_Ioc_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@map_pointMeasure_iUnion_Ioc_countable : ∀ {m : ℕ} {κ : Fin m → Type u_1} [∀ (i : Fin m), Countable (κ i)]
+  (a b : (i : Fin m) → κ i → NNReal),
+  Pairwise (Function.onFun Disjoint fun p => Set.Ioc (a p.fst p.snd) (b p.fst p.snd)) →
+    MeasureTheory.Measure.map (fun g i => (pointMeasure g) (⋃ j, Set.Ioc (a i j) (b i j)))
+        SquareIce.FullPlaneWalk.rateTwoGapLaw =
+      MeasureTheory.Measure.pi fun i =>
+        MeasureTheory.Measure.map (fun g => (pointMeasure g) (⋃ j, Set.Ioc (a i j) (b i j)))
+          SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.map_pointMeasure_iUnion_Ioc_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+prob_pointMeasure_iUnion_Ioc_countable_eq_zero : ∀ (a b : ℕ → NNReal),
+  Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+    (Summable fun i => b i - a i) →
+      SquareIce.FullPlaneWalk.rateTwoGapLaw {g | (pointMeasure g) (⋃ i, Set.Ioc (a i) (b i)) = 0} =
+        ENNReal.ofReal (Real.exp (-↑(2 * ∑' (i : ℕ), (b i - a i))))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.prob_pointMeasure_iUnion_Ioc_countable_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicLeft : ℕ → NNReal
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadicLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicRight : ℕ → NNReal
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadicRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicUnion : Set NNReal
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadicUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+shiftedDyadicUnion : Set NNReal
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.shiftedDyadicUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicLeft_lt_right : ∀ (n : ℕ), dyadicLeft n < dyadicRight n
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadicLeft_lt_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicRight_le_one : ∀ (n : ℕ), dyadicRight n ≤ 1
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadicRight_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+pairwise_disjoint_dyadicIoc : Pairwise (Function.onFun Disjoint fun n => Set.Ioc (dyadicLeft n) (dyadicRight n))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.pairwise_disjoint_dyadicIoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_disjoint_shifted : ∀ (m n : ℕ),
+  Disjoint (Set.Ioc (dyadicLeft m) (dyadicRight m)) (Set.Ioc (3 + dyadicLeft n) (3 + dyadicRight n))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadic_disjoint_shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_length : ∀ (n : ℕ), dyadicRight n - dyadicLeft n = 2⁻¹ ^ (n + 1)
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.dyadic_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_dyadic_length : Summable fun n => dyadicRight n - dyadicLeft n
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.summable_dyadic_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tsum_dyadic_length : ∑' (n : ℕ), (dyadicRight n - dyadicLeft n) = 1
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.tsum_dyadic_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+prob_dyadicUnion_eq_zero : SquareIce.FullPlaneWalk.rateTwoGapLaw {g | (pointMeasure g) dyadicUnion = 0} =
+  ENNReal.ofReal (Real.exp (-2))
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.prob_dyadicUnion_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+indepFun_dyadicUnion_shiftedDyadicUnion : ProbabilityTheory.IndepFun (fun g => (pointMeasure g) dyadicUnion)
+  (fun g => (pointMeasure g) shiftedDyadicUnion) SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.CountableUnionClient.indepFun_dyadicUnion_shiftedDyadicUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

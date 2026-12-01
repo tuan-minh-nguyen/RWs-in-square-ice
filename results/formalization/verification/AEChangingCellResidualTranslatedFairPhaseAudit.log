@@ -1,0 +1,158 @@
+@SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.value_transposedSaturatedData_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ).value x ω =
+    -B.value (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.transposeEnvironment ω)
+@SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseValue_transposedSaturatedData_offDiagonal : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ).phaseValue τ
+      x ω =
+    (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans τ).phaseValue
+      τ x ω
+@SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseObservable_transposedSaturatedData_offDiagonal : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+  SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+      (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ) τ =
+    SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+      (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans τ) τ
+@SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.integral_phaseCentreResponse_transposedSaturatedData_fixedPhase : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ) τ)
+        hN ν hν
+        ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis) P)
+        ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+          P) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+    ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B τ) hN ν hν P
+        P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+@SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.augmentedResidualZ_sq_le_originalPhaseCentreResponse : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2) (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+  ν *
+      ∫ (a :
+        SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+          SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+        SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue
+            (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ)
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν
+            ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+              P)
+            i a x ^
+          2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+          (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) ≤
+    ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B τ) hN ν hν P
+          P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+      2 * inner ℝ (WithLp.fst P) (WithLp.snd P)
+SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_fixedPhase_fairPhase : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (hν : 0 < 1),
+  let B := SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0;
+  have C :=
+    SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B ⋯
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.measurePreserving_transpose_symmetricModel σ;
+  have P := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+        SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable C τ) ⋯ 1 hν
+        ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis) P)
+        ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+          P) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+    ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+        SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B τ) ⋯ 1 hν P
+        P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_pos_fairPhase_and_originalDefect : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (hν : 0 < 1) (i : SquareIce.InfiniteVolume.Axis),
+  let B := SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0;
+  have C :=
+    SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B ⋯
+      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.measurePreserving_transpose_symmetricModel σ;
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 ⋯;
+  have P := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  0 <
+      SquareIce.CelisoDuality.AEChangingCellResidual.localGradientMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+          1 hν P +
+        SquareIce.CelisoDuality.AEChangingCellResidual.localResidualMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+          (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+          1 hν P ∧
+    ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable C τ) ⋯ 1 hν
+            ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+              P)
+            ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+              P) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+        ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+            SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B τ) ⋯ 1 hν P
+            P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw ∧
+      1 *
+          ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue C U 1 hν
+                ((SquareIce.FiniteCell.CelisoCorner.pairEquiv
+                    SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+                  P)
+                i a 0 ^
+              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law
+                  SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+        ∫ (τ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+            SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+              SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B τ) ⋯ 1 hν P
+              P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+          2 * inner ℝ SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.value_transposedSaturatedData_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseValue_transposedSaturatedData_offDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseObservable_transposedSaturatedData_offDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.integral_phaseCentreResponse_transposedSaturatedData_fixedPhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.augmentedResidualZ_sq_le_originalPhaseCentreResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_fixedPhase_fairPhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_pos_fairPhase_and_originalDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

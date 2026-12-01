@@ -1,0 +1,992 @@
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq : (U : SquareIce.CellGrid.Rect) → (U.Face → Real) → Real
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U g)
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real) (p : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U g) p)
+    (∑ z,
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (g z)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment.{u_1} : ∀ {α : Type u_1}
+  [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] (U : SquareIce.CellGrid.Rect)
+  (G :
+    @SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.{u_1, 0} α (U.Face → Real) inst
+      (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯)
+  {k p : Nat},
+  @LE.le.{0} Nat instLENat k p →
+    ∀ {A K : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K →
+          @LE.le.{0} Real Real.instLE
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@Fintype.card.{0} U.Face
+                  (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) p) →
+            (∀ (z : U.Face),
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.toFun.{u_1, 0} α (U.Face → Real)
+                        inst (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯ G a z)
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) K
+                      p))) →
+              @LE.le.{0} Real Real.instLE
+                (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun a =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U
+                      (@SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.toFun.{u_1, 0} α (U.Face → Real)
+                        inst (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯ G a))
+                    k)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) A)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                      K)
+                    k))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow : ∀ (n : Nat),
+  @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast n.factorial)
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@Nat.cast.{0} Real Real.instNatCast n) n)
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (N : Nat) (U : SquareIce.CellGrid.Rect) (z : U.Face),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0}
+                      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                      Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                          (ZMod.instMeasurableSpace U.n)))
+                      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                          (ZMod.instMeasurableSpace U.n))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                      fun a =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                            D ⋯ N)
+                          U a
+                          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                          z)
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (@Nat.cast.{0} Real Real.instNatCast N)
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                          p))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (k : Nat),
+        ∃ C,
+          And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+            (∀ (N : Nat) (U : SquareIce.CellGrid.Rect),
+              @LE.le.{0} Real Real.instLE
+                  (@Nat.cast.{0} Real Real.instNatCast
+                    (@Fintype.card.{0} U.Face
+                      (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                    N) →
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.integral.{0, 0}
+                    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                    Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                        (ZMod.instMeasurableSpace U.n)))
+                    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                        (ZMod.instMeasurableSpace U.n))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                    fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                            D ⋯ N)
+                          U a
+                          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int
+                                  (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                      k)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@Nat.cast.{0} Real Real.instNatCast N)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real) (P : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (U.fourthEnergy
+        (@WithLp.fst.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              SquareIce.FiniteCell.PairSpace._proof_1))
+          U.EdgeField U.EdgeField
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P)))
+      (U.fourthEnergy
+        (@SquareIce.FiniteCell.residual.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+          U.instInnerProductSpaceRealEdgeField (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (U.streamOperator g)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) U.area)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (U.localCellEnergy g P) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (L : Real),
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+          ∃ C,
+            And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                C)
+              (∀ (N : Nat) (U : SquareIce.CellGrid.Rect) (P : SquareIce.FiniteCell.Datum2) (s : Real),
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    s →
+                  @LE.le.{0} Real Real.instLE
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@Nat.cast.{0} Real Real.instNatCast N)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) L
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                    @LE.le.{0} Real Real.instLE
+                        (@Norm.norm.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@PiLp.instNorm.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                            Real.norm)
+                          (@WithLp.fst.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            P))
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) →
+                      @LE.le.{0} Real Real.instLE
+                          (@Norm.norm.{0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@PiLp.instNorm.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                              (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                              Real.norm)
+                            (@WithLp.snd.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.FiniteCell.PairSpace._proof_1))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              P))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                            s) →
+                        @LE.le.{0} Real Real.instLE
+                          (@MeasureTheory.integral.{0, 0}
+                            (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                            Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                                (ZMod.instMeasurableSpace U.n)))
+                            (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                                (ZMod.instMeasurableSpace U.n))
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                            fun a =>
+                            have g :=
+                              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                                (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                                  D ⋯ N)
+                                U a
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))));
+                            @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (U.fourthEnergy
+                                (@WithLp.fst.{0, 0}
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.FiniteCell.PairSpace._proof_1))
+                                  U.EdgeField U.EdgeField
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P)))
+                              (U.fourthEnergy
+                                (@SquareIce.FiniteCell.residual.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+                                  U.instInnerProductSpaceRealEdgeField
+                                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                  (U.streamOperator g)
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C U.area)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              s (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+'SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+def SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq : (U : SquareIce.CellGrid.Rect) →
+  (U.Face → Real) → Real :=
+fun U g =>
+  @Finset.sup'.{0, 0} Real U.Face Real.instSemilatticeSup
+    (@Finset.univ.{0} U.Face (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))) ⋯
+    fun z =>
+    @HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (g z)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq : (U : SquareIce.CellGrid.Rect) → (U.Face → Real) → Real
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq value: fun U g =>
+  @Finset.sup'.{0, 0} Real U.Face Real.instSemilatticeSup
+    (@Finset.univ.{0} U.Face (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))) ⋯
+    fun z =>
+    @HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (g z)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq._proof_1 : ∀ (U : SquareIce.CellGrid.Rect),
+  @Finset.Nonempty.{0} U.Face
+    (@Finset.univ.{0} U.Face (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n)))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq._proof_1 axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U g)
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real) (p : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U g) p)
+    (∑ z,
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (g z)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum._proof_1_1 : ∀ (p : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) p p)) →
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum._proof_1_1 axioms: [propext, Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (k : Nat),
+        ∃ C,
+          And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+            (∀ (N : Nat) (U : SquareIce.CellGrid.Rect),
+              @LE.le.{0} Real Real.instLE
+                  (@Nat.cast.{0} Real Real.instNatCast
+                    (@Fintype.card.{0} U.Face
+                      (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                    N) →
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.integral.{0, 0}
+                    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                    Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                        (ZMod.instMeasurableSpace U.n)))
+                    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                        (ZMod.instMeasurableSpace U.n))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                    fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                            D ⋯ N)
+                          U a
+                          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int
+                                  (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                      k)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@Nat.cast.{0} Real Real.instNatCast N)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_1 : ∀ (k N : Nat),
+  Not
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_1 axioms: [propext,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_2 : ∀ (k N : Nat),
+  Not
+      (@LE.le.{0} Nat instLENat k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_2 axioms: [propext,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_3 : ∀ (k N : Nat),
+  Not
+      (@LE.le.{0} Nat instLENat N
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound._proof_1_3 axioms: [propext,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (N : Nat) (U : SquareIce.CellGrid.Rect) (z : U.Face),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0}
+                      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                      Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                          (ZMod.instMeasurableSpace U.n)))
+                      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                          (ZMod.instMeasurableSpace U.n))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                      fun a =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                            D ⋯ N)
+                          U a
+                          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                              (@Prod.instZero.{0, 0} Int Int
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                          z)
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (@Nat.cast.{0} Real Real.instNatCast N)
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                          p))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (L : Real),
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+          ∃ C,
+            And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                C)
+              (∀ (N : Nat) (U : SquareIce.CellGrid.Rect) (P : SquareIce.FiniteCell.Datum2) (s : Real),
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    s →
+                  @LE.le.{0} Real Real.instLE
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@Nat.cast.{0} Real Real.instNatCast N)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) L
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                    @LE.le.{0} Real Real.instLE
+                        (@Norm.norm.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@PiLp.instNorm.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                            Real.norm)
+                          (@WithLp.fst.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            P))
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) →
+                      @LE.le.{0} Real Real.instLE
+                          (@Norm.norm.{0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@PiLp.instNorm.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                              (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                              Real.norm)
+                            (@WithLp.snd.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.FiniteCell.PairSpace._proof_1))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              P))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                            s) →
+                        @LE.le.{0} Real Real.instLE
+                          (@MeasureTheory.integral.{0, 0}
+                            (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+                            Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                                (ZMod.instMeasurableSpace U.n)))
+                            (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+                                (ZMod.instMeasurableSpace U.n))
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                            fun a =>
+                            have g :=
+                              SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+                                (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                                  D ⋯ N)
+                                U a
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))));
+                            @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (U.fourthEnergy
+                                (@WithLp.fst.{0, 0}
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.FiniteCell.PairSpace._proof_1))
+                                  U.EdgeField U.EdgeField
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P)))
+                              (U.fourthEnergy
+                                (@SquareIce.FiniteCell.residual.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+                                  U.instInnerProductSpaceRealEdgeField
+                                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                  (U.streamOperator g)
+                                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C U.area)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              s (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow : ∀ (n : Nat),
+  @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast n.factorial)
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@Nat.cast.{0} Real Real.instNatCast n) n)
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment : ∀ {α : Type u_1}
+  [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] (U : SquareIce.CellGrid.Rect)
+  (G :
+    @SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.{u_1, 0} α (U.Face → Real) inst
+      (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯)
+  {k p : Nat},
+  @LE.le.{0} Nat instLENat k p →
+    ∀ {A K : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K →
+          @LE.le.{0} Real Real.instLE
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@Fintype.card.{0} U.Face
+                  (@instFintypeProd.{0, 0} (Fin U.m) (Fin U.n) (Fin.fintype U.m) (Fin.fintype U.n))))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) p) →
+            (∀ (z : U.Face),
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.toFun.{u_1, 0} α (U.Face → Real)
+                        inst (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯ G a z)
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) K
+                      p))) →
+              @LE.le.{0} Real Real.instLE
+                (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun a =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq U
+                      (@SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.toFun.{u_1, 0} α (U.Face → Real)
+                        inst (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) ⋯ G a))
+                    k)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) A)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                      K)
+                    k))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_1 : ∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_1 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_2 : ∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_2 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_3 : ∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_3 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_4 : ∀
+  {M₀ : Type u_1} [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_4 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_5 : ∀
+  {M₀ : Type u_1} [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_5 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_6 : ∀
+  {G₀ : Type u_3} [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_6 axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_7 : ∀
+  {R : Type u_1} [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment._simp_1_7 axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → Real) (P : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (U.fourthEnergy
+        (@WithLp.fst.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              SquareIce.FiniteCell.PairSpace._proof_1))
+          U.EdgeField U.EdgeField
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P)))
+      (U.fourthEnergy
+        (@SquareIce.FiniteCell.residual.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+          U.instInnerProductSpaceRealEdgeField (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (U.streamOperator g)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ g P))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) U.area)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (U.localCellEnergy g P) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxFaceNonempty : ∀ (U : SquareIce.CellGrid.Rect), Nonempty.{1} U.Face
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxFaceNonempty axioms: []
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxNeZeroM : ∀ (U : SquareIce.CellGrid.Rect),
+  @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) U.m
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxNeZeroM axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxNeZeroN : ∀ (U : SquareIce.CellGrid.Rect),
+  @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) U.n
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxNeZeroN axioms: [propext]
+@SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxOffsetProbability : ∀ (U : SquareIce.CellGrid.Rect),
+  @MeasureTheory.IsProbabilityMeasure.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+    (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+      (ZMod.instMeasurableSpace U.n))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+SquareIce.InfiniteVolume.NativeO3MaximumMoments.maxOffsetProbability axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_MODULE_OK module=SquareIce.InfiniteVolume.NativeO3MaximumMoments declarations=25 publicGenerated=25 private=0

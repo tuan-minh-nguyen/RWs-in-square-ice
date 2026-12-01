@@ -1,0 +1,1024 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_le_constantDatumTrial : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (g₀ : U.Face → Real) (Q : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+      U ν hν g₀ Q)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@PiLp.instNorm.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i => Real.norm)
+          (@WithLp.fst.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.FiniteCell.PairSpace._proof_1))
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Inv.inv.{0} Real Real.instInv ν) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+            (@HSub.hSub.{0, 0, 0} U.EdgeField U.EdgeField U.EdgeField
+              (@instHSub.{0} U.EdgeField
+                (@SubNegMonoid.toSub.{0} U.EdgeField
+                  (@AddGroup.toSubNegMonoid.{0} U.EdgeField
+                    (@AddCommGroup.toAddGroup.{0} U.EdgeField U.instAddCommGroupEdgeField))))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  U.EdgeField
+                  (@AddCommGroup.toAddCommMonoid.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@WithLp.instAddCommGroup.{0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@WithLp.instModule.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    Real.semiring
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      Real Real Real.semiring
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real Real.semiring)))
+                  U.instModuleRealEdgeField)
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (fun x => U.EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  U.EdgeField Real.semiring Real.semiring
+                  (@AddCommGroup.toAddCommMonoid.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@WithLp.instAddCommGroup.{0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@WithLp.instModule.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    Real.semiring
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      Real Real Real.semiring
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real Real.semiring)))
+                  U.instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (SquareIce.FiniteCell.Grid.datumConstant U)
+                (@WithLp.snd.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.FiniteCell.PairSpace._proof_1))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) U.EdgeField U.EdgeField
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+                  U.instModuleRealEdgeField)
+                U.EdgeField (fun x => U.EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real U.EdgeField U.EdgeField Real.semiring Real.semiring
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+                  U.instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (U.streamOperator g₀)
+                (@DFunLike.coe.{1, 1, 1}
+                  (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    U.EdgeField
+                    (@AddCommGroup.toAddCommMonoid.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                        (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (fun x => Real) fun i => Real.instAddCommGroup)))
+                    (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      Real.semiring
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        Real Real Real.semiring
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real Real.semiring)))
+                    U.instModuleRealEdgeField)
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (fun x => U.EdgeField)
+                  (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    U.EdgeField Real.semiring Real.semiring
+                    (@AddCommGroup.toAddCommMonoid.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                        (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (fun x => Real) fun i => Real.instAddCommGroup)))
+                    (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      Real.semiring
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        Real Real Real.semiring
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real Real.semiring)))
+                    U.instModuleRealEdgeField
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                  (SquareIce.FiniteCell.Grid.datumConstant U)
+                  (@WithLp.fst.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.FiniteCell.PairSpace._proof_1))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Q)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_le_constantDatumTrial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.abs_face_le_sqrt_bandFaceSquareSum : ∀
+  {U : SquareIce.CellGrid.Rect} (g : U.Face → Real) (f : U.Face),
+  @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (g f))
+    (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+        U g).sqrt
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.abs_face_le_sqrt_bandFaceSquareSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.streamOperator_datumConstant_sq_le_faceSquare : ∀
+  (U : SquareIce.CellGrid.Rect) (g : U.Face → Real)
+  (p : EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))),
+  @LE.le.{0} Real Real.instLE
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+        (@DFunLike.coe.{1, 1, 1}
+          (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) U.EdgeField U.EdgeField
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+            U.instModuleRealEdgeField)
+          U.EdgeField (fun x => U.EdgeField)
+          (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real U.EdgeField U.EdgeField Real.semiring Real.semiring
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+            U.instModuleRealEdgeField (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+          (U.streamOperator g)
+          (@DFunLike.coe.{1, 1, 1}
+            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              U.EdgeField
+              (@AddCommGroup.toAddCommMonoid.{0}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@WithLp.instAddCommGroup.{0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)))
+              (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+              (@WithLp.instModule.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                Real.semiring
+                (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (fun x => Real) fun i => Real.instAddCommGroup)
+                (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
+                  Real Real.semiring (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@Semiring.toModule.{0} Real Real.semiring)))
+              U.instModuleRealEdgeField)
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (fun x => U.EdgeField)
+            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              U.EdgeField Real.semiring Real.semiring
+              (@AddCommGroup.toAddCommMonoid.{0}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@WithLp.instAddCommGroup.{0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)))
+              (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+              (@WithLp.instModule.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                Real.semiring
+                (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (fun x => Real) fun i => Real.instAddCommGroup)
+                (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
+                  Real Real.semiring (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@Semiring.toModule.{0} Real Real.semiring)))
+              U.instModuleRealEdgeField (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+            (SquareIce.FiniteCell.Grid.datumConstant U) p)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          U g))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@PiLp.instNorm.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i => Real.norm)
+          p)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.streamOperator_datumConstant_sq_le_faceSquare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound : (U :
+    SquareIce.CellGrid.Rect) →
+  Real → (U.Face → Real) → SquareIce.FiniteCell.Datum2 → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound_nonneg : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : Real) (g : U.Face → Real) (Q : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+      U ν g Q)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_le_datumFaceBound : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (g₀ : U.Face → Real) (Q : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+      U ν hν g₀ Q)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+      U ν g₀ Q)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_le_datumFaceBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_constantStream : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (c : Real) (Q : SquareIce.FiniteCell.Datum2),
+  @Eq.{1} Real
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+      U ν hν (fun x => c) Q)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@PiLp.instNorm.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i => Real.norm)
+          (@WithLp.fst.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.FiniteCell.PairSpace._proof_1))
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Inv.inv.{0} Real Real.instInv ν) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@Norm.norm.{0} U.EdgeField (@NormedAddCommGroup.toNorm.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)
+            (@HSub.hSub.{0, 0, 0} U.EdgeField U.EdgeField U.EdgeField
+              (@instHSub.{0} U.EdgeField
+                (@SubNegMonoid.toSub.{0} U.EdgeField
+                  (@AddGroup.toSubNegMonoid.{0} U.EdgeField
+                    (@AddCommGroup.toAddGroup.{0} U.EdgeField U.instAddCommGroupEdgeField))))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  U.EdgeField
+                  (@AddCommGroup.toAddCommMonoid.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@WithLp.instAddCommGroup.{0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@WithLp.instModule.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    Real.semiring
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      Real Real Real.semiring
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real Real.semiring)))
+                  U.instModuleRealEdgeField)
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (fun x => U.EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  U.EdgeField Real.semiring Real.semiring
+                  (@AddCommGroup.toAddCommMonoid.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@WithLp.instAddCommGroup.{0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)))
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@WithLp.instModule.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    Real.semiring
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      Real Real Real.semiring
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real Real.semiring)))
+                  U.instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (SquareIce.FiniteCell.Grid.datumConstant U)
+                (@WithLp.snd.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.FiniteCell.PairSpace._proof_1))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) U.EdgeField U.EdgeField
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+                  U.instModuleRealEdgeField)
+                U.EdgeField (fun x => U.EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real U.EdgeField U.EdgeField Real.semiring Real.semiring
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                  (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+                  U.instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (U.streamOperator fun x => c)
+                (@DFunLike.coe.{1, 1, 1}
+                  (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    U.EdgeField
+                    (@AddCommGroup.toAddCommMonoid.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                        (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (fun x => Real) fun i => Real.instAddCommGroup)))
+                    (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      Real.semiring
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        Real Real Real.semiring
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real Real.semiring)))
+                    U.instModuleRealEdgeField)
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (fun x => U.EdgeField)
+                  (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    U.EdgeField Real.semiring Real.semiring
+                    (@AddCommGroup.toAddCommMonoid.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                        (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (fun x => Real) fun i => Real.instAddCommGroup)))
+                    (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                      Real.semiring
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (fun x => Real) fun i => Real.instAddCommGroup)
+                      (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        Real Real Real.semiring
+                        (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                        (@Semiring.toModule.{0} Real Real.semiring)))
+                    U.instModuleRealEdgeField
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                  (SquareIce.FiniteCell.Grid.datumConstant U)
+                  (@WithLp.fst.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.FiniteCell.PairSpace._proof_1))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Q)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_constantStream' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_constantStream_potentialDatum_unit : ∀
+  (U : SquareIce.CellGrid.Rect) (c : Real)
+  (p : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real),
+  @Eq.{1} Real
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+      U (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯ (fun x => c)
+      (SquareIce.FiniteCell.CelisoCorner.potentialDatum p))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (p
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (p
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerEnergySq_constantStream_potentialDatum_unit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.absoluteBandSecondMoment_le_datumFaceMoment.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (U : SquareIce.CellGrid.Rect) (g₀ gb : α → U.Face → Real)
+  (μ : @MeasureTheory.Measure.{u_1} α inst) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, u_1} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      α inst
+      (fun a =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+            U ν hν (g₀ a) Q)
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+            U (gb a)))
+      μ →
+    @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst
+        (fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν (g₀ a) Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U (gb a)))
+        μ →
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{u_1}
+          α inst U g₀ gb μ ν hν Q)
+        (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          inst μ fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν (g₀ a) Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U (gb a)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.absoluteBandSecondMoment_le_datumFaceMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      (fun a =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+            U ν hν
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+              D hfinite N U a)
+            Q)
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+            U
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+              D hfinite N U a)))
+      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n))
+        (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+    @MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+            (ZMod.instMeasurableSpace U.n)))
+        (fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+                D hfinite N U a)
+              Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+                D hfinite N U a)))
+        (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+            (ZMod.instMeasurableSpace U.n))
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+      @LE.le.{0} Real Real.instLE
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.cumulativeAbsoluteBandSecondMoment
+          D hfinite N U ν hν Q)
+        (@MeasureTheory.integral.{0, 0}
+          (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+          Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+              (ZMod.instMeasurableSpace U.n)))
+          (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+              (ZMod.instMeasurableSpace U.n))
+            (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+          fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+                D hfinite N U a)
+              Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+                D hfinite N U a)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData : SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex →
+  SquareIce.FiniteCell.CelisoCorner.cell22.Face → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_eq_half : ∀
+  (z :
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex),
+  @Eq.{1} (SquareIce.FiniteCell.CelisoCorner.cell22.Face → Real)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+      z)
+    fun x =>
+    @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_eq_half' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_bandFaceSquareSum : @Eq.{1}
+  Real
+  (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+    SquareIce.FiniteCell.CelisoCorner.cell22
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_bandFaceSquareSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_oldMinimizerEnergySq : @Eq.{1}
+  Real
+  (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+    SquareIce.FiniteCell.CelisoCorner.cell22 (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_oldMinimizerEnergySq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_datumFaceBound : @Eq.{1}
+  Real
+  (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+    SquareIce.FiniteCell.CelisoCorner.cell22 (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData_datumFaceBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbit_absoluteBandSecondMoment_dirac : @Eq.{1}
+  Real
+  (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+    (@Prod.instMeasurableSpace.{0, 0}
+      (Prod.{0, 0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0}
+        (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+    SquareIce.FiniteCell.CelisoCorner.cell22
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.initialOrbitCellData
+    (@MeasureTheory.Measure.dirac.{0}
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+      (@Prod.instMeasurableSpace.{0, 0}
+        (Prod.{0, 0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0}
+          (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbit_absoluteBandSecondMoment_dirac' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbit_absoluteBandSecondMoment_le_nine : @LE.le.{0}
+  Real Real.instLE
+  (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+    (@Prod.instMeasurableSpace.{0, 0}
+      (Prod.{0, 0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0}
+        (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+    SquareIce.FiniteCell.CelisoCorner.cell22
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.initialOrbitCellData
+    (@MeasureTheory.Measure.dirac.{0}
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+      (@Prod.instMeasurableSpace.{0, 0}
+        (Prod.{0, 0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0}
+          (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbit_absoluteBandSecondMoment_le_nine' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.charged_nonzeroOld_nativeBand_conversion_client : And
+  (@Ne.{1} (SquareIce.FiniteCell.CelisoCorner.cell22.Face → Real)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+    fun x => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (And
+    (@Eq.{1} Real
+      (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+        SquareIce.FiniteCell.CelisoCorner.cell22
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.initialOrbitCellData
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (And
+      (@Eq.{1} Real
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+          SquareIce.FiniteCell.CelisoCorner.cell22
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+      (And
+        (@Eq.{1} Real
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+            (@Prod.instMeasurableSpace.{0, 0}
+              (Prod.{0, 0}
+                (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+                (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+            SquareIce.FiniteCell.CelisoCorner.cell22
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.initialOrbitCellData
+            (@MeasureTheory.Measure.dirac.{0}
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+              (@Prod.instMeasurableSpace.{0, 0}
+                (Prod.{0, 0}
+                  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+                (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+                (@Prod.instMeasurableSpace.{0, 0}
+                  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+                  (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+        (@LE.le.{0} Real Real.instLE
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+            (@Prod.instMeasurableSpace.{0, 0}
+              (Prod.{0, 0}
+                (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+              (@Prod.instMeasurableSpace.{0, 0}
+                (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+                (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+            SquareIce.FiniteCell.CelisoCorner.cell22
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.halfOrbitCellData
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.initialOrbitCellData
+            (@MeasureTheory.Measure.dirac.{0}
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.OrbitTestIndex
+              (@Prod.instMeasurableSpace.{0, 0}
+                (Prod.{0, 0}
+                  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+                (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+                (@Prod.instMeasurableSpace.{0, 0}
+                  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@Prod.instMeasurableSpace.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                    (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+                  (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+          (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.Client.charged_nonzeroOld_nativeBand_conversion_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

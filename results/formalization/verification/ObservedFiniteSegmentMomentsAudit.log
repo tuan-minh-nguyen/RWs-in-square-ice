@@ -1,0 +1,699 @@
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual : ℝ → ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_rateTwoCenteredResidual : Measurable.{0, 0}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual : MeasureTheory.Integrable.{0,
+    0}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual (ProbabilityTheory.expMeasure 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual : Eq.{1}
+  (∫ (r : ℝ),
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual r ∂ProbabilityTheory.expMeasure 2)
+  0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual_sq : MeasureTheory.Integrable.{0,
+    0}
+  (fun r => HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual r) 2)
+  (ProbabilityTheory.expMeasure 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_rateTwoCenteredResidual : MeasureTheory.MemLp.{0, 0}
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual 2 (ProbabilityTheory.expMeasure 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual_sq : Eq.{1}
+  (∫ (r : ℝ),
+    HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual r)
+      2 ∂ProbabilityTheory.expMeasure 2)
+  (1 / 4)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.variance_rateTwoCenteredResidual : Eq.{1}
+  (ProbabilityTheory.variance.{0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+    (ProbabilityTheory.expMeasure 2))
+  (1 / 4)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.variance_rateTwoCenteredResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum.{u_1} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] → (ι → ℝ) → (ι → ℝ) → ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_compensatedGapSum.{u_1} : ∀ {ι : Type u_1}
+  [inst : Fintype.{u_1} ι] (b : ι → ℝ),
+  MeasureTheory.MemLp.{u_1, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum.{u_1} b) 2
+    (MeasureTheory.Measure.pi.{u_1, 0} fun x => ProbabilityTheory.expMeasure 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_compensatedGapSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum.{u_1} : ∀ {ι : Type u_1}
+  [inst : Fintype.{u_1} ι] (b : ι → ℝ),
+  Eq.{1}
+    (∫ (g : ι → ℝ),
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum.{u_1} b
+        g ∂MeasureTheory.Measure.pi.{u_1, 0} fun x => ProbabilityTheory.expMeasure 2)
+    0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum_sq.{u_1} : ∀ {ι : Type u_1}
+  [inst : Fintype.{u_1} ι] (b : ι → ℝ),
+  Eq.{1}
+    (∫ (g : ι → ℝ),
+      HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum.{u_1} b g)
+        2 ∂MeasureTheory.Measure.pi.{u_1, 0} fun x => ProbabilityTheory.expMeasure 2)
+    (HMul.hMul.{0, 0, 0} (1 / 4) (∑ i, HPow.hPow.{0, 0, 0} (b i) 2))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum : {n : ℕ} →
+  (↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ) →
+    Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n) →
+      ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum : {n : ℕ} →
+  (↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ) →
+    Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n) →
+      ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator : {n : ℕ} →
+  (↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ) →
+    SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum_eq_compensated_add : ∀ {n : ℕ}
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (z :
+    Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+  Eq.{1} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum F z)
+    (HAdd.hAdd.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F z)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator F z.2))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum_eq_compensated_add' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedGapWeightedSum : ∀ {n : ℕ}
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ),
+  Measurable.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum F)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedGapWeightedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedCompensatedSum : ∀ {n : ℕ}
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ),
+  Measurable.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedCompensatedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedSpatialCompensator : ∀ {n : ℕ}
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ),
+  Measurable.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator F)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedSpatialCompensator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.norm_observedSpatialCompensator_le : ∀ {n : ℕ}
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    ∀ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator F w))
+        (HMul.hMul.{0, 0, 0} (1 / 2) (∑ i, B i))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.norm_observedSpatialCompensator_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum_prod : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.MemLp.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F) 2
+      (MeasureTheory.Measure.prod.{0, 0} (MeasureTheory.Measure.pi.{0, 0} fun x => ProbabilityTheory.expMeasure 2) ν)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedSpatialCompensator_prod : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.Integrable.{0, 0}
+      (fun z => SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator F z.2)
+      (MeasureTheory.Measure.prod.{0, 0} (MeasureTheory.Measure.pi.{0, 0} fun x => ProbabilityTheory.expMeasure 2) ν)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedSpatialCompensator_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_prod : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (↥(Finset.Iic.{0} n) → ℝ) (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+          z ∂MeasureTheory.Measure.prod.{0, 0} (MeasureTheory.Measure.pi.{0, 0} fun x => ProbabilityTheory.expMeasure 2)
+          ν)
+      0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_prod : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (↥(Finset.Iic.{0} n) → ℝ) (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F z)
+          2 ∂MeasureTheory.Measure.prod.{0, 0} (MeasureTheory.Measure.pi.{0, 0} fun x => ProbabilityTheory.expMeasure 2)
+          ν)
+      (HMul.hMul.{0, 0, 0} (1 / 4)
+        (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          ∑ i, HPow.hPow.{0, 0, 0} (F i w) 2 ∂ν))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum_prod : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (↥(Finset.Iic.{0} n) → ℝ) (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum F
+          z ∂MeasureTheory.Measure.prod.{0, 0} (MeasureTheory.Measure.pi.{0, 0} fun x => ProbabilityTheory.expMeasure 2)
+          ν)
+      (HMul.hMul.{0, 0, 0} (1 / 2)
+        (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n), ∑ i, F i w ∂ν))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.MemLp.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F) 2
+      ((SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+          z ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+      0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F z)
+          2 ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+      (HMul.hMul.{0, 0, 0} (1 / 4)
+        (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          ∑ i,
+            HPow.hPow.{0, 0, 0} (F i w)
+              2 ∂MeasureTheory.Measure.map.{0, 0}
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start a n)
+            ((ProbabilityTheory.Kernel.partialTraj.{0} (SquareIce.FullPlaneWalk.nextChoiceKernel ω start) a
+                (HAdd.hAdd.{0, 0, 0} a n))
+              p.2)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    Eq.{1}
+      (∫ (z :
+        Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum F
+          z ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+      (HMul.hMul.{0, 0, 0} (1 / 2)
+        (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          ∑ i,
+            F i
+              w ∂MeasureTheory.Measure.map.{0, 0}
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start a n)
+            ((ProbabilityTheory.Kernel.partialTraj.{0} (SquareIce.FullPlaneWalk.nextChoiceKernel ω start) a
+                (HAdd.hAdd.{0, 0, 0} a n))
+              p.2)))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap : {n : ℕ} → (↥(Finset.Iic.{0} n) → ℝ) → ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_spatialSqSum : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.Integrable.{0, 0} (fun w => ∑ i, HPow.hPow.{0, 0, 0} (F i w) 2) ν
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_spatialSqSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_spatialSqSum_le : ∀ {n : ℕ}
+  {ν : MeasureTheory.Measure.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)}
+  [MeasureTheory.IsProbabilityMeasure.{0} ν]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    LE.le.{0}
+      (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+        ∑ i, HPow.hPow.{0, 0, 0} (F i w) 2 ∂ν)
+      (∑ i, HPow.hPow.{0, 0, 0} (B i) 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_spatialSqSum_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_le : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    LE.le.{0}
+      (∫ (z :
+        Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F z)
+          2 ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap B)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_norm_le : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice))
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    LE.le.{0}
+      (∫ (z :
+        Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment n)
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n)),
+        norm.{0}
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+            z) ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n) p)
+      (HAdd.hAdd.{0, 0, 0} 1 (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap B))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_norm_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_compProd : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (μ :
+    MeasureTheory.Measure.{0}
+      (Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ)
+        (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice)))
+  [MeasureTheory.IsFiniteMeasure.{0} μ]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.Integrable.{0, 0}
+      (fun q =>
+        HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F q.2) 2)
+      (MeasureTheory.Measure.compProd.{0, 0} μ
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_compProd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_compProd : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (a n : ℕ)
+  (μ :
+    MeasureTheory.Measure.{0}
+      (Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} a 1)) → ℝ)
+        (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice)))
+  [MeasureTheory.IsFiniteMeasure.{0} μ]
+  (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+  (B : ↥(Finset.Iic.{0} n) → ℝ),
+  (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+      LE.le.{0} (norm.{0} (F i w)) (B i)) →
+    MeasureTheory.Integrable.{0, 0}
+      (fun q => SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F q.2)
+      (MeasureTheory.Measure.compProd.{0, 0} μ
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel ω start a n))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_compProd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_realTimeFuture : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    ∀ (a n : ℕ) (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+      (B : ↥(Finset.Iic.{0} n) → ℝ),
+      (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          LE.le.{0} (norm.{0} (F i w)) (B i)) →
+        have Q :=
+          ProbabilityTheory.cond.{0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (HAdd.hAdd.{0, 0, 0} a 1));
+        MeasureTheory.Integrable.{0, 0}
+          (fun z =>
+            SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture (↑s) start a n z))
+          Q
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_realTimeFuture' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_realTimeFuture : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    ∀ (a n : ℕ) (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+      (B : ↥(Finset.Iic.{0} n) → ℝ),
+      (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          LE.le.{0} (norm.{0} (F i w)) (B i)) →
+        have Q :=
+          ProbabilityTheory.cond.{0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (HAdd.hAdd.{0, 0, 0} a 1));
+        MeasureTheory.Integrable.{0, 0}
+          (fun z =>
+            HPow.hPow.{0, 0, 0}
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture (↑s) start a n z))
+              2)
+          Q
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_realTimeFuture' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_succ : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    ∀ (a n : ℕ) (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+      (B : ↥(Finset.Iic.{0} n) → ℝ),
+      (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          LE.le.{0} (norm.{0} (F i w)) (B i)) →
+        have Q :=
+          ProbabilityTheory.cond.{0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (HAdd.hAdd.{0, 0, 0} a 1));
+        (MeasureTheory.condExp.{0, 0}
+            (MeasurableSpace.comap.{0, 0} (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+              inferInstance.{1})
+            Q fun z =>
+            SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture (↑s) start a n z)) =ᵐ[Q]
+          0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_sq_succ : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    ∀ (a n : ℕ) (F : ↥(Finset.Iic.{0} n) → SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n → ℝ)
+      (B : ↥(Finset.Iic.{0} n) → ℝ),
+      (∀ (i : ↥(Finset.Iic.{0} n)) (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+          LE.le.{0} (norm.{0} (F i w)) (B i)) →
+        have Q :=
+          ProbabilityTheory.cond.{0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (HAdd.hAdd.{0, 0, 0} a 1));
+        (MeasureTheory.condExp.{0, 0}
+            (MeasurableSpace.comap.{0, 0} (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+              inferInstance.{1})
+            Q fun z =>
+            HPow.hPow.{0, 0, 0}
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum F
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture (↑s) start a n z))
+              2) =ᵐ[Q]
+          fun z =>
+          HMul.hMul.{0, 0, 0} (1 / 4)
+            (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment n),
+              ∑ i,
+                HPow.hPow.{0, 0, 0} (F i w)
+                  2 ∂MeasureTheory.Measure.map.{0, 0}
+                (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start a n)
+                ((ProbabilityTheory.Kernel.partialTraj.{0} (SquareIce.FullPlaneWalk.nextChoiceKernel ω start) a
+                    (HAdd.hAdd.{0, 0, 0} a n))
+                  (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z).2))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_sq_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment
+    1 →
+  ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights : ↥(Finset.Iic.{0} 1) →
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1 → ℝ
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_apply : ∀
+  (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+  Eq.{1} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w)
+    (ite.{1} (Membership.mem.{0, 0} SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastWalkEvent w) 1 0)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_sq : ∀
+  (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w) 2)
+    (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights_bound : ∀ (i : ↥(Finset.Iic.{0} 1))
+  (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+  LE.le.{0} (norm.{0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights i w)) 1
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights : ∀
+  (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+  Eq.{1} (∑ i, SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights i w)
+    (HAdd.hAdd.{0, 0, 0} 1 (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights_sq : ∀
+  (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+  Eq.{1}
+    (∑ i,
+      HPow.hPow.{0, 0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights i w) 2)
+    (HAdd.hAdd.{0, 0, 0} 1 (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w))
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_observedWalkMeasure_nextEast : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    ((MeasureTheory.Measure.map.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start 0 1)
+        ((ProbabilityTheory.Kernel.partialTraj.{0}
+            (SquareIce.FullPlaneWalk.nextChoiceKernel
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+            0 (HAdd.hAdd.{0, 0, 0} 0 1))
+          p.2))
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastWalkEvent)
+    (1 / 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_observedWalkMeasure_nextEast' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_eastRealObservable : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable
+        w ∂MeasureTheory.Measure.map.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start 0 1)
+        ((ProbabilityTheory.Kernel.partialTraj.{0}
+            (SquareIce.FullPlaneWalk.nextChoiceKernel
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+            0 (HAdd.hAdd.{0, 0, 0} 0 1))
+          p.2))
+    (1 / 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_eastRealObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_one_add_eastRealObservable : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    (∫ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+      HAdd.hAdd.{0, 0, 0} 1
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable
+          w) ∂MeasureTheory.Measure.map.{0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix start 0 1)
+        ((ProbabilityTheory.Kernel.partialTraj.{0}
+            (SquareIce.FullPlaneWalk.nextChoiceKernel
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+            0 (HAdd.hAdd.{0, 0, 0} 0 1))
+          p.2))
+    (3 / 2)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_one_add_eastRealObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_firstMoment : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    (∫ (z :
+      Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment 1)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1)),
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights
+        z ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 0 1)
+        p)
+    (3 / 4)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_firstMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_firstMoment : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    (∫ (z :
+      Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment 1)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1)),
+      SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+        SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights
+        z ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 0 1)
+        p)
+    0
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_firstMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1}
+    (∫ (z :
+      Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment 1)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1)),
+      HPow.hPow.{0, 0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights z)
+        2 ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 0 1)
+        p)
+    (3 / 8)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment_pos : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  LT.lt.{0} 0
+    (∫ (z :
+      Prod.{0, 0} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment 1)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1)),
+      HPow.hPow.{0, 0, 0}
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+          SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights z)
+        2 ∂(SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 0 1)
+        p)
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_condExp_secondMoment : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    (MeasureTheory.condExp.{0, 0}
+        (MeasurableSpace.comap.{0, 0} (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 0) inferInstance.{1})
+        (ProbabilityTheory.cond.{0}
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+          (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) 1))
+        fun z =>
+        HPow.hPow.{0, 0, 0}
+          (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+            SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture (↑s) start 0 1 z))
+          2) =ᵐ[ProbabilityTheory.cond.{0}
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+        (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) 1)]
+      fun x => 3 / 8
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_condExp_secondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_nonconstant : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (p :
+    Prod.{0, 0} (↥(Finset.range (HAdd.hAdd.{0, 0, 0} 0 1)) → ℝ) (↥(Finset.Iic.{0} 0) → SquareIce.FullPlaneWalk.Choice)),
+  ¬∃ c,
+      ∀ (w : SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment 1),
+        Eq.{1} (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable w) c
+'SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_nonconstant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

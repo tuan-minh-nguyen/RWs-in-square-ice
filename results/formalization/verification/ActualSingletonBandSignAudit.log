@@ -1,0 +1,197 @@
+SquareIce.ComponentBandBridge.eastFace : SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.eastFace' does not depend on any axioms
+SquareIce.ComponentBandBridge.eastFace_ne : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  Ne.{1} (SquareIce.ComponentBandBridge.eastFace z) z
+'SquareIce.ComponentBandBridge.eastFace_ne' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.ComponentBandBridge.adjacent_eastFace : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.Adjacent (SquareIce.ComponentBandBridge.eastFace z) z
+'SquareIce.ComponentBandBridge.adjacent_eastFace' does not depend on any axioms
+@SquareIce.ComponentBandBridge.evenFace_eastFace : ∀ {z : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace z → SquareIce.EvenFace (SquareIce.ComponentBandBridge.eastFace z)
+'SquareIce.ComponentBandBridge.evenFace_eastFace' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.componentPotential_eq_zero_of_ne_of_singleton : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seed x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ (hC : Set.Finite.{0} (SquareIce.complementComponent h seed)),
+      Eq.{1} (SquareIce.complementComponent h seed) (Singleton.singleton.{0, 0} seed) →
+        Ne.{1} x seed → Eq.{1} (SquareIce.componentPotential h seed hC x) 0
+'SquareIce.ComponentBandBridge.componentPotential_eq_zero_of_ne_of_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.componentPotential_seed_eq_evenSpin_eastFace_of_singleton : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ (hC : Set.Finite.{0} (SquareIce.complementComponent h seed)),
+      Eq.{1} (SquareIce.complementComponent h seed) (Singleton.singleton.{0, 0} seed) →
+        Eq.{1} (SquareIce.componentPotential h seed hC seed)
+          (SquareIce.evenSpin h (SquareIce.ComponentBandBridge.eastFace seed))
+'SquareIce.ComponentBandBridge.componentPotential_seed_eq_evenSpin_eastFace_of_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.oddSpin_mul_componentPotential_seed_eq_heightEdge_of_singleton : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → ℤ),
+  Eq.{1} (h 0) 0 →
+    SquareIce.OneLipschitz h →
+      ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.OddFace seed →
+          ∀ (hC : Set.Finite.{0} (SquareIce.complementComponent h seed)),
+            Eq.{1} (SquareIce.complementComponent h seed) (Singleton.singleton.{0, 0} seed) →
+              Eq.{1} (HMul.hMul.{0, 0, 0} (SquareIce.oddSpin h seed) (SquareIce.componentPotential h seed hC seed))
+                (HSub.hSub.{0, 0, 0} (h seed) (h (SquareIce.ComponentBandBridge.eastFace seed)))
+'SquareIce.ComponentBandBridge.oddSpin_mul_componentPotential_seed_eq_heightEdge_of_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.AEActualBandData.value_eq_heightEdge_of_components_singleton.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (i : ι) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.FiniteComponentAt (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i) ω →
+    Eq.{1}
+        (SquareIce.complementComponent (SquareIce.normalizedHeight ω)
+          (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i))
+        (Singleton.singleton.{0, 0} (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i)) →
+      Eq.{u_1 + 1}
+          (SquareIce.ComponentBandBridge.AEActualBandData.components.{u_1} B
+            (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i) ω)
+          (Singleton.singleton.{u_1, u_1} i) →
+        Eq.{1}
+          (SquareIce.ComponentBandBridge.AEActualBandData.value.{u_1} B
+            (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i) ω)
+          ↑(HSub.hSub.{0, 0, 0}
+              (SquareIce.normalizedHeight ω (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i))
+              (SquareIce.normalizedHeight ω
+                (SquareIce.ComponentBandBridge.eastFace
+                  (SquareIce.ComponentBandBridge.AEActualBandData.seed.{u_1} B i))))
+'SquareIce.ComponentBandBridge.AEActualBandData.value_eq_heightEdge_of_components_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.isActiveAt_seed_iff_not_nonSingleton : ∀ (z : SquareIce.Environment.Torus.Vertex 4),
+  SquareIce.ComponentBandBridge.AEActualBandData.IsActiveAt.{0} SquareIce.FiniteOrbitExample.actualBand ()
+      SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv z) ↔
+    ¬SquareIce.FiniteOrbitExample.nonSingleton z
+'SquareIce.FiniteOrbitExample.isActiveAt_seed_iff_not_nonSingleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.value_sampleEnv_eq_heightEdge : ∀ (z : SquareIce.Environment.Torus.Vertex 4),
+  Eq.{1}
+    (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+      SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv z))
+    (ite.{1} (SquareIce.FiniteOrbitExample.nonSingleton z) 0
+      ↑(HSub.hSub.{0, 0, 0} (SquareIce.FiniteOrbitExample.sampleHeight z SquareIce.FiniteOrbitExample.seed)
+          (SquareIce.FiniteOrbitExample.sampleHeight z
+            (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed))))
+'SquareIce.FiniteOrbitExample.value_sampleEnv_eq_heightEdge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.SingletonOrbit : Type
+'SquareIce.FiniteOrbitExample.SingletonOrbit' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.singletonOrbit_card : Eq.{1} (Fintype.card.{0} SquareIce.FiniteOrbitExample.SingletonOrbit)
+  12
+'SquareIce.FiniteOrbitExample.singletonOrbit_card' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.singletonOrbit_sum_heightEdge : Eq.{1}
+  (∑ z,
+    HSub.hSub.{0, 0, 0} (SquareIce.FiniteOrbitExample.sampleHeight (↑z) SquareIce.FiniteOrbitExample.seed)
+      (SquareIce.FiniteOrbitExample.sampleHeight (↑z)
+        (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed)))
+  2
+'SquareIce.FiniteOrbitExample.singletonOrbit_sum_heightEdge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_band_value_singletonOrbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+      SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv ↑z))
+  (1 / 6)
+'SquareIce.FiniteOrbitExample.expect_band_value_singletonOrbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_band_value_eq_one_singletonOrbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    ite.{1}
+      (Eq.{1}
+        (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv ↑z))
+        1)
+      1 0)
+  (7 / 12)
+'SquareIce.FiniteOrbitExample.expect_band_value_eq_one_singletonOrbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_band_value_eq_neg_one_singletonOrbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    ite.{1}
+      (Eq.{1}
+        (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv ↑z))
+        (-1))
+      1 0)
+  (5 / 12)
+'SquareIce.FiniteOrbitExample.expect_band_value_eq_neg_one_singletonOrbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FiniteOrbitExample.band_value_eq_one_or_neg_one_of_not_nonSingleton : ∀
+  {z : SquareIce.Environment.Torus.Vertex 4},
+  ¬SquareIce.FiniteOrbitExample.nonSingleton z →
+    Eq.{1}
+        (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv z))
+        1 ∨
+      Eq.{1}
+        (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv z))
+        (-1)
+'SquareIce.FiniteOrbitExample.band_value_eq_one_or_neg_one_of_not_nonSingleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_band_value_sq_singletonOrbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    HPow.hPow.{0, 0, 0}
+      (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+        SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv ↑z))
+      2)
+  1
+'SquareIce.FiniteOrbitExample.expect_band_value_sq_singletonOrbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_centered_band_value_sq_singletonOrbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    HPow.hPow.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+          SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv ↑z))
+        (1 / 6))
+      2)
+  (35 / 36)
+'SquareIce.FiniteOrbitExample.expect_centered_band_value_sq_singletonOrbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.sum_orbit_heightEdge : Eq.{1}
+  (∑ z,
+    ite.{1} (SquareIce.FiniteOrbitExample.nonSingleton z) 0
+      (HSub.hSub.{0, 0, 0} (SquareIce.FiniteOrbitExample.sampleHeight z SquareIce.FiniteOrbitExample.seed)
+        (SquareIce.FiniteOrbitExample.sampleHeight z
+          (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed))))
+  2
+'SquareIce.FiniteOrbitExample.sum_orbit_heightEdge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.expect_isActiveAt_seed_orbit : Eq.{1}
+  (Finset.expect.{0, 0} Finset.univ.{0} fun z =>
+    ite.{1}
+      (SquareIce.ComponentBandBridge.AEActualBandData.IsActiveAt.{0} SquareIce.FiniteOrbitExample.actualBand ()
+        SquareIce.FiniteOrbitExample.seed (SquareIce.FiniteOrbitExample.sampleEnv z))
+      1 0)
+  (3 / 4)
+'SquareIce.FiniteOrbitExample.expect_isActiveAt_seed_orbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.integral_band_value_eq_one_eight : Eq.{1}
+  (∫ (ω : SquareIce.Environment),
+    SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+      SquareIce.FiniteOrbitExample.seed ω ∂SquareIce.FiniteOrbitExample.model.π)
+  (1 / 8)
+'SquareIce.FiniteOrbitExample.integral_band_value_eq_one_eight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteOrbitExample.not_measurePreserving_reverse_model : ¬MeasureTheory.MeasurePreserving.{0, 0}
+    SquareIce.reverse SquareIce.FiniteOrbitExample.model.π SquareIce.FiniteOrbitExample.model.π
+'SquareIce.FiniteOrbitExample.not_measurePreserving_reverse_model' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

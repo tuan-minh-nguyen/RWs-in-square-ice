@@ -1,0 +1,288 @@
+SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_sourceDyadicEnergy_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    ∃ A B,
+      And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+        (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+          (∀ (p : Nat) (x : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+            @LE.le.{0} Real Real.instLE
+              (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j) p)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B p))
+                (@Nat.cast.{0} Real Real.instNatCast p.factorial))))
+'SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_sourceDyadicEnergy_factorial_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (R L : Real),
+                  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      R →
+                    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+                      @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                          @HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween
+                                R L
+                                (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder D ⋯
+                                  R L x)
+                                x ω))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                                (@Nat.cast.{0} Real Real.instNatCast (SquareIce.BandMoments.bandJ R L)))
+                              p))
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+'SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (N : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.ComponentBandBridge.ActualNormalizedSourceEnergy.cumulativeOriginalNormalizedValue D
+                          ⋯ N x ω)
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (@Nat.cast.{0} Real Real.instNatCast N)
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                          p))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+'SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (N : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.ComponentBandBridge.ActualNormalizedSourceEnergy.cumulativeOriginalNormalizedValue D
+                          ⋯ N x ω)
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (@Nat.cast.{0} Real Real.instNatCast N)
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                          p))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound._proof_1_1 : ∀
+  (p : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)) →
+      False
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound._proof_1_1: [propext,
+ Quot.sound]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound._proof_1_2 : ∀
+  (p : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) p p)) →
+    False
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_cumulativeOriginalNormalizedValue_factorial_bound._proof_1_2: [propext,
+ Quot.sound]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+          (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+            (∀ (p : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+                ∀ (R L : Real),
+                  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      R →
+                    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+                      @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                          @HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween
+                                R L
+                                (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder D ⋯
+                                  R L x)
+                                x ω))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) B
+                                (@Nat.cast.{0} Real Real.instNatCast (SquareIce.BandMoments.bandJ R L)))
+                              p))
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p).factorial))))
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound._proof_1_1 : ∀
+  (p : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p →
+    Not (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) p) → False
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_normalizedBandBetween_factorial_bound._proof_1_1: [propext,
+ Quot.sound]
+MODULE DECLARATION @SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_sourceDyadicEnergy_factorial_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    ∃ A B,
+      And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A)
+        (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) B)
+          (∀ (p : Nat) (x : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+            @LE.le.{0} Real Real.instLE
+              (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j) p)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B p))
+                (@Nat.cast.{0} Real Real.instNatCast p.factorial))))
+MODULE AXIOMS SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.exists_sourceDyadicEnergy_factorial_bound: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE DECLARATION @_private.SquareIce.Components.O3QuantitativeBandMoments.0.SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.componentCountData_toNatExponentialTail_momentBound_eq : ∀
+  {Ω : Type u_1} {V : Type u_2} {X : Type u_3} [inst : MeasurableSpace.{u_1} Ω]
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} (Q : @SquareIce.ComponentCountData.{u_1, u_2, u_3} Ω V X inst μ)
+  [inst_1 : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] (x₀ x : X) (t₀ t : Real)
+  (ht₀ : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) t₀)
+  (ht : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) t)
+  (hmeas₀ :
+    @Measurable.{u_1, 0} Ω Nat inst Nat.instMeasurableSpace fun ω =>
+      @SquareIce.ComponentCountData.N.{u_1, u_2, u_3} Ω V X inst μ Q ω x₀ t₀)
+  (hmeas :
+    @Measurable.{u_1, 0} Ω Nat inst Nat.instMeasurableSpace fun ω =>
+      @SquareIce.ComponentCountData.N.{u_1, u_2, u_3} Ω V X inst μ Q ω x t)
+  (p : Nat),
+  @Eq.{1} Real
+    (@SquareIce.NatExponentialTail.momentBound.{u_1} Ω inst μ
+      (@SquareIce.ComponentCountData.toNatExponentialTail.{u_1, u_2, u_3} Ω V X inst μ Q inst_1 x t ht hmeas) p)
+    (@SquareIce.NatExponentialTail.momentBound.{u_1} Ω inst μ
+      (@SquareIce.ComponentCountData.toNatExponentialTail.{u_1, u_2, u_3} Ω V X inst μ Q inst_1 x₀ t₀ ht₀ hmeas₀) p)
+PRIVATE THEOREM BODY _private.SquareIce.Components.O3QuantitativeBandMoments.0.SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.componentCountData_toNatExponentialTail_momentBound_eq : fun
+    {Ω} {V} {X} [inst : MeasurableSpace.{u_1} Ω] {μ} Q [inst_1 : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] x₀
+    x t₀ t ht₀ ht hmeas₀ hmeas p =>
+  @rfl.{1} Real
+    (@SquareIce.NatExponentialTail.momentBound.{u_1} Ω inst μ
+      (@SquareIce.ComponentCountData.toNatExponentialTail.{u_1, u_2, u_3} Ω V X inst μ Q inst_1 x t ht hmeas) p)
+MODULE AXIOMS _private.SquareIce.Components.O3QuantitativeBandMoments.0.SquareIce.ComponentBandBridge.O3QuantitativeBandMoments.componentCountData_toNatExponentialTail_momentBound_eq: [propext,
+ Classical.choice,
+ Quot.sound]
+O3_QUANTITATIVE_AUDIT_OK declarations=7 private=1

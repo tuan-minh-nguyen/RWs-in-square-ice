@@ -1,0 +1,145 @@
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedTorusHeight : SquareIce.TorusLimit.TorusHeight 64
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedTorusHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedState : SquareIce.TorusLimit.ZeroWindingEnvironment 64
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedNonempty : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment 64)
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.normalizedHeight_chargedState : SquareIce.normalizedHeight
+    (SquareIce.TorusLimit.periodicLift ↑SquareIce.TorusLimit.ChargedFrozenFibre.chargedState) =
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight
+'SquareIce.TorusLimit.ChargedFrozenFibre.normalizedHeight_chargedState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath : List SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath' does not depend on any axioms
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath : List SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath' does not depend on any axioms
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_signed : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight 1
+  SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_signed : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight (-1)
+  SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_crosses : SquareIce.OrderedRectangleCrossings.CrossesFrom
+  (SquareIce.SignedAgreementPath SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight) 0 1 0 1
+  (1, 3)
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_crosses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_crosses : SquareIce.OrderedRectangleCrossings.CrossesFrom
+  (SquareIce.SignedAgreementPath SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight) 0 1 0 (-1)
+  (1, 1)
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_crosses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedHeight_hasOrderedCrossings_two : SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+  SquareIce.TorusLimit.DKKLMAuxiliary.WindingNonMeasurability.periodicHeight 0 1 0 1 2
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedHeight_hasOrderedCrossings_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.chargedState_mem_next : SquareIce.TorusLimit.ChargedFrozenFibre.chargedState ∈
+  SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 2
+'SquareIce.TorusLimit.ChargedFrozenFibre.chargedState_mem_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.delta_nonpos_of_chargedState_emptyDomain : ∀ (δ : ℝ),
+  δ *
+        (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64 ∅
+                SquareIce.TorusLimit.ChargedFrozenFibre.chargedState).toMeasure.real
+          (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 1 ∩
+            Set.univ) ≤
+      (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64 ∅
+              SquareIce.TorusLimit.ChargedFrozenFibre.chargedState).toMeasure.real
+        (SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock 64 0 8 0 0 ∩ Set.univ) →
+    δ ≤ 0
+'SquareIce.TorusLimit.ChargedFrozenFibre.delta_nonpos_of_chargedState_emptyDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ChargedFrozenFibre.no_positive_emptyDomain_startSideBlock_fiberwise : ¬∃ δ,
+    0 < δ ∧
+      ∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 64),
+        δ *
+            (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64 ∅ ω).toMeasure.real
+              (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 1 ∩
+                Set.univ) ≤
+          (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64 ∅ ω).toMeasure.real
+            (SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock 64 0 8 0 0 ∩ Set.univ)
+'SquareIce.TorusLimit.ChargedFrozenFibre.no_positive_emptyDomain_startSideBlock_fiberwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock.congr_simp axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedHeight_hasOrderedCrossings_two axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath._closed_0 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath._closed_1 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath._closed_2 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath._closed_3 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath._closed_4 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath.eq_1 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_crosses axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_crosses._simp_1_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedMinusPath_signed axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedNonempty axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_0 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_1 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_2 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_3 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_4 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_5 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath._closed_6 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath.eq_1 axioms []
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_crosses axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_crosses._simp_1_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedPlusPath_signed axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedState axioms [propext, Classical.choice, Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedState._proof_1 axioms [propext]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedState_mem_next axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedTorusHeight axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedTorusHeight._proof_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.chargedTorusHeight._proof_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.delta_nonpos_of_chargedState_emptyDomain axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.no_positive_emptyDomain_startSideBlock_fiberwise axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.ChargedFrozenFibre.normalizedHeight_chargedState axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent.congr_simp axioms [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 35 declarations in SquareIce.TorusLimit.ChargedFrozenFibre

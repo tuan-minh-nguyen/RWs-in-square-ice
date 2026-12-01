@@ -1,0 +1,299 @@
+@SquareIce.CellGrid.Rect.chainAbsSquareIncrement : {N : ℕ} → (Fin (N + 1) → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.chainAbsSquareIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.chainAbsSquareIncrement_sq_le : ∀ {N : ℕ},
+  0 < N →
+    ∀ (f : Fin (N + 1) → ℝ),
+      SquareIce.CellGrid.Rect.chainAbsSquareIncrement f ^ 2 ≤
+        (4 * ∑ i, SquareIce.CellGrid.Rect.coordWeight N i * f i ^ 2) * ∑ k, (f k.succ - f k.castSucc) ^ 2
+'SquareIce.CellGrid.Rect.chainAbsSquareIncrement_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.apply_sq_le_chainAbsSquareIncrement : ∀ {N : ℕ} (f : Fin (N + 1) → ℝ),
+  f 0 = 0 → ∀ (i : Fin (N + 1)), f i ^ 2 ≤ SquareIce.CellGrid.Rect.chainAbsSquareIncrement f
+'SquareIce.CellGrid.Rect.apply_sq_le_chainAbsSquareIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.weightedChainAbsSquareIncrement : {ι : Type u_1} →
+  [Fintype ι] → {N : ℕ} → (ι → ℝ) → (ι → Fin (N + 1) → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.weightedChainAbsSquareIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.weightedChainAbsSquareIncrement_sq_le : ∀ {ι : Type u_1} [inst : Fintype ι] {N : ℕ},
+  0 < N →
+    ∀ (w : ι → ℝ),
+      (∀ (j : ι), 1 / 2 ≤ w j ∧ w j ≤ 1) →
+        ∀ (f : ι → Fin (N + 1) → ℝ),
+          SquareIce.CellGrid.Rect.weightedChainAbsSquareIncrement w f ^ 2 ≤
+            (8 * ∑ j, ∑ i, w j * SquareIce.CellGrid.Rect.coordWeight N i * f j i ^ 2) *
+              ∑ j, ∑ k, w j * (f j k.succ - f j k.castSucc) ^ 2
+'SquareIce.CellGrid.Rect.weightedChainAbsSquareIncrement_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CellGrid.Rect.one_half_le_coordWeight : ∀ {N : ℕ} (i : Fin (N + 1)),
+  1 / 2 ≤ SquareIce.CellGrid.Rect.coordWeight N i
+'SquareIce.CellGrid.Rect.one_half_le_coordWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.vertexFourth : (U : SquareIce.CellGrid.Rect) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.vertexFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.vertexFourth_le_vertexSq_mul_energy : ∀ (U : SquareIce.CellGrid.Rect) (u : ↥U.dirichlet),
+  U.vertexFourth ↑u ≤ 4 * SquareIce.FiniteCell.Response.Grid.vertexSq U ↑u * U.unnormalizedEnergy (U.gradient ↑u)
+'SquareIce.CellGrid.Rect.vertexFourth_le_vertexSq_mul_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.vertexFourth_le_width_sq_area_sq_gradient_four : ∀ (U : SquareIce.CellGrid.Rect)
+  (u : ↥U.dirichlet), U.vertexFourth ↑u ≤ 4 * ↑U.m ^ 2 * U.area ^ 2 * ‖U.gradient ↑u‖ ^ 4
+'SquareIce.CellGrid.Rect.vertexFourth_le_width_sq_area_sq_gradient_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.correctorGradientConstant : ℝ → ℝ → ℝ
+'SquareIce.CellGrid.Rect.correctorGradientConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.celmassG_norm_sq_le_correctorGradientConstant : ∀ (U : SquareIce.CellGrid.Rect) (g : U.Face → ℝ)
+  {δ : ℝ},
+  (∀ (x : U.Face), |g x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+      ‖SquareIce.FiniteCell.Response.Grid.celmassG U g ν hν P‖ ^ 2 ≤
+        SquareIce.CellGrid.Rect.correctorGradientConstant ν δ * ‖P‖ ^ 2
+'SquareIce.CellGrid.Rect.celmassG_norm_sq_le_correctorGradientConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.correctorGradientConstant_nonneg : ∀ (ν δ : ℝ),
+  0 ≤ SquareIce.CellGrid.Rect.correctorGradientConstant ν δ
+'SquareIce.CellGrid.Rect.correctorGradientConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.celmassG_norm_four_le_correctorGradientConstant_sq : ∀ (U : SquareIce.CellGrid.Rect)
+  (g : U.Face → ℝ) {δ : ℝ},
+  (∀ (x : U.Face), |g x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+      ‖SquareIce.FiniteCell.Response.Grid.celmassG U g ν hν P‖ ^ 4 ≤
+        SquareIce.CellGrid.Rect.correctorGradientConstant ν δ ^ 2 * ‖P‖ ^ 4
+'SquareIce.CellGrid.Rect.celmassG_norm_four_le_correctorGradientConstant_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.celmassG_norm_four_le_four_const_sq_s_four : ∀ (U : SquareIce.CellGrid.Rect) (g : U.Face → ℝ)
+  {δ : ℝ},
+  (∀ (x : U.Face), |g x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+      1 ≤ s →
+        ∀ (p : EuclideanSpace ℝ (Fin 2)),
+          ‖p‖ ^ 2 = 1 →
+            ‖SquareIce.FiniteCell.Response.Grid.celmassG U g ν hν (SquareIce.FiniteCell.pair p (s • p))‖ ^ 4 ≤
+              4 * SquareIce.CellGrid.Rect.correctorGradientConstant ν δ ^ 2 * s ^ 4
+'SquareIce.CellGrid.Rect.celmassG_norm_four_le_four_const_sq_s_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.memLp_norm_sq_eq_sqrt_integral_rpow_four : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) (f : α → ℂ) (hf : MeasureTheory.MemLp f 4 μ),
+  ‖MeasureTheory.MemLp.toLp f hf‖ ^ 2 = √(∫ (a : α), ‖f a‖ ^ 4 ∂μ)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.memLp_norm_sq_eq_sqrt_integral_rpow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.memLp_norm_sq_eq_sqrt_integral_four : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) (f : α → ℂ) (hf : MeasureTheory.MemLp f 4 μ),
+  ‖MeasureTheory.MemLp.toLp f hf‖ ^ 2 = √(∫ (a : α), ‖f a‖ ^ 4 ∂μ)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.memLp_norm_sq_eq_sqrt_integral_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_norm_sq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ‖SquareIce.InfiniteVolume.StationaryCellTrial.augmentedTiledTrialL4 D G U ν hν P‖ ^ 2 =
+    √(∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+        SquareIce.InfiniteVolume.StationaryCellTrial.tiledPotentialValue G U ν hν P a 0 ^
+          4 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.cellVertexForm_sq_sq_tiledPotential : ∀
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+  (SquareIce.InfiniteVolume.StationaryCellTrial.tiledPotentialJointField G U ν hν P).sq.sq.cellVertexForm a =
+    U.area⁻¹ *
+      U.vertexFourth
+        ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+            (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0) P)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.cellVertexForm_sq_sq_tiledPotential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_tiledPotential_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      SquareIce.InfiniteVolume.StationaryCellTrial.tiledPotentialValue G U ν hν P a 0 ^
+        4 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U =
+    ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      U.area⁻¹ *
+        U.vertexFourth
+          ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0)
+              P) ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_tiledPotential_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_tiledPotential_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+      SquareIce.InfiniteVolume.StationaryCellTrial.tiledPotentialValue G U ν hν P a 0 ^
+        4 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U ≤
+    4 * ↑U.m ^ 2 * U.area *
+      ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+        ‖U.dirichletGradient
+              (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+                (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0) P)‖ ^
+          4 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_tiledPotential_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.dirichletGradient_localPotential_eq_celmassG : ∀
+  (U : SquareIce.CellGrid.Rect) (g : U.Face → ℝ) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  U.dirichletGradient (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν g P) =
+    SquareIce.FiniteCell.Response.Grid.celmassG U g ν hν P
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.dirichletGradient_localPotential_eq_celmassG' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+  ℝ
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_finiteRangeFaceAmplitude_apply : ∀
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  |G.data.toFun ω x| ≤ SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_finiteRangeFaceAmplitude_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_fieldCellFaceData_le_amplitude : ∀
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (f : U.Face),
+  |SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0 f| ≤
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_fieldCellFaceData_le_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.localGradient_four_le : ∀
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : 0 < ν) {s : ℝ},
+  1 ≤ s →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        ∀ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          ‖U.dirichletGradient
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0)
+                    (SquareIce.FiniteCell.pair p (s • p)))‖ ^
+              4 ≤
+            4 *
+                SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G) ^
+                  2 *
+              s ^ 4
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.localGradient_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_localGradient_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+  1 ≤ s →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            ‖U.dirichletGradient
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0)
+                    (SquareIce.FiniteCell.pair p (s • p)))‖ ^
+              4 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U ≤
+          4 *
+              SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G) ^
+                2 *
+            s ^ 4
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.integral_localGradient_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_norm_sq_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+  1 ≤ s →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.augmentedTiledTrialL4 D G U ν hν
+                (SquareIce.FiniteCell.pair p (s • p))‖ ^
+            2 ≤
+          4 * ↑U.m * √U.area *
+              SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G) *
+            s ^ 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_norm_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_hU4_of_square : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {r s : ℝ},
+  0 < r →
+    1 ≤ s →
+      ↑U.m = r →
+        U.n = U.m →
+          ∀ (p : EuclideanSpace ℝ (Fin 2)),
+            ‖p‖ ^ 2 = 1 →
+              ‖SquareIce.InfiniteVolume.StationaryCellTrial.augmentedTiledTrialL4 D G U ν hν
+                        (SquareIce.FiniteCell.pair p (s • p))‖ ^
+                    2 /
+                  (r ^ 2 * s ^ 2) ≤
+                4 *
+                  SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude G)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.augmentedTiledTrialL4_hU4_of_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_scaledMassiveResponse_sub_celiso_le_celmass2_commonScale_nativeU4 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s d : ℝ},
+  ν ≤ s →
+    1 ≤ s →
+      0 ≤ d →
+        d ≤ 1 →
+          ∀ (p : EuclideanSpace ℝ (Fin 2)),
+            ‖p‖ ^ 2 = 1 →
+              ∀ {lambda r B4 C2 : ℝ} (hlambda : 0 < lambda),
+                0 < r →
+                  lambda * r ^ 2 * s ^ 2 = 1 →
+                    ↑U.m = r →
+                      U.n = U.m →
+                        0 ≤ B4 →
+                          0 ≤ C2 →
+                            256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤
+                                B4 * (s * d + s⁻¹) →
+                              4 *
+                                    (r * s *
+                                        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G
+                                          (SquareIce.FiniteCell.pair p (s • p))) ^
+                                      2 ≤
+                                  C2 * (s * d + s⁻¹) →
+                                ∫ (a :
+                                      SquareIce.Environment ×
+                                        SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+                                      Inner.inner ℝ (SquareIce.FiniteCell.pair p (s • p))
+                                        ((SquareIce.FiniteCell.coarseOperator ν hν
+                                            (U.streamOperator
+                                              (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0))
+                                            (SquareIce.FiniteCell.Grid.datumConstant U) U.potZero U.solZero)
+                                          (SquareIce.FiniteCell.pair p
+                                            (s • p))) ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U =
+                                    2 * s + s * d / 2 →
+                                  |D.scaledMassiveResponse ⋯ hlambda
+                                          (D.driftXi fun i =>
+                                            (WithLp.fst (SquareIce.FiniteCell.pair p (s • p))).ofLp i) -
+                                        (s - ν)| ≤
+                                    (1 + 2 * (2 * ν⁻¹) +
+                                          (4 * (2 * ν⁻¹) + 8 +
+                                              4 *
+                                                  SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                                                    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude
+                                                      G) *
+                                                B4 +
+                                            C2) +
+                                        2 *
+                                          √((2 + ν) * (2 * ν⁻¹) *
+                                              (4 * (2 * ν⁻¹) + 8 +
+                                                  4 *
+                                                      SquareIce.CellGrid.Rect.correctorGradientConstant ν
+                                                        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.finiteRangeFaceAmplitude
+                                                          G) *
+                                                    B4 +
+                                                C2))) *
+                                      (s * √d + 1)
+'SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4.abs_scaledMassiveResponse_sub_celiso_le_celmass2_commonScale_nativeU4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

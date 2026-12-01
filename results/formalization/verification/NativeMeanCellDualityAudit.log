@@ -1,0 +1,282 @@
+SquareIce.CelisoDuality.cellCoarse : (U : SquareIce.CellGrid.Rect) →
+  (U.Face → ℝ) → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 →ₗ[ℝ] SquareIce.FiniteCell.Datum2
+'SquareIce.CelisoDuality.cellCoarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellDual : (U : SquareIce.CellGrid.Rect) →
+  (U.Face → ℝ) → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 →ₗ[ℝ] SquareIce.FiniteCell.Datum2
+'SquareIce.CelisoDuality.cellDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellCoarse_zeroTrial_qq_le : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ)
+  (hν : 0 < ν) (q : EuclideanSpace ℝ (Fin 2)),
+  Inner.inner ℝ (SquareIce.FiniteCell.pair 0 q)
+      ((SquareIce.CelisoDuality.cellCoarse U h ν hν) (SquareIce.FiniteCell.pair 0 q)) ≤
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.cellCoarse_zeroTrial_qq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellCoarse_quadratic_nonneg : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2), 0 ≤ Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U h ν hν) P)
+'SquareIce.CelisoDuality.cellCoarse_quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellDual_le_cellCoarse : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U h ν hν) P) ≤
+    Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U h ν hν) P)
+'SquareIce.CelisoDuality.cellDual_le_cellCoarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellDual_quadratic_nonneg : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2), 0 ≤ Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U h ν hν) P)
+'SquareIce.CelisoDuality.cellDual_quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.cellDual_young : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+    Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U h ν hν) P) +
+      Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U h ν hν) Q)
+'SquareIce.CelisoDuality.cellDual_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.phaseBandCoarse_quadratic_nonneg : ∀ {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ Inner.inner ℝ P ((SquareIce.CelisoReflection.PhaseResponse.phaseBandCoarse B σ U ν hν θ x ω) P)
+'SquareIce.CelisoDuality.phaseBandCoarse_quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.phaseBandCoarse_zeroTrial_qq_le : ∀ {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment) (q : EuclideanSpace ℝ (Fin 2)),
+  Inner.inner ℝ (SquareIce.FiniteCell.pair 0 q)
+      ((SquareIce.CelisoReflection.PhaseResponse.phaseBandCoarse B σ U ν hν θ x ω) (SquareIce.FiniteCell.pair 0 q)) ≤
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.phaseBandCoarse_zeroTrial_qq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.integral_cellDual_le_cellCoarse : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} (U : SquareIce.CellGrid.Rect) (h : α → U.Face → ℝ) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable (fun a => Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P)) μ →
+    ∫ (a : α), Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U (h a) ν hν) P) ∂μ ≤
+      ∫ (a : α), Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P) ∂μ
+'SquareIce.CelisoDuality.integral_cellDual_le_cellCoarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.integral_cellDual_young : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} [MeasureTheory.IsProbabilityMeasure μ] (U : SquareIce.CellGrid.Rect)
+  (h : α → U.Face → ℝ) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable (fun a => Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U (h a) ν hν) P)) μ →
+    MeasureTheory.Integrable (fun a => Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q)) μ →
+      2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+        ∫ (a : α), Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U (h a) ν hν) P) ∂μ +
+          ∫ (a : α), Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q) ∂μ
+'SquareIce.CelisoDuality.integral_cellDual_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.integral_cellYoung_eliminate_dual : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} [MeasureTheory.IsProbabilityMeasure μ] (U : SquareIce.CellGrid.Rect)
+  (h : α → U.Face → ℝ) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable (fun a => Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P)) μ →
+    MeasureTheory.Integrable (fun a => Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q)) μ →
+      MeasureTheory.Integrable (fun a => Inner.inner ℝ P ((SquareIce.CelisoDuality.cellDual U (h a) ν hν) P)) μ →
+        2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+          ∫ (a : α), Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P) ∂μ +
+            ∫ (a : α), Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q) ∂μ
+'SquareIce.CelisoDuality.integral_cellYoung_eliminate_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.phaseCentreResponse_quadratic_nonneg : ∀ {ι : Type u_1}
+  (μ : MeasureTheory.Measure SquareIce.Environment) (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2), 0 ≤ SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν P P
+'SquareIce.CelisoDuality.phaseCentreResponse_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.orbitMean_quadratic_nonneg : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.CelisoTranspose.SquareOrbit.orbitMean μ B σ hN ν hν P P
+'SquareIce.CelisoDuality.orbitMean_quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.phaseCentreResponse_zeroTrial_qq_le : ∀ {ι : Type u_1}
+  (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (q : EuclideanSpace ℝ (Fin 2)),
+  SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν (SquareIce.FiniteCell.pair 0 q)
+      (SquareIce.FiniteCell.pair 0 q) ≤
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.phaseCentreResponse_zeroTrial_qq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitMean_zeroTrial_qq_le : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (q : EuclideanSpace ℝ (Fin 2)),
+  SquareIce.CelisoTranspose.SquareOrbit.orbitMean μ B σ hN ν hν (SquareIce.FiniteCell.pair 0 q)
+      (SquareIce.FiniteCell.pair 0 q) ≤
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.orbitMean_zeroTrial_qq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.one_le_mul_of_nonneg_of_young_family : ∀ {a b : ℝ},
+  0 ≤ a → 0 ≤ b → (∀ (t : ℝ), 2 * t ≤ a + t ^ 2 * b) → 1 ≤ a * b
+'SquareIce.CelisoDuality.one_le_mul_of_nonneg_of_young_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CelisoDuality.cellCoarse_young : ∀ (U : SquareIce.CellGrid.Rect) (h : U.Face → ℝ) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+    Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U h ν hν) P) +
+      Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U h ν hν) Q)
+'SquareIce.CelisoDuality.cellCoarse_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.integral_cellCoarse_young : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} [MeasureTheory.IsProbabilityMeasure μ] (U : SquareIce.CellGrid.Rect)
+  (h : α → U.Face → ℝ) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable (fun a => Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P)) μ →
+    MeasureTheory.Integrable (fun a => Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q)) μ →
+      2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+        ∫ (a : α), Inner.inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) P) ∂μ +
+          ∫ (a : α), Inner.inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U (h a) ν hν) Q) ∂μ
+'SquareIce.CelisoDuality.integral_cellCoarse_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.PhaseYoungIntegrable : {ι : Type u_1} →
+  MeasureTheory.Measure SquareIce.Environment →
+    SquareIce.ComponentBandBridge.ActualBandData ι →
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+        {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → SquareIce.FiniteCell.Datum2 → Prop
+'SquareIce.CelisoDuality.PhaseYoungIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.phaseCentreResponse_young : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoDuality.PhaseYoungIntegrable μ B σ hN ν hν P Q →
+    2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+      SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν P P +
+        SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν Q Q
+'SquareIce.CelisoDuality.phaseCentreResponse_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.OrbitYoungIntegrable : {ι : Type u_1} →
+  MeasureTheory.Measure SquareIce.Environment →
+    SquareIce.ComponentBandBridge.ActualBandData ι →
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+        {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → SquareIce.FiniteCell.Datum2 → Prop
+'SquareIce.CelisoDuality.OrbitYoungIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitMean_young : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q →
+    2 * Inner.inner ℝ P ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))) Q) ≤
+      SquareIce.CelisoTranspose.SquareOrbit.orbitMean μ B σ hN ν hν P P +
+        SquareIce.CelisoTranspose.SquareOrbit.orbitMean μ B σ hN ν hν Q Q
+'SquareIce.CelisoDuality.orbitMean_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.inner_native_e0_e0 : Inner.inner ℝ SquareIce.CelisoTranspose.SquareOrbit.e0
+    SquareIce.CelisoTranspose.SquareOrbit.e0 =
+  1
+'SquareIce.CelisoDuality.inner_native_e0_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.norm_native_e0 : ‖SquareIce.CelisoTranspose.SquareOrbit.e0‖ = 1
+'SquareIce.CelisoDuality.norm_native_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.inner_purePotential_exchange_pureFlux : Inner.inner ℝ
+    (SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 0)
+    ((SquareIce.FiniteCell.exchange (EuclideanSpace ℝ (Fin 2)))
+      (SquareIce.FiniteCell.pair 0 SquareIce.CelisoTranspose.SquareOrbit.e0)) =
+  1
+'SquareIce.CelisoDuality.inner_purePotential_exchange_pureFlux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.one_le_orbitMean_pp00_mul_qq00 : ∀ {ι : Type u_1}
+  (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  (∀ (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q) →
+    1 ≤
+      SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix B σ hN ν hν 0 0 *
+        SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix B σ hN ν hν 0 0
+'SquareIce.CelisoDuality.one_le_orbitMean_pp00_mul_qq00' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitCelisoDefect : {ι : Type u_1} →
+  SquareIce.ComponentBandBridge.ActualBandData ι →
+    {μ : MeasureTheory.Measure SquareIce.Environment} →
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase → {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → ℝ
+'SquareIce.CelisoDuality.orbitCelisoDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitCelisoDefect_nonneg : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  (∀ (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q) →
+    0 ≤ SquareIce.CelisoDuality.orbitCelisoDefect B σ hN ν hν
+'SquareIce.CelisoDuality.orbitCelisoDefect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitSbar : {ι : Type u_1} →
+  SquareIce.ComponentBandBridge.ActualBandData ι →
+    {μ : MeasureTheory.Measure SquareIce.Environment} →
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase → {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → ℝ
+'SquareIce.CelisoDuality.orbitSbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.qqOrbitMatrix_pos : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  (∀ (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q) →
+    0 < SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix B σ hN ν hν 0 0
+'SquareIce.CelisoDuality.qqOrbitMatrix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.nu_le_orbitSbar : ∀ {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  (∀ (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q) →
+    ν ≤ SquareIce.CelisoDuality.orbitSbar B σ hN ν hν
+'SquareIce.CelisoDuality.nu_le_orbitSbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.orbitCeliso_diagonal_normalization : ∀ {ι : Type u_1}
+  (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment μ μ →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment μ μ →
+      (∀ (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q) →
+        0 ≤ SquareIce.CelisoDuality.orbitCelisoDefect B σ hN ν hν ∧
+          ν ≤ SquareIce.CelisoDuality.orbitSbar B σ hN ν hν ∧
+            SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix B σ hN ν hν =
+                (SquareIce.CelisoDuality.orbitSbar B σ hN ν hν *
+                    (1 + SquareIce.CelisoDuality.orbitCelisoDefect B σ hN ν hν / 2)) •
+                  1 ∧
+              SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix B σ hN ν hν =
+                (SquareIce.CelisoDuality.orbitSbar B σ hN ν hν)⁻¹ • 1
+'SquareIce.CelisoDuality.orbitCeliso_diagonal_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.Client.emptyBand_value_zero : ∀ (B : SquareIce.ComponentBandBridge.ActualBandData Empty)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment), B.value x ω = 0
+'SquareIce.CelisoDuality.Client.emptyBand_value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.Client.emptyBand_phaseCellFaceData_zero : ∀
+  (B : SquareIce.ComponentBandBridge.ActualBandData Empty) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  SquareIce.CelisoReflection.PhaseResponse.phaseCellFaceData B σ U θ x ω = fun x => 0
+'SquareIce.CelisoDuality.Client.emptyBand_phaseCellFaceData_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CelisoDuality.Client.emptyBand_phaseBandCoarse_apply : ∀
+  (B : SquareIce.ComponentBandBridge.ActualBandData Empty) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment) (Q : SquareIce.FiniteCell.Datum2),
+  (SquareIce.CelisoReflection.PhaseResponse.phaseBandCoarse B σ U ν hν θ x ω) Q =
+    SquareIce.FiniteCell.pair (ν • WithLp.fst Q) (ν⁻¹ • WithLp.snd Q)
+'SquareIce.CelisoDuality.Client.emptyBand_phaseBandCoarse_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CelisoDuality.Client.emptyBand_phaseBandCoarse_quadratic : ∀
+  (B : SquareIce.ComponentBandBridge.ActualBandData Empty) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment) (Q : SquareIce.FiniteCell.Datum2),
+  Inner.inner ℝ Q ((SquareIce.CelisoReflection.PhaseResponse.phaseBandCoarse B σ U ν hν θ x ω) Q) =
+    ν * ‖WithLp.fst Q‖ ^ 2 + ν⁻¹ * ‖WithLp.snd Q‖ ^ 2
+'SquareIce.CelisoDuality.Client.emptyBand_phaseBandCoarse_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.Client.empty_phaseYoungIntegrable : ∀ {μ : MeasureTheory.Measure SquareIce.Environment}
+  [MeasureTheory.IsFiniteMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData Empty)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.PhaseYoungIntegrable μ B σ hN ν hν P Q
+'SquareIce.CelisoDuality.Client.empty_phaseYoungIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CelisoDuality.Client.empty_orbitYoungIntegrable : ∀ {μ : MeasureTheory.Measure SquareIce.Environment}
+  [MeasureTheory.IsFiniteMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData Empty)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2), SquareIce.CelisoDuality.OrbitYoungIntegrable μ B σ hN ν hν P Q
+'SquareIce.CelisoDuality.Client.empty_orbitYoungIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.Client.empty_phaseCentre_pp : ∀ (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData Empty)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (p : EuclideanSpace ℝ (Fin 2)),
+  SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν (SquareIce.FiniteCell.pair p 0)
+      (SquareIce.FiniteCell.pair p 0) =
+    ν * ‖p‖ ^ 2
+'SquareIce.CelisoDuality.Client.empty_phaseCentre_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.Client.empty_phaseCentre_qq : ∀ (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.ActualBandData Empty)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (q : EuclideanSpace ℝ (Fin 2)),
+  SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse μ B σ hN ν hν (SquareIce.FiniteCell.pair 0 q)
+      (SquareIce.FiniteCell.pair 0 q) =
+    ν⁻¹ * ‖q‖ ^ 2
+'SquareIce.CelisoDuality.Client.empty_phaseCentre_qq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CelisoDuality.Client.empty_actualBand_unit_product_and_zero_defect : ∀
+  (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.ActualBandData Empty) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix B σ hN ν hν 0 0 = ν ∧
+    SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix B σ hN ν hν 0 0 = ν⁻¹ ∧
+      SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix B σ hN ν hν 0 0 *
+            SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix B σ hN ν hν 0 0 =
+          1 ∧
+        SquareIce.CelisoDuality.orbitCelisoDefect B σ hN ν hν = 0
+'SquareIce.CelisoDuality.Client.empty_actualBand_unit_product_and_zero_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,251 @@
+SquareIce.CelisoDuality.AEFourfoldChangingCell.cellCoarse_abs_inner_le_half : ∀ (U : SquareIce.CellGrid.Rect)
+  (h : U.Face → ℝ) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2),
+  |inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U h ν hν) Q)| ≤
+    (inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U h ν hν) P) +
+        inner ℝ Q ((SquareIce.CelisoDuality.cellCoarse U h ν hν) Q)) /
+      2
+@SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_abs_le_half_quadratics : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsFiniteMeasure μ]
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  |SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P Q| ≤
+    (SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P +
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν Q Q) /
+      2
+@SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_quadratic_le_sixteen : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {μ η : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure η],
+  16⁻¹ • μ ≤ η →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+      (P : SquareIce.FiniteCell.Datum2),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P ≤
+        16 *
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse η
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P
+SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_orbit_quadratic_nonneg : ∀
+  (μ : MeasureTheory.Measure SquareIce.Environment) (H : SquareIce.CelisoReflection.AEObservableResponse.FaceObservable)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ H hN ν hν P P ∧
+    0 ≤
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+          (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable H) hN ν hν P P ∧
+      0 ≤
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+            (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable H) hN ν hν P P ∧
+        0 ≤
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+            (SquareIce.CelisoTranspose.DihedralObservable.transposeObservable
+              (SquareIce.CelisoReflection.AEObservableResponse.reflectObservable H))
+            hN ν hν P P
+SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_le_four_orbitMean : ∀
+  (μ : MeasureTheory.Measure SquareIce.Environment) (H : SquareIce.CelisoReflection.AEObservableResponse.FaceObservable)
+  {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ H hN ν hν P P ≤
+    4 * SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean μ H hN ν hν P P
+@SquareIce.CelisoDuality.AEFourfoldChangingCell.legacy_covariance_le_thirtytwo_orbitMean : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {μ η : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure η],
+  16⁻¹ • μ ≤ η →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+      (P Q : SquareIce.FiniteCell.Datum2),
+      |SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P Q| ≤
+        32 *
+          (SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean η
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P +
+            SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean η
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν Q Q)
+@SquareIce.CelisoDuality.AEFourfoldChangingCell.legacy_quadratic_le_sixtyfour_orbitMean : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {μ η : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure η],
+  16⁻¹ • μ ≤ η →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+      (P : SquareIce.FiniteCell.Datum2),
+      SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P ≤
+        64 *
+          SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean η
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P P
+SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_original_scaled_le_symmetric : 16⁻¹ •
+    SquareIce.FiniteOrbitExample.model.π ≤
+  SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_legacy_covariance_le_orbitMean : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P Q : SquareIce.FiniteCell.Datum2),
+  |SquareIce.CelisoReflection.AEObservableResponse.centreResponse SquareIce.FiniteOrbitExample.model.π
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN ν
+        hν P Q| ≤
+    32 *
+      (SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+          SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN
+          ν hν P P +
+        SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+          SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN
+          ν hν Q Q)
+SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_legacy_quadratic_le_orbitMean : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  SquareIce.CelisoReflection.AEObservableResponse.centreResponse SquareIce.FiniteOrbitExample.model.π
+      (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN ν
+      hν P P ≤
+    64 *
+      SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+        SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+        (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN ν
+        hν P P
+SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_changingCell_covariance_and_celiso : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  3 / 64 ≤
+      ∫ (ω : SquareIce.Environment),
+        SquareIce.FiniteOrbitExample.actualBand.value SquareIce.FiniteOrbitExample.seed ω ^
+          2 ∂SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw ∧
+    SquareIce.CelisoTranspose.DihedralObservable.ppObservableOrbitMatrix
+          SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ) hN
+          ν hν =
+        SquareIce.CelisoTranspose.DihedralObservable.ppObservableOrbitMatrix
+            SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ)
+            hN ν hν 0 0 •
+          1 ∧
+      SquareIce.CelisoTranspose.DihedralObservable.qqObservableOrbitMatrix
+            SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand σ)
+            hN ν hν =
+          SquareIce.CelisoTranspose.DihedralObservable.qqObservableOrbitMatrix
+              SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand
+                σ)
+              hN ν hν 0 0 •
+            1 ∧
+        SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+              SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand
+                σ)
+              hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+              (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0) =
+            0 ∧
+          SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable SquareIce.FiniteOrbitExample.actualBand
+                  σ)
+                hN ν hν (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0)
+                (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0) =
+              0 ∧
+            1 ≤
+                SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                    SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                    (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                      SquareIce.FiniteOrbitExample.actualBand σ)
+                    hN ν hν (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0)
+                    (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0) *
+                  SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                    SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                    (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                      SquareIce.FiniteOrbitExample.actualBand σ)
+                    hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                    (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0) ∧
+              0 <
+                  SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                    SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                    (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                      SquareIce.FiniteOrbitExample.actualBand σ)
+                    hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                    (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0) ∧
+                SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                      SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                      (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                        SquareIce.FiniteOrbitExample.actualBand σ)
+                      hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                      (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0) ≤
+                    ν⁻¹ ∧
+                  ν ≤
+                      (SquareIce.CelisoTranspose.DihedralObservable.observableOrbitMean
+                          SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                            SquareIce.FiniteOrbitExample.actualBand σ)
+                          hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                          (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0))⁻¹ ∧
+                    SquareIce.CelisoReflection.AEObservableResponse.centreResponse SquareIce.FiniteOrbitExample.model.π
+                          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                            SquareIce.FiniteOrbitExample.actualBand σ)
+                          hN ν hν (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0)
+                          (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0) ≤
+                        64 *
+                          SquareIce.CelisoTranspose.DihedralObservable.ppObservableOrbitMatrix
+                            SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                              SquareIce.FiniteOrbitExample.actualBand σ)
+                            hN ν hν 0 0 ∧
+                      SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+                            SquareIce.FiniteOrbitExample.model.π
+                            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                              SquareIce.FiniteOrbitExample.actualBand σ)
+                            hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                            (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0) ≤
+                          64 *
+                            SquareIce.CelisoTranspose.DihedralObservable.qqObservableOrbitMatrix
+                              SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                                SquareIce.FiniteOrbitExample.actualBand σ)
+                              hN ν hν 0 0 ∧
+                        |SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+                              SquareIce.FiniteOrbitExample.model.π
+                              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                                SquareIce.FiniteOrbitExample.actualBand σ)
+                              hN ν hν (SquareIce.FiniteCell.pair 0 SquareIce.CelisoReflection.AEObservableResponse.e0)
+                              (SquareIce.FiniteCell.pair SquareIce.CelisoReflection.AEObservableResponse.e0 0)| ≤
+                          32 *
+                            (SquareIce.CelisoTranspose.DihedralObservable.ppObservableOrbitMatrix
+                                SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                                  SquareIce.FiniteOrbitExample.actualBand σ)
+                                hN ν hν 0 0 +
+                              SquareIce.CelisoTranspose.DihedralObservable.qqObservableOrbitMatrix
+                                SquareIce.CelisoDuality.AEFourfoldMeanCell.finiteOrbitSymmetricLaw
+                                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable
+                                  SquareIce.FiniteOrbitExample.actualBand σ)
+                                hN ν hν 0 0)
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.cellCoarse_abs_inner_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_abs_le_half_quadratics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_quadratic_le_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_orbit_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.centreResponse_le_four_orbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.legacy_covariance_le_thirtytwo_orbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.legacy_quadratic_le_sixtyfour_orbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_original_scaled_le_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_legacy_covariance_le_orbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_legacy_quadratic_le_orbitMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AEFourfoldChangingCell.Client.finiteOrbit_changingCell_covariance_and_celiso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

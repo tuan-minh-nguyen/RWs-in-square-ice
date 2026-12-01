@@ -1,0 +1,486 @@
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+      (U : SquareIce.CellGrid.Rect) →
+        SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+          SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → U.Face → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ →
+      (U : SquareIce.CellGrid.Rect) →
+        SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+          SquareIce.InfiniteVolume.Lattice → U.Face → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData_succ_apply : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (f : U.Face),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite (N + 1) U
+      a x f =
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite N U a x
+        f +
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (N + 1)) a.1.2 U a.2 x a.1.1 f
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData_succ : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite (N + 1) U
+      a x =
+    fun f =>
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite N U a x
+        f +
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (N + 1)) a.1.2 U a.2 x a.1.1 f
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.streamOperator_cumulativeNormalizedPhaseCellFaceData_succ : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  U.streamOperator
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite
+        (N + 1) U a x) =
+    U.streamOperator
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite N
+          U a x) +
+      U.streamOperator
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (N + 1)) a.1.2 U a.2 x a.1.1)
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        ℝ → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] E) → SquareIce.FiniteCell.PairSpace E → SquareIce.FiniteCell.PairSpace E
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellOperator_add_sub_eq_bandMinimizerSource : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] (ν : ℝ)
+  (K₀ Kb : E →ₗ[ℝ] E) (X₀ : SquareIce.FiniteCell.PairSpace E),
+  (SquareIce.FiniteCell.cellOperator ν (K₀ + Kb)) X₀ - (SquareIce.FiniteCell.cellOperator ν K₀) X₀ =
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource ν K₀ Kb X₀
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.primalMinimizer_sub_euler_add_operator : ∀ {E : Type u_1}
+  {D₂ : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup D₂] [inst_4 : InnerProductSpace ℝ D₂] [FiniteDimensional ℝ D₂] (ν : ℝ) (hν : 0 < ν)
+  (K₀ Kb : E →ₗ[ℝ] E) (c : D₂ →ₗ[ℝ] E) (V S : Submodule ℝ E) (Q : SquareIce.FiniteCell.PairSpace D₂),
+  ∀ v ∈ SquareIce.FiniteCell.pairSubspace V S,
+    inner ℝ v
+        ((SquareIce.FiniteCell.cellOperator ν (K₀ + Kb))
+            (SquareIce.FiniteCell.primalMinimizer ν hν (K₀ + Kb) c V S Q -
+              SquareIce.FiniteCell.primalMinimizer ν hν K₀ c V S Q) +
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource ν K₀ Kb
+            (SquareIce.FiniteCell.primalMinimizer ν hν K₀ c V S Q)) =
+      0
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.localPrimalMinimizer_sub_euler_add_cellData : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (g₀ gb : U.Face → ℝ) (Q : SquareIce.FiniteCell.Datum2),
+  ∀ v ∈ SquareIce.FiniteCell.pairSubspace U.potZero U.solZero,
+    inner ℝ v
+        ((SquareIce.FiniteCell.cellOperator ν (U.streamOperator g₀ + U.streamOperator gb))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν (fun f => g₀ f + gb f) Q -
+              SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν g₀ Q) +
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource ν (U.streamOperator g₀)
+            (U.streamOperator gb) (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν g₀ Q)) =
+      0
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeSuccessor_minimizer_euler : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (Q : SquareIce.FiniteCell.Datum2),
+  ∀ v ∈ SquareIce.FiniteCell.pairSubspace U.potZero U.solZero,
+    have g₀ :=
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite N U a
+        x;
+    have gb :=
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (N + 1)) a.1.2 U a.2 x a.1.1;
+    have K₀ := U.streamOperator g₀;
+    have Kb := U.streamOperator gb;
+    inner ℝ v
+        ((SquareIce.FiniteCell.cellOperator ν (K₀ + Kb))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν
+                (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D
+                  hfinite (N + 1) U a x)
+                Q -
+              SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν g₀ Q) +
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource ν K₀ Kb
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer U ν hν g₀ Q)) =
+      0
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.dirichletGradient_localPotential_sub : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (g₀ g₁ : U.Face → ℝ) (Q : SquareIce.FiniteCell.Datum2),
+  U.dirichletGradient
+      (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν g₁ Q -
+        SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν g₀ Q) =
+    SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U ν hν g₁ Q -
+      SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U ν hν g₀ Q
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.vertexInner_dirichlet_sub : ∀ (U : SquareIce.CellGrid.Rect)
+  (u₀ u₁ : ↥U.dirichlet),
+  U.vertexInner ↑(u₁ - u₀) ↑(u₁ - u₀) = U.vertexInner ↑u₁ ↑u₁ - 2 * U.vertexInner ↑u₁ ↑u₀ + U.vertexInner ↑u₀ ↑u₀
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.norm_dirichletGradient_sub_sq : ∀
+  (U : SquareIce.CellGrid.Rect) (u₀ u₁ : ↥U.dirichlet),
+  ‖U.dirichletGradient (u₁ - u₀)‖ ^ 2 =
+    ‖U.dirichletGradient u₁‖ ^ 2 - 2 * inner ℝ (U.dirichletGradient u₁) (U.dirichletGradient u₀) +
+      ‖U.dirichletGradient u₀‖ ^ 2
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.dirichlet_sub_poincare : ∀ (U : SquareIce.CellGrid.Rect)
+  (u₀ u₁ : ↥U.dirichlet),
+  U.vertexInner ↑(u₁ - u₀) ↑(u₁ - u₀) ≤
+    ↑U.m ^ 2 *
+      (‖U.dirichletGradient u₁‖ ^ 2 - 2 * inner ℝ (U.dirichletGradient u₁) (U.dirichletGradient u₀) +
+        ‖U.dirichletGradient u₀‖ ^ 2)
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeSuccessor_dirichlet_sub_poincare_square : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (Ncell N : ℕ) (hNcell : 0 < Ncell)
+  (a :
+    SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+      SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+        (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell))
+  (x : SquareIce.InfiniteVolume.Lattice) (ν : ℝ) (hν : 0 < ν) (Q : SquareIce.FiniteCell.Datum2),
+  let U := SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell;
+  have u₀ :=
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite N U
+        a x)
+      Q;
+  have u₁ :=
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData D hfinite
+        (N + 1) U a x)
+      Q;
+  U.vertexInner ↑(u₁ - u₀) ↑(u₁ - u₀) ≤
+    ↑Ncell ^ 2 *
+      (‖U.dirichletGradient u₁‖ ^ 2 - 2 * inner ℝ (U.dirichletGradient u₁) (U.dirichletGradient u₀) +
+        ‖U.dirichletGradient u₀‖ ^ 2)
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral : {α : Type u_1} →
+  [inst : MeasurableSpace α] →
+    (U : SquareIce.CellGrid.Rect) →
+      (α → U.Face → ℝ) → MeasureTheory.Measure α → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ → ℝ
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral_eq_cellMassivePrimalMoment : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α) (ν : ℝ)
+  (hν : 0 < ν) (Q : SquareIce.FiniteCell.Datum2) (lambda : ℝ),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U A.toFun μ ν hν Q lambda =
+    SquareIce.CelisoDuality.AEChangingCellResidual.cellMassivePrimalMoment U A μ ν hν Q lambda
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalDifferenceIntegral : {α : Type u_1} →
+  [inst : MeasurableSpace α] →
+    (U : SquareIce.CellGrid.Rect) →
+      (α → U.Face → ℝ) →
+        (α → U.Face → ℝ) → MeasureTheory.Measure α → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ → ℝ
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalDifferenceIntegral_eq : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect) (g₀ g₁ : α → U.Face → ℝ) (μ : MeasureTheory.Measure α)
+  (ν : ℝ) (hν : 0 < ν) (Q : SquareIce.FiniteCell.Datum2) (lambda : ℝ),
+  MeasureTheory.Integrable
+      (fun b =>
+        U.vertexInner ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q)
+          ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q))
+      μ →
+    MeasureTheory.Integrable
+        (fun b =>
+          U.vertexInner ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q)
+            ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q))
+        μ →
+      MeasureTheory.Integrable
+          (fun b =>
+            U.vertexInner ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q)
+              ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q))
+          μ →
+        MeasureTheory.Integrable
+            (fun b =>
+              ‖U.dirichletGradient (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q)‖ ^ 2)
+            μ →
+          MeasureTheory.Integrable
+              (fun b =>
+                ‖U.dirichletGradient (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q)‖ ^ 2)
+              μ →
+            MeasureTheory.Integrable
+                (fun b =>
+                  inner ℝ
+                    (U.dirichletGradient (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q))
+                    (U.dirichletGradient (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q)))
+                μ →
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalDifferenceIntegral U g₀ g₁ μ
+                  ν hν Q lambda =
+                SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₁ μ ν hν Q
+                        lambda +
+                      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₀ μ ν hν
+                        Q lambda -
+                    4 * lambda *
+                      ∫ (b : α),
+                        U.vertexInner ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q)
+                          ↑(SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q) ∂μ -
+                  2 * ν *
+                    ∫ (b : α),
+                      inner ℝ
+                        (U.dirichletGradient
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₁ b) Q))
+                        (U.dirichletGradient
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U ν hν (g₀ b) Q)) ∂μ
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.abs_cellMassivePrimalIntegral_increment_le_of_matched : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect) (g₀ g₁ : α → U.Face → ℝ)
+  (μ : MeasureTheory.Measure α) (ν : ℝ) (hν : 0 < ν) (Q₀ Q₁ : SquareIce.FiniteCell.Datum2) (lambda : ℝ)
+  {a₀ a₁ e₀ e₁ : ℝ},
+  |SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₀ μ ν hν Q₀ lambda - a₀| ≤
+      e₀ →
+    |SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₁ μ ν hν Q₁ lambda -
+            a₁| ≤
+        e₁ →
+      |SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₁ μ ν hν Q₁ lambda -
+              SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U g₀ μ ν hν Q₀
+                lambda -
+            (a₁ - a₀)| ≤
+        e₀ + e₁
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.abs_cellMassivePrimalIntegral_increment_le_of_two_celiso : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (U : SquareIce.CellGrid.Rect)
+  (A₀ A₁ : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap α (U.Face → ℝ)) (μ : MeasureTheory.Measure α)
+  [MeasureTheory.IsProbabilityMeasure μ] (ν : ℝ) (hν : 0 < ν) {s₀ d₀ s₁ d₁ : ℝ},
+  ν ≤ s₀ →
+    0 ≤ d₀ →
+      d₀ ≤ 1 →
+        ν ≤ s₁ →
+          0 ≤ d₁ →
+            d₁ ≤ 1 →
+              ∀ (p : EuclideanSpace ℝ (Fin 2)),
+                ‖p‖ ^ 2 = 1 →
+                  ∀ {lambda : ℝ},
+                    0 < lambda →
+                      ∫ (b : α),
+                            inner ℝ (SquareIce.FiniteCell.pair p (s₀ • p))
+                              ((SquareIce.CelisoDuality.cellCoarse U (A₀.toFun b) ν hν)
+                                (SquareIce.FiniteCell.pair p (s₀ • p))) ∂μ =
+                          2 * s₀ + s₀ * d₀ / 2 →
+                        ∫ (b : α),
+                              inner ℝ (SquareIce.FiniteCell.pair p (s₁ • p))
+                                ((SquareIce.CelisoDuality.cellCoarse U (A₁.toFun b) ν hν)
+                                  (SquareIce.FiniteCell.pair p (s₁ • p))) ∂μ =
+                            2 * s₁ + s₁ * d₁ / 2 →
+                          |SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral U
+                                    A₁.toFun μ ν hν (SquareIce.FiniteCell.pair p (s₁ • p)) lambda -
+                                  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral
+                                    U A₀.toFun μ ν hν (SquareIce.FiniteCell.pair p (s₀ • p)) lambda -
+                                (s₁ - ν - (s₀ - ν))| ≤
+                            2 * lambda * ↑U.m ^ 2 *
+                                  SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U A₀ μ ν hν
+                                    (SquareIce.FiniteCell.pair p (s₀ • p)) +
+                                s₀ * √d₀ +
+                              (2 * lambda * ↑U.m ^ 2 *
+                                  SquareIce.CelisoDuality.AEChangingCellResidual.cellGradientMoment U A₁ μ ν hν
+                                    (SquareIce.FiniteCell.pair p (s₁ • p)) +
+                                s₁ * √d₁)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData_succ_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.streamOperator_cumulativeNormalizedPhaseCellFaceData_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.bandMinimizerSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellOperator_add_sub_eq_bandMinimizerSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.primalMinimizer_sub_euler_add_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.localPrimalMinimizer_sub_euler_add_cellData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeSuccessor_minimizer_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.dirichletGradient_localPotential_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.vertexInner_dirichlet_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.norm_dirichletGradient_sub_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.dirichlet_sub_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeSuccessor_dirichlet_sub_poincare_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalIntegral_eq_cellMassivePrimalMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalDifferenceIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cellMassivePrimalDifferenceIntegral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.abs_cellMassivePrimalIntegral_increment_le_of_matched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.abs_cellMassivePrimalIntegral_increment_le_of_two_celiso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample : SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_successor_cellData : ∀
+  {orbitOddFiniteField :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.FiniteOrbitExample.model.π,
+        SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω}
+  (f : SquareIce.FiniteCell.CelisoCorner.cell22.Face),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData
+      SquareIce.FiniteOrbitExample.model orbitOddFiniteField 1 SquareIce.FiniteCell.CelisoCorner.cell22
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample 0 f =
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData
+        SquareIce.FiniteOrbitExample.model orbitOddFiniteField 0 SquareIce.FiniteCell.CelisoCorner.cell22
+        SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample 0 f +
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model
+          orbitOddFiniteField 1)
+        0 SquareIce.FiniteCell.CelisoCorner.cell22 0 0
+        (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) f
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_nextBand_cellData_eq_zero : ∀
+  {orbitOddFiniteField :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.FiniteOrbitExample.model.π,
+        SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω}
+  (f : SquareIce.FiniteCell.CelisoCorner.cell22.Face),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.normalizedPhaseCellFaceData
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand SquareIce.FiniteOrbitExample.model orbitOddFiniteField
+        1)
+      0 SquareIce.FiniteCell.CelisoCorner.cell22 0 0
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) f =
+    0
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_successor_cellData_eq_old : ∀
+  {orbitOddFiniteField :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.FiniteOrbitExample.model.π,
+        SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω}
+  (f : SquareIce.FiniteCell.CelisoCorner.cell22.Face),
+  SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData
+      SquareIce.FiniteOrbitExample.model orbitOddFiniteField 1 SquareIce.FiniteCell.CelisoCorner.cell22
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample 0 f =
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.cumulativeNormalizedPhaseCellFaceData
+      SquareIce.FiniteOrbitExample.model orbitOddFiniteField 0 SquareIce.FiniteCell.CelisoCorner.cell22
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample 0 f
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum : SquareIce.FiniteCell.Datum2
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_old_minimizer : SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer
+    SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ (fun x => 0)
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum =
+  (SquareIce.FiniteCell.constantMap (SquareIce.FiniteCell.Grid.datumConstant SquareIce.FiniteCell.CelisoCorner.cell22))
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_new_minimizer : SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer
+    SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ SquareIce.FiniteCell.CelisoCorner.cornerHeight
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum =
+  SquareIce.FiniteCell.pair SquareIce.FiniteCell.CelisoCorner.p0F SquareIce.FiniteCell.CelisoCorner.p0J
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_old_localGradient : SquareIce.InfiniteVolume.StationaryCellTrial.localGradient
+    SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ (fun x => 0)
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum =
+  (SquareIce.FiniteCell.Grid.datumConstant SquareIce.FiniteCell.CelisoCorner.cell22)
+    (WithLp.fst SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_new_localGradient : SquareIce.InfiniteVolume.StationaryCellTrial.localGradient
+    SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ SquareIce.FiniteCell.CelisoCorner.cornerHeight
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum =
+  SquareIce.FiniteCell.CelisoCorner.p0F
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_localGradient_ne : SquareIce.InfiniteVolume.StationaryCellTrial.localGradient
+    SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ SquareIce.FiniteCell.CelisoCorner.cornerHeight
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum ≠
+  SquareIce.InfiniteVolume.StationaryCellTrial.localGradient SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ (fun x => 0)
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_dirichletGradient_difference_ne_zero : SquareIce.FiniteCell.CelisoCorner.cell22.dirichletGradient
+    (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+        SquareIce.FiniteCell.CelisoCorner.cornerHeight
+        SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum -
+      SquareIce.InfiniteVolume.StationaryCellTrial.localPotential SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+        (fun x => 0) SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum) ≠
+  0
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_minimizer_difference_ne_zero : SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer
+      SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯ SquareIce.FiniteCell.CelisoCorner.cornerHeight
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum -
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+      (fun x => 0) SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum ≠
+  0
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerEulerSystemStatement : Prop
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_euler_system : SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerEulerSystemStatement
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_nonzero_successor_euler_client : SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerEulerSystemStatement ∧
+  SquareIce.FiniteCell.CelisoCorner.cell22.dirichletGradient
+        (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+            SquareIce.FiniteCell.CelisoCorner.cornerHeight
+            SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum -
+          SquareIce.InfiniteVolume.StationaryCellTrial.localPotential SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+            (fun x => 0) SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum) ≠
+      0 ∧
+    SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+          SquareIce.FiniteCell.CelisoCorner.cornerHeight
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum -
+        SquareIce.InfiniteVolume.StationaryCellTrial.localPrimalMinimizer SquareIce.FiniteCell.CelisoCorner.cell22 1 ⋯
+          (fun x => 0) SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum ≠
+      0
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbitCellSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_successor_cellData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_nextBand_cellData_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.orbit_successor_cellData_eq_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_old_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_new_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_old_localGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_new_localGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_localGradient_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_dirichletGradient_difference_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_minimizer_difference_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerEulerSystemStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_euler_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.corner_nonzero_successor_euler_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

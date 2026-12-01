@@ -1,0 +1,358 @@
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight : Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass : Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSourceMultiplier : Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSourceMultiplier' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMinimizerWeight : Nat → Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMinimizerWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSourceWeight : Nat → Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSourceWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm : Nat → Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm : Nat → Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_eq_singleton_resolventSum : ∀ (N n : Nat),
+  @Eq.{1} Real (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N n)
+    (@SquareIce.Analysis.SpectralWindow.resolventSum.{0} Nat
+      (@Singleton.singleton.{0, 0} Nat (Finset.{0} Nat) (@Finset.instSingleton.{0} Nat) n)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N)
+      SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight
+      SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_eq_singleton_resolventSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_eq_singleton_resolventSum : ∀ (N n : Nat),
+  @Eq.{1} Real (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N n)
+    (@SquareIce.Analysis.SpectralWindow.resolventSum.{0} Nat
+      (@Singleton.singleton.{0, 0} Nat (Finset.{0} Nat) (@Finset.instSingleton.{0} Nat) n)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N)
+      SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSourceWeight N))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_eq_singleton_resolventSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy : Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy : Nat → Real
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_pos : ∀ (n : Nat),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_nonneg : ∀ (n : Nat),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass_pos : ∀ (N : Nat),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_eq_inv_two_pow : ∀ (n : Nat),
+  @Eq.{1} Real (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+    (@Inv.inv.{0} Real Real.instInv
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_eq_inv_two_pow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_mul_two_pow : ∀ (n : Nat),
+  @Eq.{1} Real
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_mul_two_pow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_div_criticalMass : ∀ (N n : Nat),
+  @Eq.{1} Real
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight_div_criticalMass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_eq_cube : ∀ (N n : Nat),
+  @Eq.{1} Real (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N n)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N)
+          (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_eq_cube' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_nonneg : ∀ (N n : Nat),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N n)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_nonneg : ∀ (N n : Nat),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N n)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_le_geometric : ∀ (N n : Nat),
+  @LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N n)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalWeight n))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_le_geometric' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.summable_criticalDualTerm : ∀ (N : Nat),
+  @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N) (SummationFilter.unconditional.{0} Nat)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.summable_criticalDualTerm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_le_geometric_sq : ∀ (N n : Nat),
+  @LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N n)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Inv.inv.{0} Real Real.instInv (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+        n))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_le_geometric_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.summable_criticalSkewTerm : ∀ (N : Nat),
+  @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N) (SummationFilter.unconditional.{0} Nat)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.summable_criticalSkewTerm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_le_one : ∀ (N n : Nat),
+  @LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N n)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_tail_le : ∀ (N k : Nat),
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        k))
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_tail_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.summable_shifted_geometric_half : @Summable.{0, 0} Real Nat
+  Real.instAddCommMonoid
+  (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+  (fun k =>
+    @HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+  (SummationFilter.unconditional.{0} Nat)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.summable_shifted_geometric_half' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.tsum_shifted_geometric_half : @Eq.{1} Real
+  (@tsum.{0, 0} Real Nat Real.instAddCommMonoid
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (fun k =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (SummationFilter.unconditional.{0} Nat))
+  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.tsum_shifted_geometric_half' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_le : ∀ (N : Nat),
+  @LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast N)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_ge_half : ∀ {N n : Nat},
+  @LE.le.{0} Nat instLENat n N →
+    @LE.le.{0} Real Real.instLE
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm N n)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualTerm_ge_half' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_ge : ∀ (N : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast N)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_ge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_self : ∀ (N : Nat),
+  @Eq.{1} Real (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm N N)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+      (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewTerm_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy_ge : ∀ (N : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+      (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy_ge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_nonneg : ∀ (N : Nat),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy_pos : ∀ (N : Nat),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.log_criticalMass_inv : ∀ (N : Nat),
+  @Eq.{1} Real
+    (Real.log (@Inv.inv.{0} Real Real.instInv (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast N)
+      (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.log_criticalMass_inv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Analysis.DirectSkewSpectralObstruction.three_mul_le_two_pow_of_five_le : ∀ {N : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) N →
+    @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) N)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.three_mul_le_two_pow_of_five_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Analysis.DirectSkewSpectralObstruction.sqrt_le_self_of_one_le : ∀ {x : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) x →
+    @LE.le.{0} Real Real.instLE x.sqrt x
+'SquareIce.Analysis.DirectSkewSpectralObstruction.sqrt_le_self_of_one_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_log_window : ∀ (N : Nat),
+  And
+    (@LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@Inv.inv.{0} Real Real.instInv
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (Real.log
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+        (Real.log (@Inv.inv.{0} Real Real.instInv (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N))))
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N))
+    (@LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@Inv.inv.{0} Real Real.instInv
+            (Real.log
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+          (Real.log (@Inv.inv.{0} Real Real.instInv (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalMass N))))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy_log_window' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.exists_criticalSkewEnergy_gt_threeHalves : ∀ (C : Real),
+  ∃ N,
+    @LT.lt.{0} Real Real.instLT
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+          (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N))
+        (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N).sqrt)
+      (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy N)
+'SquareIce.Analysis.DirectSkewSpectralObstruction.exists_criticalSkewEnergy_gt_threeHalves' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.DirectSkewSpectralObstruction.no_uniform_threeHalves_from_log_window : Not
+  (∃ C,
+    ∀ (N : Nat),
+      @LE.le.{0} Real Real.instLE (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalSkewEnergy N)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+            (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N))
+          (SquareIce.Analysis.DirectSkewSpectralObstruction.criticalDualEnergy N).sqrt))
+'SquareIce.Analysis.DirectSkewSpectralObstruction.no_uniform_threeHalves_from_log_window' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

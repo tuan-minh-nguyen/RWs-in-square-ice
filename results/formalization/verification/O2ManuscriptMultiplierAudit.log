@@ -1,0 +1,616 @@
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength_le_sum : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+  (ω : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+  SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p v ω ≤ ∑ k, ‖↑↑(v.ofLp k) ω‖
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eLpNorm_faceLength_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  MeasureTheory.eLpNorm (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p v) p
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+    ∑ k, MeasureTheory.eLpNorm (↑↑(v.ofLp k)) p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eLpNorm_faceLength_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eLpNorm_faceLength_lt_top : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  MeasureTheory.eLpNorm (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p v) p
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) <
+    ⊤
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eLpNorm_faceLength_lt_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.memLp_faceLength : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  MeasureTheory.MemLp (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p v) p
+    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.memLp_faceLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm D p v ≤ 4 * ‖v‖
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul1OnePhysical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [inst : Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm D (↑p)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D ↑p)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D (↑p) μ) ψ)) ≤
+            4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul1OnePhysical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul1TwoPhysical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [inst : Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm D (↑p)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D ↑p)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D (↑p) μ) ψ)) ≤
+            4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul1TwoPhysical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul3OnePhysical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [inst : Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+          ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+              SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm D (↑p)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D (↑p)
+                    (SquareIce.MassiveHeat.directionVector a))
+                  ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D ↑p)
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D (↑p) μ) ψ))) ≤
+            4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+              SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.nearestNeighbourInputSeminorm D (↑p) ψ
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul3OnePhysical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul3TwoPhysical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [inst : Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+          ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+              SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.physicalFaceLpNorm D (↑p)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D (↑p)
+                    (SquareIce.MassiveHeat.directionVector a))
+                  ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D ↑p)
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D (↑p) μ) ψ))) ≤
+            4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+              SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.nearestNeighbourInputSeminorm D (↑p) ψ
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.eqMul3TwoPhysical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.convolution_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)]
+  {K : SquareIce.InfiniteVolume.Lattice → ℂ},
+  Summable K →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+      (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+        ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D p K)
+                v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+          ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D q K) w)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.convolution_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorOne_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)] {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+      (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+        ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D p μ)
+                v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+          ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D q μ) w)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorOne_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorTwo_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)] {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+      (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+        ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D p μ)
+                v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+          ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D q μ) w)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorTwo_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamFaceOne_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)] {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+      (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+        ∀ (k : Fin 4),
+          ↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D p)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D p μ) v)).ofLp
+                  k) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+            ↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D q)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D q μ) w)).ofLp
+                  k)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamFaceOne_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamFaceTwo_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)] {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+      (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+        ∀ (k : Fin 4),
+          ↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D p)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D p μ) v)).ofLp
+                  k) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+            ↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D q)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D q μ) w)).ofLp
+                  k)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamFaceTwo_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorOne_L2_Lp_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (h2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+      (hp : MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+              (MeasureTheory.MemLp.toLp f h2)) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+        ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D p μ)
+              (MeasureTheory.MemLp.toLp f hp))
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorOne_L2_Lp_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorTwo_L2_Lp_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (h2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+      (hp : MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+              (MeasureTheory.MemLp.toLp f h2)) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+        ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D p μ)
+              (MeasureTheory.MemLp.toLp f hp))
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ExponentCompatibility.streamCorrectorTwo_L2_Lp_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.phaseFaceMassiveOperator_injective_of_pos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → Function.Injective ⇑(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMassiveOperator D μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.phaseFaceMassiveOperator_injective_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eq_streamCorrectorOne_of_equation : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ u : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMassiveOperator D μ) u =
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseForcingOne D 2) ψ →
+        u = (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eq_streamCorrectorOne_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eq_streamCorrectorTwo_of_equation : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ u : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMassiveOperator D μ) u =
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseForcingTwo D 2) ψ →
+        u = (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eq_streamCorrectorTwo_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.faceLength_ae_eq_of_rows : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)]
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+  (w : PiLp q fun x => ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ (k : Fin 4), ↑↑(v.ofLp k) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑(w.ofLp k)) →
+    SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p
+        v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+      SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D q w
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.faceLength_ae_eq_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.translateDifference_ae : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (a : SquareIce.InfiniteVolume.Lattice) (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D p a) v -
+          v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+    fun x => ↑↑v (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate a x) - ↑↑v x
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.translateDifference_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.translateDifference_ae_eq_of_input_ae_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)]
+  (a : SquareIce.InfiniteVolume.Lattice) (v : ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+  (w : ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  ↑↑v =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑w →
+    ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D p a) v -
+            v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+      ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D q a) w - w)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.translateDifference_ae_eq_of_input_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.faceDifferenceLength_ae_eq_of_rows : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p q : ENNReal) [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)]
+  (a : SquareIce.InfiniteVolume.Lattice)
+  (v : PiLp p fun x => ↥(MeasureTheory.Lp ℂ p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+  (w : PiLp q fun x => ↥(MeasureTheory.Lp ℂ q (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ (k : Fin 4), ↑↑(v.ofLp k) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ↑↑(w.ofLp k)) →
+    SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D p
+        ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D p a)
+          v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+      SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D q
+        ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D q a) w)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.faceDifferenceLength_ae_eq_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.nearestNeighbourInputSeminorm_toLp : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [inst : Fact (1 ≤ p)]
+  (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+  (hp : MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+  SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.nearestNeighbourInputSeminorm D p
+      (MeasureTheory.MemLp.toLp f hp) =
+    ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+      (MeasureTheory.eLpNorm
+          (fun x =>
+            f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate (SquareIce.MassiveHeat.directionVector a) x) - f x)
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.nearestNeighbourInputSeminorm_toLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_of_ae_eq : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal)
+  {f g : SquareIce.InfiniteVolume.PhaseAugmented.Ω → E},
+  f =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D] g →
+    MeasureTheory.MemLp g p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_of_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_streamCorrectorOne_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                (MeasureTheory.MemLp.toLp f hf2)))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_streamCorrectorOne_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_streamCorrectorTwo_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                (MeasureTheory.MemLp.toLp f hf2)))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_streamCorrectorTwo_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceLengthOne_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                (MeasureTheory.MemLp.toLp f hf2))))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceLengthOne_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceLengthTwo_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                (MeasureTheory.MemLp.toLp f hf2))))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceLengthTwo_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul1One_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            (MeasureTheory.eLpNorm
+                  (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                        (MeasureTheory.MemLp.toLp f hf2))))
+                  (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+              4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul1One_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul1Two_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            (MeasureTheory.eLpNorm
+                  (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                        (MeasureTheory.MemLp.toLp f hf2))))
+                  (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+              4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul1Two_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul2One_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        (MeasureTheory.eLpNorm
+              (↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                    (MeasureTheory.MemLp.toLp f hf2)))
+              p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+          8 * √Real.pi * (√μ)⁻¹ * (MeasureTheory.eLpNorm f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul2One_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul2Two_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        (MeasureTheory.eLpNorm
+              (↑↑((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                    (MeasureTheory.MemLp.toLp f hf2)))
+              p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+          8 * √Real.pi * (√μ)⁻¹ * (MeasureTheory.eLpNorm f p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul2Two_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3One_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+                (MeasureTheory.eLpNorm
+                    (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D 2
+                          (SquareIce.MassiveHeat.directionVector a))
+                        ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                          ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                            (MeasureTheory.MemLp.toLp f hf2)))))
+                    (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+              4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+                  (MeasureTheory.eLpNorm
+                      (fun x =>
+                        f
+                            (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate
+                              (SquareIce.MassiveHeat.directionVector a) x) -
+                          f x)
+                      (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3One_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3Two_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+                (MeasureTheory.eLpNorm
+                    (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+                      ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D 2
+                          (SquareIce.MassiveHeat.directionVector a))
+                        ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                          ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                            (MeasureTheory.MemLp.toLp f hf2)))))
+                    (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+              4 * SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                ∑ a ∈ SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.cardinalDirectionFinset,
+                  (MeasureTheory.eLpNorm
+                      (fun x =>
+                        f
+                            (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate
+                              (SquareIce.MassiveHeat.directionVector a) x) -
+                          f x)
+                      (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3Two_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceOne_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (a : SquareIce.InfiniteVolume.Lattice) (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D 2 a)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                  (MeasureTheory.MemLp.toLp f hf2)))))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceOne_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceTwo_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] {μ : ℝ},
+  0 < μ →
+    ∀ (a : SquareIce.InfiniteVolume.Lattice) (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+      (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+      MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.MemLp
+          (SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2PhysicalFaceLp.faceLength D 2
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.phaseFaceDifferenceLp D 2 a)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                  (MeasureTheory.MemLp.toLp f hf2)))))
+          p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceTwo_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_inputDifference : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : ENNReal) [Fact (1 ≤ p)] (a : SquareIce.InfiniteVolume.Lattice)
+  (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ),
+  MeasureTheory.MemLp f p (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+    MeasureTheory.MemLp (fun x => f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate a x) - f x) p
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_inputDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.memLp_of_tendsto_L2_uniform_eLpNorm : ∀
+  {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E] {P : MeasureTheory.Measure X}
+  (p C : ENNReal),
+  C < ⊤ →
+    ∀ (v : ℕ → ↥(MeasureTheory.Lp E 2 P)) (w : ↥(MeasureTheory.Lp E 2 P)),
+      Filter.Tendsto v Filter.atTop (nhds w) →
+        (∀ (n : ℕ), MeasureTheory.eLpNorm (↑↑(v n)) p P ≤ C) →
+          MeasureTheory.MemLp (↑↑w) p P ∧ MeasureTheory.eLpNorm (↑↑w) p P ≤ C
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.memLp_of_tendsto_L2_uniform_eLpNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_le_of_norm_le : ∀ {X : Type u_1}
+  {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E] {P : MeasureTheory.Measure X} (p : ENNReal)
+  [Fact (1 ≤ p)] (v : ↥(MeasureTheory.Lp E p P)) {C : ℝ}, ‖v‖ ≤ C → MeasureTheory.eLpNorm (↑↑v) p P ≤ ENNReal.ofReal C
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_le_of_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceOne_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∀ (k : Fin 4),
+              MeasureTheory.eLpNorm
+                  (↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ)
+                              (MeasureTheory.MemLp.toLp f hf2))).ofLp
+                        k))
+                  (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+                ENNReal.ofReal
+                  (SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                    (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceOne_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceTwo_onL2 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∀ (k : Fin 4),
+              MeasureTheory.eLpNorm
+                  (↑↑(((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ)
+                              (MeasureTheory.MemLp.toLp f hf2))).ofLp
+                        k))
+                  (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+                ENNReal.ofReal
+                  (SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                    (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal)
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceTwo_onL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceOne_L2_limit_memLp : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ (m : ℕ → ℝ),
+      (∀ (n : ℕ), 0 < m n) →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∀ (k : Fin 4) (w : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+              Filter.Tendsto
+                  (fun n =>
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                          ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 (m n))
+                            (MeasureTheory.MemLp.toLp f hf2))).ofLp
+                      k)
+                  Filter.atTop (nhds w) →
+                MeasureTheory.MemLp (↑↑w) (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ∧
+                  (MeasureTheory.eLpNorm (↑↑w) (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+                    SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                      (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceOne_L2_limit_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceTwo_L2_limit_memLp : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal) [Fact (1 ≤ ↑p)],
+  1 < p →
+    ∀ (m : ℕ → ℝ),
+      (∀ (n : ℕ), 0 < m n) →
+        ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ)
+          (hf2 : MeasureTheory.MemLp f 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)),
+          MeasureTheory.MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+            ∀ (k : Fin 4) (w : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+              Filter.Tendsto
+                  (fun n =>
+                    ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+                          ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 (m n))
+                            (MeasureTheory.MemLp.toLp f hf2))).ofLp
+                      k)
+                  Filter.atTop (nhds w) →
+                MeasureTheory.MemLp (↑↑w) (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ∧
+                  (MeasureTheory.eLpNorm (↑↑w) (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal ≤
+                    SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.streamGradientMassUniformConstant ↑p *
+                      (MeasureTheory.eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceTwo_L2_limit_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,295 @@
+@rectOfArrowConfig : {n m : ℕ} → SixVertexBridge.ArrowConfig (n + 1) (m + 1) → RectConfiguration (n + 1) (m + 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectOfArrowConfig' depends on axioms: [propext, Quot.sound]
+@rectToArrowConfig : {n m : ℕ} → RectConfiguration (n + 1) (m + 1) → SixVertexBridge.ArrowConfig (n + 1) (m + 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectToArrowConfig' depends on axioms: [propext, Quot.sound]
+rectConfigurationArrowEquiv : (n m : ℕ) →
+  RectConfiguration (n + 1) (m + 1) ≃ SixVertexBridge.ArrowConfig (n + 1) (m + 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectConfigurationArrowEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rect_sub_step_zero : ∀ {n m : ℕ} (v : Fin (n + 1) × Fin (m + 1)),
+  (have this := v;
+      this) -
+      rectStep (n + 1) (m + 1) 0 =
+    have this := (SixVertexBridge.prv v.1, v.2);
+    this
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rect_sub_step_one : ∀ {n m : ℕ} (v : Fin (n + 1) × Fin (m + 1)),
+  (have this := v;
+      this) -
+      rectStep (n + 1) (m + 1) 1 =
+    have this := (v.1, SixVertexBridge.prv v.2);
+    this
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rect_toArrow_right : ∀ {n m : ℕ} (ω : RectConfiguration (n + 1) (m + 1)) (v : Fin (n + 1) × Fin (m + 1)),
+  (rectToArrowConfig ω).right v = Arrow.equivBool (ω.arrow v 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_right' depends on axioms: [propext, Quot.sound]
+@rect_toArrow_above : ∀ {n m : ℕ} (ω : RectConfiguration (n + 1) (m + 1)) (v : Fin (n + 1) × Fin (m + 1)),
+  (rectToArrowConfig ω).above v = Arrow.equivBool (ω.arrow v 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_above' depends on axioms: [propext, Quot.sound]
+@rect_toArrow_left : ∀ {n m : ℕ} (ω : RectConfiguration (n + 1) (m + 1)) (v : Fin (n + 1) × Fin (m + 1)),
+  (rectToArrowConfig ω).left v =
+    Arrow.equivBool
+      (ω.arrow
+        ((have this := v;
+          this) -
+          rectStep (n + 1) (m + 1) 0)
+        0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rect_toArrow_below : ∀ {n m : ℕ} (ω : RectConfiguration (n + 1) (m + 1)) (v : Fin (n + 1) × Fin (m + 1)),
+  (rectToArrowConfig ω).below v =
+    Arrow.equivBool
+      (ω.arrow
+        ((have this := v;
+          this) -
+          rectStep (n + 1) (m + 1) 1)
+        1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rectIceAt_iff_toArrowConfig : ∀ {n m : ℕ} (ω : RectConfiguration (n + 1) (m + 1)) (v : Fin (n + 1) × Fin (m + 1)),
+  RectIceAt ω v ↔
+    SixVertexBridge.inDegree ((rectToArrowConfig ω).left v) ((rectToArrowConfig ω).right v)
+        ((rectToArrowConfig ω).below v) ((rectToArrowConfig ω).above v) =
+      2
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceAt_iff_toArrowConfig' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectIceEnvironmentArrowEquiv : (n m : ℕ) → RectIceEnvironment (n + 1) (m + 1) ≃ { ω // ω.IceRule }
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceEnvironmentArrowEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TwoRowEnvironment : ℕ → Type
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowEnvironment' depends on axioms: [propext, Quot.sound]
+@TwoRowBalanced : {N : ℕ} → SixVertexBridge.ArrowConfig N 2 → Prop
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowBalanced' depends on axioms: [propext]
+@decidableTwoRowBalanced : {N : ℕ} → (ω : SixVertexBridge.ArrowConfig N 2) → Decidable (TwoRowBalanced ω)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableTwoRowBalanced' depends on axioms: [propext]
+@rectBalanced_two_iff : ∀ {n : ℕ} (ω : RectIceEnvironment (n + 1) 2),
+  RectBalanced ω ↔ ∀ (a : Fin (n + 1)), (↑ω).arrow (a, 0) 0 ≠ (↑ω).arrow (a, 1) 0
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalanced_two_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@twoRowBalanced_iff : ∀ {n : ℕ} (ω : { ω // ω.IceRule }),
+  TwoRowBalanced ↑ω ↔ RectBalanced ((rectIceEnvironmentArrowEquiv n 1).symm ω)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@bool_eq_not_of_ne : ∀ {x y : Bool}, x ≠ y → y = !x
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.bool_eq_not_of_ne' depends on axioms: [propext]
+prv_zero_two : SixVertexBridge.prv 0 = 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_zero_two' depends on axioms: [propext, Quot.sound]
+prv_one_two : SixVertexBridge.prv 1 = 0
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_one_two' depends on axioms: [propext, Quot.sound]
+BalancedLocal : Bool → Bool → Bool → Bool → Prop
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedLocal' does not depend on any axioms
+decidableBalancedLocal : (hp hc v0 v1 : Bool) → Decidable (BalancedLocal hp hc v0 v1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableBalancedLocal' does not depend on any axioms
+BalancedVertical : Bool → Bool → Type
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedVertical' does not depend on any axioms
+fintypeBalancedVertical : (hp hc : Bool) → Fintype (BalancedVertical hp hc)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.fintypeBalancedVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_balancedVertical : ∀ (hp hc : Bool), Fintype.card (BalancedVertical hp hc) = if hp = hc then 2 else 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BalancedData : ℕ → Type
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedData' depends on axioms: [propext, Quot.sound]
+@configOfBalancedData : {N : ℕ} → BalancedData N → SixVertexBridge.ArrowConfig N 2
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfBalancedData' depends on axioms: [propext, Quot.sound]
+@ice_configOfBalancedData : ∀ {N : ℕ} (d : BalancedData N), (configOfBalancedData d).IceRule
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfBalancedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@balanced_configOfBalancedData : ∀ {N : ℕ} (d : BalancedData N), TwoRowBalanced (configOfBalancedData d)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.balanced_configOfBalancedData' depends on axioms: [propext, Quot.sound]
+@ofBalancedData : {N : ℕ} → BalancedData N → { ω // TwoRowBalanced ↑ω }
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofBalancedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@toBalancedData : {N : ℕ} → { ω // TwoRowBalanced ↑ω } → BalancedData N
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.toBalancedData' depends on axioms: [propext, Quot.sound]
+balancedDataEquiv : (N : ℕ) → { ω // TwoRowBalanced ↑ω } ≃ BalancedData N
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.balancedDataEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_balancedData : ∀ (N : ℕ),
+  Fintype.card (BalancedData N) = ∑ h, ∏ a, if h (SixVertexBridge.prv a) = h a then 2 else 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel_card_twoRowEnvironment_two : Fintype.card (TwoRowEnvironment 2) = 18
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel_card_balancedTwoRowEnvironment_two : Fintype.card { ω // TwoRowBalanced ↑ω } = 10
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel_card_twoRowEnvironment_three : Fintype.card (TwoRowEnvironment 3) = 44
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel_card_balancedTwoRowEnvironment_three : Fintype.card { ω // TwoRowBalanced ↑ω } = 28
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+twoRowTransfer : Matrix Bool Bool ℕ
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer' does not depend on any axioms
+@matrixTotal : {S : Type u_1} → [Fintype S] → Matrix S S ℕ → ℕ
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoRowTransfer_isSymm : twoRowTransfer.IsSymm
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer_isSymm' depends on axioms: [propext, Quot.sound]
+trace_twoRowTransfer_mul : ∀ (A : Matrix Bool Bool ℕ), A.IsSymm → (twoRowTransfer * A).trace = A.trace + matrixTotal A
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+matrixTotal_twoRowTransfer_mul : ∀ (A : Matrix Bool Bool ℕ), matrixTotal (twoRowTransfer * A) = 3 * matrixTotal A
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+matrixTotal_twoRowTransfer_pow : ∀ (N : ℕ), matrixTotal (twoRowTransfer ^ N) = 2 * 3 ^ N
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+trace_twoRowTransfer_pow : ∀ (N : ℕ), (twoRowTransfer ^ N).trace = 3 ^ N + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@prod_prv_eq_prod_nxt_nat : ∀ {S : Type u_1} (A : S → S → ℕ) {M : ℕ} (x : Fin M → S),
+  ∏ j, A (x (SixVertexBridge.prv j)) (x j) = ∏ j, A (x j) (x ((finRotate M) j))
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.prod_prv_eq_prod_nxt_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_balancedData_eq_trace : ∀ (n : ℕ), Fintype.card (BalancedData (n + 1)) = (twoRowTransfer ^ (n + 1)).trace
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData_eq_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_balanced_twoRow : ∀ (n : ℕ), Fintype.card { ω // TwoRowBalanced ↑ω } = 3 ^ (n + 1) + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balanced_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+opposition_local : ∀ (hp hc hc1 v0 v1 : Bool),
+  SixVertexBridge.inDegree hp hc v1 v0 = 2 → SixVertexBridge.inDegree (!hp) hc1 v0 v1 = 2 → hc1 = !hc
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_local' depends on axioms: [propext]
+@opposition_nxt : ∀ {N : ℕ} (ω : TwoRowEnvironment N) {a : Fin N},
+  (↑ω).horiz (a, 1) = !(↑ω).horiz (a, 0) → (↑ω).horiz ((finRotate N) a, 1) = !(↑ω).horiz ((finRotate N) a, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_nxt' depends on axioms: [propext, Quot.sound]
+@opposition_iter : ∀ {N : ℕ} (ω : TwoRowEnvironment N) {a : Fin N},
+  (↑ω).horiz (a, 1) = !(↑ω).horiz (a, 0) →
+    ∀ (k : ℕ), (↑ω).horiz ((⇑(finRotate N))^[k] a, 1) = !(↑ω).horiz ((⇑(finRotate N))^[k] a, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_iter' depends on axioms: [propext, Quot.sound]
+@opposition_all_of_point : ∀ {N : ℕ} (ω : TwoRowEnvironment N) {a : Fin N},
+  (↑ω).horiz (a, 1) = !(↑ω).horiz (a, 0) → ∀ (b : Fin N), (↑ω).horiz (b, 1) = !(↑ω).horiz (b, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_all_of_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@twoRowBalanced_of_exists_ne : ∀ {N : ℕ} (ω : TwoRowEnvironment N) {a : Fin N},
+  (↑ω).horiz (a, 0) ≠ (↑ω).horiz (a, 1) → TwoRowBalanced ↑ω
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_of_exists_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@horizontal_eq_of_not_twoRowBalanced : ∀ {N : ℕ} (ω : TwoRowEnvironment N),
+  ¬TwoRowBalanced ↑ω → ∀ (a : Fin N), (↑ω).horiz (a, 0) = (↑ω).horiz (a, 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_eq_of_not_twoRowBalanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@unbalanced_local : ∀ {hp hq hc v0 v1 : Bool},
+  SixVertexBridge.inDegree hp hc v1 v0 = 2 → SixVertexBridge.inDegree hq hc v0 v1 = 2 → hp = hc ∧ hq = hc ∧ v0 = v1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_local' depends on axioms: [propext]
+@unbalanced_vertex_data : ∀ {N : ℕ} (ω : TwoRowEnvironment N),
+  ¬TwoRowBalanced ↑ω →
+    ∀ (a : Fin N), (↑ω).horiz (SixVertexBridge.prv a, 0) = (↑ω).horiz (a, 0) ∧ (↑ω).vert (a, 0) = (↑ω).vert (a, 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_vertex_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@constant_nxt : ∀ {N : ℕ} (ω : TwoRowEnvironment N),
+  ¬TwoRowBalanced ↑ω → ∀ (a : Fin N), (↑ω).horiz ((finRotate N) a, 0) = (↑ω).horiz (a, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_nxt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@constant_iter : ∀ {N : ℕ} (ω : TwoRowEnvironment N),
+  ¬TwoRowBalanced ↑ω → ∀ (a : Fin N) (k : ℕ), (↑ω).horiz ((⇑(finRotate N))^[k] a, 0) = (↑ω).horiz (a, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_iter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@horizontal_constant_of_not_twoRowBalanced : ∀ {N : ℕ} (ω : TwoRowEnvironment N),
+  ¬TwoRowBalanced ↑ω → ∀ (a b : Fin N), (↑ω).horiz (a, 0) = (↑ω).horiz (b, 0)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_constant_of_not_twoRowBalanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@configOfUnbalancedData : {N : ℕ} → Bool × (Fin N → Bool) → SixVertexBridge.ArrowConfig N 2
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfUnbalancedData' does not depend on any axioms
+@ice_configOfUnbalancedData : ∀ {N : ℕ} (p : Bool × (Fin N → Bool)), (configOfUnbalancedData p).IceRule
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfUnbalancedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@not_balanced_configOfUnbalancedData : ∀ {N : ℕ} [NeZero N] (p : Bool × (Fin N → Bool)),
+  ¬TwoRowBalanced (configOfUnbalancedData p)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.not_balanced_configOfUnbalancedData' depends on axioms: [propext]
+@ofUnbalancedData : {N : ℕ} → [NeZero N] → Bool × (Fin N → Bool) → { ω // ¬TwoRowBalanced ↑ω }
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofUnbalancedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@toUnbalancedData : {N : ℕ} → [NeZero N] → { ω // ¬TwoRowBalanced ↑ω } → Bool × (Fin N → Bool)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.toUnbalancedData' depends on axioms: [propext, Quot.sound]
+unbalancedDataEquiv : (N : ℕ) → [NeZero N] → Bool × (Fin N → Bool) ≃ { ω // ¬TwoRowBalanced ↑ω }
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalancedDataEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_unbalanced_twoRow : ∀ (n : ℕ), Fintype.card { ω // ¬TwoRowBalanced ↑ω } = 2 ^ (n + 2)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_unbalanced_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_all_twoRow : ∀ (n : ℕ), Fintype.card (TwoRowEnvironment (n + 1)) = 3 ^ (n + 1) + 2 ^ (n + 2) + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_all_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedEnvironmentArrowEquiv : (n : ℕ) → RectBalancedEnvironment (n + 1) 2 ≃ { ω // TwoRowBalanced ↑ω }
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedEnvironmentArrowEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_rectIceEnvironment_twoRow : ∀ (n : ℕ), Fintype.card (RectIceEnvironment (n + 1) 2) = 3 ^ (n + 1) + 2 ^ (n + 2) + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectIceEnvironment_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+card_rectBalancedEnvironment_twoRow : ∀ (n : ℕ), Fintype.card (RectBalancedEnvironment (n + 1) 2) = 3 ^ (n + 1) + 1
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectBalancedEnvironment_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedProbability_twoRow : ∀ (n : ℕ),
+  rectBalancedProbability (n + 1) 2 = ↑(3 ^ (n + 1) + 1) / ↑(3 ^ (n + 1) + 2 ^ (n + 2) + 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedProbability_twoRow_lower_bound : ∀ (n : ℕ), 1 - 2 * (2 / 3) ^ (n + 1) ≤ rectBalancedProbability (n + 1) 2
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_rectBalancedProbability_twoRow : Filter.Tendsto (fun n => rectBalancedProbability (n + 1) 2) Filter.atTop
+  (nhds 1)
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.tendsto_rectBalancedProbability_twoRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedProbability_two : rectBalancedProbability 2 2 = 5 / 9
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedProbability_three_two : rectBalancedProbability 3 2 = 7 / 11
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_three_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rectBalancedProbability_four_two : rectBalancedProbability 4 2 = 41 / 57
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_four_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+four_two_lower_bound_client : 13 / 27 ≤ rectBalancedProbability 4 2
+'SquareIce.TorusLimit.NativeBalancedTwoRowExact.four_two_lower_bound_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

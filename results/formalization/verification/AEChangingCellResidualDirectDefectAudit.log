@@ -1,0 +1,106 @@
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.nu_mul_integral_augmentedLocalDifference_eq_phaseCentreResponse_sub_datum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex) {N : ℕ} (hN : 0 < N)
+  (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  ν *
+      ∫ (a :
+        SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+          SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.localDifference
+              (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν
+              (SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedPhaseCellFaceData B
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) a 0)
+              P‖ ^
+          2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+          (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) =
+    ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+          (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P
+          P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+      2 * inner ℝ (WithLp.fst P) (WithLp.snd P)
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.nu_mul_integral_augmentedLocalDifference_eq_phaseCentreResponse_sub_datum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZ_sq_le_phaseCentreResponse : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2) (i : SquareIce.InfiniteVolume.Axis)
+      (x : SquareIce.InfiniteVolume.Lattice),
+      ν *
+          ∫ (a :
+            SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+              SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+            SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν P i a x ^
+              2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+              (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+                (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) ≤
+        ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+            SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+              (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P
+              P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+          2 * inner ℝ (WithLp.fst P) (WithLp.snd P)
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZ_sq_le_phaseCentreResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_sq_le_s_mul_d_div_two_of_phaseCentreResponse_eq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) {s d : ℝ} (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+              SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+                (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+                (SquareIce.FiniteCell.pair p (s • p))
+                (SquareIce.FiniteCell.pair p (s • p)) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+            2 * s + s * d / 2 →
+          ∀ (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+            ν *
+                ∫ (a :
+                  SquareIce.InfiniteVolume.PhaseAugmented.Ω ×
+                    SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)),
+                  SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν
+                      (SquareIce.FiniteCell.pair p (s • p)) i a x ^
+                    2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect N hN)) ≤
+              s * d / 2
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.integral_augmentedResidualZ_sq_le_s_mul_d_div_two_of_phaseCentreResponse_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.DirectClient.dyadicBand_unitDatum_twoByTwo_localEnergy_pos_and_directResidualDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (hν : 0 < 1) (i : SquareIce.InfiniteVolume.Axis),
+  have B := SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n;
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 ⋯;
+  have P := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  0 <
+      SquareIce.CelisoDuality.AEChangingCellResidual.localGradientMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B 0 U 0)
+          (D.π.prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) 1 hν P +
+        SquareIce.CelisoDuality.AEChangingCellResidual.localResidualMoment U
+          (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B 0 U 0)
+          (D.π.prod (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) 1 hν P ∧
+    1 *
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+          SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.augmentedResidualZValue B U 1 hν P i a 0 ^
+            2 ∂(SquareIce.InfiniteVolume.PhaseAugmented.law D).prod
+            (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U) ≤
+      ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) ⋯ 1 hν P
+            P ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw -
+        2 * inner ℝ SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0
+'SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing.DirectClient.dyadicBand_unitDatum_twoByTwo_localEnergy_pos_and_directResidualDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

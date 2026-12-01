@@ -1,0 +1,1353 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Nat →
+      (U : SquareIce.CellGrid.Rect) →
+        Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+          U.Face → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Nat →
+      (U : SquareIce.CellGrid.Rect) →
+        Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+          U.Face → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.cumulativeAbsoluteBandSecondMoment : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Nat →
+      SquareIce.CellGrid.Rect →
+        (ν : Real) →
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+            SquareIce.FiniteCell.Datum2 → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.cumulativeAbsoluteBandSecondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.absoluteBandSecondMoment_le_datumFaceMoment.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (U : SquareIce.CellGrid.Rect) (g₀ gb : α → U.Face → Real)
+  (μ : @MeasureTheory.Measure.{u_1} α inst) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, u_1} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      α inst
+      (fun a =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+            U ν hν (g₀ a) Q)
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+            U (gb a)))
+      μ →
+    @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst
+        (fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν (g₀ a) Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U (gb a)))
+        μ →
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{u_1}
+          α inst U g₀ gb μ ν hν Q)
+        (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          inst μ fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν (g₀ a) Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U (gb a)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.absoluteBandSecondMoment_le_datumFaceMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      (fun a =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+            U ν hν
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+              D hfinite N U a)
+            Q)
+          (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+            U
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+              D hfinite N U a)))
+      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n))
+        (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+    @MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+            (ZMod.instMeasurableSpace U.n)))
+        (fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+                D hfinite N U a)
+              Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+                D hfinite N U a)))
+        (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+            (ZMod.instMeasurableSpace U.n))
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)) →
+      @LE.le.{0} Real Real.instLE
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.cumulativeAbsoluteBandSecondMoment
+          D hfinite N U ν hν Q)
+        (@MeasureTheory.integral.{0, 0}
+          (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+          Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+              (ZMod.instMeasurableSpace U.n)))
+          (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+              (ZMod.instMeasurableSpace U.n))
+            (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+          fun a =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+              U ν
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+                D hfinite N U a)
+              Q)
+            (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+              U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+                D hfinite N U a)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeMeasurableSpace : (U :
+    SquareIce.CellGrid.Rect) →
+  MeasurableSpace.{0} U.EdgeField
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeBorelSpace : ∀
+  (U : SquareIce.CellGrid.Rect),
+  @BorelSpace.{0} U.EdgeField
+    (@UniformSpace.toTopologicalSpace.{0} U.EdgeField
+      (@PseudoMetricSpace.toUniformSpace.{0} U.EdgeField
+        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} U.EdgeField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} U.EdgeField U.instNormedAddCommGroupEdgeField))))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeMeasurableSpace
+      U)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeBorelSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointPairMeasurableSpace : (U :
+    SquareIce.CellGrid.Rect) →
+  MeasurableSpace.{0}
+    (@SquareIce.FiniteCell.PairSpace.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+      U.instInnerProductSpaceRealEdgeField)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointPairMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointPairBorelSpace : ∀
+  (U : SquareIce.CellGrid.Rect),
+  @BorelSpace.{0}
+    (@SquareIce.FiniteCell.PairSpace.{0} U.EdgeField U.instNormedAddCommGroupEdgeField
+      U.instInnerProductSpaceRealEdgeField)
+    (@WithLp.instProdTopologicalSpace.{0, 0}
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          SquareIce.FiniteCell.PairSpace._proof_1))
+      U.EdgeField U.EdgeField
+      (@UniformSpace.toTopologicalSpace.{0} U.EdgeField
+        (@PseudoMetricSpace.toUniformSpace.{0} U.EdgeField
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} U.EdgeField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} U.EdgeField U.instNormedAddCommGroupEdgeField))))
+      (@UniformSpace.toTopologicalSpace.{0} U.EdgeField
+        (@PseudoMetricSpace.toUniformSpace.{0} U.EdgeField
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} U.EdgeField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} U.EdgeField U.instNormedAddCommGroupEdgeField)))))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointPairMeasurableSpace
+      U)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointPairBorelSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointOffsetProbability : ∀
+  (U : SquareIce.CellGrid.Rect),
+  @MeasureTheory.IsProbabilityMeasure.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+    (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+      (ZMod.instMeasurableSpace U.n))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointOffsetProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointNativeProbability : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : SquareIce.CellGrid.Rect),
+  @MeasureTheory.IsProbabilityMeasure.{0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n))
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointNativeProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_bandFaceSquareSum_augmentedCellFaceData : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect),
+  @Measurable.{0, 0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    Real
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    Real.measurableSpace fun a =>
+    @SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+      U
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        G U a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_bandFaceSquareSum_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.bandFaceSquareSum_augmentedCellFaceData_le : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect)
+  (a :
+    Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @LE.le.{0} Real Real.instLE
+    (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+      U
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        G U a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast U.m)
+        (@Nat.cast.{0} Real Real.instNatCast U.n))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) G.bound
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.bandFaceSquareSum_augmentedCellFaceData_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_streamOperator_apply.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (U : SquareIce.CellGrid.Rect) {g : α → U.Face → Real}
+  {F : α → U.EdgeField},
+  @Measurable.{u_1, 0} α (U.Face → Real) inst
+      (@MeasurableSpace.pi.{0, 0} U.Face (fun a => Real) fun a => Real.measurableSpace) g →
+    @Measurable.{u_1, 0} α U.EdgeField inst
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeMeasurableSpace
+          U)
+        F →
+      @Measurable.{u_1, 0} α U.EdgeField inst
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.jointEdgeMeasurableSpace
+          U)
+        fun a =>
+        @DFunLike.coe.{1, 1, 1}
+          (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) U.EdgeField U.EdgeField
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+            U.instModuleRealEdgeField)
+          U.EdgeField (fun x => U.EdgeField)
+          (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real U.EdgeField U.EdgeField Real.semiring Real.semiring
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField)
+            (@AddCommGroup.toAddCommMonoid.{0} U.EdgeField U.instAddCommGroupEdgeField) U.instModuleRealEdgeField
+            U.instModuleRealEdgeField (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+          (U.streamOperator (g a)) (F a)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_streamOperator_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_oldMinimizerEnergySq_augmentedCellFaceData : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @Measurable.{0, 0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    Real
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    Real.measurableSpace fun a =>
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+      U ν hν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        G U a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      Q
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_oldMinimizerEnergySq_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_oldMinimizerDatumFaceBound_augmentedCellFaceData : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : Real) (Q : SquareIce.FiniteCell.Datum2),
+  @Measurable.{0, 0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    Real
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    Real.measurableSpace fun a =>
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+      U ν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        G U a
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      Q
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.measurable_oldMinimizerDatumFaceBound_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.oldMinimizerDatumFaceBound_le_of_faceSquare_le : ∀
+  (U : SquareIce.CellGrid.Rect) (ν : Real) (Q : SquareIce.FiniteCell.Datum2) (g : U.Face → Real) (R : Real),
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+        U g)
+      R →
+    @LE.le.{0} Real Real.instLE
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+        U ν g Q)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@Inv.inv.{0} Real Real.instInv ν) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              R))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (@PiLp.instNorm.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i => Real.norm)
+              (@WithLp.fst.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    SquareIce.FiniteCell.PairSpace._proof_1))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Inv.inv.{0} Real Real.instInv ν) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (@PiLp.instNorm.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i => Real.norm)
+              (@WithLp.snd.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    SquareIce.FiniteCell.PairSpace._proof_1))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) Q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.oldMinimizerDatumFaceBound_le_of_faceSquare_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap : SquareIce.CellGrid.Rect →
+  Real → Real → Real → SquareIce.FiniteCell.Datum2 → Real
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.datumFaceMoment_le_absoluteBandBoundedCap : ∀
+  (G H :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : Real) (Q : SquareIce.FiniteCell.Datum2)
+  (a :
+    Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @LE.le.{0} Real Real.instLE
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+        U ν
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          G U a
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+        Q)
+      (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+        U
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          H U a
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap
+      U ν G.bound H.bound Q)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.datumFaceMoment_le_absoluteBandBoundedCap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_datumFaceMoment_augmentedCellFaceData : ∀
+  (U : SquareIce.CellGrid.Rect)
+  {μ :
+    @MeasureTheory.Measure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))}
+  [@MeasureTheory.IsFiniteMeasure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      μ]
+  (G H :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (ν : Real) (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+          U ν
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+            G U a
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+          Q)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+            H U a
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+    μ
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_datumFaceMoment_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_oldMinimizerEnergySq_mul_augmentedCellFaceData : ∀
+  (U : SquareIce.CellGrid.Rect)
+  {μ :
+    @MeasureTheory.Measure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))}
+  [@MeasureTheory.IsFiniteMeasure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      μ]
+  (G H :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+          U ν hν
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+            G U a
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+          Q)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+            H U a
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+    μ
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_oldMinimizerEnergySq_mul_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandSecondMoment_le_absoluteBandBoundedCap : ∀
+  (U : SquareIce.CellGrid.Rect)
+  {μ :
+    @MeasureTheory.Measure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))}
+  [@MeasureTheory.IsProbabilityMeasure.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      μ]
+  (G H :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      U
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          G U x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          H U x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      μ ν hν Q)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap
+      U ν G.bound H.bound Q)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandSecondMoment_le_absoluteBandBoundedCap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandAugmentedField : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Nat →
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandAugmentedField' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandCellData_eq_augmentedCellFaceData : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect),
+  @Eq.{1}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      U.Face → Real)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+      D hfinite N U)
+    fun a =>
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandAugmentedField
+        D hfinite N)
+      U a
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandCellData_eq_augmentedCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_native_datumFaceMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect) (ν : Real) (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+          U ν
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+            D hfinite N U a)
+          Q)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+            D hfinite N U a)))
+    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n))
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_native_datumFaceMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_native_absoluteBandMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+          U ν hν
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+            D hfinite N U a)
+          Q)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+            D hfinite N U a)))
+    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+        (ZMod.instMeasurableSpace U.n))
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.integrable_native_absoluteBandMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.cumulativeAbsoluteBandSecondMoment_le_absoluteBandBoundedCap : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (N : Nat) (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (Q : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.cumulativeAbsoluteBandSecondMoment
+      D hfinite N U ν hν Q)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap
+      U ν
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField D
+          hfinite N).bound
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.nativeNextBandAugmentedField
+          D hfinite N).bound
+      Q)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.cumulativeAbsoluteBandSecondMoment_le_absoluteBandBoundedCap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_integrable : @MeasureTheory.Integrable.{0,
+      0}
+  Real (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+  (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+    (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+  (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+    (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+    (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+      (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n) SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+  (fun a =>
+    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+        SquareIce.FiniteCell.CelisoCorner.cell22
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+          SquareIce.FiniteCell.CelisoCorner.cell22 a
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+        SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+      (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+        SquareIce.FiniteCell.CelisoCorner.cell22
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          SquareIce.FiniteCell.CelisoCorner.cell22 a
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+  (@MeasureTheory.Measure.dirac.{0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.orbitTestSample
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_integrable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_eq_one : @Eq.{1}
+  Real
+  (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+    SquareIce.FiniteCell.CelisoCorner.cell22
+    (fun x =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        SquareIce.FiniteCell.CelisoCorner.cell22 x
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (fun x =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+          SquareIce.FiniteOrbitExample.model
+          SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        SquareIce.FiniteCell.CelisoCorner.cell22 x
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@MeasureTheory.Measure.dirac.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.orbitTestSample
+        SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_le_cap : @LE.le.{0}
+  Real Real.instLE
+  (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+    SquareIce.FiniteCell.CelisoCorner.cell22
+    (fun x =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        SquareIce.FiniteCell.CelisoCorner.cell22 x
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (fun x =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+          SquareIce.FiniteOrbitExample.model
+          SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        SquareIce.FiniteCell.CelisoCorner.cell22 x
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@MeasureTheory.Measure.dirac.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.orbitTestSample
+        SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+  (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap
+    SquareIce.FiniteCell.CelisoCorner.cell22 (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))).bound
+    (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+        SquareIce.FiniteOrbitExample.model
+        SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).bound
+    SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_le_cap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.finiteOrbit_native_successor_hA_hC : And
+  (@MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.oldMinimizerEnergySq
+          SquareIce.FiniteCell.CelisoCorner.cell22
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) SquareIce.FiniteCell.CelisoCorner.cell22 a)
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          SquareIce.FiniteCell.CelisoCorner.cell22
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) SquareIce.FiniteCell.CelisoCorner.cell22 a)))
+    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.n))
+      (SquareIce.InfiniteVolume.PhaseAugmented.law SquareIce.FiniteOrbitExample.model)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw SquareIce.FiniteCell.CelisoCorner.cell22)))
+  (@MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.n)))
+    (fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.oldMinimizerDatumFaceBound
+          SquareIce.FiniteCell.CelisoCorner.cell22
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeOldCellData
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) SquareIce.FiniteCell.CelisoCorner.cell22 a)
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+        (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.bandFaceSquareSum
+          SquareIce.FiniteCell.CelisoCorner.cell22
+          (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.nativeNextBandCellData
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) SquareIce.FiniteCell.CelisoCorner.cell22 a)))
+    (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.m)
+        (ZMod.instMeasurableSpace SquareIce.FiniteCell.CelisoCorner.cell22.n))
+      (SquareIce.InfiniteVolume.PhaseAugmented.law SquareIce.FiniteOrbitExample.model)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw SquareIce.FiniteCell.CelisoCorner.cell22)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.finiteOrbit_native_successor_hA_hC' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_client : And
+  (@Eq.{1} Real
+    (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      SquareIce.FiniteCell.CelisoCorner.cell22
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+          SquareIce.FiniteCell.CelisoCorner.cell22 x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          SquareIce.FiniteCell.CelisoCorner.cell22 x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@MeasureTheory.Measure.dirac.{0}
+        (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+            (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.orbitTestSample
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (@LE.le.{0} Real Real.instLE
+    (@SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.absoluteBandSecondMoment.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+          (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      SquareIce.FiniteCell.CelisoCorner.cell22
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+          SquareIce.FiniteCell.CelisoCorner.cell22 x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (fun x =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.augmentedCellFaceData
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+            SquareIce.FiniteOrbitExample.model
+            SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          SquareIce.FiniteCell.CelisoCorner.cell22 x
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@MeasureTheory.Measure.dirac.{0}
+        (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset SquareIce.FiniteCell.CelisoCorner.cell22)
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@Prod.instMeasurableSpace.{0, 0} (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.m)
+            (ZMod SquareIce.FiniteCell.CelisoCorner.cell22.n)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+        (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.orbitTestSample
+          SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client.chargedIndex))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ⋯
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.absoluteBandBoundedCap
+      SquareIce.FiniteCell.CelisoCorner.cell22 (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.constantAugmentedField
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))).bound
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+          SquareIce.FiniteOrbitExample.model
+          SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.orbitOddFiniteField
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).bound
+      SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.Client.cornerDatum))
+'SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client.charged_actualBand_jointMoment_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

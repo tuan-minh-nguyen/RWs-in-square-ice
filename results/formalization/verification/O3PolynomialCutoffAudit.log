@@ -1,0 +1,1475 @@
+SquareIce.CellGrid.Rect.cutoffBump : Real → Real → Real
+'SquareIce.CellGrid.Rect.cutoffBump' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.cutoffMeanFactor : Real → Real
+'SquareIce.CellGrid.Rect.cutoffMeanFactor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.cutoffBump_weighted_sum : ∀ (L : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    @Eq.{1} Real
+      (∑ i,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.coordWeight L i)
+          (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+            (@Nat.cast.{0} Real Real.instNatCast
+              (@Fin.val
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) L
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                i))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast L)
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L)))
+'SquareIce.CellGrid.Rect.cutoffBump_weighted_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.cutoffMeanFactor_ge : ∀ {L : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+      (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+'SquareIce.CellGrid.Rect.cutoffMeanFactor_ge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.cutoffBump_bounds : ∀ {L x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (SquareIce.CellGrid.Rect.cutoffBump L x))
+          (@LE.le.{0} Real Real.instLE (SquareIce.CellGrid.Rect.cutoffBump L x)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))))
+'SquareIce.CellGrid.Rect.cutoffBump_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.cutoffSlope : Real → Real → Real
+'SquareIce.CellGrid.Rect.cutoffSlope' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.cutoffBump_succ_sub : ∀ (L x : Real),
+  @Eq.{1} Real
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (SquareIce.CellGrid.Rect.cutoffBump L
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (SquareIce.CellGrid.Rect.cutoffBump L x))
+    (SquareIce.CellGrid.Rect.cutoffSlope L x)
+'SquareIce.CellGrid.Rect.cutoffBump_succ_sub' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.abs_cutoffSlope_le : ∀ {L x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          L →
+        @LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup (SquareIce.CellGrid.Rect.cutoffSlope L x))
+          (@Inv.inv.{0} Real Real.instInv L)
+'SquareIce.CellGrid.Rect.abs_cutoffSlope_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le : ∀ {L x y R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+          @LE.le.{0} Real Real.instLE y L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+              @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x y))
+                  R →
+                @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (SquareIce.CellGrid.Rect.cutoffBump L x) (SquareIce.CellGrid.Rect.cutoffBump L y)))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R L)
+'SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.abs_cutoffSlope_sub_le : ∀ {L x y R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x y))
+        R →
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.cutoffSlope L x) (SquareIce.CellGrid.Rect.cutoffSlope L y)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) R)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) L
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.abs_cutoffSlope_sub_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff : (L : Nat) →
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L) →
+    (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real
+'SquareIce.CellGrid.Rect.squareCutoff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff_boundary : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (x : (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex),
+  (SquareIce.CellGrid.Rect.partitionSquare L hL).onBoundary x →
+    @Eq.{1} Real (SquareIce.CellGrid.Rect.squareCutoff L hL x)
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.CellGrid.Rect.squareCutoff_boundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff_mean : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    @Eq.{1} Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).vertexMean (SquareIce.CellGrid.Rect.squareCutoff L hL))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.CellGrid.Rect.squareCutoff_mean' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff_bounds : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    ∀ (x : (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (SquareIce.CellGrid.Rect.squareCutoff L hL x))
+        (@LE.le.{0} Real Real.instLE (SquareIce.CellGrid.Rect.squareCutoff L hL x)
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+'SquareIce.CellGrid.Rect.squareCutoff_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff_gradient_horizontal : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge),
+  @Eq.{1} Real
+    (@DFunLike.coe.{1, 1, 1}
+      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+      ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+      (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+      (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL)
+      (@Sum.inl.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge e))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.CellGrid.Rect.cutoffSlope (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+              (@Prod.fst.{0, 0} (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).m)
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                e))))
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.snd.{0, 0} (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).m)
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                e)))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.squareCutoff_gradient_horizontal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.squareCutoff_gradient_vertical : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge),
+  @Eq.{1} Real
+    (@DFunLike.coe.{1, 1, 1}
+      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+      ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+      (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+      (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL)
+      (@Sum.inr.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge e))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.CellGrid.Rect.cutoffSlope (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+              (@Prod.snd.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).n) e))))
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.fst.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).n) e)))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.squareCutoff_gradient_vertical' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.abs_squareCutoff_gradient_le : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    ∀ (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@DFunLike.coe.{1, 1, 1}
+            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+              ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real
+                Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+            ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+            (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+              ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real
+                Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+            (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL) e))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+          (@Nat.cast.{0} Real Real.instNatCast L))
+'SquareIce.CellGrid.Rect.abs_squareCutoff_gradient_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.abs_cutoff_product_slope_sub_le : ∀ {L x y u v r : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u →
+          @LE.le.{0} Real Real.instLE
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) u
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+              @LE.le.{0} Real Real.instLE y L →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    v →
+                  @LE.le.{0} Real Real.instLE v L →
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+                      @LE.le.{0} Real Real.instLE
+                          (@abs.{0} Real Real.lattice Real.instAddGroup
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x u))
+                          r →
+                        @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) y v))
+                            r →
+                          @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffSlope L x) (SquareIce.CellGrid.Rect.cutoffBump L y))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffSlope L u) (SquareIce.CellGrid.Rect.cutoffBump L v))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 96)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 96) Real.instNatCast ⋯))
+                                r)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                L (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.abs_cutoff_product_slope_sub_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.CellGrid.Rect.abs_cutoff_product_sub_le : ∀ {L x y u v r : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u →
+          @LE.le.{0} Real Real.instLE u L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+              @LE.le.{0} Real Real.instLE y L →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    v →
+                  @LE.le.{0} Real Real.instLE v L →
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+                      @LE.le.{0} Real Real.instLE
+                          (@abs.{0} Real Real.lattice Real.instAddGroup
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x u))
+                          r →
+                        @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) y v))
+                            r →
+                          @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffBump L x) (SquareIce.CellGrid.Rect.cutoffBump L y))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffBump L u) (SquareIce.CellGrid.Rect.cutoffBump L v))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 32)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                                r)
+                              L)
+'SquareIce.CellGrid.Rect.abs_cutoff_product_sub_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.tileCutoffDatum : (N : Nat) →
+  Nat →
+    Prod.{0, 0} (Fin N) (Fin N) →
+      EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.CellGrid.Rect.tileCutoffDatum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (e : (SquareIce.CellGrid.Rect.smallSquare r hr).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                  ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                  (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex (fun a => Real)
+                    fun i => Real.instAddCommMonoid)
+                  (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                  (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real
+                    Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                  ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                  (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex (fun a => Real)
+                    fun i => Real.instAddCommMonoid)
+                  (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                  (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real
+                    Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient
+                (SquareIce.CellGrid.Rect.squareCutoff
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯))
+              e)
+            (@DFunLike.coe.{1, 1, 1}
+              (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (@WithLp.instAddCommGroup.{0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)))
+                (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField)
+                (@WithLp.instModule.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  Real.semiring
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)
+                  (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Real Real Real.semiring
+                    (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).instModuleRealEdgeField)
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (fun x => (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField)
+              (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField Real.semiring Real.semiring
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (@WithLp.instAddCommGroup.{0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)))
+                (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField)
+                (@WithLp.instModule.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  Real.semiring
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)
+                  (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Real Real Real.semiring
+                    (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).instModuleRealEdgeField
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+              (SquareIce.FiniteCell.Grid.datumConstant (SquareIce.CellGrid.Rect.smallSquare r hr))
+              (SquareIce.CellGrid.Rect.tileCutoffDatum N r q) e)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 96) (@instOfNatAtLeastTwo.{0} Real (nat_lit 96) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.tileCutoffValue : (N : Nat) → Nat → Prod.{0, 0} (Fin N) (Fin N) → Real
+'SquareIce.CellGrid.Rect.tileCutoffValue' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (x : (SquareIce.CellGrid.Rect.smallSquare r hr).Vertex),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q
+              (SquareIce.CellGrid.Rect.squareCutoff
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+              x)
+            (SquareIce.CellGrid.Rect.tileCutoffValue N r q)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+'SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.abs_tileCutoff_edgeAverage_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (e : (SquareIce.CellGrid.Rect.smallSquare r hr).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            ((SquareIce.CellGrid.Rect.smallSquare r hr).cellEdgeAverage
+              (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q
+                (SquareIce.CellGrid.Rect.squareCutoff
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯))
+              e)
+            (SquareIce.CellGrid.Rect.tileCutoffValue N r q)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+'SquareIce.CellGrid.Rect.abs_tileCutoff_edgeAverage_sub_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le : ∀ {L x y R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+          @LE.le.{0} Real Real.instLE y L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+              @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x y))
+                  R →
+                @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (SquareIce.CellGrid.Rect.cutoffBump L x) (SquareIce.CellGrid.Rect.cutoffBump L y)))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R L)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_1 : ∀ {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_1: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_2 : ∀ {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_2: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_3 : ∀ {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_3: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_4 : ∀ {M₀ : Type u_1} [inst : Mul.{u_1} M₀]
+  [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_4: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_5 : ∀ {M₀ : Type u_1}
+  [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_5: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_6 : ∀ {G₀ : Type u_3}
+  [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_6: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_7 : ∀ {R : Type u_1}
+  [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffBump_sub_le._simp_1_7: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffSlope_le : ∀ {L x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          L →
+        @LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup (SquareIce.CellGrid.Rect.cutoffSlope L x))
+          (@Inv.inv.{0} Real Real.instInv L)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffSlope_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoffSlope_sub_le : ∀ {L x y R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x y))
+        R →
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.cutoffSlope L x) (SquareIce.CellGrid.Rect.cutoffSlope L y)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) R)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) L
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoffSlope_sub_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoff_product_slope_sub_le : ∀ {L x y u v r : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u →
+          @LE.le.{0} Real Real.instLE
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) u
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+              @LE.le.{0} Real Real.instLE y L →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    v →
+                  @LE.le.{0} Real Real.instLE v L →
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+                      @LE.le.{0} Real Real.instLE
+                          (@abs.{0} Real Real.lattice Real.instAddGroup
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x u))
+                          r →
+                        @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) y v))
+                            r →
+                          @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffSlope L x) (SquareIce.CellGrid.Rect.cutoffBump L y))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffSlope L u) (SquareIce.CellGrid.Rect.cutoffBump L v))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 96)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 96) Real.instNatCast ⋯))
+                                r)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                L (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoff_product_slope_sub_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_cutoff_product_sub_le : ∀ {L x y u v r : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u →
+          @LE.le.{0} Real Real.instLE u L →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+              @LE.le.{0} Real Real.instLE y L →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    v →
+                  @LE.le.{0} Real Real.instLE v L →
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+                      @LE.le.{0} Real Real.instLE
+                          (@abs.{0} Real Real.lattice Real.instAddGroup
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x u))
+                          r →
+                        @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) y v))
+                            r →
+                          @LE.le.{0} Real Real.instLE
+                            (@abs.{0} Real Real.lattice Real.instAddGroup
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffBump L x) (SquareIce.CellGrid.Rect.cutoffBump L y))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (SquareIce.CellGrid.Rect.cutoffBump L u) (SquareIce.CellGrid.Rect.cutoffBump L v))
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 32)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                                r)
+                              L)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_cutoff_product_sub_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (e : (SquareIce.CellGrid.Rect.smallSquare r hr).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.restrictTileEdge N r hN hr q
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                  ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                  (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex (fun a => Real)
+                    fun i => Real.instAddCommMonoid)
+                  (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                  (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real
+                    Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField)
+                ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                (fun x => (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                  ((SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex → Real)
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField Real.semiring Real.semiring
+                  (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex (fun a => Real)
+                    fun i => Real.instAddCommMonoid)
+                  (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).EdgeField
+                    (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instAddCommGroupEdgeField)
+                  (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Vertex Real Real
+                    Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+                  (SquareIce.CellGrid.Rect.largeSquare N r hN hr).instModuleRealEdgeField
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.largeSquare N r hN hr).gradient
+                (SquareIce.CellGrid.Rect.squareCutoff
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯))
+              e)
+            (@DFunLike.coe.{1, 1, 1}
+              (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (@WithLp.instAddCommGroup.{0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)))
+                (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField)
+                (@WithLp.instModule.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  Real.semiring
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)
+                  (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Real Real Real.semiring
+                    (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).instModuleRealEdgeField)
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (fun x => (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField)
+              (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField Real.semiring Real.semiring
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (@WithLp.instAddCommGroup.{0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (fun x => Real) fun i => Real.instAddCommGroup)))
+                (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.smallSquare r hr).EdgeField
+                  (SquareIce.CellGrid.Rect.smallSquare r hr).instAddCommGroupEdgeField)
+                (@WithLp.instModule.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  Real ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                  Real.semiring
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (fun x => Real) fun i => Real.instAddCommGroup)
+                  (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Real Real Real.semiring
+                    (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real Real.semiring)))
+                (SquareIce.CellGrid.Rect.smallSquare r hr).instModuleRealEdgeField
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+              (SquareIce.FiniteCell.Grid.datumConstant (SquareIce.CellGrid.Rect.smallSquare r hr))
+              (SquareIce.CellGrid.Rect.tileCutoffDatum N r q) e)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 96) (@instOfNatAtLeastTwo.{0} Real (nat_lit 96) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le._proof_1_1 : ∀ (N r : Nat)
+  (q : Prod.{0, 0} (Fin N) (Fin N)),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@Fin.val N (@Prod.snd.{0, 0} (Fin N) (Fin N) q)) r)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@Fin.val N (@Prod.snd.{0, 0} (Fin N) (Fin N) q)) r)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)) →
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le._proof_1_1: [propext, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le._proof_1_2 : ∀ (N r : Nat)
+  (q : Prod.{0, 0} (Fin N) (Fin N)),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@Fin.val N (@Prod.fst.{0, 0} (Fin N) (Fin N) q)) r)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@Fin.val N (@Prod.fst.{0, 0} (Fin N) (Fin N) q)) r)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)) →
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoffGradient_sub_le._proof_1_2: [propext, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (x : (SquareIce.CellGrid.Rect.smallSquare r hr).Vertex),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q
+              (SquareIce.CellGrid.Rect.squareCutoff
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+              x)
+            (SquareIce.CellGrid.Rect.tileCutoffValue N r q)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le._proof_1_1 : ∀ (N r : Nat)
+  (q : Prod.{0, 0} (Fin N) (Fin N)),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@Fin.val N (@Prod.fst.{0, 0} (Fin N) (Fin N) q)) r)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@Fin.val N (@Prod.fst.{0, 0} (Fin N) (Fin N) q)) r)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)) →
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le._proof_1_1: [propext, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le._proof_1_2 : ∀ (N r : Nat)
+  (q : Prod.{0, 0} (Fin N) (Fin N)),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@Fin.val N (@Prod.snd.{0, 0} (Fin N) (Fin N) q)) r)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@Fin.val N (@Prod.snd.{0, 0} (Fin N) (Fin N) q)) r)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)) →
+      False
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_restrictTile_cutoff_sub_le._proof_1_2: [propext, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_squareCutoff_gradient_le : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    ∀ (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@DFunLike.coe.{1, 1, 1}
+            (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+              ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real
+                Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+            ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+            (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+            (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real
+              ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+              (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+              (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real
+                Real.semiring Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+              (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+            (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL) e))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+          (@Nat.cast.{0} Real Real.instNatCast L))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_squareCutoff_gradient_le: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.abs_tileCutoff_edgeAverage_sub_le : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (q : Prod.{0, 0} (Fin N) (Fin N)) (e : (SquareIce.CellGrid.Rect.smallSquare r hr).Edge),
+      @LE.le.{0} Real Real.instLE
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            ((SquareIce.CellGrid.Rect.smallSquare r hr).cellEdgeAverage
+              (SquareIce.CellGrid.Rect.restrictTileVertex N r hN hr q
+                (SquareIce.CellGrid.Rect.squareCutoff
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯))
+              e)
+            (SquareIce.CellGrid.Rect.tileCutoffValue N r q)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.abs_tileCutoff_edgeAverage_sub_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffBump : Real → Real → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffBump: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffBump.eq_1 : ∀ (L x : Real),
+  @Eq.{1} Real (SquareIce.CellGrid.Rect.cutoffBump L x)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) x
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) L x))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) L
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffBump.eq_1: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffBump_bounds : ∀ {L x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE x L →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (SquareIce.CellGrid.Rect.cutoffBump L x))
+          (@LE.le.{0} Real Real.instLE (SquareIce.CellGrid.Rect.cutoffBump L x)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffBump_bounds: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffBump_succ_sub : ∀ (L x : Real),
+  @Eq.{1} Real
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (SquareIce.CellGrid.Rect.cutoffBump L
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (SquareIce.CellGrid.Rect.cutoffBump L x))
+    (SquareIce.CellGrid.Rect.cutoffSlope L x)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffBump_succ_sub: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffBump_weighted_sum : ∀ (L : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    @Eq.{1} Real
+      (∑ i,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (SquareIce.CellGrid.Rect.coordWeight L i)
+          (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+            (@Nat.cast.{0} Real Real.instNatCast
+              (@Fin.val
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) L
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                i))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast L)
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffBump_weighted_sum: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffMeanFactor : Real → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffMeanFactor: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffMeanFactor._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffMeanFactor._proof_1: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffMeanFactor_ge : ∀ {L : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+      (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffMeanFactor_ge: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffSlope : Real → Real → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffSlope: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.cutoffSlope._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.cutoffSlope._proof_1: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.partitionSquare.congr_simp : ∀ (n n_1 : Nat) (e_n : @Eq.{1} Nat n n_1)
+  (hn : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n),
+  @Eq.{1} SquareIce.CellGrid.Rect (SquareIce.CellGrid.Rect.partitionSquare n hn)
+    (SquareIce.CellGrid.Rect.partitionSquare n_1 ⋯)
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.partitionSquare.congr_simp: []
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff : (L : Nat) →
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L) →
+    (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff.eq_1 : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (x : (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex),
+  @Eq.{1} Real (SquareIce.CellGrid.Rect.squareCutoff L hL x)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.fst.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                x))))
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.snd.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                x)))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff.eq_1: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff_boundary : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (x : (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex),
+  (SquareIce.CellGrid.Rect.partitionSquare L hL).onBoundary x →
+    @Eq.{1} Real (SquareIce.CellGrid.Rect.squareCutoff L hL x)
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff_boundary: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff_bounds : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    ∀ (x : (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex),
+      And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (SquareIce.CellGrid.Rect.squareCutoff L hL x))
+        (@LE.le.{0} Real Real.instLE (SquareIce.CellGrid.Rect.squareCutoff L hL x)
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff_bounds: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff_gradient_horizontal : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge),
+  @Eq.{1} Real
+    (@DFunLike.coe.{1, 1, 1}
+      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+      ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+      (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+      (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL)
+      (@Sum.inl.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge e))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.CellGrid.Rect.cutoffSlope (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+              (@Prod.fst.{0, 0} (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).m)
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                e))))
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.snd.{0, 0} (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).m)
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                e)))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff_gradient_horizontal: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff_gradient_vertical : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L)
+  (e : (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge),
+  @Eq.{1} Real
+    (@DFunLike.coe.{1, 1, 1}
+      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField)
+      ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+      (fun x => (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField)
+      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex → Real)
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField Real.semiring Real.semiring
+        (@Pi.addCommMonoid.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex (fun a => Real) fun i =>
+          Real.instAddCommMonoid)
+        (@AddCommGroup.toAddCommMonoid.{0} (SquareIce.CellGrid.Rect.partitionSquare L hL).EdgeField
+          (SquareIce.CellGrid.Rect.partitionSquare L hL).instAddCommGroupEdgeField)
+        (@Pi.Function.module.{0, 0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).Vertex Real Real Real.semiring
+          Real.instAddCommMonoid (@Semiring.toModule.{0} Real Real.semiring))
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).instModuleRealEdgeField
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+      (SquareIce.CellGrid.Rect.partitionSquare L hL).gradient (SquareIce.CellGrid.Rect.squareCutoff L hL)
+      (@Sum.inr.{0, 0} (SquareIce.CellGrid.Rect.partitionSquare L hL).HEdge
+        (SquareIce.CellGrid.Rect.partitionSquare L hL).VEdge e))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.CellGrid.Rect.cutoffSlope (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val (SquareIce.CellGrid.Rect.partitionSquare L hL).n
+              (@Prod.snd.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).n) e))))
+        (SquareIce.CellGrid.Rect.cutoffBump (@Nat.cast.{0} Real Real.instNatCast L)
+          (@Nat.cast.{0} Real Real.instNatCast
+            (@Fin.val
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Prod.fst.{0, 0}
+                (Fin
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (SquareIce.CellGrid.Rect.partitionSquare L hL).m
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Fin (SquareIce.CellGrid.Rect.partitionSquare L hL).n) e)))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.CellGrid.Rect.cutoffMeanFactor (@Nat.cast.{0} Real Real.instNatCast L))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff_gradient_vertical: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.squareCutoff_mean : ∀ (L : Nat)
+  (hL : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) L →
+    @Eq.{1} Real ((SquareIce.CellGrid.Rect.partitionSquare L hL).vertexMean (SquareIce.CellGrid.Rect.squareCutoff L hL))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.squareCutoff_mean: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.tileCutoffDatum : (N : Nat) →
+  Nat →
+    Prod.{0, 0} (Fin N) (Fin N) →
+      EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.tileCutoffDatum: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.tileCutoffDatum._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.tileCutoffDatum._proof_1: [propext]
+AUDITED_PUBLIC @SquareIce.CellGrid.Rect.tileCutoffValue : (N : Nat) → Nat → Prod.{0, 0} (Fin N) (Fin N) → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.CellGrid.Rect.tileCutoffValue: [propext, Classical.choice, Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.abs_tileIndex_sub_anchor : ∀
+  (N r : Nat) (a : Fin N) (i : Fin r),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fin.val (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)
+            (@SquareIce.CellGrid.Rect.tileIndex N r a i)))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fin.val N a) r))))
+    (@Nat.cast.{0} Real Real.instNatCast r)
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.abs_tileIndex_sub_anchor: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.abs_tileVertexIndex_sub_anchor : ∀
+  (N r : Nat) (a : Fin N)
+  (i :
+    Fin
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) r
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fin.val
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@SquareIce.CellGrid.Rect.tileVertexIndex N r a i)))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fin.val N a) r))))
+    (@Nat.cast.{0} Real Real.instNatCast r)
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.abs_tileVertexIndex_sub_anchor: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.cutoff_product_slope_le : ∀
+  {L x y : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) L →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+      @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          L →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) y →
+          @LE.le.{0} Real Real.instLE y L →
+            @LE.le.{0} Real Real.instLE
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (SquareIce.CellGrid.Rect.cutoffSlope L x) (SquareIce.CellGrid.Rect.cutoffBump L y))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.CellGrid.Rect.cutoffMeanFactor L)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)) L)
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.cutoff_product_slope_le: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.sum_range_real_linear : ∀
+  (n : Nat),
+  @Eq.{1} Real (∑ i ∈ Finset.range n, @Nat.cast.{0} Real Real.instNatCast i)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast n)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Nat.cast.{0} Real Real.instNatCast n)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.sum_range_real_linear: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.sum_range_real_square : ∀
+  (n : Nat),
+  @Eq.{1} Real
+    (∑ i ∈ Finset.range n,
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Nat.cast.{0} Real Real.instNatCast i) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast n)
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Nat.cast.{0} Real Real.instNatCast n)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast n))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯)))
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.sum_range_real_square: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.tile_anchor_add_one_le : ∀
+  (N r : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r →
+    ∀ (a : Fin N),
+      @LE.le.{0} Nat instLENat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fin.val N a) r)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.tile_anchor_add_one_le: [propext,
+ Quot.sound]
+AUDITED_PRIVATE @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.tile_anchor_add_one_le._proof_1_1 : ∀
+  (N r : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r →
+    ∀ (a : Fin N),
+      @LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fin.val N a) r) r)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+        Not
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fin.val N a) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)) →
+          False
+AUDITED_PRIVATE_AXIOMS @_private.SquareIce.Analysis.O3PolynomialCutoff.0.SquareIce.CellGrid.Rect.tile_anchor_add_one_le._proof_1_1: [propext,
+ Quot.sound]
+AUDIT_COUNTS declarations=48 public=41 requiredPublic=24 private=7

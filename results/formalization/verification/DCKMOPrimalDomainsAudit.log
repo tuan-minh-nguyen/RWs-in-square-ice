@@ -1,0 +1,561 @@
+SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners : SquareIce.InfiniteVolume.Lattice →
+  Set SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain : Set SquareIce.InfiniteVolume.Lattice →
+  Set SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary : (V : Set SquareIce.InfiniteVolume.Lattice) →
+  Set (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent : Set SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Prop
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain_mono : ∀ {V W : Set SquareIce.InfiniteVolume.Lattice},
+  @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice) V W →
+    @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_adjacent_outside : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+  {v : SquareIce.InfiniteVolume.Lattice},
+  v ∉ SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V →
+    SquareIce.ColoringAdjacent
+        (@Subtype.val SquareIce.InfiniteVolume.Lattice
+          (fun x =>
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+          u)
+        v →
+      @Membership.mem
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+        (Set
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+        (@Set.instMembership
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_outer_boundary : ∀
+  {V W : Set SquareIce.InfiniteVolume.Lattice}
+  (hVW : @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice) V W)
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+  @Membership.mem
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W))
+      (Set
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)))
+      (@Set.instMembership
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary W)
+      (@Set.inclusion SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W) ⋯ u) →
+    @Membership.mem
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+      (Set
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+      (@Set.instMembership
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u
+SquareIce.RaySpinka.DCKMOBoundaryPushing.oddParityPropagating_generatedFaceDomain : ∀
+  (V : Set SquareIce.InfiniteVolume.Lattice),
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_missing_edge : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (u v : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+  SquareIce.ColoringAdjacent
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        u)
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        v) →
+    Not
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+          (@Subtype.val SquareIce.InfiniteVolume.Lattice
+            (fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+            u)
+          (@Subtype.val SquareIce.InfiniteVolume.Lattice
+            (fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+            v)) →
+      And
+        (@Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u)
+        (@Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) v)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.isPlanarHeight_iff_generatedFaceSteps : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (ξ h :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) → Int),
+  (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+      @Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) v →
+        @Eq Int (h v) (ξ v)) →
+    (∀
+        (u v :
+          @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+        SquareIce.ColoringAdjacent
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice
+              (fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+              u)
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice
+              (fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+              v) →
+          Not
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  u)
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v)) →
+            @Eq Int
+              (@abs Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (ξ u) (ξ v)))
+              (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Iff
+        (SquareIce.RaySpinkaPlanarFKG.IsPlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) h)
+        (And
+          (∀
+            (u v :
+              @Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+            SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  u)
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v) →
+              @Eq Int
+                (@abs Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (h u) (h v)))
+                (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (∀
+            (v :
+              @Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+            SquareIce.RaySpinka.EvenVertex
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v) →
+              @Even Int Int.instAdd (h v)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example : have V :=
+  @Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+    (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+    (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+      (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+      (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+      (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+        (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+        (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+        (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+          (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+          (@Singleton.singleton (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instSingletonSet SquareIce.InfiniteVolume.Lattice)
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))))));
+And (@Set.Finite SquareIce.InfiniteVolume.Lattice V)
+  (And
+    (@SimpleGraph.Connected (@Set.Elem SquareIce.InfiniteVolume.Lattice V) (SquareIce.RaySpinkaPlanarFKG.planarGraph V))
+    (And
+      (@Membership.mem (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+        (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+        (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+      (And
+        (@Membership.mem (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+          (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+        (And
+          (SquareIce.ColoringAdjacent
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+          (Not
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+              (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))))))))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners : SquareIce.InfiniteVolume.Lattice →
+  Set SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners.eq_1 : ∀ (v : SquareIce.InfiniteVolume.Lattice),
+  @Eq (Set SquareIce.InfiniteVolume.Lattice) (SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners v)
+    (@Insert.insert SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+      (@Set.instInsert SquareIce.InfiniteVolume.Lattice) v
+      (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+        (@Set.instInsert SquareIce.InfiniteVolume.Lattice) (SquareIce.east v)
+        (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instInsert SquareIce.InfiniteVolume.Lattice) (SquareIce.north v)
+          (@Singleton.singleton (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instSingletonSet SquareIce.InfiniteVolume.Lattice) (SquareIce.north (SquareIce.east v))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners.eq_1 does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent : Set SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Prop
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example : have V :=
+  @Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+    (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+    (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+      (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+      (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+      (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+        (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+        (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+        (@Insert.insert (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instInsert SquareIce.InfiniteVolume.Lattice)
+          (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+          (@Singleton.singleton (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instSingletonSet SquareIce.InfiniteVolume.Lattice)
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))))));
+And (@Set.Finite SquareIce.InfiniteVolume.Lattice V)
+  (And
+    (@SimpleGraph.Connected (@Set.Elem SquareIce.InfiniteVolume.Lattice V) (SquareIce.RaySpinkaPlanarFKG.planarGraph V))
+    (And
+      (@Membership.mem (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+        (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+        (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+      (And
+        (@Membership.mem (Prod Int Int) (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+          (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+        (And
+          (SquareIce.ColoringAdjacent
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+            (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+          (Not
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+              (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (@Prod.mk Int Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example._simp_1_1 : ∀ {α : Type u_1}
+  {x a : α} {s : Set α},
+  @Eq Prop (@Membership.mem α (Set α) (@Set.instMembership α) (@Insert.insert α (Set α) (@Set.instInsert α) a s) x)
+    (Or (@Eq α x a) (@Membership.mem α (Set α) (@Set.instMembership α) s x))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example._simp_1_1 depends on axioms: [propext]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example._simp_1_2 : ∀ {α : Type u_1}
+  {a b : α},
+  @Eq Prop
+    (@Membership.mem α (Set α) (@Set.instMembership α) (@Singleton.singleton α (Set α) (@Set.instSingletonSet α) b) a)
+    (@Eq α a b)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example._simp_1_2 depends on axioms: [propext]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary : (V : Set SquareIce.InfiniteVolume.Lattice) →
+  Set (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain : Set SquareIce.InfiniteVolume.Lattice →
+  Set SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain_mono : ∀ {V W : Set SquareIce.InfiniteVolume.Lattice},
+  @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice) V W →
+    @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain_mono does not depend on any axioms
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.isPlanarHeight_iff_generatedFaceSteps : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (ξ h :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) → Int),
+  (∀ (v : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+      @Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) v →
+        @Eq Int (h v) (ξ v)) →
+    (∀
+        (u v :
+          @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+        SquareIce.ColoringAdjacent
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice
+              (fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+              u)
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice
+              (fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+              v) →
+          Not
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  u)
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v)) →
+            @Eq Int
+              (@abs Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (ξ u) (ξ v)))
+              (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Iff
+        (SquareIce.RaySpinkaPlanarFKG.IsPlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) h)
+        (And
+          (∀
+            (u v :
+              @Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+            SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  u)
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v) →
+              @Eq Int
+                (@abs Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (h u) (h v)))
+                (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (∀
+            (v :
+              @Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+            SquareIce.RaySpinka.EvenVertex
+                (@Subtype.val SquareIce.InfiniteVolume.Lattice
+                  (fun x =>
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+                  v) →
+              @Even Int Int.instAdd (h v)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.isPlanarHeight_iff_generatedFaceSteps depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_adjacent_outside : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+  {v : SquareIce.InfiniteVolume.Lattice},
+  v ∉ SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V →
+    SquareIce.ColoringAdjacent
+        (@Subtype.val SquareIce.InfiniteVolume.Lattice
+          (fun x =>
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+          u)
+        v →
+      @Membership.mem
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+        (Set
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+        (@Set.instMembership
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u
+SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_adjacent_outside depends on axioms: [propext]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_missing_edge : ∀
+  {V : Set SquareIce.InfiniteVolume.Lattice}
+  (u v : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+  SquareIce.ColoringAdjacent
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        u)
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        v) →
+    Not
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+          (@Subtype.val SquareIce.InfiniteVolume.Lattice
+            (fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+            u)
+          (@Subtype.val SquareIce.InfiniteVolume.Lattice
+            (fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+            v)) →
+      And
+        (@Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u)
+        (@Membership.mem
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+          (Set
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (@Set.instMembership
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) v)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_missing_edge depends on axioms: [propext]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_outer_boundary : ∀
+  {V W : Set SquareIce.InfiniteVolume.Lattice}
+  (hVW : @LE.le (Set SquareIce.InfiniteVolume.Lattice) (@Set.instLE SquareIce.InfiniteVolume.Lattice) V W)
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+  @Membership.mem
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W))
+      (Set
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)))
+      (@Set.instMembership
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary W)
+      (@Set.inclusion SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain W) ⋯ u) →
+    @Membership.mem
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V))
+      (Set
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+      (@Set.instMembership
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceBoundary V) u
+SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_outer_boundary depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.oddParityPropagating_generatedFaceDomain : ∀
+  (V : Set SquareIce.InfiniteVolume.Lattice),
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.OddParityPropagating
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.oddParityPropagating_generatedFaceDomain depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.adjacent_commonCorner : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.ColoringAdjacent u v →
+    ∃ p,
+      And
+        (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners u) p)
+        (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCorners v) p)
+_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.adjacent_commonCorner depends on axioms: [propext]
+@_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent : ∀
+  (V : Set SquareIce.InfiniteVolume.Lattice)
+  (u : @Set.Elem SquareIce.InfiniteVolume.Lattice (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V)),
+  ∃ v,
+    SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent V
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        u)
+      (@Subtype.val SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDomain V) x)
+        v)
+_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent depends on axioms: [propext]
+@_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent._simp_1_2 : ∀
+  {α : Type u_1} {x a : α} {s : Set α},
+  @Eq Prop (@Membership.mem α (Set α) (@Set.instMembership α) (@Insert.insert α (Set α) (@Set.instInsert α) a s) x)
+    (Or (@Eq α x a) (@Membership.mem α (Set α) (@Set.instMembership α) s x))
+_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent._simp_1_2 depends on axioms: [propext]
+@_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent._simp_1_3 : ∀
+  {α : Type u_1} {a b : α},
+  @Eq Prop
+    (@Membership.mem α (Set α) (@Set.instMembership α) (@Singleton.singleton α (Set α) (@Set.instSingletonSet α) b) a)
+    (@Eq α a b)
+_private.SquareIce.Probability.DCKMOPrimalDomains.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceAdjacent._simp_1_3 depends on axioms: [propext]
+Audited 18 declarations in SquareIce.Probability.DCKMOPrimalDomains

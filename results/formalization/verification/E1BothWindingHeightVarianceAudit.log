@@ -1,0 +1,142 @@
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_rectangularLimit_of_probability_tendsto_one : SquareIce.TorusLimit.RectangularTorusLimitInput →
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_rectangularLimit_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_rectangularLimit_of_probability_tendsto_one_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (hq : Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1)),
+  (SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_rectangularLimit_of_probability_tendsto_one H hq).law = H.law
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_rectangularLimit_of_probability_tendsto_one_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.zeroWinding_tendsto_of_horizontalProbability_tendsto_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds E.law)
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.zeroWinding_tendsto_of_horizontalProbability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.tendsto_zeroWindingHeightSecondMoment : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      Filter.Tendsto (fun k => SquareIce.TorusLimit.zeroWindingHeightSecondMoment k x y) Filter.atTop
+        (nhds (SquareIce.TorusLimit.heightSecondMoment E.model.π x y))
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.tendsto_zeroWindingHeightSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.tendsto_zeroWindingCenteredHeightSecondMoment : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      Filter.Tendsto
+        (fun k =>
+          SquareIce.TorusLimit.centeredHeightSecondMoment (↑(SquareIce.TorusLimit.zeroWindingProbability k)) x y)
+        Filter.atTop (nhds (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y))
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.tendsto_zeroWindingCenteredHeightSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.log_centeredHeightVariance_of_horizontalProbability_tendsto_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+      ∃ K,
+        0 < K ∧
+          ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+            K⁻¹ * SquareIce.TorusLimit.logL1Distance x y ≤
+                SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y ∧
+              SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y ≤ K * SquareIce.TorusLimit.logL1Distance x y
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.log_centeredHeightVariance_of_horizontalProbability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.log_heightVariance_of_horizontalProbability_tendsto_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+      ∃ K,
+        0 < K ∧
+          ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+            K⁻¹ * SquareIce.TorusLimit.logL1Distance x y ≤ SquareIce.TorusLimit.heightSecondMoment E.model.π x y ∧
+              SquareIce.TorusLimit.heightSecondMoment E.model.π x y ≤ K * SquareIce.TorusLimit.logL1Distance x y
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.log_heightVariance_of_horizontalProbability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.rectangularLimit_log_centeredHeightVariance : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+    Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∃ E,
+          E.law = H.law ∧
+            ∃ K,
+              0 < K ∧
+                Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds E.law) ∧
+                  ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                    K⁻¹ * SquareIce.TorusLimit.logL1Distance x y ≤
+                        SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y ∧
+                      SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y ≤
+                        K * SquareIce.TorusLimit.logL1Distance x y
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.rectangularLimit_log_centeredHeightVariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.twoTorus_centeredHeightSecondMoment_antipodal : SquareIce.TorusLimit.centeredHeightSecondMoment
+    ↑(SquareIce.TorusLimit.zeroWindingProbability 0) (0, 0) (1, 1) =
+  4 / 3
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.twoTorus_centeredHeightSecondMoment_antipodal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.twoTorus_horizontalProbability_lt_one : SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+    0 <
+  1
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.twoTorus_horizontalProbability_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.antipodal_centeredHeightVariance_client : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+      ∃ K,
+        0 < K ∧
+          K⁻¹ * Real.log 3 ≤ SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π (1, 1) 0 ∧
+            SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π (1, 1) 0 ≤ K * Real.log 3
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.antipodal_centeredHeightVariance_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.antipodal_centeredMoment_tendsto_client : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    Filter.Tendsto
+      (fun k =>
+        SquareIce.TorusLimit.centeredHeightSecondMoment ↑(SquareIce.TorusLimit.zeroWindingProbability k) (1, 1) 0)
+      Filter.atTop (nhds (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π (1, 1) 0))
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.antipodal_centeredMoment_tendsto_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.rectangularLimit_stationary_antipodal_client : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+    Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∃ E,
+          E.law = H.law ∧
+            MeasureTheory.MeasurePreserving (SquareIce.translate (2, -1)) E.model.π E.model.π ∧
+              ∃ K,
+                0 < K ∧
+                  K⁻¹ * Real.log 3 ≤ SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π (1, 1) 0 ∧
+                    SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π (1, 1) 0 ≤ K * Real.log 3
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.rectangularLimit_stationary_antipodal_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.transverseEnergy_eventual_log_on_e1_client : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+    SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+      ∀ (V : ℝ → ℝ) {K₀ R : ℝ},
+        0 ≤ K₀ →
+          (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy E.model.π r| ≤ K₀) →
+            ∃ c C R', 0 < c ∧ 0 < C ∧ ∀ (r : ℝ), R' ≤ r → c * Real.log r ≤ V r ∧ V r ≤ C * Real.log r
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.Client.transverseEnergy_eventual_log_on_e1_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

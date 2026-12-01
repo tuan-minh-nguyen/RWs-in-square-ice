@@ -1,0 +1,450 @@
+SquareIce.CellGrid.Rect.joinedMoser_successor_of_generator : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) {b β : Real},
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+        ∀ (L : U.JoinedVertex → U.JoinedVertex → Real),
+          (∀ (x y : U.JoinedVertex),
+              @Ne U.JoinedVertex x y →
+                @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (L x y)) →
+            (∀ (x : U.JoinedVertex),
+                @Eq Real (∑ y, L x y) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+              (∀ (y : U.JoinedVertex),
+                  @Eq Real (∑ x, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x) (L x y))
+                    (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                ∀ (f : U.JoinedVertex → Real) (B : Prod Bool U.Edge → Real),
+                  (∀ (z : Prod Bool U.Edge),
+                      @LE.le Real Real.instLE (@abs Real Real.lattice Real.instAddGroup (B z)) β) →
+                    @Eq Real
+                        (@SquareIce.CellMoserConvex.weightedHalfPowerSum U.JoinedVertex U.instFintypeJoinedVertex
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          b U.joinedWeight
+                          (@SquareIce.CellMoserConvex.offDiag U.JoinedVertex U.instDecidableEqJoinedVertex L) f)
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                          (U.bondHalfPowerSum
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            b f)) →
+                      @Eq Real
+                          (@Neg.neg Real Real.instNeg
+                            (∑ x,
+                              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+                                  (SquareIce.CellMoserConvex.phiDeriv
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                    b (f x)))
+                                (@SquareIce.CellMoserConvex.generatorIncrement U.JoinedVertex U.instFintypeJoinedVertex
+                                  L f x)))
+                          (U.bondDerivativeSource
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            b f B) →
+                        @LE.le Real Real.instLE
+                          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                            (U.joinedShiftPowerMoment
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                              b f)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 64)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 64) Real.instNatCast ⋯))
+                                    (U.joinedShiftPowerMoment
+                                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      b f))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                    (@Nat.cast Real Real.instNatCast
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) β
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+                                U.joinedConductance fun x =>
+                                @HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (SquareIce.CellMoserConvex.shift b (f x)) n)))
+                          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@OfNat.ofNat Real (nat_lit 2)
+                                  (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@HPow.hPow Real Nat Real
+                                (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                (U.joinedShiftPowerMoment
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                  b f)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 2048)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 2048) Real.instNatCast ⋯))
+                                    (U.joinedShiftPowerMoment
+                                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      b f))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                    (@Nat.cast Real Real.instNatCast
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) β
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (U.joinedShiftPowerMoment
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                                b f)))
+'SquareIce.CellGrid.Rect.joinedMoser_successor_of_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.joinedMoser_doubling_of_generator : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) {b β : Real},
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+        @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) β →
+          @LE.le Real Real.instLE
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast U.m) β) b →
+            ∀ (L : U.JoinedVertex → U.JoinedVertex → Real),
+              (∀ (x y : U.JoinedVertex),
+                  @Ne U.JoinedVertex x y →
+                    @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                      (L x y)) →
+                (∀ (x : U.JoinedVertex),
+                    @Eq Real (∑ y, L x y) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                  (∀ (y : U.JoinedVertex),
+                      @Eq Real (∑ x, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x) (L x y))
+                        (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                    ∀ (f : U.JoinedVertex → Real) (B : Prod Bool U.Edge → Real),
+                      (∀ (z : Prod Bool U.Edge),
+                          @LE.le Real Real.instLE (@abs Real Real.lattice Real.instAddGroup (B z)) β) →
+                        @Eq Real
+                            (@SquareIce.CellMoserConvex.weightedHalfPowerSum U.JoinedVertex U.instFintypeJoinedVertex
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                              b U.joinedWeight
+                              (@SquareIce.CellMoserConvex.offDiag U.JoinedVertex U.instDecidableEqJoinedVertex L) f)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                              (U.bondHalfPowerSum
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                b f)) →
+                          @Eq Real
+                              (@Neg.neg Real Real.instNeg
+                                (∑ x,
+                                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+                                      (SquareIce.CellMoserConvex.phiDeriv
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                        b (f x)))
+                                    (@SquareIce.CellMoserConvex.generatorIncrement U.JoinedVertex
+                                      U.instFintypeJoinedVertex L f x)))
+                              (U.bondDerivativeSource
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                b f B) →
+                            @LE.le Real Real.instLE
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@OfNat.ofNat Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                  U.area)
+                                (U.joinedShiftPowerMoment
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                  b f))
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                                  (@OfNat.ofNat Real (nat_lit 4)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 4096)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 4096) Real.instNatCast ⋯))
+                                    (@HPow.hPow Real Nat Real
+                                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                      (@Nat.cast Real Real.instNatCast
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (U.joinedShiftPowerMoment
+                                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    b f)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.CellGrid.Rect.joinedMoser_doubling_of_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedMoser_doubling_of_generator : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) {b β : Real},
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+        @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) β →
+          @LE.le Real Real.instLE
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast U.m) β) b →
+            ∀ (L : U.JoinedVertex → U.JoinedVertex → Real),
+              (∀ (x y : U.JoinedVertex),
+                  @Ne U.JoinedVertex x y →
+                    @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                      (L x y)) →
+                (∀ (x : U.JoinedVertex),
+                    @Eq Real (∑ y, L x y) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                  (∀ (y : U.JoinedVertex),
+                      @Eq Real (∑ x, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x) (L x y))
+                        (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                    ∀ (f : U.JoinedVertex → Real) (B : Prod Bool U.Edge → Real),
+                      (∀ (z : Prod Bool U.Edge),
+                          @LE.le Real Real.instLE (@abs Real Real.lattice Real.instAddGroup (B z)) β) →
+                        @Eq Real
+                            (@SquareIce.CellMoserConvex.weightedHalfPowerSum U.JoinedVertex U.instFintypeJoinedVertex
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                              b U.joinedWeight
+                              (@SquareIce.CellMoserConvex.offDiag U.JoinedVertex U.instDecidableEqJoinedVertex L) f)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                              (U.bondHalfPowerSum
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                b f)) →
+                          @Eq Real
+                              (@Neg.neg Real Real.instNeg
+                                (∑ x,
+                                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+                                      (SquareIce.CellMoserConvex.phiDeriv
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                        b (f x)))
+                                    (@SquareIce.CellMoserConvex.generatorIncrement U.JoinedVertex
+                                      U.instFintypeJoinedVertex L f x)))
+                              (U.bondDerivativeSource
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                b f B) →
+                            @LE.le Real Real.instLE
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@OfNat.ofNat Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                  U.area)
+                                (U.joinedShiftPowerMoment
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                  b f))
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                                  (@OfNat.ofNat Real (nat_lit 4)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 4096)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 4096) Real.instNatCast ⋯))
+                                    (@HPow.hPow Real Nat Real
+                                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                      (@Nat.cast Real Real.instNatCast
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (U.joinedShiftPowerMoment
+                                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    b f)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+SquareIce.CellGrid.Rect.joinedMoser_doubling_of_generator axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.CellGrid.Rect.joinedMoser_successor_of_generator : ∀ (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (n : Nat) {b β : Real},
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+        ∀ (L : U.JoinedVertex → U.JoinedVertex → Real),
+          (∀ (x y : U.JoinedVertex),
+              @Ne U.JoinedVertex x y →
+                @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (L x y)) →
+            (∀ (x : U.JoinedVertex),
+                @Eq Real (∑ y, L x y) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+              (∀ (y : U.JoinedVertex),
+                  @Eq Real (∑ x, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x) (L x y))
+                    (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+                ∀ (f : U.JoinedVertex → Real) (B : Prod Bool U.Edge → Real),
+                  (∀ (z : Prod Bool U.Edge),
+                      @LE.le Real Real.instLE (@abs Real Real.lattice Real.instAddGroup (B z)) β) →
+                    @Eq Real
+                        (@SquareIce.CellMoserConvex.weightedHalfPowerSum U.JoinedVertex U.instFintypeJoinedVertex
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          b U.joinedWeight
+                          (@SquareIce.CellMoserConvex.offDiag U.JoinedVertex U.instDecidableEqJoinedVertex L) f)
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                          (U.bondHalfPowerSum
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            b f)) →
+                      @Eq Real
+                          (@Neg.neg Real Real.instNeg
+                            (∑ x,
+                              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (U.joinedWeight x)
+                                  (SquareIce.CellMoserConvex.phiDeriv
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                    b (f x)))
+                                (@SquareIce.CellMoserConvex.generatorIncrement U.JoinedVertex U.instFintypeJoinedVertex
+                                  L f x)))
+                          (U.bondDerivativeSource
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            b f B) →
+                        @LE.le Real Real.instLE
+                          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                            (U.joinedShiftPowerMoment
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                              b f)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 64)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 64) Real.instNatCast ⋯))
+                                    (U.joinedShiftPowerMoment
+                                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      b f))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                    (@Nat.cast Real Real.instNatCast
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) β
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@SquareIce.CellGrid.Rect.orderedDirichletEnergy U.JoinedVertex U.instFintypeJoinedVertex
+                                U.joinedConductance fun x =>
+                                @HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (SquareIce.CellMoserConvex.shift b (f x)) n)))
+                          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@OfNat.ofNat Real (nat_lit 2)
+                                  (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                  (@Inv.inv Real Real.instInv (@Nat.cast Real Real.instNatCast U.m))
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@HPow.hPow Real Nat Real
+                                (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                (U.joinedShiftPowerMoment
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                  b f)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                    (@OfNat.ofNat Real (nat_lit 2048)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 2048) Real.instNatCast ⋯))
+                                    (U.joinedShiftPowerMoment
+                                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                      b f))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                                    (@Nat.cast Real Real.instNatCast
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) β
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (U.joinedShiftPowerMoment
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n)
+                                b f)))
+SquareIce.CellGrid.Rect.joinedMoser_successor_of_generator axioms: [propext, Classical.choice, Quot.sound]
+@_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_nonneg_o3 : ∀
+  (U : SquareIce.CellGrid.Rect) (n : Nat) {b : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+    ∀ (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (U.joinedShiftPowerMoment n b f)
+_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_nonneg_o3 axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_succ_ge_o3 : ∀
+  (U : SquareIce.CellGrid.Rect) (n : Nat) {b : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) b →
+    ∀ (f : U.JoinedVertex → Real),
+      @LE.le Real Real.instLE
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) b
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (U.joinedShiftPowerMoment
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              n)
+            b f))
+        (U.joinedShiftPowerMoment
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          b f)
+_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_succ_ge_o3 axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_succ_ge_o3._proof_1_1 : ∀
+  (n : Nat),
+  Not
+      (@Eq Nat
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            n)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+    False
+_private.SquareIce.Analysis.CellJoinedMoserDoubling.0.SquareIce.CellGrid.Rect.shiftedMoment_succ_ge_o3._proof_1_1 axioms: [propext,
+ Quot.sound]
+Audited 5 declarations in SquareIce.Analysis.CellJoinedMoserDoubling

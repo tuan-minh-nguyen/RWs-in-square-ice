@@ -1,0 +1,351 @@
+@SquareIce.ComponentBandBridge.AEActualBandData.eq_of_isSeedSaturated_of_scale_eq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  {B C : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex},
+  B.IsSeedSaturated → C.IsSeedSaturated → B.scale = C.scale → B = C
+@SquareIce.ComponentBandBridge.AEActualBandData.transposedSaturatedData_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated) (htrans : MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+  SquareIce.CelisoDuality.AEChangingCellResidual.DihedralComparison.transposedSaturatedData B hs htrans σ = B
+@SquareIce.ComponentBandBridge.AEActualBandData.value_transpose_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+        B.value x ω = -B.value (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.transposeEnvironment ω)
+@SquareIce.ComponentBandBridge.AEActualBandData.transposeObservable_phaseObservable_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        SquareIce.CelisoTranspose.DihedralObservable.transposeObservable
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) =
+          SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ
+SquareIce.ComponentBandBridge.AEActualBandData.finiteComponentAt_reflect_twice_iff : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.FiniteComponentAt (SquareIce.CelisoReflection.reflectPoint seed) ω ↔
+    SquareIce.ComponentBandBridge.FiniteComponentAt seed (SquareIce.CelisoReflection.reflectEnvironment ω)
+@SquareIce.ComponentBandBridge.AEActualBandData.reflect : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+    {ι : Type u_1} →
+      SquareIce.ComponentBandBridge.AEActualBandData D ι → SquareIce.ComponentBandBridge.AEActualBandData D ι
+@SquareIce.ComponentBandBridge.AEActualBandData.reflect_scale : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (hreflectData : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π),
+  (SquareIce.ComponentBandBridge.AEActualBandData.reflect hreflectData B).scale = B.scale
+@SquareIce.ComponentBandBridge.AEActualBandData.reflect_seed : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (hreflectData : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π) (i : ι),
+  (SquareIce.ComponentBandBridge.AEActualBandData.reflect hreflectData B).seed i =
+    SquareIce.CelisoReflection.reflectPoint (B.seed i)
+@SquareIce.ComponentBandBridge.AEActualBandData.components_reflect : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (hreflectData : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.reflect hreflectData B).components x ω =
+    B.components (SquareIce.CelisoReflection.reflectPoint x) (SquareIce.CelisoReflection.reflectEnvironment ω)
+SquareIce.ComponentBandBridge.AEActualBandData.componentPotentialOrZero_reflectEnvironment_twice : ∀
+  (ω : SquareIce.Environment) (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω)
+      (SquareIce.CelisoReflection.reflectPoint seed) x =
+    SquareIce.ComponentBandBridge.componentPotentialOrZero
+      (SquareIce.normalizedHeight (SquareIce.CelisoReflection.reflectEnvironment ω)) seed
+      (SquareIce.CelisoReflection.reflectPoint x)
+@SquareIce.ComponentBandBridge.AEActualBandData.value_reflect : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (hreflectData : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.reflect hreflectData B).value x ω =
+    B.value (SquareIce.CelisoReflection.reflectPoint x) (SquareIce.CelisoReflection.reflectEnvironment ω)
+SquareIce.ComponentBandBridge.AEActualBandData.oddFaceReflect : SquareIce.ComponentBandBridge.OddFaceIndex ≃
+  SquareIce.ComponentBandBridge.OddFaceIndex
+@SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex) →
+    B.IsSeedSaturated →
+      MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+        SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex
+@SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated)
+  (hreflect : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π),
+  (B.reflectedSaturatedData hs hreflect).IsSeedSaturated
+@SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated)
+  (hreflect : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π),
+  B.reflectedSaturatedData hs hreflect = B
+@SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflect_reanchor : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (hreflectData : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.reflect hreflectData B).phaseValue σ x ω =
+    B.phaseValue σ
+      (SquareIce.CelisoReflection.reflectPoint x -
+        SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+      (SquareIce.translate (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+        (SquareIce.CelisoReflection.reflectEnvironment ω))
+@SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflectedSaturatedData : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (hs : B.IsSeedSaturated)
+  (hreflect : MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (B.reflectedSaturatedData hs hreflect).phaseValue σ x ω =
+    B.phaseValue σ
+      (SquareIce.CelisoReflection.reflectPoint x -
+        SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+      (SquareIce.translate (SquareIce.CelisoReflection.PhaseResponse.reflectionAnchorDisplacement σ)
+        (SquareIce.CelisoReflection.reflectEnvironment ω))
+@SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflect_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+        (ω : SquareIce.Environment),
+        B.phaseValue σ (SquareIce.CelisoReflection.reflectPoint x) (SquareIce.CelisoReflection.reflectEnvironment ω) =
+          B.phaseValue σ x ω
+@SquareIce.ComponentBandBridge.AEActualBandData.reflectObservable_phaseObservable_eq_self : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+        SquareIce.CelisoReflection.AEObservableResponse.reflectObservable
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) =
+          SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ
+@SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_transpose_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+        (P Q : SquareIce.FiniteCell.Datum2),
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+            ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+              P)
+            ((SquareIce.FiniteCell.CelisoCorner.pairEquiv SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis)
+              Q) =
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν P Q
+@SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_reflect_pp_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+        (p q : EuclideanSpace ℝ (Fin 2)),
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+            (SquareIce.FiniteCell.pair (SquareIce.CelisoReflection.GridReflection.reflectDatumAxis p) 0)
+            (SquareIce.FiniteCell.pair (SquareIce.CelisoReflection.GridReflection.reflectDatumAxis q) 0) =
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+            (SquareIce.FiniteCell.pair p 0) (SquareIce.FiniteCell.pair q 0)
+@SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_reflect_qq_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν)
+        (p q : EuclideanSpace ℝ (Fin 2)),
+        SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+            (SquareIce.FiniteCell.pair 0 (SquareIce.CelisoReflection.GridReflection.reflectDatumAxis p))
+            (SquareIce.FiniteCell.pair 0 (SquareIce.CelisoReflection.GridReflection.reflectDatumAxis q)) =
+          SquareIce.CelisoReflection.AEObservableResponse.centreResponse D.π
+            (SquareIce.CelisoReflection.AEObservableResponse.phaseObservable B σ) hN ν hν
+            (SquareIce.FiniteCell.pair 0 p) (SquareIce.FiniteCell.pair 0 q)
+@SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCell_diagonalScalar_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+          SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellPPBlock D.π B σ hN ν hν =
+              SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellPPBlock D.π B σ hN ν hν 0 0 • 1 ∧
+            SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellQQBlock D.π B σ hN ν hν =
+              SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellQQBlock D.π B σ hN ν hν 0 0 • 1
+@SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    MeasureTheory.Measure SquareIce.Environment →
+      SquareIce.ComponentBandBridge.AEActualBandData D ι →
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase → {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → ℝ
+@SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    MeasureTheory.Measure SquareIce.Environment →
+      SquareIce.ComponentBandBridge.AEActualBandData D ι →
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase → {N : ℕ} → 0 < N → (ν : ℝ) → 0 < ν → ℝ
+SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal : ℝ → ℝ → Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ
+@SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect_nonneg : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν), 0 ≤ SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect μ B σ hN ν hν
+@SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellQQBlock_zero_zero_pos : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  0 < SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellQQBlock μ B σ hN ν hν 0 0
+@SquareIce.CelisoDuality.AESaturatedSameField.nu_le_fixedBandSbar : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure μ]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ}
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν), ν ≤ SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar μ B σ hN ν hν
+@SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellPPBlock_zero_zero_eq_sbar_defect : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure μ] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellPPBlock μ B σ hN ν hν 0 0 =
+    SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar μ B σ hN ν hν *
+      (1 + SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect μ B σ hN ν hν / 2)
+@SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellMatrix_celiso_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π →
+      MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π →
+          ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+            0 ≤ SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect D.π B σ hN ν hν ∧
+              0 < SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellQQBlock D.π B σ hN ν hν 0 0 ∧
+                ν ≤ SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar D.π B σ hN ν hν ∧
+                  SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellMatrix D.π B σ hN ν hν =
+                    SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal
+                      (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar D.π B σ hN ν hν)
+                      (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect D.π B σ hN ν hν)
+SquareIce.CelisoDuality.AESaturatedSameField.Client.symmetricBand_zero_fixedBand_celiso_nonzero_client : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (hν : 0 < 1) (a : SquareIce.InfiniteVolume.Axis),
+  have B := SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricBand 0;
+  have U := SquareIce.CelisoReflection.GridTranspose.squareRect 2 ⋯;
+  have R := SquareIce.FiniteCell.pair SquareIce.CelisoTranspose.SquareOrbit.e0 SquareIce.CelisoTranspose.SquareOrbit.e0;
+  Nonempty SquareIce.ComponentBandBridge.OddFaceIndex ∧
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        ∀ᵐ (ω : SquareIce.Environment) ∂SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π,
+          SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+      B.IsSeedSaturated ∧
+        0 <
+            SquareIce.CelisoDuality.AEChangingCellResidual.localGradientMoment U
+                (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                1 hν R +
+              SquareIce.CelisoDuality.AEChangingCellResidual.localResidualMoment U
+                (SquareIce.CelisoDuality.AEChangingCellResidual.phaseJointCellDataMap B σ U 0)
+                (SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π.prod
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+                1 hν R ∧
+          0 ≤
+              SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect
+                SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν ∧
+            0 <
+                SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellQQBlock
+                  SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν 0 0 ∧
+              1 ≤
+                  SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar
+                    SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν ∧
+                SquareIce.CelisoDuality.AENormalizedMeanCellFixedBand.normalizedMeanCellMatrix
+                    SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν =
+                  SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal
+                    (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar
+                      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν)
+                    (SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect
+                      SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.symmetricModel.π B σ ⋯ 1 hν)
+'SquareIce.ComponentBandBridge.AEActualBandData.eq_of_isSeedSaturated_of_scale_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.transposedSaturatedData_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.value_transpose_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.transposeObservable_phaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.finiteComponentAt_reflect_twice_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflect_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflect_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.components_reflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.componentPotentialOrZero_reflectEnvironment_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.value_reflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.oddFaceReflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflectedSaturatedData_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflect_reanchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflectedSaturatedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.phaseValue_reflect_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reflectObservable_phaseObservable_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_transpose_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_reflect_pp_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.centreResponse_reflect_qq_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCell_diagonalScalar_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.fixedBandSbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.fixedBandCelisoDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.fixedBandDefect_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellQQBlock_zero_zero_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.nu_le_fixedBandSbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellPPBlock_zero_zero_eq_sbar_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.normalizedMeanCellMatrix_celiso_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CelisoDuality.AESaturatedSameField.Client.symmetricBand_zero_fixedBand_celiso_nonzero_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

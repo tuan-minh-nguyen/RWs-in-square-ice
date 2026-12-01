@@ -1,0 +1,215 @@
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.add : {U : ℝ≥0} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      [inst_1 : Add E] →
+        [ContinuousAdd E] →
+          SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+            SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+              SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.add_apply : ∀ {U : ℝ≥0} {E : Type u_1} [inst : TopologicalSpace E]
+  [inst_1 : Add E] [inst_2 : ContinuousAdd E] (x y : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E)
+  (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)), ↑(x.add y) t = ↑x t + ↑y t
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.add_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.addContinuous : {U : ℝ≥0} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      [inst_1 : Add E] →
+        [ContinuousAdd E] →
+          SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+            (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) →
+              Continuous g → SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.addContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.addContinuous_apply : ∀ {U : ℝ≥0} {E : Type u_1}
+  [inst : TopologicalSpace E] [inst_1 : Add E] [inst_2 : ContinuousAdd E]
+  (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E)
+  (hg : Continuous g) (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)), ↑(x.addContinuous g hg) t = ↑x t + g t
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.addContinuous_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist_add_add_le : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  (a b c d : E),
+  SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist (a + c) (b + d) ≤
+    SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist a b + SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist c d
+'SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist_add_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.continuous_addContinuous : ∀ {U : ℝ≥0} {E : Type u_1} [inst : NormedAddCommGroup E]
+  (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) (hg : Continuous g),
+  Continuous fun x => x.addContinuous g hg
+'SquareIce.FullPlaneWalk.QuenchedJ1.continuous_addContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_addContinuous : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] {T : ℝ≥0} [inst_1 : NormedAddCommGroup E]
+  {X : Ω → SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval T E},
+  StronglyMeasurable X →
+    ∀ (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon T) → E) (hg : Continuous g),
+      StronglyMeasurable fun ω => (X ω).addContinuous g hg
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_addContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon : {E : Type u_1} →
+  [inst : TopologicalSpace E] → E → SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval 0 E
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon_apply : ∀ {E : Type u_1} [inst : TopologicalSpace E]
+  (v : E) (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon 0)),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon v) t = v
+'SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.uniformContinuous_constZeroHorizon : ∀ {E : Type u_1} [inst : PseudoMetricSpace E],
+  UniformContinuous SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval.constZeroHorizon
+'SquareIce.FullPlaneWalk.QuenchedJ1.uniformContinuous_constZeroHorizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPath : {E : Type u_1} →
+  [inst : TopologicalSpace E] →
+    (U T : ℝ≥0) →
+      0 < ↑T →
+        (SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E) →
+          SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+            SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPath_apply_realizedCount : ∀ {E : Type u_1}
+  [inst : TopologicalSpace E] (U T : ℝ≥0) (hT : 0 < ↑T)
+  (V : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+  (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPath U T hT V z) t =
+    V z ((SquareIce.FullPlaneWalk.realizedJumpClock z.1).count (↑T * ↑t))
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPath_apply_realizedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    (U T : ℝ≥0) →
+      0 < ↑T →
+        (SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E) →
+          (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) →
+            Continuous g →
+              SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+                SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift_apply : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] (U T : ℝ≥0) (hT : 0 < ↑T)
+  (V : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E)
+  (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) (hg : Continuous g)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+  (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift U T hT V g hg z) t =
+    V z ((SquareIce.FullPlaneWalk.realizedJumpClock z.1).count (↑T * ↑t)) + g t
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift_of_pos : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [SecondCountableTopology E] [BorelSpace E] (U T : ℝ≥0),
+  0 < ↑U →
+    ∀ (hT : 0 < ↑T) (V : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E),
+      (∀ (n : ℕ), Measurable fun z => V z n) →
+        ∀ (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) (hg : Continuous g),
+          StronglyMeasurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift U T hT V g hg)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift_horizon_zero : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [SecondCountableTopology E] [BorelSpace E] (T : ℝ≥0)
+  (hT : 0 < ↑T) (V : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E),
+  (∀ (n : ℕ), Measurable fun z => V z n) →
+    ∀ (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon 0) → E) (hg : Continuous g),
+      StronglyMeasurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift 0 T hT V g hg)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift_horizon_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [SecondCountableTopology E] [BorelSpace E] (U T : ℝ≥0)
+  (hT : 0 < ↑T) (V : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → E),
+  (∀ (n : ℕ), Measurable fun z => V z n) →
+    ∀ (g : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → E) (hg : Continuous g),
+      StronglyMeasurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift U T hT V g hg)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSubordinatedPathWithDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedCorrectedHoldingValue : (SquareIce.Environment →
+    WithLp 2 (ℝ × ℝ)) →
+  ℝ →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → WithLp 2 (ℝ × ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedCorrectedHoldingValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedContinuousCompensator : (U : ℝ≥0) →
+  (ℝ → WithLp 2 (ℝ × ℝ)) → ℝ → ℝ → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → WithLp 2 (ℝ × ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedContinuousCompensator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.continuous_normalizedContinuousCompensator : ∀ (U : ℝ≥0)
+  {H : ℝ → WithLp 2 (ℝ × ℝ)},
+  Continuous H →
+    ∀ (T a : ℝ),
+      Continuous (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedContinuousCompensator U H T a)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.continuous_normalizedContinuousCompensator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.measurable_normalizedCorrectedHoldingValue : ∀
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ (a : ℝ) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+      Measurable fun z =>
+        SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedCorrectedHoldingValue u a ω start z n
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.measurable_normalizedCorrectedHoldingValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath_eq_scaledSubordinatedPathWithDrift : ∀
+  (U : ℝ≥0) (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (H : ℝ → WithLp 2 (ℝ × ℝ)) {T : ℝ} (hT : 0 < T) (a : ℝ)
+  {Hcont : Continuous H} (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  let Tnn := ⟨T, ⋯⟩;
+  SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath U u H hT a ω start
+      z =
+    SquareIce.FullPlaneWalk.QuenchedJ1.scaledSubordinatedPathWithDrift U Tnn hT
+      (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedCorrectedHoldingValue u a ω start)
+      (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedContinuousCompensator U H T a) ⋯ z
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath_eq_scaledSubordinatedPathWithDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.stronglyMeasurable_normalizedAcceleratedCorrectedBoundedPath : ∀
+  (U : ℝ≥0) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ (H : ℝ → WithLp 2 (ℝ × ℝ)) {T : ℝ} (hT : 0 < T) (a : ℝ) {Hcont : Continuous H} (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice),
+      StronglyMeasurable
+        (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath U u H hT a
+          ω start)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.stronglyMeasurable_normalizedAcceleratedCorrectedBoundedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.aestronglyMeasurable_normalizedAcceleratedCorrectedBoundedPath : ∀
+  (U : ℝ≥0) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ (H : ℝ → WithLp 2 (ℝ × ℝ)) {T : ℝ} (hT : 0 < T) (a : ℝ) {Hcont : Continuous H} (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice),
+      AEStronglyMeasurable
+        (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath U u H hT a
+          ω start)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.aestronglyMeasurable_normalizedAcceleratedCorrectedBoundedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.stronglyMeasurable_concreteNonzeroCompensatorPath : ∀
+  (ω : SquareIce.Environment),
+  StronglyMeasurable
+    (SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedAcceleratedCorrectedBoundedPath 1 (fun x => 0)
+      (fun t => t • WithLp.toLp 2 (1, 0)) ⋯ 1 ω 0)
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.stronglyMeasurable_concreteNonzeroCompensatorPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.concreteNonzeroCompensator_at_one : SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.normalizedContinuousCompensator
+    1 (fun t => t • WithLp.toLp 2 (1, 0)) 1 1 ⟨1, ⋯⟩ ≠
+  0
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.concreteNonzeroCompensator_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

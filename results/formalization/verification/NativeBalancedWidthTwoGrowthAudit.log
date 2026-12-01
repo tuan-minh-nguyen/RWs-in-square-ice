@@ -1,0 +1,56 @@
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_widthTwo_real : ∀ (l : ℕ),
+  ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1))) = 2 * 2 ^ (l + 1) + 3 ^ (l + 1) + 1
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_widthTwo_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_div_three_pow : ∀ (l : ℕ),
+  ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1))) / 3 ^ (l + 1) =
+    2 * (2 / 3) ^ (l + 1) + 1 + (1 / 3) ^ (l + 1)
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_div_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_growth_bounds : ∀ (l : ℕ),
+  3 ^ (l + 1) ≤ Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1)) ∧
+    Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1)) ≤ 4 * 3 ^ (l + 1)
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_growth_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.nonempty_rectIceEnvironment : ∀ (l : ℕ),
+  Nonempty (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1))
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.nonempty_rectIceEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_div_three_pow : Filter.Tendsto
+  (fun l => ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1))) / 3 ^ (l + 1)) Filter.atTop (nhds 1)
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_div_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_root : Filter.Tendsto
+  (fun l => ↑(Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 (l + 1))) ^ (↑(l + 1))⁻¹) Filter.atTop (nhds 3)
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.card_all_two_eight : Fintype.card
+    (SquareIce.TorusLimit.RectIceEnvironment 2 8) =
+  7074
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.card_all_two_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.normalized_card_two_eight : ↑(Fintype.card
+        (SquareIce.TorusLimit.RectIceEnvironment 2 8)) /
+    3 ^ 8 =
+  262 / 243
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.normalized_card_two_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.growth_bounds_two_eight : 6561 ≤
+    Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 8) ∧
+  Fintype.card (SquareIce.TorusLimit.RectIceEnvironment 2 8) ≤ 26244
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.growth_bounds_two_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.nonempty_two_eight : Nonempty
+  (SquareIce.TorusLimit.RectIceEnvironment 2 8)
+'SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.nonempty_two_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

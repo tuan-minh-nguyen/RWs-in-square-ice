@@ -1,0 +1,246 @@
+'SquareIce.Analysis.RowBandSmallMassSpectrum.translate_rowSampleEnv_of_vertexMod_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.translate_ae_rowModel_of_vertexMod_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowTranslationPeriod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_iceArrowCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_directSkewDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_directSymmetricSkewDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.coeFn_symmetricPart_skewPart_phi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowSkewValue_neighbour_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_symmetricPart_skewPart_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hInverse_skewPart_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hMinusEnergy_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hMinusEnergy_skewPart_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_dualSkewEnergy_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_reversibleSourceField_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_sourceSpectralWeight_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_sourceWindowMass_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_exists_positive_sourceWindow_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_massiveResponse_le_two_hMinusEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_schur_lower_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_massiveResponse_bounded_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_exact_energies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_positive_sourceWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_massiveResponse_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.RowBandSmallMassSpectrum.translate_rowSampleEnv_of_vertexMod_eq_zero : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod 4 z = 0 →
+    ∀ (w : SquareIce.Environment.Torus.Vertex 4),
+      SquareIce.translate z (SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv w) =
+        SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv w
+@SquareIce.Analysis.RowBandSmallMassSpectrum.translate_ae_rowModel_of_vertexMod_eq_zero : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod 4 z = 0 →
+    SquareIce.translate z =ᵐ[SquareIce.Analysis.RowBandPhysicalResponse.rowModel.π] id
+SquareIce.Analysis.RowBandSmallMassSpectrum.rowTranslationPeriod : SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel 4
+SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift : SquareIce.Environment → ℂ
+SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_iceArrowCoefficient : ∀ (k : Fin 4),
+  Measurable fun ω => ↑(SquareIce.InfiniteVolume.StationaryModel.ActualDualSkew.iceArrowCoefficient ω k)
+SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_directSkewDrift : Measurable
+  (SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0)
+SquareIce.Analysis.RowBandSmallMassSpectrum.measurable_directSymmetricSkewDrift : Measurable
+  SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift
+SquareIce.Analysis.RowBandSmallMassSpectrum.coeFn_symmetricPart_skewPart_phi : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  ↑↑(D.symmetricPart (D.skewPart (D.phi 0))) =ᵐ[D.π]
+    SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift
+SquareIce.Analysis.RowBandSmallMassSpectrum.rowSkewValue_neighbour_cancel : ∀ (r : ZMod 4),
+  SquareIce.Analysis.RowBandPhysicalResponse.rowValue (r + 1 - 1) -
+        SquareIce.Analysis.RowBandPhysicalResponse.rowValue (r + 1 + 1) +
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowValue (r - 1 - 1) -
+        SquareIce.Analysis.RowBandPhysicalResponse.rowValue (r - 1 + 1)) =
+    0
+SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift_rowSampleEnv : ∀
+  (z : SquareIce.Environment.Torus.Vertex 4),
+  SquareIce.Analysis.RowBandSmallMassSpectrum.directSymmetricSkewDrift
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv z) =
+    -SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv z)
+SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_symmetricPart_skewPart_phi_zero : SquareIce.Analysis.RowBandPhysicalResponse.rowModel.symmetricPart
+    (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)) =
+  -SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hInverse_skewPart_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.hEquiv hlambda).symm
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)) =
+    (↑(lambda + 1))⁻¹ •
+      SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hMinusEnergy_phi_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.hMinusEnergy hlambda
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2 / (lambda + 1)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_hMinusEnergy_skewPart_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.hMinusEnergy hlambda
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)) =
+    ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+            (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+        2 /
+      (lambda + 1)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_dualSkewEnergy_phi_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.dualSkewEnergy hlambda
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+            (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+        2 /
+      (lambda + 1) ^ 3
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_reversibleSourceField_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.reversibleSourceField SquareIce.Analysis.RowBandPhysicalResponse.rowModel
+      hlambda (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    (↑(lambda + 1))⁻¹ •
+      SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_sourceSpectralWeight_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda) (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq 4),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight SquareIce.Analysis.RowBandPhysicalResponse.rowModel
+      hlambda q (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    (lambda + 1)⁻¹ ^ 2 *
+      SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.spectralWeight
+        SquareIce.Analysis.RowBandPhysicalResponse.rowModel q
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0))
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_sourceWindowMass_phi_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda)
+  (T : Finset (SquareIce.Analysis.PeriodicPhysicalSpectral.Freq 4)),
+  ∑ q ∈ T,
+      SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight
+        SquareIce.Analysis.RowBandPhysicalResponse.rowModel hlambda q
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    (lambda + 1)⁻¹ ^ 2 *
+      ∑ q ∈ T,
+        SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.spectralWeight
+          SquareIce.Analysis.RowBandPhysicalResponse.rowModel q
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+            (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0))
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_exists_positive_sourceWindow_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  0 <
+      ∑ q ∈ SquareIce.Analysis.PeriodicPhysicalSpectral.lowFrequencyWindow lambda,
+        SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight
+          SquareIce.Analysis.RowBandPhysicalResponse.rowModel hlambda q
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ∨
+    ∃ j,
+      0 <
+        ∑ q ∈ SquareIce.Analysis.PeriodicPhysicalSpectral.dyadicFrequencyBand lambda j,
+          SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight
+            SquareIce.Analysis.RowBandPhysicalResponse.rowModel hlambda q
+            (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_massiveResponse_le_two_hMinusEnergy : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse hlambda
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ≤
+    2 * (‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2 / (lambda + 1))
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_schur_lower_phi_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  2 *
+      ((‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2 / (lambda + 1)) ^ 2 /
+        (‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2 / (lambda + 1) +
+          ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+                  (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+              2 /
+            (lambda + 1) ^ 3)) ≤
+    SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse hlambda
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+@SquareIce.Analysis.RowBandSmallMassSpectrum.rowModel_massiveResponse_bounded_phi_zero : ∀ {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  lambda ≤ 1 →
+    have p := ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2;
+    have b :=
+      ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+            (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+        2;
+    2 * p ^ 2 / (4 * p + b) ≤
+        SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse hlambda
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ∧
+      SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse hlambda
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ≤
+        2 * p
+SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_exact_energies : SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.hMinusEnergy
+      ⋯ (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    2 * ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2 / 3 ∧
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.dissipativeSkewPair.dualSkewEnergy ⋯
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) =
+    8 *
+        ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+              (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+          2 /
+      27
+SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_positive_sourceWindow : 0 <
+    ∑ q ∈ SquareIce.Analysis.PeriodicPhysicalSpectral.lowFrequencyWindow (1 / 2),
+      SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight
+        SquareIce.Analysis.RowBandPhysicalResponse.rowModel ⋯ q
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ∨
+  ∃ j,
+    0 <
+      ∑ q ∈ SquareIce.Analysis.PeriodicPhysicalSpectral.dyadicFrequencyBand (1 / 2) j,
+        SquareIce.Analysis.PeriodicPhysicalSpectral.sourceSpectralWeight
+          SquareIce.Analysis.RowBandPhysicalResponse.rowModel ⋯ q
+          (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)
+SquareIce.Analysis.RowBandSmallMassSpectrumClient.rowModel_half_massiveResponse_bounded : have p :=
+  ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0‖ ^ 2;
+have b :=
+  ‖SquareIce.Analysis.RowBandPhysicalResponse.rowModel.skewPart
+        (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0)‖ ^
+    2;
+2 * p ^ 2 / (4 * p + b) ≤
+    SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse ⋯
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ∧
+  SquareIce.Analysis.RowBandPhysicalResponse.rowModel.massiveResponse ⋯
+      (SquareIce.Analysis.RowBandPhysicalResponse.rowModel.phi 0) ≤
+    2 * p

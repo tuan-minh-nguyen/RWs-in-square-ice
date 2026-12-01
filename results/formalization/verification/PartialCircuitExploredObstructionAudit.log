@@ -1,0 +1,226 @@
+@SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_congr_of_evenSpin : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+        SquareIce.EvenFace z → @Eq.{1} Int (SquareIce.evenSpin h z) (SquareIce.evenSpin g z)) →
+    Iff (SquareIce.SignedAgreementCircuit h κ γ) (SquareIce.SignedAgreementCircuit g κ γ)
+'SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_congr_of_evenSpin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.fixedSignedAgreementCircuitEvent : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    Int →
+      List.{0} SquareIce.InfiniteVolume.Lattice → Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst)
+'SquareIce.TorusLimit.DKKLMPolarExplored.fixedSignedAgreementCircuitEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.isPolarInteriorEvent_fixedSignedAgreementCircuit : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.Inside L D z) →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent L inst D
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.fixedSignedAgreementCircuitEvent L inst κ γ)
+'SquareIce.TorusLimit.DKKLMPolarExplored.isPolarInteriorEvent_fixedSignedAgreementCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedSignedAgreementCircuit : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+        Not (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.Inside L D z)) →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarExteriorEvent L inst D
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.fixedSignedAgreementCircuitEvent L inst κ γ)
+'SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedSignedAgreementCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedOpenEdge : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (z : SquareIce.Environment.Torus.Vertex L),
+  Not (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.InsideSquare L D z) →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarExteriorEvent L inst D
+      (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L inst) fun a =>
+        @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@Prod.snd.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L)) a)
+          z)
+'SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedOpenEdge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit : List.{0} SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit' does not depend on any axioms
+SquareIce.TorusLimit.DKKLMPolarExplored.oddFace_scarFreeWindowSeed : SquareIce.OddFace
+  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.oddFace_scarFreeWindowSeed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_scarFreeWindowCircuit : SquareIce.SignedAgreementCircuit
+  SquareIce.TorusLimit.flatOddHeight (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit
+'SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_scarFreeWindowCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_scarFreeWindowCircuit : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.flatOddHeight (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit
+'SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_scarFreeWindowCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit_mem_window : ∀ (L : Nat),
+  @Eq.{1} Nat L (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) →
+    ∀ (w : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+          SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit w →
+        And
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@Prod.fst.{0, 0} Int Int w))
+          (And
+            (@LE.le.{0} Int Int.instLEInt (@Prod.fst.{0, 0} Int Int w)
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt L)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (And
+              (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@Prod.snd.{0, 0} Int Int w))
+              (@LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int w)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt L)
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit_mem_window' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.origin_not_mem_scarFreeWindowCircuitInterior : Pick.toReal
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))) ∉
+  SquareIce.boundedComplementInterior
+    (@SquareIce.agreementCircuitPolygon SquareIce.TorusLimit.flatOddHeight
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit
+      SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_scarFreeWindowCircuit)
+'SquareIce.TorusLimit.DKKLMPolarExplored.origin_not_mem_scarFreeWindowCircuitInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.no_negative_subarc_scarFreeWindowCircuit : ∀
+  {minus : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @HasSubset.Subset.{0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instHasSubset.{0} SquareIce.InfiniteVolume.Lattice) minus
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit →
+    SquareIce.SignedAgreementPath SquareIce.TorusLimit.flatOddHeight
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) minus →
+      ∀ {m : SquareIce.InfiniteVolume.Lattice},
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) minus m →
+          False
+'SquareIce.TorusLimit.DKKLMPolarExplored.no_negative_subarc_scarFreeWindowCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.twoGaugeHeight_scarFreeSample : @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+  (@SquareIce.TorusLimit.twoGaugeHeight
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    ⋯
+    (@Prod.mk.{0, 0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        ⋯)
+      Bool
+      (@SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯)
+      Bool.false))
+  SquareIce.TorusLimit.flatOddHeight
+'SquareIce.TorusLimit.DKKLMPolarExplored.twoGaugeHeight_scarFreeSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeEnvironmentNonempty : Nonempty.{1}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯)
+'SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeEnvironmentNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState : @SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+  (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯
+'SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.twoGaugeHeight_scarFreeAuxState : @Eq.{1}
+  (SquareIce.InfiniteVolume.Lattice → Int)
+  (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯
+    (@Prod.fst.{0, 0}
+      (Prod.{0, 0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯)
+        Bool)
+      (Finset.{0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState))
+  SquareIce.TorusLimit.flatOddHeight
+'SquareIce.TorusLimit.DKKLMPolarExplored.twoGaugeHeight_scarFreeAuxState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_mem_support : @Membership.mem.{0, 0}
+  (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+    ⋯)
+  (Set.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+      ⋯))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+      ⋯))
+  (@PMF.support.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+      ⋯)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeEnvironmentNonempty
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) ⋯))
+  SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState
+'SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_mem_support' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_scarFreeAuxState : SquareIce.SignedAgreementCircuit
+  (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯
+    (@Prod.fst.{0, 0}
+      (Prod.{0, 0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯)
+        Bool)
+      (Finset.{0} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit
+'SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementCircuit_scarFreeAuxState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMPolarExplored.no_scarFree_polarWindow_negative_arc : ∀
+  {minus : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @HasSubset.Subset.{0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instHasSubset.{0} SquareIce.InfiniteVolume.Lattice) minus
+      SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeWindowCircuit →
+    SquareIce.SignedAgreementPath
+        (@SquareIce.TorusLimit.twoGaugeHeight (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯
+          (@Prod.fst.{0, 0}
+            (Prod.{0, 0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) ⋯)
+              Bool)
+            (Finset.{0}
+              (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+            SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) minus →
+      ∀ {m : SquareIce.InfiniteVolume.Lattice},
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) minus m →
+          False
+'SquareIce.TorusLimit.DKKLMPolarExplored.no_scarFree_polarWindow_negative_arc' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Audited 27 declarations in SquareIce.TorusLimit.PartialCircuitExploredObstruction; only permitted axioms occur

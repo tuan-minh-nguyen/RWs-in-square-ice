@@ -1,0 +1,217 @@
+@SquareIce.TorusLimit.ConditionalFiber.card_subtype_val_fiber_le.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] (p : α → Prop)
+  [inst_1 : Fintype.{u_1} (@Subtype.{u_1 + 1} α p)] (f : Prod.{u_1, u_3} α γ → β) (t : γ) (b : β) (K : Real),
+  @LE.le.{0} Real Real.instLE
+      (@Nat.cast.{0} Real Real.instNatCast
+        (@Fintype.card.{u_1} (@Subtype.{u_1 + 1} α fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+          (@Subtype.fintype.{u_1} α (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+            (fun a => Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)) inst)))
+      K →
+    @LE.le.{0} Real Real.instLE
+      (@Nat.cast.{0} Real Real.instNatCast
+        (@Fintype.card.{u_1}
+          (@Subtype.{u_1 + 1} (@Subtype.{u_1 + 1} α p) fun a =>
+            @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ (@Subtype.val.{u_1 + 1} α p a) t)) b)
+          (@Subtype.fintype.{u_1} (@Subtype.{u_1 + 1} α p)
+            (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ (@Subtype.val.{u_1 + 1} α p a) t)) b)
+            (fun a =>
+              Classical.propDecidable
+                (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ (@Subtype.val.{u_1 + 1} α p a) t)) b))
+            inst_1)))
+      K
+@SquareIce.TorusLimit.ConditionalFiber.map_prod_uniform_of_eq_map.{u_1, u_2, u_3,
+    u_4} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype.{u_1} α]
+  [inst_1 : Fintype.{u_3} γ] [inst_2 : Nonempty.{u_1 + 1} α] [inst_3 : Nonempty.{u_3 + 1} γ]
+  [inst_4 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_4] [inst_6 : MeasurableSpace.{u_2} β]
+  [inst_7 : MeasurableSpace.{u_3} γ] [@MeasurableSingletonClass.{u_3} γ inst_7] [inst_9 : MeasurableSpace.{u_4} δ]
+  (ν : @MeasureTheory.Measure.{u_4} δ inst_9) (l : α → δ),
+  @Measurable.{u_1, u_4} α δ inst_4 inst_9 l →
+    @Eq.{u_4 + 1} (@MeasureTheory.Measure.{u_4} δ inst_9) ν
+        (@MeasureTheory.Measure.map.{u_1, u_4} α δ inst_4 inst_9 l
+          (@PMF.toMeasure.{u_1} α inst_4 (@PMF.uniformOfFintype.{u_1} α inst inst_2))) →
+      ∀ (g : Prod.{u_4, u_3} δ γ → β),
+        @Measurable.{max u_3 u_4, u_2} (Prod.{u_4, u_3} δ γ) β (@Prod.instMeasurableSpace.{u_4, u_3} δ γ inst_9 inst_7)
+            inst_6 g →
+          @Eq.{u_2 + 1} (@MeasureTheory.Measure.{u_2} β inst_6)
+            (@MeasureTheory.Measure.map.{max u_3 u_4, u_2} (Prod.{u_4, u_3} δ γ) β
+              (@Prod.instMeasurableSpace.{u_4, u_3} δ γ inst_9 inst_7) inst_6 g
+              (@MeasureTheory.Measure.prod.{u_4, u_3} δ γ inst_9 inst_7 ν
+                (@PMF.toMeasure.{u_3} γ inst_7 (@PMF.uniformOfFintype.{u_3} γ inst_1 inst_3))))
+            (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+              (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_4 inst_7) inst_6
+              (fun p => g (@Prod.mk.{u_4, u_3} δ γ (l (@Prod.fst.{u_1, u_3} α γ p)) (@Prod.snd.{u_1, u_3} α γ p)))
+              (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_4 inst_7
+                (@PMF.toMeasure.{u_1} α inst_4 (@PMF.uniformOfFintype.{u_1} α inst inst_2))
+                (@PMF.toMeasure.{u_3} γ inst_7 (@PMF.uniformOfFintype.{u_3} γ inst_1 inst_3))))
+@SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_apply_singleton.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] [Fintype.{u_2} β]
+  [inst_2 : Fintype.{u_3} γ] [inst_3 : Nonempty.{u_1 + 1} α] [inst_4 : Nonempty.{u_3 + 1} γ]
+  [inst_5 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [@MeasurableSingletonClass.{u_2} β inst_7] [inst_9 : MeasurableSpace.{u_3} γ]
+  [@MeasurableSingletonClass.{u_3} γ inst_9] (f : Prod.{u_1, u_3} α γ → β),
+  @Measurable.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7
+      f →
+    ∀ (b : β),
+      @Eq.{1} Real
+        (@MeasureTheory.Measure.real.{u_2} β inst_7
+          (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+            (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7 f
+            (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_5 inst_9
+              (@PMF.toMeasure.{u_1} α inst_5 (@PMF.uniformOfFintype.{u_1} α inst inst_3))
+              (@PMF.toMeasure.{u_3} γ inst_9 (@PMF.uniformOfFintype.{u_3} γ inst_2 inst_4))))
+          (@Singleton.singleton.{u_2, u_2} β (Set.{u_2} β) (@Set.instSingletonSet.{u_2} β) b))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (∑ t,
+            @HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (∑ a,
+                @ite.{1} Real (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                  (Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_3} γ inst_2)))
+          (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst)))
+@SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_le_of_card_fiber_le.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] [Fintype.{u_2} β]
+  [inst_2 : Fintype.{u_3} γ] [inst_3 : Nonempty.{u_1 + 1} α] [inst_4 : Nonempty.{u_3 + 1} γ]
+  [inst_5 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [@MeasurableSingletonClass.{u_2} β inst_7] [inst_9 : MeasurableSpace.{u_3} γ]
+  [@MeasurableSingletonClass.{u_3} γ inst_9] (f : Prod.{u_1, u_3} α γ → β),
+  @Measurable.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7
+      f →
+    ∀ (K : Real),
+      (∀ (b : β) (t : γ),
+          @LE.le.{0} Real Real.instLE
+            (@Nat.cast.{0} Real Real.instNatCast
+              (@Fintype.card.{u_1} (@Subtype.{u_1 + 1} α fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                (@Subtype.fintype.{u_1} α (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                  (fun a => Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)) inst)))
+            K) →
+        ∀ (b : β),
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.Measure.real.{u_2} β inst_7
+              (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+                (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7 f
+                (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_5 inst_9
+                  (@PMF.toMeasure.{u_1} α inst_5 (@PMF.uniformOfFintype.{u_1} α inst inst_3))
+                  (@PMF.toMeasure.{u_3} γ inst_9 (@PMF.uniformOfFintype.{u_3} γ inst_2 inst_4))))
+              (@Singleton.singleton.{u_2, u_2} β (Set.{u_2} β) (@Set.instSingletonSet.{u_2} β) b))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) K
+              (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst)))
+@SquareIce.TorusLimit.ConditionalFiber.measureMass_le_of_uniform_prod_map.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] [inst_1 : Fintype.{u_2} β]
+  [inst_2 : Fintype.{u_3} γ] [inst_3 : Nonempty.{u_1 + 1} α] [inst_4 : Nonempty.{u_3 + 1} γ]
+  [inst_5 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [inst_8 : @MeasurableSingletonClass.{u_2} β inst_7] [inst_9 : MeasurableSpace.{u_3} γ]
+  [@MeasurableSingletonClass.{u_3} γ inst_9] (μ : @MeasureTheory.ProbabilityMeasure.{u_2} β inst_7)
+  (f : Prod.{u_1, u_3} α γ → β),
+  @Measurable.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7
+      f →
+    @Eq.{u_2 + 1} (@MeasureTheory.Measure.{u_2} β inst_7) (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_2} β inst_7 μ)
+        (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+          (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7 f
+          (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_5 inst_9
+            (@PMF.toMeasure.{u_1} α inst_5 (@PMF.uniformOfFintype.{u_1} α inst inst_3))
+            (@PMF.toMeasure.{u_3} γ inst_9 (@PMF.uniformOfFintype.{u_3} γ inst_2 inst_4)))) →
+      ∀ (K : Real),
+        (∀ (b : β) (t : γ),
+            @LE.le.{0} Real Real.instLE
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@Fintype.card.{u_1} (@Subtype.{u_1 + 1} α fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                  (@Subtype.fintype.{u_1} α (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                    (fun a => Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)) inst)))
+              K) →
+          ∀ (b : β),
+            @LE.le.{0} Real Real.instLE
+              (@SquareIce.TorusLimit.FiniteEntropy.measureMass.{u_2} β inst_1 inst_7 inst_8 μ b)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) K
+                (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst)))
+@SquareIce.TorusLimit.ConditionalFiber.log_card_sub_log_le_probabilityEntropy_of_uniform_prod_map.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] [inst_1 : Fintype.{u_2} β]
+  [inst_2 : Fintype.{u_3} γ] [inst_3 : Nonempty.{u_1 + 1} α] [inst_4 : Nonempty.{u_3 + 1} γ]
+  [inst_5 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [inst_8 : @MeasurableSingletonClass.{u_2} β inst_7] [inst_9 : MeasurableSpace.{u_3} γ]
+  [@MeasurableSingletonClass.{u_3} γ inst_9] (μ : @MeasureTheory.ProbabilityMeasure.{u_2} β inst_7)
+  (f : Prod.{u_1, u_3} α γ → β),
+  @Measurable.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7
+      f →
+    @Eq.{u_2 + 1} (@MeasureTheory.Measure.{u_2} β inst_7) (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_2} β inst_7 μ)
+        (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+          (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7 f
+          (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_5 inst_9
+            (@PMF.toMeasure.{u_1} α inst_5 (@PMF.uniformOfFintype.{u_1} α inst inst_3))
+            (@PMF.toMeasure.{u_3} γ inst_9 (@PMF.uniformOfFintype.{u_3} γ inst_2 inst_4)))) →
+      ∀ (K : Real),
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K →
+          (∀ (b : β) (t : γ),
+              @LE.le.{0} Real Real.instLE
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (@Fintype.card.{u_1}
+                    (@Subtype.{u_1 + 1} α fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                    (@Subtype.fintype.{u_1} α (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                      (fun a => Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)) inst)))
+                K) →
+            @LE.le.{0} Real Real.instLE
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (Real.log (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst))) (Real.log K))
+              (@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{u_2} β inst_1 inst_7 inst_8 μ)
+@SquareIce.TorusLimit.ConditionalFiber.log_card_sub_two_mul_log_two_le_probabilityEntropy_of_uniform_prod_map.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype.{u_1} α] [inst_1 : Fintype.{u_2} β]
+  [inst_2 : Fintype.{u_3} γ] [inst_3 : Nonempty.{u_1 + 1} α] [inst_4 : Nonempty.{u_3 + 1} γ]
+  [inst_5 : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst_5] [inst_7 : MeasurableSpace.{u_2} β]
+  [inst_8 : @MeasurableSingletonClass.{u_2} β inst_7] [inst_9 : MeasurableSpace.{u_3} γ]
+  [@MeasurableSingletonClass.{u_3} γ inst_9] (μ : @MeasureTheory.ProbabilityMeasure.{u_2} β inst_7)
+  (f : Prod.{u_1, u_3} α γ → β),
+  @Measurable.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7
+      f →
+    @Eq.{u_2 + 1} (@MeasureTheory.Measure.{u_2} β inst_7) (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_2} β inst_7 μ)
+        (@MeasureTheory.Measure.map.{max u_1 u_3, u_2} (Prod.{u_1, u_3} α γ) β
+          (@Prod.instMeasurableSpace.{u_1, u_3} α γ inst_5 inst_9) inst_7 f
+          (@MeasureTheory.Measure.prod.{u_1, u_3} α γ inst_5 inst_9
+            (@PMF.toMeasure.{u_1} α inst_5 (@PMF.uniformOfFintype.{u_1} α inst inst_3))
+            (@PMF.toMeasure.{u_3} γ inst_9 (@PMF.uniformOfFintype.{u_3} γ inst_2 inst_4)))) →
+      ∀ (N : Nat),
+        (∀ (b : β) (t : γ),
+            @LE.le.{0} Real Real.instLE
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@Fintype.card.{u_1} (@Subtype.{u_1 + 1} α fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                  (@Subtype.fintype.{u_1} α (fun a => @Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)
+                    (fun a => Classical.propDecidable (@Eq.{u_2 + 1} β (f (@Prod.mk.{u_1, u_3} α γ a t)) b)) inst)))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N))) →
+          @LE.le.{0} Real Real.instLE
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (Real.log (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{u_1} α inst)))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@Nat.cast.{0} Real Real.instNatCast N))
+                (Real.log
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+            (@SquareIce.TorusLimit.FiniteEntropy.probabilityEntropy.{u_2} β inst_1 inst_7 inst_8 μ)
+'SquareIce.TorusLimit.ConditionalFiber.card_subtype_val_fiber_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.map_prod_uniform_of_eq_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_apply_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_le_of_card_fiber_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.measureMass_le_of_uniform_prod_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.log_card_sub_log_le_probabilityEntropy_of_uniform_prod_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ConditionalFiber.log_card_sub_two_mul_log_two_le_probabilityEntropy_of_uniform_prod_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

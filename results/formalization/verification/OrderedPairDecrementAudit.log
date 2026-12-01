@@ -1,0 +1,104 @@
+SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent : (L : ℕ) →
+  [inst : NeZero L] →
+    [Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] →
+      SquareIce.InfiniteVolume.Lattice → ℕ → Fin 4 → ℤ → ℕ → Set (SquareIce.TorusLimit.ZeroWindingEnvironment L)
+'SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent_eq_preimage : ∀ {L : ℕ} [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ)
+  (d : Fin 4) (sign : ℤ) (m : ℕ),
+  48 * SquareIce.crossingN t + 1 < L →
+    SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d sign m =
+      (fun ω => SquareIce.TorusLimit.periodicLift ↑ω) ⁻¹' SquareIce.TorusLimit.orderedCrossingEvent x t d sign m
+'SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent_eq_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedPairDecrement.measureReal_zeroWinding_eq_sum_exteriorConditional : ∀ (L : ℕ)
+  [inst : NeZero L] [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)]
+  (D : Set SquareIce.InfiniteVolume.Lattice) (S : Set (SquareIce.TorusLimit.ZeroWindingEnvironment L)),
+  (SquareIce.TorusLimit.zeroWindingMeasure L).real S =
+    ∑ ω,
+      (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L D ω).toMeasure.real S *
+        (SquareIce.TorusLimit.zeroWindingMeasure L).real {ω}
+'SquareIce.TorusLimit.OrderedPairDecrement.measureReal_zeroWinding_eq_sum_exteriorConditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.OrderedPairDecrement.measureReal_odd_inter_eq_next_add_residual : ∀ {α : Type u_1}
+  [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) [MeasureTheory.IsFiniteMeasure μ] (O N E : Set α),
+  N ⊆ O → MeasurableSet O → MeasurableSet N → MeasurableSet E → μ.real (O ∩ E) = μ.real (N ∩ E) + μ.real ((O ∩ E) \ N)
+'SquareIce.TorusLimit.OrderedPairDecrement.measureReal_odd_inter_eq_next_add_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedPairDecrement.zeroWinding_measureReal_next_le_of_fiberwise_block : ∀ (L : ℕ)
+  [inst : NeZero L] [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)]
+  (D : Set SquareIce.InfiniteVolume.Lattice) (O N E B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment L)) (δ : ℝ),
+  N ⊆ O →
+    B ⊆ O ∩ E →
+      Disjoint B N →
+        (∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment L),
+            δ * (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L D ω).toMeasure.real (O ∩ E) ≤
+              (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L D ω).toMeasure.real B) →
+          (SquareIce.TorusLimit.zeroWindingMeasure L).real (N ∩ E) ≤
+            (1 - δ) * (SquareIce.TorusLimit.zeroWindingMeasure L).real (O ∩ E)
+'SquareIce.TorusLimit.OrderedPairDecrement.zeroWinding_measureReal_next_le_of_fiberwise_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedPairDecrement.zeroWinding_orderedPair_le_of_fiberwise_block : ∀ (L : ℕ) [inst : NeZero L]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment L)] (D : Set SquareIce.InfiniteVolume.Lattice)
+  (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ) (d : Fin 4) (j : ℕ) (δ : ℝ)
+  (E B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment L)),
+  48 * SquareIce.crossingN t + 1 < L →
+    B ⊆
+        SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d 1
+            (2 * j + 1) ∩
+          E →
+      Disjoint B
+          (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d 1
+            (2 * (j + 1))) →
+        (∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment L),
+            δ *
+                (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L D ω).toMeasure.real
+                  (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d 1
+                      (2 * j + 1) ∩
+                    E) ≤
+              (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw L D ω).toMeasure.real B) →
+          (SquareIce.TorusLimit.zeroWindingMeasure L).real
+              (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d 1
+                  (2 * (j + 1)) ∩
+                E) ≤
+            (1 - δ) *
+              (SquareIce.TorusLimit.zeroWindingMeasure L).real
+                (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L x (SquareIce.crossingN t) d 1
+                    (2 * j + 1) ∩
+                  E)
+'SquareIce.TorusLimit.OrderedPairDecrement.zeroWinding_orderedPair_le_of_fiberwise_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.OrderedPairDecrement.zeroWindingProbability_orderedPair_le_of_fiberwise_block : ∀ (k : ℕ)
+  (D : Set SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ) (d : Fin 4) (j : ℕ) (δ : ℝ)
+  (E : Set SquareIce.Environment) (B : Set (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * (k + 1)))),
+  MeasurableSet E →
+    48 * SquareIce.crossingN t + 1 < 2 * (k + 1) →
+      B ⊆
+          SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent (2 * (k + 1)) x (SquareIce.crossingN t) d
+              1 (2 * j + 1) ∩
+            (fun ω => SquareIce.TorusLimit.periodicLift ↑ω) ⁻¹' E →
+        Disjoint B
+            (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent (2 * (k + 1)) x (SquareIce.crossingN t)
+              d 1 (2 * (j + 1))) →
+          (∀ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment (2 * (k + 1))),
+              δ *
+                  (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw (2 * (k + 1)) D ω).toMeasure.real
+                    (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent (2 * (k + 1)) x
+                        (SquareIce.crossingN t) d 1 (2 * j + 1) ∩
+                      (fun ω => SquareIce.TorusLimit.periodicLift ↑ω) ⁻¹' E) ≤
+                (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw (2 * (k + 1)) D ω).toMeasure.real B) →
+            (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                (SquareIce.TorusLimit.orderedCrossingEvent x t d 1 (2 * (j + 1)) ∩ E) ≤
+              (1 - δ) *
+                (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                  (SquareIce.TorusLimit.orderedCrossingEvent x t d 1 (2 * j + 1) ∩ E)
+'SquareIce.TorusLimit.OrderedPairDecrement.zeroWindingProbability_orderedPair_le_of_fiberwise_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

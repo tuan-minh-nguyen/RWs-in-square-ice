@@ -1,0 +1,189 @@
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq : {α : Type u_1} →
+  {ι : Type u_2} → (V : Finset ι) → @Finset.Nonempty ι V → (ι → α → Real) → α → Real
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq_nonneg : ∀ {α : Type u_1} {ι : Type u_2} (V : Finset ι)
+  (hV : @Finset.Nonempty ι V) (X : ι → α → Real) (ω : α),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq α ι V hV X ω)
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq_pow_le_sum : ∀ {α : Type u_1} {ι : Type u_2}
+  (V : Finset ι) (hV : @Finset.Nonempty ι V) (X : ι → α → Real) (ω : α) (k : Nat),
+  @LE.le Real Real.instLE
+    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+      (@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq α ι V hV X ω) k)
+    (∑ x ∈ V,
+      @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) (X x ω)
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k))
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq_pow_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.integral_finiteSetMaxSq_pow_le : ∀ {α : Type u_1} {ι : Type u_2}
+  [inst : MeasurableSpace α] (μ : @MeasureTheory.Measure α inst) [@MeasureTheory.IsProbabilityMeasure α inst μ]
+  (V : Finset ι) (hV : @Finset.Nonempty ι V) (X : ι → α → Real),
+  (∀ (x : ι),
+      @Membership.mem ι (Finset ι) (@SetLike.instMembership (Finset ι) ι (@Finset.instSetLike ι)) V x →
+        @Measurable α Real inst Real.measurableSpace (X x)) →
+    (∀ (x : ι),
+        @Membership.mem ι (Finset ι) (@SetLike.instMembership (Finset ι) ι (@Finset.instSetLike ι)) V x →
+          ∀ (p : Nat),
+            @MeasureTheory.Integrable Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@SeminormedAddGroup.toContinuousENorm Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))))
+              α inst
+              (fun ω =>
+                @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                  (X x ω)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+              μ) →
+      ∀ {k p : Nat},
+        @LE.le Nat instLENat k p →
+          ∀ {A K : Real},
+            @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) A →
+              @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) K →
+                @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast (@Finset.card ι V))
+                    (@HPow.hPow Real Nat Real
+                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯)) p) →
+                  (∀ (x : ι),
+                      @Membership.mem ι (Finset ι) (@SetLike.instMembership (Finset ι) ι (@Finset.instSetLike ι)) V x →
+                        @LE.le Real Real.instLE
+                          (@MeasureTheory.integral α Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                            inst μ fun ω =>
+                            @HPow.hPow Real Nat Real
+                              (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) (X x ω)
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) A
+                            (@HPow.hPow Real Nat Real
+                              (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) K p))) →
+                    @LE.le Real Real.instLE
+                      (@MeasureTheory.integral α Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                        inst μ fun ω =>
+                        @HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq α ι V hV X ω) k)
+                      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) A)
+                        (@HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                            (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                            K)
+                          k))
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.integral_finiteSetMaxSq_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.exists_finiteSetMomentOrder : ∀ {ι : Type u_1} (V : Finset ι)
+  (k : Nat),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
+    ∃ p,
+      And (@LE.le Nat instLENat k p)
+        (And (@LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p)
+          (And
+            (@LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast (@Finset.card ι V))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯)) p))
+            (@LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast p)
+              (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast k)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+                (Real.logb (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast (@Finset.card ι V))))))))
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.exists_finiteSetMomentOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.O3FiniteSetMaximum.exists_intervalFiniteSetMaxSq_pow_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∃ A B,
+        And (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) A)
+          (And (@LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) B)
+            (∀ (k : Nat),
+              @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
+                ∀ (R L : Real),
+                  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) R →
+                    ∀ (V : Finset SquareIce.InfiniteVolume.Lattice)
+                      (hV : @Finset.Nonempty SquareIce.InfiniteVolume.Lattice V),
+                      @LE.le Real Real.instLE
+                        (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                          @HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.finiteSetMaxSq SquareIce.Environment
+                              SquareIce.InfiniteVolume.Lattice V hV
+                              (fun x =>
+                                SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween
+                                  R L
+                                  (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder D
+                                    ⋯ R L x)
+                                  x)
+                              ω)
+                            k)
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) A
+                            (@HPow.hPow Real Nat Real
+                              (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) B
+                                (@Nat.cast Real Real.instNatCast (SquareIce.BandMoments.bandJ R L)))
+                              k))
+                          (@HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                              (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                                (@Nat.cast Real Real.instNatCast k)
+                                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+                              (Real.logb
+                                (@OfNat.ofNat Real (nat_lit 2)
+                                  (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                                  (@OfNat.ofNat Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                                  (@Nat.cast Real Real.instNatCast (@Finset.card SquareIce.InfiniteVolume.Lattice V)))))
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)))))
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.exists_intervalFiniteSetMaxSq_pow_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.O3FiniteSetMaximum.bandJ_le_natural_log_width : ∀ {R L : Real},
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) R →
+    @LE.le Real Real.instLE R L →
+      @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast (SquareIce.BandMoments.bandJ R L))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+            (@Inv.inv Real Real.instInv
+              (Real.log (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))))
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (Real.log
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) L R))))
+'SquareIce.ComponentBandBridge.O3FiniteSetMaximum.bandJ_le_natural_log_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

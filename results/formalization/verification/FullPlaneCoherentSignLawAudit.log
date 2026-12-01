@@ -1,0 +1,401 @@
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω → (↥s → Bool) → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      (↥s → Bool) →
+        (↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool) → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.componentIndex_surjective : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  Function.Surjective (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.componentIndex_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch_unique : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (σ : ↥s → Bool)
+  {ε τ : ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool},
+  SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch hgood σ ε →
+    SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch hgood σ τ → ε = τ
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.exists_markSignMatch_iff : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (σ : ↥s → Bool),
+  (∃ ε, SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignMatch hgood σ ε) ↔
+    SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible hgood σ
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.exists_markSignMatch_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  (↥s → Bool) → SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s 1
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.expect_markSignObservable : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (σ : ↥s → Bool),
+  (Finset.univ.expect fun ε =>
+      (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable σ).apply hgood ε) =
+    if SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible hgood σ then
+      (2 ^ Fintype.card ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood))⁻¹
+    else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.expect_markSignObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.ActualMarkSigns : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  (↥s → Bool) → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.ActualMarkSigns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  (↥s → Bool) → Set SquareIce.Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.actual_markSignObservable : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (ω : SquareIce.Environment),
+  (if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω then
+      (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable σ).apply h
+        (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+    else 0) =
+    if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1 else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.actual_markSignObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markedComponentRadius : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} → SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω → ℕ
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markedComponentRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.goodSeeds_and_complement_eq_of_agree_markedBox : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  (∀
+      z ∈
+        SquareIce.boxFaces
+          (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markedComponentRadius hgood + 1),
+      SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) →
+    ∃ (_ : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+      ∀ (i : ↥s),
+        SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑i =
+          SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.goodSeeds_and_complement_eq_of_agree_markedBox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponent_eq_of_complement_eq : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) (i : ↥s),
+  SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑i =
+      SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hω i =
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hη i
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponent_eq_of_complement_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponent_eq_of_complement_eq_of_marks : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) (i j : ↥s),
+  SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑j =
+      SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hω i =
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hη j
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponent_eq_of_complement_eq_of_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponents_eq_of_complement_eq : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+  (∀ (i : ↥s),
+      SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑i =
+        SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i) →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hω =
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hη
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.physicalComponents_eq_of_complement_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.componentIndex_eq_iff_of_complement_eq : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+  (∀ (i : ↥s),
+      SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑i =
+        SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i) →
+    ∀ (i j : ↥s),
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hω i =
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hω j ↔
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hη i =
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hη j
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.componentIndex_eq_iff_of_complement_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignCompatible_iff_of_complement_eq : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω η : SquareIce.Environment}
+  (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) (σ : ↥s → Bool),
+  (∀ (i : ↥s),
+      SquareIce.complementComponent (SquareIce.normalizedHeight η) ↑↑i =
+        SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i) →
+    (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible hω σ ↔
+      SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible hη σ)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignCompatible_iff_of_complement_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  (↥s → Bool) → ℕ → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.heightLocallyPersistent_fairStratum : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (n : ℕ),
+  SquareIce.ComponentBandBridge.HeightLocallyPersistent
+    (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum σ n)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.heightLocallyPersistent_fairStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_fairStratum : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (n : ℕ),
+  MeasurableSet {ω | SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum σ n ω}
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_fairStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  (↥s → Bool) → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage_eq_tsum : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω =
+    ∑' (n : ℕ), if SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum σ n ω then (2 ^ n)⁻¹ else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage_eq_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurable_markSignFairAverage : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool),
+  Measurable (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurable_markSignFairAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.abs_markSignFairAverage_le_one : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (ω : SquareIce.Environment),
+  |SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω| ≤ 1
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.abs_markSignFairAverage_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integrable_markSignFairAverage : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+  (A : Set SquareIce.Environment),
+  MeasureTheory.Integrable (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ)
+    (D.π.restrict A)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integrable_markSignFairAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_goodSeeds_fullPlane : ∀
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+  MeasurableSet {ω | SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω}
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_goodSeeds_fullPlane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_markedSignEvent : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool),
+  MeasurableSet (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.measurableSet_markedSignEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integrable_actual_markSignObservable : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+  (A : Set SquareIce.Environment),
+  MeasureTheory.Integrable
+    (fun ω =>
+      if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω then
+        (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable σ).apply h
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+      else 0)
+    (D.π.restrict A)
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integrable_actual_markSignObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integral_marked_sign_fiber_nonvacuous : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (A : Set SquareIce.Environment),
+      MeasurableSet A →
+        MeasureTheory.Integrable
+            (fun ω =>
+              if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω then
+                (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable σ).apply h
+                  (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+              else 0)
+            (D.π.restrict A) ∧
+          MeasureTheory.Integrable (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ)
+              (D.π.restrict A) ∧
+            ∫ (ω : SquareIce.Environment) in A,
+                if h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω then
+                  (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable σ).apply h
+                    (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns h)
+                else 0 ∂D.π =
+              ∫ (ω : SquareIce.Environment) in A,
+                SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integral_marked_sign_fiber_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integral_markedSignEvent_eq_fair : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (A : Set SquareIce.Environment),
+      MeasurableSet A →
+        ∫ (ω : SquareIce.Environment) in A,
+            if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1 else 0 ∂D.π =
+          ∫ (ω : SquareIce.Environment) in A,
+            SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.integral_markedSignEvent_eq_fair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.ae_allFinite_goodSeeds_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D A →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+        ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.ae_allFinite_goodSeeds_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.simultaneous_fullPlane_marked_sign_law : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D A →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+          (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+            ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+              SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) ∧
+        ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+          MeasurableSet B →
+            ∫ (ω : SquareIce.Environment) in B,
+                if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+                else 0 ∂D.π =
+              ∫ (ω : SquareIce.Environment) in B,
+                SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.simultaneous_fullPlane_marked_sign_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.seedInMarks : ↥SquareIce.FiniteOrbitExample.defectTwoMarks
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.seedInMarks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.outerInMarks : ↥SquareIce.FiniteOrbitExample.defectTwoMarks
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.outerInMarks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.componentIndex_outer_eq_seed : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+      SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.outerInMarks =
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+      SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.seedInMarks
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.componentIndex_outer_eq_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.componentIndex_eq_seed : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder)
+  (i : ↥SquareIce.FiniteOrbitExample.defectTwoMarks),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯ i =
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex ⋯
+      SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.seedInMarks
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.componentIndex_eq_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.card_physicalComponents_defectTwoMarks : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder),
+  Fintype.card
+      ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          SquareIce.FiniteOrbitExample.defectTwoMarks ⋯) =
+    1
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.card_physicalComponents_defectTwoMarks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.constantFalseTarget : ↥SquareIce.FiniteOrbitExample.defectTwoMarks →
+  Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.constantFalseTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.splitTarget : ↥SquareIce.FiniteOrbitExample.defectTwoMarks →
+  Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.splitTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.not_compatible_splitTarget : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder),
+  ¬SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkSignCompatible ⋯
+      SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.splitTarget
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.not_compatible_splitTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.expect_constantFalseTarget_defect : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder),
+  (Finset.univ.expect fun ε =>
+      (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable
+            SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.constantFalseTarget).apply
+        ⋯ ε) =
+    1 / 2
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.expect_constantFalseTarget_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.expect_splitTarget_defect : ∀
+  {ω : SquareIce.Environment} (hω : ω ∈ SquareIce.FiniteOrbitExample.defectCylinder),
+  (Finset.univ.expect fun ε =>
+      (SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignObservable
+            SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.splitTarget).apply
+        ⋯ ε) =
+    0
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.expect_splitTarget_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.balancedPlane_marked_sign_law_client : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model A →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input P.model →
+      (∀ᵐ (ω : SquareIce.Environment) ∂P.model.π,
+          (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+            ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+              SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) ∧
+        ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+          MeasurableSet B →
+            ∫ (ω : SquareIce.Environment) in B,
+                if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+                else 0 ∂P.model.π =
+              ∫ (ω : SquareIce.Environment) in B,
+                SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂P.model.π
+'SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.Client.balancedPlane_marked_sign_law_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

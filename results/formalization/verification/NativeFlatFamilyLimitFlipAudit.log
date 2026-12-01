@@ -1,0 +1,266 @@
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.continuous_nativeFlip_on_flatStarSector : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) (S : Set SquareIce.Environment),
+  (∀ ω ∈ S, SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed) →
+    Continuous fun ω =>
+      SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ↑ω
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurable_nativeFlip_on_flatStarSector : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) (S : Set SquareIce.Environment),
+  (∀ ω ∈ S, SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed) →
+    Measurable fun ω =>
+      SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ↑ω
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.isClopen_nativeFlip_preimage_inter : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {S C : Set SquareIce.Environment},
+  IsClopen S →
+    IsClopen C →
+      (∀ ω ∈ S, SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed) →
+        IsClopen
+          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ⁻¹' C ∩
+            S)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurableSet_nativeFlip_preimage_inter : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {S C : Set SquareIce.Environment},
+  MeasurableSet S →
+    MeasurableSet C →
+      (∀ ω ∈ S, SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed) →
+        MeasurableSet
+          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ⁻¹' C ∩
+            S)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.normalizedHeight_periodFlip_eq_nativeFlip_on : ∀ {ι : Type u_1}
+  [Fintype ι] [inst : DecidableEq ι] {n : ℕ} [inst_1 : NeZero n] {J : Finset SquareIce.InfiniteVolume.Lattice}
+  (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+  (∀ z ∈ J, SquareIce.TorusLimit.vertexMod n z = SquareIce.TorusLimit.vertexMod n (seeds i) → z = seeds i) →
+    ∀ (ω : SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment n seeds),
+      ∀ z ∈ J,
+        SquareIce.normalizedHeight
+            (SquareIce.TorusLimit.periodicLift ↑↑(SquareIce.TorusLimit.FlatStar.flipFamily n seeds i ω)) z =
+          SquareIce.normalizedHeight
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i) hseed
+              (SquareIce.TorusLimit.periodicLift ↑↑ω))
+            z
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.eventually_normalizedHeight_periodFlip_eq_nativeFlip_on : ∀
+  {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] (J : Finset SquareIce.InfiniteVolume.Lattice)
+  (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι) (hseed : SquareIce.OddFace (seeds i)) {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (ω : SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment (2 * (φ k + 1)) seeds),
+        ∀ z ∈ J,
+          SquareIce.normalizedHeight
+              (SquareIce.TorusLimit.periodicLift ↑↑(SquareIce.TorusLimit.FlatStar.flipFamily (2 * (φ k + 1)) seeds i ω))
+              z =
+            SquareIce.normalizedHeight
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i) hseed
+                (SquareIce.TorusLimit.periodicLift ↑↑ω))
+              z
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.sum_zeroWinding_nativeFlip_preimage_flatFamily : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {n : ℕ} [inst : NeZero n] (J : Finset SquareIce.InfiniteVolume.Lattice)
+  (C : Set SquareIce.Environment),
+  (∀ (ω η : SquareIce.Environment),
+      (∀ z ∈ J, SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) → (η ∈ C ↔ ω ∈ C)) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+      (∀ z ∈ J, SquareIce.TorusLimit.vertexMod n z = SquareIce.TorusLimit.vertexMod n (seeds i) → z = seeds i) →
+        (∑ ω,
+            if
+                SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω))
+                    seeds ∧
+                  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                      hseed (SquareIce.TorusLimit.periodicLift ↑ω) ∈
+                    C then
+              1
+            else 0) =
+          ∑ ω,
+            if
+                SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω))
+                    seeds ∧
+                  SquareIce.TorusLimit.periodicLift ↑ω ∈ C then
+              1
+            else 0
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measureReal_zeroWinding_nativeFlip_preimage_inter : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {n : ℕ} [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] (J : Finset SquareIce.InfiniteVolume.Lattice)
+  {C : Set SquareIce.Environment},
+  IsClopen C →
+    (∀ (ω η : SquareIce.Environment),
+        (∀ z ∈ J, SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) → (η ∈ C ↔ ω ∈ C)) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+        (∀ z ∈ J, SquareIce.TorusLimit.vertexMod n z = SquareIce.TorusLimit.vertexMod n (seeds i) → z = seeds i) →
+          (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                    hseed ⁻¹'
+                  C ∩
+                SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent n seeds) =
+            (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+              (C ∩ SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent n seeds)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.exists_support_of_mem_finiteHeightCylinders : ∀
+  {C : Set SquareIce.Environment},
+  C ∈ SquareIce.TorusLimit.finiteHeightCylinders →
+    ∃ J,
+      ∀ (ω η : SquareIce.Environment),
+        (∀ z ∈ J, SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) → (η ∈ C ↔ ω ∈ C)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measureReal_nativeFlip_preimage_inter_flatFamily_of_zeroWinding_cluster : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        Function.Injective seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) {C : Set SquareIce.Environment},
+            C ∈ SquareIce.TorusLimit.finiteHeightCylinders →
+              (↑π).real
+                  (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                        hseed ⁻¹'
+                      C ∩
+                    SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) =
+                (↑π).real (C ∩ SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.map_nativeFlip_flatFamily_of_zeroWinding_cluster : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        Function.Injective seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+            MeasureTheory.Measure.map
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                    hseed ↑ω)
+                (MeasureTheory.Measure.comap Subtype.val ↑π) =
+              (↑π).restrict (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurePreserving_nativeFlip_flatFamily_cond_of_zeroWinding_cluster : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        Function.Injective seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+            0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) →
+              MeasureTheory.MeasurePreserving
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                    hseed ↑ω)
+                ((↑π (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds))⁻¹ •
+                  MeasureTheory.Measure.comap Subtype.val ↑π)
+                (↑π)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds]
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed : SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds : Unit → SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientTranslate : SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientWindow : Finset SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed : SquareIce.OddFace
+  SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientWindow_residueUnique : ∀
+  z ∈ SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientWindow,
+  SquareIce.TorusLimit.vertexMod 4 z =
+      SquareIce.TorusLimit.vertexMod 4 SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed →
+    z = SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.flatOddCertificate_four : SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt
+  4 (↑↑(SquareIce.TorusLimit.zeroWindingHeight (SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample 2)))
+  SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.fourFlatOddFamily : SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment
+  4 SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_periodFlip_eq_nativeFlip_window : ∀
+  z ∈ SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientWindow,
+  SquareIce.normalizedHeight
+      (SquareIce.TorusLimit.periodicLift
+        ↑↑(SquareIce.TorusLimit.FlatStar.flipFamily 4 SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds
+              () SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.fourFlatOddFamily))
+      z =
+    SquareIce.normalizedHeight
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed
+        (SquareIce.TorusLimit.periodicLift ↑(SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample 2)))
+      z
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_measureReal_nativeFlip_preimage_heightOne : (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure
+        4).real
+    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+          SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+          SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed ⁻¹'
+        SquareIce.TorusLimit.heightValueCylinder SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed 1 ∩
+      SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent 4
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds) =
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 4).real
+    (SquareIce.TorusLimit.heightValueCylinder SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed 1 ∩
+      SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent 4
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds)
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_heightOne_flatFamily_real_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 4).real
+    (SquareIce.TorusLimit.heightValueCylinder SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed 1 ∩
+      SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent 4
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds)
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_nativeFlip_preimage_heightOne_real_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 4).real
+    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+          SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+          SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed ⁻¹'
+        SquareIce.TorusLimit.heightValueCylinder SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed 1 ∩
+      SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent 4
+        SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds)
+SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.exists_zeroWinding_cluster_nativeFlip_flatFamily_law : ∃ π φ,
+  StrictMono φ ∧
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) ∧
+      MeasureTheory.Measure.map
+          (fun ω =>
+            SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+              SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeed
+              SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed ↑ω)
+          (MeasureTheory.Measure.comap Subtype.val ↑π) =
+        (↑π).restrict
+          (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent
+            SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientSeeds)
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.continuous_nativeFlip_on_flatStarSector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurable_nativeFlip_on_flatStarSector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.isClopen_nativeFlip_preimage_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurableSet_nativeFlip_preimage_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.normalizedHeight_periodFlip_eq_nativeFlip_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.eventually_normalizedHeight_periodFlip_eq_nativeFlip_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.sum_zeroWinding_nativeFlip_preimage_flatFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measureReal_zeroWinding_nativeFlip_preimage_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.exists_support_of_mem_finiteHeightCylinders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measureReal_nativeFlip_preimage_inter_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.map_nativeFlip_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.measurePreserving_nativeFlip_flatFamily_cond_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.oddFace_clientSeed' depends on axioms: [propext]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.clientWindow_residueUnique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.flatOddCertificate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.fourFlatOddFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_periodFlip_eq_nativeFlip_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_measureReal_nativeFlip_preimage_heightOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_heightOne_flatFamily_real_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.four_nativeFlip_preimage_heightOne_real_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeFlatFamilyLimitFlip.Client.exists_zeroWinding_cluster_nativeFlip_flatFamily_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

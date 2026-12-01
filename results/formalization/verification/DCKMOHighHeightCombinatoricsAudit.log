@@ -1,0 +1,849 @@
+@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} : {E : Type u_1} →
+  {L : Nat} → (Fin L → List.{u_1} E) → (Fin L → List.{u_1} E) → Fin L → Nat
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_mul_le.{u_1} : ∀ {E : Type u_1} {L : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) {B : Nat},
+      @LE.le.{0} Nat instLENat (∑ i, @SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i) B →
+        ∃ i,
+          @LE.le.{0} Nat instLENat
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) L
+              (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+            B
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div.{u_1} : ∀ {E : Type u_1} {L : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) {B : Nat},
+      @LE.le.{0} Nat instLENat (∑ i, @SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i) B →
+        ∃ i,
+          @LE.le.{0} Real Real.instLE
+            (@Nat.cast.{0} Real Real.instNatCast
+              (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@Nat.cast.{0} Real Real.instNatCast B) (@Nat.cast.{0} Real Real.instNatCast L))
+@SquareIce.DCKMOHighHeightCombinatorics.sum_card_le_of_pairwise_disjoint.{u_1,
+    u_2} : ∀ {ι : Type u_1} {E : Type u_2} [DecidableEq.{u_2 + 1} E] (s : Finset.{u_1} ι) (arcs : ι → Finset.{u_2} E)
+  (edges : Finset.{u_2} E),
+  (∀ (i : ι),
+      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+        @LE.le.{u_2} (Finset.{u_2} E)
+          (@Preorder.toLE.{u_2} (Finset.{u_2} E)
+            (@PartialOrder.toPreorder.{u_2} (Finset.{u_2} E) (@Finset.instPartialOrder.{u_2} E)))
+          (arcs i) edges) →
+    @Set.PairwiseDisjoint.{u_2, u_1} (Finset.{u_2} E) ι (@Finset.instPartialOrder.{u_2} E)
+        (@Finset.instOrderBot.{u_2} E) (@SetLike.coe.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι) s)
+        arcs →
+      @LE.le.{0} Nat instLENat (∑ i ∈ s, @Finset.card.{u_2} E (arcs i)) (@Finset.card.{u_2} E edges)
+@SquareIce.DCKMOHighHeightCombinatorics.sum_length_le_of_pairwise_disjoint.{u_1,
+    u_2} : ∀ {ι : Type u_1} {E : Type u_2} [DecidableEq.{u_2 + 1} E] (s : Finset.{u_1} ι) (paths : ι → List.{u_2} E)
+  (edges : Finset.{u_2} E),
+  (∀ (i : ι),
+      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+        @List.Nodup.{u_2} E (paths i)) →
+    (∀ (i : ι),
+        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+          ∀ (e : E),
+            @Membership.mem.{u_2, u_2} E (List.{u_2} E) (@List.instMembership.{u_2} E) (paths i) e →
+              @Membership.mem.{u_2, u_2} E (Finset.{u_2} E)
+                (@SetLike.instMembership.{u_2, u_2} (Finset.{u_2} E) E (@Finset.instSetLike.{u_2} E)) edges e) →
+      (∀ (i : ι),
+          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+            ∀ (j : ι),
+              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s j →
+                @Ne.{u_1 + 1} ι i j → @List.Disjoint.{u_2} E (paths i) (paths j)) →
+        @LE.le.{0} Nat instLENat (∑ i ∈ s, @List.length.{u_2} E (paths i)) (@Finset.card.{u_2} E edges)
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div_of_disjoint.{u_1} : ∀ {E : Type u_1}
+  [DecidableEq.{u_1 + 1} E] {L M N : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) (edges : Finset.{u_1} E),
+      @LE.le.{0} Nat instLENat (@Finset.card.{u_1} E edges)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) M)
+            N) →
+        (∀ (i : Fin L), And (@List.Nodup.{u_1} E (left i)) (@List.Nodup.{u_1} E (right i))) →
+          (∀ (i : Fin L),
+              And
+                (∀ (e : E),
+                  @Membership.mem.{u_1, u_1} E (List.{u_1} E) (@List.instMembership.{u_1} E) (left i) e →
+                    @Membership.mem.{u_1, u_1} E (Finset.{u_1} E)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} E) E (@Finset.instSetLike.{u_1} E)) edges e)
+                (∀ (e : E),
+                  @Membership.mem.{u_1, u_1} E (List.{u_1} E) (@List.instMembership.{u_1} E) (right i) e →
+                    @Membership.mem.{u_1, u_1} E (Finset.{u_1} E)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} E) E (@Finset.instSetLike.{u_1} E)) edges e)) →
+            (∀ (i j : Fin L),
+                @Ne.{1} (Fin L) i j →
+                  And (@List.Disjoint.{u_1} E (left i) (left j))
+                    (And (@List.Disjoint.{u_1} E (right i) (right j))
+                      (And (@List.Disjoint.{u_1} E (left i) (right j)) (@List.Disjoint.{u_1} E (right i) (left j))))) →
+              (∀ (i : Fin L), @List.Disjoint.{u_1} E (left i) (right i)) →
+                ∃ i,
+                  @LE.le.{0} Real Real.instLE
+                    (@Nat.cast.{0} Real Real.instNatCast
+                      (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) M)
+                          N))
+                      (@Nat.cast.{0} Real Real.instNatCast L))
+SquareIce.DCKMOHighHeightCombinatorics.LongArc : Nat → Nat → Nat → Prop
+@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} : {E : Type u_1} →
+  [DecidableEq.{u_1 + 1} E] →
+    {N : Nat} →
+      {n : Nat} →
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E) → Fin n → Prop
+@SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt.{u_1} : ∀ {E : Type u_1} [DecidableEq.{u_1 + 1} E]
+  {N n : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    ∀ (arcs : Fin n → Finset.{u_1} E) (row : Finset.{u_1} E),
+      @Eq.{1} Nat (@Finset.card.{u_1} E row) N →
+        (∀ (i : Fin n),
+            @LE.le.{u_1} (Finset.{u_1} E)
+              (@Preorder.toLE.{u_1} (Finset.{u_1} E)
+                (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} E) (@Finset.instPartialOrder.{u_1} E)))
+              (arcs i) row) →
+          @Set.PairwiseDisjoint.{u_1, 0} (Finset.{u_1} E) (Fin n) (@Finset.instPartialOrder.{u_1} E)
+              (@Finset.instOrderBot.{u_1} E) (@Set.univ.{0} (Fin n)) arcs →
+            @LT.lt.{0} Nat instLTNat
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                (@Finset.card.{0} (Fin n)
+                  {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs i))}))
+              n
+@SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple.{u_1} : ∀ {E : Type u_1}
+  [inst : DecidableEq.{u_1 + 1} E] {N n : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    ∀ (arcs : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E)
+      (row : Finset.{u_1} E),
+      @Eq.{1} Nat (@Finset.card.{u_1} E row) N →
+        (∀ (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) (i : Fin n),
+            @LE.le.{u_1} (Finset.{u_1} E)
+              (@Preorder.toLE.{u_1} (Finset.{u_1} E)
+                (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} E) (@Finset.instPartialOrder.{u_1} E)))
+              (arcs k i) row) →
+          (∀ (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))),
+              @Set.PairwiseDisjoint.{u_1, 0} (Finset.{u_1} E) (Fin n) (@Finset.instPartialOrder.{u_1} E)
+                (@Finset.instOrderBot.{u_1} E) (@Set.univ.{0} (Fin n)) (arcs k)) →
+            @LT.lt.{0} Nat instLTNat n
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Finset.card.{0} (Fin n)
+                  (@Finset.filter.{0} (Fin n)
+                    (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst N n arcs)
+                    (fun a =>
+                      SquareIce.DCKMOHighHeightCombinatorics.propDecidable
+                        (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst N n arcs a))
+                    (@Finset.univ.{0} (Fin n) (Fin.fintype n)))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_short_pair_forced : ∃ i,
+  And
+    (@LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight i))
+      (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) i
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair : ∃ i,
+  @LE.le.{0} Real Real.instLE
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight i))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@Nat.cast.{0} Real Real.instNatCast
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_long : ∀
+  (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))),
+  SquareIce.DCKMOHighHeightCombinatorics.LongArc (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@Finset.card.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+      (SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs k
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) ⋯ (nat_lit 0)))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_not_tight : Not
+  (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) ⋯ (nat_lit 0))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_majority_with_long_arc : @LT.lt.{0} Nat instLTNat
+  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@Finset.card.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+      (@Finset.filter.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+        (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs)
+        (fun a =>
+          SquareIce.DCKMOHighHeightCombinatorics.Client.propDecidable
+            (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+              SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs a))
+        (@Finset.univ.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))))))
+@SquareIce.DCKMOHighHeightCombinatorics.LongArc : Nat → Nat → Nat → Prop
+SquareIce.DCKMOHighHeightCombinatorics.LongArc does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.TightTriple : {E : Type u_1} →
+  [DecidableEq.{u_1 + 1} E] →
+    {N : Nat} →
+      {n : Nat} →
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E) → Fin n → Prop
+SquareIce.DCKMOHighHeightCombinatorics.TightTriple depends on axioms: [propext, Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.congr_simp : ∀ {E : Type u_1} {inst : DecidableEq.{u_1 + 1} E}
+  [inst_1 : DecidableEq.{u_1 + 1} E] {N N_1 : Nat},
+  @Eq.{1} Nat N N_1 →
+    ∀ {n : Nat}
+      (arcs arcs_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E),
+      @Eq.{u_1 + 1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E) arcs
+          arcs_1 →
+        ∀ (i i_1 : Fin n),
+          @Eq.{1} (Fin n) i i_1 →
+            @Eq.{1} Prop (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst N n arcs i)
+              (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst_1 N_1 n arcs_1 i_1)
+SquareIce.DCKMOHighHeightCombinatorics.TightTriple.congr_simp depends on axioms: [propext, Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div : ∀ {E : Type u_1} {L : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) {B : Nat},
+      @LE.le.{0} Nat instLENat (∑ i, @SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i) B →
+        ∃ i,
+          @LE.le.{0} Real Real.instLE
+            (@Nat.cast.{0} Real Real.instNatCast
+              (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@Nat.cast.{0} Real Real.instNatCast B) (@Nat.cast.{0} Real Real.instNatCast L))
+SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div_of_disjoint : ∀ {E : Type u_1}
+  [DecidableEq.{u_1 + 1} E] {L M N : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) (edges : Finset.{u_1} E),
+      @LE.le.{0} Nat instLENat (@Finset.card.{u_1} E edges)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) M)
+            N) →
+        (∀ (i : Fin L), And (@List.Nodup.{u_1} E (left i)) (@List.Nodup.{u_1} E (right i))) →
+          (∀ (i : Fin L),
+              And
+                (∀ (e : E),
+                  @Membership.mem.{u_1, u_1} E (List.{u_1} E) (@List.instMembership.{u_1} E) (left i) e →
+                    @Membership.mem.{u_1, u_1} E (Finset.{u_1} E)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} E) E (@Finset.instSetLike.{u_1} E)) edges e)
+                (∀ (e : E),
+                  @Membership.mem.{u_1, u_1} E (List.{u_1} E) (@List.instMembership.{u_1} E) (right i) e →
+                    @Membership.mem.{u_1, u_1} E (Finset.{u_1} E)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} E) E (@Finset.instSetLike.{u_1} E)) edges e)) →
+            (∀ (i j : Fin L),
+                @Ne.{1} (Fin L) i j →
+                  And (@List.Disjoint.{u_1} E (left i) (left j))
+                    (And (@List.Disjoint.{u_1} E (right i) (right j))
+                      (And (@List.Disjoint.{u_1} E (left i) (right j)) (@List.Disjoint.{u_1} E (right i) (left j))))) →
+              (∀ (i : Fin L), @List.Disjoint.{u_1} E (left i) (right i)) →
+                ∃ i,
+                  @LE.le.{0} Real Real.instLE
+                    (@Nat.cast.{0} Real Real.instNatCast
+                      (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) M)
+                          N))
+                      (@Nat.cast.{0} Real Real.instNatCast L))
+SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_le_div_of_disjoint depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_mul_le : ∀ {E : Type u_1} {L : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) L →
+    ∀ (left right : Fin L → List.{u_1} E) {B : Nat},
+      @LE.le.{0} Nat instLENat (∑ i, @SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i) B →
+        ∃ i,
+          @LE.le.{0} Nat instLENat
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) L
+              (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))
+            B
+SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_mul_le depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_mul_le._proof_1_1 : ∀ {E : Type u_1} {L : Nat}
+  (left right : Fin L → List.{u_1} E) {B : Nat} (i : Fin L),
+  @LT.lt.{0} Nat
+      (@Preorder.toLT.{0} Nat
+        (@PartialOrder.toPreorder.{0} Nat (@LinearOrder.toPartialOrder.{0} Nat Nat.instLinearOrder)))
+      B
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) L
+        (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i)) →
+    Not
+        (@LE.le.{0} Nat (@Preorder.toLE.{0} Nat Nat.instPreorder)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) B
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) L
+            (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i))) →
+      False
+SquareIce.DCKMOHighHeightCombinatorics.exists_pairedLength_mul_le._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple : ∀ {E : Type u_1} [inst : DecidableEq.{u_1 + 1} E]
+  {N n : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    ∀ (arcs : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E)
+      (row : Finset.{u_1} E),
+      @Eq.{1} Nat (@Finset.card.{u_1} E row) N →
+        (∀ (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) (i : Fin n),
+            @LE.le.{u_1} (Finset.{u_1} E)
+              (@Preorder.toLE.{u_1} (Finset.{u_1} E)
+                (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} E) (@Finset.instPartialOrder.{u_1} E)))
+              (arcs k i) row) →
+          (∀ (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))),
+              @Set.PairwiseDisjoint.{u_1, 0} (Finset.{u_1} E) (Fin n) (@Finset.instPartialOrder.{u_1} E)
+                (@Finset.instOrderBot.{u_1} E) (@Set.univ.{0} (Fin n)) (arcs k)) →
+            @LT.lt.{0} Nat instLTNat n
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Finset.card.{0} (Fin n)
+                  (@Finset.filter.{0} (Fin n)
+                    (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst N n arcs)
+                    (fun a =>
+                      SquareIce.DCKMOHighHeightCombinatorics.propDecidable
+                        (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{u_1} E inst N n arcs a))
+                    (@Finset.univ.{0} (Fin n) (Fin.fintype n)))))
+SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._proof_1_1 : ∀ {E : Type u_1} {N n : Nat}
+  (arcs : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) → Fin n → Finset.{u_1} E)
+  (row : Finset.{u_1} E) (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))),
+  @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+        (@Finset.card.{0} (Fin n)
+          ((fun k => {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs k i))}) k)))
+      n →
+    Not
+        (@LE.le.{0} Nat (@Preorder.toLE.{0} Nat Nat.instPreorder)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+              (@Finset.card.{0} (Fin n)
+                ((fun k => {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs k i))})
+                  k)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          n) →
+      False
+SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._simp_1_2 : ∀ {α : Type u_1} {p : α → Prop}
+  [inst : @DecidablePred.{u_1 + 1} α p] {s : Finset.{u_1} α} {a : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α))
+      (@Finset.filter.{u_1} α p inst s) a)
+    (And
+      (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) s a)
+      (p a))
+SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._simp_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._simp_1_3 : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] (x : α),
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) (@Finset.univ.{u_1} α inst)
+      x)
+    True
+SquareIce.DCKMOHighHeightCombinatorics.lt_two_mul_card_tightTriple._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.pairedLength : {E : Type u_1} →
+  {L : Nat} → (Fin L → List.{u_1} E) → (Fin L → List.{u_1} E) → Fin L → Nat
+SquareIce.DCKMOHighHeightCombinatorics.pairedLength does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.pairedLength._boxed does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.pairedLength._redArg does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.eq_1 : ∀ {E : Type u_1} {L : Nat}
+  (left right : Fin L → List.{u_1} E) (i : Fin L),
+  @Eq.{1} Nat (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{u_1} E L left right i)
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@List.length.{u_1} E (left i))
+      (@List.length.{u_1} E (right i)))
+SquareIce.DCKMOHighHeightCombinatorics.pairedLength.eq_1 does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.propDecidable : (p : Prop) → Decidable p
+SquareIce.DCKMOHighHeightCombinatorics.propDecidable depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.sum_card_le_of_pairwise_disjoint : ∀ {ι : Type u_1} {E : Type u_2}
+  [DecidableEq.{u_2 + 1} E] (s : Finset.{u_1} ι) (arcs : ι → Finset.{u_2} E) (edges : Finset.{u_2} E),
+  (∀ (i : ι),
+      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+        @LE.le.{u_2} (Finset.{u_2} E)
+          (@Preorder.toLE.{u_2} (Finset.{u_2} E)
+            (@PartialOrder.toPreorder.{u_2} (Finset.{u_2} E) (@Finset.instPartialOrder.{u_2} E)))
+          (arcs i) edges) →
+    @Set.PairwiseDisjoint.{u_2, u_1} (Finset.{u_2} E) ι (@Finset.instPartialOrder.{u_2} E)
+        (@Finset.instOrderBot.{u_2} E) (@SetLike.coe.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι) s)
+        arcs →
+      @LE.le.{0} Nat instLENat (∑ i ∈ s, @Finset.card.{u_2} E (arcs i)) (@Finset.card.{u_2} E edges)
+SquareIce.DCKMOHighHeightCombinatorics.sum_card_le_of_pairwise_disjoint depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.sum_length_le_of_pairwise_disjoint : ∀ {ι : Type u_1} {E : Type u_2}
+  [DecidableEq.{u_2 + 1} E] (s : Finset.{u_1} ι) (paths : ι → List.{u_2} E) (edges : Finset.{u_2} E),
+  (∀ (i : ι),
+      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+        @List.Nodup.{u_2} E (paths i)) →
+    (∀ (i : ι),
+        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+          ∀ (e : E),
+            @Membership.mem.{u_2, u_2} E (List.{u_2} E) (@List.instMembership.{u_2} E) (paths i) e →
+              @Membership.mem.{u_2, u_2} E (Finset.{u_2} E)
+                (@SetLike.instMembership.{u_2, u_2} (Finset.{u_2} E) E (@Finset.instSetLike.{u_2} E)) edges e) →
+      (∀ (i : ι),
+          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →
+            ∀ (j : ι),
+              @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s j →
+                @Ne.{u_1 + 1} ι i j → @List.Disjoint.{u_2} E (paths i) (paths j)) →
+        @LE.le.{0} Nat instLENat (∑ i ∈ s, @List.length.{u_2} E (paths i)) (@Finset.card.{u_2} E edges)
+SquareIce.DCKMOHighHeightCombinatorics.sum_length_le_of_pairwise_disjoint depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt : ∀ {E : Type u_1} [DecidableEq.{u_1 + 1} E]
+  {N n : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    ∀ (arcs : Fin n → Finset.{u_1} E) (row : Finset.{u_1} E),
+      @Eq.{1} Nat (@Finset.card.{u_1} E row) N →
+        (∀ (i : Fin n),
+            @LE.le.{u_1} (Finset.{u_1} E)
+              (@Preorder.toLE.{u_1} (Finset.{u_1} E)
+                (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} E) (@Finset.instPartialOrder.{u_1} E)))
+              (arcs i) row) →
+          @Set.PairwiseDisjoint.{u_1, 0} (Finset.{u_1} E) (Fin n) (@Finset.instPartialOrder.{u_1} E)
+              (@Finset.instOrderBot.{u_1} E) (@Set.univ.{0} (Fin n)) arcs →
+            @LT.lt.{0} Nat instLTNat
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                (@Finset.card.{0} (Fin n)
+                  {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs i))}))
+              n
+SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt._proof_1_1 : ∀ {E : Type u_1} {N n : Nat}
+  (arcs : Fin n → Finset.{u_1} E) (row : Finset.{u_1} E) (i : Fin n),
+  @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))) N)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) n (@Finset.card.{u_1} E (arcs i))) →
+    Not
+        (@LE.le.{0} Nat (@Preorder.toLE.{0} Nat Nat.instPreorder)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))) N)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) n (@Finset.card.{u_1} E (arcs i)))) →
+      False
+SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt._proof_1_2 : ∀ {E : Type u_1} {N n : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    ∀ (arcs : Fin n → Finset.{u_1} E) (row : Finset.{u_1} E),
+      @LE.le.{0} Nat
+          (@Preorder.toLE.{0} Nat
+            (@PartialOrder.toPreorder.{0} Nat (@LinearOrder.toPartialOrder.{0} Nat Nat.instLinearOrder)))
+          n
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+            (@Finset.card.{0} (Fin n)
+              {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs i))})) →
+        Not
+            (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+              (@Finset.card.{0} (Fin n)
+                {i | SquareIce.DCKMOHighHeightCombinatorics.LongArc N n (@Finset.card.{u_1} E (arcs i))})) →
+          False
+SquareIce.DCKMOHighHeightCombinatorics.twelve_mul_card_longArc_lt._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 21 declarations in SquareIce.Probability.DCKMOHighHeightCombinatorics
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) →
+  Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) →
+    Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._boxed does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 23) (instOfNatNat (nat_lit 23)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._proof_1 depends on axioms: [propext]
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._redArg does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._redArg._boxed does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._redArg._closed_0 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._redArg._closed_1 does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs.eq_1 : ∀
+  (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))),
+  @Eq.{1} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))))
+    (SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs x i)
+    (@ite.{1} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))))
+      (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) i
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._proof_1 (nat_lit 0))))
+      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) i
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs._proof_1 (nat_lit 0))))
+      (@Finset.univ.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))))
+      (@EmptyCollection.emptyCollection.{0}
+        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))))
+        (@Finset.instEmptyCollection.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_row_card : @Eq.{1} Nat
+  (@Finset.card.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+    (@Finset.univ.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_row_card depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_long : ∀
+  (k : Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))),
+  SquareIce.DCKMOHighHeightCombinatorics.LongArc (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@Finset.card.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+      (SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs k
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) ⋯ (nat_lit 0)))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_long depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_not_tight : Not
+  (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+    SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) ⋯ (nat_lit 0))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs_zero_not_tight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+  List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft depends on axioms: [propext]
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._boxed does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_0 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_1 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_2 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_3 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_4 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_5 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_6 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._closed_7 does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.eq_1 : @Eq.{1}
+  (List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+  (SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+  (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 0)))
+    (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 1)))
+      (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+            SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 2)))
+        (@List.nil.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.eq_1 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.eq_2 : @Eq.{1}
+  (List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+  (SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+  (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 6)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 6)))
+    (@List.nil.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.eq_2 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1 : (motive :
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Sort u_1) →
+  (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+    (Unit →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))) →
+      (Unit →
+          motive
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))) →
+        motive x
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+  List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight depends on axioms: [propext]
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._boxed does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_0 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_1 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_2 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_3 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_4 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_5 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_6 does not depend on any axioms
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight._closed_7 does not depend on any axioms
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight.eq_1 : @Eq.{1}
+  (List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+  (SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+  (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 3)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 3)))
+    (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 4)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 4)))
+      (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 5)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+            SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 5)))
+        (@List.nil.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight.eq_1 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight.eq_2 : @Eq.{1}
+  (List.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+  (SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+  (@List.cons.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))) (nat_lit 7)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft._proof_1 (nat_lit 7)))
+    (@List.nil.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight.eq_2 depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair : ∃ i,
+  @LE.le.{0} Real Real.instLE
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+        SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight i))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@Nat.cast.{0} Real Real.instNatCast
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair._proof_1_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+  False
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair._simp_1_7 : ∀ {α : Type u_1}
+  {l₁ l₂ : List.{u_1} α},
+  @Eq.{1} Prop (@List.Disjoint.{u_1} α l₁ l₂)
+    (∀ ⦃a : α⦄, @Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) l₁ a → a ∉ l₂)
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_disjoint_short_pair._simp_1_7 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_majority_with_long_arc : @LT.lt.{0} Nat instLTNat
+  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@Finset.card.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+      (@Finset.filter.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+        (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs)
+        (fun a =>
+          SquareIce.DCKMOHighHeightCombinatorics.Client.propDecidable
+            (@SquareIce.DCKMOHighHeightCombinatorics.TightTriple.{0}
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+              SquareIce.DCKMOHighHeightCombinatorics.Client.clientArcs a))
+        (@Finset.univ.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))))))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_majority_with_long_arc depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_majority_with_long_arc._proof_1_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))) →
+  False
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_majority_with_long_arc._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_second_pair_length : @Eq.{1} Nat
+  (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_second_pair_length depends on axioms: [propext]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_short_pair_forced : ∃ i,
+  And
+    (@LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft
+          SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight i))
+      (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) i
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_short_pair_forced depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_short_pair_forced._proof_1_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+  False
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_short_pair_forced._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.client_total_pairedLength : @Eq.{1} Nat
+  (∑ i,
+    @SquareIce.DCKMOHighHeightCombinatorics.pairedLength.{0}
+      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft SquareIce.DCKMOHighHeightCombinatorics.Client.clientRight
+      i)
+  (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))
+SquareIce.DCKMOHighHeightCombinatorics.Client.client_total_pairedLength depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.Client.propDecidable : (p : Prop) → Decidable p
+SquareIce.DCKMOHighHeightCombinatorics.Client.propDecidable depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.DCKMOHighHeightCombinatorics.LongArc.eq_1 : ∀ (N n size : Nat),
+  @Eq.{1} Prop (SquareIce.DCKMOHighHeightCombinatorics.LongArc N n size)
+    (@LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))) N)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) n size))
+SquareIce.DCKMOHighHeightCombinatorics.LongArc.eq_1 does not depend on any axioms
+@_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.eq_1 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+    (SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      h_1 h_2)
+    (h_1 Unit.unit)
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.eq_1 depends on axioms: [propext]
+@_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.eq_2 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+    (SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      h_1 h_2)
+    (h_2 Unit.unit)
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.eq_2 depends on axioms: [propext]
+@_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.splitter : (motive :
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Sort u_1) →
+  (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+    (Unit →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))) →
+      (Unit →
+          motive
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))) →
+        motive x
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.splitter depends on axioms: [propext]
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.splitter._boxed does not depend on any axioms
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.splitter._redArg does not depend on any axioms
+_private.SquareIce.Probability.DCKMOHighHeightCombinatoricsClient.0.SquareIce.DCKMOHighHeightCombinatorics.Client.clientLeft.match_1.splitter._redArg._boxed does not depend on any axioms
+Audited 54 declarations in SquareIce.Probability.DCKMOHighHeightCombinatoricsClient
