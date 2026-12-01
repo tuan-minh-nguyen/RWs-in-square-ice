@@ -191,11 +191,24 @@ theorem integral_tileActualFluxEnergy_indicator_le
       dsimp only at h
       have he := tileReferenceFluxError_le N r hN hr (g ω) ν hν ht p
       change tileReferenceFluxError N r hN hr (g ω) ν hν t p≤2*‖p‖^2*E ω at he
-      have h' : F ω≤4*C₀*D ω+2*tileReferenceFluxError N r hN hr (g ω) ν hν t p := by
-        unfold F tileActualFluxEnergy tileReferenceFluxError D tileCoarseGap
-        simp_rw [hts,cellDualGradient_flux_mean]
-        rw [← Finset.mul_sum]
+      have hRef : tileReferenceFluxError N r hN hr (g ω) ν hν t p =
+          s⁻¹*(∑ q : Fin N × Fin N,tileMass N r hN hr*
+            ‖WithLp.snd P-WithLp.fst (coarseOperator ν hν
+              (streamOperator (smallSquare r hr) (restrictTileFace N r hN hr q (g ω)))
+              (datumConstant (smallSquare r hr)) (potZero (smallSquare r hr))
+              (solZero (smallSquare r hr)) P)‖^2) := by
+        unfold tileReferenceFluxError
+        simp only [hts,cellDualGradient_flux_mean]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro q _
+        ring
+      have hActual : F ω≤4*C₀*D ω+2*tileReferenceFluxError N r hN hr (g ω) ν hν t p := by
+        rw [hRef]
+        unfold F tileActualFluxEnergy D tileCoarseGap
+        rw [hts]
         linarith only [h]
+      have h' := hActual
       linarith only [h',he]
     · rw [Set.indicator_of_notMem hω]
       exact add_nonneg (mul_nonneg (by positivity) (tileCoarseGap_nonneg N r hN hr (g ω) ν hν P))
