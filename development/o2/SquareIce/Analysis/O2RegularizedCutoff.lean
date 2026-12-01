@@ -112,7 +112,7 @@ theorem inner_translate_regularizedBand_eq_zero_of_separation
   apply Finset.sum_eq_zero
   intro b hb
   rw [inner_smul_left, inner_smul_right,
-    coherent_inner_translate_dyadic_eq_zero_of_lInfinityDist S hfinite n (hsep a ha b hb)]
+    coherent_inner_translate_dyadic_eq_zero_of_lInfinityDist S hfinite n (hsep b hb a ha)]
   simp
 
 /-- Actual covariance range of the regularized finite band sum.
@@ -146,7 +146,7 @@ theorem inner_translate_regularizedCutoff_eq_zero
     have hpow : (2 : ℝ) ^ m ≤ (2 : ℝ) ^ N :=
       pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (hI m hm)
     linarith only [htri, hpow, hzw, hs m hm a ha, hs m hm b hb]
-  · exact inner_translate_regularizedBand_eq_zero_of_ne S hfinite s η hmn z w
+  · exact inner_translate_regularizedBand_eq_zero_of_ne S hfinite s η (Ne.symm hmn) z w
 
 /-- Exact second moment additivity survives regularization with a separate
 averaging measure at each dyadic level. -/
