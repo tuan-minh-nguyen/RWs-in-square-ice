@@ -654,11 +654,14 @@ theorem exists_regularizedCutoff_augmented_even_bound
   have hphase (σ : Phase) :
       (∫ ω, f (ω, σ) ^ (2 * (q + 1)) ∂D.π) ≤ C * (I.card : ℝ) ^ (q + 1) := by
     simp only [f, phaseRegularizedValue_eq_original]
-    change (∫ ω, (fun ω' => originalRegularizedValue D hfinite I s η
-      (-phaseAnchor σ) ω' ^ (2 * (q + 1))) (translateEquiv (phaseAnchor σ) ω) ∂D.π) ≤ _
-    rw [MeasurePreserving.integral_comp' (f := translateEquiv (phaseAnchor σ))
-      (D.stationary (phaseAnchor σ))]
-    exact hbound I s η (-phaseAnchor σ) hI hη hsum
+    calc
+      _ = ∫ ω, originalRegularizedValue D hfinite I s η
+          (-phaseAnchor σ) ω ^ (2 * (q + 1)) ∂D.π :=
+        MeasurePreserving.integral_comp' (f := translateEquiv (phaseAnchor σ))
+          (D.stationary (phaseAnchor σ))
+          (fun ω => originalRegularizedValue D hfinite I s η
+            (-phaseAnchor σ) ω ^ (2 * (q + 1)))
+      _ ≤ _ := hbound I s η (-phaseAnchor σ) hI hη hsum
   rw [phaseLaw, PMF.integral_eq_sum,
     show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]
   have h0 := hphase 0

@@ -20,6 +20,7 @@ open SquareIce SquareIce.InfiniteVolume
 open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
 open SquareIce.Analysis.NonperiodicWalkEnergy
+open SquareIce.MassiveHeat
 open SquareIce.Analysis.O2AveragingWeights
 open SquareIce.Analysis.O2AveragingDifference
 
