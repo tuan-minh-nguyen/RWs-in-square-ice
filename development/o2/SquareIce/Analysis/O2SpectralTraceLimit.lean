@@ -1,0 +1,223 @@
+import SquareIce.Analysis.O2SpectralResolvent
+import SquareIce.Analysis.O2ForwardProjection
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+/-!
+# Zero-mass transverse trace on the nonperiodic stationary action
+
+The two physical symbols use the negative translation convention, so
+their squared moduli coincide with the manuscript's A1 and A2. The
+ratio is defined to be zero where the Dirichlet symbol vanishes.
+Dominated convergence applies even if a measure has an atom at zero.
+-/
+
+open scoped BigOperators ENNReal InnerProduct ComplexConjugate Topology
+open MeasureTheory Filter UnitAddTorus RCLike InnerProductSpace
+
+namespace SquareIce.Analysis.O2SpectralTraceLimit
+
+open SquareIce SquareIce.InfiniteVolume
+open InfiniteVolume.PhaseAugmented
+open InfiniteVolume.PhaseAugmented.StreamResolvent
+open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
+open SquareIce.Analysis.O2FiniteSpectralDensity
+open SquareIce.Analysis.O2SpectralResolvent
+
+noncomputable section
+
+lemma character_mul_conj (z : Lattice) (x : Torus) :
+    character z x * conj (character z x) = 1 := by
+  rw [← character_neg, ← character_add,add_neg_cancel,character_zero]
+
+lemma norm_character_value (z : Lattice) (x : Torus) :
+    ‖character z x‖ = 1 := by
+  have h := character_mul_conj z x
+  rw [Complex.mul_conj'] at h
+  have hre := congrArg Complex.re h
+  push_cast at hre
+  nlinarith only [hre,norm_nonneg (character z x)]
+
+/-- The real nonnegative Laplacian symbol. -/
+def lambda (x : Torus) : ℝ :=
+  ‖character (-step 0) x - 1‖^2 + ‖character (-step 1) x - 1‖^2
+
+lemma lambda_nonneg (x : Torus) : 0 ≤ lambda x := by
+  unfold lambda
+  positivity
+
+lemma dirichletSymbol_eq_lambda (x : Torus) :
+    dirichletSymbol x = (lambda x : ℂ) := by
+  have h (z : Lattice) :
+      (‖character (-z) x - 1‖^2 : ℂ) =
+        2-character z x-character (-z) x := by
+    rw [← Complex.conj_mul',map_sub, map_one, ← character_neg, neg_neg]
+    have hmul : character z x * character (-z) x = 1 := by
+      rw [← character_add,add_neg_cancel,character_zero]
+    calc
+      _ = character z x * character (-z) x - character z x -
+          character (-z) x + 1 := by ring
+      _ = _ := by rw [hmul]; ring
+  unfold lambda dirichletSymbol
+  rw [Complex.ofReal_add,h,h]
+  ring
+
+/-- Exact factorization of the first and second physical symbols. -/
+theorem finiteSymbol_one_apply (x : Torus) :
+    finiteSymbol sourceShifts sourceCoefficientsOne x =
+      (character (-step 1) x - 1) * (character (-step 0) x + 1) := by
+  simp [finiteSymbol,sourceShifts,sourceCoefficientsOne,Fin.sum_univ_four,
+    show -(step 0+step 1) = -step 0 + -step 1 by abel, character_add]
+  ring
+
+theorem finiteSymbol_two_apply (x : Torus) :
+    finiteSymbol sourceShifts sourceCoefficientsTwo x =
+      -(character (-step 0) x - 1) * (character (-step 1) x + 1) := by
+  simp [finiteSymbol,sourceShifts,sourceCoefficientsTwo,Fin.sum_univ_four,
+    show -(step 0+step 1) = -step 0 + -step 1 by abel, character_add]
+  ring
+
+def numerator (x : Torus) : ℝ :=
+  ‖finiteSymbol sourceShifts sourceCoefficientsOne x‖^2 +
+  ‖finiteSymbol sourceShifts sourceCoefficientsTwo x‖^2
+
+lemma numerator_nonneg (x : Torus) : 0 ≤ numerator x := by
+  unfold numerator
+  positivity
+
+/-- The global bound by four times the Dirichlet symbol controls the
+massive multipliers uniformly, including the origin. -/
+theorem numerator_le_four_lambda (x : Torus) : numerator x ≤ 4 * lambda x := by
+  have hb (z : Lattice) : ‖character z x + 1‖ ≤ 2 := by
+    calc
+      _ ≤ ‖character z x‖ + ‖(1 : ℂ)‖ := norm_add_le _ _
+      _ = _ := by rw [norm_character_value,norm_one]; norm_num
+  have h0 := pow_le_pow_left₀ (norm_nonneg (character (-step 0) x+1)) (hb (-step 0)) 2
+  have h1 := pow_le_pow_left₀ (norm_nonneg (character (-step 1) x+1)) (hb (-step 1)) 2
+  unfold numerator lambda
+  rw [finiteSymbol_one_apply,finiteSymbol_two_apply,norm_mul,norm_mul,norm_neg,mul_pow,mul_pow]
+  have h₀ := mul_le_mul_of_nonneg_left h0 (sq_nonneg ‖character (-step 1) x-1‖)
+  have h₁ := mul_le_mul_of_nonneg_left h1 (sq_nonneg ‖character (-step 0) x-1‖)
+  norm_num at h₀ h₁
+  linarith only [h₀,h₁]
+
+/-- The transverse symbol uses the real division convention, which
+assigns zero at the vanishing denominator. -/
+def transverseSymbol (x : Torus) : ℝ := numerator x / lambda x
+
+def massiveTransverseSymbol (μ : ℝ) (x : Torus) : ℝ :=
+  numerator x / (μ + lambda x)
+
+theorem massiveTransverseSymbol_bounds {μ : ℝ} (hμ : 0 < μ) (x : Torus) :
+    0 ≤ massiveTransverseSymbol μ x ∧ massiveTransverseSymbol μ x ≤ 4 := by
+  have hd : 0 < μ+lambda x := add_pos_of_pos_of_nonneg hμ (lambda_nonneg x)
+  unfold massiveTransverseSymbol
+  refine ⟨div_nonneg (numerator_nonneg x) hd.le,(div_le_iff₀ hd).2 ?_⟩
+  linarith only [numerator_le_four_lambda x,hμ]
+
+/-- The limiting ratio is obtained at every torus point. At a vanishing
+Dirichlet symbol the numerator is zero, so no division-continuity
+assumption at zero is needed. -/
+theorem tendsto_massiveTransverseSymbol
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (x : Torus) :
+    Tendsto (fun n => massiveTransverseSymbol (m n) x) atTop (𝓝 (transverseSymbol x)) := by
+  by_cases h : lambda x = 0
+  · have hn : numerator x = 0 := by
+      have hle := numerator_le_four_lambda x
+      rw [h,mul_zero] at hle
+      exact le_antisymm hle (numerator_nonneg x)
+    simp only [massiveTransverseSymbol,transverseSymbol,hn,zero_div]
+    exact tendsto_const_nhds
+  · unfold massiveTransverseSymbol transverseSymbol
+    have hden := hm0.add_const (lambda x)
+    rw [zero_add] at hden
+    exact tendsto_const_nhds.div hden h
+
+lemma continuous_lambda : Continuous lambda := by
+  unfold lambda
+  fun_prop
+
+lemma continuous_numerator : Continuous numerator := by
+  unfold numerator
+  fun_prop
+
+/-- Dominated convergence for the actual transverse trace, using the
+uniform bound four on every frequency. -/
+theorem tendsto_integral_massiveTransverseSymbol
+    (ν : Measure Torus) [IsFiniteMeasure ν]
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0)) :
+    Tendsto (fun n => ∫ x, massiveTransverseSymbol (m n) x ∂ν) atTop
+      (𝓝 (∫ x, transverseSymbol x ∂ν)) := by
+  apply tendsto_integral_of_dominated_convergence (fun _ => (4:ℝ))
+  · intro n
+    apply Continuous.aestronglyMeasurable
+    unfold massiveTransverseSymbol
+    exact continuous_numerator.div (continuous_const.add continuous_lambda)
+      (fun x => (add_pos_of_pos_of_nonneg (hm n) (lambda_nonneg x)).ne')
+  · exact integrable_const _
+  · intro n
+    exact ae_of_all _ fun x => by
+      rw [Real.norm_eq_abs,abs_of_nonneg (massiveTransverseSymbol_bounds (hm n) x).1]
+      exact (massiveTransverseSymbol_bounds (hm n) x).2
+  · exact ae_of_all _ (tendsto_massiveTransverseSymbol m hm hm0)
+
+/-- Convert the complex spectral trace to the literal real energy
+with the exact squared-symbol numerator. -/
+theorem physicalForcing_massiveTrace_real (D : StationaryModel)
+    (V : phaseH D) (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ)
+    {μ : ℝ} (hμ : 0 < μ) :
+    re ⟪phaseForcingOne D 2 V,streamCorrectorOne D 2 μ V⟫_ℂ +
+      re ⟪phaseForcingTwo D 2 V,streamCorrectorTwo D 2 μ V⟫_ℂ =
+      ∫ x, massiveTransverseSymbol μ x ∂ν := by
+  let P₁ := finiteSymbol sourceShifts sourceCoefficientsOne
+  let P₂ := finiteSymbol sourceShifts sourceCoefficientsTwo
+  have h := physicalForcing_massiveTrace D V ν hν hμ
+  dsimp only at h
+  have hp (P : C(Torus,ℂ)) (x : Torus) :
+      ((μ : ℂ) + dirichletSymbol x)⁻¹ * (star P * P) x =
+        ((‖P x‖^2/(μ+lambda x) : ℝ) : ℂ) := by
+    rw [dirichletSymbol_eq_lambda,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+      Complex.star_def,Complex.conj_mul']
+    push_cast
+    ring
+  have he (P : C(Torus,ℂ)) :
+      (∫ x, ((μ : ℂ)+dirichletSymbol x)⁻¹*(star P*P) x ∂ν) =
+        ((∫ x, ‖P x‖^2/(μ+lambda x) ∂ν : ℝ) : ℂ) := by
+    rw [← integral_ofReal]
+    exact integral_congr_ae (ae_of_all _ (hp P))
+  rw [he,he] at h
+  have hre := congrArg (RCLike.re : ℂ → ℝ) h
+  change re (_ + _) = re (_ + _) at hre
+  simp only [map_add,RCLike.ofReal_re] at hre
+  rw [hre]
+  have hint (P : C(Torus,ℂ)) :
+      Integrable (fun x => ‖P x‖^2/(μ+lambda x)) ν :=
+    (Continuous.div (P.continuous.norm.pow 2) (continuous_const.add continuous_lambda)
+      (fun x => (add_pos_of_pos_of_nonneg hμ (lambda_nonneg x)).ne')).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace _)
+  rw [← integral_add (hint P₁) (hint P₂)]
+  apply integral_congr_ae
+  exact ae_of_all _ fun x => by
+    change ‖P₁ x‖^2/(μ+lambda x)+‖P₂ x‖^2/(μ+lambda x) =
+      (‖P₁ x‖^2+‖P₂ x‖^2)/(μ+lambda x)
+    rw [add_div]
+
+/-- Exact nonperiodic transverse projection trace (celmult). -/
+theorem projection_trace_eq_spectralIntegral (D : StationaryModel)
+    (V : phaseH D) (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0)) :
+    ‖(forwardGradient D).range.topologicalClosure.starProjection
+        (streamCurrentOne D V)‖^2 +
+      ‖(forwardGradient D).range.topologicalClosure.starProjection
+        (streamCurrentTwo D V)‖^2 = ∫ x, transverseSymbol x ∂ν := by
+  have hfit := tendsto_streamProjectionEnergy_trace D m hm hm0 V
+  have hspec := tendsto_integral_massiveTransverseSymbol ν m hm hm0
+  apply tendsto_nhds_unique hfit
+  exact hspec.congr' (Eventually.of_forall fun n =>
+    (physicalForcing_massiveTrace_real D V ν hν (hm n)).symm)
+
+end
+
+end SquareIce.Analysis.O2SpectralTraceLimit
