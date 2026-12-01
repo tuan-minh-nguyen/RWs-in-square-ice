@@ -1098,6 +1098,61 @@ insertion, and the complete celshort/celwide/celall scale iteration
 remain open. Recent O2 spectral developments must be used only once
 verified with the literal hypotheses. O3 is not closed.
 
+
+**Spatial dependence, harmonic mean and rough comparison batch
+(submitted, not certified).** Nineteen public declarations are registered
+in this batch.
+
+- `O3LocalDependence.lean` (9 declarations): actual arrow agreement on
+  a fixed finite box determines normalized height observations, then the
+  full active component, its potential, radius, spin and multiplicity.
+  The converse interchanges the two environments, so no unconditional
+  finite-component hypothesis is used. The observation box for the
+  original cumulative fixed-phase cell has radius max(m,n)+2^N+2
+  and its center is at distance at most one from the cell anchor.
+  This supplies deterministic local determination, not yet the
+  coarse-block mixing estimate.
+- `O3HarmonicMean.lean` (4 declarations): actual free-cell duality and
+  the residual-space Cauchy-Schwarz inequality give celmean with constant
+  2*C0*nu under the original coarse Loewner bound. The localized
+  adjoint-harmonic energy inequality uses the product test chi*z with
+  chi zero on the boundary. No boundary condition is imposed on z.
+- `CellLocalCurrent.lean` (2 declarations): the pairing with a test
+  bounded by L is at most 4*H*L*||A||_U^2. Applied with the gradient
+  of the cutoff this controls the localized skew term without assuming
+  a bound on the maximum of A.
+- `NativeO3LocalMoments.lean` (2 declarations): for normalized data
+  and 1 <= nu <= s, the quadratic response Q satisfies
+  E Q^2 <= 18*s^2 + 128*s^(-2)*C4 if every face fourth moment is
+  at most C4. On the actual fixed-phase/offset cumulative field,
+  N+1 <= L*s^2 yields E Q^2 <= C*s^2 under the same original
+  common-law sign/crossing inputs. This is a directional quadratic
+  estimate, not yet a full matrix-norm mixing theorem.
+- `O3ProtectedCutoffComparison.lean` (2 declarations): Cauchy-Schwarz
+  gives E[1_G Q] <= sqrt(E Q^2)*sqrt(P(G)) for nonnegative Q in L².
+  With the rough bound the error is at most sqrt(C)*s*sqrt(P(G)).
+  The probability of the exceptional event is not proved here.
+
+Independent arithmetic tests: 2,000 exact rational plaquette bounds
+and 209,952 phase-centered face containment checks passed.
+These tests do not establish Lean elaboration. All 19 declarations
+have registered signature and axiom inspection commands.
+
+**Remaining:** verify this and the earlier O3 submissions. Establish
+the actual protective-event bound (the seed union bound is not a
+substitute for the scale-ratio probability at arbitrary positive
+crossing exponent); the O1 protective geometry and uniform conditional
+probability remain explicit inputs. Prove the reflected Neumann
+oscillation estimate in celpoin, restriction/gluing and coarse flux
+comparison, coarse-block mixing, and the telescoping contraction
+in celdec. Complete the changing-cutoff regularization and celshort,
+the actual spectral variance and trial/corrector insertion for celwide,
+then the celall iteration and qrate. The earlier mean-density
+transfer continues to require that rate. O2 developments are not
+assumed verified merely by their presence in development files.
+O3 remains open; no certified completion of the new code is claimed.
+
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
