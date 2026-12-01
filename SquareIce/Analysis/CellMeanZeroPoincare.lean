@@ -221,6 +221,164 @@ theorem vertexInner_meanZero_le_squareEnergy (U : Rect) (hU : U.m = U.n)
     _ ≤ _ := h
     _ = _ := by ring
 
+
+/-- The forward index on a finite interval, with zero difference at the
+last index. This permits an edge component to be treated as a chain
+without adding an artificial derivative at its endpoint. -/
+def nextOrLast {N : ℕ} (i : Fin N) : Fin N :=
+  if h : i.val+1<N then ⟨i.val+1,h⟩ else i
+
+private theorem uniform_chain_anchor {N : ℕ} (hN : 0<N)
+    (v : Fin N → ℝ) (i : Fin N) :
+    (v i-v ⟨0,hN⟩)^2 ≤
+      (N:ℝ)*∑ k : Fin N,(v (nextOrLast k)-v k)^2 := by
+  let last : Fin N := ⟨N-1,by omega⟩
+  let f : ℕ → ℝ := fun k =>
+    (if h:k<N then v ⟨k,h⟩ else v last)-v ⟨0,hN⟩
+  have h0 : f 0=0 := by simp [f,hN]
+  have h := FiniteCell.Response.nat_left_dirichlet_sq_le N i.val
+    (Nat.le_of_lt i.isLt) f h0
+  have hi : f i.val=v i-v ⟨0,hN⟩ := by simp [f,i.isLt]
+  rw [hi,← Fin.sum_univ_eq_sum_range (fun k => (f (k+1)-f k)^2) N] at h
+  have he (k : Fin N) : (f (k.val+1)-f k.val)^2 =
+      (v (nextOrLast k)-v k)^2 := by
+    by_cases hk : k.val+1<N
+    · simp only [f,k.isLt,dite_true,hk,nextOrLast]
+      ring
+    · have hl : last=k := by
+        apply Fin.ext
+        change N-1=k.val
+        have hlt := k.isLt
+        omega
+      simp [f,k.isLt,hk,nextOrLast,hl]
+  simpa only [he] using h
+
+private theorem uniform_chain_variance {N : ℕ} (hN : 0<N)
+    (v : Fin N → ℝ) :
+    (∑ i : Fin N,(N:ℝ)⁻¹*v i^2)-
+      (weightedMean (fun _ : Fin N => (N:ℝ)⁻¹) v)^2 ≤
+      (N:ℝ)*∑ k : Fin N,(v (nextOrLast k)-v k)^2 := by
+  let a : Fin N → ℝ := fun _ => (N:ℝ)⁻¹
+  have ha : ∑ i : Fin N,a i=1 := by
+    simp only [a,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr hN.ne')
+  calc
+    _ ≤ ∑ i : Fin N,a i*(v i-v ⟨0,hN⟩)^2 :=
+      weightedCenteredSq_le_anchor a v ha _
+    _ ≤ ∑ i : Fin N,a i*((N:ℝ)*∑ k : Fin N,(v (nextOrLast k)-v k)^2) :=
+      Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (uniform_chain_anchor hN v i)
+          (inv_nonneg.mpr (Nat.cast_nonneg _))
+    _ = _ := by rw [← Finset.sum_mul,ha,one_mul]
+
+/-- Poincare inequality for one edge component on a square of side r.
+The longitudinal index has r equally weighted values, the transverse
+index has r+1 trapezoidally weighted values. This is exactly the edge
+component in the manuscript, rather than a vertex field with modified
+endpoint weights. -/
+theorem square_edge_array_variance_le {r : ℕ} (hr : 0<r)
+    (v : Fin r → Fin (r+1) → ℝ) :
+    let m := ((r:ℝ)⁻¹)^2*∑ j : Fin (r+1),coordWeight r j*∑ i : Fin r,v i j
+    ((r:ℝ)⁻¹)^2*∑ j : Fin (r+1),coordWeight r j*
+      ∑ i : Fin r,(v i j-m)^2 ≤
+      (∑ j : Fin (r+1),coordWeight r j*
+        ∑ i : Fin r,(v (nextOrLast i) j-v i j)^2)+
+      ∑ i : Fin r,∑ j : Fin r,(v i j.succ-v i j.castSucc)^2 := by
+  dsimp only
+  let a : Fin r → ℝ := fun _ => (r:ℝ)⁻¹
+  let b := probWeight r
+  let w : Fin (r+1) → ℝ := fun j => weightedMean a (fun i => v i j)
+  let m := ((r:ℝ)⁻¹)^2*∑ j : Fin (r+1),coordWeight r j*∑ i : Fin r,v i j
+  have hr0 : (r:ℝ)≠0 := Nat.cast_ne_zero.mpr hr.ne'
+  have ha : (∑ i : Fin r,a i)=1 := by
+    simp only [a,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    exact mul_inv_cancel₀ hr0
+  have hb : ∑ j : Fin (r+1),b j=1 := probWeight_sum hr
+  have ha0 (i : Fin r) : 0≤a i := inv_nonneg.mpr (Nat.cast_nonneg _)
+  have hrow (j : Fin (r+1)) :
+      (∑ i : Fin r,a i*(v i j)^2)-w j^2 ≤
+      (r:ℝ)*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2 :=
+    uniform_chain_variance hr (fun i => v i j)
+  have hrows :
+      (∑ j : Fin (r+1),b j*∑ i : Fin r,a i*(v i j)^2)-
+        ∑ j : Fin (r+1),b j*w j^2 ≤
+        ∑ j : Fin (r+1),coordWeight r j*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2 := by
+    have h := Finset.sum_le_sum (fun j (_ : j ∈ (Finset.univ : Finset (Fin (r+1)))) =>
+      mul_le_mul_of_nonneg_left (hrow j) (probWeight_nonneg r j))
+    have he (j : Fin (r+1)) :
+        b j*((r:ℝ)*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2) =
+        coordWeight r j*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2 := by
+      dsimp [b,probWeight]
+      field_simp [hr0] <;> ring
+    simp only [mul_sub,Finset.sum_sub_distrib,he] at h
+    exact h
+  have hcol := coordWeight_variance_le_chainEnergy hr w
+  have hd (j : Fin r) :
+      w j.succ-w j.castSucc=weightedMean a (fun i => v i j.succ-v i j.castSucc) := by
+    unfold w weightedMean
+    simp only [mul_sub,Finset.sum_sub_distrib]
+  have hdiff (j : Fin r) :
+      (w j.succ-w j.castSucc)^2 ≤
+        ∑ i : Fin r,a i*(v i j.succ-v i j.castSucc)^2 := by
+    rw [hd]
+    exact weightedMean_sq_le a _ ha0 ha
+  have hcols :
+      (∑ j : Fin (r+1),b j*w j^2)-(weightedMean b w)^2 ≤
+      ∑ i : Fin r,∑ j : Fin r,(v i j.succ-v i j.castSucc)^2 := by
+    calc
+      _ ≤ (r:ℝ)*∑ j : Fin r,(w j.succ-w j.castSucc)^2 := hcol
+      _ ≤ (r:ℝ)*∑ j : Fin r,∑ i : Fin r,a i*(v i j.succ-v i j.castSucc)^2 :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j _ => hdiff j) (Nat.cast_nonneg _)
+      _ = _ := by
+        rw [Finset.sum_comm]
+        simp only [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        dsimp [a]
+        field_simp [hr0]
+  have hnormalize (g : Fin r → Fin (r+1) → ℝ) :
+      (∑ j : Fin (r+1),b j*∑ i : Fin r,a i*g i j)=
+        ((r:ℝ)⁻¹)^2*∑ j : Fin (r+1),coordWeight r j*∑ i : Fin r,g i j := by
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp [a,b,probWeight]
+    ring
+  have hm : weightedMean b w=m := by
+    unfold weightedMean w
+    exact hnormalize v
+  have hcent :
+      (∑ j : Fin (r+1),b j*∑ i : Fin r,a i*(v i j-m)^2)=
+        (∑ j : Fin (r+1),b j*∑ i : Fin r,a i*(v i j)^2)-m^2 := by
+    have he (j : Fin (r+1)) :
+        (∑ i : Fin r,a i*(v i j-m)^2)=
+          (∑ i : Fin r,a i*(v i j)^2)-2*m*w j+m^2 :=
+      weightedCenteredSq_eq a (fun i => v i j) ha m
+    simp_rw [he,mul_add,mul_sub,Finset.sum_add_distrib,Finset.sum_sub_distrib]
+    have h1 : (∑ j : Fin (r+1),b j*(2*m*w j))=2*m*m := by
+      calc
+        _ = 2*m*weightedMean b w := by
+          unfold weightedMean
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro j _
+          ring
+        _ = _ := by rw [hm]
+    have h2 : (∑ j : Fin (r+1),b j*m^2)=m^2 := by rw [← Finset.sum_mul,hb,one_mul]
+    rw [h1,h2]
+    ring
+  rw [hm] at hcols
+  have h := add_le_add hrows hcols
+  rw [hnormalize] at hcent
+  change ((r:ℝ)⁻¹)^2*∑ j : Fin (r+1),coordWeight r j*
+    ∑ i : Fin r,(v i j-m)^2 ≤ _
+  rw [hcent]
+  linarith only [h]
+
 end
 
 end SquareIce.CellGrid.Rect
