@@ -61,9 +61,11 @@ theorem eLpNorm_forwardGradient_le (D : StationaryModel) (p : ℝ≥0∞)
     eLpNorm (forwardGradient D u k) p (law D) ≤
       ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ₑ * C := by
   fin_cases k
-  · rw [forwardGradient_zero_eq_face, eLpNorm_phase_smul]
+  · change eLpNorm (forwardGradient D u 0) p (law D) ≤ _
+    rw [forwardGradient_zero_eq_face, eLpNorm_phase_smul]
     exact mul_le_mul_left' (h 0) _
-  · rw [forwardGradient_one_eq_face, eLpNorm_phase_smul]
+  · change eLpNorm (forwardGradient D u 1) p (law D) ≤ _
+    rw [forwardGradient_one_eq_face, eLpNorm_phase_smul]
     simp only [inv_neg, enorm_neg]
     exact mul_le_mul_left' (h 3) _
 

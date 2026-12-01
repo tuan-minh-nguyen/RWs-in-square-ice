@@ -24,7 +24,7 @@ noncomputable section
 
 /-- Scalar threshold for the manuscript's splitting index. -/
 theorem splitting_threshold (a J : ℕ) (T L B : ℝ) (_hT : 0 ≤ T)
-    (hL : 0 < L) (hB : 0 ≤ B)
+    (hL : 0 < L) (_hB : 0 ≤ B)
     (hJ : (J : ℝ) + 1 ≤ B * L)
     (hpow : Real.sqrt T * L ^ (a + 2) ≤ (2 : ℝ) ^ J)
     (hlarge : B ^ a ≤ L ^ 2) :

@@ -140,15 +140,20 @@ theorem hodge_identity (D : StationaryModel)
     (forwardGradient D ((forwardGradient D).adjoint Y) +
       curlGradient D ((curlGradient D).adjoint Y)) k = phaseDirichlet D 2 (Y k) := by
   fin_cases k
-  · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
-      adjoint_forwardGradient, adjoint_curlGradient, map_add, map_neg,
-      neg_add, neg_neg]
+  · change (forwardGradient D ((forwardGradient D).adjoint Y) +
+        curlGradient D ((curlGradient D).adjoint Y)) 0 = phaseDirichlet D 2 (Y 0)
+    rw [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
+      adjoint_forwardGradient, adjoint_curlGradient]
+    simp only [map_add,map_neg,neg_add,neg_neg]
     rw [phaseDifference_apply_comm D (step 0) (-step 1),
       phaseDifference_apply_comm D (-step 1) (step 1),
       phaseDirichlet_eq_difference_sum]
     abel
-  · simp only [PiLp.add_apply, forwardGradient_one, curlGradient_one,
-      adjoint_forwardGradient, adjoint_curlGradient, map_add, map_neg]
+  · change (forwardGradient D ((forwardGradient D).adjoint Y) +
+        curlGradient D ((curlGradient D).adjoint Y)) 1 = phaseDirichlet D 2 (Y 1)
+    rw [PiLp.add_apply, forwardGradient_one, curlGradient_one,
+      adjoint_forwardGradient, adjoint_curlGradient]
+    simp only [map_add,map_neg]
     rw [phaseDifference_apply_comm D (step 1) (-step 0),
       phaseDifference_apply_comm D (-step 0) (step 0),
       phaseDirichlet_eq_difference_sum]
@@ -181,9 +186,17 @@ theorem massive_hodge_identity (D : StationaryModel)
     exact eq_sub_of_add_eq (by simpa only [add_comm] using h)
   rw [← he, ← hodge_identity D Y k]
   fin_cases k
-  · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
+  · change (forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y)) +
+        curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))) 0 =
+      walkResolvent D 2 μ ((forwardGradient D ((forwardGradient D).adjoint Y) +
+        curlGradient D ((curlGradient D).adjoint Y)) 0)
+    simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
       map_add, map_neg, phaseDifference_walkResolvent_comm D hμ]
-  · simp only [PiLp.add_apply, forwardGradient_one, curlGradient_one,
+  · change (forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y)) +
+        curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))) 1 =
+      walkResolvent D 2 μ ((forwardGradient D ((forwardGradient D).adjoint Y) +
+        curlGradient D ((curlGradient D).adjoint Y)) 1)
+    simp only [PiLp.add_apply, forwardGradient_one, curlGradient_one,
       map_add, phaseDifference_walkResolvent_comm D hμ]
 
 /-- Strong convergence of the massive curl projection onto its closed
@@ -219,6 +232,9 @@ theorem tendsto_curlGradient_complement_row (D : StationaryModel)
   have hforward := tendsto_forwardGradient_projection D m hm hm0 Y
   have hrow := ((PiLp.proj 2 (fun _ : Fin 2 => phaseH D) k :
     PiLp 2 (fun _ : Fin 2 => phaseH D) →L[ℂ] phaseH D).continuous.tendsto _).comp hforward
+  change Tendsto (fun n => forwardGradient D
+    (walkResolvent D 2 (m n) ((forwardGradient D).adjoint Y)) k) atTop
+    (𝓝 (((forwardGradient D).range.topologicalClosure.starProjection Y) k)) at hrow
   have hc : Tendsto (fun _ : ℕ => Y k) atTop (𝓝 (Y k)) := tendsto_const_nhds
   have hlim := (hc.sub hzero).sub hrow
   have he (n : ℕ) :
@@ -229,7 +245,8 @@ theorem tendsto_curlGradient_complement_row (D : StationaryModel)
     rw [PiLp.add_apply] at h
     rw [← h]
     abel
-  simpa only [← he, sub_zero] using hlim
+  rw [sub_zero] at hlim
+  exact hlim.congr' (Eventually.of_forall fun n => (he n).symm)
 
 end
 

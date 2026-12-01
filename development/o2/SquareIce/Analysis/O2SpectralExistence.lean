@@ -54,6 +54,7 @@ theorem covariancePolynomial_real (s : Finset Frequency) (c : Frequency → ℂ)
     _ = ∑ z ∈ s.image Neg.neg, c z * mFourier (-z) x := by
       change _ = ∑ z ∈ s.image (⇑(Equiv.neg Frequency)), c z * mFourier (-z) x
       rw [Finset.sum_image (Equiv.neg Frequency).injective.injOn]
+      rfl
     _ = _ := by rw [hs]
 
 /-- Positivity against any squared modulus of a finite trigonometric
@@ -140,9 +141,9 @@ theorem ae_nonneg_covariancePolynomial_of_positiveCovariance
   rw [← integral_re (integrable_continuous (star f * f * P))] at hp
   have he (x : Torus) :
       re ((star f * f * P) x) = -(g x)^3 := by
-    simp only [ContinuousMap.mul_apply,ContinuousMap.star_apply,
-      Complex.star_def,f,ContinuousMap.coe_mk,Complex.conj_ofReal,
-      Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_mul,sub_zero]
+    change ((conj (g x : ℂ)) * (g x : ℂ) * P x).re = -(g x)^3
+    rw [Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.mul_re,
+      Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
     dsimp [g]
     by_cases hx : 0 ≤ (P x).re
     · rw [max_eq_right (by linarith : -(P x).re ≤ 0)]
@@ -155,6 +156,7 @@ theorem ae_nonneg_covariancePolynomial_of_positiveCovariance
   have hint : Integrable (fun x => g x ^ 3) (volume : Measure Torus) := by
     apply Integrable.of_bound (hg.pow 3).aestronglyMeasurable (‖P‖ ^ 3)
     exact ae_of_all _ fun x => by
+      change ‖g x ^ 3‖ ≤ _
       rw [Real.norm_eq_abs,abs_of_nonneg (hnonneg x)]
       apply pow_le_pow_left₀ (le_max_right _ _) _ _
       apply max_le
@@ -162,12 +164,14 @@ theorem ae_nonneg_covariancePolynomial_of_positiveCovariance
           (ContinuousMap.norm_coe_le_norm P x))
       · exact norm_nonneg _
   have hz : (∫ x, g x^3) = 0 := by
-    linarith [integral_nonneg hnonneg]
+    have hi : 0 ≤ ∫ x, g x ^ 3 := integral_nonneg hnonneg
+    linarith only [hi,hp]
   have hae := (integral_eq_zero_iff_of_nonneg_ae (ae_of_all _ hnonneg) hint).mp hz
   filter_upwards [hae] with x hx
   have hzero' : g x = 0 := by
     change g x ^ 3 = 0 at hx
-    exact pow_eq_zero hx
+    by_contra hne
+    exact (pow_ne_zero 3 hne) hx
   have hb : -(P x).re ≤ g x := le_max_left _ _
   change 0 ≤ (P x).re
   linarith

@@ -240,7 +240,7 @@ lemma abs_profile_firstDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
     _ ≤ 4*(r : ℝ)^3 := abs_bump_firstDifference_le r k
     _ = (16/(r : ℝ)^2)*((r : ℝ)^5/4) := by
       field_simp
-      norm_num <;> norm_num
+      norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
@@ -255,7 +255,7 @@ lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
     _ ≤ 18*(r : ℝ)^2 := abs_bump_secondDifference_le r hr k
     _ = (72/(r : ℝ)^3)*((r : ℝ)^5/4) := by
       field_simp
-      norm_num <;> norm_num
+      norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 /-- Product weights on the square, with exact sum one. -/
