@@ -168,6 +168,14 @@ theorem cellAverageMul_inner_swap (U : Rect) (η : Vertex U → ℝ)
   intro e _
   ring
 
+private lemma cellAverageMul_inner_move (U : Rect) (η : Vertex U → ℝ)
+    (A B : EdgeField U) :
+    inner ℝ (cellAverageMul U η A) B =
+      inner ℝ A (cellAverageMul U η B) := by
+  calc
+    _ = inner ℝ (cellAverageMul U η B) A := cellAverageMul_inner_swap U η A B
+    _ = _ := real_inner_comm _ _
+
 /-- Literal d-current of qcurr. The two potentials have not been replaced
 by an independent choice for each test. -/
 def cellEnergyCurrent (U : Rect) (g : Face U → ℝ)
@@ -211,6 +219,8 @@ theorem cellEnergyCurrent_weak (U : Rect) (g : Face U → ℝ)
     abel
   rw [gradient_product_eq_cellAverageMul, hgu, inner_add_left] at hu
   rw [gradient_product_eq_cellAverageMul, hψ, inner_add_left] at hJ
+  rw [cellAverageMul_inner_move U u (gradient U η)] at hu
+  rw [cellAverageMul_inner_move U ψ (gradient U η)] at hJ
   have hpol := cellSkewCurrent_polarization U g F R η
   have hpolp := cellSkewCurrent_polarization U g p R η
   have hconst : inner ℝ (gradient U η) (cellSkewCurrent U g p) = 0 := by
@@ -230,11 +240,10 @@ theorem cellEnergyCurrent_weak (U : Rect) (g : Face U → ℝ)
       _ = inner ℝ (cellAverageMul U η R) (R - (q - K p)) := by
         rw [inner_sub_right]
       _ = _ := by rw [hB, hK, inner_sub_right]
-  rw [hd]
   simp only [cellAverageMul_sub, inner_sub_left, inner_add_right] at hu
-  simp only [inner_sub_right] at hpol hpolp ⊢
+  simp only [inner_sub_right] at hd hJ hpol hpolp ⊢
   dsimp only [K] at *
-  linarith only [hu, hJ, hpol, hpolp, hconst]
+  linarith only [hd, hu, hJ, hpol, hpolp, hconst]
 
 
 /-- The mixed gradient/residual identity used in the second part of qdens. -/
@@ -249,6 +258,7 @@ theorem cellGradientResidual_weak (U : Rect) (g : Face U → ℝ)
   have hgu : gradient U u = F - p := by rw [hF]; abel
   rw [gradient_product_eq_cellAverageMul, hgu, cellAverageMul_sub,
     inner_add_left, inner_sub_left] at hJ
+  rw [cellAverageMul_inner_move U u (gradient U η) J] at hJ
   have hc := cellSkewCurrent_commutator U g F η
   rw [hR, inner_sub_right]
   simp only [inner_sub_right, inner_neg_right]
