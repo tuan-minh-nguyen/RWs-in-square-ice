@@ -1910,6 +1910,7 @@ import SquareIce.Analysis.CellCanonicalResidual
 import SquareIce.InfiniteVolume.NativeO3PotentialMoments
 import SquareIce.InfiniteVolume.NativeO3EdgeExtension
 import SquareIce.InfiniteVolume.NativeO3VertexExtension
+import SquareIce.InfiniteVolume.NativeO3VertexExtensionClient
 import SquareIce.InfiniteVolume.NativeO3AdjointExtension
 import SquareIce.Components.O3FiniteSetMaximum
 import SquareIce.Components.O3LocalDependence

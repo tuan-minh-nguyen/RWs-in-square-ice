@@ -16,6 +16,7 @@ namespace SquareIce.InfiniteVolume.NativeO3VertexExtension
 
 open SquareIce SquareIce.Environment SquareIce.Components SquareIce.ComponentBandBridge
 open SquareIce.ComponentBandBridge.ComponentNormalized
+open SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing
 open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
 open SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments
 open SquareIce.ComponentBandBridge.CompatibleO1
@@ -101,7 +102,7 @@ theorem cellAnchor_at_incidentVertex (U : Rect) (θ : GridOffset U)
     rw [h]
     apply Prod.ext <;>
       simp [offsetCast,localVertexDisplacement,FiniteRangeJointField.vertexResidue,
-        Int.cast_sub,sub_eq_add_neg]
+        sub_eq_add_neg]
   have h0 : localCoordinate θ.1 (x-localVertexDisplacement U v).1 = 0 := by
     change (((x-localVertexDisplacement U v).1 : ZMod U.m)-θ.1).val = 0
     rw [show ((x-localVertexDisplacement U v).1 : ZMod U.m) = θ.1 from congrArg Prod.fst he,
@@ -110,7 +111,15 @@ theorem cellAnchor_at_incidentVertex (U : Rect) (θ : GridOffset U)
     change (((x-localVertexDisplacement U v).2 : ZMod U.n)-θ.2).val = 0
     rw [show ((x-localVertexDisplacement U v).2 : ZMod U.n) = θ.2 from congrArg Prod.snd he,
       sub_self,ZMod.val_zero]
-  apply Prod.ext <;> simp [cellAnchor,h0,h1]
+  apply Prod.ext
+  · change (x-localVertexDisplacement U v).1 -
+      (localCoordinate θ.1 (x-localVertexDisplacement U v).1 : ℤ) =
+        (x-localVertexDisplacement U v).1
+    rw [h0,Nat.cast_zero,sub_zero]
+  · change (x-localVertexDisplacement U v).2 -
+      (localCoordinate θ.2 (x-localVertexDisplacement U v).2 : ℤ) =
+        (x-localVertexDisplacement U v).2
+    rw [h1,Nat.cast_zero,sub_zero]
 
 /-- Every term selects the original local data at the incident cell.
 This is the weighted extension, not the evaluation in the single
@@ -183,15 +192,18 @@ theorem integral_augmentedLocalVertexValue
         Φ (augmentedCellFaceData G U (a,θ) (x-localVertexDisplacement U v)) v ∂law D) = _
       rw [integral_const_mul,integral_augmentedCellObservable_fixedOffset D G U
         (fun g => Φ g v)]
-      <;> rfl
+      rfl
     simp_rw [hθ]
-    rw [integral_offset_eq_area_inv_sum,← Fintype.sum_prod_type]
+    rw [integral_offset_eq_area_inv_sum,← Fintype.sum_prod_type
+      (fun θ : GridOffset U => vertexIncidenceWeight U θ x v*I v)]
     congr 1
     have he (θ : GridOffset U) : vertexIncidenceWeight U θ x v*I v =
         if θ = offsetCast U x+FiniteRangeJointField.vertexResidue U v then
           vertexWeight U v*I v else 0 := by
       unfold vertexIncidenceWeight
-      split <;> simp_all
+      split
+      · simp_all
+      · simp_all
     simp_rw [he]
     simp
   change (∫ a, ∑ v : Vertex U, f v a ∂μ) = _
@@ -205,6 +217,7 @@ theorem integral_augmentedLocalVertexValue
     _ = ∫ a, (area U)⁻¹*∑ v : Vertex U, vertexWeight U v*Φ (T.toFun a) v ∂law D := by
       rw [integral_const_mul,integral_finsetSum]
       · simp_rw [integral_const_mul]
+        rfl
       · intro v _
         exact (T.integrable_comp (fun g => Φ g v)).const_mul _
     _ = _ := (integral_augmentedCellObservable_atZero_eq_fixedOffset D G hrange U
@@ -235,6 +248,7 @@ theorem integral_augmentedLocalVertexValue_sq_le
       rw [integral_augmentedLocalVertexValue D G hrange U]
       apply integral_congr_ae
       exact ae_of_all _ (fun a => by
+        dsimp only
         unfold vertexInner
         congr 1
         apply Finset.sum_congr rfl
@@ -347,7 +361,9 @@ theorem integral_augmentedEnergyDensity_eq_coarse
     simp only [mul_add,Finset.sum_add_distrib]
     rw [cellProductDensity_mean_eq_inner,cellProductDensity_mean_eq_inner,
       real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq]
-    simpa only [one_mul,F,R,g] using
+    simpa only [one_mul,F,R,g,localGradient,localResidual,localPrimalMinimizer,
+      FiniteCell.Response.Grid.celmassF,FiniteCell.Response.Grid.celmassR,
+      FiniteCell.Response.Grid.celmassX,CelisoDuality.cellCoarse] using
       (FiniteCell.Response.Grid.celmass_coarseEnergy U g 1 one_pos P).symm)
 
 /-- Exact normalized residual-density mean: retain the original datum
@@ -390,8 +406,9 @@ theorem mul_integral_augmentedDifferenceDensity_eq_sub
       canonicalDifferenceDensity U (A.toFun a) P s v ∂μ) = _
   rw [integral_congr_ae (ae_of_all _ he),integral_const_mul,← mul_assoc,
     mul_inv_cancel₀ hs.ne',one_mul]
-  simpa only [one_mul,SquareIce.CelisoDuality.AEChangingCellResidual.localDifferenceMoment]
-    using SquareIce.CelisoDuality.AEChangingCellResidual.localDifference_moment_eq U A μ 1 one_pos P
+  simpa only [one_mul,SquareIce.CelisoDuality.AEChangingCellResidual.localDifferenceMoment,
+    A,μ,augmentedJointCellDataMapOfFiniteRange_apply] using
+    SquareIce.CelisoDuality.AEChangingCellResidual.localDifference_moment_eq U A μ 1 one_pos P
 
 
 
