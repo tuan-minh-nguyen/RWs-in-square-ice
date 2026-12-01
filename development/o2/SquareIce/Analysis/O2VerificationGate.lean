@@ -16,6 +16,7 @@ import SquareIce.Analysis.O2ActualSpectralExistence
 import SquareIce.Analysis.O2CutoffProjectionErrors
 import SquareIce.Analysis.O2ExplicitAveraging
 import SquareIce.Analysis.O2SpectralResolvent
+import SquareIce.Analysis.O2MaximalMoment
 import Lean
 
 /-!
@@ -103,3 +104,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2CutoffProjectionErrors
 audit_o2_module_axioms SquareIce.Analysis.O2ExplicitAveraging
 
 audit_o2_module_axioms SquareIce.Analysis.O2SpectralResolvent
+
+audit_o2_module_axioms SquareIce.Analysis.O2MaximalMoment
