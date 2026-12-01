@@ -197,6 +197,57 @@ theorem integral_rawCompletedProcess_eight_le {U : Rect}
     ring
   simpa only [he] using hbound k
 
+
+/-- Absolute innovation bound before taking moments. This is also useful
+on the event of an unusually large completed-arrival count. -/
+theorem norm_rawInnovation_le_weightedBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (k : ℕ) :
+    ‖qfbRawCompletedInnovation V a start z k‖ ≤
+      (1 + |z.1 k|) * currentBudget V
+        (tiledSkeletonState U a start z.2 k) := by
+  let b := tiledSkeletonState U a start z.2 k
+  let B := currentBudget V b
+  unfold qfbRawCompletedInnovation
+  calc
+    _ ≤ ‖qfbSignedJump V b (z.2 k)‖ +
+        ‖z.1 k * qfbForwardCompensator U V b‖ := norm_sub_le _ _
+    _ ≤ B + |z.1 k| * B := by
+      rw [norm_mul, Real.norm_eq_abs (z.1 k)]
+      exact add_le_add (norm_signedJump_le_currentBudget V b _)
+        (mul_le_mul_of_nonneg_left (norm_forwardCompensator_le_currentBudget V b)
+          (abs_nonneg _))
+    _ = _ := by dsimp [B,b]; ring
+
+/-- A deterministic completed prefix estimate. On the event that the
+first N arrivals occur by t, the sum of the nonnegative gaps is at most t.
+The bound is not a uniform quenched estimate on the local current. -/
+theorem norm_rawCompletedProcess_le_count_add_time {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (N : ℕ) (t B : ℝ) (hB : 0 ≤ B)
+    (hgap : ∀ k ∈ Finset.range N, 0 ≤ z.1 k)
+    (htime : (∑ k ∈ Finset.range N, z.1 k) ≤ t)
+    (hcurrent : ∀ k ∈ Finset.range N,
+      currentBudget V (tiledSkeletonState U a start z.2 k) ≤ B) :
+    ‖qfbRawCompletedProcess V a start N z‖ ≤ ((N : ℝ) + t) * B := by
+  unfold qfbRawCompletedProcess
+  calc
+    _ ≤ ∑ k ∈ Finset.range N, ‖qfbRawCompletedInnovation V a start z k‖ :=
+      norm_sum_le _ _
+    _ ≤ ∑ k ∈ Finset.range N, (1 + z.1 k) * B := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have h := norm_rawInnovation_le_weightedBudget V a start z k
+      rw [abs_of_nonneg (hgap k hk)] at h
+      exact h.trans (mul_le_mul_of_nonneg_left (hcurrent k hk)
+        (by linarith only [hgap k hk]))
+    _ = ((N : ℝ) + ∑ k ∈ Finset.range N, z.1 k) * B := by
+      rw [← Finset.sum_mul, Finset.sum_add_distrib]
+      simp
+    _ ≤ _ := mul_le_mul_of_nonneg_right (add_le_add_left htime _) hB
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
