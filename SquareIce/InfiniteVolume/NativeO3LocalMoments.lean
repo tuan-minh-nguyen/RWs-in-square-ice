@@ -125,8 +125,10 @@ theorem exists_cumulativeOriginalNormalizedValue_even_bound
       rw [mul_pow] at hpow
       have hh := mul_le_mul_of_nonneg_left hpow hCp.le
       have h1 : 1 ≤ (N + 1 : ℝ) ^ p := one_le_pow₀ hn
-      apply (mul_le_mul_of_nonneg_left (add_le_add hh h1) hc.le).trans
-      ring
+      calc
+        _ ≤ c * (Cp * (2 ^ p * (N + 1 : ℝ) ^ p) + (N + 1 : ℝ) ^ p) :=
+          mul_le_mul_of_nonneg_left (add_le_add hh h1) hc.le
+        _ = _ := by ring
 
 /-- The same all-even moment bound at either checkerboard phase. -/
 theorem integral_cumulativePhase_even_eq_original (D : StationaryModel)
@@ -204,6 +206,40 @@ theorem exists_nativeLocalEnergy_even_bound
   calc
     _ ≤ c * (s ^ (2 * (k+1)) + C * (N+1 : ℝ) ^ (k+1)) := h
     _ ≤ c * (s ^ (2 * (k+1)) + C * s ^ (2 * (k+1))) :=
+      mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hpow hC.le) _)
+        (by positivity)
+    _ = _ := by ring
+
+/-- The cell-energy moment bound with the manuscript's arbitrary fixed
+constant in the upper cutoff range. -/
+theorem exists_nativeLocalEnergy_even_bound_of_scale
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (k : ℕ) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ),
+      1 ≤ s → (N + 1 : ℝ) ≤ L * s ^ 2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2 * s →
+      (∫ a, localCellEnergy U (augmentedCellFaceData
+        (cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N) U a 0)
+        P ^ (k + 1) ∂(law D).prod (offsetLaw U)) ≤ C * s ^ (2 * (k + 1)) := by
+  obtain ⟨C,hC,hbound⟩ := exists_nativeCellFace_even_bound D E hradius hcross S
+    (k+1) (by omega)
+  let c : ℝ := 32 ^ (k + 1) * 2 ^ k
+  refine ⟨c * (1+C * L ^ (k+1)), by positivity, ?_⟩
+  intro N U P s hs hN hp hq
+  let hfinite := actualOddFiniteField D E hradius
+  let G := cumulativeAugmentedFaceField D hfinite N
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D hfinite N
+  have h := integral_localCellEnergy_pow_le_of_faceMoments
+    ((law D).prod (offsetLaw U)) U (augmentedJointCellDataMapOfFiniteRange G hrange U 0)
+    P hs hp hq k (fun z => hbound N U z)
+  have hpow := pow_le_pow_left₀ (by positivity : 0 ≤ (N+1 : ℝ)) hN (k+1)
+  rw [mul_pow, ← pow_mul] at hpow
+  calc
+    _ ≤ c * (s ^ (2 * (k+1)) + C * (N+1 : ℝ) ^ (k+1)) := h
+    _ ≤ c * (s ^ (2 * (k+1)) + C * (L ^ (k+1) * s ^ (2 * (k+1)))) :=
       mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hpow hC.le) _)
         (by positivity)
     _ = _ := by ring
