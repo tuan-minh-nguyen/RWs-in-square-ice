@@ -2201,6 +2201,268 @@ theorem finiteEndpointMoment_le_signedPathSup {U : Rect} {k : ℕ}
   · rw [hdep]
     exact departure_eight_le_of_midpoint_bound _ _ M ha hb
 
+
+/-- Measurable endpoint observable on each count stratum. The case of no
+jump is the initial-state drift over the whole time horizon. -/
+def endpointAtCount {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (start : Lattice) (T : ℝ)
+    (n : ℕ) (q : (Environment × GridOffset U) × QuenchedSpace) : ℝ≥0∞ :=
+  match n with
+  | 0 => ENNReal.ofReal ((T*Φ (jointTranslate U start q.1))^8)
+  | k+1 =>
+    let w := qfbFiniteClockPathChoiceData U q.1 start k q.2
+    finiteEndpointMoment (finitePathJumps V s w.2.1 w.2.2)
+      (finitePathDrifts Φ w.2.1 (clippedHoldingTimes T w.1))
+
+def pathEndpointMoment {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (start : Lattice) (T : ℝ)
+    (q : (Environment × GridOffset U) × QuenchedSpace) : ℝ≥0∞ :=
+  ⨆ n : ℕ, if (realizedJumpClock q.2.1).count T = n then
+    endpointAtCount V s Φ start T n q else 0
+
+theorem pathEndpointMoment_eq_of_count {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (start : Lattice) (T : ℝ)
+    (q : (Environment × GridOffset U) × QuenchedSpace) (n : ℕ)
+    (hn : (realizedJumpClock q.2.1).count T = n) :
+    pathEndpointMoment V s Φ start T q = endpointAtCount V s Φ start T n q := by
+  unfold pathEndpointMoment
+  rw [hn]
+  apply le_antisymm
+  · apply iSup_le
+    intro j
+    by_cases h : n=j
+    · subst j
+      simp
+    · simp [h]
+  · exact le_trans (by simp : endpointAtCount V s Φ start T n q ≤
+      (if n=n then endpointAtCount V s Φ start T n q else 0))
+      (le_iSup _ n)
+
+theorem measurable_endpointAtCount {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (hΦ : Measurable Φ)
+    (start : Lattice) (T : ℝ) (n : ℕ) :
+    Measurable (endpointAtCount V s Φ start T n) := by
+  cases n with
+  | zero =>
+    exact ((hΦ.comp ((measurable_jointTranslate_uncurry U).comp
+      (measurable_fst.prodMk measurable_const))).const_mul T |>.pow_const 8).ennreal_ofReal
+  | succ k =>
+    apply (measurable_finitePathEndpointMoment V hV s Φ hΦ T).comp
+    unfold qfbFiniteClockPathChoiceData qfbFinitePathChoiceMark
+    exact ((measurable_rateTwoClockPrefix k).comp (measurable_fst.comp measurable_snd)).prodMk
+      (((measurable_qfbFiniteStatePath_joint U start (k+1)).comp
+        (measurable_fst.prodMk (measurable_snd.comp measurable_snd))).prodMk
+        (measurable_pi_lambda _ fun i =>
+          (measurable_pi_apply i.val).comp (measurable_snd.comp measurable_snd)))
+
+theorem measurable_pathEndpointMoment {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (hΦ : Measurable Φ)
+    (start : Lattice) (T : ℝ) :
+    Measurable (pathEndpointMoment V s Φ start T) := by
+  unfold pathEndpointMoment
+  apply Measurable.iSup
+  intro n
+  exact (measurable_endpointAtCount V hV s Φ hΦ start T n).ite
+    ((measurable_augmented_realizedCount U T) (measurableSet_singleton n))
+    measurable_const
+
+/-- The measurable endpoint observable dominates the actual path maximum. -/
+theorem signedPathSup_le_pathEndpointMoment {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) {T : ℝ} (hT : 0 ≤ T) :
+    (⨆ t : Set.Icc (0:ℝ) T, ENNReal.ofReal ((signedResidual V s Φ a start t.val z)^8)) ≤
+      pathEndpointMoment V s Φ start T (a,z) := by
+  let c := realizedJumpClock z.1
+  cases hn : c.count T with
+  | zero =>
+    rw [pathEndpointMoment_eq_of_count V s Φ start T (a,z) 0 hn]
+    apply iSup_le
+    intro t
+    have ht : c.count t.val = 0 :=
+      Nat.eq_zero_of_le_zero (by rw [← hn]; exact c.monotone_count t.2.2)
+    have he : signedResidual V s Φ a start t.val z =
+        -(t.val*Φ (jointTranslate U start a)) := by
+      unfold signedResidual
+      rw [qfbCurrentOccupation_eq_holdingSum U Φ a start z t.2.1]
+      change s*qfbSignedJumpSum U V a start (c.count t.val) z.2 - _ = _
+      rw [ht]
+      simp [qfbSignedJumpSum,JumpClock.holdingStart,tiledSkeletonState,smul_eq_mul]
+    rw [he]
+    simp only [even_two, Even.neg_pow (by decide : Even (8:ℕ))]
+    unfold endpointAtCount
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_pow,mul_pow]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ t.2.1 t.2.2 8) (by positivity)
+  | succ k =>
+    rw [pathEndpointMoment_eq_of_count V s Φ start T (a,z) (k+1) hn]
+    apply iSup_le
+    intro t
+    exact signedResidual_eight_le_finiteEndpointMoment V s Φ a start z hg t.2.1 t.2.2 hn
+
+theorem pathEndpointMoment_le_signedPathSup {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) {T : ℝ} (hT : 0 ≤ T) :
+    pathEndpointMoment V s Φ start T (a,z) ≤
+      400000*(⨆ t : Set.Icc (0:ℝ) T, ENNReal.ofReal
+        ((signedResidual V s Φ a start t.val z)^8)) := by
+  let c := realizedJumpClock z.1
+  cases hn : c.count T with
+  | zero =>
+    rw [pathEndpointMoment_eq_of_count V s Φ start T (a,z) 0 hn]
+    have he : signedResidual V s Φ a start T z =
+        -(T*Φ (jointTranslate U start a)) := by
+      unfold signedResidual
+      rw [qfbCurrentOccupation_eq_holdingSum U Φ a start z hT]
+      change s*qfbSignedJumpSum U V a start (c.count T) z.2 - _ = _
+      rw [hn]
+      simp [qfbSignedJumpSum,JumpClock.holdingStart,tiledSkeletonState,smul_eq_mul]
+    have h := le_iSup (fun t : Set.Icc (0:ℝ) T =>
+      ENNReal.ofReal ((signedResidual V s Φ a start t.val z)^8))
+      ⟨T,hT,le_rfl⟩
+    rw [he] at h
+    simp only [Even.neg_pow (by decide : Even (8:ℕ))] at h
+    exact h.trans (by
+      have h' : 1 ≤ (400000:ℝ≥0∞) := by norm_num
+      simpa only [one_mul] using mul_le_mul_right' h' _)
+  | succ k =>
+    rw [pathEndpointMoment_eq_of_count V s Φ start T (a,z) (k+1) hn]
+    exact finiteEndpointMoment_le_signedPathSup V s Φ a start z hg hT hn
+
+/-- Positive-count transport of the whole endpoint maximum, not just the
+terminal residual. The change of variables is the audited reversal law. -/
+theorem lintegral_restrict_backwardEndpoint_le_adjoint
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (k : ℕ) (T : ℝ) :
+    (∫⁻ q in {q | (realizedJumpClock q.2.1).count T = k+1},
+      pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T q
+      ∂tiledAugmentedQuenchedLaw D U start) ≤
+    781250*(∫⁻ a, ∫⁻ z in {z | (realizedJumpClock z.1).count T = k+1},
+      pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+      ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U) := by
+  let H : ClockPrefix k × ((Fin (k+2) → Environment × GridOffset U) ×
+      (Fin (k+1) → Choice)) → ℝ≥0∞ := fun w =>
+    finiteEndpointMoment (finitePathJumps V 1 w.2.1 w.2.2)
+      (finitePathDrifts (qfbBackwardCompensator U V) w.2.1
+        (clippedHoldingTimes T w.1))
+  have hH : Measurable H := measurable_finitePathEndpointMoment V hV 1 _
+    (measurable_qfbBackwardCompensator V hV) T
+  let G : ((Environment × GridOffset U) × QuenchedSpace) → ℝ≥0∞ := fun q =>
+    H (reverseClockPrefix T (rateTwoClockPrefix k q.2.1),
+      ((qfbFiniteStatePath U q.1 start q.2.2 (k+1)) ∘ Fin.rev,
+        fun j => qfbReverseChoices (k+1) q.2.2 j.val))
+  have hG : Measurable G := by
+    apply hH.comp
+    exact ((continuous_reverseClockPrefix T).measurable.comp
+      ((measurable_rateTwoClockPrefix k).comp (measurable_fst.comp measurable_snd))).prodMk
+      (((measurable_qfbReverseFiniteStatePath U (k+1)).comp
+        ((measurable_qfbFiniteStatePath_joint U start (k+1)).comp
+          (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))).prodMk
+        (measurable_pi_lambda _ fun j => (measurable_pi_apply j.val).comp
+          ((measurable_qfbReverseChoices (k+1)).comp (measurable_snd.comp measurable_snd))))
+  let A : Set ((Environment × GridOffset U) × QuenchedSpace) :=
+    {q | (realizedJumpClock q.2.1).count T = k+1}
+  have hA : MeasurableSet A :=
+    (measurable_augmented_realizedCount U T) (measurableSet_singleton (k+1))
+  calc
+    _ ≤ ∫⁻ q in A, 781250*G q ∂tiledAugmentedQuenchedLaw D U start := by
+      apply lintegral_mono_ae
+      filter_upwards [ae_restrict_mem hA] with q hq
+      rw [pathEndpointMoment_eq_of_count V (-1) (qfbBackwardCompensator U V)
+        start T q (k+1) hq]
+      exact finiteEndpointMoment_backward_le_reversed V q.1 start q.2.2 T
+        (rateTwoClockPrefix k q.2.1)
+    _ = 781250*(∫⁻ q in A, G q ∂tiledAugmentedQuenchedLaw D U start) :=
+      lintegral_const_mul _ hG
+    _ = _ := by
+      rw [lintegral_restrict_original_eq_adjoint_of_pointwise D U start k T G H hH
+        (fun q _ _ => rfl)]
+      congr 1
+      apply lintegral_congr
+      intro a
+      apply lintegral_restrict_adjoint_onPrefix_eq_of_pointwise U a 0 k T
+        (fun z => pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)) H
+      intro z hg hz
+      rw [pathEndpointMoment_eq_of_count V 1 (qfbBackwardCompensator U V)
+        0 T (a,z) (k+1) hz]
+
+/-- The zero-count transport is a state-only identity, with no artificial
+jump inserted at the terminal horizon. -/
+theorem lintegral_restrict_zero_backwardEndpoint_eq_adjoint
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (T : ℝ) :
+    (∫⁻ q in {q | (realizedJumpClock q.2.1).count T = 0},
+      pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T q
+      ∂tiledAugmentedQuenchedLaw D U start) =
+    ∫⁻ a, ∫⁻ z in {z | (realizedJumpClock z.1).count T = 0},
+      pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+      ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U := by
+  let F : (Environment × GridOffset U) → ℝ≥0∞ := fun a =>
+    ENNReal.ofReal ((T*qfbBackwardCompensator U V a)^8)
+  have hF : Measurable F :=
+    ((measurable_qfbBackwardCompensator V hV).const_mul T |>.pow_const 8).ennreal_ofReal
+  calc
+    _ = ∫⁻ q in {q | (realizedJumpClock q.2.1).count T = 0},
+        F (jointTranslate U start q.1) ∂tiledAugmentedQuenchedLaw D U start := by
+      apply lintegral_congr_ae
+      filter_upwards [ae_restrict_mem ((measurable_augmented_realizedCount U T)
+        (measurableSet_singleton 0))] with q hq
+      rw [pathEndpointMoment_eq_of_count V (-1) (qfbBackwardCompensator U V)
+        start T q 0 hq]
+      rfl
+    _ = ∫⁻ a, ∫⁻ _z in {z | (realizedJumpClock z.1).count T = 0}, F a
+        ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U :=
+      lintegral_zeroCount_state_eq_adjoint D U start T F hF
+    _ = _ := by
+      apply lintegral_congr
+      intro a
+      apply lintegral_congr_ae
+      filter_upwards [ae_restrict_mem (measurableSet_quenched_realizedCount_eq T 0)] with z hz
+      rw [pathEndpointMoment_eq_of_count V 1 (qfbBackwardCompensator U V) 0 T (a,z) 0 hz]
+      simp [F,endpointAtCount]
+
+/-- Countwise reversal reassembled on the original and adjoint laws. -/
+theorem lintegral_backwardEndpoint_le_adjoint
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (T : ℝ) :
+    (∫⁻ q, pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T q
+      ∂tiledAugmentedQuenchedLaw D U start) ≤
+    781250*(∫⁻ a, ∫⁻ z, pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+      ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U) := by
+  let F := pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T
+  let G := fun a z => pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+  have hG : Measurable (Function.uncurry G) :=
+    measurable_pathEndpointMoment V hV 1 _ (measurable_qfbBackwardCompensator V hV) 0 T
+  change (∫⁻ q, F q ∂tiledAugmentedQuenchedLaw D U start) ≤
+    781250*(∫⁻ a, ∫⁻ z, G a z ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U)
+  rw [lintegral_eq_zeroCount_add_tsum_succCount _ _
+    (measurable_augmented_realizedCount U T) F,
+    lintegral_adjoint_fibres_eq_zeroCount_add_tsum_succCount (jointLaw D U) T G hG,
+    mul_add,← ENNReal.tsum_mul_left]
+  apply add_le_add
+  · rw [show (∫⁻ q in {q | (realizedJumpClock q.2.1).count T = 0}, F q
+        ∂tiledAugmentedQuenchedLaw D U start) =
+      ∫⁻ a, ∫⁻ z in {z | (realizedJumpClock z.1).count T = 0}, G a z
+        ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U from
+      lintegral_restrict_zero_backwardEndpoint_eq_adjoint D U V hV start T]
+    have h : 1 ≤ (781250:ℝ≥0∞) := by norm_num
+    simpa only [one_mul] using mul_le_mul_right' h _
+  · exact ENNReal.tsum_le_tsum (fun k =>
+      lintegral_restrict_backwardEndpoint_le_adjoint D U V hV start k T)
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
