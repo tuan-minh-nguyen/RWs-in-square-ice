@@ -252,7 +252,7 @@ theorem actual_halfRate_band_bounds
   change ‖f‖ ≤ K*r ∧ ‖w‖ ≤ K*Real.sqrt T*min 1 (Real.sqrt T*r) ∧
     ∀ k : Fin 2, ‖translateLp D 8 (step k) w-w‖ ≤ K*min 1 (Real.sqrt T*r)
   refine ⟨hf.trans (mul_le_mul_of_nonneg_right hK1 hr),?_,fun k => ?_⟩
-  · rw [mul_min_of_nonneg _ _ (mul_nonneg hK.le hs),mul_one]
+  · rw [mul_min_of_nonneg_left _ _ (mul_nonneg hK.le hs),mul_one]
     apply le_min
     · calc
         ‖w‖ ≤ A*Real.sqrt T*‖u‖ := hh.1.trans (min_le_left _ _)
@@ -272,7 +272,7 @@ theorem actual_halfRate_band_bounds
           calc
             _ = K*T*r := by ring
             _ = _ := by rw [← hs2]; ring
-  · rw [mul_min_of_nonneg _ _ hK.le,mul_one]
+  · rw [mul_min_of_nonneg_left _ _ hK.le,mul_one]
     apply le_min
     · calc
         _ ≤ B*‖u‖ := (hh.2 k).trans (min_le_left _ _)
@@ -312,6 +312,66 @@ theorem exists_actual_halfRate_band_bounds
   fin_cases i
   · simpa [nativeForcing] using h1
   · simpa [nativeForcing] using h2
+
+
+/-- The literal infinite low-frequency forcing series, including both
+cases N ≤ J and J < N. The constant is independent of N, T and axis. -/
+theorem exists_actual_summed_lowFrequency_bounds
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (a : ℕ) :
+    ∃ N₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ N ≥ N₀, ∀ i : Fin 2,
+      ∀ T : ℝ, 1 ≤ T →
+      (((a + 3 : ℕ) / Real.log 2 + 2 : ℝ) ^ a ≤ (1 + Real.log T)^2) →
+      let f := fun k : ℕ => nativeForcing D i
+        (regularizedNativeBandLp D hfinite a (N+k) 8)
+      let v := ∑' k, f k
+      let w := (2 : ℂ) • walkResolvent D 8 (2 / T) v
+      let L := 1 + (max 0 (Real.log (Real.sqrt T / (2 : ℝ)^N)) +
+        (a+2 : ℕ)*Real.log (1 + Real.log T)) / Real.log 2 +
+        dyadicRateSum a + dyadicRateSum a ^ 2
+      Summable f ∧
+        ((T⁻¹ : ℝ) : ℂ) • w + (1 / 2 : ℂ) • phaseDirichlet D 8 w = v ∧
+        ‖w‖ ≤ K*Real.sqrt T*L ∧
+        ∀ k : Fin 2, ‖translateLp D 8 (step k) w-w‖ ≤ K*L := by
+  obtain ⟨N₀,K,hK,hband⟩ := exists_actual_halfRate_band_bounds D S E hcross hfinite a
+  refine ⟨N₀,K,hK,?_⟩
+  intro N hN i T hT hlarge
+  dsimp only
+  have ht : 0 < T := zero_lt_one.trans_le hT
+  let f := fun k : ℕ => nativeForcing D i
+    (regularizedNativeBandLp D hfinite a (N+k) 8)
+  let W := (2 : ℂ) • walkResolvent D 8 (2/T)
+  let G (i : Fin 2) := (translateLp D 8 (step i)).toContinuousLinearMap -
+    ContinuousLinearMap.id ℂ (Lp ℂ 8 (law D))
+  have hb (k : ℕ) := hband (N+k) (hN.trans (Nat.le_add_right N k)) i T ht
+  have hf : ∀ k, ‖f k‖ ≤ K*dyadicRate a (N+k) := fun k => (hb k).1
+  have hw : ∀ k, ‖W (f k)‖ ≤ K*Real.sqrt T*
+      min 1 (Real.sqrt T*dyadicRate a (N+k)) := fun k => (hb k).2.1
+  have hg : ∀ i k, ‖G i (W (f k))‖ ≤ K*
+      min 1 (Real.sqrt T*dyadicRate a (N+k)) := fun i k => (hb k).2.2 i
+  obtain ⟨J,hJ,hlog⟩ := exists_logarithmic_splitting_index a N hT hlarge
+  have hs := (summable_and_norm_tsum_le_dyadicRate a N K hK.le f hf).1
+  have hW := summable_min_from_logarithmic_split a N J (Real.sqrt T)
+    (K*Real.sqrt T) (Real.sqrt_nonneg T) (by positivity) (fun k => W (f k)) hw hJ
+  have hL : ((J-N : ℕ) : ℝ) + dyadicRateSum a + dyadicRateSum a^2 ≤
+      1 + (max 0 (Real.log (Real.sqrt T / (2 : ℝ)^N)) +
+        (a+2 : ℕ)*Real.log (1 + Real.log T)) / Real.log 2 +
+        dyadicRateSum a + dyadicRateSum a^2 := by
+    linarith only [hlog]
+  have he : W (∑' k, f k) = ∑' k, W (f k) := W.map_tsum hs
+  refine ⟨hs,halfRate_resolvent_rightInverse D 8 ht _,?_,?_⟩
+  · change ‖W (∑' k, f k)‖ ≤ _
+    rw [he]
+    exact hW.2.trans (mul_le_mul_of_nonneg_left hL (by positivity))
+  · intro k
+    change ‖G k (W (∑' j, f j))‖ ≤ _
+    rw [he,(G k).map_tsum hW.1]
+    exact (summable_min_from_logarithmic_split a N J (Real.sqrt T)
+      K (Real.sqrt_nonneg T) hK.le (fun j => G k (W (f j))) (hg k) hJ).2.trans
+        (mul_le_mul_of_nonneg_left hL hK.le)
 
 end
 
