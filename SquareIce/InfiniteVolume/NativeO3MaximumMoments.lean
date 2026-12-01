@@ -123,7 +123,7 @@ theorem integral_cellFaceMaxSq_pow_le_of_high_moment
       _ = _ := by field_simp [hT.ne']
   calc
     _ ≤ ∫ a, T^k * (1+(H a/T)^p) ∂μ :=
-      integral_mono (hHpow k) ((integrable_const 1).add hnormalized |>.const_mul _) hi
+      integral_mono (hHpow k) (((integrable_const (1 : ℝ)).add hnormalized).const_mul _) hi
     _ = T^k*(1+∫ a, (H a/T)^p ∂μ) := by
       rw [integral_const_mul, integral_add (integrable_const 1) hnormalized]
       simp
@@ -194,6 +194,7 @@ theorem exists_nativeCellFaceMaxSq_pow_bound
         U a 0)^k ∂(law D).prod (offsetLaw U)) ≤ C*(N+1 : ℝ)^(3*k) := by
   obtain ⟨A,B,hA,hB,hbound⟩ :=
     exists_nativeCellFace_factorial_bound D E hradius hcross S
+  have hBpos : 0 < B := by linarith
   refine ⟨(1+A)*(16*B*(k+1 : ℝ)^2)^k,by positivity,?_⟩
   intro N U hcard
   let p : ℕ := N+k+1
@@ -214,7 +215,11 @@ theorem exists_nativeCellFaceMaxSq_pow_bound
       _ ≤ A*(B*(N+1 : ℝ))^p*((2*(p:ℝ))^(2*p)) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         simpa only [Nat.cast_mul, Nat.cast_ofNat] using factorial_cast_le_self_pow (2*p)
-      _ = _ := by dsimp only [K]; rw [mul_pow, pow_mul]; ring
+      _ = _ := by
+        dsimp only [K]
+        rw [show (2*(p:ℝ))^(2*p) = ((2*(p:ℝ))^2)^p from pow_mul _ _ _]
+        rw [mul_pow (B*(N+1 : ℝ))]
+        ring
   have hmax := integral_cellFaceMaxSq_pow_le_of_high_moment
     ((law D).prod (offsetLaw U)) U (augmentedJointCellDataMapOfFiniteRange G hrange U 0)
     hkp hA.le hK (hcard.trans (pow_le_pow_right₀ (by norm_num) hNp)) hface
