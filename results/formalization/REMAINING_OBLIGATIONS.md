@@ -1204,6 +1204,74 @@ also remain to be certified. No changes to O1/O2, external
 hypotheses or pinned dependencies are made by this batch.
 
 
+
+**Actual finite partition, celpoin and dual comparison batch (submitted,
+not certified).** Five new modules plus the local edge-component variance
+estimate, 63 public declarations in total.
+
+- `O3RectPartition.lean` (27 declarations) constructs the literal
+  square of side N*r from N-by-N side-r cells using the finite-index
+  translations a*r+i. Ordinary and trapezoidal one-dimensional sum
+  decompositions give exact face, edge, vertex, edge-pairing,
+  vertex-pairing and plaquette-stream identities. Shared edges have
+  two half-weight copies, and shared corners have four quarter-weight
+  copies. No global piecewise constant projection is assumed.
+- `O3RectRestriction.lean` (9 declarations) proves the shared-vertex
+  and global-boundary geometry, zero extension of actual Dirichlet
+  tests, the partition identity for the adjoint pairing, and the
+  literal adjoint-harmonic restriction in eq:cell.restriction.harmonicity.
+- `CellMeanZeroPoincare.lean` (2 new public declarations) proves the
+  variance bound for the uniform-by-trapezoidal edge component,
+  including r=1. The longitudinal forward difference is zero at
+  the final index, with no additional endpoint energy.
+- `O3TileOscillation.lean` (10 declarations) proves the true
+  one-cell mean-centred splitting and uses the actual large-cell
+  pure and mixed Neumann differences to bound the sum of local
+  gradient oscillations by r^2 times the squared right-hand side
+  norm. This is the missing geometric estimate from celpoin.
+- `O3ActualCellPoincare.lean` (2 declarations) submits the actual
+  celpoin proof:
+  ||w-mean(w)||_U <= (sqrt(2*C0*nu/s)*(N*r)+r)||grad w||_U.
+  It retains the original local coarse quadratic upper bound.
+  The previously submitted abstract global projection lemma is not
+  used: neighbouring local means can differ on shared edges, so
+  there is in general no such projection on the global edge space.
+  The correct proof splits the pairings separately in each local
+  edge space and sums them with the area weights.
+- `O3TileDualComparison.lean` (13 declarations) uses the already
+  audited dual pairing and peak-value identities, the exact weighted
+  restriction of constant data and the local adjoint-harmonic
+  equation to establish the exact dual-gradient gap. Writing W_U
+  = R_U-F_U and W_Q = R_Q-F_Q at the same datum P, the submitted
+  identity is
+  sum_Q mass(Q)*P.A(Q)P - P.A(U)P =
+  nu*sum_Q mass(Q)*||W_U|_Q-W_Q||_Q^2.
+  This gives the local-to-global coarse quadratic order and the
+  gradient-comparison estimate used by celdec (with constant one,
+  rather than two). The original separate primal F/R identity
+  celstr is not asserted by this new dual proof.
+
+Independent exact-rational testing in this session: 96 global
+partition/Hessian/oscillation tests, 720 local-cell tests, and
+96 zero-extension tests passed. Separately, 15 exact symbolic
+rational finite-cell minimizer tests verified the stronger dual
+gap for side lengths up to six. These are mathematical consistency
+checks, not compiler or axiom certification.
+
+**Remaining:** actual Lean elaboration of this and the earlier
+O3 submissions, the separate primal gluing identity where required,
+the boundary-flux comparison celbd and weighted telescoping
+estimate celtel, full expectation/exceptional-event assembly in
+celdec, the actual protective probability and separated-region
+mixing, lattice regularization and celshort, the physical spectral
+variance and comparison field insertion for celwide, and the
+celall scale induction and qrate. No completion of these results
+is claimed. The new celpoin and coarse-gap scripts no longer take
+the partition or oscillation estimates as assumptions, but remain
+uncertified. The pinned toolchain and parallel O1/O2 source files
+are unchanged by this batch.
+
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
