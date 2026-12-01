@@ -86,7 +86,9 @@ private theorem boundary_array_mean_sq_le {r : ℕ} (hr : 0<r)
       have hz' : f e=0 := by simpa using hz
       simp [hz']
   have h := weighted_sum_sq_le a f ha
-  simp only [hsum,(he _).1,(he _).2] at h
+  have he1 (e : Fin r × Fin (r+1)) : a e*f e=coordWeight r e.2*f e := (he e).1
+  have he2 (e : Fin r × Fin (r+1)) : a e*(f e)^2=coordWeight r e.2*(f e)^2 := (he e).2
+  simp only [hsum,he1,he2] at h
   rw [mul_pow]
   have hr' : (r:ℝ)≠0 := Nat.cast_ne_zero.mpr hr.ne'
   calc
@@ -180,13 +182,20 @@ theorem restrictTile_stream_horizontal_interior
     streamOperator (smallSquare r hr) (restrictTileFace N r hN hr q g)
       (restrictTileEdge N r hN hr q F) (Sum.inl (i,j)) := by
   have hh := tileVertexIndex_interior N r (a:=q.2) hj0 hjr
+  have hj : j.val<r := by have h := j.isLt; omega
+  have hg' : (tileVertexIndex q.2 j).val<N*r := by
+    have h := (tileVertexIndex q.2 j).isLt
+    omega
+  have hprev : j.val-1<r := by omega
+  have hgprev : (tileVertexIndex q.2 j).val-1<N*r := by omega
+  have ha := tileIndex_at_vertex N r (a:=q.2) (i:=j) hj hg'
+  have hb := tileIndex_before_vertex N r (a:=q.2) (i:=j) hj0 hprev hgprev
   change streamOperator (largeSquare N r hN hr) g F
       (Sum.inl (tileIndex q.1 i,tileVertexIndex q.2 j)) = _
   rw [streamOperator_horizontal_interior _ _ _ _ hh.1 hh.2,
     streamOperator_horizontal_interior _ _ _ _ hj0 hjr]
   simp only [tile_faceB,restrictTileFace,tileFace,Prod.fst,Prod.snd]
-  congr 2 <;> apply Prod.ext <;> first | rfl | exact (tileIndex_at_vertex N r _ _).symm |
-    exact (tileIndex_before_vertex N r hj0 _ _).symm
+  rw [ha,hb]
 
 /-- The corresponding vertical interior identity. -/
 theorem restrictTile_stream_vertical_interior
@@ -198,13 +207,20 @@ theorem restrictTile_stream_vertical_interior
     streamOperator (smallSquare r hr) (restrictTileFace N r hN hr q g)
       (restrictTileEdge N r hN hr q F) (Sum.inr (i,j)) := by
   have hh := tileVertexIndex_interior N r (a:=q.1) hi0 hir
+  have hi : i.val<r := by have h := i.isLt; omega
+  have hg' : (tileVertexIndex q.1 i).val<N*r := by
+    have h := (tileVertexIndex q.1 i).isLt
+    omega
+  have hprev : i.val-1<r := by omega
+  have hgprev : (tileVertexIndex q.1 i).val-1<N*r := by omega
+  have ha := tileIndex_at_vertex N r (a:=q.1) (i:=i) hi hg'
+  have hb := tileIndex_before_vertex N r (a:=q.1) (i:=i) hi0 hprev hgprev
   change streamOperator (largeSquare N r hN hr) g F
       (Sum.inr (tileVertexIndex q.1 i,tileVertexIndex q.2 j)) = _
   rw [streamOperator_vertical_interior _ _ _ _ hh.1 hh.2,
     streamOperator_vertical_interior _ _ _ _ hi0 hir]
   simp only [tile_faceA,restrictTileFace,tileFace,Prod.fst,Prod.snd]
-  congr 2 <;> apply Prod.ext <;> first | rfl | exact (tileIndex_at_vertex N r _ _).symm |
-    exact (tileIndex_before_vertex N r hi0 _ _).symm
+  rw [ha,hb]
 
 /-- Summed boundary-flux comparison, with the same r^{-1} decay as
 the summed consequence of celbd. The symmetric flux cancels in the
