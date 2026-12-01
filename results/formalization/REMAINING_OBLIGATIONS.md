@@ -684,28 +684,28 @@ limiting theorem is a genuine restricted native-flip result, not a global
 invariance claim, and the nested parent example uses actual Jordan interiors,
 not sup-norm substitutes.
 
+Using cited maximal-entropy uniqueness, `CommonLimitConstruction.lean`
+constructs the shared unconditioned, balanced and both-zero-winding
+even-square limit and the existing E1 record with its symmetries.
+`paperHeightVariance` proves the Euclidean-distance statement on the
+manuscript's law with DKKLM's raw rectangular convergence on positive even
+sides and the DCHLRR finite-torus estimate as explicit cited inputs. See
+[the source notes](TORUS_LIMIT_SOURCES.md). A native proof of the broader
+rectangular convergence remains open.
+
 Open work:
 
-1. supply the raw rectangular torus limit and construct the prescribed even-
-   square balanced probability limit at the same law, with lattice isometries
-   and normalized height/arrow marginal; separately identify the full both-
-   zero-winding limit required for the DCHLRR transfer;
-2. construct a genuine size-uniform slice/floor estimate, or exchange that
-   high-probability route for the full infinite-volume DLR/ergodic-uniqueness
-   argument. The ordered cylinder limit and accelerated diagonals are not
-   square-diagonal statistics. `E1.BalancedPlaneLimit` is a structure requiring
-   these data, not a construction of them;
-3. instantiate the corrected `CoherentE3Input` by actual conditional flips,
+1. instantiate the corrected `CoherentE3Input` by actual conditional flips,
    with finite parent/external geometry and nonempty changing sectors. Do not
    port legacy unrestricted E3 to new covariance packages. Restricted flat
    sector flipping is not the full-plane sign law;
-4. define actual parent/external entries, prove nesting/sign-reversal and
+2. define actual parent/external entries, prove nesting/sign-reversal and
    reconstruct their potentials with finite-record measurability, then take
    the necessary countable AE intersections, sharing one finiteness witness;
-5. instantiate actual crossing-arm/radius/circuit interfaces with power tails
+3. instantiate actual crossing-arm/radius/circuit interfaces with power tails
    and protective rates. Show every conditional probability required in the
    changing-cell family, not merely the algebraic tail conversion;
-6. connect the geometric sign law, finite bands and all three relevant faces to
+4. connect the geometric sign law, finite bands and all three relevant faces to
    the actual changing-field source and covariance data.
 
 The DKKLM boundary/circuit interface has these additional explicit obligations:

@@ -49,6 +49,13 @@ set_option pp.explicit true
 #check @SquareIce.TorusLimit.CommonLimit.Bridge.log_heightVariance_on_stoppedWalkRadius
 #check @SquareIce.TorusLimit.CommonLimit.Bridge.components_hMinusEnergy_log_growth
 
+#check @SquareIce.TorusLimit.CommonLimitConstruction.tendsto_boxEntropy_of_isMaxEntropyColoringLaw
+#check @SquareIce.TorusLimit.CommonLimitConstruction.exists_commonEvenSquareLimit
+#check @SquareIce.TorusLimit.CommonLimitConstruction.balanced_zeroWinding_tendsto_of_evenTorus
+#check @SquareIce.TorusLimit.CommonLimitConstruction.exists_balancedPlaneLimit_log_heightVariance
+#check @SquareIce.TorusLimit.CommonLimitConstruction.logEuclideanFaceDistance
+#check @SquareIce.TorusLimit.CommonLimitConstruction.paperHeightVariance
+
 -- Individual axiom reports for every new declaration.
 #print axioms SquareIce.TorusLimit.CommonLimit.Bridge.rawShiftedBox
 #print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measurable_rawShiftedBox
@@ -93,3 +100,10 @@ set_option pp.explicit true
 #print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonProbabilityLimit
 #print axioms SquareIce.TorusLimit.CommonLimit.Bridge.log_heightVariance_on_stoppedWalkRadius
 #print axioms SquareIce.TorusLimit.CommonLimit.Bridge.components_hMinusEnergy_log_growth
+
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.tendsto_boxEntropy_of_isMaxEntropyColoringLaw
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.exists_commonEvenSquareLimit
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.balanced_zeroWinding_tendsto_of_evenTorus
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.exists_balancedPlaneLimit_log_heightVariance
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.logEuclideanFaceDistance
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.paperHeightVariance

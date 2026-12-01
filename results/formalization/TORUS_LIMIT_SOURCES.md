@@ -2,7 +2,7 @@
 
 ## Attached target statement
 
-`attachments/autoformalise-the-lean-code-rnuv/main.tex`, lines 420--444:
+`paper/main.tex`, Section 2.1
 
 - `pi` is the weak limit of square-ice Gibbs measures on rectangular tori `T_{M,L}` as `M,L -> infinity`.
 - Translation, square-lattice-isometry, and global-arrow-reversal invariance are asserted from DKKLM and finite-torus symmetries.
@@ -23,7 +23,7 @@ Theorem 2.2 (pp. 7--8), for `a=b=1` and `c in [1,2]`:
 
 The source calls a configuration balanced when every vertical column of horizontal arrows has equally many left and right arrows. Our DCHLRR-compatible `ZeroWinding` imposes both coordinate zero-winding conditions, so the code does not silently identify the two finite-volume approximations.
 
-**Exact missing input for this track:** full finite-cylinder marginal convergence/uniqueness and identification of the resulting laws, including the relationship between the even-square both-zero-winding sequence used here and DKKLM's balanced and unconditioned rectangular routes.
+The rectangular convergence from the source remains a cited input. Section 2.1 restricts the vertical side length to be even. The common even-square theorem below identifies both conditioned square limits with the cited law using only the raw even-square specialization.
 
 ## DCHLRR
 
@@ -33,7 +33,33 @@ Primary source: https://arxiv.org/abs/1911.00092 (PDF: https://arxiv.org/pdf/191
 
 Theorem 1.1 (p. 3) gives constants `c,C > 0` such that, on the square torus for every `n >= 1` and `u,v`, the second moment of `h_u-h_v` under the uniform torus height-function measure is bounded below and above by the corresponding constants times `log ||u-v||_1`. The proof on p. 34 uses FKG for the lower bound and a circuit argument for the upper bound. The introduction defines torus heights via the universal cover and says the nonzero-winding configurations must be excluded to get a torus-defined height.
 
-**Exact missing input for this track:** that analytic second-moment theorem for the actual finite averages `zeroWindingHeightSecondMoment_eq_average`, after the elementary identification of fixed full-plane representatives/distance with their eventual torus counterparts and conversion from `log ||u-v||_1` to the target `log(1+|x-y|)` up to constants. The weak-limit transfer of the resulting bounds is proved here, not the 36-page analytic theorem itself.
+The native proof of the analytic theorem remains open here. The citation
+input in Lean uses distances at least two. In the printed formula the upper
+bound at distance one would vanish, while the squared height difference is
+one.
+
+## Common even-square limit and the height bound
+
+`CommonLimitConstruction.lean` identifies the weak limits of the uniform
+unconditioned, balanced and both-zero-winding even-square laws. For each
+ensemble we use the limit of the normalized count and the finite-box entropy
+lower bound. Every weak limit of the shifted
+colouring laws is translation invariant and has this entropy density.
+Using uniqueness of the maximal-entropy proper three-colouring law, we
+identify the three limits and recover the common arrow law. This uses the
+uniqueness stated by Ray and Spinka in the introduction of
+[Proper 3-colorings of the square lattice are Bernoulli](https://doi.org/10.1017/etds.2021.160).
+
+`paperHeightVariance` applies the result to the raw rectangular limit on
+positive even side lengths. Its other inputs are the maximal-entropy
+uniqueness above and the DCHLRR estimate at torus distance at least two.
+The proof uses the exact uniform both-zero-winding height law and the
+bounded local squared height difference. For distance zero or one the
+squared difference is respectively zero or one. The comparison of
+Manhattan and Euclidean distance gives the manuscript's
+`log(1+|x-y|)` with a single constant `C ≥ 1`. The positive-even
+rectangular restriction stays within the range specified in DKKLM
+Section 2.1.
 
 ## License/version handling
 
