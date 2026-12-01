@@ -24,7 +24,7 @@ namespace SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch
 
 open CoherentE3 CoherentConsumer ComponentNormalized E3Integrity
 open NativeBoundedComponentDLR NativeJointComponentDLR FullPlaneSignLaw
-open SquareIce.TorusLimit
+open SquareIce.TorusLimit SquareIce.EnvironmentCompact
 
 noncomputable section
 
@@ -136,12 +136,12 @@ theorem planarComponent_eq_of_local_agreement
   · apply isPreconnected_connectedComponentIn.subset_connectedComponentIn
       (mem_connectedComponentIn hh)
     intro z hz
-    have hn := connectedComponentIn_subset hz
+    have hn := connectedComponentIn_subset _ _ hz
     exact fun he => hn ((hlocal z (hsub hz)).mpr he)
   · apply isPreconnected_connectedComponentIn.subset_connectedComponentIn
       (mem_connectedComponentIn hg)
     intro z hz
-    have hn := connectedComponentIn_subset hz
+    have hn := connectedComponentIn_subset _ _ hz
     exact fun he => hn ((hlocal z (gsub hz)).mp he)
 
 /-- Equality of the enclosed planar components determines the exact filled
