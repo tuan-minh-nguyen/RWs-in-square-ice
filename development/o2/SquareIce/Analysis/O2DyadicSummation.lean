@@ -46,7 +46,8 @@ theorem dyadicRate_add_le (a n k : ℕ) :
   have hp := pow_le_pow_left₀ (by positivity : 0 ≤ (n : ℝ) + k + 1) hbase a
   unfold dyadicRate
   push_cast
-  rw [pow_add, mul_pow] at *
+  rw [mul_pow] at hp
+  rw [pow_add]
   calc
     _ ≤ (((n : ℝ) + 1) ^ a * ((k : ℝ) + 1) ^ a) *
         ((1 / 2 : ℝ) ^ n * (1 / 2 : ℝ) ^ k) :=

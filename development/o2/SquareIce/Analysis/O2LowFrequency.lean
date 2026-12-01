@@ -43,11 +43,13 @@ theorem translate_sub_walkResolvent_eq_firstDifference
       (summable_translatedCoefficient hG (-directionVector a)) hG)
   simp only [sub_apply] at hc
   rw [← hc]
-  congr 1
-  funext z
-  simp only [translatedCoefficient, complexWalkKernel,
-    complexMassiveWalkKernelFirstDifference, difference, sub_neg_eq_add,
-    Complex.ofReal_sub]
+  have he : (fun z => translatedCoefficient (-directionVector a) (complexWalkKernel μ) z -
+      complexWalkKernel μ z) = complexMassiveWalkKernelFirstDifference μ a := by
+    funext z
+    simp only [translatedCoefficient, complexWalkKernel,
+      complexMassiveWalkKernelFirstDifference, difference, sub_neg_eq_add,
+      Complex.ofReal_sub]
+  rw [he]
 
 /-- First-difference heat estimate on the actual augmented action. -/
 theorem norm_translate_sub_walkResolvent_le
