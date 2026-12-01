@@ -79,6 +79,38 @@ still compiling; the latest confirmed elaboration count remains 17.
 The newest submitted source includes all these additions. No full
 certification or closure of O2 is asserted.
 
+
+## Additional submitted batch (not yet verified)
+
+The actual two-direction low-frequency band bounds and complete infinite
+source-series bound (including the case J < N) are submitted in
+O2ActualBandLowFrequency. The bound uses the literal mass 2/T and retains
+the logarithmic dependence on the starting dyadic index.
+
+O2ActualSpectralExistence now has a client using the same finite covariance
+spectral measure for the projection trace. It retains the normalized Haar
+density and transfers any Haar-null singleton to a null singleton for that
+measure. The explicit angular pushforward, zero-frequency identification
+and final manuscript client still require verification/completion.
+
+O2ActualCurrentMoments now submits the real stationary skeleton moment,
+exact rate-two eighth gap weight, joint-law integrability and the annealed
+innovation bound. It also submits actual quenched Taylor cancellation,
+annealed fourth-power growth for every deterministic completed-arrival
+block, and the dyadic maximal majorant. The pathwise real-time estimates
+retain the unfinished interval on both the small-count and large-count
+events. These are on the existing environment/offset law; they do not
+identify the fair checkerboard phase or establish adjoint path reversal.
+The precise remaining work is the random-count and gap-weight integration,
+Poisson exponential-moment estimate, common fair-phase current and reversal,
+clipping and the final physical qtnorm/qlow8 consumer. See
+[CONTINUOUS_TIME_AND_ANGLE.md](CONTINUOUS_TIME_AND_ANGLE.md).
+
+These additions use the existing O2 gate registrations. They have not yet
+been elaborated or audited; the active older run does not certify the new
+commits. Do not integrate them into the canonical import tree until the
+full pinned verification and literal clients pass.
+
 After independent verification succeeds, integrate the checked modules into
 the canonical paths and register the full audit. Do not mark O2 closed before
 all the actual manuscript consumers and their dependencies are checked.
