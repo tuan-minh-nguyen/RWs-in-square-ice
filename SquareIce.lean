@@ -1882,3 +1882,6 @@ import SquareIce.Analysis.CellJoinedPhysicalSource
 import SquareIce.Analysis.CellLocalCurrent
 import SquareIce.Analysis.CellMeanZeroPoincare
 import SquareIce.Analysis.CellLocalEnergyMoments
+import SquareIce.InfiniteVolume.NativeO3LocalMoments
+import SquareIce.Components.O3ProtectedCutoffComparison
+import SquareIce.Analysis.O3ScaleSelection
