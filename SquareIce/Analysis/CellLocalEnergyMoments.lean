@@ -114,7 +114,7 @@ theorem localMinimizer_energy_le_faceMeanSq (U : Rect)
     (pairSubspace (potZero U) (solZero U)).zero_mem
   simp only [add_zero] at h
   change streamEnergy 1 K (localPrimalMinimizer U 1 one_pos g P) ≤ _ at h
-  rw [FiniteCell.Response.streamEnergy_eq_residual_sum 1 one_pos] at h
+  rw [FiniteCell.Response.Grid.streamEnergy_eq_residual_sum 1 one_pos] at h
   simp only [one_mul] at h
   have htrial : streamEnergy 1 K (constantMap (datumConstant U) P) =
       ‖p‖ ^ 2 + ‖q - K p‖ ^ 2 := by
