@@ -922,18 +922,17 @@ theorem rateTwoPoissonWeight_double_time (T : ℝ) (n : ℕ) :
     rateTwoPoissonWeight T n =
       Real.exp (2*T)*(1/2:ℝ)^n*rateTwoPoissonWeight (2*T) n := by
   unfold rateTwoPoissonWeight
-  have h : (2*T)^n = (1/2:ℝ)^n*(2*(2*T))^n := by
+  have he : Real.exp (-(2*T)) =
+      Real.exp (2*T)*Real.exp (-(2*(2*T))) := by
+    rw [←Real.exp_add]
+    congr 1
+    ring
+  have hp : (2*T)^n = (1/2:ℝ)^n*(2*(2*T))^n := by
     rw [←mul_pow]
     congr 1
     ring
-  rw [h]
-  calc
-    _ = (Real.exp (2*T)*Real.exp (-(2*(2*T))))*
-        ((1/2:ℝ)^n*(2*(2*T))^n)/(n.factorial:ℝ) := by
-      rw [←Real.exp_add]
-      congr 2
-      ring_nf
-    _ = _ := by ring
+  rw [he,hp]
+  ring
 
 /-- On the large-count event, exponential tilting absorbs the degree-nine
 polynomial, using only eighth powers of the spatial current. -/
@@ -1028,6 +1027,109 @@ theorem exists_uniform_largeCount_integral :
       Summable.tsum_le_tsum (hbound T hT) hs
         ((summable_rateTwoPoissonWeight (2*T)).mul_left K)
     _ = K := by rw [tsum_mul_left,tsum_rateTwoPoissonWeight,mul_one]
+
+
+/-- Stationarity for the nonnegative eighth-power budget, before
+conversion from the extended nonnegative integral. -/
+theorem lintegral_skeletonBudget_eight_stationary
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫⁻ a, ∫⁻ C, ENNReal.ofReal
+      (currentBudget V (tiledSkeletonState U a start C k)^8)
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  let f : Environment × GridOffset U → ℝ := fun a => currentBudget V a^8
+  let J : Environment × GridOffset U → ℝ := fun a =>
+    ∫ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start
+  have hf : Measurable f := (measurable_currentBudget V hV).pow_const 8
+  have hf0 (a : Environment × GridOffset U) : 0 ≤ f a := by dsimp [f]; positivity
+  have hfB (a : Environment × GridOffset U) : ‖f a‖ ≤ (4*B)^8 := by
+    rw [Real.norm_of_nonneg (hf0 a)]
+    exact pow_le_pow_left₀ (currentBudget_nonneg V a)
+      (currentBudget_le_four V hB a) 8
+  have hinner (a : Environment × GridOffset U) :
+      Integrable (fun C => f (tiledSkeletonState U a start C k)) (skeletonLaw a.1 start) :=
+    Integrable.of_bound (hf.comp
+      (measurable_tiledSkeletonProcess_at U a start k)).aestronglyMeasurable _
+      (ae_of_all _ fun C => hfB _)
+  have hJm : Measurable J := by
+    let fc : Environment × GridOffset U → ℂ := fun a => (f a : ℂ)
+    have hm := measurable_tiledSkeletonExpectation U fc
+      (Complex.measurable_ofReal.comp hf) start k
+    have he : J = fun a => (tiledSkeletonExpectation U fc a start k).re := by
+      funext a
+      unfold J tiledSkeletonExpectation fc
+      rw [integral_complex_ofReal,Complex.ofReal_re]
+    rw [he]
+    exact Complex.measurable_re.comp hm
+  have hJi : Integrable J (jointLaw D U) :=
+    Integrable.of_bound hJm.aestronglyMeasurable ((4*B)^8)
+      (ae_of_all _ fun a => norm_integral_le_of_norm_le_const
+        (ae_of_all _ fun C => hfB _))
+  have hJ0 (a : Environment × GridOffset U) : 0 ≤ J a :=
+    integral_nonneg fun C => hf0 _
+  calc
+    _ = ∫⁻ a, ENNReal.ofReal (J a) ∂jointLaw D U := by
+      apply lintegral_congr
+      intro a
+      exact (ofReal_integral_eq_lintegral_ofReal (hinner a)
+        (ae_of_all _ fun C => hf0 _)).symm
+    _ = ENNReal.ofReal (∫ a, J a ∂jointLaw D U) :=
+      (ofReal_integral_eq_lintegral_ofReal hJi (ae_of_all _ hJ0)).symm
+    _ = _ := by
+      congr 1
+      exact integral_skeleton_currentBudget_eight_stationary D U V hV hB start k
+
+/-- Exact separation of any nonnegative measurable clock weight from
+the actual stationary spatial eighth moment. The clock weight may
+depend on the whole holding-time sequence and its random count. -/
+theorem lintegral_clockWeight_mul_budget_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ)
+    (g : RateTwoClockSpace → ℝ≥0∞) (hg : Measurable g) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      g q.2.1 * ENNReal.ofReal
+        (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (∫⁻ x, g x ∂rateTwoGapLaw) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  let f : Environment × GridOffset U → ℝ≥0∞ := fun a =>
+    ENNReal.ofReal (currentBudget V a^8)
+  have hf : Measurable f := ((measurable_currentBudget V hV).pow_const 8).ennreal_ofReal
+  have hstate : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      tiledSkeletonState U q.1 start q.2.2 k) :=
+    (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd))
+  have hm : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      g q.2.1*f (tiledSkeletonState U q.1 start q.2.2 k)) :=
+    (hg.comp (measurable_fst.comp measurable_snd)).mul (hf.comp hstate)
+  change (∫⁻ q, g q.2.1*f (tiledSkeletonState U q.1 start q.2.2 k)
+    ∂tiledAugmentedQuenchedLaw D U start) = _
+  rw [tiledAugmentedQuenchedLaw,Measure.lintegral_compProd hm]
+  simp only [tiledAugmentedQuenchedKernel_apply]
+  calc
+    _ = ∫⁻ a, (∫⁻ x, g x ∂rateTwoGapLaw) *
+        (∫⁻ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start)
+        ∂jointLaw D U := by
+      apply lintegral_congr
+      intro a
+      rw [independentQuenchedLaw]
+      exact lintegral_prod_mul hg.aemeasurable
+        (hf.comp (measurable_tiledSkeletonProcess_at U a start k)).aemeasurable
+    _ = _ := by
+      rw [lintegral_const_mul]
+      · congr 1
+        exact lintegral_skeletonBudget_eight_stationary D U V hV hB start k
+      · let κ := (skeletonKernel start).comap
+            (Prod.fst : Environment × GridOffset U → Environment) measurable_fst
+        change Measurable (fun a => ∫⁻ C,
+          f (tiledSkeletonState U a start C k) ∂κ a)
+        apply Measurable.lintegral_kernel_prod_right
+        exact hf.comp (measurable_tiledSkeletonState_uncurry U start k)
 
 end
 
