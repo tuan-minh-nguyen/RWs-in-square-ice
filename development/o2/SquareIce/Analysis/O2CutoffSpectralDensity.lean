@@ -12,7 +12,7 @@ The defining spectral moments of a positive finite spectral measure are
 explicit hypotheses. Pending elaboration and axiom audit.
 -/
 
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
+open scoped BigOperators ENNReal InnerProduct InnerProductSpace ComplexConjugate
 open MeasureTheory UnitAddTorus RCLike InnerProductSpace
 open Classical
 
@@ -53,9 +53,9 @@ def latticeFrequency (z : Lattice) : Frequency := ![z.1, z.2]
   funext i
   fin_cases i <;> rfl
 
-theorem latticeFrequency_injective : Function.Injective latticeFrequency :=
-  fun _ _ h => by simpa only [frequencyLattice_latticeFrequency] using
-    congrArg frequencyLattice h
+theorem latticeFrequency_injective : Function.Injective latticeFrequency := by
+  intro a b h
+  simpa only [frequencyLattice_latticeFrequency] using congrArg frequencyLattice h
 
 /-- The finite set of Fourier indices retains the exact lattice box size. -/
 def frequencyBox (R : ℕ) : Finset Frequency :=

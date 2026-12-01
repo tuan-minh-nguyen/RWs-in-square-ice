@@ -32,11 +32,13 @@ theorem normalized_occupation_moment
   have hjr : (0 : ℝ) < j := by exact_mod_cast (show 0 < j by omega)
   have hj8 : (j : ℝ) ≤ 8 := by exact_mod_cast hj'
   have hp : 1 ≤ 8 / (j : ℝ) := (le_div_iff₀ hjr).2 (by simpa using hj8)
-  have hpow : ∀ᵐ x ∂μ, (f x ^ j) ^ (8 / (j : ℝ)) = f x ^ (8 : ℕ) := by
+  have hpow : (fun x => (f x ^ j) ^ (8 / (j : ℝ))) =ᵐ[μ]
+      (fun x => f x ^ (8 : ℕ)) := by
     filter_upwards [hf] with x hx
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     have he : (j : ℝ) * (8 / (j : ℝ)) = 8 := by field_simp
-    rw [he, Real.rpow_natCast]
+    rw [he]
+    rfl
   have hint' : Integrable (fun x => (f x ^ j) ^ (8 / (j : ℝ))) μ :=
     hint8.congr hpow.symm
   have ha : ∀ᵐ x ∂μ, f x ^ j ∈ Ici (0 : ℝ) := by
