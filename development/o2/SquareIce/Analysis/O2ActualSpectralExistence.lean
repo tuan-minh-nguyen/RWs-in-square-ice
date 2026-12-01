@@ -1,6 +1,7 @@
 import SquareIce.Analysis.O2SpectralExistence
 import SquareIce.Analysis.O2CutoffSpectralDensity
 import SquareIce.Analysis.O2RegularizedSymmetry
+import SquareIce.Analysis.O2SpectralTraceLimit
 
 /-!
 # The positive spectral measure of the actual regularized cutoff
@@ -10,7 +11,7 @@ translation isometries. The real-valued representative identifies the
 complex Hilbert-space pairing with the real physical covariance.
 -/
 
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
+open scoped BigOperators ENNReal InnerProduct ComplexConjugate Topology
 open MeasureTheory UnitAddTorus RCLike InnerProductSpace
 open Classical
 
@@ -27,6 +28,9 @@ open SquareIce.Analysis.O2RegularizedSymmetry
 open SquareIce.Analysis.O2FiniteSpectralDensity
 open SquareIce.Analysis.O2CutoffSpectralDensity
 open SquareIce.Analysis.O2SpectralExistence
+open SquareIce.Analysis.O2SpectralResolvent
+open SquareIce.Analysis.O2SpectralTraceLimit
+open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
 open SquareIce.Analysis.NonperiodicWalkEnergy
 
 noncomputable section
@@ -153,6 +157,53 @@ theorem exists_regularizedCutoff_spectralMeasure
   have h := regularizedCutoff_spectralDensity S hfinite I s η N A hI hs hη hsum K hK ν hmom
   refine ⟨ν,hν,hmeasure,hmom,fun x => ⟨?_,h.2.2 x⟩⟩
   exact nonneg_covariancePolynomial_of_positiveCovariance (frequencyBox R) c hzero hpos x
+
+
+/-- The same measure supplies celdensity and the literal nonperiodic
+projection trace. No new measure or independent spectral assumption is
+introduced for the trace. The normalized Haar density is retained. -/
+theorem exists_regularizedCutoff_spectralTrace
+    {D : StationaryModel} (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (N A : ℕ) (hI : ∀ n ∈ I, n ≤ N)
+    (hs : ∀ n ∈ I, ∀ a ∈ s n, lInfinityDist a 0 ≤ A)
+    (hη : ∀ n ∈ I, ∀ a ∈ s n, 0 ≤ η n a)
+    (hsum : ∀ n ∈ I, ∑ a ∈ s n, η n a = 1)
+    (K : ℝ) (hK : ∀ n ∈ I, ‖CumulativePhysicalOrthogonality.dyadicObservable
+      D hfinite n‖ ^ 2 ≤ K) :
+    let R := 2 ^ N + 2 * A
+    let V := regularizedCutoff D hfinite I s η
+    let P := covariancePolynomial (frequencyBox R) (covarianceCoefficient D V)
+    ∃ ν : Measure Torus, IsFiniteMeasure ν ∧
+      ν = volume.withDensity (fun x => ENNReal.ofReal (P x).re) ∧
+      (∀ x, (volume : Measure Torus) {x} = 0 → ν {x} = 0) ∧
+      (∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ) ∧
+      (∀ x, 0 ≤ (P x).re ∧
+        (P x).re ≤ (((2 * R + 1) ^ 2 : ℕ) : ℝ) * ((I.card : ℝ) * K)) ∧
+      (‖(forwardGradient D).range.topologicalClosure.starProjection
+          (streamCurrentOne D V)‖^2 +
+       ‖(forwardGradient D).range.topologicalClosure.starProjection
+          (streamCurrentTwo D V)‖^2 = ∫ x, transverseSymbol x ∂ν) := by
+  dsimp only
+  obtain ⟨ν,hν,hmeasure,hmom,hbounds⟩ :=
+    exists_regularizedCutoff_spectralMeasure S hfinite I s η N A hI hs hη hsum K hK
+  letI : IsFiniteMeasure ν := hν
+  let V := regularizedCutoff D hfinite I s η
+  have hchar (z : Lattice) :
+      (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ := by
+    rw [character,hmom,
+      regularizedCutoff_covarianceCoefficient_eq_inner D hfinite I s η,
+      frequencyLattice_latticeFrequency]
+  refine ⟨ν,hν,hmeasure,?_,hchar,hbounds,?_⟩
+  · intro x hx
+    rw [hmeasure]
+    exact withDensity_absolutelyContinuous _ _ hx
+  · let m : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
+    have hm (n : ℕ) : 0 < m n := by dsimp [m]; positivity
+    have hm0 : Filter.Tendsto m Filter.atTop (𝓝 0) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat
+    exact projection_trace_eq_spectralIntegral D V ν hchar m hm hm0
 
 end
 
