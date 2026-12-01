@@ -4,6 +4,7 @@ import SquareIce.Analysis.O2RealProjection
 import SquareIce.Analysis.O2RegularizedHigherMoments
 import SquareIce.Analysis.O2DyadicSummation
 import SquareIce.Analysis.O2StationaryComparison
+import SquareIce.Analysis.O2FiniteSpectralDensity
 import Lean
 
 /-!
@@ -67,3 +68,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2RegularizedHigherMoments
 audit_o2_module_axioms SquareIce.Analysis.O2DyadicSummation
 
 audit_o2_module_axioms SquareIce.Analysis.O2StationaryComparison
+
+audit_o2_module_axioms SquareIce.Analysis.O2FiniteSpectralDensity
