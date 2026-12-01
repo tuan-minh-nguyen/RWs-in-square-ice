@@ -1,0 +1,19 @@
+import SquareIce.Analysis.O3ArbitraryRateReturn
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_slit
+#print axioms SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_slit
+
+#check @SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_radius_bounds
+#print axioms SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_radius_bounds
+
+#check @SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_slitWeight_pos
+#print axioms SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_slitWeight_pos
+
+#check @SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_return
+#print axioms SquareIce.Analysis.NormalizedGridRateOneReturn.arbitraryRate_return
+
+#check @SquareIce.Analysis.NormalizedGridRateOneReturn.normalizedExpectedGridCoarseMatrix_arbitraryRate_return
+#print axioms SquareIce.Analysis.NormalizedGridRateOneReturn.normalizedExpectedGridCoarseMatrix_arbitraryRate_return
