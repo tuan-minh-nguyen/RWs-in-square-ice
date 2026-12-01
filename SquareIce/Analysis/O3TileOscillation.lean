@@ -43,9 +43,12 @@ theorem cellInner_mean_centered (U : Rect) (F G : EdgeField U) :
     _ = _ := by
       rw [inner_add_left,inner_add_right,inner_add_right,
         datum_constant_inner,datum_mean_constant,datum_constant_inner,
-        datumMean_centeredEdge,inner_zero_right,
-        real_inner_comm (centeredEdge U F) (datumConstant U (datumMean U G)),
-        datum_constant_inner,datumMean_centeredEdge,inner_zero_right]
+        datumMean_centeredEdge,inner_zero_right]
+      have hc : inner ℝ (centeredEdge U F)
+          (datumConstant U (datumMean U G))=0 := by
+        rw [real_inner_comm,datum_constant_inner,
+          datumMean_centeredEdge,inner_zero_right]
+      rw [hc]
       ring
 
 theorem cellNormSq_mean_centered (U : Rect) (F : EdgeField U) :
@@ -87,16 +90,29 @@ theorem horizontal_centeredEnergy_le (F : EdgeField (smallSquare r hr)) :
     apply Finset.sum_congr rfl
     intro j _
     rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rfl
   have he (e : HEdge U) : centeredEdge U F (Sum.inl e)=v e.1 e.2-edgeMean U F 0 := by
     rfl
   change (area U)⁻¹*horizontalEnergy U (centeredEdge U F) ≤ _
   unfold horizontalEnergy
   simp only [he,mul_assoc,← pow_two]
   rw [ha,Fintype.sum_prod_type,Finset.sum_comm]
+  change ((r:ℝ)⁻¹)^2*(∑ j : Fin (r+1),∑ i : Fin r,
+      coordWeight r j*(v i j-edgeMean U F 0)^2) ≤
+    (∑ j : Fin (r+1),coordWeight r j*
+      ∑ i : Fin r,(F (Sum.inl (nextOrLast i,j))-F (Sum.inl (i,j)))^2)+
+    ∑ i : Fin r,∑ j : Fin r,
+      (F (Sum.inl (i,j.succ))-F (Sum.inl (i,j.castSucc)))^2
+  dsimp only [v]
   have h := square_edge_array_variance_le hr v
   dsimp only at h
   rw [← hm] at h
-  simpa only [Finset.mul_sum,v] using h
+  dsimp only [v] at h
+  simp only [Finset.mul_sum] at h ⊢
+  convert h using 1
+  rfl
 
 theorem vertical_centeredEnergy_le (F : EdgeField (smallSquare r hr)) :
     (area (smallSquare r hr))⁻¹*verticalEnergy (smallSquare r hr)
@@ -119,16 +135,29 @@ theorem vertical_centeredEnergy_le (F : EdgeField (smallSquare r hr)) :
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    rfl
   have he (e : VEdge U) : centeredEdge U F (Sum.inr e)=v e.2 e.1-edgeMean U F 1 := by
     rfl
   change (area U)⁻¹*verticalEnergy U (centeredEdge U F) ≤ _
   unfold verticalEnergy
   simp only [he,mul_assoc,← pow_two]
   rw [ha,Fintype.sum_prod_type]
+  change ((r:ℝ)⁻¹)^2*(∑ i : Fin (r+1),∑ j : Fin r,
+      coordWeight r i*(v j i-edgeMean U F 1)^2) ≤
+    (∑ i : Fin (r+1),coordWeight r i*
+      ∑ j : Fin r,(F (Sum.inr (i,nextOrLast j))-F (Sum.inr (i,j)))^2)+
+    ∑ j : Fin r,∑ i : Fin r,
+      (F (Sum.inr (i.succ,j))-F (Sum.inr (i.castSucc,j)))^2
+  dsimp only [v]
   have h := square_edge_array_variance_le hr v
   dsimp only at h
   rw [← hm] at h
-  simpa only [Finset.mul_sum,v] using h
+  dsimp only [v] at h
+  simp only [Finset.mul_sum] at h ⊢
+  convert h using 1
+  rfl
 
 variable (N : ℕ) (hN : 0<N)
 
@@ -163,21 +192,52 @@ private theorem tile_horizontal_longitudinal_sq_le
     have he := horizontal_secondDifference_eq (largeSquare N r hN hr) φ
       (tileIndex q.1 i) hi' (tileVertexIndex q.2 j)
     have hw : coordWeight r i.succ=1 := by
-      unfold coordWeight
-      have h0 : i.succ.val≠0 := by simp
-      have h1 : i.succ.val≠r := by simp only [Fin.val_succ]; omega
-      simp [h0,h1]
-    simp only [restrictTileEdge,tileEdge,tileVertex,tileVertexIndex_succ,hw,one_mul]
-    rw [tileIndex_next_val r N q.1 i hi]
-    rw [show (gradient (largeSquare N r hN hr) φ
+      have hne : ¬(i.succ.val=0 ∨ i.succ.val=r) := by
+        simp only [Fin.val_succ]
+        omega
+      simp only [coordWeight,if_neg hne]
+    have hval :
+        restrictTileEdge N r hN hr q (gradient (largeSquare N r hN hr) φ)
+          (Sum.inl (nextOrLast i,j)) =
+        gradient (largeSquare N r hN hr) φ
+          (Sum.inl (⟨(tileIndex q.1 i).val+1,hi'⟩,tileVertexIndex q.2 j)) := by
+      change gradient (largeSquare N r hN hr) φ
+        (Sum.inl (tileIndex q.1 (nextOrLast i),tileVertexIndex q.2 j)) = _
+      exact congrArg
+        (fun k : Fin (N*r) => gradient (largeSquare N r hN hr) φ
+          (Sum.inl (k,tileVertexIndex q.2 j)))
+        (tileIndex_next_val r N q.1 i hi)
+    have hval0 :
+        restrictTileEdge N r hN hr q (gradient (largeSquare N r hN hr) φ)
+          (Sum.inl (i,j)) =
+        gradient (largeSquare N r hN hr) φ
+          (Sum.inl (tileIndex q.1 i,tileVertexIndex q.2 j)) := rfl
+    have htile : tileVertex N r hN hr q (i.succ,j) =
+        ((tileIndex q.1 i).succ,tileVertexIndex q.2 j) := by
+      change (tileVertexIndex q.1 i.succ,tileVertexIndex q.2 j) = _
+      rw [tileVertexIndex_succ]
+    rw [hval,hval0,htile,hw,one_mul]
+    have hsign : (gradient (largeSquare N r hN hr) φ
         (Sum.inl (⟨(tileIndex q.1 i).val+1,hi'⟩,tileVertexIndex q.2 j))-
       gradient (largeSquare N r hN hr) φ
         (Sum.inl (tileIndex q.1 i,tileVertexIndex q.2 j))) =
         -horizontalNeumann (largeSquare N r hN hr) φ
-          ((tileIndex q.1 i).succ,tileVertexIndex q.2 j) by linarith only [he]]
-    simp only [neg_sq]
-  · simp only [nextOrLast,hi,dite_false,sub_self,zero_pow (by decide : (2:ℕ)≠0)]
-    exact mul_nonneg (coordWeight_pos i.succ).le (sq_nonneg _)
+          ((tileIndex q.1 i).succ,tileVertexIndex q.2 j) := by
+      calc
+        _ = -(gradient (largeSquare N r hN hr) φ
+          (Sum.inl (tileIndex q.1 i,tileVertexIndex q.2 j))-
+          gradient (largeSquare N r hN hr) φ
+            (Sum.inl (⟨(tileIndex q.1 i).val+1,hi'⟩,tileVertexIndex q.2 j))) := by ring
+        _ = _ := congrArg (fun x : ℝ => -x) he
+    rw [hsign]
+    exact (neg_sq _).le
+  · have hlast : @nextOrLast (smallSquare r hr).m i=i := by
+      have hi' : ¬i.val+1<(smallSquare r hr).m := hi
+      unfold nextOrLast
+      exact dif_neg hi'
+    rw [hlast,sub_self]
+    simpa only [zero_pow (by decide : (2:ℕ)≠0)] using
+      mul_nonneg (coordWeight_pos i.succ).le (sq_nonneg _)
 
 private theorem tile_vertical_longitudinal_sq_le
     (q : Fin N × Fin N) (φ : Vertex (largeSquare N r hN hr) → ℝ)
@@ -198,21 +258,52 @@ private theorem tile_vertical_longitudinal_sq_le
     have he := vertical_secondDifference_eq (largeSquare N r hN hr) φ
       (tileVertexIndex q.1 i) (tileIndex q.2 j) hj'
     have hw : coordWeight r j.succ=1 := by
-      unfold coordWeight
-      have h0 : j.succ.val≠0 := by simp
-      have h1 : j.succ.val≠r := by simp only [Fin.val_succ]; omega
-      simp [h0,h1]
-    simp only [restrictTileEdge,tileEdge,tileVertex,tileVertexIndex_succ,hw,one_mul]
-    rw [tileIndex_next_val r N q.2 j hj]
-    rw [show (gradient (largeSquare N r hN hr) φ
+      have hne : ¬(j.succ.val=0 ∨ j.succ.val=r) := by
+        simp only [Fin.val_succ]
+        omega
+      simp only [coordWeight,if_neg hne]
+    have hval :
+        restrictTileEdge N r hN hr q (gradient (largeSquare N r hN hr) φ)
+          (Sum.inr (i,nextOrLast j)) =
+        gradient (largeSquare N r hN hr) φ
+          (Sum.inr (tileVertexIndex q.1 i,⟨(tileIndex q.2 j).val+1,hj'⟩)) := by
+      change gradient (largeSquare N r hN hr) φ
+        (Sum.inr (tileVertexIndex q.1 i,tileIndex q.2 (nextOrLast j))) = _
+      exact congrArg
+        (fun k : Fin (N*r) => gradient (largeSquare N r hN hr) φ
+          (Sum.inr (tileVertexIndex q.1 i,k)))
+        (tileIndex_next_val r N q.2 j hj)
+    have hval0 :
+        restrictTileEdge N r hN hr q (gradient (largeSquare N r hN hr) φ)
+          (Sum.inr (i,j)) =
+        gradient (largeSquare N r hN hr) φ
+          (Sum.inr (tileVertexIndex q.1 i,tileIndex q.2 j)) := rfl
+    have htile : tileVertex N r hN hr q (i,j.succ) =
+        (tileVertexIndex q.1 i,(tileIndex q.2 j).succ) := by
+      change (tileVertexIndex q.1 i,tileVertexIndex q.2 j.succ) = _
+      rw [tileVertexIndex_succ]
+    rw [hval,hval0,htile,hw,one_mul]
+    have hsign : (gradient (largeSquare N r hN hr) φ
         (Sum.inr (tileVertexIndex q.1 i,⟨(tileIndex q.2 j).val+1,hj'⟩))-
       gradient (largeSquare N r hN hr) φ
         (Sum.inr (tileVertexIndex q.1 i,tileIndex q.2 j))) =
         -verticalNeumann (largeSquare N r hN hr) φ
-          (tileVertexIndex q.1 i,(tileIndex q.2 j).succ) by linarith only [he]]
-    simp only [neg_sq]
-  · simp only [nextOrLast,hj,dite_false,sub_self,zero_pow (by decide : (2:ℕ)≠0)]
-    exact mul_nonneg (coordWeight_pos j.succ).le (sq_nonneg _)
+          (tileVertexIndex q.1 i,(tileIndex q.2 j).succ) := by
+      calc
+        _ = -(gradient (largeSquare N r hN hr) φ
+          (Sum.inr (tileVertexIndex q.1 i,tileIndex q.2 j))-
+          gradient (largeSquare N r hN hr) φ
+            (Sum.inr (tileVertexIndex q.1 i,⟨(tileIndex q.2 j).val+1,hj'⟩))) := by ring
+        _ = _ := congrArg (fun x : ℝ => -x) he
+    rw [hsign]
+    exact (neg_sq _).le
+  · have hlast : @nextOrLast (smallSquare r hr).n j=j := by
+      have hj' : ¬j.val+1<(smallSquare r hr).n := hj
+      unfold nextOrLast
+      exact dif_neg hj'
+    rw [hlast,sub_self]
+    simpa only [zero_pow (by decide : (2:ℕ)≠0)] using
+      mul_nonneg (coordWeight_pos j.succ).le (sq_nonneg _)
 
 private theorem tile_horizontal_mixed
     (q : Fin N × Fin N) (φ : Vertex (largeSquare N r hN hr) → ℝ)
@@ -224,6 +315,7 @@ private theorem tile_horizontal_mixed
       mixedCellDifference (largeSquare N r hN hr) φ (tileFace N r hN hr q (i,j)) := by
   simp only [restrictTileEdge,tileEdge,tileFace,tileVertexIndex_succ,
     tileVertexIndex_castSucc,mixedCellDifference,lineDifference,gradient_h]
+  rfl
 
 private theorem tile_vertical_mixed
     (q : Fin N × Fin N) (φ : Vertex (largeSquare N r hN hr) → ℝ)
@@ -235,7 +327,8 @@ private theorem tile_vertical_mixed
       mixedCellDifference (largeSquare N r hN hr) φ (tileFace N r hN hr q (i,j)) := by
   simp only [restrictTileEdge,tileEdge,tileFace,tileVertexIndex_succ,
     tileVertexIndex_castSucc,mixedCellDifference,lineDifference,gradient_v]
-  ring
+  have halg (a b c d : ℝ) : (a-b)-(c-d)=(a-c)-(b-d) := by ring
+  exact halg _ _ _ _
 
 /-- The local oscillation is bounded by the unnormalized directional
 Neumann and mixed energies restricted from the large cell. -/
@@ -275,13 +368,13 @@ theorem tile_gradient_oscillation_le
         rw [Fin.sum_univ_succ]
         exact le_add_of_nonneg_left (mul_nonneg (coordWeight_pos (0:Fin (r+1))).le (sq_nonneg _))
       _ = _ := by
-        simp only [Vertex,Q,smallSquare,partitionSquare,Fintype.sum_prod_type,vertexWeight]
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [Finset.mul_sum]
+        rw [Fintype.sum_prod_type,Finset.sum_comm]
+        simp only [Q,smallSquare,partitionSquare,vertexWeight]
         apply Finset.sum_congr rfl
         intro j _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
         ring
   have hlongV :
       (∑ i : Fin (r+1),coordWeight r i*
@@ -301,7 +394,8 @@ theorem tile_gradient_oscillation_le
         rw [Fin.sum_univ_succ]
         exact le_add_of_nonneg_left (mul_nonneg (coordWeight_pos (0:Fin (r+1))).le (sq_nonneg _))
       _ = _ := by
-        simp only [Vertex,Q,smallSquare,partitionSquare,Fintype.sum_prod_type,vertexWeight]
+        rw [Fintype.sum_prod_type]
+        simp only [Q,smallSquare,partitionSquare,vertexWeight]
         apply Finset.sum_congr rfl
         intro i _
         rw [Finset.mul_sum]
@@ -311,14 +405,21 @@ theorem tile_gradient_oscillation_le
   have hmixH :
       (∑ i : Fin r,∑ j : Fin r,(F (Sum.inl (i,j.succ))-F (Sum.inl (i,j.castSucc)))^2)=
       ∑ z : Face Q,(M z)^2 := by
-    simp only [Face,Q,smallSquare,partitionSquare,Fintype.sum_prod_type,F,M,
-      tile_horizontal_mixed]
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg (·^2) (tile_horizontal_mixed r hr N hN q φ i j)
   have hmixV :
       (∑ j : Fin r,∑ i : Fin r,(F (Sum.inr (i.succ,j))-F (Sum.inr (i.castSucc,j)))^2)=
       ∑ z : Face Q,(M z)^2 := by
-    simp only [Face,Q,smallSquare,partitionSquare,Fintype.sum_prod_type,F,M,
-      tile_vertical_mixed]
-    exact Finset.sum_comm
+    rw [Fintype.sum_prod_type,Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg (·^2) (tile_vertical_mixed r hr N hN q φ i j)
   rw [hmixH] at hH
   rw [hmixV] at hV
   change ‖centeredEdge Q F‖^2 ≤ _

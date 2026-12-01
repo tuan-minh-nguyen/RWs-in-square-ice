@@ -1910,6 +1910,7 @@ import SquareIce.Analysis.O3ContractionAssembly
 import SquareIce.Analysis.O3RectPartition
 import SquareIce.Analysis.O3RectRestriction
 import SquareIce.Analysis.O3TileOscillation
+import SquareIce.Analysis.O3TileOscillationClient
 import SquareIce.Analysis.O3ActualCellPoincare
 import SquareIce.Analysis.O3TileDualComparison
 import SquareIce.Analysis.O3BoundaryFlux

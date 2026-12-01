@@ -31,10 +31,68 @@ def datumDiagonalScale (t : ℝ) : Datum2 →ₗ[ℝ] Datum2 where
 /-- The actual normalized coarse operator, acting on the Euclidean pair. -/
 def normalizedCellCoarse (U : Rect) (g : Face U → ℝ)
     (ν : ℝ) (hν : 0<ν) (t : ℝ) : Datum2 →L[ℝ] Datum2 :=
-  ((datumDiagonalScale t).comp
-    ((coarseOperator ν hν (streamOperator U g)
-      (datumConstant U) (potZero U) (solZero U)).comp
-        (datumDiagonalScale t))).toContinuousLinearMap
+  (Module.End.toContinuousLinearMap (𝕜 := ℝ) Datum2)
+    ((datumDiagonalScale t).comp
+      ((coarseOperator ν hν (streamOperator U g)
+        (datumConstant U) (potZero U) (solZero U)).comp
+          (datumDiagonalScale t)))
+
+/-- The specialized endomorphism conversion has exactly the original
+threefold composition as its underlying linear map. -/
+private theorem normalizedCellCoarse_toLinearMap (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0<ν) (t : ℝ) :
+    (normalizedCellCoarse U g ν hν t).toLinearMap =
+      (datumDiagonalScale t).comp
+        ((coarseOperator ν hν (streamOperator U g)
+          (datumConstant U) (potZero U) (solZero U)).comp
+            (datumDiagonalScale t)) := rfl
+
+private theorem normalizedCellCoarse_apply (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0<ν) (t : ℝ) (P : Datum2) :
+    normalizedCellCoarse U g ν hν t P =
+      datumDiagonalScale t (coarseOperator ν hν (streamOperator U g)
+        (datumConstant U) (potZero U) (solZero U)
+          (datumDiagonalScale t P)) := rfl
+
+private theorem normalizedCell_flux_mean_smul (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0<ν) {t : ℝ} (ht : t≠0)
+    (p : EuclideanSpace ℝ (Fin 2)) :
+    t • datumMean U (adjointFlux ν (streamOperator U g)
+      (cellDualGradient U g ν hν (datumDiagonalScale t (pair p p)))) =
+    -WithLp.fst ((normalizedCellCoarse U g ν hν t-
+      ContinuousLinearMap.id ℝ Datum2) (pair p p)) := by
+  let P := datumDiagonalScale t (pair p p)
+  have hJ := cellDualGradient_flux_mean U g ν hν P
+  have hD : (normalizedCellCoarse U g ν hν t-
+      ContinuousLinearMap.id ℝ Datum2) (pair p p) = datumDiagonalScale t
+      (coarseOperator ν hν (streamOperator U g)
+        (datumConstant U) (potZero U) (solZero U) P)-pair p p := by
+    rw [sub_apply,ContinuousLinearMap.id_apply,normalizedCellCoarse_apply]
+  rw [hJ,datumDiagonalScale_snd,withLp_snd_pair,smul_sub,smul_smul,
+    mul_inv_cancel₀ ht,one_smul,hD]
+  change p-t • WithLp.fst (coarseOperator ν hν (streamOperator U g)
+    (datumConstant U) (potZero U) (solZero U) P) =
+      -(t • WithLp.fst (coarseOperator ν hν (streamOperator U g)
+        (datumConstant U) (potZero U) (solZero U) P)-p)
+  abel
+
+private theorem sq_norm_fst_le_two_opNorm (t : ℝ) (D : Datum2 →L[ℝ] Datum2)
+    (J p : EuclideanSpace ℝ (Fin 2))
+    (he : t • J = -WithLp.fst (D (pair p p))) :
+    t^2*‖J‖^2≤2*‖D‖^2*‖p‖^2 := by
+  have hnorm : t^2*‖J‖^2=‖WithLp.fst (D (pair p p))‖^2 := by
+    calc
+      _ = ‖t • J‖^2 := by rw [norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
+      _ = _ := by rw [he,norm_neg]
+  rw [hnorm]
+  have h1 : ‖WithLp.fst (D (pair p p))‖≤‖D (pair p p)‖ :=
+    WithLp.norm_fst_le (EuclideanSpace ℝ (Fin 2)) (D (pair p p))
+  have h2 : ‖D (pair p p)‖≤‖D‖*‖pair p p‖ := D.le_opNorm _
+  have h := h1.trans h2
+  have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg D)
+    (norm_nonneg (pair p p)))).mpr h
+  rw [mul_pow,norm_pair_sq] at hs
+  linarith only [hs]
 
 /-- The exact squared flux error at the normalized datum (p,p).
 The operator norm is that of the genuine Euclidean four-dimensional
@@ -48,33 +106,8 @@ theorem normalizedCellFluxError_sq_le (U : Rect) (g : Face U → ℝ)
       (adjointFlux ν (streamOperator U g) (cellDualGradient U g ν hν P))‖^2 ≤
       2*‖B-ContinuousLinearMap.id ℝ Datum2‖^2*‖p‖^2 := by
   dsimp only
-  let P := datumDiagonalScale t (pair p p)
-  let B := normalizedCellCoarse U g ν hν t
-  let J := datumMean U
-    (adjointFlux ν (streamOperator U g) (cellDualGradient U g ν hν P))
-  let D := B-ContinuousLinearMap.id ℝ Datum2
-  have hJ := cellDualGradient_flux_mean U g ν hν P
-  change J = WithLp.snd P-WithLp.fst (coarseOperator ν hν (streamOperator U g)
-    (datumConstant U) (potZero U) (solZero U) P) at hJ
-  have he : t • J = -WithLp.fst (D (pair p p)) := by
-    rw [hJ,datumDiagonalScale_snd,withLp_snd_pair,smul_sub,smul_smul,
-      mul_inv_cancel₀ ht,one_smul]
-    change p-t • WithLp.fst (coarseOperator ν hν (streamOperator U g)
-      (datumConstant U) (potZero U) (solZero U) P) =
-        -(t • WithLp.fst (coarseOperator ν hν (streamOperator U g)
-          (datumConstant U) (potZero U) (solZero U) P)-p)
-    abel
-  have hnorm : t^2*‖J‖^2=‖WithLp.fst (D (pair p p))‖^2 := by
-    calc
-      _ = ‖t • J‖^2 := by rw [norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
-      _ = _ := by rw [he,norm_neg]
-  change t^2*‖J‖^2≤2*‖D‖^2*‖p‖^2
-  rw [hnorm]
-  have h := (WithLp.norm_fst_le ℝ (D (pair p p))).trans (D.le_opNorm (pair p p))
-  have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg D)
-    (norm_nonneg (pair p p)))).mpr h
-  rw [mul_pow,norm_pair_sq] at hs
-  linarith only [hs]
+  exact sq_norm_fst_le_two_opNorm t _ _ p
+    (normalizedCell_flux_mean_smul U g ν hν ht p)
 
 variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
 

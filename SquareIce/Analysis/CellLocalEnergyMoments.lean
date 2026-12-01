@@ -1,5 +1,7 @@
 import SquareIce.Analysis.CellMeanZeroPoincare
 import SquareIce.Analysis.CellJoinedQjoin
+import SquareIce.Components.NativeMeanCellDuality
+import SquareIce.Analysis.CellEnergyResidual
 
 /-!
 # Local cell energy and potential bounds
@@ -351,7 +353,7 @@ theorem cellCoarse_le_faceMeanSq (U : Rect) (g : Face U → ℝ)
   have hc := FiniteCell.Response.Grid.celmass_coarseEnergy U g ν hν P
   have hcoarse : inner ℝ P (CelisoDuality.cellCoarse U g ν hν P) =
       streamEnergy ν K (localPrimalMinimizer U ν hν g P) := by
-    rw [FiniteCell.Response.streamEnergy_eq_residual_sum ν hν]
+    rw [FiniteCell.Response.Grid.streamEnergy_eq_residual_sum ν hν]
     exact hc
   change streamEnergy ν K (localPrimalMinimizer U ν hν g P) ≤ _ at h
   rw [← hcoarse] at h
