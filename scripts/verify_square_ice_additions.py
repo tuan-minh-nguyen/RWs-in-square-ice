@@ -1152,6 +1152,7 @@ AUDITS = [
     "O3ActualCellContractionStatisticsAudit.lean",
     "ActualStrictAnnulusInterfaceAudit.lean",
     "ActualStrictAnnulusProtectiveMomentAudit.lean",
+    "CumulativeChangingCellCircuitTransportAudit.lean",
     "ActualSameScaleCrossingBridgeAudit.lean",
     "ActualCircuitRectangleArcsAudit.lean",
     "ActualCircuitRectangleAlternatingAudit.lean",
