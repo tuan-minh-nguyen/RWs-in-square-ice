@@ -1,0 +1,52 @@
+import SquareIce.InfiniteVolume.NativeO3VertexExtension
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.localVertexDisplacement
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.localVertexDisplacement
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.vertexIncidenceWeight
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.vertexIncidenceWeight
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.vertexIncidenceWeight_nonneg
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.vertexIncidenceWeight_nonneg
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.sum_vertexIncidenceWeight
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.sum_vertexIncidenceWeight
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.cellAnchor_at_incidentVertex
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.cellAnchor_at_incidentVertex
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedLocalVertexValue
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedLocalVertexValue
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedLocalVertexValue_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedLocalVertexValue_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue_translate
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue_translate
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.exists_nativeExtendedBaseDensitySq_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.exists_nativeExtendedBaseDensitySq_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalEnergyDensity
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalEnergyDensity
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalDifferenceDensity
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalDifferenceDensity
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedEnergyDensity_eq_coarse
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.integral_augmentedEnergyDensity_eq_coarse
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.mul_integral_augmentedDifferenceDensity_eq_sub
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.mul_integral_augmentedDifferenceDensity_eq_sub
+
+#check @SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedDensity_mean_bounds_of_coarse_rate
+#print axioms SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedDensity_mean_bounds_of_coarse_rate
