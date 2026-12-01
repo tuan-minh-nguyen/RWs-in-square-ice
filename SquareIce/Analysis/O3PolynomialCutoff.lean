@@ -42,7 +42,7 @@ theorem cutoffBump_weighted_sum (L : ℕ) (hL : 0<L) :
       coordWeight L i*cutoffBump L i.val=cutoffBump L i.val := by
     by_cases h : i.val=0 ∨ i.val=L
     · rcases h with h | h <;> simp [h,cutoffBump]
-    · simp [coordWeight,h]
+    · simp only [coordWeight,if_neg h,one_mul]
   simp_rw [he]
   rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => cutoffBump (L:ℝ) (i:ℝ)) (L+1)]
   have hp (i : ℕ) :
@@ -53,7 +53,7 @@ theorem cutoffBump_weighted_sum (L : ℕ) (hL : 0<L) :
   rw [← Finset.sum_div,Finset.sum_sub_distrib,← Finset.mul_sum,
     sum_range_real_linear,sum_range_real_square,Nat.cast_add,Nat.cast_one]
   unfold cutoffMeanFactor
-  field_simp [Nat.cast_ne_zero.mpr hL.ne'] <;> ring
+  field_simp [Nat.cast_ne_zero.mpr hL.ne'] ; ring
 
 theorem cutoffMeanFactor_ge {L : ℝ} (hL : 2≤L) :
     1/8≤cutoffMeanFactor L := by
@@ -82,7 +82,7 @@ theorem abs_cutoffSlope_le {L x : ℝ} (hL : 0<L) (hx : 0≤x) (hxL : x+1≤L) :
   unfold cutoffSlope
   rw [abs_div,abs_of_nonneg (sq_nonneg L)]
   apply (div_le_iff₀ (sq_pos_of_pos hL)).mpr
-  have he : L⁻¹*L^2=L := by field_simp [hL.ne'] <;> ring
+  have he : L⁻¹*L^2=L := by field_simp [hL.ne']
   rw [he]
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
@@ -98,7 +98,7 @@ theorem abs_cutoffBump_sub_le {L x y R : ℝ} (hL : 0<L)
   calc
     _ ≤ (R*L)/L^2 := div_le_div_of_nonneg_right
       (mul_le_mul hxy h (abs_nonneg _) hR) (sq_nonneg _)
-    _ = _ := by field_simp [hL.ne'] <;> ring
+    _ = _ := by field_simp [hL.ne']
 
 theorem abs_cutoffSlope_sub_le {L x y R : ℝ} (hL : 0<L)
     (hxy : |x-y|≤R) :
@@ -109,7 +109,7 @@ theorem abs_cutoffSlope_sub_le {L x y R : ℝ} (hL : 0<L)
   rw [he,abs_div,abs_mul,abs_of_nonneg (sq_nonneg L)]
   norm_num
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hxy (by norm_num))
-    (sq_nonneg _)
+    (sq_pos_of_pos hL).le
 
 def squareCutoff (L : ℕ) (hL : 0<L) : Vertex (partitionSquare L hL) → ℝ :=
   fun x => cutoffBump L x.1.val*cutoffBump L x.2.val/(cutoffMeanFactor L)^2
@@ -141,11 +141,11 @@ theorem squareCutoff_mean (L : ℕ) (hL : 0<L) (hL2 : 2≤L) :
       (b x.1*b x.2)/c^2 := by dsimp [b]; ring
   simp_rw [he]
   rw [← Finset.sum_div,Fintype.sum_prod_type,hsum]
-  field_simp [hL0,hc.ne'] <;> ring
+  field_simp [hL0,hc.ne']
 
 theorem squareCutoff_bounds (L : ℕ) (hL : 0<L) (hL2 : 2≤L)
     (x : Vertex (partitionSquare L hL)) :
-    0≤squareCutoff L hL x ∧ squareCutoff L hL x≤4 := by
+    0 ≤ squareCutoff L hL x ∧ squareCutoff L hL x≤4 := by
   have hL0 : 0<(L:ℝ) := Nat.cast_pos.mpr hL
   have hL' : (2:ℝ)≤(L:ℝ) := by exact_mod_cast hL2
   have hx : (x.1.val:ℝ)≤(L:ℝ) := by exact_mod_cast Nat.le_of_lt_succ x.1.isLt
@@ -170,7 +170,8 @@ private theorem cutoff_product_slope_le {L x y : ℝ} (hL : 2≤L)
   have hc2 := (sq_le_sq₀ (by norm_num : (0:ℝ)≤1/8) hc0.le).mpr hc
   have h1 := abs_cutoffSlope_le hL0 hx hxL
   have h2 := cutoffBump_bounds hL0 hy hyL
-  rw [abs_div,abs_mul,abs_of_nonneg h2.1,abs_of_nonneg (sq_nonneg _)]
+  rw [abs_div,abs_mul,abs_of_nonneg h2.1,
+    abs_of_nonneg (sq_nonneg (cutoffMeanFactor L))]
   apply (div_le_iff₀ (sq_pos_of_pos hc0)).mpr
   calc
     _ ≤ L⁻¹*(1/4) := mul_le_mul h1 h2.2 h2.1 (inv_nonneg.mpr hL0.le)
@@ -201,13 +202,13 @@ theorem abs_squareCutoff_gradient_le (L : ℕ) (hL : 0<L) (hL2 : 2≤L)
   | inl e =>
     rw [squareCutoff_gradient_horizontal]
     apply cutoff_product_slope_le hL' (Nat.cast_nonneg _) _ (Nat.cast_nonneg _)
-    · exact_mod_cast Nat.succ_le_of_lt e.1.isLt
     · exact_mod_cast Nat.le_of_lt_succ e.2.isLt
+    · exact_mod_cast Nat.succ_le_of_lt e.1.isLt
   | inr e =>
     rw [squareCutoff_gradient_vertical]
     apply cutoff_product_slope_le hL' (Nat.cast_nonneg _) _ (Nat.cast_nonneg _)
-    · exact_mod_cast Nat.succ_le_of_lt e.2.isLt
     · exact_mod_cast Nat.le_of_lt_succ e.1.isLt
+    · exact_mod_cast Nat.succ_le_of_lt e.2.isLt
 
 /-- The forward-gradient variation on any side-r cell, before restricting
 to its literal edge type. The two arguments x and u are longitudinal
@@ -218,7 +219,7 @@ theorem abs_cutoff_product_slope_sub_le {L x y u v r : ℝ} (hL : 2≤L)
     (hr : 0≤r) (hxu : |x-u|≤r) (hyv : |y-v|≤r) :
     |cutoffSlope L x*cutoffBump L y/(cutoffMeanFactor L)^2-
       cutoffSlope L u*cutoffBump L v/(cutoffMeanFactor L)^2|≤96*r/L^2 := by
-  have hL0 : 0<L := by linarith
+  have hL0 : 0<L := by linarith only [hx,hxL]
   have hc := cutoffMeanFactor_ge hL
   have hc0 : 0<cutoffMeanFactor L := by linarith
   have hc2 := (sq_le_sq₀ (by norm_num : (0:ℝ)≤1/8) hc0.le).mpr hc
@@ -229,7 +230,8 @@ theorem abs_cutoff_product_slope_sub_le {L x y u v r : ℝ} (hL : 2≤L)
   have he : cutoffSlope L x*cutoffBump L y-cutoffSlope L u*cutoffBump L v =
       (cutoffSlope L x-cutoffSlope L u)*cutoffBump L y+
       cutoffSlope L u*(cutoffBump L y-cutoffBump L v) := by ring
-  rw [← sub_div,he,abs_div,abs_of_nonneg (sq_nonneg _)]
+  rw [← sub_div,he,abs_div,
+    abs_of_nonneg (sq_nonneg (cutoffMeanFactor L))]
   apply (div_le_iff₀ (sq_pos_of_pos hc0)).mpr
   calc
     _ ≤ |(cutoffSlope L x-cutoffSlope L u)*cutoffBump L y|+
@@ -259,7 +261,8 @@ theorem abs_cutoff_product_sub_le {L x y u v r : ℝ} (hL : 2≤L)
   have he : cutoffBump L x*cutoffBump L y-cutoffBump L u*cutoffBump L v =
       (cutoffBump L x-cutoffBump L u)*cutoffBump L y+
       cutoffBump L u*(cutoffBump L y-cutoffBump L v) := by ring
-  rw [← sub_div,he,abs_div,abs_of_nonneg (sq_nonneg _)]
+  rw [← sub_div,he,abs_div,
+    abs_of_nonneg (sq_nonneg (cutoffMeanFactor L))]
   apply (div_le_iff₀ (sq_pos_of_pos hc0)).mpr
   calc
     _ ≤ |(cutoffBump L x-cutoffBump L u)*cutoffBump L y|+
@@ -273,10 +276,10 @@ theorem abs_cutoff_product_sub_le {L x y u v r : ℝ} (hL : 2≤L)
 
 variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
 
-private theorem tile_anchor_add_one_le (a : Fin N) :
+private theorem tile_anchor_add_one_le (hr' : 0<r) (a : Fin N) :
     a.val*r+1≤N*r := by
   have h := Nat.mul_le_mul_right r (Nat.succ_le_of_lt a.isLt)
-  rw [Nat.add_mul,one_mul] at h
+  rw [Nat.succ_mul] at h
   omega
 
 private theorem abs_tileIndex_sub_anchor (a : Fin N) (i : Fin r) :
@@ -326,15 +329,13 @@ theorem abs_restrictTile_cutoffGradient_sub_le (hL : 2≤N*r)
       cutoffBump (N*r:ℕ) (tileVertexIndex q.2 e.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
       cutoffSlope (N*r:ℕ) (q.1.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.2.val*r:ℕ)/
         (cutoffMeanFactor (N*r:ℕ))^2|≤_
-    apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
-      (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
-      (Nat.cast_nonneg _)
-    · exact_mod_cast Nat.succ_le_of_lt (tileIndex q.1 e.1).isLt
-    · exact_mod_cast hq1
-    · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 e.2).isLt
-    · exact_mod_cast (show q.2.val*r≤N*r by omega)
-    · exact abs_tileIndex_sub_anchor N r q.1 e.1
-    · exact abs_tileVertexIndex_sub_anchor N r q.2 e.2
+    exact abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _)
+      (by exact_mod_cast Nat.succ_le_of_lt (tileIndex q.1 e.1).isLt)
+      (Nat.cast_nonneg _) (by exact_mod_cast hq1) (Nat.cast_nonneg _)
+      (by exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 e.2).isLt)
+      (Nat.cast_nonneg _) (by exact_mod_cast (show q.2.val*r≤N*r by omega))
+      (Nat.cast_nonneg _) (abs_tileIndex_sub_anchor N r q.1 e.1)
+      (abs_tileVertexIndex_sub_anchor N r q.2 e.2)
   | inr e =>
     change |gradient (largeSquare N r hN hr)
       (squareCutoff (N*r) (Nat.mul_pos hN hr))
@@ -348,15 +349,13 @@ theorem abs_restrictTile_cutoffGradient_sub_le (hL : 2≤N*r)
       cutoffBump (N*r:ℕ) (tileVertexIndex q.1 e.1).val/(cutoffMeanFactor (N*r:ℕ))^2-
       cutoffSlope (N*r:ℕ) (q.2.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.1.val*r:ℕ)/
         (cutoffMeanFactor (N*r:ℕ))^2|≤_
-    apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
-      (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
-      (Nat.cast_nonneg _)
-    · exact_mod_cast Nat.succ_le_of_lt (tileIndex q.2 e.2).isLt
-    · exact_mod_cast hq2
-    · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 e.1).isLt
-    · exact_mod_cast (show q.1.val*r≤N*r by omega)
-    · exact abs_tileIndex_sub_anchor N r q.2 e.2
-    · exact abs_tileVertexIndex_sub_anchor N r q.1 e.1
+    exact abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _)
+      (by exact_mod_cast Nat.succ_le_of_lt (tileIndex q.2 e.2).isLt)
+      (Nat.cast_nonneg _) (by exact_mod_cast hq2) (Nat.cast_nonneg _)
+      (by exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 e.1).isLt)
+      (Nat.cast_nonneg _) (by exact_mod_cast (show q.1.val*r≤N*r by omega))
+      (Nat.cast_nonneg _) (abs_tileIndex_sub_anchor N r q.2 e.2)
+      (abs_tileVertexIndex_sub_anchor N r q.1 e.1)
 
 /-- Value of the cutoff at the lower-left vertex of each actual cell. -/
 def tileCutoffValue (q : Fin N × Fin N) : ℝ :=
@@ -374,15 +373,14 @@ theorem abs_restrictTile_cutoff_sub_le (hL : 2≤N*r)
     cutoffBump (N*r:ℕ) (tileVertexIndex q.2 x.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
     tileCutoffValue N r q|≤_
   unfold tileCutoffValue
-  apply abs_cutoff_product_sub_le hL' (Nat.cast_nonneg _) _
-    (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
+  exact abs_cutoff_product_sub_le hL' (Nat.cast_nonneg _)
+    (by exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 x.1).isLt)
+    (Nat.cast_nonneg _) (by exact_mod_cast (show q.1.val*r≤N*r by omega))
     (Nat.cast_nonneg _)
-  · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 x.1).isLt
-  · exact_mod_cast (show q.1.val*r≤N*r by omega)
-  · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 x.2).isLt
-  · exact_mod_cast (show q.2.val*r≤N*r by omega)
-  · exact abs_tileVertexIndex_sub_anchor N r q.1 x.1
-  · exact abs_tileVertexIndex_sub_anchor N r q.2 x.2
+    (by exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 x.2).isLt)
+    (Nat.cast_nonneg _) (by exact_mod_cast (show q.2.val*r≤N*r by omega))
+    (Nat.cast_nonneg _) (abs_tileVertexIndex_sub_anchor N r q.1 x.1)
+    (abs_tileVertexIndex_sub_anchor N r q.2 x.2)
 
 theorem abs_tileCutoff_edgeAverage_sub_le (hL : 2≤N*r)
     (q : Fin N × Fin N) (e : Edge (smallSquare r hr)) :

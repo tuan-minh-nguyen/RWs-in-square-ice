@@ -1928,6 +1928,7 @@ import SquareIce.Analysis.O3NormalizedFluxExpectation
 import SquareIce.Analysis.O3SingleScaleContraction
 import SquareIce.Analysis.O3SingleScaleContractionClient
 import SquareIce.Analysis.O3PolynomialCutoff
+import SquareIce.Analysis.O3PolynomialCutoffClient
 import SquareIce.Analysis.O3CutoffEnergyComparison
 import SquareIce.Analysis.O3SingleScaleLocalized
 import SquareIce.Analysis.O3LocalizedExpectation
