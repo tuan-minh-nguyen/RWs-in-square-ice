@@ -1,0 +1,31 @@
+import SquareIce.InfiniteVolume.NativeO3MaximumMoments
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_nonneg
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.cellFaceMaxSq_pow_le_sum
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.integral_cellFaceMaxSq_pow_le_of_high_moment
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.factorial_cast_le_self_pow
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFace_factorial_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeCellFaceMaxSq_pow_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.localPrimalResidual_fourthEnergy_le
+
+#check @SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3MaximumMoments.exists_nativeLocalPrimalResidual_fourth_bound
