@@ -1893,5 +1893,7 @@ import SquareIce.InfiniteVolume.NativeO3EdgeExtension
 import SquareIce.InfiniteVolume.NativeO3VertexExtension
 import SquareIce.InfiniteVolume.NativeO3AdjointExtension
 import SquareIce.Components.O3FiniteSetMaximum
+import SquareIce.Components.O3LocalDependence
+import SquareIce.Analysis.O3HarmonicMean
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
