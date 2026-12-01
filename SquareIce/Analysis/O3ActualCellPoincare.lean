@@ -61,7 +61,16 @@ theorem sum_tileMean_centered_pairing
         inner ℝ (centeredEdge (smallSquare r hr) (restrictTileEdge N r hN hr q F))
           (centeredEdge (smallSquare r hr) (restrictTileEdge N r hN hr q G)) := by
   rw [← sum_tileInner N r hN hr F G]
-  simp only [cellInner_mean_centered,mul_add,Finset.sum_add_distrib]
+  calc
+    _ = ∑ q : Fin N × Fin N,tileMass N r hN hr*
+        (inner ℝ (datumMean (smallSquare r hr) (restrictTileEdge N r hN hr q F))
+            (datumMean (smallSquare r hr) (restrictTileEdge N r hN hr q G))+
+          inner ℝ (centeredEdge (smallSquare r hr) (restrictTileEdge N r hN hr q F))
+            (centeredEdge (smallSquare r hr) (restrictTileEdge N r hN hr q G))) := by
+      apply Finset.sum_congr rfl
+      intro q _
+      rw [cellInner_mean_centered]
+    _ = _ := by simp only [mul_add,Finset.sum_add_distrib]
 
 /-- Actual celpoin on a square of side N*r partitioned into squares of
 side r. The sole coefficient premise is the original local quadratic
@@ -105,7 +114,7 @@ theorem actual_tiled_adjointHarmonic_poincare
   let mB := fun q => ‖datumMean Q (Bq q)‖
   let cA := fun q => ‖centeredEdge Q (Aq q)‖
   let cB := fun q => ‖centeredEdge Q (Bq q)‖
-  have hm0 (q : Fin N × Fin N) : 0≤mass q := tileMass_nonneg N r hN hr
+  have hm0 (q : Fin N × Fin N) : (0 : ℝ) ≤ mass q := tileMass_nonneg N r hN hr
   have ha0 : 0≤a := Real.sqrt_nonneg _
   have hv0 : 0≤v := Real.sqrt_nonneg _
   have harg : 0≤2*C₀*ν/s := by positivity
@@ -127,14 +136,14 @@ theorem actual_tiled_adjointHarmonic_poincare
     change s*(mA q)^2+s⁻¹*‖datumMean Q
       (-adjointFlux ν (streamOperator Q (restrictTileFace N r hN hr q g)) (Aq q))‖^2 ≤
       2*C₀*ν*‖Aq q‖^2 at h
-    have hnon : 0≤s⁻¹*‖datumMean Q
+    have hnon : (0 : ℝ) ≤ s⁻¹ * ‖datumMean Q
       (-adjointFlux ν (streamOperator Q (restrictTileFace N r hN hr q g)) (Aq q))‖^2 :=
       mul_nonneg (inv_nonneg.mpr hs.le) (sq_nonneg _)
     rw [ha]
     apply le_of_mul_le_mul_left _ hs
     calc
       s*(mA q)^2 ≤ 2*C₀*ν*‖Aq q‖^2 := by linarith only [h,hnon]
-      _ = s*((2*C₀*ν/s)*‖Aq q‖^2) := by field_simp [hs.ne'] <;> ring
+      _ = s*((2*C₀*ν/s)*‖Aq q‖^2) := by field_simp [hs.ne']
   have hmeanA : (∑ q,mass q*(mA q)^2)≤a^2*‖A‖^2 := by
     calc
       _ ≤ ∑ q,mass q*(a^2*‖Aq q‖^2) :=
