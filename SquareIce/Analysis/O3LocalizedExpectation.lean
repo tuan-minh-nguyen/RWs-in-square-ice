@@ -61,7 +61,6 @@ theorem polynomial_cutoff_dualEnergy_compare
   let E := fun q => dualCellEnergy Q (restrictTileFace N r hN hr q g) ν hν P
   have h := mul_le_mul_of_nonneg_left
     (polynomial_cutoff_localization_compare N r hN hr hL W Wq) hν.le
-  dsimp only at h
   change ν*(∑ q : Fin N × Fin N,m*tileCutoffValue N r q*‖Wq q‖^2)≤
     ν*(2*localizedEdgeEnergy U χ W+
       8*(∑ q : Fin N × Fin N,m*‖restrictTileEdge N r hN hr q W-Wq q‖^2)+
@@ -122,34 +121,35 @@ theorem integral_polynomial_cutoff_dualEnergy_compare
   let S := fun ω => ∑ q : Fin N × Fin N,m*A q ω
   let T := fun ω => ∑ q : Fin N × Fin N,m*c q*A q ω
   let gn := ∫ ω,E ω ∂μ
+  have hAmean (q : Fin N × Fin N) : (∫ ω,A q ω ∂μ)=gm := hstat q
   have hD (ω : Ω) : D ω=S ω-E ω :=
     tileCoarseGap_eq_dualEnergy_sub N r hN hr (g ω) ν hν P
   have hSInt : Integrable S μ :=
-    integrable_finset_sum _ (fun q _ => (hE q).const_mul m)
+    integrable_finsetSum _ (fun q _ => (hE q).const_mul m)
   have hTInt : Integrable T μ :=
-    integrable_finset_sum _ (fun q _ => (hE q).const_mul (m*c q))
+    integrable_finsetSum _ (fun q _ => (hE q).const_mul (m*c q))
   have hDInt : Integrable D μ := by
     have he : D=fun ω => S ω-E ω := funext hD
     rw [he]
     exact hSInt.sub hglobal
   have hSmean : (∫ ω,S ω ∂μ)=gm := by
     dsimp only [S]
-    rw [integral_finset_sum Finset.univ]
-    · simp_rw [integral_const_mul,hstat]
+    rw [integral_finsetSum Finset.univ]
+    · simp_rw [integral_const_mul,hAmean]
       rw [← Finset.sum_mul,sum_tileMass N r hN hr,one_mul]
     · intro q _
       exact (hE q).const_mul m
   have hTmean : (∫ ω,T ω ∂μ)=gm*(∑ q : Fin N × Fin N,m*c q) := by
     dsimp only [T]
-    rw [integral_finset_sum Finset.univ]
-    · simp_rw [integral_const_mul,hstat]
+    rw [integral_finsetSum Finset.univ]
+    · simp_rw [integral_const_mul,hAmean]
       rw [← Finset.sum_mul]
       ring
     · intro q _
       exact (hE q).const_mul (m*c q)
   have hDmean : (∫ ω,D ω ∂μ)=gm-gn := by
     have he : D=fun ω => S ω-E ω := funext hD
-    rw [he,integral_sub hSInt hglobal,hSmean] <;> rfl
+    rw [he,integral_sub hSInt hglobal,hSmean]
   have hgn : 0≤gn := integral_nonneg (fun ω => dualCellEnergy_nonneg U (g ω) ν hν P)
   have hgap : 0≤gm-gn := by
     rw [← hDmean]
@@ -162,13 +162,24 @@ theorem integral_polynomial_cutoff_dualEnergy_compare
     linarith only [h]
   have hpoint (ω : Ω) : T ω≤2*B ω+8*D ω+d*S ω :=
     polynomial_cutoff_dualEnergy_compare N r hN hr hL (g ω) ν hν P
+  have hB2 : Integrable (fun ω => 2*B ω) μ := hloc.const_mul 2
+  have hD8 : Integrable (fun ω => 8*D ω) μ := hDInt.const_mul 8
+  have hSd : Integrable (fun ω => d*S ω) μ := hSInt.const_mul d
   have hright : Integrable (fun ω => 2*B ω+8*D ω+d*S ω) μ :=
-    ((hloc.const_mul 2).add (hDInt.const_mul 8)).add (hSInt.const_mul d)
+    (hB2.add hD8).add hSd
   have hi := integral_mono hTInt hright hpoint
-  rw [integral_add ((hloc.const_mul 2).add (hDInt.const_mul 8)) (hSInt.const_mul d),
-    integral_add (hloc.const_mul 2) (hDInt.const_mul 8),
-    integral_const_mul,integral_const_mul,integral_const_mul,
-    hTmean,hDmean,hSmean] at hi
+  have hadd2 : (∫ ω,2*B ω+8*D ω+d*S ω ∂μ)=
+      (∫ ω,2*B ω+8*D ω ∂μ)+(∫ ω,d*S ω ∂μ) :=
+    integral_add (hB2.add hD8) hSd
+  have hadd1 : (∫ ω,2*B ω+8*D ω ∂μ)=
+      (∫ ω,2*B ω ∂μ)+(∫ ω,8*D ω ∂μ) := integral_add hB2 hD8
+  have hmul2 : (∫ ω,2*B ω ∂μ)=2*(∫ ω,B ω ∂μ) := by
+    rw [integral_const_mul]
+  have hmul8 : (∫ ω,8*D ω ∂μ)=8*(∫ ω,D ω ∂μ) := by
+    rw [integral_const_mul]
+  have hmuld : (∫ ω,d*S ω ∂μ)=d*(∫ ω,S ω ∂μ) := by
+    rw [integral_const_mul]
+  rw [hadd2,hadd1,hmul2,hmul8,hmuld,hTmean,hDmean,hSmean] at hi
   have hlow := mul_le_mul_of_nonneg_left hcut hgm
   have hd : d≤1/4 := hsmall
   have hh := mul_le_mul_of_nonneg_right hd hgm

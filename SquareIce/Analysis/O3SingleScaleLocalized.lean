@@ -18,7 +18,7 @@ variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
 
 theorem polynomial_cutoff_oscillation
     (hL : 2≤N*r) (ν : ℝ) (hν : 0<ν) {s C : ℝ}
-    (hs : ν≤s) (hC : 0≤C)
+    (hs : ν ≤ s) (hC : 0≤C)
     (z : Vertex (largeSquare N r hN hr) → ℝ)
     (hglobal : vertexInner (largeSquare N r hN hr) z z≤
       C^2*((N*r:ℕ):ℝ)^2*(ν/s)*‖gradient (largeSquare N r hN hr) z‖^2)
@@ -60,10 +60,13 @@ theorem polynomial_cutoff_oscillation
       _ ≤ s*(2*(16/L)^2*vertexInner U z z) := mul_le_mul_of_nonneg_left hV hs0.le
       _ ≤ s*(2*(16/L)^2*(C^2*L^2*(ν/s)*‖F‖^2)) := by
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hglobal (by positivity)) hs0.le
-      _ = 512*C^2*ν*‖F‖^2 := by field_simp [hL0.ne',hs0.ne'] <;> ring
+      _ = 512*C^2*ν*‖F‖^2 := by
+        field_simp [hL0.ne',hs0.ne']
+        ring
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right (by norm_num : (512:ℝ)≤40000)
-          (by positivity : 0≤C^2*ν*‖F‖^2)
+          (show 0≤C^2*ν*‖F‖^2 from
+            mul_nonneg (mul_nonneg (pow_nonneg hC 2) hν.le) (sq_nonneg _))
         nlinarith only [h]
   · have ho := sum_tileCutoff_oscillation_le N r hN hr z A
       (tileCutoffDatum N r) (by positivity : 0≤16/L)
@@ -74,10 +77,11 @@ theorem polynomial_cutoff_oscillation
         mul_le_mul_of_nonneg_left ho hs0.le
       _ ≤ s*(4*(16/L)^2*(C^2*(r:ℝ)^2*(ν/s)*‖F‖^2)+
           4*(96*(r:ℝ)/L^2)^2*(C^2*L^2*(ν/s)*‖F‖^2)) :=
-        mul_le_mul_of_nonneg_left (add_le_add_left
-          (mul_le_mul_of_nonneg_left hglobal (by positivity)) _) hs0.le
+        mul_le_mul_of_nonneg_left (add_le_add le_rfl
+          (mul_le_mul_of_nonneg_left hglobal (by positivity))) hs0.le
       _ = 37888*C^2*((r:ℝ)/L)^2*ν*‖F‖^2 := by
-        field_simp [hL0.ne',hs0.ne'] <;> ring
+        field_simp [hL0.ne',hs0.ne']
+        ring
       _ ≤ _ := by
         change _≤(200*C)^2*((r:ℝ)/L)^2*ν*‖F‖^2
         have h := mul_le_mul_of_nonneg_right (by norm_num : (37888:ℝ)≤40000)
@@ -88,7 +92,7 @@ theorem polynomial_cutoff_oscillation
 second moment at only one intermediate scale. -/
 theorem polynomial_cutoff_localized_adjoint_le
     (hL : 2≤N*r) (ν : ℝ) (hν : 0<ν) {s C H : ℝ}
-    (hs : ν≤s) (hC : 0≤C) (hH : 0≤H)
+    (hs : ν ≤ s) (hC : 0≤C) (hH : 0≤H)
     (g : Face (largeSquare N r hN hr) → ℝ)
     (hg : ∀ x, |g x|≤H)
     (z : Vertex (largeSquare N r hN hr) → ℝ)
@@ -143,7 +147,7 @@ theorem polynomial_cutoff_localized_adjoint_le
       _ = (64/L*‖F‖^2)*H := by ring
       _ ≤ (64/L*‖F‖^2)*((r:ℝ)*(ν+2*H)) :=
         mul_le_mul_of_nonneg_left h1 (by positivity)
-      _ = _ := by dsimp [δ]; field_simp [hν.ne'] <;> ring
+      _ = _ := by dsimp [δ]; field_simp [hν.ne']
   change ν*inner ℝ (cellAverageMul U χ F) F≤_
   dsimp only [δ,L] at hpair hskew
   linarith only [hloc,hpair,hskew]

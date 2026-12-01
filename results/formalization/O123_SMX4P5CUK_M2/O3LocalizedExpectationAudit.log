@@ -1,0 +1,354 @@
+SquareIce.FiniteCell.Grid.dualCellEnergy : (U : SquareIce.CellGrid.Rect) →
+  (U.Face → Real) →
+    (ν : Real) →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        SquareIce.FiniteCell.Datum2 → Real
+'SquareIce.FiniteCell.Grid.dualCellEnergy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.dualCellEnergy_nonneg : ∀ (U : SquareIce.CellGrid.Rect) (g : U.Face → Real) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.FiniteCell.Grid.dualCellEnergy U g ν hν P)
+'SquareIce.FiniteCell.Grid.dualCellEnergy_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.tileCoarseGap_eq_dualEnergy_sub : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  @Eq.{1} Real (SquareIce.FiniteCell.Grid.tileCoarseGap N r hN hr g ν hν P)
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (∑ q,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+          (SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+            (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g) ν hν P))
+      (SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) g ν hν P))
+'SquareIce.FiniteCell.Grid.tileCoarseGap_eq_dualEnergy_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.polynomial_cutoff_dualEnergy_compare : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+      (P : SquareIce.FiniteCell.Datum2),
+      let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+      let Q := SquareIce.CellGrid.Rect.smallSquare r hr;
+      have W := SquareIce.FiniteCell.Grid.cellDualGradient U g ν hν P;
+      have χ :=
+        SquareIce.CellGrid.Rect.squareCutoff (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+      have m := SquareIce.CellGrid.Rect.tileMass N r hN hr;
+      have E := fun q =>
+        SquareIce.FiniteCell.Grid.dualCellEnergy Q (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g) ν hν P;
+      @LE.le.{0} Real Real.instLE
+        (∑ q,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+              (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+            (E q))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ W)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (SquareIce.FiniteCell.Grid.tileCoarseGap N r hN hr g ν hν P)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast r))
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+            (∑ q, @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m (E q))))
+'SquareIce.FiniteCell.Grid.polynomial_cutoff_dualEnergy_compare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.Grid.integral_polynomial_cutoff_dualEnergy_compare.{u_1} : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r) {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] (μ : @MeasureTheory.Measure.{u_1} Ω inst),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    @LE.le.{0} Real Real.instLE
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))) →
+      ∀ (g : Ω → (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+        (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+        (P : SquareIce.FiniteCell.Datum2) (gm : Real),
+        (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+            @MeasureTheory.Integrable.{0, u_1} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+              Ω inst
+              (fun ω =>
+                SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+                  (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q (g ω)) ν hν P)
+              μ) →
+          (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+              @Eq.{1} Real
+                (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun ω =>
+                  SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+                    (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q (g ω)) ν hν P)
+                gm) →
+            @MeasureTheory.Integrable.{0, u_1} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                Ω inst
+                (fun ω =>
+                  SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) (g ω) ν hν P)
+                μ →
+              @MeasureTheory.Integrable.{0, u_1} Real
+                  (@UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                  Ω inst
+                  (fun ω =>
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                      (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                        (SquareIce.CellGrid.Rect.squareCutoff
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+                        (SquareIce.FiniteCell.Grid.cellDualGradient (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                          (g ω) ν hν P)))
+                  μ →
+                have gn :=
+                  @MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun ω =>
+                    SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) (g ω) ν hν
+                      P;
+                @LE.le.{0} Real Real.instLE gn
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                      (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        inst μ fun ω =>
+                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                          (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                            (SquareIce.CellGrid.Rect.squareCutoff
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+                            (SquareIce.FiniteCell.Grid.cellDualGradient (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                              (g ω) ν hν P))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 16)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) gm gn)))
+'SquareIce.FiniteCell.Grid.integral_polynomial_cutoff_dualEnergy_compare' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.dualCellEnergy : (U : SquareIce.CellGrid.Rect) →
+  (U.Face → Real) →
+    (ν : Real) →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+        SquareIce.FiniteCell.Datum2 → Real
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.dualCellEnergy: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.dualCellEnergy_nonneg : ∀ (U : SquareIce.CellGrid.Rect) (g : U.Face → Real)
+  (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.FiniteCell.Grid.dualCellEnergy U g ν hν P)
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.dualCellEnergy_nonneg: [propext, Classical.choice, Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.integral_polynomial_cutoff_dualEnergy_compare : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r) {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] (μ : @MeasureTheory.Measure.{u_1} Ω inst),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    @LE.le.{0} Real Real.instLE
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+            (@Nat.cast.{0} Real Real.instNatCast r))
+          (@Nat.cast.{0} Real Real.instNatCast (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))) →
+      ∀ (g : Ω → (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+        (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+        (P : SquareIce.FiniteCell.Datum2) (gm : Real),
+        (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+            @MeasureTheory.Integrable.{0, u_1} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+              Ω inst
+              (fun ω =>
+                SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+                  (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q (g ω)) ν hν P)
+              μ) →
+          (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+              @Eq.{1} Real
+                (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun ω =>
+                  SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+                    (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q (g ω)) ν hν P)
+                gm) →
+            @MeasureTheory.Integrable.{0, u_1} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                Ω inst
+                (fun ω =>
+                  SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) (g ω) ν hν P)
+                μ →
+              @MeasureTheory.Integrable.{0, u_1} Real
+                  (@UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                  Ω inst
+                  (fun ω =>
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                      (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                        (SquareIce.CellGrid.Rect.squareCutoff
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+                        (SquareIce.FiniteCell.Grid.cellDualGradient (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                          (g ω) ν hν P)))
+                  μ →
+                have gn :=
+                  @MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun ω =>
+                    SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) (g ω) ν hν
+                      P;
+                @LE.le.{0} Real Real.instLE gn
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                      (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        inst μ fun ω =>
+                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                          (SquareIce.FiniteCell.Grid.localizedEdgeEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                            (SquareIce.CellGrid.Rect.squareCutoff
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯)
+                            (SquareIce.FiniteCell.Grid.cellDualGradient (SquareIce.CellGrid.Rect.largeSquare N r hN hr)
+                              (g ω) ν hν P))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 16)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) gm gn)))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.integral_polynomial_cutoff_dualEnergy_compare: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.polynomial_cutoff_dualEnergy_compare : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) →
+    ∀ (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+      (P : SquareIce.FiniteCell.Datum2),
+      let U := SquareIce.CellGrid.Rect.largeSquare N r hN hr;
+      let Q := SquareIce.CellGrid.Rect.smallSquare r hr;
+      have W := SquareIce.FiniteCell.Grid.cellDualGradient U g ν hν P;
+      have χ :=
+        SquareIce.CellGrid.Rect.squareCutoff (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r) ⋯;
+      have m := SquareIce.CellGrid.Rect.tileMass N r hN hr;
+      have E := fun q =>
+        SquareIce.FiniteCell.Grid.dualCellEnergy Q (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g) ν hν P;
+      @LE.le.{0} Real Real.instLE
+        (∑ q,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m
+              (SquareIce.CellGrid.Rect.tileCutoffValue N r q))
+            (E q))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ν
+                (SquareIce.FiniteCell.Grid.localizedEdgeEnergy U χ W)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (SquareIce.FiniteCell.Grid.tileCoarseGap N r hN hr g ν hν P)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast r))
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N r)))
+            (∑ q, @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m (E q))))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.polynomial_cutoff_dualEnergy_compare: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED_PUBLIC @SquareIce.FiniteCell.Grid.tileCoarseGap_eq_dualEnergy_sub : ∀ (N r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (g : (SquareIce.CellGrid.Rect.largeSquare N r hN hr).Face → Real) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  @Eq.{1} Real (SquareIce.FiniteCell.Grid.tileCoarseGap N r hN hr g ν hν P)
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (∑ q,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.CellGrid.Rect.tileMass N r hN hr)
+          (SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.smallSquare r hr)
+            (SquareIce.CellGrid.Rect.restrictTileFace N r hN hr q g) ν hν P))
+      (SquareIce.FiniteCell.Grid.dualCellEnergy (SquareIce.CellGrid.Rect.largeSquare N r hN hr) g ν hν P))
+AUDITED_PUBLIC_AXIOMS @SquareIce.FiniteCell.Grid.tileCoarseGap_eq_dualEnergy_sub: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_COUNTS declarations=5 public=5 requiredPublic=5 private=0

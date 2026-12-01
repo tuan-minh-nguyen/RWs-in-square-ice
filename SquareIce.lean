@@ -1942,7 +1942,9 @@ import SquareIce.Analysis.O3PolynomialCutoffClient
 import SquareIce.Analysis.O3CutoffEnergyComparison
 import SquareIce.Analysis.O3CutoffEnergyComparisonClient
 import SquareIce.Analysis.O3SingleScaleLocalized
+import SquareIce.Analysis.O3SingleScaleLocalizedClient
 import SquareIce.Analysis.O3LocalizedExpectation
+import SquareIce.Analysis.O3LocalizedExpectationClient
 import SquareIce.Components.CoherentBandAndShear
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
