@@ -757,6 +757,69 @@ theorem integral_rawCompleted_blockBound_eight_annealed
       _ ≤ C*((2^k : ℕ):ℝ)^4 := h
       _ = _ := by rw [Nat.cast_pow,Nat.cast_ofNat,←pow_mul,Nat.mul_comm]
 
+
+/-- The actual start of each holding interval is the sum of all
+previous gaps on the good fibre. -/
+theorem holdingStart_eq_gapSum (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    (k : ℕ) :
+    (realizedJumpClock z.1).holdingStart k = ∑ j ∈ Finset.range k, z.1 j := by
+  rw [realizedJumpClock_of_good z.1 hg,
+    DeterministicTime.goodJumpClock_holdingStart_eq_poissonArrival z hg k]
+  rfl
+
+/-- A second simultaneous pathwise estimate, suitable on the event of
+a large Poisson count. It uses the sum of local eighth powers and retains
+the actual unfinished holding interval. No higher current moment is used. -/
+theorem forwardResidual_eight_le_countBudgetSum {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T) :
+    (qfbForwardResidual U V a start t z)^8 ≤
+      (((realizedJumpClock z.1).count T : ℝ)+T)^8 *
+      ∑ j ∈ Finset.range ((realizedJumpClock z.1).count T+1),
+        currentBudget V (tiledSkeletonState U a start z.2 j)^8 := by
+  let c := realizedJumpClock z.1
+  let k := c.count t
+  let N := c.count T
+  let B := fun j => currentBudget V (tiledSkeletonState U a start z.2 j)
+  obtain ⟨j,hj,hmax⟩ := (Finset.range (N+1)).exists_max_image B
+    ⟨0,Finset.mem_range.mpr (by omega)⟩
+  have hB : 0 ≤ B j := currentBudget_nonneg V _
+  have hkN : k ≤ N := c.monotone_count htT
+  have hk : k ∈ Finset.range (N+1) := Finset.mem_range.mpr (by omega)
+  have hstart := SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_count_le c ht
+  have hprefix : ‖qfbRawCompletedProcess V a start k z‖ ≤
+      ((k:ℝ)+c.holdingStart k)*B j := by
+    apply norm_rawCompletedProcess_le_count_add_time V a start z k _ _ hB
+    · intro i hi
+      exact (hg.positive i).le
+    · exact le_of_eq (holdingStart_eq_gapSum z hg k).symm
+    · intro i hi
+      exact hmax i (Finset.mem_range.mpr (by
+        have hi' := Finset.mem_range.mp hi
+        omega))
+  have hres : ‖qfbForwardResidual U V a start t z‖ ≤ ((N:ℝ)+T)*B j := by
+    calc
+      _ ≤ ((k:ℝ)+c.holdingStart k)*B j +
+          |t-c.holdingStart k|*B j := by
+        apply (norm_forwardResidual_le_completed_add_elapsed V a start z hg ht).trans
+        exact add_le_add hprefix
+          (mul_le_mul_of_nonneg_left (hmax k hk) (abs_nonneg _))
+      _ = ((k:ℝ)+t)*B j := by
+        rw [abs_of_nonneg (sub_nonneg.mpr hstart)]
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right
+        (add_le_add (by exact_mod_cast hkN) htT) hB
+  have hsum : (B j)^8 ≤ ∑ i ∈ Finset.range (N+1), (B i)^8 := by
+    exact Finset.single_le_sum (fun i _ => by positivity) hj
+  calc
+    _ = ‖qfbForwardResidual U V a start t z‖^8 := by
+      rw [Real.norm_eq_abs,abs_pow_eight]
+    _ ≤ (((N:ℝ)+T)*B j)^8 := pow_le_pow_left₀ (norm_nonneg _) hres _
+    _ = ((N:ℝ)+T)^8*(B j)^8 := mul_pow _ _ _
+    _ ≤ _ := mul_le_mul_of_nonneg_left hsum (by positivity)
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
