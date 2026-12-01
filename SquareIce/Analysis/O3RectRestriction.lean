@@ -196,9 +196,9 @@ theorem restrictTile_adjointHarmonic (ν : ℝ)
   have hv := ((mem_adjointHarmonic_dirichlet_iff _ _ _ _).mp hw).2 v
   have hsum := sum_tileAdjointPairing N r hN hr ν g
     (gradient (largeSquare N r hN hr) v.1) (gradient (largeSquare N r hN hr) w)
-  rw [← dirichletGradient_apply] at hsum
+  rw [dirichletGradient_apply] at hv
   rw [hv] at hsum
-  simp only [dirichletGradient_apply,restrictTile_gradient] at hsum
+  simp only [restrictTile_gradient] at hsum
   rw [Finset.sum_eq_single q] at hsum
   · rw [show restrictTileVertex N r hN hr q v.1=u.1 from
       restrict_tileZeroExtension_self N r hN hr q u] at hsum
