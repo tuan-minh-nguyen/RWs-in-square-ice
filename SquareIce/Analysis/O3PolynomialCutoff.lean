@@ -53,8 +53,7 @@ theorem cutoffBump_weighted_sum (L : ℕ) (hL : 0<L) :
   rw [← Finset.sum_div,Finset.sum_sub_distrib,← Finset.mul_sum,
     sum_range_real_linear,sum_range_real_square,Nat.cast_add,Nat.cast_one]
   unfold cutoffMeanFactor
-  field_simp [Nat.cast_ne_zero.mpr hL.ne']
-  <;> ring
+  field_simp [Nat.cast_ne_zero.mpr hL.ne'] <;> ring
 
 theorem cutoffMeanFactor_ge {L : ℝ} (hL : 2≤L) :
     1/8≤cutoffMeanFactor L := by
@@ -323,8 +322,10 @@ theorem abs_restrictTile_cutoffGradient_sub_le (hL : 2≤N*r)
     change |cutoffSlope (N*r:ℕ) (tileIndex q.1 e.1).val*
       cutoffBump (N*r:ℕ) (tileVertexIndex q.2 e.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
       _|≤_
-    simp only [datumConstant,LinearMap.coe_mk,AddHom.coe_mk,constantField_h,
-      tileCutoffDatum,WithLp.ofLp_toLp,if_pos rfl]
+    change |cutoffSlope (N*r:ℕ) (tileIndex q.1 e.1).val*
+      cutoffBump (N*r:ℕ) (tileVertexIndex q.2 e.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
+      cutoffSlope (N*r:ℕ) (q.1.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.2.val*r:ℕ)/
+        (cutoffMeanFactor (N*r:ℕ))^2|≤_
     apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
       (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
       (Nat.cast_nonneg _)
@@ -343,9 +344,10 @@ theorem abs_restrictTile_cutoffGradient_sub_le (hL : 2≤N*r)
     change |cutoffSlope (N*r:ℕ) (tileIndex q.2 e.2).val*
       cutoffBump (N*r:ℕ) (tileVertexIndex q.1 e.1).val/(cutoffMeanFactor (N*r:ℕ))^2-
       _|≤_
-    simp only [datumConstant,LinearMap.coe_mk,AddHom.coe_mk,constantField_v,
-      tileCutoffDatum,WithLp.ofLp_toLp]
-    rw [if_neg (by decide : (1:Fin 2)≠0)]
+    change |cutoffSlope (N*r:ℕ) (tileIndex q.2 e.2).val*
+      cutoffBump (N*r:ℕ) (tileVertexIndex q.1 e.1).val/(cutoffMeanFactor (N*r:ℕ))^2-
+      cutoffSlope (N*r:ℕ) (q.2.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.1.val*r:ℕ)/
+        (cutoffMeanFactor (N*r:ℕ))^2|≤_
     apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
       (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
       (Nat.cast_nonneg _)
