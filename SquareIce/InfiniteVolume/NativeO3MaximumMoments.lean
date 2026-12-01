@@ -1,5 +1,6 @@
 import SquareIce.Components.O3QuantitativeBandMoments
 import SquareIce.InfiniteVolume.NativeO3LocalMoments
+import SquareIce.Probability.TiledCorrectorQjumpFixedFieldStatistics
 
 /-!
 # Maximum of the actual cumulative field on a finite cell
@@ -240,6 +241,77 @@ theorem exists_nativeCellFaceMaxSq_pow_bound
     _ ≤ (1+A)*((16*B*(k+1 : ℝ)^2)*(N+1 : ℝ)^3)^k :=
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hscale k) (by positivity)
     _ = _ := by rw [mul_pow, ← pow_mul]; ring
+
+
+/-- The weighted fourth moments of the actual primal field and residual
+are controlled by the square of their total energy, without any use of
+the maximum estimate. -/
+theorem localPrimalResidual_fourthEnergy_le (U : Rect)
+    (g : Face U → ℝ) (P : Datum2) :
+    fourthEnergy U (WithLp.fst (localPrimalMinimizer U 1 one_pos g P)) +
+      fourthEnergy U (FiniteCell.residual 1 (streamOperator U g)
+        (localPrimalMinimizer U 1 one_pos g P)) ≤
+      2 * area U * localCellEnergy U g P ^ 2 := by
+  let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+  let R := FiniteCell.residual 1 (streamOperator U g)
+    (localPrimalMinimizer U 1 one_pos g P)
+  have hF := fourthEnergy_le_two_area_mul_norm_pow_four U F
+  have hR := fourthEnergy_le_two_area_mul_norm_pow_four U R
+  have he : ‖F‖ ^ 4 + ‖R‖ ^ 4 ≤ (‖F‖ ^ 2 + ‖R‖ ^ 2) ^ 2 := by
+    nlinarith [mul_nonneg (sq_nonneg ‖F‖) (sq_nonneg ‖R‖)]
+  change fourthEnergy U F + fourthEnergy U R ≤
+    2 * area U * (‖F‖ ^ 2 + ‖R‖ ^ 2) ^ 2
+  calc
+    _ ≤ 2 * area U * ‖F‖ ^ 4 + 2 * area U * ‖R‖ ^ 4 := add_le_add hF hR
+    _ = 2 * area U * (‖F‖ ^ 4 + ‖R‖ ^ 4) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity [area_pos U])
+
+/-- The fourth edge moment in qmom, with the stronger s^4 bound instead
+of s^8. It is valid on the same joint law and requires no comparison
+between different cutoffs. -/
+theorem exists_nativeLocalPrimalResidual_fourth_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ),
+      1 ≤ s → (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2*s →
+      (∫ a,
+        let g := augmentedCellFaceData
+          (cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N) U a 0
+        fourthEnergy U (WithLp.fst (localPrimalMinimizer U 1 one_pos g P)) +
+          fourthEnergy U (FiniteCell.residual 1 (streamOperator U g)
+            (localPrimalMinimizer U 1 one_pos g P))
+        ∂(law D).prod (offsetLaw U)) ≤ C * area U * s^4 := by
+  obtain ⟨C,hC,hbound⟩ :=
+    exists_nativeLocalEnergy_even_bound_of_scale D E hradius hcross S 1 L hL
+  refine ⟨2*C,by positivity,?_⟩
+  intro N U P s hs hN hp hq
+  let hfinite := actualOddFiniteField D E hradius
+  let G := cumulativeAugmentedFaceField D hfinite N
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D hfinite N
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let Φ : (Face U → ℝ) → ℝ := fun g =>
+    fourthEnergy U (WithLp.fst (localPrimalMinimizer U 1 one_pos g P)) +
+      fourthEnergy U (FiniteCell.residual 1 (streamOperator U g)
+        (localPrimalMinimizer U 1 one_pos g P))
+  change (∫ a, Φ (A.toFun a) ∂(law D).prod (offsetLaw U)) ≤ _
+  have h := hbound N U P s hs hN hp hq
+  change (∫ a, localCellEnergy U (A.toFun a) P ^ 2
+    ∂(law D).prod (offsetLaw U)) ≤ C*s^4 at h
+  calc
+    _ ≤ ∫ a, 2 * area U * localCellEnergy U (A.toFun a) P ^ 2
+        ∂(law D).prod (offsetLaw U) :=
+      integral_mono (A.integrable_comp Φ)
+        (A.integrable_comp (fun g => 2 * area U * localCellEnergy U g P ^ 2))
+        (fun a => localPrimalResidual_fourthEnergy_le U (A.toFun a) P)
+    _ = 2 * area U * (∫ a, localCellEnergy U (A.toFun a) P ^ 2
+        ∂(law D).prod (offsetLaw U)) := by rw [integral_const_mul]
+    _ ≤ 2 * area U * (C*s^4) :=
+      mul_le_mul_of_nonneg_left h (by positivity [area_pos U])
+    _ = _ := by ring
 
 end
 end SquareIce.InfiniteVolume.NativeO3MaximumMoments
