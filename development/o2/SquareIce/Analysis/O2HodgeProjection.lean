@@ -11,7 +11,7 @@ this premise must still be proved for the manuscript's cut-off stream.
 Pending elaboration and axiom audit.
 -/
 
-open scoped BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
+open scoped InnerProduct BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
 open MeasureTheory ComplexConjugate InnerProductSpace RCLike Filter
 
 namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2HodgeProjection
