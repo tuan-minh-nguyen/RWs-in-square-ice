@@ -1996,6 +1996,7 @@ import SquareIce.Analysis.O3CutoffEnergyComparisonClient
 import SquareIce.Analysis.O3SingleScaleLocalized
 import SquareIce.Analysis.O3SingleScaleLocalizedClient
 import SquareIce.Analysis.O3NestedPoincare
+import SquareIce.Analysis.O3FlattenedNestedPoincare
 import SquareIce.Analysis.O3LocalizedExpectation
 import SquareIce.Analysis.O3LocalizedExpectationClient
 import SquareIce.Components.CoherentBandAndShear

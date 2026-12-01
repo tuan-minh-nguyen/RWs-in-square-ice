@@ -1143,6 +1143,7 @@ AUDITS = [
     "O3CutoffEnergyComparisonAudit.lean",
     "O3SingleScaleLocalizedAudit.lean",
     "O3NestedPoincareAudit.lean",
+    "O3FlattenedNestedPoincareAudit.lean",
     "O3LocalizedExpectationAudit.lean",
     "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
