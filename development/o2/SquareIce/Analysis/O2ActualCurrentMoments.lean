@@ -2852,6 +2852,81 @@ theorem exists_pathEndpoint_eighth_moment_le_integrable
             linarith
           _ ≤ _ := mul_le_mul_of_nonneg_left (hlocal m) (by dsimp [C]; positivity)
 
+
+/-- The compensated forward and backward path estimates give the maximal
+eighth moment of the actual time integral of the divergence. -/
+theorem exists_divergence_occupation_eighth_moment_le
+    (D : StationaryModel) (U : Rect)
+    (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i))
+      (hI : Integrable (fun a => currentBudget V a^8) (jointLaw D U))
+      (start : Lattice) (T : ℝ), 1 ≤ T →
+      (∫⁻ q, ⨆ t : Set.Icc (0:ℝ) T,
+        ENNReal.ofReal ((qfbCurrentOccupation U (qfbCurrentDivergence U V)
+          q.1 start t.val q.2)^8) ∂tiledAugmentedQuenchedLaw D U start) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C,hC,h⟩ := exists_pathEndpoint_eighth_moment_le_integrable D U hrev
+  refine ⟨(6+390625)*C,by positivity,?_⟩
+  intro V hV hI start T hT
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let F := pathEndpointMoment V 1 (qfbForwardCompensator U V) start T
+  let G := pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T
+  have hF := measurable_pathEndpointMoment V hV 1 _ (measurable_qfbForwardCompensator V hV) start T
+  have hG := measurable_pathEndpointMoment V hV (-1) _ (measurable_qfbBackwardCompensator V hV) start T
+  have hf : (∫⁻ q, F q ∂μ) ≤ ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
+    h V hV hI start T hT true
+  have hb : (∫⁻ q, G q ∂μ) ≤ ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
+    h V hV hI start T hT false
+  have ht : 0 ≤ T := by linarith
+  have hi : 0 ≤ ∫ a, currentBudget V a^8 ∂jointLaw D U :=
+    integral_nonneg fun _ => by positivity
+  calc
+    _ ≤ ∫⁻ q, 6 * F q + 390625 * G q ∂μ := by
+      apply lintegral_mono_ae
+      filter_upwards [ae_goodRateTwoGaps_tiledAugmentedQuenchedLaw D U start] with q hg
+      apply iSup_le
+      intro t
+      have h₁ := signedPathSup_le_pathEndpointMoment V 1 (qfbForwardCompensator U V)
+        q.1 start q.2 hg ht
+      have h₂ := signedPathSup_le_pathEndpointMoment V (-1) (qfbBackwardCompensator U V)
+        q.1 start q.2 hg ht
+      let x := qfbForwardResidual U V q.1 start t.val q.2
+      let y := qfbBackwardResidual U V q.1 start t.val q.2
+      have hx : ENNReal.ofReal (x^8) ≤ F q := by
+        simpa only [x,F,signedResidual,qfbForwardResidual,one_mul] using
+          (le_iSup (fun t : Set.Icc (0:ℝ) T =>
+            ENNReal.ofReal ((signedResidual V 1 (qfbForwardCompensator U V)
+              q.1 start t.val q.2)^8)) t).trans h₁
+      have hy : ENNReal.ofReal (y^8) ≤ G q := by
+        simpa only [y,G,signedResidual,qfbBackwardResidual,neg_one_mul] using
+          (le_iSup (fun t : Set.Icc (0:ℝ) T =>
+            ENNReal.ofReal ((signedResidual V (-1) (qfbBackwardCompensator U V)
+              q.1 start t.val q.2)^8)) t).trans h₂
+      rw [← qfb_residuals_add U V q.1 start t.val q.2]
+      change ENNReal.ofReal ((x+y)^8) ≤ _
+      have hp := (pow_le_pow_left₀ (norm_nonneg (x+y)) (norm_add_le x y) 8).trans
+        (add_pow_eight_le ‖x‖ ‖y‖ (norm_nonneg _) (norm_nonneg _))
+      simp only [Real.norm_eq_abs,abs_pow_eight] at hp
+      apply (ENNReal.ofReal_le_ofReal hp).trans
+      rw [ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 6),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 390625)]
+      norm_num only [ENNReal.ofReal_ofNat]
+      exact add_le_add (mul_le_mul_left' hx _) (mul_le_mul_left' hy _)
+    _ = 6 * (∫⁻ q, F q ∂μ) + 390625 * (∫⁻ q, G q ∂μ) := by
+      rw [lintegral_add_left (hF.const_mul 6), lintegral_const_mul _ hF,
+        lintegral_const_mul _ hG]
+    _ ≤ 6 * ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) +
+        390625 * ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
+      add_le_add (mul_le_mul_left' hf _) (mul_le_mul_left' hb _)
+    _ = _ := by
+      rw [← add_mul, ← ENNReal.ofReal_ofNat,
+        ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 390631)]
+      congr 1
+      ring
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
