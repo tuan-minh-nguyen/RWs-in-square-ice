@@ -4,6 +4,7 @@ import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Probability.RealizedClockRandomCountOccupation
 import SquareIce.Probability.AEIncrementClockBridge
 import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
+import SquareIce.Probability.TiledCorrectorBackwardResidualGateA
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
@@ -1548,6 +1549,66 @@ theorem exists_forward_path_eighth_moment_le
   apply iSup_le
   intro t
   exact forwardResidual_eight_le_forwardMaxMajorant V start q hg n t.2.1 t.2.2 hn
+
+
+open SquareIce.PoissonRestart
+
+/-- The eighth-power terminal residual on each positive-count stratum
+uses the exact same measurable reversal as the audited square identity.
+No conditional martingale estimate on the count stratum is asserted. -/
+theorem lintegral_restrict_qfbBackwardResidual_eight_eq_adjoint
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (k : ℕ) {T : ℝ} (hT : 0 ≤ T) :
+    (∫⁻ q in {q | (realizedJumpClock q.2.1).count T = k + 1},
+      ENNReal.ofReal ((qfbBackwardResidual U V q.1 start T q.2) ^ 8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+    ∫⁻ a, ∫⁻ z in {z | (realizedJumpClock z.1).count T = k + 1},
+      ENNReal.ofReal ((qfbAdjointResidual U V a 0 T z) ^ 8)
+      ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U := by
+  let H : ClockPrefix k × ((Fin (k + 2) → Environment × GridOffset U) ×
+      (Fin (k + 1) → Choice)) → ℝ≥0∞ := fun w =>
+    ENNReal.ofReal ((qfbAdjointResidualOnPrefix U V T w) ^ 8)
+  have hH : Measurable H := ENNReal.measurable_ofReal.comp
+    ((measurable_qfbAdjointResidualOnPrefix U V hV T).pow_const 8)
+  calc
+    _ = ∫⁻ a, ∫⁻ z in {z | (realizedJumpClock z.1).count T = k + 1},
+        H (qfbFiniteClockPathChoiceData U a 0 k z)
+        ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U := by
+      apply lintegral_restrict_original_eq_adjoint_of_pointwise D U start k T
+        (fun q => ENNReal.ofReal ((qfbBackwardResidual U V q.1 start T q.2) ^ 8)) H hH
+      intro q hg hcount
+      dsimp only [H]
+      rw [qfbBackwardResidual_eq_adjointResidualOnPrefix_of_count_eq_succ
+        U V q.1 start q.2 hg hT hcount]
+      unfold qfbAdjointResidualOnPrefix qfbFinitePathChoiceMark
+      rw [qfbFiniteStatePath_reverse]
+    _ = _ := by
+      apply lintegral_congr
+      intro a
+      apply lintegral_restrict_adjoint_onPrefix_eq_of_pointwise U a 0 k T
+        (fun z => ENNReal.ofReal ((qfbAdjointResidual U V a 0 T z) ^ 8)) H
+      intro z hg hcount
+      rw [qfbAdjointResidual_eq_onPrefix_of_count_eq_succ U V a 0 z hg hT hcount]
+
+
+/-- A reversed cumulative increment is a difference of two values of the
+adjoint cumulative process. This is the deterministic estimate needed for
+passing from the terminal reversal to a path maximum. -/
+theorem reversed_difference_eight_le (x y M : ℝ)
+    (hx : ‖x‖ ≤ M) (hy : ‖y‖ ≤ M) :
+    (x-y)^8 ≤ 256*M^8 := by
+  have hM : 0 ≤ M := (norm_nonneg x).trans hx
+  have h : ‖x-y‖ ≤ 2*M := by
+    calc
+      _ ≤ ‖x‖ + ‖y‖ := norm_sub_le _ _
+      _ ≤ M+M := add_le_add hx hy
+      _ = _ := by ring
+  have hp := pow_le_pow_left₀ (norm_nonneg (x-y)) h 8
+  rw [Real.norm_eq_abs, abs_pow, abs_of_nonneg (by positivity : 0 ≤ (x-y)^8)] at hp
+  calc
+    _ ≤ (2*M)^8 := hp
+    _ = _ := by ring
 
 end
 
