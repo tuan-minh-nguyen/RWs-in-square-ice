@@ -69,7 +69,7 @@ theorem curlProjection_streamCurrent_eq_complement (D : StationaryModel)
   have hrow := ((PiLp.proj 2 (fun _ : Fin 2 => phaseH D) k :
     ForwardH D →L[ℂ] phaseH D).continuous.tendsto _).comp hC
   have hcomp := tendsto_curlGradient_streamCurrent_complement D m hm hm0 ψ R hzero a b k
-  simpa only [Y, PiLp.sub_apply] using tendsto_nhds_unique hrow hcomp
+  simpa only [Y, PiLp.sub_apply, PiLp.proj_apply] using tendsto_nhds_unique hrow hcomp
 
 /-- Both approximation errors for one actual current are exactly the
 orthogonal components of the same massive residual. -/
@@ -127,11 +127,14 @@ theorem massResidualField_streamCurrent (D : StationaryModel)
   apply PiLp.ext
   intro k
   fin_cases k
-  · simp only [massResidualField_apply, streamCurrent_zero, map_smul,
-      map_neg, map_sub, hcomm, smul_sub, smul_neg]
+  · change (μ : ℂ) • walkResolvent D 2 μ (streamCurrent D ψ a b 0) =
+      streamCurrent D ((μ : ℂ) • walkResolvent D 2 μ ψ) a b 0
+    simp only [streamCurrent_zero, map_smul, map_neg, map_sub, hcomm,
+      smul_sub, smul_neg]
     module
-  · simp only [massResidualField_apply, streamCurrent_one, map_smul,
-      map_add, hcomm, smul_add]
+  · change (μ : ℂ) • walkResolvent D 2 μ (streamCurrent D ψ a b 1) =
+      streamCurrent D ((μ : ℂ) • walkResolvent D 2 μ ψ) a b 1
+    simp only [streamCurrent_one, map_smul, map_add, hcomm, smul_add]
     module
 
 /-- The exact Euclidean L2 norm of a constant-vector stream is bounded
@@ -181,7 +184,8 @@ theorem projection_errors_sq_le_linear_mass (D : StationaryModel)
   have hs := norm_mass_walkResolvent_sq_le_linear_mass D hμ ψ R hzero
   have hC : 0 ≤ 4 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by positivity
   have ht := hb.trans (mul_le_mul_of_nonneg_left hs hC)
-  convert ht using 1 <;> ring
+  apply ht.trans_eq
+  ring
 
 end
 

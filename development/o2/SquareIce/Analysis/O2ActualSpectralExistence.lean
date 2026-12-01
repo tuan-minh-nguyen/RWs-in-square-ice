@@ -53,7 +53,8 @@ theorem mem_frequencyBox_iff (R : ℕ) (z : Frequency) :
 theorem mem_frequencyBox_neg_iff (R : ℕ) (z : Frequency) :
     -z ∈ frequencyBox R ↔ z ∈ frequencyBox R := by
   rw [mem_frequencyBox_iff,mem_frequencyBox_iff]
-  simp only [covarianceBox,Finset.mem_product,frequencyLattice,Finset.mem_Icc,Pi.neg_apply]
+  simp only [covarianceBox,Finset.product_eq_sprod,Finset.mem_product,
+    frequencyLattice,Finset.mem_Icc,Pi.neg_apply]
   constructor <;> intro h <;> exact ⟨⟨by omega,by omega⟩,⟨by omega,by omega⟩⟩
 
 theorem frequencyBox_image_neg (R : ℕ) :
@@ -90,9 +91,12 @@ theorem regularizedCutoff_covarianceCoefficient_eq_inner (D : StationaryModel)
   unfold covarianceCoefficient
   have h := inner_translate_regularizedCutoff_eq_integral D hfinite I s η
     0 (frequencyLattice z)
-  rw [translateLp_zero,integral_ofReal] at h
-  rw [h]
-  rfl
+  rw [translateLp_zero,integral_complex_ofReal] at h
+  have hre := congrArg (fun w : ℂ => w.re) h
+  simp only [Complex.ofReal_re] at hre
+  change (((⟪regularizedCutoff D hfinite I s η,
+    translateLp D 2 (frequencyLattice z) (regularizedCutoff D hfinite I s η)⟫_ℂ).re : ℝ) : ℂ) = _
+  rw [hre,h]
 
 /-- All Gram quadratic forms are nonnegative, with the exact frequency
 difference and complex coefficient convention of the spectral measure. -/
@@ -104,9 +108,18 @@ theorem positiveCovariance_of_inner (D : StationaryModel) (V : phaseH D)
   have he := inner_self_eq_norm_sq (𝕜 := ℂ)
     (∑ z ∈ t, a z • translateLp D 2 (frequencyLattice z) V)
   simp only [sum_inner,inner_sum,inner_smul_left,inner_smul_right,
-    smul_eq_mul,inner_translate_frequency,← hc] at he
-  simp_rw [← mul_assoc] at he
-  rw [he]
+    inner_translate_frequency,← hc] at he
+  have hsum :
+      (∑ u ∈ t, ∑ v ∈ t, conj (a u) * a v * covarianceCoefficient D V (v-u)) =
+        ∑ x ∈ t, a x * ∑ y ∈ t, conj (a y) * covarianceCoefficient D V (x-y) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro v hv
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro u hu
+    ring
+  rw [hsum,he]
   exact sq_nonneg _
 
 theorem covarianceCoefficient_hermitian (D : StationaryModel) (V : phaseH D)
@@ -154,7 +167,7 @@ theorem exists_regularizedCutoff_spectralMeasure
   obtain ⟨ν,hν,hmeasure,hmom⟩ := exists_spectralMeasure_of_finiteCovariance
     (frequencyBox R) c hzero hpos (frequencyBox_image_neg R)
     (covarianceCoefficient_hermitian D V hc)
-  letI : IsFiniteMeasure ν := hν
+  let _ : IsFiniteMeasure ν := hν
   have h := regularizedCutoff_spectralDensity S hfinite I s η N A hI hs hη hsum K hK ν hmom
   refine ⟨ν,hν,hmeasure,hmom,fun x => ⟨?_,h.2.2 x⟩⟩
   exact nonneg_covariancePolynomial_of_positiveCovariance (frequencyBox R) c hzero hpos x
@@ -189,7 +202,7 @@ theorem exists_regularizedCutoff_spectralTrace
   dsimp only
   obtain ⟨ν,hν,hmeasure,hmom,hbounds⟩ :=
     exists_regularizedCutoff_spectralMeasure S hfinite I s η N A hI hs hη hsum K hK
-  letI : IsFiniteMeasure ν := hν
+  let _ : IsFiniteMeasure ν := hν
   let V := regularizedCutoff D hfinite I s η
   have hchar (z : Lattice) :
       (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ := by
@@ -250,7 +263,7 @@ def angularRepresentative (x : Torus) : Fin 2 → ℝ :=
   (2 * Real.pi) • unitRepresentative x
 
 theorem measurable_angularRepresentative : Measurable angularRepresentative :=
-  measurable_unitRepresentative.const_smul _
+  measurable_unitRepresentative.const_smul (2 * Real.pi)
 
 theorem map_angularRepresentative :
     Measure.map angularRepresentative (volume : Measure Torus) =
@@ -269,7 +282,7 @@ theorem map_angularRepresentative :
       mul_pos_iff_of_pos_left hr]
     constructor
     · intro h i
-      exact ⟨(h i).1, (mul_le_mul_left hr).mp (by simpa using (h i).2)⟩
+      exact ⟨(h i).1, (mul_le_mul_iff_of_pos_left hr).mp (by simpa using (h i).2)⟩
     · intro h i
       exact ⟨(h i).1, by simpa using mul_le_mul_of_nonneg_left (h i).2 hr.le⟩
   change Measure.map ((r • ·) ∘ unitRepresentative) _ =
@@ -283,8 +296,8 @@ theorem map_angularRepresentative :
   change (volume : Measure (Fin 2 → ℝ)) ((r • ·) ⁻¹' s ∩ A) =
     ENNReal.ofReal (r^2)⁻¹ * volume (s ∩ B)
   rw [← hpre, ← Set.preimage_inter,
-    addHaar_preimage_smul volume hr.ne']
-  simp [Module.finrank_pi, abs_of_nonneg (by positivity : 0 ≤ (r^2)⁻¹)]
+    Measure.addHaar_preimage_smul volume hr.ne']
+  simp [abs_of_nonneg (by positivity : 0 ≤ (r^2)⁻¹)]
 
 /-- The density and its trace are carried by a measure without atoms. -/
 theorem regularizedCutoff_spectralMeasure_noAtoms
@@ -325,14 +338,12 @@ theorem character_angleToTorus (z : Lattice) (θ : Fin 2 → ℝ) :
     character z (angleToTorus θ) = angularCharacter z θ := by
   unfold character angularCharacter angleToTorus
   simp only [mFourier,ContinuousMap.coe_mk,Fin.prod_univ_two,
-    latticeFrequency,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.head_cons,AddCircle.fourier_coe_apply]
+    latticeFrequency,Matrix.cons_val_zero,Matrix.cons_val_one,fourier_coe_apply]
   rw [← Complex.exp_add]
   congr 1
   push_cast
   have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp
-  ring
 
 theorem angularCharacter_angularRepresentative (z : Lattice) (x : Torus) :
     angularCharacter z (angularRepresentative x) = character z x := by
@@ -392,7 +403,7 @@ theorem angularTransverse_angularRepresentative (x : Torus) :
     angularTransverse (angularRepresentative x) = transverseSymbol x := by
   unfold angularTransverse angularNumerator angularLambda transverseSymbol numerator lambda
   simp only [angularCharacter_angularRepresentative,finiteSymbol_one_apply,
-    finiteSymbol_two_apply,norm_neg]
+    finiteSymbol_two_apply,neg_mul,norm_neg]
 
 theorem integral_angularTransverse_map (ν : Measure Torus) :
     (∫ θ, angularTransverse θ ∂Measure.map angularRepresentative ν) =

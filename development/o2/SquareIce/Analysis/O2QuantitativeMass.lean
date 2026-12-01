@@ -76,12 +76,16 @@ theorem norm_mass_walkResolvent_sq_le_energy_difference (D : StationaryModel)
       _ = (μ / 2) * re ⟪V, walkResolvent D 2 (μ / 2) u⟫_ℂ := by
         rw [hd, inner_smul_right]
         exact RCLike.re_ofReal_mul (K := ℂ) (μ / 2) _
-      _ = _ := by rw [re_inner_walkResolvent_symm D hhalf]; rfl
+      _ = _ := by rw [re_inner_walkResolvent_symm D hhalf]
   have hi : re ⟪v, u⟫_ℂ = ‖u‖ ^ 2 + (μ / 2) * walkDualEnergy D (μ / 2) u := by
     rw [hu, inner_add_left, inner_smul_left, Complex.conj_ofReal, map_add,
-      inner_self_eq_norm_sq, RCLike.re_ofReal_mul, inner_re_symm
-        (walkResolvent D 2 (μ / 2) u) u]
-    rfl
+      inner_self_eq_norm_sq]
+    calc
+      _ = ‖u‖ ^ 2 + (μ / 2) * re ⟪walkResolvent D 2 (μ / 2) u, u⟫_ℂ := by
+        exact congrArg (fun t : ℝ => ‖u‖ ^ 2 + t)
+          (RCLike.re_ofReal_mul (K := ℂ) (μ / 2)
+            ⟪walkResolvent D 2 (μ / 2) u, u⟫_ℂ)
+      _ = _ := by rw [inner_re_symm (walkResolvent D 2 (μ / 2) u) u]; rfl
   have hpos := walkDualEnergy_nonneg D hhalf u
   have hbound : (μ / 2) * ‖u‖ ^ 2 ≤
       walkDualEnergy D (μ / 2) V - walkDualEnergy D μ V := by
@@ -134,7 +138,7 @@ theorem green_halfMass_sub_bounds {μ : ℝ} (hμ : 0 < μ) (z : Lattice) :
         have hp := productKernel_classicalWalkKernel_nonneg hs' z
         have hsa : a * (4 / (1 + s)) ≤ 4 * (μ / 2) := by
           dsimp [a]
-          rw [mul_div_assoc]
+          rw [← mul_div_assoc]
           apply (div_le_iff₀ (by linarith : 0 < 1 + s)).2
           nlinarith only [hhalf.le]
         have hrewrite : f s - g s =
@@ -144,7 +148,7 @@ theorem green_halfMass_sub_bounds {μ : ℝ} (hμ : 0 < μ) (z : Lattice) :
           rw [show -(μ * s) = -((μ / 2) * s) + -((μ / 2) * s) by ring,
             Real.exp_add]
           ring
-        rw [hrewrite]
+        rw [Pi.sub_apply, hrewrite]
         change _ ≤ (4 * (μ / 2)) * Real.exp (-a)
         calc
           _ ≤ Real.exp (-a) * (a * productKernel (classicalWalkKernel s) z) :=
@@ -158,7 +162,7 @@ theorem green_halfMass_sub_bounds {μ : ℝ} (hμ : 0 < μ) (z : Lattice) :
             exact mul_le_mul_of_nonneg_left hsa (Real.exp_nonneg _)
       _ = 4 := by
         rw [integral_const_mul]
-        simp only [neg_mul]
+        simp only [← neg_mul]
         rw [integral_exp_mul_Ioi (by linarith : -(μ / 2) < 0) 0]
         simp only [mul_zero, Real.exp_zero]
         field_simp [ne_of_gt hμ]
@@ -197,7 +201,8 @@ theorem norm_mass_walkResolvent_sq_le_linear_mass (D : StationaryModel)
         ring
   have h := (norm_mass_walkResolvent_sq_le_energy_difference D hμ V).trans
     (mul_le_mul_of_nonneg_left hE (by positivity : 0 ≤ 2 * μ))
-  convert h using 1 <;> ring
+  apply h.trans_eq
+  ring
 
 end
 

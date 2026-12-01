@@ -19,6 +19,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,16 +35,44 @@ parser.add_argument('--canonical-cache', type=Path,
                     help='optional cache for unchanged canonical dependencies only')
 args = parser.parse_args()
 
-sources = {}
-for root in (ROOT, DRAFT):
+def discover(root):
+    found = {}
     paths = [p for directory in LOCAL for p in (root / directory).rglob("*.lean")]
     if (root / "SquareIce.lean").is_file():
         paths.append(root / "SquareIce.lean")
     for path in sorted(paths):
         module = ".".join(path.relative_to(root).with_suffix("").parts)
-        if module in sources:
-            raise SystemExit(f"Duplicate local module: {module}")
-        sources[module] = (root, path)
+        if module in found:
+            raise SystemExit(f"Duplicate module within {root}: {module}")
+        found[module] = (root, path)
+    return found
+
+# A development copy is pending only when no accepted canonical module owns
+# its name.  In particular, never let an older development proof displace a
+# newer canonical proof merely because both roots contain the same module.
+canonical_sources = discover(ROOT)
+development_sources = discover(DRAFT)
+sources = dict(development_sources)
+sources.update(canonical_sources)
+superseded = []
+for module in sorted(development_sources.keys() & canonical_sources.keys()):
+    canonical_root, canonical_path = canonical_sources[module]
+    development_root, development_path = development_sources[module]
+    canonical_hash = hashlib.sha256(canonical_path.read_bytes()).hexdigest()
+    development_hash = hashlib.sha256(development_path.read_bytes()).hexdigest()
+    superseded.append({
+        "module": module,
+        "canonical": str(canonical_path.relative_to(ROOT)),
+        "development": str(development_path.relative_to(ROOT)),
+        "canonical_sha256": canonical_hash,
+        "development_sha256": development_hash,
+        "status": "identical duplicate" if canonical_hash == development_hash
+                  else "byte-different superseded development copy",
+    })
+promoted = {entry["module"] for entry in superseded}
+if superseded:
+    print(json.dumps({"duplicate_discovery": superseded}, indent=2),
+          file=sys.stderr, flush=True)
 
 def imports(path):
     result = []
@@ -82,7 +111,8 @@ if not pending <= set(ordered):
 if args.plan:
     for module in ordered:
         print(module)
-    print(f"{len(ordered)} local dependencies, {len(pending)} pending O2 modules")
+    print(f"{len(ordered)} local dependencies, {len(pending)} pending O2 modules, "
+          f"{len(promoted)} canonical-over-development duplicates")
     raise SystemExit(0)
 if args.mathlib_imports:
     for module in sorted(external):
@@ -199,15 +229,19 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
     commands = re.findall(r"^audit_o2_module_axioms\s+([A-Za-z0-9_.]+)\s*$",
                           gate_source, flags=re.MULTILINE)
     audited_modules = set(commands)
-    expected_modules = pending - {gate}
+    # Existing gate commands also cover canonical modules which superseded a
+    # development copy.  Keep those audits: dropping them would hide checks.
+    expected_modules = (pending | promoted) - {gate}
     if audited_modules != expected_modules or len(commands) != len(audited_modules):
         raise SystemExit(f"O2 gate coverage mismatch: "
                          f"missing={sorted(expected_modules - audited_modules)}, "
                          f"extra={sorted(audited_modules - expected_modules)}")
     audited_draft = set()
+    audited_promoted = set()
     partial_audit_ok = False
     if gate in passed:
-        audited_draft = expected_modules
+        audited_draft = pending - {gate}
+        audited_promoted = promoted - {gate}
         partial_audit_ok = True
     elif expected_modules & passed:
         ready = [m for m in commands if m in passed]
@@ -228,7 +262,8 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
                              cwd=ROOT, env=env)
         partial_audit_ok = res.returncode == 0
         if partial_audit_ok:
-            audited_draft = set(ready)
+            audited_draft = set(ready) & pending
+            audited_promoted = set(ready) & promoted
 
     # The independent multiplier client depends on only part of the batch.
     # Run it whenever that part elaborates, even if later applications fail.
@@ -244,6 +279,8 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
               flush=True)
     print(json.dumps({"passed_draft": sorted(passed & pending),
                       "audited_draft": sorted(audited_draft),
+                      "audited_canonical_duplicates": sorted(audited_promoted),
+                      "superseded_development_copies": superseded,
                       "partial_axiom_audit_ok": partial_audit_ok,
                       "manuscript_multiplier_client_ok": client_ok,
                       "failed": failed, "blocked": blocked}, indent=2), flush=True)

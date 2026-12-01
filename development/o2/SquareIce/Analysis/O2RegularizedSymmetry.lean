@@ -55,7 +55,7 @@ theorem regularizedPhaseAt_translate (D : StationaryModel)
   intro j hj
   apply Finset.sum_congr rfl
   intro z hz
-  simp only [augTranslate]
+  simp only [augTranslate, AEActualBandData.dyadicBand]
   rw [add_comm (phaseIncrement w) a.2,
     normalizedPhaseValue_translate_of_isSeedSaturated _
       (AEActualBandData.saturated_isSeedSaturated D (dyadicScale j) hfinite)]
@@ -77,7 +77,8 @@ theorem sum_symmetry (s : Finset Lattice) (η : Lattice → ℝ)
       ring
     _ = ε * ∑ z ∈ s, η (e z) * G (e z) := by rw [Finset.mul_sum]
     _ = _ := by
-      rw [← Finset.sum_image e.injective.injOn, he]
+      rw [← Finset.sum_image (f := fun z => η z * G z) (g := e)
+        e.injective.injOn, he]
 
 /-- The sign reversal under oriented transposition survives averaging. -/
 theorem regularizedPhaseAt_transpose (D : StationaryModel)
@@ -102,13 +103,15 @@ theorem regularizedPhaseAt_transpose (D : StationaryModel)
     (fun z => normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite j)
       σ (swapPoint x - z) ω) (-1) (by
         intro z hz
+        simp only [AEActualBandData.dyadicBand]
         rw [normalizedPhaseValue_transpose_of_isSeedSaturated _
           (AEActualBandData.saturated_isSeedSaturated D (dyadicScale j) hfinite)
           htrans, transposeEnvironment_involutive, neg_one_mul]
         rw [show swapPoint (x - z) = swapPoint x - swapPoint z by
           rcases x with ⟨a,b⟩
           rcases z with ⟨c,d⟩
-          rfl])
+          rfl]
+        rfl)
   simpa only [neg_one_mul] using h
 
 /-- Reflection without height reversal survives averaging without a sign. -/
@@ -130,6 +133,7 @@ theorem regularizedPhaseAt_reflect (D : StationaryModel)
     (fun z => normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite j)
       σ (reflectPoint x - z) ω) 1 (by
         intro z hz
+        simp only [AEActualBandData.dyadicBand]
         rw [one_mul]
         have he := normalizedPhaseValue_reflect_of_isSeedSaturated _
           (AEActualBandData.saturated_isSeedSaturated D (dyadicScale j) hfinite)
@@ -138,7 +142,7 @@ theorem regularizedPhaseAt_reflect (D : StationaryModel)
         have hp : reflectPoint (x - z) = reflectPoint x - reflectPoint z := by
           rcases x with ⟨a,b⟩
           rcases z with ⟨c,d⟩
-          apply Prod.ext <;> simp [reflectPoint] <;> omega
+          apply Prod.ext <;> simp [reflectPoint] ; omega
         rw [hp] at he
         exact he)
   simpa only [one_mul] using h
@@ -215,6 +219,7 @@ theorem inner_translate_regularizedCutoff_transpose (D : StationaryModel)
     _ = _ := by
       apply integral_congr_ae
       exact ae_of_all _ fun a => by
+        dsimp only
         rw [regularizedPhaseAt_transpose D hfinite I s η htrans hs hη,
           regularizedPhaseAt_transpose D hfinite I s η htrans hs hη, neg_mul_neg]
 
@@ -258,6 +263,7 @@ theorem inner_translate_regularizedCutoff_reflect (D : StationaryModel)
     _ = _ := by
       apply integral_congr_ae
       exact ae_of_all _ fun a => by
+        dsimp only
         rw [regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη,
           regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη]
 

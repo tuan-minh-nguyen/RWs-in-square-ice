@@ -116,7 +116,9 @@ theorem memLp_projectedStream (D : StationaryModel) (p : ℝ≥0)
   obtain ⟨hmem, hbound⟩ := memLp_forwardField_linearCombination D p Y Z a b hY.1 hZ.1
   refine ⟨hmem, hbound.trans ?_⟩
   rw [add_mul]
-  exact add_le_add (mul_le_mul_left' hY.2 _) (mul_le_mul_left' hZ.2 _)
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left hY.2 zero_le)
+    (mul_le_mul_of_nonneg_left hZ.2 zero_le)
 
 end
 

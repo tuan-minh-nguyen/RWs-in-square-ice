@@ -58,7 +58,7 @@ lemma tendsto_mass_mul_greenLog (m : ℕ → ℝ)
     Tendsto (fun n => m n * (Real.log (1 + (m n)⁻¹) + 1)) atTop (𝓝 0) := by
   have hm' : Tendsto m atTop (𝓝[Set.Ioi 0] (0 : ℝ)) :=
     tendsto_inf.2 ⟨hm0, tendsto_principal.mpr (Eventually.of_forall hm)⟩
-  have hlog := (Real.tendsto_log_mul_rpow_nhdsGT_zero
+  have hlog := (tendsto_log_mul_rpow_nhdsGT_zero
     (show 0 < (1 : ℝ) by norm_num)).comp hm'
   have hlog' : Tendsto (fun n => m n * Real.log (m n)) atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.rpow_one, mul_comm] using hlog
@@ -72,7 +72,9 @@ lemma tendsto_mass_mul_greenLog (m : ℕ → ℝ)
   funext n
   have he : 1 + (m n)⁻¹ = (1 + m n) / m n := by
     field_simp [ne_of_gt (hm n)]
-  rw [he, Real.log_div (by positivity : 1 + m n ≠ 0) (ne_of_gt (hm n))]
+    ring
+  rw [he, Real.log_div
+    (ne_of_gt (by linarith [hm n] : (0 : ℝ) < 1 + m n)) (ne_of_gt (hm n))]
   ring
 
 /-- The mass residual tends strongly to zero on every observable with
@@ -97,7 +99,8 @@ theorem tendsto_mass_walkResolvent_zero_of_covarianceRange (D : StationaryModel)
   have he : ‖(m n : ℂ) • walkResolvent D 2 (m n) V‖ ^ 2 ≤
       C * (m n * (Real.log (1 + (m n)⁻¹) + 1)) := by
     dsimp [C]
-    convert hb using 1 <;> ring
+    apply hb.trans_eq
+    ring
   rw [dist_eq_norm, sub_zero]
   exact (sq_lt_sq₀ (norm_nonneg _) hε.le).1
     (he.trans_lt ((le_abs_self _).trans_lt hn'))
@@ -128,12 +131,22 @@ theorem tendsto_mass_walkResolvent_zero_streamCurrent (D : StationaryModel)
   have h0 := tendsto_mass_walkResolvent_zero_translate D m hm ψ (-step 0) hψ
   have h1 := tendsto_mass_walkResolvent_zero_translate D m hm ψ (-step 1) hψ
   fin_cases k
-  · have h := (tendsto_const_nhds (x := b)).smul (hψ.neg.sub h1)
-    simpa only [streamCurrent_zero, map_smul, map_neg, map_sub, smul_sub,
-      smul_neg, smul_zero, neg_zero, sub_zero, smul_comm] using h
-  · have h := (tendsto_const_nhds (x := a)).smul (hψ.add h0)
-    simpa only [streamCurrent_one, map_smul, map_add, smul_add,
-      smul_zero, add_zero, smul_comm] using h
+  · change Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (streamCurrent D ψ a b 0)) atTop (𝓝 0)
+    have h := (tendsto_const_nhds (x := b)).smul (hψ.neg.sub h1)
+    convert h using 1
+    · funext n
+      simp only [streamCurrent_zero, map_smul, map_neg, map_sub]
+      module
+    · simp
+  · change Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (streamCurrent D ψ a b 1)) atTop (𝓝 0)
+    have h := (tendsto_const_nhds (x := a)).smul (hψ.add h0)
+    convert h using 1
+    · funext n
+      simp only [streamCurrent_one, map_smul, map_add]
+      module
+    · simp
 
 /-- The second celprojection limit for the literal general stream current.
 The only additional datum is the finite covariance range of the scalar

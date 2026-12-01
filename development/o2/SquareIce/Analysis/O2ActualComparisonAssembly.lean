@@ -140,7 +140,7 @@ theorem halfRate_one_minimum_of_caps
   have hC : 0 ≤ C := hB0.trans hC₂
   have hrt : 0 ≤ Real.sqrt T := Real.sqrt_nonneg _
   have hd := dyadicRate_nonneg a j
-  rw [mul_min_of_nonneg_left _ _ (mul_nonneg hC hrt),
+  rw [mul_min_of_nonneg _ _ (mul_nonneg hC hrt),
     mul_one]
   refine ⟨?_,fun i => ?_⟩
   · apply le_min
@@ -155,8 +155,10 @@ theorem halfRate_one_minimum_of_caps
         _ ≤ T * (B * dyadicRate a j) := mul_le_mul_of_nonneg_left hB hT.le
         _ = B * (T * dyadicRate a j) := by ring
         _ ≤ C * (T * dyadicRate a j) := mul_le_mul_of_nonneg_right hC₂ (by positivity)
-        _ = _ := by rw [← Real.sq_sqrt hT.le]; ring
-  · rw [mul_min_of_nonneg_left _ _ hC,mul_one]
+        _ = C * ((Real.sqrt T * Real.sqrt T) * dyadicRate a j) := by
+          rw [Real.mul_self_sqrt hT.le]
+        _ = _ := by ring
+  · rw [mul_min_of_nonneg _ _ hC,mul_one]
     apply le_min
     · calc
         _ ≤ 2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *

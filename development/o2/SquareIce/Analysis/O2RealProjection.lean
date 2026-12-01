@@ -57,7 +57,9 @@ theorem realPart_translate (D : StationaryModel) (z : Lattice) (v : phaseH D) :
   filter_upwards [realPart_ae D (phaseTranslate D z v), coeFn_translateLp D 2 z v,
     realTranslate_ae D z (realPart D v),
     ae_comp (measurePreserving_augTranslate D z) (realPart_ae D v)] with ω h₁ h₂ h₃ h₄
-  rw [h₁, h₂, h₃, h₄]
+  rw [h₁, h₃, h₄]
+  change ((translateLp D 2 z v : Ω → ℂ) ω).re = _
+  rw [h₂]
 
 theorem complexify_translate (D : StationaryModel) (z : Lattice) (v : RealH D) :
     complexify D (realTranslate D z v) = phaseTranslate D z (complexify D v) := by
@@ -65,7 +67,9 @@ theorem complexify_translate (D : StationaryModel) (z : Lattice) (v : RealH D) :
   filter_upwards [complexify_ae D (realTranslate D z v), realTranslate_ae D z v,
     coeFn_translateLp D 2 z (complexify D v),
     ae_comp (measurePreserving_augTranslate D z) (complexify_ae D v)] with ω h₁ h₂ h₃ h₄
-  rw [h₁, h₂, h₃, h₄]
+  rw [h₁, h₂]
+  change _ = ((translateLp D 2 z (complexify D v) : Ω → ℂ) ω)
+  rw [h₃, h₄]
 
 def realGradient (D : StationaryModel) :
     RealH D →L[ℝ] PiLp 2 (fun _ : Fin 2 => RealH D) :=
@@ -108,18 +112,16 @@ theorem realPartField_forwardGradient (D : StationaryModel) (v : phaseH D) :
   apply PiLp.ext
   intro k
   fin_cases k <;>
-    simp only [realPartField_apply, forwardGradient_zero, forwardGradient_one,
-      phaseDifference, sub_apply, ContinuousLinearMap.id_apply,
-      map_sub, realPart_translate, realGradient_apply]
+    simp [realPartField_apply, realGradient_apply, forwardComponent,
+      phaseDifference, realPart_translate]
 
 theorem complexifyField_realGradient (D : StationaryModel) (v : RealH D) :
     complexifyField D (realGradient D v) = forwardGradient D (complexify D v) := by
   apply PiLp.ext
   intro k
   fin_cases k <;>
-    simp only [complexifyField_apply, realGradient_apply, map_sub, complexify_translate,
-      forwardGradient_zero, forwardGradient_one, phaseDifference, sub_apply,
-      ContinuousLinearMap.id_apply]
+    simp [complexifyField_apply, realGradient_apply, forwardComponent,
+      phaseDifference, complexify_translate]
 
 /-- The real part map is adjoint, in the real inner products, to complexification. -/
 theorem inner_realPart_eq_re_inner (D : StationaryModel) (u : phaseH D) (v : RealH D) :

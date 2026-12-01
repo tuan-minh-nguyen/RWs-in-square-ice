@@ -21,6 +21,7 @@ open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
 open SquareIce.Analysis.O2FiniteSpectralDensity
+open SquareIce.Analysis.O2CutoffSpectralDensity
 open SquareIce.Analysis.O2SpectralResolvent
 
 noncomputable section
@@ -55,22 +56,26 @@ lemma dirichletSymbol_eq_lambda (x : Torus) :
           character (-z) x + 1 := by ring
       _ = _ := by rw [hmul]; ring
   unfold lambda dirichletSymbol
-  rw [Complex.ofReal_add,h,h]
+  rw [Complex.ofReal_add,Complex.ofReal_pow,Complex.ofReal_pow,h,h]
   ring
 
 /-- Exact factorization of the first and second physical symbols. -/
 theorem finiteSymbol_one_apply (x : Torus) :
     finiteSymbol sourceShifts sourceCoefficientsOne x =
       (character (-step 1) x - 1) * (character (-step 0) x + 1) := by
-  simp [finiteSymbol,sourceShifts,sourceCoefficientsOne,Fin.sum_univ_four,
-    show -(step 0+step 1) = -step 0 + -step 1 by abel, character_add]
+  have hprod : character ((-1,-1) : Lattice) x =
+      character ((0,-1) : Lattice) x * character ((-1,0) : Lattice) x := by
+    simpa [step,mul_comm] using character_add (-step 0) (-step 1) x
+  simp [finiteSymbol,sourceShifts,sourceCoefficientsOne,Fin.sum_univ_four,hprod]
   ring
 
 theorem finiteSymbol_two_apply (x : Torus) :
     finiteSymbol sourceShifts sourceCoefficientsTwo x =
       -(character (-step 0) x - 1) * (character (-step 1) x + 1) := by
-  simp [finiteSymbol,sourceShifts,sourceCoefficientsTwo,Fin.sum_univ_four,
-    show -(step 0+step 1) = -step 0 + -step 1 by abel, character_add]
+  have hprod : character ((-1,-1) : Lattice) x =
+      character ((0,-1) : Lattice) x * character ((-1,0) : Lattice) x := by
+    simpa [step,mul_comm] using character_add (-step 0) (-step 1) x
+  simp [finiteSymbol,sourceShifts,sourceCoefficientsTwo,Fin.sum_univ_four,hprod]
   ring
 
 def numerator (x : Torus) : ℝ :=
@@ -95,7 +100,10 @@ theorem numerator_le_four_lambda (x : Torus) : numerator x ≤ 4 * lambda x := b
   have h₀ := mul_le_mul_of_nonneg_left h0 (sq_nonneg ‖character (-step 1) x-1‖)
   have h₁ := mul_le_mul_of_nonneg_left h1 (sq_nonneg ‖character (-step 0) x-1‖)
   norm_num at h₀ h₁
-  linarith only [h₀,h₁]
+  calc
+    _ ≤ ‖character (-step 1) x - 1‖^2 * 4 +
+        ‖character (-step 0) x - 1‖^2 * 4 := add_le_add h₀ h₁
+    _ = _ := by ring
 
 /-- The transverse symbol uses the real division convention, which
 assigns zero at the vanishing denominator. -/
@@ -181,12 +189,15 @@ theorem physicalForcing_massiveTrace_real (D : StationaryModel)
   have he (P : C(Torus,ℂ)) :
       (∫ x, ((μ : ℂ)+dirichletSymbol x)⁻¹*(star P*P) x ∂ν) =
         ((∫ x, ‖P x‖^2/(μ+lambda x) ∂ν : ℝ) : ℂ) := by
-    rw [← integral_ofReal]
-    exact integral_congr_ae (ae_of_all _ (hp P))
+    calc
+      _ = ∫ x, ((‖P x‖^2/(μ+lambda x) : ℝ) : ℂ) ∂ν :=
+        integral_congr_ae (ae_of_all _ (hp P))
+      _ = _ := integral_complex_ofReal
   rw [he,he] at h
-  have hre := congrArg (RCLike.re : ℂ → ℝ) h
-  change re (_ + _) = re (_ + _) at hre
-  simp only [map_add,RCLike.ofReal_re] at hre
+  have hre := congrArg (fun z : ℂ => z.re) h
+  simp only [Complex.add_re,Complex.ofReal_re] at hre
+  change (⟪phaseForcingOne D 2 V,streamCorrectorOne D 2 μ V⟫_ℂ).re +
+    (⟪phaseForcingTwo D 2 V,streamCorrectorTwo D 2 μ V⟫_ℂ).re = _
   rw [hre]
   have hint (P : C(Torus,ℂ)) :
       Integrable (fun x => ‖P x‖^2/(μ+lambda x)) ν :=
@@ -222,8 +233,8 @@ measure. -/
 theorem norm_sub_one_sq_add_norm_add_one_sq (z : ℂ) (hz : ‖z‖ = 1) :
     ‖z - 1‖^2 + ‖z + 1‖^2 = 4 := by
   have h : ((‖z - 1‖^2 + ‖z + 1‖^2 : ℝ) : ℂ) = 4 := by
-    rw [Complex.ofReal_add, ← Complex.conj_mul', ← Complex.conj_mul',
-      map_sub, map_add, map_one]
+    rw [Complex.ofReal_add,Complex.ofReal_pow,Complex.ofReal_pow,
+      ← Complex.conj_mul', ← Complex.conj_mul',map_sub, map_add, map_one]
     calc
       _ = 2 * (conj z * z) + 2 := by ring
       _ = _ := by rw [Complex.conj_mul', hz]; norm_num
@@ -260,7 +271,7 @@ theorem transverseSymbol_halfAngle_form (x : Torus) (hx : lambda x ≠ 0) :
     unfold lambda
     ring
   rw [transverseSymbol, numerator_eq_four_lambda_sub, hd]
-  field_simp [hx] <;> ring
+  field_simp [hx]
 
 /-- The lower bound is asserted only away from the zero Dirichlet symbol.
 In particular it cannot be integrated over an atom at the origin. -/
@@ -297,15 +308,17 @@ theorem lambda_eq_zero_iff (x : Torus) : lambda x = 0 ↔ x = 0 := by
       have hm := character_mul_conj (step i) x
       rw [←character_neg] at hm
       fin_cases i
-      · rw [h0,mul_one] at hm; exact hm
-      · rw [h1,mul_one] at hm; exact hm
+      · change character (step 0) x * character (-step 0) x = 1 at hm
+        rw [h0,mul_one] at hm; exact hm
+      · change character (step 1) x * character (-step 1) x = 1 at hm
+        rw [h1,mul_one] at hm; exact hm
     funext i
     apply AddCircle.injective_toCircle (T := (1:ℝ)) one_ne_zero
     apply Subtype.ext
-    rw [←AddCircle.fourier_one,←AddCircle.fourier_one,←hchar,he]
+    rw [←fourier_one,←fourier_one,←hchar,he]
     simp
   · rintro rfl
-    simp [lambda,character,mFourier,AddCircle.fourier_eval_zero]
+    simp [lambda,character,mFourier]
 
 theorem transverseSymbol_bounds (x : Torus) :
     0 ≤ transverseSymbol x ∧ transverseSymbol x ≤ 4 := by

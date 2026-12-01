@@ -1264,7 +1264,12 @@ AUDITS = [
     "DKKLMSquareRegionAudit.lean",
     "DKKLMSquareEnclosureAudit.lean",
     "DKKLMSquareCircuitLawAudit.lean",
-    "IntegratedAudit.lean",
+    "IntegratedAudit.lean",    "O2SpectralPackageAudit.lean",
+    "O2ProjectionPackageAudit.lean",
+    "O2ApplicationClientsAudit.lean",
+    "O2ManuscriptMultiplierAudit.lean",
+    "O2VerificationGate.lean",
+
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

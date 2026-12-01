@@ -1,5 +1,6 @@
 import SquareIce.Analysis.O2RegularizedSymmetry
 import SquareIce.Analysis.O2StationaryComparison
+import SquareIce.Analysis.O2ForwardProjection
 import SquareIce.Analysis.AxisInterchange
 
 /-!
@@ -47,8 +48,14 @@ theorem symmetryIsometry_translate (D : StationaryModel) (f : Ω → Ω)
     coeFn_translateLp D 2 (e z) (symmetryIsometry D f hf v),
     ae_comp (measurePreserving_augTranslate D (e z))
       (Lp.coeFn_compMeasurePreserving v hf)] with a h₁ h₂ h₃ h₄
-  change (symmetryIsometry D f hf (translateLp D 2 z v)) a = _
-  rw [h₁,h₂,h₃,h₄,hcov]
+  change (Lp.compMeasurePreserving f hf (translateLp D 2 z v) : Ω → ℂ) a = _
+  rw [h₁]
+  simp only [Function.comp_def]
+  rw [h₂, h₃]
+  change _ = (Lp.compMeasurePreserving f hf v : Ω → ℂ) (augTranslate (e z) a)
+  rw [h₄]
+  simp only [Function.comp_def]
+  rw [hcov]
 
 /-- Commutation with the massive inverse follows from both exact inverse
 identities; no operator spectral approximation is involved. -/
@@ -179,7 +186,7 @@ theorem tendsto_projectionCrossEnergy
     K.starProjection_inner_eq_zero Y _ (K.starProjection_apply_mem Z)
   rw [inner_sub_left,sub_eq_zero] at horth
   have h := (tendsto_const_nhds :
-    Tendsto (fun _ : ℕ => Y) atTop (𝓝 Y)).inner hfit
+    Tendsto (fun _ : ℕ => Y) atTop (𝓝 Y)).inner (𝕜 := ℂ) hfit
   rw [horth] at h
   simpa only [ContinuousLinearMap.adjoint_inner_left] using h
 
@@ -226,7 +233,8 @@ lemma phaseIncrement_swap (z : Lattice) :
 lemma phaseIncrement_reflect (z : Lattice) :
     phaseIncrement (reflectPoint z) = phaseIncrement z := by
   rcases z with ⟨a,b⟩
-  have h (c : Phase) : -c = c := by fin_cases c <;> decide
+  have h (c : Phase) : -c = c := by
+    rcases phase_eq_zero_or_one c with h | h <;> simp [h]
   simp only [phaseIncrement,reflectPoint,Int.cast_neg,h]
 
 /-- The augmented actions, including the checkerboard phase, intertwine
@@ -271,8 +279,10 @@ theorem symmetryIsometry_transpose_regularizedCutoff (D : StationaryModel)
   apply Lp.ext
   filter_upwards [Lp.coeFn_compMeasurePreserving V hf,ae_comp hf hrep,
     hrep,Lp.coeFn_neg V] with a h₁ h₂ h₃ h₄
-  change (symmetryIsometry D f hf V) a = (-V) a
-  rw [h₁,h₂,h₄,h₃]
+  change (Lp.compMeasurePreserving f hf V : Ω → ℂ) a = (-V) a
+  rw [h₁]
+  simp only [Function.comp_def]
+  rw [h₂, h₄, Pi.neg_apply, h₃]
   change ((regularizedPhaseAt D hfinite I s η 0
     (transposeEnvironment a.1,a.2) : ℝ) : ℂ) = _
   rw [regularizedPhaseAt_transpose D hfinite I s η htrans hs hη,
@@ -299,8 +309,10 @@ theorem symmetryIsometry_reflect_regularizedCutoff (D : StationaryModel)
       coeFn_translate_regularizedCutoff D hfinite I s η 0
   apply Lp.ext
   filter_upwards [Lp.coeFn_compMeasurePreserving V hf,ae_comp hf hrep,hrep] with a h₁ h₂ h₃
-  change (symmetryIsometry D f hf V) a = V a
-  rw [h₁,h₂,h₃]
+  change (Lp.compMeasurePreserving f hf V : Ω → ℂ) a = V a
+  rw [h₁]
+  simp only [Function.comp_def]
+  rw [h₂, h₃]
   change ((regularizedPhaseAt D hfinite I s η 0
     (reflectEnvironment a.1,a.2) : ℝ) : ℂ) = _
   rw [regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη,reflectPoint_zero]
