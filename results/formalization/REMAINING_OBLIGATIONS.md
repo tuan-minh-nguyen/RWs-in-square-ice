@@ -1305,6 +1305,72 @@ uncertified. The pinned toolchain and parallel O1/O2 source files
 are unchanged by this batch.
 
 
+
+**Boundary comparison, spatial averaging and rate return batch (submitted,
+not certified).** Seven new modules and one previously private theorem
+exposed for reuse: 33 registered public declarations.
+
+- `O3BoundaryFlux.lean`: exact interior-edge agreement for the two
+  restricted stream operators, followed by the weighted boundary mean
+  estimate. The summed squared mean discrepancy is bounded by
+  16 H²/r times the global squared edge norm. This proves the summed
+  version of celbd required by the contraction, without introducing
+  enlarged cells. Independent exact-rational tests passed on 96 global
+  fields and 720 subcells; these are not Lean checks.
+- `O3CutoffOscillation.lean`: actual endpoint averaging, constant
+  approximation in each local edge space, restriction of the product
+  field, and summed oscillation bound 4 L² B + 4 D² times the global
+  vertex energy (with the first term 4 L² B, not multiplied by that
+  energy). The local Poincare sum B and cutoff-gradient variation D
+  remain explicit inputs.
+- `O3TelescopingPairing.lean`: exact one-level child-parent mean-pairing
+  increment, squared mean increment estimate, and replacement of the
+  globally restricted adjoint flux by the actual local adjoint flux.
+  The error in the weighted pairing is at most
+  4 H r^(-1/2) times the global gradient norm and the weighted norm
+  of the local mean test vectors. A complete multi-level chain and
+  the actual smooth cutoff estimates are still needed for celtel.
+- `O3TileFluxMoment.lean`: deterministic summed celfm estimate using
+  the actual dual-gradient gap and the local coarse response, with no
+  independence assumption. The expectation and good-event estimates
+  remain to be assembled.
+- `O3CellMixingAverage.lean`: exact covariance summation for an N-by-N
+  family on a general measure; the count of neighbors at distance at
+  most d is bounded by (2d+1)^2. Under near/far covariance hypotheses
+  the squared average is bounded by A((2d+1)/N)^2+B. The choice
+  d approximately sqrt(N*T) yields a scalar bound of
+  26(T/N)^min(1,p/2) for the sum of the near and far contributions.
+  Actual conditional spatial covariance bounds, integrability,
+  checkerboard combination and identification with celav are not
+  asserted by this deterministic/measure-theoretic reduction.
+- `O3CycleError.lean`: direct power-difference summation replaces
+  asymptotic integration. Under the coefficient growth condition,
+  c times the sum of s_j^(3/2) is at most
+  s_N^(7/4)-s_0^(7/4). The actual per-cycle identification estimate
+  therefore telescopes without losing the exponent. The premise
+  on the actual per-cycle error must still be established.
+- `O3ArbitraryRateReturn.lean`: extends the already audited
+  Joukowski--Hadamard return to any fixed interval [nu0,nu0+1],
+  nu0>1. The ellipse has c=nu0+1/2, L=1/4, Q=4*nu0-1;
+  its right-half-plane margin is 1/2 and its continuation exponent
+  is strictly positive and independent of cell size. The expected
+  native real-coarse entry is used on the interval, rather than a
+  pointwise environment bound. The same normalized expected matrix
+  must satisfy compact L1 dominance, rectangle Fubini integrability,
+  a uniform outer-layer bound and the real-rate error estimate.
+
+The root imports and all declaration/axiom audit entries are registered.
+No successful Lean compilation of this batch has been established.
+The full actual celdec, celshort, celwide, celall and qrate conclusions
+remain open, in particular the protective probability, conditional
+mixing, concrete regularization, actual spectral variance and insertion,
+nested scale assembly and uniform complex envelope. The separate primal
+celstr identity and the remaining qmom/common-law identifications are
+not replaced by the dual-gradient comparison. The earlier O3 proof
+scripts also remain subject to compiler verification. O1/O2 source files
+and the pinned dependencies are unchanged.
+
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
