@@ -1610,6 +1610,204 @@ theorem reversed_difference_eight_le (x y M : ℝ)
     _ ≤ (2*M)^8 := hp
     _ = _ := by ring
 
+
+/-- Partial compensated sum at an arrival and at the end of its holding
+interval. The latter is the value before the next jump, or at the final
+horizon for the last state. The array J already includes the jump sign. -/
+def finiteArrival {N : ℕ} (J : Fin N → ℝ) (D : Fin (N+1) → ℝ)
+    (i : Fin (N+1)) : ℝ :=
+  (∑ j : Fin N, if j.val < i.val then J j else 0) -
+    ∑ j : Fin (N+1), if j.val < i.val then D j else 0
+
+def finiteDeparture {N : ℕ} (J : Fin N → ℝ) (D : Fin (N+1) → ℝ)
+    (i : Fin (N+1)) : ℝ :=
+  (∑ j : Fin N, if j.val < i.val then J j else 0) -
+    ∑ j : Fin (N+1), if j.val ≤ i.val then D j else 0
+
+theorem finiteDeparture_eq_arrival_sub {N : ℕ} (J : Fin N → ℝ)
+    (D : Fin (N+1) → ℝ) (i : Fin (N+1)) :
+    finiteDeparture J D i = finiteArrival J D i - D i := by
+  have he : (∑ j : Fin (N+1), if j.val ≤ i.val then D j else 0) =
+      (∑ j : Fin (N+1), if j.val < i.val then D j else 0) + D i := by
+    rw [← Finset.sum_ite_eq' Finset.univ i D, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases hji : j = i
+    · subst j
+      simp
+    · have hval : j.val ≠ i.val := fun h => hji (Fin.ext h)
+      by_cases hlt : j.val < i.val
+      · simp [hlt,hlt.le,hji,Ne.symm hji]
+      · have hn : ¬j.val ≤ i.val := by omega
+        simp [hlt,hn,hji,Ne.symm hji]
+  unfold finiteDeparture finiteArrival
+  rw [he]
+  ring
+
+theorem finiteDeparture_last {N : ℕ} (J : Fin N → ℝ) (D : Fin (N+1) → ℝ) :
+    finiteDeparture J D (Fin.last N) = (∑ j, J j) - ∑ j, D j := by
+  unfold finiteDeparture
+  simp only [Fin.val_last]
+  simp_rw [if_pos (Fin.isLt _)]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  exact if_pos (by omega)
+
+theorem finite_jump_prefix_reverse_sum {N : ℕ} (J : Fin N → ℝ)
+    (i : Fin (N+1)) :
+    (∑ j : Fin N, if j.val < i.val then J j else 0) +
+      (∑ j : Fin N, if j.val < i.rev.val then J j.rev else 0) =
+      ∑ j, J j.rev := by
+  have h := Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin N))
+    (fun j : Fin N => if j.val < i.val then J j else 0)
+  rw [← h,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  change (if j.rev.val < i.val then J j.rev else 0) +
+    (if j.val < i.rev.val then J j.rev else 0) = J j.rev
+  have hji : j.rev.val < i.val ↔ ¬j.val < i.rev.val := by
+    simp only [Fin.val_rev]
+    omega
+  by_cases hj' : j.val < i.rev.val
+  · simp [hj',hji]
+  · simp [hj',hji]
+
+theorem finite_holding_prefix_reverse_sum {N : ℕ} (D : Fin (N+1) → ℝ)
+    (i : Fin (N+1)) :
+    (∑ j : Fin (N+1), if j.val < i.val then D j else 0) +
+      (∑ j : Fin (N+1), if j.val ≤ i.rev.val then D j.rev else 0) =
+      ∑ j, D j.rev := by
+  have h := Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin (N+1)))
+    (fun j : Fin (N+1) => if j.val < i.val then D j else 0)
+  rw [← h,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  change (if j.rev.val < i.val then D j.rev else 0) +
+    (if j.val ≤ i.rev.val then D j.rev else 0) = D j.rev
+  have hji : j.rev.val < i.val ↔ ¬j.val ≤ i.rev.val := by
+    simp only [Fin.val_rev]
+    omega
+  by_cases hj' : j.val ≤ i.rev.val
+  · simp [hj',hji]
+  · simp [hj',hji]
+
+theorem finite_holding_prefix_reverse_sum' {N : ℕ} (D : Fin (N+1) → ℝ)
+    (i : Fin (N+1)) :
+    (∑ j : Fin (N+1), if j.val ≤ i.val then D j else 0) +
+      (∑ j : Fin (N+1), if j.val < i.rev.val then D j.rev else 0) =
+      ∑ j, D j.rev := by
+  have h := Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin (N+1)))
+    (fun j : Fin (N+1) => if j.val ≤ i.val then D j else 0)
+  rw [← h,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  change (if j.rev.val ≤ i.val then D j.rev else 0) +
+    (if j.val < i.rev.val then D j.rev else 0) = D j.rev
+  have hji : j.rev.val ≤ i.val ↔ ¬j.val < i.rev.val := by
+    simp only [Fin.val_rev]
+    omega
+  by_cases hj' : j.val < i.rev.val
+  · simp [hj',hji]
+  · simp [hj',hji]
+
+/-- Under simultaneous reversal, each original arrival equals the
+terminal reversed sum minus a reversed departure, and conversely. -/
+theorem finiteArrival_reverse {N : ℕ} (J : Fin N → ℝ)
+    (D : Fin (N+1) → ℝ) (i : Fin (N+1)) :
+    finiteArrival J D i =
+      finiteDeparture (J ∘ Fin.rev) (D ∘ Fin.rev) (Fin.last N) -
+        finiteDeparture (J ∘ Fin.rev) (D ∘ Fin.rev) i.rev := by
+  rw [finiteDeparture_last]
+  unfold finiteArrival finiteDeparture
+  simp only [Function.comp_apply]
+  linarith only [finite_jump_prefix_reverse_sum J i,
+    finite_holding_prefix_reverse_sum D i]
+
+theorem finiteDeparture_reverse {N : ℕ} (J : Fin N → ℝ)
+    (D : Fin (N+1) → ℝ) (i : Fin (N+1)) :
+    finiteDeparture J D i =
+      finiteDeparture (J ∘ Fin.rev) (D ∘ Fin.rev) (Fin.last N) -
+        finiteArrival (J ∘ Fin.rev) (D ∘ Fin.rev) i.rev := by
+  rw [finiteDeparture_last]
+  unfold finiteArrival finiteDeparture
+  simp only [Function.comp_apply]
+  linarith only [finite_jump_prefix_reverse_sum J i,
+    finite_holding_prefix_reverse_sum' D i]
+
+/-- An extended-real finite maximum. Its definition does not require a
+choice of representatives at discontinuity times. -/
+def finiteEndpointMoment {N : ℕ} (J : Fin N → ℝ) (D : Fin (N+1) → ℝ) : ℝ≥0∞ :=
+  ⨆ i : Fin (N+1), max (ENNReal.ofReal ((finiteArrival J D i)^8))
+    (ENNReal.ofReal ((finiteDeparture J D i)^8))
+
+theorem measurable_finiteEndpointMoment {α : Type*} [MeasurableSpace α] {N : ℕ}
+    (J : α → Fin N → ℝ) (D : α → Fin (N+1) → ℝ)
+    (hJ : ∀ i, Measurable (fun a => J a i))
+    (hD : ∀ i, Measurable (fun a => D a i)) :
+    Measurable (fun a => finiteEndpointMoment (J a) (D a)) := by
+  unfold finiteEndpointMoment
+  apply Measurable.iSup
+  intro i
+  apply Measurable.max
+  · apply Measurable.ennreal_ofReal
+    apply Measurable.pow_const
+    unfold finiteArrival
+    apply Measurable.sub <;> apply Finset.measurable_sum <;> intro j hj
+    · by_cases h : j.val < i.val
+      · simpa [h] using hJ j
+      · simp [h]
+    · by_cases h : j.val < i.val
+      · simpa [h] using hD j
+      · simp [h]
+  · apply Measurable.ennreal_ofReal
+    apply Measurable.pow_const
+    unfold finiteDeparture
+    apply Measurable.sub <;> apply Finset.measurable_sum <;> intro j hj
+    · by_cases h : j.val < i.val
+      · simpa [h] using hJ j
+      · simp [h]
+    · by_cases h : j.val ≤ i.val
+      · simpa [h] using hD j
+      · simp [h]
+
+/-- All endpoint moments of the original path are dominated by a fixed
+constant times the corresponding reversed maximum. -/
+theorem finiteEndpointMoment_reverse_le {N : ℕ} (J : Fin N → ℝ)
+    (D : Fin (N+1) → ℝ) :
+    finiteEndpointMoment J D ≤ 781250 *
+      finiteEndpointMoment (J ∘ Fin.rev) (D ∘ Fin.rev) := by
+  let J' := J ∘ Fin.rev
+  let D' := D ∘ Fin.rev
+  let M := finiteEndpointMoment J' D'
+  have hA (i : Fin (N+1)) : ENNReal.ofReal ((finiteArrival J' D' i)^8) ≤ M :=
+    (le_max_left _ _).trans (le_iSup _ i)
+  have hB (i : Fin (N+1)) : ENNReal.ofReal ((finiteDeparture J' D' i)^8) ≤ M :=
+    (le_max_right _ _).trans (le_iSup _ i)
+  have hdiff (x y : ℝ) (hx : ENNReal.ofReal (x^8) ≤ M)
+      (hy : ENNReal.ofReal (y^8) ≤ M) :
+      ENNReal.ofReal ((x-y)^8) ≤ 781250 * M := by
+    have hp := pow_le_pow_left₀ (norm_nonneg (x-y)) (norm_sub_le x y) 8
+    have h := hp.trans (add_pow_eight_le ‖x‖ ‖y‖ (norm_nonneg _) (norm_nonneg _))
+    simp only [Real.norm_eq_abs,abs_pow_eight] at h
+    apply (ENNReal.ofReal_le_ofReal h).trans
+    rw [ENNReal.ofReal_add (by positivity) (by positivity),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 6),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 390625)]
+    norm_num only [ENNReal.ofReal_ofNat]
+    calc
+      _ ≤ 6*M + 390625*M := add_le_add (mul_le_mul_left' hx _) (mul_le_mul_left' hy _)
+      _ = (6+390625)*M := (add_mul _ _ _).symm
+      _ ≤ _ := mul_le_mul_right' (by norm_num) _
+  unfold finiteEndpointMoment
+  apply iSup_le
+  intro i
+  apply max_le
+  · rw [finiteArrival_reverse]
+    exact hdiff _ _ (hB (Fin.last N)) (hB i.rev)
+  · rw [finiteDeparture_reverse]
+    exact hdiff _ _ (hB (Fin.last N)) (hA i.rev)
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
