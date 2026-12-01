@@ -118,6 +118,36 @@ theorem cellAverageMul_oscillation_le (U : Rect)
 
 variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
 
+private theorem restrictTile_cellEdgeAverage (N r : ℕ) (hN : 0<N) (hr : 0<r)
+    (q : Fin N × Fin N) (v : Vertex (largeSquare N r hN hr) → ℝ)
+    (e : Edge (smallSquare r hr)) :
+    cellEdgeAverage (largeSquare N r hN hr) v (tileEdge N r hN hr q e) =
+      cellEdgeAverage (smallSquare r hr)
+        (restrictTileVertex N r hN hr q v) e := by
+  cases e with
+  | inl e =>
+      have hc : (tileIndex q.1 e.1).castSucc = tileVertexIndex q.1 e.1.castSucc :=
+        (tileVertexIndex_castSucc q.1 e.1).symm
+      have hs : (tileIndex q.1 e.1).succ = tileVertexIndex q.1 e.1.succ :=
+        (tileVertexIndex_succ q.1 e.1).symm
+      simp only [cellEdgeAverage,restrictTileVertex,tileEdge,tileVertex,
+        leftEndpoint,rightEndpoint]
+      have h1 := congrArg (fun x : Fin (N*r+1) => (x,tileVertexIndex q.2 e.2)) hs
+      have h2 := congrArg (fun x : Fin (N*r+1) => (x,tileVertexIndex q.2 e.2)) hc
+      exact congrArg₂ (fun x y : Vertex (largeSquare N r hN hr) =>
+        (v x+v y)/2) h2 h1
+  | inr e =>
+      have hc : (tileIndex q.2 e.2).castSucc = tileVertexIndex q.2 e.2.castSucc :=
+        (tileVertexIndex_castSucc q.2 e.2).symm
+      have hs : (tileIndex q.2 e.2).succ = tileVertexIndex q.2 e.2.succ :=
+        (tileVertexIndex_succ q.2 e.2).symm
+      simp only [cellEdgeAverage,restrictTileVertex,tileEdge,tileVertex,
+        leftEndpoint,rightEndpoint]
+      have h1 := congrArg (fun x : Fin (N*r+1) => (tileVertexIndex q.1 e.1,x)) hs
+      have h2 := congrArg (fun x : Fin (N*r+1) => (tileVertexIndex q.1 e.1,x)) hc
+      exact congrArg₂ (fun x y : Vertex (largeSquare N r hN hr) =>
+        (v x+v y)/2) h2 h1
+
 /-- Endpoint averages commute with the literal restriction. -/
 theorem restrictTile_cellAverageMul (q : Fin N × Fin N)
     (v : Vertex (largeSquare N r hN hr) → ℝ)
@@ -126,8 +156,8 @@ theorem restrictTile_cellAverageMul (q : Fin N × Fin N)
       cellAverageMul (smallSquare r hr)
         (restrictTileVertex N r hN hr q v) (restrictTileEdge N r hN hr q A) := by
   funext e
-  cases e <;> simp [cellAverageMul,cellEdgeAverage,restrictTileEdge,
-    restrictTileVertex,tileEdge,tileVertex,leftEndpoint,rightEndpoint]
+  exact congrArg (fun t : ℝ => t*A (tileEdge N r hN hr q e))
+    (restrictTile_cellEdgeAverage N r hN hr q v e)
 
 /-- The weighted sum of squared tile means is bounded by the global
 vertex energy. This also controls the differences between the local

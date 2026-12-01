@@ -31,10 +31,10 @@ set_option pp.explicit true
 open Lean Elab Command
 
 /-- Audit exactly the declarations attributed to a canonical module, including
-compiler-generated and compiler-private declarations.  A module with no source
-`private` declarations legitimately reports private=0; the full and visible
-inventories must both be nonempty. -/
-elab "audit_smx463c85_m2_module " mod:ident : command => do
+compiler-generated and compiler-private declarations. The full, visible, and
+canonical-private inventories must all be nonempty; private names must carry
+this module's canonical prefix, not merely a generic SquareIce prefix. -/
+elab "audit_smx4jxxv5_m1_module " mod:ident : command => do
   let env ← getEnv
   let some index := env.getModuleIdx? mod.getId
     | throwError "Module is not imported: {mod.getId}"
@@ -48,10 +48,14 @@ elab "audit_smx463c85_m2_module " mod:ident : command => do
   let privateDecls := declarations.filter isCompilerPrivate
   if visibleDecls.isEmpty then
     throwError "Module has no public/generated declarations: {mod.getId}"
+  if privateDecls.isEmpty then
+    throwError "Module has no canonical-private declarations: {mod.getId}"
+  let privatePrefix := "_private." ++ mod.getId.toString ++ "."
+  logInfo m!"AUDIT_MODULE_BEGIN module={mod.getId} declarations={declarations.size}"
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for declaration in declarations do
     if isCompilerPrivate declaration &&
-        !declaration.toString.startsWith "_private.SquareIce." then
+        !declaration.toString.startsWith privatePrefix then
       throwError "Noncanonical private declaration name: {declaration}"
     let some info := fullEnv.find? declaration
       | throwError "Declaration hidden from full environment: {declaration}"
@@ -65,7 +69,7 @@ elab "audit_smx463c85_m2_module " mod:ident : command => do
     logInfo m!"{declaration} axioms: {axioms.toList}"
   logInfo m!"AUDIT_MODULE_OK module={mod.getId} declarations={declarations.size} publicGenerated={visibleDecls.size} private={privateDecls.size}"
 
-audit_smx463c85_m2_module SquareIce.InfiniteVolume.NativeO3LocalMoments
+audit_smx4jxxv5_m1_module SquareIce.InfiniteVolume.NativeO3LocalMoments
 
 #check @SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_normalizedCoarse_sq_le
 #print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_normalizedCoarse_sq_le

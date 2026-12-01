@@ -262,7 +262,8 @@ theorem ae_cumulativePhase_adjacent_abs_le_one (D : StationaryModel)
   intro u v huv
   rw [cumulativePhaseValue_sub_eq_cumulativeFaceGradient D hfinite N σ huv ω hω]
   exact abs_cumulativeFaceGradient_le_one N
-    (by simpa only [sub_eq_add_neg] using adjacent_add (-phaseAnchor σ) huv)
+    (by simpa only [sub_eq_add_neg] using
+      SquareIce.ComponentTranslation.adjacent_add (-phaseAnchor σ) huv)
     (translate (phaseAnchor σ) ω) hω
 
 /-- The very same field satisfies the finite-cell conductance hypothesis at
@@ -295,6 +296,10 @@ theorem ae_nativeCellFace_adjacent_abs_le_one (D : StationaryModel)
   exact cellFaceData_adjacent_bound U θ 0
     ((cumulativeAugmentedFaceField D hfinite N).toFun a) (ha a.2) z w hz
 
+private lemma add_scaled_le_add_scaled {a b c : ℝ} (d : ℝ)
+    (hab : a ≤ b) (hc : 0 ≤ c) : d + c * a ≤ d + c * b :=
+  add_le_add (le_refl d) (mul_le_mul_of_nonneg_left hab hc)
+
 /-- The normalized rough quadratic response has a second moment of order
 s² under the fourth face-moment bound. The area cancels exactly. -/
 theorem integral_normalizedCoarse_sq_le {α : Type*} [MeasurableSpace α]
@@ -323,12 +328,12 @@ theorem integral_normalizedCoarse_sq_le {α : Type*} [MeasurableSpace α]
     have h5 : cellFaceMeanSq U g ^ 2 ≤ T g := by
       simpa only [T,show (1:ℕ)+1=2 by decide,show (2:ℕ)*2=4 by decide] using
         cellFaceMeanSq_pow_le_mean_even U g 1
-    exact h4.trans (add_le_add_left (mul_le_mul_of_nonneg_left h5 hc) _)
+    exact h4.trans (add_scaled_le_add_scaled (18*s^2) h5 hc)
   have hcard : (Fintype.card (Face U) : ℝ) = area U := by
     simp [Face,area,Fintype.card_prod]
   have hT : (∫ a, T (A.toFun a) ∂μ) ≤ C := by
     dsimp only [T]
-    rw [integral_const_mul,integral_finset_sum Finset.univ]
+    rw [integral_const_mul,integral_finsetSum Finset.univ]
     · calc
         _ ≤ (area U)⁻¹ * ∑ _z : Face U, C :=
           mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun z _ => hC z)
@@ -347,7 +352,8 @@ theorem integral_normalizedCoarse_sq_le {α : Type*} [MeasurableSpace α]
       rw [integral_add (integrable_const _) (A.integrable_comp fun g => c*T g),
         integral_const_mul,integral_const]
       simp
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left hT hc) _
+      rw [integral_const_mul]
+    _ ≤ _ := add_scaled_le_add_scaled (18*s^2) hT hc
 
 /-- Uniform normalized rough second moment on the original fixed-phase,
 fixed-offset cell field. The fourth face moments are those of the same
@@ -381,14 +387,15 @@ theorem exists_nativeFixedPhase_normalizedCoarse_sq_bound
     rw [integral_cumulativePhase_even_eq_original]
     exact hbound N _
   have h := integral_normalizedCoarse_sq_le D.π U A ν s hν hνs P hp hq hface
-  have hN2 := pow_le_pow_left₀ (by positivity : 0 ≤ (N+1:ℝ)) hN 2
+  have hN2 : (N+1:ℝ)^2 ≤ (L*s^2)^2 :=
+    (sq_le_sq₀ (by positivity) (mul_nonneg hL (sq_nonneg s))).mpr hN
   have hc : 0 ≤ 128*(s⁻¹)^2*C := by positivity
   calc
     _ ≤ 18*s^2+128*(s⁻¹)^2*(C*(N+1:ℝ)^2) := h
     _ ≤ 18*s^2+128*(s⁻¹)^2*(C*(L*s^2)^2) := by
-      exact add_le_add_left (mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hN2 hC.le) (by positivity)) _
-    _ = _ := by field_simp [hs0.ne'] <;> ring
+      exact add_scaled_le_add_scaled (18*s^2)
+        (mul_le_mul_of_nonneg_left hN2 hC.le) (by positivity)
+    _ = _ := by field_simp [hs0.ne']
 
 
 end
