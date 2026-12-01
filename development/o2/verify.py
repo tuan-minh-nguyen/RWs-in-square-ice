@@ -190,10 +190,63 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
                              "artifacts": {f.name: digest(f.read_bytes())
                                            for f in cache_files(cached_output)}}
             state_save()
+    # Preserve the complete gate, but do not discard independently checkable
+    # declarations merely because an unrelated development failed. Reuse
+    # exactly the same axiom-checking command, from the full gate source.
+    # The partial audit never converts a failing full run into a success.
+    gate = "SquareIce.Analysis.O2VerificationGate"
+    gate_source = sources[gate][1].read_text(encoding="utf-8")
+    commands = re.findall(r"^audit_o2_module_axioms\s+([A-Za-z0-9_.]+)\s*$",
+                          gate_source, flags=re.MULTILINE)
+    audited_modules = set(commands)
+    expected_modules = pending - {gate}
+    if audited_modules != expected_modules or len(commands) != len(audited_modules):
+        raise SystemExit(f"O2 gate coverage mismatch: "
+                         f"missing={sorted(expected_modules - audited_modules)}, "
+                         f"extra={sorted(audited_modules - expected_modules)}")
+    audited_draft = set()
+    partial_audit_ok = False
+    if gate in passed:
+        audited_draft = expected_modules
+        partial_audit_ok = True
+    elif expected_modules & passed:
+        ready = [m for m in commands if m in passed]
+        audit_body = re.sub(r"^import[^\n]*\n", "", gate_source,
+                            flags=re.MULTILINE)
+        audit_body = re.sub(r"^audit_o2_module_axioms[^\n]*\n?", "",
+                            audit_body, flags=re.MULTILINE)
+        partial_audit = draft_out / "O2PartialAudit.lean"
+        partial_audit.write_text(
+            "".join(f"import {m}\n" for m in ready) + "import Lean\n" +
+            audit_body + "\n" +
+            "".join(f"audit_o2_module_axioms {m}\n" for m in ready),
+            encoding="utf-8")
+        print("Audit every elaborated O2 module (partial; full gate still mandatory)",
+              flush=True)
+        res = subprocess.run(["lean", f"--root={draft_out}",
+                              "-DwarningAsError=true", str(partial_audit)],
+                             cwd=ROOT, env=env)
+        partial_audit_ok = res.returncode == 0
+        if partial_audit_ok:
+            audited_draft = set(ready)
+
+    # The independent multiplier client depends on only part of the batch.
+    # Run it whenever that part elaborates, even if later applications fail.
+    client_missing = [d for d in imports(audit) if d in sources and d not in passed]
+    client_ok = False
+    if not client_missing:
+        print("Check literal manuscript multiplier client", flush=True)
+        res = subprocess.run(["lean", f"--root={DRAFT}", "-DwarningAsError=true",
+                              str(audit)], cwd=ROOT, env=env)
+        client_ok = res.returncode == 0
+    else:
+        print(f"BLOCKED manuscript multiplier client: {', '.join(client_missing)}",
+              flush=True)
     print(json.dumps({"passed_draft": sorted(passed & pending),
+                      "audited_draft": sorted(audited_draft),
+                      "partial_axiom_audit_ok": partial_audit_ok,
+                      "manuscript_multiplier_client_ok": client_ok,
                       "failed": failed, "blocked": blocked}, indent=2), flush=True)
-    if failed or blocked:
+    if failed or blocked or not partial_audit_ok or not client_ok or gate not in passed:
         raise SystemExit(1)
-    subprocess.run(["lean", f"--root={DRAFT}", "-DwarningAsError=true", str(audit)],
-                   cwd=ROOT, env=env, check=True)
 print("O2 development sources and independent declaration audit passed.")
