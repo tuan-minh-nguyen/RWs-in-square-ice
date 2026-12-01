@@ -29,8 +29,9 @@ open SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurren
 
 noncomputable section
 
-/-- A measurable representative of the given phase-augmented `L⁸` field. -/
-private def potentialRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) : Ω → ℂ :=
+/-- The common measurable representative of the given phase-augmented `L⁸`
+field.  The scalar and current occupation components use this same choice. -/
+def potentialRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) : Ω → ℂ :=
   (Lp.aestronglyMeasurable w).aemeasurable.mk w
 
 private theorem ae_potentialRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) :
@@ -63,7 +64,7 @@ private theorem memLp_potentialCurrent (D : StationaryModel)
 
 /-- Both physical incident directions, with the same two-axis normalization
 as the path current budget. -/
-private def phaseCurrentBudget (D : StationaryModel) (w : Lp ℂ 8 (law D))
+def phaseCurrentBudget (D : StationaryModel) (w : Lp ℂ 8 (law D))
     (x : Ω) : ℝ :=
   ∑ i : Axis, (‖potentialCurrent D w i x‖ +
     ‖potentialCurrent D w i (augTranslate (-step i) x)‖)
@@ -86,7 +87,7 @@ private theorem memLp_phaseCurrentBudget (D : StationaryModel)
       (measurePreserving_augTranslate D (-step i))).norm
 
 /-- The literal four-translate Dirichlet representative at exponent eight. -/
-private def phaseDirichletRep (D : StationaryModel) (w : Lp ℂ 8 (law D))
+def phaseDirichletRep (D : StationaryModel) (w : Lp ℂ 8 (law D))
     (x : Ω) : ℝ :=
   4 * (potentialRep D w x).re -
     (potentialRep D w (augTranslate (step 0) x)).re -

@@ -302,27 +302,29 @@ theorem lintegral_iSup_qfbCurrentOccupation_pow_eight_le_of_integrable
       rw [← ofReal_integral_eq_lintegral_ofReal hI
         (ae_of_all _ fun a => by positivity), ← ENNReal.ofReal_mul (pow_nonneg hT 8)]
 
-/-- A measurable real representative of the actual phase-augmented corrector. -/
+/-- The real part of the common measurable representative used by the actual
+phase-augmented scalar and current components. -/
 def phaseScalarRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) : Ω → ℝ := fun x =>
-  (((Lp.aestronglyMeasurable w).aemeasurable.mk w) x).re
+  (O2ActualPhaseCurrent.potentialRep D w x).re
 
 private theorem ae_phaseScalarRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) :
     (fun x => (w x).re) =ᵐ[law D] phaseScalarRep D w := by
   have h : (w : Ω → ℂ) =ᵐ[law D] (Lp.aestronglyMeasurable w).aemeasurable.mk w :=
     (Lp.aestronglyMeasurable w).aemeasurable.ae_eq_mk
   filter_upwards [h] with x hx
-  simpa only [phaseScalarRep] using congrArg Complex.re hx
+  simpa only [phaseScalarRep, O2ActualPhaseCurrent.potentialRep] using
+    congrArg Complex.re hx
 
 private theorem measurable_phaseScalarRep (D : StationaryModel)
     (w : Lp ℂ 8 (law D)) : Measurable (phaseScalarRep D w) := by
-  unfold phaseScalarRep
+  unfold phaseScalarRep O2ActualPhaseCurrent.potentialRep
   exact Complex.measurable_re.comp (Lp.aestronglyMeasurable w).aemeasurable.measurable_mk
 
 private theorem memLp_phaseScalarRep (D : StationaryModel) (w : Lp ℂ 8 (law D)) :
     MemLp (phaseScalarRep D w) 8 (law D) := by
   have hcomplex : MemLp ((Lp.aestronglyMeasurable w).aemeasurable.mk w) 8 (law D) :=
     (memLp_congr_ae (Lp.aestronglyMeasurable w).aemeasurable.ae_eq_mk).mp (Lp.memLp w)
-  unfold phaseScalarRep
+  unfold phaseScalarRep O2ActualPhaseCurrent.potentialRep
   exact hcomplex.re
 
 /-- The literal massive scalar observable `T⁻¹ w` on the same phase offset

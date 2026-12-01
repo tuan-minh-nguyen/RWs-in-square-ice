@@ -1934,6 +1934,8 @@ import SquareIce.Analysis.O3TileFluxMoment
 import SquareIce.Analysis.O3CycleError
 import SquareIce.Analysis.O3CellMixingAverage
 import SquareIce.Analysis.O3CellMixingAverageSignatureClient
+import SquareIce.Analysis.O3ActualCellCentering
+import SquareIce.Analysis.O3ActualCellCenteringClient
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
@@ -1961,6 +1963,8 @@ import SquareIce.Analysis.O2QLowEight
 import SquareIce.Analysis.O2ActualPhaseCurrent
 import SquareIce.Analysis.O2ActualScalarOccupation
 import SquareIce.Analysis.O2ActualScalarOccupationClient
+import SquareIce.Analysis.O2ActualJointOccupation
+import SquareIce.Analysis.O2ActualJointOccupationClient
 import SquareIce.Components.O3LocalDependenceClient
 import SquareIce.Components.O3LocalDependenceFullClient
 import SquareIce.TorusLimit.CommonLawNativeRealization
