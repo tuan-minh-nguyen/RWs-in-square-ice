@@ -1096,6 +1096,8 @@ AUDITS = [
     "NativeO3LocalMomentsAudit.lean",
     "O3QuantitativeBandMomentsAudit.lean",
     "NativeO3MaximumMomentsAudit.lean",
+    "CellCanonicalResidualAudit.lean",
+    "NativeO3PotentialMomentsAudit.lean",
     "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
