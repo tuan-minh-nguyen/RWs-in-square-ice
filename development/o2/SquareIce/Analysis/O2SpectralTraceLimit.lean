@@ -215,6 +215,64 @@ theorem projection_trace_eq_spectralIntegral (D : StationaryModel)
   exact hspec.congr' (Eventually.of_forall fun n =>
     (physicalForcing_massiveTrace_real D V ν hν (hm n)).symm)
 
+
+/-- The two squared differences of a unit complex number sum to four.
+This identifies the trace without introducing an unnormalized frequency
+measure. -/
+theorem norm_sub_one_sq_add_norm_add_one_sq (z : ℂ) (hz : ‖z‖ = 1) :
+    ‖z - 1‖^2 + ‖z + 1‖^2 = 4 := by
+  have h : ((‖z - 1‖^2 + ‖z + 1‖^2 : ℝ) : ℂ) = 4 := by
+    rw [Complex.ofReal_add, ← Complex.conj_mul', ← Complex.conj_mul',
+      map_sub, map_add, map_one]
+    calc
+      _ = 2 * (conj z * z) + 2 := by ring
+      _ = _ := by rw [Complex.conj_mul', hz]; norm_num
+  exact_mod_cast h
+
+/-- Exact numerator of the manuscript transverse multiplier. -/
+theorem numerator_eq_four_lambda_sub (x : Torus) :
+    numerator x = 4 * lambda x -
+      2 * ‖character (-step 0) x - 1‖^2 *
+        ‖character (-step 1) x - 1‖^2 := by
+  have h0 := norm_sub_one_sq_add_norm_add_one_sq
+    (character (-step 0) x) (norm_character_value (-step 0) x)
+  have h1 := norm_sub_one_sq_add_norm_add_one_sq
+    (character (-step 1) x) (norm_character_value (-step 1) x)
+  have hp0 : ‖character (-step 0) x + 1‖^2 =
+      4 - ‖character (-step 0) x - 1‖^2 := by linarith
+  have hp1 : ‖character (-step 1) x + 1‖^2 =
+      4 - ‖character (-step 1) x - 1‖^2 := by linarith
+  unfold numerator lambda
+  rw [finiteSymbol_one_apply,finiteSymbol_two_apply,norm_mul,norm_mul,norm_neg,
+    mul_pow,mul_pow,hp0,hp1]
+  ring
+
+/-- With a and b equal to the squared half-angle sines, this is the
+formula 4 * (1 - 2*a*b/(a+b)) in the manuscript. -/
+theorem transverseSymbol_halfAngle_form (x : Torus) (hx : lambda x ≠ 0) :
+    transverseSymbol x = 4 * (1 -
+      2 * (‖character (-step 0) x - 1‖^2 / 4) *
+        (‖character (-step 1) x - 1‖^2 / 4) /
+        (‖character (-step 0) x - 1‖^2 / 4 +
+          ‖character (-step 1) x - 1‖^2 / 4)) := by
+  have hd : ‖character (-step 0) x - 1‖^2 / 4 +
+      ‖character (-step 1) x - 1‖^2 / 4 = lambda x / 4 := by
+    unfold lambda
+    ring
+  rw [transverseSymbol, numerator_eq_four_lambda_sub, hd]
+  field_simp [hx] <;> ring
+
+/-- The lower bound is asserted only away from the zero Dirichlet symbol.
+In particular it cannot be integrated over an atom at the origin. -/
+theorem four_sub_half_lambda_le_transverseSymbol (x : Torus)
+    (hx : lambda x ≠ 0) : 4 - lambda x / 2 ≤ transverseSymbol x := by
+  have hl : 0 < lambda x := lt_of_le_of_ne (lambda_nonneg x) (Ne.symm hx)
+  rw [transverseSymbol, numerator_eq_four_lambda_sub]
+  apply (le_div_iff₀ hl).2
+  unfold lambda
+  nlinarith only [sq_nonneg
+    (‖character (-step 0) x - 1‖^2 - ‖character (-step 1) x - 1‖^2)]
+
 end
 
 end SquareIce.Analysis.O2SpectralTraceLimit
