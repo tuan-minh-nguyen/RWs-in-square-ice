@@ -1132,6 +1132,8 @@ AUDITS = [
     "O3LocalizedExpectationAudit.lean",
     "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
+    "CumulativeChangingCellProtectedComparisonAudit.lean",
+    "CommonLawCoherentGeometryAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
     "DevelopmentO1O3Audit.lean",

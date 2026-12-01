@@ -1947,4 +1947,7 @@ import SquareIce.Analysis.O3LocalizedExpectation
 import SquareIce.Analysis.O3LocalizedExpectationClient
 import SquareIce.Components.CoherentBandAndShear
 import SquareIce.Components.O3ProtectedCutoffComparison
+import SquareIce.Components.CumulativeChangingCellProtectedComparison
+import SquareIce.TorusLimit.CommonLawCoherentGeometry
+import SquareIce.TorusLimit.CommonLawCoherentGeometryClient
 import SquareIce.Analysis.O3ScaleSelection
