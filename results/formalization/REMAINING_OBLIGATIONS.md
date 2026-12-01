@@ -999,6 +999,42 @@ weighted extension, the first-line mean/rate identities of qmom,
 the integrated current bound, the full arbitrary-radius celmax and
 the changing-cell comparisons remain open.
 
+
+**Integrated currents and weighted edge extension (submitted, not yet
+certified).** `NativeO3PotentialMoments.lean` now defines the sum of the
+two squared current norms with the canonical centred residual and the
+literal inverse-s normalization on the second. Its pointwise majorant
+is a universal constant times r²*s^14 times one plus the fourth powers
+of (1+H²)/s^6 and (1+V²)/(r²*s^6), plus the squared normalized energy
+(E/s²)^2. Here V² is the maximum of the sum of the squared potentials.
+The submitted integrated theorem uses the prior common-law eighth
+height and potential moments and second energy moment, with no
+independence assumption. The scalar majorant was independently checked
+on 1,296 rational parameter combinations; this is not Lean certification.
+
+`NativeO3EdgeExtension.lean` reuses the existing positive horizontal
+and vertical gluing, the fair-phase incidence formulas and fixed-offset
+integral identity. It applies to arbitrary functions of the finite cell
+face data. The two directional second moments sum to at most the
+original normalized edge energy, with no extra factor on shared
+edges. Translation covariance uses the original augmented joint
+translation. The application to both canonical currents submits the
+stationary squared norm estimate C*r²*s^14 at every lattice point.
+
+The earlier weak current identities in `CellLocalCurrent.lean` were
+also revised: the edge-average multiplier is explicitly moved across
+the real inner product in the two product tests; the residual identity
+is combined algebraically rather than using a rewrite of a noncontiguous
+subexpression. This corrects concrete source-proof defects found by
+inspection. The revised proofs and all 13 new public declarations are
+still awaiting Lean elaboration and axiom certification.
+
+The remaining qlocal tasks are the weighted *vertex* incidence and
+moment transfer, the full-lattice adjoint identity (including corners),
+the qrate mean inputs, and the fixed-phase/offset local-arrow
+dependence. The arbitrary-radius celmax and the changing-cell
+comparisons remain open.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
