@@ -1128,6 +1128,7 @@ AUDITS = [
     "O3ActualCellSecondMomentTranslationAudit.lean",
     "O3ActualCellSecondMomentBaseAudit.lean",
     "O3ActualCellCanonicalMeanAudit.lean",
+    "O3ActualCellCovariancePairAudit.lean",
     "O3ArbitraryRateReturnAudit.lean",
     "O3PrimalGapAudit.lean",
     "O3NormalizedFluxExpectationAudit.lean",
