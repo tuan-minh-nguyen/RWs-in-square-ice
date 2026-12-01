@@ -1919,5 +1919,12 @@ import SquareIce.Analysis.O3TileFluxMoment
 import SquareIce.Analysis.O3CycleError
 import SquareIce.Analysis.O3CellMixingAverage
 import SquareIce.Analysis.O3ArbitraryRateReturn
+import SquareIce.Analysis.O3PrimalGap
+import SquareIce.Analysis.O3NormalizedFluxExpectation
+import SquareIce.Analysis.O3SingleScaleContraction
+import SquareIce.Analysis.O3PolynomialCutoff
+import SquareIce.Analysis.O3CutoffEnergyComparison
+import SquareIce.Analysis.O3SingleScaleLocalized
+import SquareIce.Analysis.O3LocalizedExpectation
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
