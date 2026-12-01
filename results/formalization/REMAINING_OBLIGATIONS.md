@@ -965,6 +965,40 @@ comparisons still require assembly.
 All 13 new public declarations in this batch are individually registered
 for signature and axiom checks, with no confirmed new Lean build.
 
+
+**Canonical potential and base-density batch (submitted, not certified).**
+`CellCanonicalResidual.lean` chooses the centred residual once from the
+actual qjoin theorem, proves uniqueness on squares using the mean-zero
+Poincare inequality and positivity of every vertex weight, and transports
+both pointwise density equations and the squared Moser estimate to that
+same representative. It defines the two manuscript base densities,
+including the inverse normalization on the second, and proves their
+combined normalized squared vertex norm is at most
+1024*(s²+H²)*localCellEnergy. The comparison uses the literal constant
+datum and actual flux, without an additional boundary assumption.
+
+`NativeO3PotentialMoments.lean` uses the finite local face map on the
+common environment/phase/offset law, so every observable of the chosen
+residual is measurable and integrable at each fixed cutoff and cell.
+The pointwise sum of the squared potential values is bounded by a
+universal constant times r²*(localCellEnergy+s²+H²). Using the
+previously submitted fourth energy moment and eighth height maximum,
+the module submits the eighth maximum bound C*r^8*s^24 for both
+potentials, on squares with at most 4^N faces and N+1 <= L*s².
+The base-density squared norm bound C*s^8 is integrated on the same
+law by scaled Young's inequality, without independence. The canonical
+physical current norm estimate is instantiated with the actual
+minimizer and the same residual. A separate scalar product inequality
+reduces the normalized three-factor current estimate to fourth,
+fourth, and second moments. The final integrated current estimate
+C*r²*s^14 has not yet been assembled in Lean.
+
+All 18 public declarations in these two modules have registered
+signature and axiom audits. None is yet certified. The full stationary
+weighted extension, the first-line mean/rate identities of qmom,
+the integrated current bound, the full arbitrary-radius celmax and
+the changing-cell comparisons remain open.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
