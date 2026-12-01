@@ -2599,6 +2599,259 @@ theorem exists_backward_path_eighth_moment_le
       congr 1
       ring
 
+
+/-- Truncation preserves measurability and decreases every incident
+absolute current. -/
+def clipCurrent {U : Rect} (m : ℕ)
+    (V : Axis → (Environment × GridOffset U) → ℝ) :
+    Axis → (Environment × GridOffset U) → ℝ :=
+  fun i a => max (-(m:ℝ)) (min (m:ℝ) (V i a))
+
+theorem measurable_clipCurrent {U : Rect} (m : ℕ)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (i : Axis) :
+    Measurable (clipCurrent m V i) :=
+  measurable_const.max (measurable_const.min (hV i))
+
+theorem norm_clipCurrent_le {U : Rect} (m : ℕ)
+    (V : Axis → (Environment × GridOffset U) → ℝ) (i : Axis)
+    (a : Environment × GridOffset U) :
+    ‖clipCurrent m V i a‖ ≤ (m:ℝ) := by
+  rw [Real.norm_eq_abs]
+  apply abs_le.mpr
+  unfold clipCurrent
+  exact ⟨le_max_left _ _, max_le (by positivity) (min_le_left _ _)⟩
+
+theorem norm_clipCurrent_le_original {U : Rect} (m : ℕ)
+    (V : Axis → (Environment × GridOffset U) → ℝ) (i : Axis)
+    (a : Environment × GridOffset U) :
+    ‖clipCurrent m V i a‖ ≤ ‖V i a‖ := by
+  simp only [Real.norm_eq_abs]
+  apply abs_le.mpr
+  unfold clipCurrent
+  constructor
+  · apply le_max_of_le_right
+    exact le_min (by linarith [abs_nonneg (V i a),Nat.cast_nonneg m])
+      (neg_abs_le _)
+  · exact max_le (by linarith [abs_nonneg (V i a),Nat.cast_nonneg m])
+      ((min_le_right _ _).trans (le_abs_self _))
+
+theorem currentBudget_clip_le {U : Rect} (m : ℕ)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) :
+    currentBudget (clipCurrent m V) a ≤ currentBudget V a := by
+  unfold currentBudget qfbCurrentTranslate
+  apply Finset.sum_le_sum
+  intro i hi
+  exact add_le_add (norm_clipCurrent_le_original m V i a)
+    (norm_clipCurrent_le_original m V i (jointTranslate U (-step i) a))
+
+theorem eventually_clipCurrent_eq {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (i : Axis)
+    (a : Environment × GridOffset U) :
+    ∀ᶠ m : ℕ in atTop, clipCurrent m V i a = V i a := by
+  obtain ⟨n,hn⟩ := exists_nat_gt |V i a|
+  filter_upwards [eventually_ge_atTop n] with m hm
+  have h : |V i a| ≤ (m:ℝ) := hn.le.trans (by exact_mod_cast hm)
+  unfold clipCurrent
+  rw [min_eq_right (abs_le.mp h).2,max_eq_right (abs_le.mp h).1]
+
+/-- A compensated current depends only on the current at a state and
+its two negative translates. -/
+theorem current_compensators_congr {U : Rect}
+    (V W : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U)
+    (h₁ : ∀ i, W i a = V i a)
+    (h₂ : ∀ i, W i (jointTranslate U (-step i) a) =
+      V i (jointTranslate U (-step i) a)) :
+    qfbForwardCompensator U W a = qfbForwardCompensator U V a ∧
+    qfbBackwardCompensator U W a = qfbBackwardCompensator U V a ∧
+    ∀ c, qfbSignedJump W a c = qfbSignedJump V a c := by
+  refine ⟨?_,?_,?_⟩
+  · unfold qfbForwardCompensator qfbCurrentTranslate
+    simp_rw [h₁,h₂]
+  · unfold qfbBackwardCompensator qfbCurrentTranslate
+    simp_rw [h₁,h₂]
+  · rintro ⟨i,b⟩
+    cases b <;> simp [qfbSignedJump,qfbCurrentTranslate,h₁,h₂]
+
+/-- The finite measurable endpoint observable is eventually unchanged
+under clipping, on each individual path. No uniform bound on the number
+of arrivals or on the current is needed. -/
+theorem eventually_clip_pathEndpointMoment_eq {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ) (b : Bool)
+    (start : Lattice) (T : ℝ) (q : (Environment × GridOffset U) × QuenchedSpace) :
+    let Φ := fun W => if b then qfbForwardCompensator U W else qfbBackwardCompensator U W
+    ∀ᶠ m : ℕ in atTop,
+      pathEndpointMoment (clipCurrent m V) s (Φ (clipCurrent m V)) start T q =
+      pathEndpointMoment V s (Φ V) start T q := by
+  dsimp only
+  let Φ := fun W : Axis → (Environment × GridOffset U) → ℝ =>
+    if b then qfbForwardCompensator U W else qfbBackwardCompensator U W
+  let N := (realizedJumpClock q.2.1).count T
+  let Z := fun j : Fin (N+1) => tiledSkeletonState U q.1 start q.2.2 j.val
+  have hlocal : ∀ᶠ m : ℕ in atTop, ∀ j : Fin (N+1), ∀ i : Axis,
+      clipCurrent m V i (Z j) = V i (Z j) ∧
+      clipCurrent m V i (jointTranslate U (-step i) (Z j)) =
+        V i (jointTranslate U (-step i) (Z j)) := by
+    apply eventually_all.2
+    intro j
+    apply eventually_all.2
+    intro i
+    exact (eventually_clipCurrent_eq V i (Z j)).and
+      (eventually_clipCurrent_eq V i (jointTranslate U (-step i) (Z j)))
+  filter_upwards [hlocal] with m hm
+  have hcomp (j : Fin (N+1)) :=
+    current_compensators_congr V (clipCurrent m V) (Z j)
+      (fun i => (hm j i).1) (fun i => (hm j i).2)
+  have hΦ (j : Fin (N+1)) : Φ (clipCurrent m V) (Z j) = Φ V (Z j) := by
+    cases b
+    · exact (hcomp j).2.1
+    · exact (hcomp j).1
+  change pathEndpointMoment (clipCurrent m V) s (Φ (clipCurrent m V)) start T q =
+    pathEndpointMoment V s (Φ V) start T q
+  rw [pathEndpointMoment_eq_of_count _ _ _ _ _ _ N rfl,
+    pathEndpointMoment_eq_of_count _ _ _ _ _ _ N rfl]
+  cases hN : N with
+  | zero =>
+    have h := hΦ ⟨0,by omega⟩
+    change Φ (clipCurrent m V) (jointTranslate U start q.1) =
+      Φ V (jointTranslate U start q.1) at h
+    simp only [endpointAtCount,h]
+  | succ k =>
+    unfold endpointAtCount qfbFiniteClockPathChoiceData qfbFinitePathChoiceMark
+    congr 1
+    · funext j
+      unfold finitePathJumps
+      congr 1
+      have h := (hcomp ⟨j.val,by omega⟩).2.2 (q.2.2 j.val)
+      exact h
+    · funext j
+      unfold finitePathDrifts
+      congr 1
+      exact hΦ ⟨j.val,by omega⟩
+
+/-- Fatou's lemma for a measurable sequence which is eventually equal to
+the target on every individual sample path. -/
+theorem lintegral_le_of_eventually_pathwise_eq {α : Type*} [MeasurableSpace α]
+    (μ : Measure α) (F : ℕ → α → ℝ≥0∞) (G : α → ℝ≥0∞)
+    (hF : ∀ n, Measurable (F n))
+    (he : ∀ x, ∀ᶠ n in atTop, F n x = G x)
+    (C : ℝ≥0∞) (hC : ∀ n, (∫⁻ x, F n x ∂μ) ≤ C) :
+    (∫⁻ x, G x ∂μ) ≤ C := by
+  have h (x : α) : Filter.liminf (fun n => F n x) atTop = G x := by
+    rw [Filter.liminf_congr (he x),Filter.liminf_const]
+  calc
+    _ = ∫⁻ x, Filter.liminf (fun n => F n x) atTop ∂μ :=
+      lintegral_congr (fun x => (h x).symm)
+    _ ≤ Filter.liminf (fun n => ∫⁻ x, F n x ∂μ) atTop :=
+      lintegral_liminf_le hF
+    _ ≤ C := by
+      have h' := Filter.liminf_le_liminf
+        (Filter.Eventually.of_forall hC)
+      simpa only [Filter.liminf_const] using h'
+
+/-- Both compensated endpoint estimates extend to arbitrary measurable
+currents with integrable stationary incident eighth power. The bound
+does not retain a deterministic cap on the current. -/
+theorem exists_pathEndpoint_eighth_moment_le_integrable
+    (D : StationaryModel) (U : Rect)
+    (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i))
+      (hI : Integrable (fun a => currentBudget V a^8) (jointLaw D U))
+      (start : Lattice) (T : ℝ), 1 ≤ T → ∀ b : Bool,
+      let s := if b then (1:ℝ) else -1
+      let Φ := if b then qfbForwardCompensator U V else qfbBackwardCompensator U V
+      (∫⁻ q, pathEndpointMoment V s Φ start T q
+        ∂tiledAugmentedQuenchedLaw D U start) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C₁,hC₁,hf⟩ := exists_integral_forwardMaxMajorant_le D U
+  obtain ⟨C₂,hC₂,hb⟩ := exists_adjoint_endpoint_eighth_moment_le D U hrev
+  let C := 400000*C₁+781250*C₂
+  refine ⟨C,by dsimp [C]; positivity,?_⟩
+  intro V hV hI start T hT b
+  dsimp only
+  let s := if b then (1:ℝ) else -1
+  let Φ := fun W : Axis → (Environment × GridOffset U) → ℝ =>
+    if b then qfbForwardCompensator U W else qfbBackwardCompensator U W
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let F := fun m => pathEndpointMoment (clipCurrent m V) s (Φ (clipCurrent m V)) start T
+  have hmeas (m : ℕ) : Measurable (F m) := by
+    apply measurable_pathEndpointMoment _ (measurable_clipCurrent m V hV)
+    cases b
+    · exact measurable_qfbBackwardCompensator _ (measurable_clipCurrent m V hV)
+    · exact measurable_qfbForwardCompensator _ (measurable_clipCurrent m V hV)
+  have hlocal (m : ℕ) : (∫ a, currentBudget (clipCurrent m V) a^8 ∂jointLaw D U) ≤
+      ∫ a, currentBudget V a^8 ∂jointLaw D U := by
+    have hp (a : Environment × GridOffset U) :
+        currentBudget (clipCurrent m V) a^8 ≤ currentBudget V a^8 :=
+      pow_le_pow_left₀ (currentBudget_nonneg _ _) (currentBudget_clip_le m V a) 8
+    have hi : Integrable (fun a => currentBudget (clipCurrent m V) a^8) (jointLaw D U) :=
+      hI.mono' (((measurable_currentBudget _ (measurable_clipCurrent m V hV)).pow_const 8)
+        .aestronglyMeasurable) (ae_of_all _ fun a => by
+          rw [Real.norm_of_nonneg (by positivity)]
+          exact hp a)
+    exact integral_mono hi hI hp
+  have hnon (m : ℕ) : 0 ≤ ∫ a, currentBudget (clipCurrent m V) a^8 ∂jointLaw D U :=
+    integral_nonneg fun _ => by positivity
+  apply lintegral_le_of_eventually_pathwise_eq μ F
+    (pathEndpointMoment V s (Φ V) start T) hmeas
+    (eventually_clip_pathEndpointMoment_eq V s b start T)
+  intro m
+  let W := clipCurrent m V
+  have hW := measurable_clipCurrent m V hV
+  have hWB := norm_clipCurrent_le m V
+  cases b
+  · change (∫⁻ q, pathEndpointMoment W (-1) (qfbBackwardCompensator U W) start T q ∂μ) ≤ _
+    calc
+      _ ≤ 781250*(∫⁻ a, ∫⁻ z, pathEndpointMoment W 1 (qfbBackwardCompensator U W) 0 T (a,z)
+          ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U) :=
+        lintegral_backwardEndpoint_le_adjoint D U W hW start T
+      _ ≤ 781250*ENNReal.ofReal (C₂*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U)) :=
+        mul_le_mul_left' (hb W hW m hWB T hT) _
+      _ ≤ _ := by
+        rw [← ENNReal.ofReal_ofNat,← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 781250)]
+        apply ENNReal.ofReal_le_ofReal
+        calc
+          _ = (781250*C₂)*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U) := by ring
+          _ ≤ C*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U) := by
+            apply mul_le_mul_of_nonneg_right _ (hnon m)
+            apply mul_le_mul_of_nonneg_right _ (by positivity)
+            dsimp [C]
+            linarith
+          _ ≤ _ := mul_le_mul_of_nonneg_left (hlocal m) (by dsimp [C]; positivity)
+  · change (∫⁻ q, pathEndpointMoment W 1 (qfbForwardCompensator U W) start T q ∂μ) ≤ _
+    obtain ⟨n,hn,hi⟩ := hf W hW m hWB start T hT
+    let H := forwardMaxMajorant W start T n
+    have hH := measurable_forwardMaxMajorant W hW start T n
+    calc
+      _ ≤ ∫⁻ q, 400000*H q ∂μ := by
+        apply lintegral_mono_ae
+        filter_upwards [ae_goodRateTwoGaps_tiledAugmentedQuenchedLaw D U start] with q hg
+        apply (pathEndpointMoment_le_signedPathSup W 1 (qfbForwardCompensator U W)
+          q.1 start q.2 hg (by linarith)).trans
+        apply mul_le_mul_left'
+        apply iSup_le
+        intro t
+        simpa only [signedResidual,qfbForwardResidual,one_mul] using
+          forwardResidual_eight_le_forwardMaxMajorant W start q hg n t.2.1 t.2.2 hn
+      _ = 400000*(∫⁻ q, H q ∂μ) := lintegral_const_mul _ hH
+      _ ≤ 400000*ENNReal.ofReal (C₁*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U)) :=
+        mul_le_mul_left' hi _
+      _ ≤ _ := by
+        rw [← ENNReal.ofReal_ofNat,← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 400000)]
+        apply ENNReal.ofReal_le_ofReal
+        calc
+          _ = (400000*C₁)*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U) := by ring
+          _ ≤ C*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U) := by
+            apply mul_le_mul_of_nonneg_right _ (hnon m)
+            apply mul_le_mul_of_nonneg_right _ (by positivity)
+            dsimp [C]
+            linarith
+          _ ≤ _ := mul_le_mul_of_nonneg_left (hlocal m) (by dsimp [C]; positivity)
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
