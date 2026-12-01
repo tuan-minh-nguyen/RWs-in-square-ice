@@ -1,6 +1,8 @@
 import SquareIce.Components.CoherentE3Consumer
 import SquareIce.Components.O3QuantitativeBandMoments
 import SquareIce.Components.CumulativeChangingCellAddedSignResampling
+import SquareIce.Components.CumulativeChangingCellQuadraticShearMoment
+import SquareIce.Components.O3ProtectedCutoffComparison
 
 /-! Development batch: repair the O1/O3 sign-law dependency.
 The legacy E3 quantifier is not assumed. Every conditional coefficient
@@ -27,6 +29,9 @@ open SquareIce.ComponentBandBridge.CompatibleO1.E3Integrity
 open SquareIce.ComponentBandBridge.O3QuantitativeBandMoments
 open SquareIce.ComponentBandBridge.CumulativeChangingCellAddedSignResampling
 open SquareIce.ComponentBandBridge.CumulativeChangingCellGauge
+open SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment
+open SquareIce.ComponentBandBridge.O3ProtectedCutoffComparison
+open SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail
 open SquareIce.ComponentBandBridge.CumulativeFixedPhaseCeliso
 open SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection
 open SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison
@@ -531,6 +536,394 @@ theorem integral_protective_originalMixed_mul_cumulativeInterval_eq_zero_coheren
 
 
 
+/-- Finiteness of the component is fixed by the selected field. -/
+theorem finiteComponentAt_iff_of_selectedField_eq
+    {ω η : Environment} (hgeom : selectedField ω = selectedField η)
+    (v : Lattice) : FiniteComponentAt v ω ↔ FiniteComponentAt v η := by
+  unfold FiniteComponentAt
+  rw [complementComponent_eq_of_selectedField_eq hgeom v]
+
+/-- The native zero-extended primitive is fixed by the selected field. -/
+theorem componentPotentialOrZero_eq_of_selectedField_eq
+    {ω η : Environment} (hgeom : selectedField ω = selectedField η)
+    (v x : Lattice) :
+    componentPotentialOrZero (normalizedHeight ω) v x =
+      componentPotentialOrZero (normalizedHeight η) v x := by
+  by_cases hf : FiniteComponentAt v ω
+  · have hg := (finiteComponentAt_iff_of_selectedField_eq hgeom v).mp hf
+    rw [componentPotentialOrZero_of_finite hf, componentPotentialOrZero_of_finite hg]
+    exact componentPotential_eq_of_selectedField_eq hgeom v hf hg x
+  · have hg := (finiteComponentAt_iff_of_selectedField_eq hgeom v).not.mp hf
+    rw [componentPotentialOrZero_of_infinite hf, componentPotentialOrZero_of_infinite hg]
+
+/-- Activity of every seed is fixed by the selected field. -/
+theorem isActiveAt_iff_of_selectedField_eq
+    {D : StationaryModel} {ι : Type*} (B : AEActualBandData D ι)
+    {ω η : Environment} (hgeom : selectedField ω = selectedField η)
+    (i : ι) (x : Lattice) :
+    B.IsActiveAt i x ω ↔ B.IsActiveAt i x η := by
+  constructor
+  · rintro ⟨hf, hp, hl, hu⟩
+    have hg := (finiteComponentAt_iff_of_selectedField_eq hgeom (B.seed i)).mp hf
+    refine ⟨hg, ?_, ?_, ?_⟩
+    · rw [← componentPotential_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hp
+    · rw [← dualRadius_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hl
+    · rw [← dualRadius_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hu
+  · rintro ⟨hg, hp, hl, hu⟩
+    have hf := (finiteComponentAt_iff_of_selectedField_eq hgeom (B.seed i)).mpr hg
+    refine ⟨hf, ?_, ?_, ?_⟩
+    · rw [componentPotential_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hp
+    · rw [dualRadius_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hl
+    · rw [dualRadius_eq_of_selectedField_eq hgeom (B.seed i) hf hg]
+      exact hu
+
+/-- The actual two-endpoint protective event is fixed by the selected field. -/
+theorem shellConstantBetween_iff_of_selectedField_eq
+    {D : StationaryModel} {ι : Type*} {ω η : Environment}
+    (hgeom : selectedField ω = selectedField η)
+    (B : AEActualBandData D ι) (x y : Lattice) :
+    ShellConstantBetween B x y ω ↔ ShellConstantBetween B x y η := by
+  unfold ShellConstantBetween
+  constructor
+  · intro h i hi
+    rw [← componentPotentialOrZero_eq_of_selectedField_eq hgeom (B.seed i) x,
+      ← componentPotentialOrZero_eq_of_selectedField_eq hgeom (B.seed i) y]
+    apply h i
+    exact hi.imp ((isActiveAt_iff_of_selectedField_eq B hgeom i x).mpr)
+      ((isActiveAt_iff_of_selectedField_eq B hgeom i y).mpr)
+  · intro h i hi
+    rw [componentPotentialOrZero_eq_of_selectedField_eq hgeom (B.seed i) x,
+      componentPotentialOrZero_eq_of_selectedField_eq hgeom (B.seed i) y]
+    apply h i
+    exact hi.imp ((isActiveAt_iff_of_selectedField_eq B hgeom i x).mp)
+      ((isActiveAt_iff_of_selectedField_eq B hgeom i y).mp)
+
+theorem integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound_coherent
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    {M N : ℕ} (hMN : M ≤ N) (x : Lattice)
+    (Cs : ℝ) (hCs : 0 ≤ Cs)
+    (hsource : ∀ (y : Lattice) (j : ℕ),
+      (∫ ω, sourceDyadicEnergy (normalizedHeight ω) y j ∂D.π) ≤ Cs) :
+    let f := fun ω => (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+      AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n) x ω) ^ 2
+    Integrable f D.π ∧ 0 ≤ (∫ ω, f ω ∂D.π) ∧
+      (∫ ω, f ω ∂D.π) ≤
+        (ComponentSigns.oddDF 1 : ℝ) * Cs * (BandMoments.bandJ ((2 : ℝ) ^ M) ((2 : ℝ) ^ N)) := by
+  classical
+  dsimp only
+  let R : ℝ := (2 : ℝ) ^ M
+  let L : ℝ := (2 : ℝ) ^ N
+  let sI := intervalCylinder D hfinite R L x
+  let sN := cumulativeTailCylinder D hfinite N x
+  have hR : 1 ≤ R := by
+    dsimp only [R]
+    exact one_le_pow₀ (by norm_num)
+  have hsub : sI ⊆ sN := by
+    exact intervalCylinder_subset_cumulativeTailCylinder_of_upper
+      D hfinite hR N x
+  have hfield (ω : Environment) :
+      normalizedBandBetween R L sI x ω =
+        ∑ n ∈ Finset.Ico (M + 1) (N + 1),
+          AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n) x ω := by
+    calc
+      normalizedBandBetween R L sI x ω = normalizedBandBetween R L sN x ω := by
+        exact normalizedBandBetween_eq_of_subset D hfinite hR x hsub ω
+      _ = _ := by
+        exact normalizedBandBetween_pow_pow_eq_cumulativeInterval_of_cover
+          D hfinite hMN sN x ω (fun n hn =>
+            dyadicCandidates_subset_cumulativeTailCylinder D hfinite
+              (Nat.le_of_lt_succ (Finset.mem_range.mp hn)) x)
+  have hint : Integrable (fun ω => normalizedBandBetween R L sI x ω ^ 2) D.π := by
+    simpa only [mul_one] using
+      (integrable_normalizedBandBetween_pow_two_mul D R L sI x 1)
+  refine ⟨hint.congr (ae_of_all _ (fun ω => congrArg (· ^ 2) (hfield ω))), ?_, ?_⟩
+  · exact integral_nonneg (fun ω => sq_nonneg _)
+  · have hm := integral_normalizedBandBetween_le_of_source_bound_coherent
+      D E hcross S hfinite (R := R) (L := L) hR (p := 1) (by omega) x Cs hCs
+        (fun y j => by simpa only [pow_one] using hsource y j)
+    simp only [mul_one, pow_one] at hm
+    have heq : (∫ ω, normalizedBandBetween R L sI x ω ^ 2 ∂D.π) =
+        ∫ ω, (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+          AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n) x ω) ^ 2 ∂D.π := by
+      apply integral_congr_ae
+      exact ae_of_all _ (fun ω => congrArg (· ^ 2) (hfield ω))
+    rw [← heq]
+    exact hm.2
+
+/-- Phase translation preserves the exact interval second moment.  The
+same source-energy bound therefore applies to `cumulativeIntervalPhaseValue`
+at every checkerboard phase, without changing its normalization. -/
+theorem integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound_coherent
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    {M N : ℕ} (hMN : M ≤ N) (σ : Phase) (x : Lattice)
+    (Cs : ℝ) (hCs : 0 ≤ Cs)
+    (hsource : ∀ (y : Lattice) (j : ℕ),
+      (∫ ω, sourceDyadicEnergy (normalizedHeight ω) y j ∂D.π) ≤ Cs) :
+    let f := fun ω => cumulativeIntervalPhaseValue D hfinite M N σ x ω ^ 2
+    Integrable f D.π ∧ 0 ≤ (∫ ω, f ω ∂D.π) ∧
+      (∫ ω, f ω ∂D.π) ≤
+        (ComponentSigns.oddDF 1 : ℝ) * Cs * (BandMoments.bandJ ((2 : ℝ) ^ M) ((2 : ℝ) ^ N)) := by
+  classical
+  dsimp only
+  let z := phaseAnchor σ
+  let f₀ := fun ω => (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+    AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n) (x - z) ω) ^ 2
+  have horig := integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound_coherent
+    D E hcross S hfinite hMN (x - z) Cs hCs hsource
+  have hpoint (ω : Environment) :
+      cumulativeIntervalPhaseValue D hfinite M N σ x ω =
+        ∑ n ∈ Finset.Ico (M + 1) (N + 1),
+          AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n)
+            (x - z) (SquareIce.translate z ω) := by
+    rfl
+  have hcomp := (D.stationary z).integrable_comp_of_integrable horig.1
+  have hint : Integrable (fun ω => cumulativeIntervalPhaseValue D hfinite M N σ x ω ^ 2) D.π := by
+    apply hcomp.congr
+    filter_upwards [] with ω
+    exact congrArg (· ^ 2) (hpoint ω).symm
+  have htrans := MeasurePreserving.integral_comp'
+    (f := translateEquiv z) (D.stationary z) f₀
+  have heq : (∫ ω, cumulativeIntervalPhaseValue D hfinite M N σ x ω ^ 2 ∂D.π) =
+      ∫ ω, f₀ ω ∂D.π := by
+    calc
+      _ = ∫ ω, f₀ (SquareIce.translate z ω) ∂D.π := by
+        apply integral_congr_ae
+        filter_upwards [] with ω
+        exact congrArg (· ^ 2) (hpoint ω)
+      _ = _ := htrans
+  refine ⟨hint, ?_, ?_⟩
+  · rw [heq]
+    exact horig.2.1
+  · rw [heq]
+    exact horig.2.2
+
+theorem integral_cumulativeInterval_potentialShearDatum_linearCorrection_eq_zero_coherent
+    {D : StationaryModel} (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    {M N : ℕ} (hMN : M ≤ N) (σ : Phase) (U : Rect) (θ : GridOffset U)
+    (x : Lattice) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
+    ∫ ω, {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}.indicator
+      (fun ω => -2 * cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω *
+        inner ℝ (potentialShearDatum P)
+          (observableCoarse (cumulativeNormalizedPhaseObservable D hfinite M σ)
+            U ν hν θ x ω P)) ω ∂D.π = 0 := by
+  classical
+  let z := phaseAnchor σ
+  let θ' := θ - offsetCast U z
+  let x' := x - z
+  let A : Set Environment := {η | CumulativeCellConstantBetween D hfinite M N σ U θ x
+    (SquareIce.translate (-z) η)}
+  let g : Environment → ℝ := A.indicator (fun η =>
+    -2 * inner ℝ (potentialShearDatum P) (CelisoDuality.cellCoarse U
+      (cellFaceData U θ' x' (fun y => cumulativeOriginalNormalizedValue D hfinite M y η))
+      ν hν P) *
+    (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+      AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n)
+        (cellAnchor U θ' x') η))
+  have hA : MeasurableSet A := by
+    exact (measurableSet_cumulativeCellConstantBetween D hfinite M N σ U θ x).preimage
+      (InfiniteVolume.measurable_translate (-z))
+  have hAgeom : ∀ {ω η : Environment}, selectedField ω = selectedField η →
+      (ω ∈ A ↔ η ∈ A) := by
+    intro ω η hgeom
+    change CumulativeCellConstantBetween D hfinite M N σ U θ x
+        (SquareIce.translate (-z) ω) ↔
+      CumulativeCellConstantBetween D hfinite M N σ U θ x
+        (SquareIce.translate (-z) η)
+    unfold CumulativeCellConstantBetween PhaseShellConstantBetween
+    simp only [show phaseAnchor σ = z from rfl, translate_translate,
+      add_neg_cancel, neg_add_cancel, translate_zero]
+    constructor
+    · intro h n hn f
+      exact (shellConstantBetween_iff_of_selectedField_eq hgeom
+        (AEActualBandData.dyadicBand D hfinite n) _ _).mp (h n hn f)
+    · intro h n hn f
+      exact (shellConstantBetween_iff_of_selectedField_eq hgeom
+        (AEActualBandData.dyadicBand D hfinite n) _ _).mpr (h n hn f)
+  have hzero : (∫ η, g η ∂D.π) = 0 := by
+    exact integral_protective_originalMixed_mul_cumulativeInterval_eq_zero_coherent
+      S hfinite hMN U θ' x' ν hν (potentialShearDatum P) P A hA hAgeom
+  have htrans : (∫ ω, g (SquareIce.translate z ω) ∂D.π) = ∫ η, g η ∂D.π := by
+    exact MeasurePreserving.integral_comp' (f := translateEquiv z) (D.stationary z) g
+  rw [hzero] at htrans
+  have hpoint (ω : Environment) : g (SquareIce.translate z ω) =
+      {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}.indicator
+        (fun ω => -2 * cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω *
+          inner ℝ (potentialShearDatum P)
+            (observableCoarse (cumulativeNormalizedPhaseObservable D hfinite M σ)
+              U ν hν θ x ω P)) ω := by
+    have hθ : cellAnchor U θ' x' = cellAnchor U θ x - z := by
+      have ha := cellAnchor_translate U θ x z
+      dsimp only [θ', x'] at ha ⊢
+      rw [← ha]
+      abel
+    have hz : SquareIce.translate (-z) (SquareIce.translate z ω) = ω := by
+      simp only [translate_translate, neg_add_cancel, translate_zero]
+    have hmem : SquareIce.translate z ω ∈ A ↔
+        CumulativeCellConstantBetween D hfinite M N σ U θ x ω := by
+      change CumulativeCellConstantBetween D hfinite M N σ U θ x
+        (SquareIce.translate (-z) (SquareIce.translate z ω)) ↔ _
+      rw [hz]
+    have hadd : (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+        AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n)
+          (cellAnchor U θ' x') (SquareIce.translate z ω)) =
+        cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω := by
+      rw [hθ]
+      rfl
+    have hdata := cellFaceData_cumulativeOriginal_translate_phase
+      D hfinite M σ U θ x ω
+    by_cases hp : CumulativeCellConstantBetween D hfinite M N σ U θ x ω
+    · have ha : SquareIce.translate z ω ∈ A := hmem.mpr hp
+      have hp' : ω ∈ {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω} := hp
+      simp only [g, Set.indicator_of_mem ha, Set.indicator_of_mem hp']
+      unfold observableCoarse CelisoDuality.cellCoarse
+      change -2 * inner ℝ (potentialShearDatum P)
+        (coarseOperator ν hν (Rect.streamOperator U
+          (cellFaceData U θ' x' (fun y => cumulativeOriginalNormalizedValue D hfinite M y
+            (SquareIce.translate z ω)))) (datumConstant U) (Rect.potZero U) (Rect.solZero U) P) *
+        (∑ n ∈ Finset.Ico (M + 1) (N + 1),
+          AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n)
+            (cellAnchor U θ' x') (SquareIce.translate z ω)) = _
+      rw [hdata, hadd]
+      ring
+    · have ha : SquareIce.translate z ω ∉ A := fun ha => hp (hmem.mp ha)
+      have hp' : ω ∉ {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω} := hp
+      simp only [g, Set.indicator_of_notMem ha, Set.indicator_of_notMem hp']
+  calc
+    _ = ∫ ω, g (SquareIce.translate z ω) ∂D.π :=
+      integral_congr_ae (ae_of_all _ (fun ω => (hpoint ω).symm))
+    _ = 0 := htrans
+
+theorem integral_protective_quadraticShear_le_pureFlux_coherent
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    {M N : ℕ} (hMN : M ≤ N) (σ : Phase) (U : Rect) (θ : GridOffset U)
+    (x : Lattice) (ν : ℝ) (hν : 0 < ν) (P : Datum2)
+    (Cs : ℝ) (hCs : 0 ≤ Cs)
+    (hsource : ∀ (y : Lattice) (j : ℕ),
+      (∫ ω, sourceDyadicEnergy (normalizedHeight ω) y j ∂D.π) ≤ Cs) :
+    let c := fun ω => cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω
+    let J := potentialShearDatum P
+    let q := fun ω => inner ℝ J
+      (observableCoarse (cumulativeNormalizedPhaseObservable D hfinite M σ)
+        U ν hν θ x ω J)
+    0 ≤ (∫ ω, {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}.indicator
+      (fun ω => c ω ^ 2 * q ω) ω ∂D.π) ∧
+    (∫ ω, {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}.indicator
+      (fun ω => c ω ^ 2 * q ω) ω ∂D.π) ≤
+      4 * ν⁻¹ * ‖WithLp.fst P‖ ^ 2 *
+        ((ComponentSigns.oddDF 1 : ℝ) * Cs *
+          (BandMoments.bandJ ((2 : ℝ) ^ M) ((2 : ℝ) ^ N))) := by
+  classical
+  dsimp only
+  let c := fun ω => cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω
+  let J := potentialShearDatum P
+  let q := fun ω => inner ℝ J
+    (observableCoarse (cumulativeNormalizedPhaseObservable D hfinite M σ)
+      U ν hν θ x ω J)
+  let A := {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}
+  let K := 4 * ν⁻¹ * ‖WithLp.fst P‖ ^ 2
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  have hc := integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound_coherent
+    D E hcross S hfinite hMN σ (cellAnchor U θ x) Cs hCs hsource
+  have hcint : Integrable (fun ω => c ω ^ 2) D.π := hc.1
+  have hq (ω : Environment) : 0 ≤ q ω := by
+    exact CelisoDuality.cellCoarse_quadratic_nonneg U
+      (cellFaceData U θ x
+        (fun y => cumulativeNormalizedPhaseObservable D hfinite M σ y ω)) ν hν J
+  have hqu (ω : Environment) : q ω ≤ K :=
+    observableCoarse_potentialShear_le
+      (cumulativeNormalizedPhaseObservable D hfinite M σ) U ν hν θ x ω P
+  have hnon (ω : Environment) : 0 ≤ A.indicator (fun ω => c ω ^ 2 * q ω) ω := by
+    by_cases hω : ω ∈ A
+    · rw [Set.indicator_of_mem hω]
+      exact mul_nonneg (sq_nonneg _) (hq ω)
+    · simp [Set.indicator_of_notMem hω]
+  have hupper (ω : Environment) :
+      A.indicator (fun ω => c ω ^ 2 * q ω) ω ≤ K * c ω ^ 2 := by
+    by_cases hω : ω ∈ A
+    · rw [Set.indicator_of_mem hω]
+      calc
+        _ ≤ c ω ^ 2 * K := mul_le_mul_of_nonneg_left (hqu ω) (sq_nonneg _)
+        _ = _ := by ring
+    · rw [Set.indicator_of_notMem hω]
+      positivity
+  refine ⟨integral_nonneg hnon, ?_⟩
+  calc
+    _ ≤ ∫ ω, K * c ω ^ 2 ∂D.π :=
+      integral_mono_of_nonneg (ae_of_all _ hnon) (hcint.const_mul K)
+        (ae_of_all _ hupper)
+    _ = K * ∫ ω, c ω ^ 2 ∂D.π := by rw [integral_const_mul]
+    _ ≤ _ := mul_le_mul_of_nonneg_left hc.2.2 hK
+
+/-- Integrate the actual good-event gauge expansion, cancel the linear
+term, and retain the sharp positive quadratic correction. Integrability
+of both indicated terms is explicit; bounded finite-cell data can discharge
+it without any assumption about independence. -/
+theorem integral_protective_coarse_difference_eq_quadratic_coherent
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    {M N : ℕ} (hMN : M ≤ N) (σ : Phase) (U : Rect) (θ : GridOffset U)
+    (x : Lattice) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
+    let c := fun ω => cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω
+    let A := {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}
+    let J := potentialShearDatum P
+    let old := fun ω => observableCoarse
+      (cumulativeNormalizedPhaseObservable D hfinite M σ) U ν hν θ x ω
+    let new := fun ω => observableCoarse
+      (cumulativeNormalizedPhaseObservable D hfinite N σ) U ν hν θ x ω
+    Integrable (A.indicator (fun ω => -2 * c ω * inner ℝ J (old ω P))) D.π →
+    Integrable (A.indicator (fun ω => c ω ^ 2 * inner ℝ J (old ω J))) D.π →
+    (∫ ω, A.indicator (fun ω => inner ℝ P (new ω P) -
+        inner ℝ P (old ω P)) ω ∂D.π) =
+      ∫ ω, A.indicator (fun ω => c ω ^ 2 * inner ℝ J (old ω J)) ω ∂D.π := by
+  classical
+  dsimp only
+  intro hlin hquad
+  let c := fun ω => cumulativeIntervalPhaseValue D hfinite M N σ (cellAnchor U θ x) ω
+  let A := {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω}
+  let J := potentialShearDatum P
+  let old := fun ω => observableCoarse
+    (cumulativeNormalizedPhaseObservable D hfinite M σ) U ν hν θ x ω
+  let new := fun ω => observableCoarse
+    (cumulativeNormalizedPhaseObservable D hfinite N σ) U ν hν θ x ω
+  have he (ω : Environment) :
+      A.indicator (fun ω => inner ℝ P (new ω P) - inner ℝ P (old ω P)) ω =
+      A.indicator (fun ω => -2 * c ω * inner ℝ J (old ω P)) ω +
+      A.indicator (fun ω => c ω ^ 2 * inner ℝ J (old ω J)) ω := by
+    by_cases hω : ω ∈ A
+    · simp only [Set.indicator_of_mem hω]
+      have h := cumulativeNormalized_observableCoarse_twoCutoffs_of_cellConstant
+        D hfinite hMN σ U θ x hω ν hν P
+      change inner ℝ P (new ω P) = inner ℝ P (old ω P) -
+        2 * c ω * inner ℝ J (old ω P) + c ω ^ 2 * inner ℝ J (old ω J) at h
+      linarith only [h]
+    · simp [Set.indicator_of_notMem hω]
+  calc
+    _ = ∫ ω, A.indicator (fun ω => -2 * c ω * inner ℝ J (old ω P)) ω +
+        A.indicator (fun ω => c ω ^ 2 * inner ℝ J (old ω J)) ω ∂D.π :=
+      integral_congr_ae (ae_of_all _ he)
+    _ = _ := by
+      rw [integral_add hlin hquad]
+      have hz := integral_cumulativeInterval_potentialShearDatum_linearCorrection_eq_zero_coherent
+        S hfinite hMN σ U θ x ν hν P
+      change (∫ ω, A.indicator (fun ω => -2 * c ω * inner ℝ J (old ω P)) ω ∂D.π) = 0 at hz
+      rw [hz, zero_add]
+
+
 end
 end SquareIce.ComponentBandBridge.O1O3CoherentBatch
 
@@ -546,3 +939,22 @@ end SquareIce.ComponentBandBridge.O1O3CoherentBatch
 #print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.exists_cumulativeOriginalNormalizedValue_factorial_bound_coherent
 #check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_originalMixed_mul_cumulativeInterval_eq_zero_coherent
 #print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_originalMixed_mul_cumulativeInterval_eq_zero_coherent
+
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.finiteComponentAt_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.finiteComponentAt_iff_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.componentPotentialOrZero_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.componentPotentialOrZero_eq_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.isActiveAt_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.isActiveAt_iff_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.shellConstantBetween_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.shellConstantBetween_iff_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound_coherent
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound_coherent
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound_coherent
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound_coherent
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_cumulativeInterval_potentialShearDatum_linearCorrection_eq_zero_coherent
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_cumulativeInterval_potentialShearDatum_linearCorrection_eq_zero_coherent
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_quadraticShear_le_pureFlux_coherent
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_quadraticShear_le_pureFlux_coherent
+#check @SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_coarse_difference_eq_quadratic_coherent
+#print axioms SquareIce.ComponentBandBridge.O1O3CoherentBatch.integral_protective_coarse_difference_eq_quadratic_coherent
