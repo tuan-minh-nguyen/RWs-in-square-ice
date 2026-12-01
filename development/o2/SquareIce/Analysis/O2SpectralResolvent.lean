@@ -162,7 +162,11 @@ theorem massive_transform_eq_inv {μ : ℝ} (hμ : 0 < μ) (x : Torus) :
     intro hz
     rw [hz,zero_mul] at h
     exact zero_ne_one h
-  exact (eq_inv_iff_mul_eq_one₀ hn).2 (by rw [mul_comm]; exact h)
+  calc
+    _ = ((μ : ℂ) + dirichletSymbol x)⁻¹ *
+        (((μ : ℂ) + dirichletSymbol x) * coefficientTransform (complexWalkKernel μ) x) := by
+      rw [← mul_assoc, inv_mul_cancel₀ hn, one_mul]
+    _ = _ := by rw [h,mul_one]
 
 /-- Pairing of the actual massive convolution against the datum with
 a spectral measure. This is an identity on the original augmented space. -/
@@ -193,6 +197,150 @@ theorem inner_walkResolvent_eq_spectralIntegral (D : StationaryModel)
   rw [walkResolvent,inner_convolution_eq_spectralIntegral D V ν hν
     (summable_complexWalkKernel hμ)]
   exact integral_congr_ae (ae_of_all _ (massive_transform_eq_inv hμ))
+
+lemma latticeFrequency_neg (z : Lattice) :
+    latticeFrequency (-z) = -latticeFrequency z := by
+  funext i
+  fin_cases i <;> rfl
+
+lemma character_neg (z : Lattice) (x : Torus) :
+    character (-z) x = conj (character z x) := by
+  rw [character, latticeFrequency_neg, mFourier_neg]
+  rfl
+
+/-- A finite linear combination of actual translations has the corresponding
+trigonometric polynomial as its multiplier. No periodicity premise occurs. -/
+def finiteTranslation (D : StationaryModel) {ι : Type*} [Fintype ι]
+    (a : ι → Lattice) (c : ι → ℂ) (V : phaseH D) : phaseH D :=
+  ∑ i, c i • translateLp D 2 (a i) V
+
+def finiteSymbol {ι : Type*} [Fintype ι]
+    (a : ι → Lattice) (c : ι → ℂ) : C(Torus, ℂ) :=
+  ∑ i, c i • character (a i)
+
+private lemma inner_shift_pair (D : StationaryModel) (V : phaseH D)
+    (a b : Lattice) :
+    ⟪translateLp D 2 a V, translateLp D 2 b V⟫_ℂ =
+      ⟪V, translateLp D 2 (b-a) V⟫_ℂ := by
+  have h : (b-a)+a = b := sub_add_cancel b a
+  rw [← h, translateLp_add, (translateLp D 2 a).inner_map_map]
+
+/-- Covariance of a finite translation combination: multiplication by the
+squared modulus of its trigonometric polynomial on the original spectral
+measure. This statement does not require a new spectral existence theorem
+for the transformed observable. -/
+theorem finiteTranslation_covariance (D : StationaryModel)
+    (V : phaseH D) (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ)
+    {ι : Type*} [Fintype ι] (a : ι → Lattice) (c : ι → ℂ)
+    (z : Lattice) :
+    let W := finiteTranslation D a c V
+    let P := finiteSymbol a c
+    ⟪W, translateLp D 2 z W⟫_ℂ =
+      weightedIntegral ν (star P * P) (character z) := by
+  dsimp only
+  let P := finiteSymbol a c
+  let L := weightedIntegral ν (1 : C(Torus,ℂ))
+  have hL (w : Lattice) : L (character w) = ⟪V,translateLp D 2 w V⟫_ℂ := by
+    change (∫ x, character w x * 1 ∂ν) = _
+    simpa only [mul_one] using hν w
+  have hpoly : character z * (star P * P) =
+      ∑ j : ι, ∑ i : ι, (conj (c i) * c j) • character (a j + z - a i) := by
+    ext x
+    simp only [P,finiteSymbol,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+      ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul,
+      Complex.star_def,map_sum,map_mul,← character_neg,Finset.sum_mul,
+      Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j hj
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [sub_eq_add_neg,character_add,character_add]
+    ring
+  have hw : weightedIntegral ν (star P * P) (character z) =
+      L (character z * (star P * P)) := by
+    simp only [L,weightedIntegral_apply,ContinuousMap.mul_apply,ContinuousMap.one_apply,mul_one]
+  rw [hw,hpoly]
+  simp only [finiteTranslation,map_sum,map_smul,← translateLp_add,
+    sum_inner,inner_sum,inner_smul_left,inner_smul_right,smul_eq_mul,hL,
+    inner_shift_pair]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- The exact massive quadratic form of a finite translation combination.
+In particular, the two physical forcing functions are such combinations. -/
+theorem finiteTranslation_massiveEnergy (D : StationaryModel)
+    (V : phaseH D) (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ)
+    {ι : Type*} [Fintype ι] (a : ι → Lattice) (c : ι → ℂ)
+    {μ : ℝ} (hμ : 0 < μ) :
+    let W := finiteTranslation D a c V
+    let P := finiteSymbol a c
+    ⟪W,walkResolvent D 2 μ W⟫_ℂ =
+      ∫ x, ((μ : ℂ) + dirichletSymbol x)⁻¹ * ((star P * P) x) ∂ν := by
+  dsimp only
+  let W := finiteTranslation D a c V
+  let P := finiteSymbol a c
+  let L := weightedIntegral ν (star P * P)
+  have hL (z : Lattice) : L (character z) = ⟪W,translateLp D 2 z W⟫_ℂ :=
+    (finiteTranslation_covariance D V ν hν a c z).symm
+  have hG := summable_complexWalkKernel hμ
+  change ⟪W,walkResolvent D 2 μ W⟫_ℂ = _
+  have he : ⟪W,walkResolvent D 2 μ W⟫_ℂ = L (coefficientTransform (complexWalkKernel μ)) := by
+    rw [walkResolvent,convolutionOperator_apply D 2 hG]
+    change (innerSL ℂ W) (∑' z, complexWalkKernel μ z • translateLp D 2 z W) = _
+    rw [(innerSL ℂ W).map_tsum (summable_convolution_apply_terms D 2 hG W),
+      coefficientTransform,L.map_tsum (summable_character_terms hG)]
+    apply tsum_congr
+    intro z
+    simp only [map_smul,innerSL_apply_apply,hL]
+  rw [he]
+  change (∫ x, coefficientTransform (complexWalkKernel μ) x * (star P * P) x ∂ν) = _
+  apply integral_congr_ae
+  exact ae_of_all _ fun x => by rw [massive_transform_eq_inv hμ]
+
+/-- The four translation terms common to the two physical sources. -/
+def sourceShifts : Fin 4 → Lattice :=
+  ![-step 1,-step 0,-(step 0+step 1),0]
+
+def sourceCoefficientsOne : Fin 4 → ℂ := ![1,-1,1,-1]
+def sourceCoefficientsTwo : Fin 4 → ℂ := ![1,-1,-1,1]
+
+theorem finiteTranslation_one_eq (D : StationaryModel) (V : phaseH D) :
+    finiteTranslation D sourceShifts sourceCoefficientsOne V = phaseForcingOne D 2 V := by
+  simp [finiteTranslation,sourceShifts,sourceCoefficientsOne,Fin.sum_univ_succ,
+    phaseForcingOne,sub_eq_add_neg]
+  abel
+
+theorem finiteTranslation_two_eq (D : StationaryModel) (V : phaseH D) :
+    finiteTranslation D sourceShifts sourceCoefficientsTwo V = phaseForcingTwo D 2 V := by
+  simp [finiteTranslation,sourceShifts,sourceCoefficientsTwo,Fin.sum_univ_succ,
+    phaseForcingTwo,sub_eq_add_neg]
+  abel
+
+/-- Positive-mass spectral trace for both literal physical sources,
+before the mass tends to zero. -/
+theorem physicalForcing_massiveTrace (D : StationaryModel)
+    (V : phaseH D) (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ∀ z : Lattice, (∫ x, character z x ∂ν) = ⟪V,translateLp D 2 z V⟫_ℂ)
+    {μ : ℝ} (hμ : 0 < μ) :
+    let P₁ := finiteSymbol sourceShifts sourceCoefficientsOne
+    let P₂ := finiteSymbol sourceShifts sourceCoefficientsTwo
+    ⟪phaseForcingOne D 2 V,streamCorrectorOne D 2 μ V⟫_ℂ +
+      ⟪phaseForcingTwo D 2 V,streamCorrectorTwo D 2 μ V⟫_ℂ =
+      (∫ x, ((μ : ℂ) + dirichletSymbol x)⁻¹ * (star P₁ * P₁) x ∂ν) +
+      (∫ x, ((μ : ℂ) + dirichletSymbol x)⁻¹ * (star P₂ * P₂) x ∂ν) := by
+  dsimp only
+  have h₁ := finiteTranslation_massiveEnergy D V ν hν sourceShifts sourceCoefficientsOne hμ
+  have h₂ := finiteTranslation_massiveEnergy D V ν hν sourceShifts sourceCoefficientsTwo hμ
+  dsimp only at h₁ h₂
+  rw [finiteTranslation_one_eq] at h₁
+  rw [finiteTranslation_two_eq] at h₂
+  exact congrArg₂ (· + ·) h₁ h₂
 
 end
 
