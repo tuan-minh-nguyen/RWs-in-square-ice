@@ -319,6 +319,74 @@ theorem integral_localCellEnergy_pow_le_of_faceMoments {α : Type*}
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard]
       field_simp [area_ne_zero U] <;> ring
 
+
+/-- The constant-competitor estimate at every positive symmetric
+coefficient. This is the pointwise quadratic estimate used in celrough. -/
+theorem cellCoarse_le_faceMeanSq (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
+    inner ℝ P (CelisoDuality.cellCoarse U g ν hν P) ≤
+      (ν+8*ν⁻¹*cellFaceMeanSq U g)*‖WithLp.fst P‖^2+
+      2*ν⁻¹*‖WithLp.snd P‖^2 := by
+  let p := datumConstant U (WithLp.fst P)
+  let q := datumConstant U (WithLp.snd P)
+  let K := streamOperator U g
+  have h := primalMinimizer_energy_le ν hν K (datumConstant U)
+    (potZero U) (solZero U) P 0 (pairSubspace (potZero U) (solZero U)).zero_mem
+  simp only [add_zero] at h
+  have htrial : streamEnergy ν K (constantMap (datumConstant U) P) =
+      ν*‖p‖^2+ν⁻¹*‖q-K p‖^2 := by
+    unfold streamEnergy
+    simp only [constantMap_fst,constantMap_snd,p,q]
+  rw [htrial] at h
+  have hK : ‖K p‖^2 ≤ 4*cellFaceMeanSq U g*‖p‖^2 :=
+    streamOperator_constant_norm_sq_le_meanSq U g (WithLp.fst P).ofLp
+  have hsrc : ‖q-K p‖^2 ≤ 2*(‖q‖^2+‖K p‖^2) := by
+    have he := (sq_le_sq₀ (norm_nonneg (q-K p))
+      (add_nonneg (norm_nonneg q) (norm_nonneg (K p)))).mpr (norm_sub_le q (K p))
+    nlinarith only [he,sq_nonneg (‖q‖-‖K p‖)]
+  have hp : ‖p‖^2 = ‖WithLp.fst P‖^2 := FiniteCell.Response.Grid.datumConstant_norm_sq U _
+  have hq : ‖q‖^2 = ‖WithLp.snd P‖^2 := FiniteCell.Response.Grid.datumConstant_norm_sq U _
+  have hνi := inv_nonneg.mpr hν.le
+  have hc := FiniteCell.Response.Grid.celmass_coarseEnergy U g ν hν P
+  have hcoarse : inner ℝ P (CelisoDuality.cellCoarse U g ν hν P) =
+      streamEnergy ν K (localPrimalMinimizer U ν hν g P) := by
+    rw [FiniteCell.Response.streamEnergy_eq_residual_sum ν hν]
+    exact hc
+  change streamEnergy ν K (localPrimalMinimizer U ν hν g P) ≤ _ at h
+  rw [← hcoarse] at h
+  have h' := mul_le_mul_of_nonneg_left hsrc hνi
+  have hK' := mul_le_mul_of_nonneg_left hK (show 0 ≤ 2*ν⁻¹ by positivity)
+  rw [hp] at hK'
+  rw [hq] at h'
+  rw [hp] at h
+  nlinarith only [h,h',hK']
+
+/-- At the old normalization, the rough response of a normalized datum
+is at most 3s + 8/s times the face mean square. -/
+theorem cellCoarse_normalized_le_rough (U : Rect) (g : Face U → ℝ)
+    (ν s : ℝ) (hν : 1 ≤ ν) (hνs : ν ≤ s) (P : Datum2)
+    (hp : ‖WithLp.fst P‖^2 ≤ s⁻¹) (hq : ‖WithLp.snd P‖^2 ≤ s) :
+    inner ℝ P (CelisoDuality.cellCoarse U g ν (by linarith) P) ≤
+      3*s+8*s⁻¹*cellFaceMeanSq U g := by
+  have hν0 : 0 < ν := by linarith
+  have hs : 1 ≤ s := hν.trans hνs
+  have hs0 : 0 < s := by linarith
+  have hiν : ν⁻¹ ≤ 1 := by
+    apply (inv_le_iff₀ hν0).mpr
+    simpa using hν
+  have hM := cellFaceMeanSq_nonneg U g
+  have h := cellCoarse_le_faceMeanSq U g ν hν0 P
+  have h1 := mul_le_mul_of_nonneg_left hp
+    (show 0 ≤ ν+8*ν⁻¹*cellFaceMeanSq U g by positivity)
+  have h2 := mul_le_mul_of_nonneg_left hq (show 0 ≤ 2*ν⁻¹ by positivity)
+  have h3 : ν*s⁻¹ ≤ 1 := by
+    rw [← div_eq_mul_inv]
+    exact (div_le_iff₀ hs0).mpr (by simpa using hνs)
+  have h4 := mul_le_mul_of_nonneg_right hiν (show 0 ≤ 8*s⁻¹*cellFaceMeanSq U g by positivity)
+  have h5 := mul_le_mul_of_nonneg_right hiν (show 0 ≤ 2*s by positivity)
+  nlinarith only [h,h1,h2,h3,h4,h5,hs]
+
+
 end
 
 end SquareIce.CellGrid.Rect
