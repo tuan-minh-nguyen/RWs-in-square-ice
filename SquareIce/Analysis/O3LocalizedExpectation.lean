@@ -149,8 +149,7 @@ theorem integral_polynomial_cutoff_dualEnergy_compare
       exact (hE q).const_mul (m*c q)
   have hDmean : (∫ ω,D ω ∂μ)=gm-gn := by
     have he : D=fun ω => S ω-E ω := funext hD
-    rw [he,integral_sub hSInt hglobal,hSmean]
-    rfl
+    rw [he,integral_sub hSInt hglobal,hSmean] <;> rfl
   have hgn : 0≤gn := integral_nonneg (fun ω => dualCellEnergy_nonneg U (g ω) ν hν P)
   have hgap : 0≤gm-gn := by
     rw [← hDmean]
