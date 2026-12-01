@@ -248,6 +248,93 @@ theorem norm_rawCompletedProcess_le_count_add_time {U : Rect}
       simp
     _ ≤ _ := mul_le_mul_of_nonneg_right (add_le_add_left htime _) hB
 
+
+/-- Measurability of the incident-current budget on the actual joint state. -/
+theorem measurable_currentBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) : Measurable (currentBudget V) := by
+  unfold currentBudget
+  apply Finset.measurable_sum
+  intro i hi
+  exact (hV i).norm.add
+    ((hV i).comp (measurable_qfbJointTranslate U (-step i))).norm
+
+theorem currentBudget_le_four {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U) :
+    currentBudget V a ≤ 4 * B := by
+  unfold currentBudget
+  calc
+    _ ≤ ∑ i : Axis, (B+B) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact add_le_add (hB i a) (hB i _)
+    _ = _ := by simp [Axis]; ring
+
+/-- Real-valued bounded observables inherit the already verified exact
+stationarity on the original environment and offset skeleton. -/
+theorem integral_skeleton_real_stationary (D : StationaryModel) (U : Rect)
+    (f : Environment × GridOffset U → ℝ) (hf : Measurable f)
+    {B : ℝ} (hB : ∀ a, ‖f a‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫ a, ∫ C, f (tiledSkeletonState U a start C k)
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ∫ a, f a ∂jointLaw D U := by
+  let fc : Environment × GridOffset U → ℂ := fun a => (f a : ℂ)
+  have hfc : Measurable fc := Complex.measurable_ofReal.comp hf
+  have hBc : ∀ a, ‖fc a‖ ≤ B := by
+    intro a
+    simpa only [fc, Complex.norm_real] using hB a
+  have he (a : Environment × GridOffset U) :
+      tiledSkeletonExpectation U fc a start k =
+        ((∫ C, f (tiledSkeletonState U a start C k)
+          ∂skeletonLaw a.1 start : ℝ) : ℂ) := by
+    unfold tiledSkeletonExpectation fc
+    exact integral_complex_ofReal
+  have h := annealed_tiledSkeletonExpectation_stationarity D U fc hfc hBc start k
+  simp_rw [he] at h
+  change (∫ a, ((∫ C, f (tiledSkeletonState U a start C k)
+    ∂skeletonLaw a.1 start : ℝ) : ℂ) ∂jointLaw D U) =
+    ∫ a, (f a : ℂ) ∂jointLaw D U at h
+  rw [integral_complex_ofReal, integral_complex_ofReal] at h
+  exact_mod_cast h
+
+/-- Stationary integration of the local eighth-power budget. This is the
+actual offset law, not a bound uniform in the initial quenched state. -/
+theorem integral_skeleton_currentBudget_eight_stationary
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫ a, ∫ C, currentBudget V (tiledSkeletonState U a start C k)^8
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ∫ a, currentBudget V a ^8 ∂jointLaw D U := by
+  apply integral_skeleton_real_stationary D U
+    (fun a => currentBudget V a ^8)
+    ((measurable_currentBudget V hV).pow_const 8)
+    (B := (4*B)^8) _ start k
+  intro a
+  rw [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (currentBudget_nonneg V a) _)]
+  exact pow_le_pow_left₀ (currentBudget_nonneg V a)
+    (currentBudget_le_four V hB a) 8
+
+/-- The bound on the actual residual retains the unfinished holding interval.
+The inequality holds at each time on the same good clock/choice path. -/
+theorem norm_forwardResidual_le_completed_add_elapsed {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    {t : ℝ} (ht : 0 ≤ t) :
+    ‖qfbForwardResidual U V a start t z‖ ≤
+      ‖qfbRawCompletedProcess V a start ((realizedJumpClock z.1).count t) z‖ +
+      |t - (realizedJumpClock z.1).holdingStart ((realizedJumpClock z.1).count t)| *
+        currentBudget V (tiledSkeletonState U a start z.2
+          ((realizedJumpClock z.1).count t)) := by
+  rw [qfbForwardResidual_eq_rawCompletedProcess_sub_unfinished V a start ht z hg]
+  apply (norm_sub_le _ _).trans
+  rw [norm_mul,Real.norm_eq_abs (t - _)]
+  exact add_le_add_left (mul_le_mul_of_nonneg_left
+    (norm_forwardCompensator_le_currentBudget V _) (abs_nonneg _)) _
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
