@@ -1,0 +1,202 @@
+import SquareIce.InfiniteVolume.NativeO3MaximumMoments
+import SquareIce.Analysis.CellCanonicalResidual
+
+/-!
+# Potential maximum moments on the actual cell law
+
+Use the canonical centred residual and the squared joined maximum estimate.
+The entire local observable is a function of the finite face map, so no
+measurable selection on a varying probability space is necessary.
+-/
+
+open scoped BigOperators ENNReal NNReal InnerProductSpace
+open MeasureTheory ProbabilityTheory Filter Set
+
+namespace SquareIce.InfiniteVolume.NativeO3PotentialMoments
+
+open SquareIce SquareIce.Environment SquareIce.Components SquareIce.ComponentBandBridge
+open SquareIce.ComponentBandBridge.ComponentNormalized
+open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
+open SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments
+open SquareIce.ComponentBandBridge.CompatibleO1
+open SquareIce.ComponentBandBridge.CumulativeFairResidual
+open SquareIce.ComponentBandBridge.O3QuantitativeBandMoments
+open SquareIce.TorusLimit
+open SquareIce.InfiniteVolume.StationaryCellTrial
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.StatisticalRate
+open SquareIce.InfiniteVolume.PhaseAugmented
+open SquareIce.InfiniteVolume.NativeO3LocalMoments
+open SquareIce.Analysis.CumulativeNonperiodicSpectral
+open CellGrid CellGrid.Rect FiniteCell FiniteCell.Grid FiniteCell.Response
+
+open SquareIce.InfiniteVolume.NativeO3MaximumMoments
+
+noncomputable section
+
+local instance o3NeZeroM (U : Rect) : NeZero U.m := ⟨U.hm.ne'⟩
+local instance o3NeZeroN (U : Rect) : NeZero U.n := ⟨U.hn.ne'⟩
+local instance o3OffsetProbability (U : Rect) : IsProbabilityMeasure (offsetLaw U) := by
+  unfold offsetLaw
+  infer_instance
+local instance o3VertexNonempty (U : Rect) : Nonempty (Vertex U) :=
+  ⟨(0,0)⟩
+
+/-- Maximum of the sum of the squares of the two actual potentials. -/
+def cellPotentialMaxSq (U : Rect) (g : Face U → ℝ) (P : Datum2) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (fun x : Vertex U =>
+    canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2)
+
+theorem cellPotentialMaxSq_nonneg (U : Rect) (g : Face U → ℝ) (P : Datum2) :
+    0 ≤ cellPotentialMaxSq U g P := by
+  unfold cellPotentialMaxSq
+  exact (add_nonneg (sq_nonneg _) (sq_nonneg _)).trans
+    (Finset.le_sup' _ (Finset.mem_univ ((0,0) : Vertex U)))
+
+theorem cellPotential_pointwise_sq_le_max (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) (x : Vertex U) :
+    canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2 ≤
+      cellPotentialMaxSq U g P :=
+  Finset.le_sup' _ (Finset.mem_univ x)
+
+private lemma datum_component_abs_le_norm (v : EuclideanSpace ℝ (Fin 2))
+    (j : Fin 2) : |v.ofLp j| ≤ ‖v‖ := by
+  apply (sq_le_sq₀ (abs_nonneg _) (norm_nonneg _)).mp
+  rw [sq_abs, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+  simp only [Real.norm_eq_abs, sq_abs]
+  fin_cases j
+  · exact le_add_of_nonneg_right (sq_nonneg _)
+  · exact le_add_of_nonneg_left (sq_nonneg _)
+
+/-- The finite maximum bound retains its r² factor and uses only energy,
+the square of the height maximum, and the squared flux datum bound. -/
+theorem cellPotentialMaxSq_le (U : Rect) (hU : U.m = U.n)
+    (g : Face U → ℝ) (P : Datum2) {s : ℝ} (hs : 1 ≤ s)
+    (hp : ‖WithLp.fst P‖ ≤ 2) (hq : ‖WithLp.snd P‖ ≤ 2*s)
+    (hgrad : ∀ z w : Face U,
+      (z.1 = w.1 ∧ z.2.val+1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val+1 = w.1.val) → |g w-g z| ≤ 1) :
+    cellPotentialMaxSq U g P ≤
+      (2:ℝ)^22 * (U.m:ℝ)^2 * (localCellEnergy U g P + s^2 + cellFaceMaxSq U g) := by
+  let H := Real.sqrt (cellFaceMaxSq U g)
+  have hH : 0 ≤ H := Real.sqrt_nonneg _
+  have hH2 : H^2 = cellFaceMaxSq U g := Real.sq_sqrt (cellFaceMaxSq_nonneg U g)
+  have hg (z : Face U) : |g z| ≤ H := by
+    apply (sq_le_sq₀ (abs_nonneg _) hH).mp
+    rw [sq_abs,hH2]
+    exact Finset.le_sup' (fun z : Face U => g z^2) (Finset.mem_univ z)
+  have hs0 : 0 ≤ s := by linarith
+  have hsrc : (2*s+2*H*2)^2 ≤ 32*(s^2+H^2) := by
+    nlinarith [sq_nonneg (2*s-4*H)]
+  have hE := localCellEnergy_nonneg U g P
+  obtain ⟨x,_,hx⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ)
+    Finset.univ_nonempty (fun x : Vertex U =>
+      canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2)
+  unfold cellPotentialMaxSq
+  rw [hx]
+  have h := canonicalCellResidual_pointwise_sq_le U hU g P hgrad
+    hH (by norm_num : (0:ℝ) ≤ 2) (by positivity : 0 ≤ 2*s) hg
+    (fun j => (datum_component_abs_le_norm (WithLp.fst P) j).trans hp)
+    (fun j => (datum_component_abs_le_norm (WithLp.snd P) j).trans hq) x
+  calc
+    _ ≤ (2:ℝ)^17*(U.m:ℝ)^2*(localCellEnergy U g P + (2*s+2*H*2)^2) := h
+    _ ≤ (2:ℝ)^17*(U.m:ℝ)^2*(32*(localCellEnergy U g P+s^2+H^2)) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hsrc,hE]) (by positivity)
+    _ = _ := by rw [hH2]; ring
+
+private lemma add_three_pow_four_le {a b c : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    (a+b+c)^4 ≤ 64*(a^4+b^4+c^4) := by
+  have h1 := add_pow_le (add_nonneg ha hb) hc 4
+  have h2 := add_pow_le ha hb 4
+  norm_num at h1 h2
+  linarith only [h1,h2,pow_nonneg hc 4]
+
+/-- The eighth maximum moment of both actual potentials. The same canonical
+residual occurs in the density identities; the moment constant is uniform
+over changing square cells satisfying the stated cutoff conditions. -/
+theorem exists_nativeCellPotentialMaxSq_four_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ),
+      U.m = U.n → (Fintype.card (Face U) : ℝ) ≤ 4^N →
+      1 ≤ s → (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2*s →
+      (∫ a, cellPotentialMaxSq U (augmentedCellFaceData
+        (cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N)
+        U a 0) P ^ 4 ∂(law D).prod (offsetLaw U)) ≤ C*(U.m:ℝ)^8*s^24 := by
+  obtain ⟨CE,hCE,henergy⟩ :=
+    exists_nativeLocalEnergy_even_bound_of_scale D E hradius hcross S 3 L hL
+  obtain ⟨CH,hCH,hheight⟩ := exists_nativeCellFaceMaxSq_pow_bound D E hradius hcross S 4
+  let K : ℝ := (2:ℝ)^88*64
+  have hK : 0 < K := by dsimp [K]; norm_num
+  refine ⟨K*(CE+1+CH*L^12),by positivity,?_⟩
+  intro N U P s hU hcard hs hN hp hq
+  let hfinite := actualOddFiniteField D E hradius
+  let G := cumulativeAugmentedFaceField D hfinite N
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D hfinite N
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let μ := (law D).prod (offsetLaw U)
+  let f : (Face U → ℝ) → ℝ := fun g => cellPotentialMaxSq U g P ^ 4
+  let e : (Face U → ℝ) → ℝ := fun g => localCellEnergy U g P ^ 4
+  let h : (Face U → ℝ) → ℝ := fun g => cellFaceMaxSq U g ^ 4
+  let B : ℝ := K*(U.m:ℝ)^8
+  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hs0 : 0 ≤ s := by linarith
+  have hgood := ae_nativeCellFace_adjacent_abs_le_one D hfinite N U
+  have hjoint : ∀ᵐ a ∂μ, ∀ θ : GridOffset U, ∀ z w : Face U,
+      (z.1 = w.1 ∧ z.2.val+1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val+1 = w.1.val) →
+      |augmentedCellFaceData G U (a.1,θ) 0 w -
+        augmentedCellFaceData G U (a.1,θ) 0 z| ≤ 1 :=
+    Measure.quasiMeasurePreserving_fst.ae hgood
+  have hpoint : ∀ᵐ a ∂μ, f (A.toFun a) ≤
+      B*(e (A.toFun a)+s^8+h (A.toFun a)) := by
+    filter_upwards [hjoint] with a ha
+    let g := A.toFun a
+    have hg := cellPotentialMaxSq_le U hU g P hs hp hq (ha a.2)
+    have hp4 := pow_le_pow_left₀ (cellPotentialMaxSq_nonneg U g P) hg 4
+    have hsum := add_three_pow_four_le (localCellEnergy_nonneg U g P)
+      (sq_nonneg s) (cellFaceMaxSq_nonneg U g)
+    change f g ≤ B*(e g+s^8+h g)
+    calc
+      _ ≤ ((2:ℝ)^22*(U.m:ℝ)^2*
+          (localCellEnergy U g P+s^2+cellFaceMaxSq U g))^4 := by
+        exact hp4
+      _ = (2:ℝ)^88*(U.m:ℝ)^8*
+          (localCellEnergy U g P+s^2+cellFaceMaxSq U g)^4 := by ring
+      _ ≤ _ := by
+        have hb := mul_le_mul_of_nonneg_left hsum
+          (show 0 ≤ (2:ℝ)^88*(U.m:ℝ)^8 by positivity)
+        dsimp [B,K,e,h]
+        convert hb using 1 <;> ring
+  have hE : (∫ a, e (A.toFun a) ∂μ) ≤ CE*s^8 :=
+    henergy N U P s hs hN hp hq
+  have hH : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(N+1:ℝ)^12 :=
+    hheight N U hcard
+  have hn := pow_le_pow_left₀ (by positivity : 0 ≤ (N+1:ℝ)) hN 12
+  rw [mul_pow, ← pow_mul] at hn
+  have hs8 : s^8 ≤ s^24 := pow_le_pow_right₀ hs (by decide)
+  change (∫ a, f (A.toFun a) ∂μ) ≤ _
+  calc
+    _ ≤ ∫ a, B*(e (A.toFun a)+s^8+h (A.toFun a)) ∂μ :=
+      integral_mono_ae (A.integrable_comp f)
+        (A.integrable_comp (fun g => B*(e g+s^8+h g))) hpoint
+    _ = B*((∫ a, e (A.toFun a) ∂μ)+s^8+(∫ a, h (A.toFun a) ∂μ)) := by
+      rw [integral_const_mul, integral_add ((A.integrable_comp e).add (integrable_const _))
+        (A.integrable_comp h), integral_add (A.integrable_comp e) (integrable_const _)]
+      simp [μ]
+    _ ≤ B*(CE*s^8+s^8+CH*(N+1:ℝ)^12) :=
+      mul_le_mul_of_nonneg_left (add_le_add (add_le_add_right hE _) hH) hB
+    _ ≤ B*(CE*s^24+s^24+CH*(L^12*s^24)) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hs8 hCE.le) hs8)
+          (mul_le_mul_of_nonneg_left hn hCH.le)) hB
+    _ = _ := by dsimp [B]; ring
+
+end
+end SquareIce.InfiniteVolume.NativeO3PotentialMoments
