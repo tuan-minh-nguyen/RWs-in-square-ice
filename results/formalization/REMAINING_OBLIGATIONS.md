@@ -700,6 +700,28 @@ then exhausts the boxes. The resulting full-plane theorem covers the
 native component flip at every odd seed and fixes the configurations
 whose component at that seed is infinite.
 
+`HeightGauge.lean` proves that reanchoring a height at the origin
+preserves the agreement edges, components, dual fill and discrete radius.
+`AgreementPlanarGeometry.lean` places every actual open odd diagonal in
+the complement of the embedded agreement graph and identifies the even
+agreement edge at each component boundary step.
+`UnpinnedComponentFiniteness.lean` proves measurability of prescribed finite
+components and simultaneous almost-sure finiteness on the arrow marginal,
+using DKKLM Theorem 17.1(i) and Lemma 18.7(iii) as explicit inputs.
+
+`PlaneAgreementComponents.lean` transfers the alternating circuit defect
+bound of DKKLM (334) and Theorem 19.7 to the discrete dual radius at every
+real scale `L ≥ 64`, using integer outer annuli and the exact arrow
+marginal. The input circuit pairs are stated with their Jordan interiors.
+The comparison with the manuscript's filled region in the plane and the
+conditional estimates on changing cells remain open.
+
+`BoundedOddComponent.lean` indexes finite components by their sets of odd
+faces and proves that the potential and dual fill are independent of the
+seed within a component. The external circuit and parent must be constructed
+on this component indexing before transferring strict nesting and
+alternation.
+
 Open work:
 
 1. connect global flip invariance to the existing marked-sign theorem for

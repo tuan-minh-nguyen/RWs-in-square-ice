@@ -187,6 +187,8 @@ import SquareIce.InfiniteVolume.DefectFreeGeometricGluing
 import SquareIce.TorusLimit.AdaptedProfileLocalCaseCompletion
 import SquareIce.TorusLimit.AdaptedProfileConnectivity
 import SquareIce.Components.ComponentTranslation
+import SquareIce.Components.HeightGauge
+import SquareIce.Components.BoundedOddComponent
 import SquareIce.Components.ActualBandRealization
 import SquareIce.TorusLimit.SupportedCrossDHeatBath
 import SquareIce.TorusLimit.SupportedCrossDOrderedComparison
@@ -276,6 +278,9 @@ import SquareIce.Analysis.B1A2LowModelZeroDyadicL1
 import SquareIce.Analysis.B1A2LowModelZeroCoreArea
 import SquareIce.Analysis.B1A2LowModelZeroCoreDifference
 import SquareIce.TorusLimit.SourceJordanArm
+import SquareIce.TorusLimit.AgreementPlanarGeometry
+import SquareIce.TorusLimit.UnpinnedComponentFiniteness
+import SquareIce.TorusLimit.PlaneAgreementComponents
 import SquareIce.Probability.RaySpinkaAdaptiveLoop
 import SquareIce.TorusLimit.SourceInitialDyadicCell
 import SquareIce.TorusLimit.WiredRootedSmallScaleMoment

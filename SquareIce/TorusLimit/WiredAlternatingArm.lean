@@ -1,5 +1,6 @@
 import SquareIce.TorusLimit.WiredRadiusSignProjectivity
 import SquareIce.Components.ComponentTranslation
+import SquareIce.TorusLimit.AgreementDiagonalGeometry
 
 /-!
 # Cut-certified alternating arms for actual square-ice radii
@@ -30,75 +31,6 @@ open Components TorusLimit Environment.Torus ComponentBandBridge
 noncomputable section
 
 local instance armPropDecidable (p : Prop) : Decidable p := Classical.propDecidable p
-
-/-- Coordinate form of a diagonal step. -/
-lemma diagonalAdjacent_iff_coords {u v : ℤ × ℤ} :
-    DiagonalAdjacent u v ↔
-      (v.1 = u.1 + 1 ∧ v.2 = u.2 + 1) ∨
-      (v.1 = u.1 - 1 ∧ v.2 = u.2 - 1) ∨
-      (v.1 = u.1 + 1 ∧ v.2 = u.2 - 1) ∨
-      (v.1 = u.1 - 1 ∧ v.2 = u.2 + 1) := by
-  simp only [DiagonalAdjacent, Prod.ext_iff, Prod.fst_add, Prod.snd_add,
-    Prod.fst_sub, Prod.snd_sub]
-  omega
-
-/-- Coordinate form of an ordinary nearest-neighbour step. -/
-lemma adjacent_iff_coords {u v : ℤ × ℤ} :
-    Adjacent u v ↔
-      (v.1 = u.1 + 1 ∧ v.2 = u.2) ∨
-      (u.1 = v.1 + 1 ∧ u.2 = v.2) ∨
-      (v.1 = u.1 ∧ v.2 = u.2 + 1) ∨
-      (u.1 = v.1 ∧ u.2 = v.2 + 1) := by
-  simp only [Adjacent, Prod.ext_iff, Prod.fst_add, Prod.snd_add]
-  omega
-
-/-- The other two corners of the unit square around an odd diagonal form the
-other diagonal, with the same midpoint. -/
-lemma common_neighbours_diagonal {v w u z : ℤ × ℤ}
-    (hvw : DiagonalAdjacent v w)
-    (huv : Adjacent u v) (huw : Adjacent u w)
-    (hzv : Adjacent z v) (hzw : Adjacent z w) (hne : u ≠ z) :
-    DiagonalAdjacent u z ∧ u + z = v + w := by
-  have hne' : ¬ (u.1 = z.1 ∧ u.2 = z.2) := by
-    intro h
-    exact hne (Prod.ext h.1 h.2)
-  rw [diagonalAdjacent_iff_coords] at hvw
-  rw [adjacent_iff_coords] at huv huw hzv hzw
-  rcases hvw with ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ <;>
-    rcases huv with ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ <;>
-    rcases huw with ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ <;>
-    rcases hzv with ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ <;>
-    rcases hzw with ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩
-  all_goals
-    have hd : DiagonalAdjacent u z := by
-      rw [diagonalAdjacent_iff_coords]
-      omega
-    refine ⟨hd, ?_⟩
-    apply Prod.ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> omega
-
-/-- Two same-parity diagonals in a unit square with the same midpoint are the
-same unoriented diagonal. -/
-lemma eq_or_swap_of_diagonal_midpoint {u z u' z' : ℤ × ℤ}
-    (huz : DiagonalAdjacent u z) (huz' : DiagonalAdjacent u' z')
-    (hu : EvenFace u) (hu' : EvenFace u')
-    (hmid : u + z = u' + z') :
-    (u = u' ∧ z = z') ∨ (u = z' ∧ z = u') := by
-  rw [diagonalAdjacent_iff_coords] at huz huz'
-  obtain ⟨a, ha⟩ := hu
-  obtain ⟨a', ha'⟩ := hu'
-  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add] at hmid
-  rcases hmid with ⟨hmid1, hmid2⟩
-  have hu1 : u.1 = u'.1 ∧ u.2 = u'.2 ∨ u.1 = z'.1 ∧ u.2 = z'.2 := by
-    omega
-  have hz1 : z.1 = z'.1 ∧ z.2 = z'.2 ∨ z.1 = u'.1 ∧ z.2 = u'.2 := by
-    omega
-  rcases hu1 with ⟨hu1, hu2⟩ | ⟨hu1, hu2⟩ <;>
-    rcases hz1 with ⟨hz1, hz2⟩ | ⟨hz1, hz2⟩
-  · exact Or.inl ⟨Prod.ext hu1 hu2, Prod.ext hz1 hz2⟩
-  · exfalso; omega
-  · exfalso; omega
-  · exact Or.inr ⟨Prod.ext hu1 hu2, Prod.ext hz1 hz2⟩
-
 
 /-- An oriented pair occurring consecutively in a list. -/
 def ConsecutivePair (γ : List (ℤ × ℤ)) (u z : ℤ × ℤ) : Prop :=

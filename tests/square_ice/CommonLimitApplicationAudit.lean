@@ -140,3 +140,42 @@ set_option pp.explicit true
 
 #check @SquareIce.Components.measurePreserving_componentFlip_of_evenTorusLimit
 #print axioms SquareIce.Components.measurePreserving_componentFlip_of_evenTorusLimit
+
+#check @SquareIce.complementComponent_normalizedHeight_eq_of_heightRep
+#print axioms SquareIce.complementComponent_normalizedHeight_eq_of_heightRep
+
+#check @SquareIce.dualFill_sub_even
+#print axioms SquareIce.dualFill_sub_even
+
+#check @SquareIce.dualRadius_sub_even
+#print axioms SquareIce.dualRadius_sub_even
+
+#check @SquareIce.BoundedOddComponent.ofSeed_eq_of_mem
+#print axioms SquareIce.BoundedOddComponent.ofSeed_eq_of_mem
+
+#check @SquareIce.BoundedOddComponent.potential_ofSeed
+#print axioms SquareIce.BoundedOddComponent.potential_ofSeed
+
+#check @SquareIce.BoundedOddComponent.fill_ofSeed
+#print axioms SquareIce.BoundedOddComponent.fill_ofSeed
+
+#check @SquareIce.TorusLimit.oddOpenStep_segment_subset_agreementComplement
+#print axioms SquareIce.TorusLimit.oddOpenStep_segment_subset_agreementComplement
+
+#check @SquareIce.TorusLimit.agreementDiagonal_of_componentBoundary
+#print axioms SquareIce.TorusLimit.agreementDiagonal_of_componentBoundary
+
+#check @SquareIce.TorusLimit.finite_complementComponent_of_isBounded_planar
+#print axioms SquareIce.TorusLimit.finite_complementComponent_of_isBounded_planar
+
+#check @SquareIce.TorusLimit.measurableSet_complementComponent_eq_finite
+#print axioms SquareIce.TorusLimit.measurableSet_complementComponent_eq_finite
+
+#check @SquareIce.TorusLimit.ae_allOddFacesFinite_of_unpinned_agreementComponents
+#print axioms SquareIce.TorusLimit.ae_allOddFacesFinite_of_unpinned_agreementComponents
+
+#check @SquareIce.TorusLimit.planarComponent_subset_of_surroundingAgreementCircuit
+#print axioms SquareIce.TorusLimit.planarComponent_subset_of_surroundingAgreementCircuit
+
+#check @SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_nested_circuit_tail
+#print axioms SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_nested_circuit_tail
