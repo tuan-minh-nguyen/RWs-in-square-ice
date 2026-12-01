@@ -87,7 +87,7 @@ theorem exists_logarithmic_splitting_index (a N : ℕ) {T : ℝ} (hT : 1 ≤ T)
         (max 0 (Real.log (Real.sqrt T / (2 : ℝ)^N)) +
           (a + 2 : ℕ) * Real.log L) / Real.log 2 := by
       rw [hdiff]
-      exact div_le_div_of_nonneg_right (add_le_add_right (le_max_right _ _) _) hlog2.le
+      exact div_le_div_of_nonneg_right (add_le_add (le_max_right _ _) le_rfl) hlog2.le
     change (J : ℝ) - N ≤ _
     dsimp only [L] at hdiff'
     linarith only [hceil',hdiff']
