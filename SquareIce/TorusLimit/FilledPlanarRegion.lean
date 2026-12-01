@@ -22,17 +22,17 @@ private theorem isPreconnected_compl_planarClosedBall (c : ℝ × ℝ) (r : ℝ)
   have hb : IsPreconnected bottom := (convex_halfSpace_lt hsnd _).isPreconnected
   have hrt : (right ∩ top).Nonempty := by
     refine ⟨(c.1 + r + 1, c.2 + r + 1), ?_, ?_⟩ <;>
-      simp only [right, top, mem_setOf_eq] <;> linarith
+      simp only [right, top, mem_ofPred_eq] <;> linarith
   have hrtl : ((right ∪ top) ∩ left).Nonempty := by
     refine ⟨(c.1 - r - 1, c.2 + r + 1), Or.inr ?_, ?_⟩ <;>
-      simp only [top, left, mem_setOf_eq] <;> linarith
+      simp only [top, left, mem_ofPred_eq] <;> linarith
   have hrtlb : (((right ∪ top) ∪ left) ∩ bottom).Nonempty := by
     refine ⟨(c.1 - r - 1, c.2 - r - 1), Or.inr ?_, ?_⟩ <;>
-      simp only [left, bottom, mem_setOf_eq] <;> linarith
+      simp only [left, bottom, mem_ofPred_eq] <;> linarith
   have heq : (closedBall c r)ᶜ = ((right ∪ top) ∪ left) ∪ bottom := by
     ext p
     simp only [mem_compl_iff, mem_closedBall, Prod.dist_eq, Real.dist_eq, max_le_iff,
-      abs_le, mem_union, right, top, left, bottom, mem_setOf_eq]
+      abs_le, mem_union, right, top, left, bottom, mem_ofPred_eq]
     simp only [not_and_or, not_le]
     constructor
     · rintro ((hl' | hr') | (hb' | ht'))

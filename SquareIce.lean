@@ -284,6 +284,7 @@ import SquareIce.TorusLimit.PlaneAgreementComponents
 import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.TorusLimit.OddFaceInPlanarComponent
 import SquareIce.TorusLimit.PlanarComponentRadius
+import SquareIce.TorusLimit.M2PlanarRadiusPaperClient
 import SquareIce.TorusLimit.PlanarExternalBoundary
 import SquareIce.Probability.RaySpinkaAdaptiveLoop
 import SquareIce.TorusLimit.SourceInitialDyadicCell
@@ -1837,6 +1838,7 @@ import SquareIce.TorusLimit.FiniteModelConditionalAssociationObstruction
 import SquareIce.TorusLimit.NondegenerateSurroundingCircuitBridge
 import SquareIce.TorusLimit.ExposedStartFibreObstruction
 import SquareIce.TorusLimit.GeometricPartialCircuitEvents
+import SquareIce.TorusLimit.M6GeometricFidelityClient
 import SquareIce.TorusLimit.ExposedDomainStabilityObstruction
 import SquareIce.TorusLimit.ProjectedBothZeroFourPointObstruction
 import SquareIce.TorusLimit.GeometricHighestPathObstruction
@@ -1880,6 +1882,7 @@ import SquareIce.Probability.DCKMOEnlargedBoundary
 import SquareIce.Probability.DCKMOCrossingComparison
 import SquareIce.Probability.DCKMOFixedExteriorRestriction
 import SquareIce.Probability.DCKMODomainChange
+import SquareIce.Probability.DCKMODomainChangeClient
 import SquareIce.Probability.DCKMOPrimalDomains
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace

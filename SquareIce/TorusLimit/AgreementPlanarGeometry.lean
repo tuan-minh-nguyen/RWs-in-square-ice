@@ -20,7 +20,7 @@ def embeddedAgreementEdges (h : Lattice → ℤ) : Set (ℝ × ℝ) :=
 theorem embeddedAgreementEdges_sub_even {h : Lattice → ℤ} {a : ℤ} (ha : Even a) :
     embeddedAgreementEdges (fun z => h z - a) = embeddedAgreementEdges h := by
   ext p
-  simp only [embeddedAgreementEdges, Set.mem_setOf_eq, agreementDiagonal_sub_even_iff ha]
+  simp only [embeddedAgreementEdges, Set.mem_ofPred_eq, agreementDiagonal_sub_even_iff ha]
 
 private theorem oddFace_mem_agreementComplement
     (h : Lattice → ℤ) {v : Lattice} (hv : OddFace v) :
