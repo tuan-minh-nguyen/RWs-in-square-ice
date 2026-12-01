@@ -23,3 +23,9 @@ example (v : Vertex meanAuditCell → ℝ) (hv : vertexMean meanAuditCell v = 0)
 end
 
 end SquareIce.CellGrid.Rect
+
+#check @SquareIce.CellGrid.Rect.nextOrLast
+#print axioms SquareIce.CellGrid.Rect.nextOrLast
+
+#check @SquareIce.CellGrid.Rect.square_edge_array_variance_le
+#print axioms SquareIce.CellGrid.Rect.square_edge_array_variance_le
