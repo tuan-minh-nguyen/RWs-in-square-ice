@@ -29,6 +29,14 @@ open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
 
 noncomputable section
 
+-- Match the local normalization in Mathlib.Analysis.Fourier.AddCircleMulti.
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+
+
 /-- The lattice identification used only for the torus frequencies. -/
 def frequencyLattice (z : Frequency) : Lattice := (z 0, z 1)
 

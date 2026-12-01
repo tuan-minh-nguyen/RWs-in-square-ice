@@ -90,7 +90,7 @@ theorem massive_mixed_energy_eq_zero (D : StationaryModel)
       translateLp D 2 z (walkResolvent D 2 μ g) := by
     exact congrArg (fun L : phaseH D →L[ℂ] phaseH D => L g)
       (convolutionOperator_comp_translate_comm D 2 z
-        (SquareIce.MassiveHeat.summable_complexWalkKernel hμ))
+        (summable_complexWalkKernel hμ))
   have he : ⟪f, walkResolvent D 2 μ g⟫_ℂ =
       -⟪f, walkResolvent D 2 μ g⟫_ℂ := by
     calc

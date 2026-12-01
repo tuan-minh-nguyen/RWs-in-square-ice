@@ -22,6 +22,14 @@ open SquareIce.Analysis.O2FiniteSpectralDensity
 
 noncomputable section
 
+-- Match the local normalization in Mathlib.Analysis.Fourier.AddCircleMulti.
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+
+
 /-- Positive definiteness of the covariance sequence, in its finite
 quadratic form definition. -/
 def PositiveCovariance (c : Frequency → ℂ) : Prop :=

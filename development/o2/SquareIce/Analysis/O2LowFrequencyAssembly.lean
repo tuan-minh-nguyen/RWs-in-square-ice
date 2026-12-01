@@ -23,7 +23,7 @@ open SquareIce.Analysis.O2DyadicSummation
 noncomputable section
 
 /-- Scalar threshold for the manuscript's splitting index. -/
-theorem splitting_threshold (a J : ℕ) (T L B : ℝ) (hT : 0 ≤ T)
+theorem splitting_threshold (a J : ℕ) (T L B : ℝ) (_hT : 0 ≤ T)
     (hL : 0 < L) (hB : 0 ≤ B)
     (hJ : (J : ℝ) + 1 ≤ B * L)
     (hpow : Real.sqrt T * L ^ (a + 2) ≤ (2 : ℝ) ^ J)
@@ -43,7 +43,7 @@ theorem splitting_threshold (a J : ℕ) (T L B : ℝ) (hT : 0 ≤ T)
 
 /-- The prefix length is zero when the first band is beyond the
 chosen splitting index. This version also covers that case. -/
-theorem splitting_threshold_shift (a N J : ℕ) (T : ℝ) (hT : 0 ≤ T)
+theorem splitting_threshold_shift (a N J : ℕ) (T : ℝ) (_hT : 0 ≤ T)
     (hJ : Real.sqrt T * dyadicRate a J ≤ 1)
     (hN : J ≤ N → Real.sqrt T * dyadicRate a N ≤ 1) :
     Real.sqrt T * dyadicRate a (N + (J - N)) ≤ 1 := by
@@ -95,15 +95,17 @@ theorem summed_halfRate_corrector
 /-- The last deterministic comparison in qlow8, after the genuine
 forward/backward maximal eighth-moment estimate has been established. -/
 theorem eighth_moment_comparison (T C L A u g : ℝ)
-    (hT : 0 ≤ T) (hC : 0 ≤ C) (hL : 0 ≤ L) (hu : 0 ≤ u) (hg : 0 ≤ g)
+    (hT : 0 ≤ T) (hC : 0 ≤ C) (_hL : 0 ≤ L) (hu : 0 ≤ u) (hg : 0 ≤ g)
     (hu' : u ≤ Real.sqrt T * L) (hg' : g ≤ L)
     (hA : A ≤ C * (T ^ 4 * g ^ 8 + u ^ 8)) :
     A ≤ 2 * C * T ^ 4 * L ^ 8 := by
   have hgu := pow_le_pow_left₀ hg hg' 8
   have huu := pow_le_pow_left₀ hu hu' 8
   have he : (Real.sqrt T * L) ^ 8 = T ^ 4 * L ^ 8 := by
-    rw [mul_pow, show (8 : ℕ) = 2 * 4 by decide, pow_mul, Real.sq_sqrt hT]
-    ring
+    calc
+      _ = (Real.sqrt T)^8 * L^8 := mul_pow _ _ _
+      _ = ((Real.sqrt T)^2)^4 * L^8 := by rw [← pow_mul]; norm_num
+      _ = _ := by rw [Real.sq_sqrt hT]
   rw [he] at huu
   calc
     A ≤ C * (T ^ 4 * g ^ 8 + u ^ 8) := hA

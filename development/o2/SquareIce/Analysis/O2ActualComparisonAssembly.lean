@@ -107,8 +107,6 @@ theorem actual_comparison_derivatives
     streamGradientMassUniformConstant p ≤ C := by linarith
   have hC'0 : 0 ≤ 4 + ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
     streamGradientMassUniformConstant p := by linarith
-  have hb0 : 0 ≤ B := (norm_nonneg _).trans hB
-  have ha0 : 0 ≤ A := (norm_nonneg _).trans hA
   have hsum : 0 ≤ ‖a‖+‖b‖ := by positivity
   have h₁ := norm_difference_comparisonV_le D p hp hμ ψ a b i
   have h₂ := norm_difference_comparisonW_le D p hp hμ ψ a b i

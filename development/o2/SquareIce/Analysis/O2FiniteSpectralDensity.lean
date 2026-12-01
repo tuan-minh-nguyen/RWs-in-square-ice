@@ -20,6 +20,14 @@ namespace SquareIce.Analysis.O2FiniteSpectralDensity
 
 noncomputable section
 
+-- Match the local normalization in Mathlib.Analysis.Fourier.AddCircleMulti.
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+
+
 abbrev Torus := UnitAddTorus (Fin 2)
 abbrev Frequency := Fin 2 → ℤ
 
@@ -170,10 +178,16 @@ theorem ae_nonneg_covariancePolynomial (ν : Measure Torus) [IsFiniteMeasure ν]
   have hg : Continuous g := (Complex.continuous_re.comp P.continuous).neg.max continuous_const
   let f : C(Torus, ℂ) := ⟨fun x => (g x : ℂ), Complex.continuous_ofReal.comp hg⟩
   have h := integral_eq_covariancePolynomial ν s c hzero hν f
-  have hre := congrArg Complex.re h
+  have hre := congrArg (RCLike.re : ℂ → ℝ) h
+  change RCLike.re (∫ x, f x ∂ν) =
+    RCLike.re (∫ x, f x * P x) at hre
   rw [← integral_re (integrable_continuous ν f),
     ← integral_re (integrable_continuous volume (f * P))] at hre
-  change (∫ x, g x ∂ν) = ∫ x, g x * (P x).re at hre
+  have hleft (x : Torus) : RCLike.re (f x) = g x := rfl
+  have hright (x : Torus) : RCLike.re (f x * P x) = g x * (P x).re := by
+    change ((g x : ℂ) * P x).re = _
+    simp [Complex.mul_re]
+  simp_rw [hleft,hright] at hre
   have hpoint (x : Torus) : g x * (P x).re = -(g x ^ 2) := by
     dsimp [g]
     by_cases hx : 0 ≤ (P x).re
