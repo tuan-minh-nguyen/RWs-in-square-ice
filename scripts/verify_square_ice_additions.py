@@ -1148,6 +1148,7 @@ AUDITS = [
     "CommonLawCoherentGeometryAudit.lean",
     "O3FinalExpectationAudit.lean",
     "O3NormalizedMomentAudit.lean",
+    "O3ActualCellContractionStatisticsAudit.lean",
     "ActualStrictAnnulusInterfaceAudit.lean",
     "ActualStrictAnnulusProtectiveMomentAudit.lean",
     "ActualSameScaleCrossingBridgeAudit.lean",
