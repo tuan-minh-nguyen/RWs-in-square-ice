@@ -1,0 +1,746 @@
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/o123-signature-comparison/O1DevelopmentDump1.lean:38:2: error: Type mismatch: After simplification, term
+  measurePreserving_componentFlip_of_evenTorusLimit hraw (↑i) i.property
+ has type
+  @MeasurePreserving Environment Environment instMeasurableSpaceEnvironment instMeasurableSpaceEnvironment
+    (fun ω => if hC : (complementComponent (normalizedHeight ω) ↑i).Finite then environmentComponentFlip ω ⋯ hC else ω)
+    ↑E.law ↑E.law
+but is expected to have type
+  @MeasurePreserving Environment Environment instMeasurableSpaceEnvironment instMeasurableSpaceEnvironment
+    (boundedComponentFlip ↑i ⋯) ↑E.law ↑E.law
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/o123-signature-comparison/O1DevelopmentDump1.lean:152:42: error: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      MeasurePreserving (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip ↑i ⋯)
+        E.model.π E.model.π
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+      MeasurableSet B →
+        ∫ (ω : SquareIce.Environment) in B,
+            if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+            else 0 ∂E.model.π =
+          ∫ (ω : SquareIce.Environment) in B,
+            SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂E.model.π
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.simultaneous_markedSignLaw_of_commonLimit : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) →
+    ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} {arrows : Ω → SquareIce.Environment},
+      AEMeasurable arrows μ →
+        Measure.map arrows μ = E.model.π →
+          ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → ℤ),
+            (∀ᵐ (s : Ω) ∂μ, SquareIce.HeightRep (arrows s) (height s) ∧ Even (height s 0)) →
+              (∀ᵐ (s : Ω) ∂μ,
+                  ∀ (seed : ℤ × ℤ),
+                    SquareIce.OddFace seed →
+                      Bornology.IsBounded
+                        (connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges (height s))ᶜ
+                          (Pick.toReal seed))) →
+                (∀ᵐ (ω : SquareIce.Environment) ∂E.model.π,
+                    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                        SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+                      ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex), GoodSeeds s ω) ∧
+                  ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                    (B : Set SquareIce.Environment),
+                    MeasurableSet B →
+                      ∫ (ω : SquareIce.Environment) in B,
+                          if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+                          else 0 ∂E.model.π =
+                        ∫ (ω : SquareIce.Environment) in B,
+                          SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂E.model.π
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_fixedStratum : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+      MeasurableSet B →
+        ∀ (n : ℕ),
+          (∀ᵐ (ω : SquareIce.Environment) ∂E.model.π.restrict B,
+              SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum σ n ω) →
+            ∫ (ω : SquareIce.Environment) in B,
+                if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+                else 0 ∂E.model.π =
+              ∫ (_ω : SquareIce.Environment) in B, (2 ^ n)⁻¹ ∂E.model.π
+SquareIce.TorusLimit.O1PlanarBatch.closure_subset_fill : ∀ (C : Set (ℝ × ℝ)),
+  closure C ⊆ SquareIce.TorusLimit.filledPlanarRegion C
+@SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {C : Set (ℝ × ℝ)} {e : SquareIce.InfiniteVolume.Lattice × SquareIce.InfiniteVolume.Lattice},
+  e ∈ SquareIce.TorusLimit.planarExternalBoundaryEdges h C →
+    segment ℝ (Pick.toReal e.1) (Pick.toReal e.2) ⊆ SquareIce.TorusLimit.filledPlanarRegion C
+@SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → ℤ} {p : ℝ × ℝ} {S : Set (ℝ × ℝ)},
+  p ∈ (SquareIce.TorusLimit.embeddedAgreementEdges h)ᶜ →
+    p ∈ (SquareIce.TorusLimit.embeddedAgreementEdges g)ᶜ →
+      connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges h)ᶜ p ⊆ S →
+        connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges g)ᶜ p ⊆ S →
+          (∀ z ∈ S,
+              z ∈ SquareIce.TorusLimit.embeddedAgreementEdges h ↔ z ∈ SquareIce.TorusLimit.embeddedAgreementEdges g) →
+            connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges h)ᶜ p =
+              connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges g)ᶜ p
+@SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq : ∀ {h g : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {v : SquareIce.InfiniteVolume.Lattice} {L : ℝ},
+  connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges h)ᶜ (Pick.toReal v) =
+      connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges g)ᶜ (Pick.toReal v) →
+    (SquareIce.TorusLimit.PlanarComponentRadiusGt h v L ↔ SquareIce.TorusLimit.PlanarComponentRadiusGt g v L)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.simultaneous_markedSignLaw_of_commonLimit' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_fixedStratum' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'SquareIce.TorusLimit.O1PlanarBatch.closure_subset_fill' depends on axioms: [propext, choice, Quot.sound]
+'SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill' depends on axioms: [propext, choice, Quot.sound]
+'SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq' depends on axioms: [propext, choice, Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.agreementDiagonal_iff_of_selectedField_eq : ∀
+  {ω η : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω =
+      SquareIce.ComponentBandBridge.CompatibleO1.selectedField η →
+    ∀ (u v : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.AgreementDiagonal (SquareIce.normalizedHeight ω) u v ↔
+        SquareIce.AgreementDiagonal (SquareIce.normalizedHeight η) u v
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.agreementDiagonal_iff_of_selectedField_eq' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.embeddedAgreementEdges_eq_of_selectedField_eq : ∀
+  {ω η : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω =
+      SquareIce.ComponentBandBridge.CompatibleO1.selectedField η →
+    SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω) =
+      SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight η)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.embeddedAgreementEdges_eq_of_selectedField_eq' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarRadiusGt_iff_of_selectedField_eq : ∀
+  {ω η : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω =
+      SquareIce.ComponentBandBridge.CompatibleO1.selectedField η →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice) (L : ℝ),
+      SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) v L ↔
+        SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight η) v L
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarRadiusGt_iff_of_selectedField_eq' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq : ∀
+  {ω η : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω =
+      SquareIce.ComponentBandBridge.CompatibleO1.selectedField η →
+    ∀ (p : ℝ × ℝ),
+      SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight ω)
+          (connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω))ᶜ p) =
+        SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight η)
+          (connectedComponentIn (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight η))ᶜ p)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3 : ∀
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy),
+  SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+    ∃ E,
+      Tendsto SquareIce.TorusLimit.evenTorusProbability atTop (𝓝 E.law) ∧
+        Tendsto SquareIce.TorusLimit.zeroWindingProbability atTop (𝓝 E.law) ∧
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model ∧
+            ∃ K,
+              0 < K ∧
+                ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                  K⁻¹ * SquareIce.TorusLimit.logL1Distance x y ≤ SquareIce.TorusLimit.heightSecondMoment E.model.π x y ∧
+                    SquareIce.TorusLimit.heightSecondMoment E.model.π x y ≤ K * SquareIce.TorusLimit.logL1Distance x y
+'SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+@SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_source_defect : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {μ : Measure Ω} {π : Measure SquareIce.Environment} {arrows : Ω → SquareIce.Environment},
+  Measurable arrows →
+    Measure.map arrows μ = π →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → ℤ),
+        (∀ᵐ (s : Ω) ∂μ, SquareIce.HeightRep (arrows s) (height s) ∧ Even (height s 0)) →
+          ∀ (B : Set SquareIce.Environment),
+            MeasurableSet B →
+              ∀ (seed : SquareIce.InfiniteVolume.Lattice) {L : ℝ},
+                64 ≤ L →
+                  π ({ω | SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) seed L} ∩ B) ≤
+                    μ
+                      ({s | ¬Nonempty (SquareIce.JordanNestedAlternatingCircuits (height s) seed 4 ⌊L / 8⌋₊)} ∩
+                        arrows ⁻¹' B)
+'SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_source_defect' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_of_source_conditional : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {μ : Measure Ω} {π : Measure SquareIce.Environment} {arrows : Ω → SquareIce.Environment},
+  Measurable arrows →
+    Measure.map arrows μ = π →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → ℤ),
+        (∀ᵐ (s : Ω) ∂μ, SquareIce.HeightRep (arrows s) (height s) ∧ Even (height s 0)) →
+          ∀ (B : Set SquareIce.Environment),
+            MeasurableSet B →
+              ∀ (seed : SquareIce.InfiniteVolume.Lattice) {L : ℝ},
+                64 ≤ L →
+                  ∀ (q : ℝ≥0∞),
+                    μ
+                          ({s | ¬Nonempty (SquareIce.JordanNestedAlternatingCircuits (height s) seed 4 ⌊L / 8⌋₊)} ∩
+                            arrows ⁻¹' B) ≤
+                        q * μ (arrows ⁻¹' B) →
+                      π ({ω | SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) seed L} ∩ B) ≤
+                        q * π B
+'SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_of_source_conditional' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.agreementDiagonal_iff_of_selectedField_eq|EXPLICIT|∀
+  {ω η : SquareIce.Environment},
+  @Eq (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (u v : SquareIce.InfiniteVolume.Lattice),
+      Iff (SquareIce.AgreementDiagonal (SquareIce.normalizedHeight ω) u v)
+        (SquareIce.AgreementDiagonal (SquareIce.normalizedHeight η) u v)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit|EXPLICIT|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto Nat
+      (@MeasureTheory.ProbabilityMeasure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+      (@nhds
+        (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.embeddedAgreementEdges_eq_of_selectedField_eq|EXPLICIT|∀
+  {ω η : SquareIce.Environment},
+  @Eq (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+    @Eq (Set (Prod Real Real)) (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω))
+      (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight η))|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_fixedStratum|EXPLICIT|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto Nat
+      (@MeasureTheory.ProbabilityMeasure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+      (@nhds
+        (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law) →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+      @MeasurableSet SquareIce.Environment SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+        ∀ (n : Nat),
+          @Filter.Eventually SquareIce.Environment
+              (fun ω => @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.FairStratum s σ n ω)
+              (@MeasureTheory.ae SquareIce.Environment
+                (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                ⋯
+                (@MeasureTheory.Measure.restrict SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)) →
+            @Eq Real
+              (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.Measure.restrict SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                fun ω =>
+                @ite Real
+                  (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                    (@Set.instMembership SquareIce.Environment)
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω)
+                  (Classical.propDecidable
+                    (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                      (@Set.instMembership SquareIce.Environment)
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω))
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+              (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.Measure.restrict SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                fun _ω =>
+                @Inv.inv Real Real.instInv
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    n))|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit|EXPLICIT|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto Nat
+      (@MeasureTheory.ProbabilityMeasure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+      (@nhds
+        (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law) →
+    ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool) (B : Set SquareIce.Environment),
+      @MeasurableSet SquareIce.Environment SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+        @Eq Real
+          (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@MeasureTheory.Measure.restrict SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+            fun ω =>
+            @ite Real
+              (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                (@Set.instMembership SquareIce.Environment)
+                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω)
+              (Classical.propDecidable
+                (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                  (@Set.instMembership SquareIce.Environment)
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+          (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@MeasureTheory.Measure.restrict SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+            fun ω => @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage s σ ω)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit|EXPLICIT|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto Nat
+      (@MeasureTheory.ProbabilityMeasure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+      (@nhds
+        (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law) →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @MeasureTheory.MeasurePreserving SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+          (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯)
+        E.model.π E.model.π|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq|EXPLICIT|∀
+  {ω η : SquareIce.Environment},
+  @Eq (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (p : Prod Real Real),
+      @Eq (Set (Prod SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+        (SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight ω)
+          (@connectedComponentIn (Prod Real Real)
+            (@instTopologicalSpaceProd Real Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+            (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+              (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+            p))
+        (SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight η)
+          (@connectedComponentIn (Prod Real Real)
+            (@instTopologicalSpaceProd Real Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+            (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+              (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight η)))
+            p))|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarRadiusGt_iff_of_selectedField_eq|EXPLICIT|∀
+  {ω η : SquareIce.Environment},
+  @Eq (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+      (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice) (L : Real),
+      Iff (SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) v L)
+        (SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight η) v L)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.simultaneous_markedSignLaw_of_commonLimit|EXPLICIT|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto Nat
+      (@MeasureTheory.ProbabilityMeasure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+      (@nhds
+        (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law) →
+    ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : @MeasureTheory.Measure Ω inst}
+      {arrows : Ω → SquareIce.Environment},
+      @AEMeasurable Ω SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment inst arrows μ →
+        @Eq (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.Measure.map Ω SquareIce.Environment inst
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows μ)
+            E.model.π →
+          ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+            @Filter.Eventually Ω
+                (fun s =>
+                  And (SquareIce.HeightRep (arrows s) (height s))
+                    (@Even Int Int.instAdd
+                      (height s
+                        (@OfNat.ofNat SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                          (@Zero.toOfNat0 SquareIce.InfiniteVolume.Lattice
+                            (@Prod.instZero Int Int
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))))))))
+                (@MeasureTheory.ae Ω (@MeasureTheory.Measure Ω inst) (@MeasureTheory.Measure.instFunLike Ω inst) ⋯ μ) →
+              @Filter.Eventually Ω
+                  (fun s =>
+                    ∀ (seed : Prod Int Int),
+                      SquareIce.OddFace seed →
+                        @Bornology.IsBounded (Prod Real Real)
+                          (@Prod.instBornology Real Real (@PseudoMetricSpace.toBornology Real Real.pseudoMetricSpace)
+                            (@PseudoMetricSpace.toBornology Real Real.pseudoMetricSpace))
+                          (@connectedComponentIn (Prod Real Real)
+                            (@instTopologicalSpaceProd Real Real
+                              (@UniformSpace.toTopologicalSpace Real
+                                (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                              (@UniformSpace.toTopologicalSpace Real
+                                (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+                            (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+                              (SquareIce.TorusLimit.embeddedAgreementEdges (height s)))
+                            (Pick.toReal seed)))
+                  (@MeasureTheory.ae Ω (@MeasureTheory.Measure Ω inst) (@MeasureTheory.Measure.instFunLike Ω inst) ⋯
+                    μ) →
+                And
+                  (@Filter.Eventually SquareIce.Environment
+                    (fun ω =>
+                      And
+                        (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                          SquareIce.ComponentBandBridge.FiniteComponentAt
+                            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                        (∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+                          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                    (@MeasureTheory.ae SquareIce.Environment
+                      (@MeasureTheory.Measure SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      ⋯ E.model.π))
+                  (∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                    (B : Set SquareIce.Environment),
+                    @MeasurableSet SquareIce.Environment
+                        SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+                      @Eq Real
+                        (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@MeasureTheory.Measure.restrict SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                          fun ω =>
+                          @ite Real
+                            (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                              (@Set.instMembership SquareIce.Environment)
+                              (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω)
+                            (Classical.propDecidable
+                              (@Membership.mem SquareIce.Environment (Set SquareIce.Environment)
+                                (@Set.instMembership SquareIce.Environment)
+                                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent s σ) ω))
+                            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+                        (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@MeasureTheory.Measure.restrict SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                          fun ω =>
+                          @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage s σ
+                            ω))|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3|EXPLICIT|∀
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy),
+  SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+    ∃ E,
+      And
+        (@Filter.Tendsto Nat
+          (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop Nat Nat.instPreorder)
+          (@nhds
+            (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto Nat
+            (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop Nat Nat.instPreorder)
+            (@nhds
+              (@MeasureTheory.ProbabilityMeasure SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+              E.law))
+          (And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+            (∃ K,
+              And (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) K)
+                (∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                  And
+                    (@LE.le Real Real.instLE
+                      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Inv.inv Real Real.instInv K)
+                        (SquareIce.TorusLimit.logL1Distance x y))
+                      (SquareIce.TorusLimit.heightSecondMoment E.model.π x y))
+                    (@LE.le Real Real.instLE (SquareIce.TorusLimit.heightSecondMoment E.model.π x y)
+                      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) K
+                        (SquareIce.TorusLimit.logL1Distance x y)))))))|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.closure_subset_fill|EXPLICIT|∀ (C : Set (Prod Real Real)),
+  @LE.le (Set (Prod Real Real)) (@Set.instLE (Prod Real Real))
+    (@closure (Prod Real Real)
+      (@instTopologicalSpaceProd Real Real
+        (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+        (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+      C)
+    (SquareIce.TorusLimit.filledPlanarRegion C)|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill|EXPLICIT|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {C : Set (Prod Real Real)}
+  {e : Prod SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem (Prod SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)
+      (Set (Prod SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (@Set.instMembership (Prod SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (SquareIce.TorusLimit.planarExternalBoundaryEdges h C) e →
+    @LE.le (Set (Prod Real Real)) (@Set.instLE (Prod Real Real))
+      (@segment Real (Prod Real Real) Real.semiring Real.partialOrder
+        (@Prod.instAddCommMonoid Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+        (@Prod.instSMul Real Real Real (@instSMulOfMul Real Real.instMul) (@instSMulOfMul Real Real.instMul))
+        (Pick.toReal (@Prod.fst SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice e))
+        (Pick.toReal (@Prod.snd SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice e)))
+      (SquareIce.TorusLimit.filledPlanarRegion C)|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_of_source_conditional|EXPLICIT|∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {μ : @MeasureTheory.Measure Ω inst}
+  {π : @MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {arrows : Ω → SquareIce.Environment},
+  @Measurable Ω SquareIce.Environment inst SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows →
+    @Eq (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.map Ω SquareIce.Environment inst SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          arrows μ)
+        π →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        @Filter.Eventually Ω
+            (fun s =>
+              And (SquareIce.HeightRep (arrows s) (height s))
+                (@Even Int Int.instAdd
+                  (height s
+                    (@OfNat.ofNat SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                      (@Zero.toOfNat0 SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instZero Int Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))))))))
+            (@MeasureTheory.ae Ω (@MeasureTheory.Measure Ω inst) (@MeasureTheory.Measure.instFunLike Ω inst) ⋯ μ) →
+          ∀ (B : Set SquareIce.Environment),
+            @MeasurableSet SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment B →
+              ∀ (seed : SquareIce.InfiniteVolume.Lattice) {L : Real},
+                @LE.le Real Real.instLE
+                    (@OfNat.ofNat Real (nat_lit 64) (@instOfNatAtLeastTwo Real (nat_lit 64) Real.instNatCast ⋯)) L →
+                  ∀ (q : ENNReal),
+                    @LE.le ENNReal ENNReal.instLE
+                        (@DFunLike.coe (@MeasureTheory.Measure Ω inst) (Set Ω) (fun x => ENNReal)
+                          (@MeasureTheory.Measure.instFunLike Ω inst) μ
+                          (@Inter.inter (Set Ω) (@Set.instInter Ω)
+                            (@Set.ofPred Ω fun s =>
+                              Not
+                                (Nonempty
+                                  (SquareIce.JordanNestedAlternatingCircuits (height s) seed
+                                    (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                    (@Nat.floor Real Real.semiring Real.partialOrder
+                                      (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder
+                                        Real.instFloorRing)
+                                      (@HDiv.hDiv Real Real Real
+                                        (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) L
+                                        (@OfNat.ofNat Real (nat_lit 8)
+                                          (@instOfNatAtLeastTwo Real (nat_lit 8) Real.instNatCast ⋯)))))))
+                            (@Set.preimage Ω SquareIce.Environment arrows B)))
+                        (@HMul.hMul ENNReal ENNReal ENNReal
+                          (@instHMul ENNReal
+                            (@Distrib.toMul ENNReal
+                              (@instDistribOfSemiring ENNReal
+                                (@CommSemiring.toSemiring ENNReal ENNReal.instCommSemiring))))
+                          q
+                          (@DFunLike.coe (@MeasureTheory.Measure Ω inst) (Set Ω) (fun x => ENNReal)
+                            (@MeasureTheory.Measure.instFunLike Ω inst) μ
+                            (@Set.preimage Ω SquareIce.Environment arrows B))) →
+                      @LE.le ENNReal ENNReal.instLE
+                        (@DFunLike.coe
+                          (@MeasureTheory.Measure SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (Set SquareIce.Environment) (fun x => ENNReal)
+                          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          π
+                          (@Inter.inter (Set SquareIce.Environment) (@Set.instInter SquareIce.Environment)
+                            (@Set.ofPred SquareIce.Environment fun ω =>
+                              SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) seed L)
+                            B))
+                        (@HMul.hMul ENNReal ENNReal ENNReal
+                          (@instHMul ENNReal
+                            (@Distrib.toMul ENNReal
+                              (@instDistribOfSemiring ENNReal
+                                (@CommSemiring.toSemiring ENNReal ENNReal.instCommSemiring))))
+                          q
+                          (@DFunLike.coe
+                            (@MeasureTheory.Measure SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            (Set SquareIce.Environment) (fun x => ENNReal)
+                            (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            π B))|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_source_defect|EXPLICIT|∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {μ : @MeasureTheory.Measure Ω inst}
+  {π : @MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {arrows : Ω → SquareIce.Environment},
+  @Measurable Ω SquareIce.Environment inst SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows →
+    @Eq (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.map Ω SquareIce.Environment inst SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          arrows μ)
+        π →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        @Filter.Eventually Ω
+            (fun s =>
+              And (SquareIce.HeightRep (arrows s) (height s))
+                (@Even Int Int.instAdd
+                  (height s
+                    (@OfNat.ofNat SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                      (@Zero.toOfNat0 SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instZero Int Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))))))))
+            (@MeasureTheory.ae Ω (@MeasureTheory.Measure Ω inst) (@MeasureTheory.Measure.instFunLike Ω inst) ⋯ μ) →
+          ∀ (B : Set SquareIce.Environment),
+            @MeasurableSet SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment B →
+              ∀ (seed : SquareIce.InfiniteVolume.Lattice) {L : Real},
+                @LE.le Real Real.instLE
+                    (@OfNat.ofNat Real (nat_lit 64) (@instOfNatAtLeastTwo Real (nat_lit 64) Real.instNatCast ⋯)) L →
+                  @LE.le ENNReal ENNReal.instLE
+                    (@DFunLike.coe
+                      (@MeasureTheory.Measure SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      π
+                      (@Inter.inter (Set SquareIce.Environment) (@Set.instInter SquareIce.Environment)
+                        (@Set.ofPred SquareIce.Environment fun ω =>
+                          SquareIce.TorusLimit.PlanarComponentRadiusGt (SquareIce.normalizedHeight ω) seed L)
+                        B))
+                    (@DFunLike.coe (@MeasureTheory.Measure Ω inst) (Set Ω) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike Ω inst) μ
+                      (@Inter.inter (Set Ω) (@Set.instInter Ω)
+                        (@Set.ofPred Ω fun s =>
+                          Not
+                            (Nonempty
+                              (SquareIce.JordanNestedAlternatingCircuits (height s) seed
+                                (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                (@Nat.floor Real Real.semiring Real.partialOrder
+                                  (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+                                  (@HDiv.hDiv Real Real Real
+                                    (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) L
+                                    (@OfNat.ofNat Real (nat_lit 8)
+                                      (@instOfNatAtLeastTwo Real (nat_lit 8) Real.instNatCast ⋯)))))))
+                        (@Set.preimage Ω SquareIce.Environment arrows B)))|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement|EXPLICIT|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {p : Prod Real Real} {S : Set (Prod Real Real)},
+  @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+      (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+        (SquareIce.TorusLimit.embeddedAgreementEdges h))
+      p →
+    @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+        (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+          (SquareIce.TorusLimit.embeddedAgreementEdges g))
+        p →
+      @LE.le (Set (Prod Real Real)) (@Set.instLE (Prod Real Real))
+          (@connectedComponentIn (Prod Real Real)
+            (@instTopologicalSpaceProd Real Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+            (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+              (SquareIce.TorusLimit.embeddedAgreementEdges h))
+            p)
+          S →
+        @LE.le (Set (Prod Real Real)) (@Set.instLE (Prod Real Real))
+            (@connectedComponentIn (Prod Real Real)
+              (@instTopologicalSpaceProd Real Real
+                (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+              (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+                (SquareIce.TorusLimit.embeddedAgreementEdges g))
+              p)
+            S →
+          (∀ (z : Prod Real Real),
+              @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real)) S z →
+                Iff
+                  (@Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges h) z)
+                  (@Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges g) z)) →
+            @Eq (Set (Prod Real Real))
+              (@connectedComponentIn (Prod Real Real)
+                (@instTopologicalSpaceProd Real Real
+                  (@UniformSpace.toTopologicalSpace Real
+                    (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@UniformSpace.toTopologicalSpace Real
+                    (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+                (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+                  (SquareIce.TorusLimit.embeddedAgreementEdges h))
+                p)
+              (@connectedComponentIn (Prod Real Real)
+                (@instTopologicalSpaceProd Real Real
+                  (@UniformSpace.toTopologicalSpace Real
+                    (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@UniformSpace.toTopologicalSpace Real
+                    (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+                (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+                  (SquareIce.TorusLimit.embeddedAgreementEdges g))
+                p)|@@ENDSIG
+@@SIG|SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq|EXPLICIT|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {v : SquareIce.InfiniteVolume.Lattice} {L : Real},
+  @Eq (Set (Prod Real Real))
+      (@connectedComponentIn (Prod Real Real)
+        (@instTopologicalSpaceProd Real Real
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+        (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+          (SquareIce.TorusLimit.embeddedAgreementEdges h))
+        (Pick.toReal v))
+      (@connectedComponentIn (Prod Real Real)
+        (@instTopologicalSpaceProd Real Real
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+        (@Compl.compl (Set (Prod Real Real)) (@Set.instCompl (Prod Real Real))
+          (SquareIce.TorusLimit.embeddedAgreementEdges g))
+        (Pick.toReal v)) →
+    Iff (SquareIce.TorusLimit.PlanarComponentRadiusGt h v L)
+      (SquareIce.TorusLimit.PlanarComponentRadiusGt g v L)|@@ENDSIG

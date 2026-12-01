@@ -1,0 +1,205 @@
+@O1O3ProtectiveBatch.mem_centeredFaceBox_twice : ∀ {a v z : InfiniteVolume.Lattice} {R : ℕ},
+  v ∈ centeredFaceBox a R → z ∈ centeredFaceBox a R → z ∈ centeredFaceBox v (2 * R)
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.mem_centeredFaceBox_twice' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.circuitInAnnulus_recenter_zero : ∀ {a v : InfiniteVolume.Lattice} {r R : ℕ}
+  {γ : List InfiniteVolume.Lattice}, CircuitInAnnulus a r R γ → v ∈ centeredFaceBox a R → CircuitInAnnulus v 0 (2 * R) γ
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.circuitInAnnulus_recenter_zero' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.dualRadius_le_of_enclosing_circuit : ∀ {h : InfiniteVolume.Lattice → ℤ}
+  {a v : InfiniteVolume.Lattice} {κ : ℤ} {γ : List InfiniteVolume.Lattice} {r R : ℕ} (C : SignedAgreementCircuit h κ γ),
+  CircuitInAnnulus a r R γ →
+    v ∈ centeredFaceBox a R →
+      Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C) →
+        ∀ (hf : (complementComponent h v).Finite), dualRadius h v hf ≤ 1 + 4 * ↑R
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_le_of_enclosing_circuit' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.dualRadius_eq_of_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {v w : InfiniteVolume.Lattice}
+  (hv : (complementComponent h v).Finite) (hw : (complementComponent h w).Finite),
+  w ∈ complementComponent h v → dualRadius h v hv = dualRadius h w hw
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_eq_of_mem' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.large_component_disjoint_of_enclosing_circuit : ∀ {h : InfiniteVolume.Lattice → ℤ}
+  {a v : InfiniteVolume.Lattice} {κ : ℤ} {γ : List InfiniteVolume.Lattice} {r R : ℕ} (C : SignedAgreementCircuit h κ γ),
+  CircuitInAnnulus a r R γ →
+    ∀ (S : Set InfiniteVolume.Lattice),
+      (∀ w ∈ S, w ∈ centeredFaceBox a R) →
+        (∀ w ∈ S, OddFace w → Pick.toReal w ∈ boundedComplementInterior (agreementCircuitPolygon C)) →
+          OddFace v →
+            ∀ (hf : (complementComponent h v).Finite),
+              1 + 4 * ↑R < dualRadius h v hf → Disjoint S (complementComponent h v)
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.large_component_disjoint_of_enclosing_circuit' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.componentPotential_eq_of_path_disjoint : ∀ {h : InfiniteVolume.Lattice → ℤ}
+  {v x y : InfiniteVolume.Lattice} (hf : (complementComponent h v).Finite) (S : Set InfiniteVolume.Lattice),
+  Disjoint S (complementComponent h v) →
+    Relation.ReflTransGen (fun u w => Adjacent u w ∧ u ∈ S ∧ w ∈ S) x y →
+      componentPotential h v hf x = componentPotential h v hf y
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.componentPotential_eq_of_path_disjoint' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@O1O3ProtectiveBatch.protective_of_enclosing_circuit : ∀ {D : StationaryModel} {ι : Type u_1} (B : AEActualBandData D ι)
+  (ω : Environment) {a x y : InfiniteVolume.Lattice} {κ : ℤ} {γ : List InfiniteVolume.Lattice} {r R : ℕ}
+  (C : SignedAgreementCircuit (normalizedHeight ω) κ γ),
+  CircuitInAnnulus a r R γ →
+    ∀ (S : Set InfiniteVolume.Lattice),
+      (∀ w ∈ S, w ∈ centeredFaceBox a R) →
+        (∀ w ∈ S, OddFace w → Pick.toReal w ∈ boundedComplementInterior (agreementCircuitPolygon C)) →
+          Relation.ReflTransGen (fun u w => Adjacent u w ∧ u ∈ S ∧ w ∈ S) x y →
+            1 + 4 * ↑R ≤ B.scale → ShellConstantBetween B x y ω
+'SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.protective_of_enclosing_circuit' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.circuitInAnnulus_recenter_zero|EXPLICIT|∀
+  {a v : SquareIce.InfiniteVolume.Lattice} {r R : Nat} {γ : List SquareIce.InfiniteVolume.Lattice},
+  SquareIce.CircuitInAnnulus a r R γ →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) v →
+      SquareIce.CircuitInAnnulus v (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) R)
+        γ|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.componentPotential_eq_of_path_disjoint|EXPLICIT|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {v x y : SquareIce.InfiniteVolume.Lattice}
+  (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)) (S : Set SquareIce.InfiniteVolume.Lattice),
+  @Disjoint (Set SquareIce.InfiniteVolume.Lattice)
+      (@CompletePartialOrder.toPartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+        (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+          (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+      (@CompletePartialOrder.toOrderBot (Set SquareIce.InfiniteVolume.Lattice)
+        (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+          (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+      S (SquareIce.complementComponent h v) →
+    @Relation.ReflTransGen SquareIce.InfiniteVolume.Lattice
+        (fun u w =>
+          And (SquareIce.Adjacent u w)
+            (And
+              (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S u)
+              (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w)))
+        x y →
+      @Eq Int (SquareIce.componentPotential h v hf x) (SquareIce.componentPotential h v hf y)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_eq_of_mem|EXPLICIT|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {v w : SquareIce.InfiniteVolume.Lattice}
+  (hv : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v))
+  (hw : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h w)),
+  @Membership.mem SquareIce.InfiniteVolume.Lattice (Set (Prod Int Int)) (@Set.instMembership (Prod Int Int))
+      (SquareIce.complementComponent h v) w →
+    @Eq Real (SquareIce.dualRadius h v hv) (SquareIce.dualRadius h w hw)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_le_of_enclosing_circuit|EXPLICIT|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {a v : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat} (C : SquareIce.SignedAgreementCircuit h κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) v →
+      @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+          (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal v) →
+        ∀ (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)),
+          @LE.le Real Real.instLE (SquareIce.dualRadius h v hf)
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                (@Nat.cast Real Real.instNatCast R)))|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.large_component_disjoint_of_enclosing_circuit|EXPLICIT|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {a v : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat} (C : SquareIce.SignedAgreementCircuit h κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    ∀ (S : Set SquareIce.InfiniteVolume.Lattice),
+      (∀ (w : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+              (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+              (SquareIce.centeredFaceBox a R) w) →
+        (∀ (w : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+              SquareIce.OddFace w →
+                @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal w)) →
+          SquareIce.OddFace v →
+            ∀ (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)),
+              @LT.lt Real Real.instLT
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                      (@Nat.cast Real Real.instNatCast R)))
+                  (SquareIce.dualRadius h v hf) →
+                @Disjoint (Set SquareIce.InfiniteVolume.Lattice)
+                  (@CompletePartialOrder.toPartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                    (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                      (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+                          (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+                  (@CompletePartialOrder.toOrderBot (Set SquareIce.InfiniteVolume.Lattice)
+                    (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                      (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+                          (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+                  S (SquareIce.complementComponent h v)|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.mem_centeredFaceBox_twice|EXPLICIT|∀
+  {a v z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+      (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+      (SquareIce.centeredFaceBox a R) v →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) z →
+      @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox v
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            R))
+        z|@@ENDSIG
+@@SIG|SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.protective_of_enclosing_circuit|EXPLICIT|∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (ω : SquareIce.Environment) {a x y : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+  (C : SquareIce.SignedAgreementCircuit (SquareIce.normalizedHeight ω) κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    ∀ (S : Set SquareIce.InfiniteVolume.Lattice),
+      (∀ (w : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+              (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+              (SquareIce.centeredFaceBox a R) w) →
+        (∀ (w : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+              SquareIce.OddFace w →
+                @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                  (SquareIce.boundedComplementInterior
+                    (@SquareIce.agreementCircuitPolygon (SquareIce.normalizedHeight ω) κ γ C))
+                  (Pick.toReal w)) →
+          @Relation.ReflTransGen SquareIce.InfiniteVolume.Lattice
+              (fun u w =>
+                And (SquareIce.Adjacent u w)
+                  (And
+                    (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S u)
+                    (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w)))
+              x y →
+            @LE.le Real Real.instLE
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast R)))
+                (@SquareIce.ComponentBandBridge.AEActualBandData.scale D ι B) →
+              @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween D ι B x y
+                ω|@@ENDSIG

@@ -1,0 +1,1603 @@
+Independent exact Lean declaration-type matches.
+Base a6f44758e36df3fe0ba772532d849952ec43311d.
+Each displayed canonical type was string-identical to the independently elaborated development type.
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.abs_conditionalRegularized_le
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) (I : Finset Nat)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice)
+  (ε : ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) → Bool),
+  (∀ (j : Nat),
+      @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+        ∀ (a : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+              (s j) a →
+            @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (η j a)) →
+    (∀ (j : Nat),
+        @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+          @Eq Real (∑ a ∈ s j, η j a) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+      @LE.le Real Real.instLE
+        (@abs Real Real.lattice Real.instAddGroup
+          (@SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized u ω hu I s η x ε))
+        (∑ j ∈ I,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@Nat.cast Real Real.instNatCast (@Finset.card SquareIce.ComponentBandBridge.OddFaceIndex u))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@abs Real Real.lattice Real.instAddGroup (SquareIce.ComponentBandBridge.dyadicScale j))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+(u :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+  {ω : SquareIce.Environment} →
+    (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) →
+      (Nat → Finset SquareIce.InfiniteVolume.Lattice) →
+        (Nat → SquareIce.InfiniteVolume.Lattice → Real) →
+          SquareIce.InfiniteVolume.Lattice →
+            Nat →
+              ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) →
+                Real
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude_cross_eq_zero
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice) {m n : Nat},
+  @Ne Nat m n →
+    @Eq Real
+      (∑ c,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x m c)
+          (@SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x n c))
+      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.candidates_subset_regularizedCandidates
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) {j : Nat},
+  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+    ∀ {a : SquareIce.InfiniteVolume.Lattice},
+      @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+          (s j) a →
+        @LE.le (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+          (@Preorder.toLE (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+            (@PartialOrder.toPreorder (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+              (@Finset.instPartialOrder SquareIce.ComponentBandBridge.OddFaceIndex)))
+          (@SquareIce.ComponentBandBridge.AEActualBandData.seedBoxCandidates D
+            SquareIce.ComponentBandBridge.OddFaceIndex
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j)
+            (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+              SquareIce.InfiniteVolume.Lattice
+              (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a))
+          (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x)
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.coeFn_regularizedCutoff
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real),
+  @Filter.EventuallyEq SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+    (@MeasureTheory.ae SquareIce.InfiniteVolume.PhaseAugmented.Ω
+      (@MeasureTheory.Measure SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      (@MeasureTheory.Measure.instFunLike SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+      ⋯ (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+    (@MeasureTheory.AEEqFun.cast SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+      (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+      (@Subtype.val
+        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+          (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+        (fun x =>
+          @Membership.mem
+            (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (@UniformSpace.toTopologicalSpace Complex
+                (@PseudoMetricSpace.toUniformSpace Complex
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+            (@AddSubgroup
+              (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup Complex
+                  (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                ⋯))
+            (@SetLike.instMembership
+              (@AddSubgroup
+                (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup Complex
+                    (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                  ⋯))
+              (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              (@AddSubgroup.instSetLike
+                (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup Complex
+                    (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                  ⋯)))
+            (@MeasureTheory.Lp SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              Complex.instNormedAddCommGroup
+              (@OfNat.ofNat ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.PhaseAugmented.phaseH._proof_2))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+            x)
+        (SquareIce.Analysis.O2RegularizedCutoff.regularizedCutoff D hfinite I s η)))
+    fun a => ↑(SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue D hfinite I s η a)
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.componentAmplitude_cross_eq_zero
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {m n : Nat},
+  @Ne Nat m n →
+    ∀ (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      @Eq Real
+        (∑ c,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentAmplitude
+              (SquareIce.ComponentBandBridge.dyadicScale m) u ω hu c x)
+            (@SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentAmplitude
+              (SquareIce.ComponentBandBridge.dyadicScale n) u ω hu c y))
+        (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.componentMoment_regularizedCandidates_eq_source
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) {j : Nat},
+  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+    ∀ {a : SquareIce.InfiniteVolume.Lattice},
+      @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+          (s
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          a →
+        ∀ {ω : SquareIce.Environment}
+          (hu :
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+              (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x) ω),
+          @Eq Real
+            (@SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentMoment
+              (SquareIce.ComponentBandBridge.dyadicScale
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x) ω hu
+              (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a)
+              (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a))
+            (SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω)
+              (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a)
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+(u :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+  {ω : SquareIce.Environment} →
+    (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) →
+      Finset Nat →
+        (Nat → Finset SquareIce.InfiniteVolume.Lattice) →
+          (Nat → SquareIce.InfiniteVolume.Lattice → Real) →
+            SquareIce.InfiniteVolume.Lattice →
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) → Bool) →
+                Real
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized_actual
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (x : SquareIce.InfiniteVolume.Lattice) {ω : SquareIce.Environment}
+  (hu :
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x) ω),
+  @Eq Real
+    (@SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized
+      (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x) ω hu I s η x
+      (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+        (SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates D hfinite I s x) ω hu))
+    (∑ j ∈ I,
+      ∑ a ∈ s j,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η j a)
+          (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue D
+            SquareIce.ComponentBandBridge.OddFaceIndex
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j)
+            (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+              SquareIce.InfiniteVolume.Lattice
+              (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a)
+            ω))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized_eq_band
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) (I : Finset Nat)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice)
+  (ε : ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) → Bool),
+  @Eq Real (@SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized u ω hu I s η x ε)
+    (@SquareIce.ComponentSigns.band
+      (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+      (@Finset.univ (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+        (@Finset.Subtype.fintype (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+          (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu)))
+      (fun c => ∑ j ∈ I, @SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x j c) ε)
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.energy_sum_averagedAmplitude
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) (I : Finset Nat)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq Real
+    (@SquareIce.ComponentSigns.energy
+      (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+      (@Finset.univ (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+        (@Finset.Subtype.fintype (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+          (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu)))
+      fun c => ∑ j ∈ I, @SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x j c)
+    (∑ j ∈ I,
+      ∑ c,
+        @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x j c)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.exists_originalRegularizedValue_even_bound
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (E :
+        @SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+      SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+        ∀
+          (hfinite :
+            ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+              @Filter.Eventually SquareIce.Environment
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                    (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+                (@MeasureTheory.ae SquareIce.Environment
+                  (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯ D.π))
+          (q : Nat),
+          ∃ C,
+            And (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) C)
+              (∀ (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+                (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (x : SquareIce.InfiniteVolume.Lattice),
+                (∀ (j : Nat),
+                    @Membership.mem Nat (Finset Nat)
+                        (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+                  (∀ (j : Nat),
+                      @Membership.mem Nat (Finset Nat)
+                          (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                        ∀ (a : SquareIce.InfiniteVolume.Lattice),
+                          @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+                              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+                              (s j) a →
+                            @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                              (η j a)) →
+                    (∀ (j : Nat),
+                        @Membership.mem Nat (Finset Nat)
+                            (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                          @Eq Real (∑ a ∈ s j, η j a)
+                            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+                      @LE.le Real Real.instLE
+                        (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                          @HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (SquareIce.Analysis.O2RegularizedHigherMoments.originalRegularizedValue D hfinite I s η x ω)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C
+                          (@HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@Nat.cast Real Real.instNatCast (@Finset.card Nat I))
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.exists_regularizedCutoff_augmented_even_bound
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (E :
+        @SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+      SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+        ∀
+          (hfinite :
+            ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+              @Filter.Eventually SquareIce.Environment
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                    (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+                (@MeasureTheory.ae SquareIce.Environment
+                  (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯ D.π))
+          (q : Nat),
+          ∃ C,
+            And (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) C)
+              (∀ (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+                (η : Nat → SquareIce.InfiniteVolume.Lattice → Real),
+                (∀ (j : Nat),
+                    @Membership.mem Nat (Finset Nat)
+                        (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+                  (∀ (j : Nat),
+                      @Membership.mem Nat (Finset Nat)
+                          (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                        ∀ (z : SquareIce.InfiniteVolume.Lattice),
+                          @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+                              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+                              (s j) z →
+                            @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                              (η j z)) →
+                    (∀ (j : Nat),
+                        @Membership.mem Nat (Finset Nat)
+                            (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                          @Eq Real (∑ z ∈ s j, η j z)
+                            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+                      @LE.le Real Real.instLE
+                        (@MeasureTheory.integral SquareIce.InfiniteVolume.PhaseAugmented.Ω Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun a =>
+                          @HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@Norm.norm Complex Complex.instNorm
+                              (@MeasureTheory.AEEqFun.cast SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                (@Prod.instMeasurableSpace SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                (@UniformSpace.toTopologicalSpace Complex
+                                  (@PseudoMetricSpace.toUniformSpace Complex
+                                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                        Complex.instNormedAddCommGroup))))
+                                (@Subtype.val
+                                  (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                    (@Prod.instMeasurableSpace SquareIce.Environment
+                                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                    (@UniformSpace.toTopologicalSpace Complex
+                                      (@PseudoMetricSpace.toUniformSpace Complex
+                                        (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                            Complex.instNormedAddCommGroup))))
+                                    (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                  (fun x =>
+                                    @Membership.mem
+                                      (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                        (@Prod.instMeasurableSpace SquareIce.Environment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                        (@UniformSpace.toTopologicalSpace Complex
+                                          (@PseudoMetricSpace.toUniformSpace Complex
+                                            (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))))
+                                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                      (@AddSubgroup
+                                        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                        (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                          Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (@AddCommGroup.toAddGroup Complex
+                                            (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                                          ⋯))
+                                      (@SetLike.instMembership
+                                        (@AddSubgroup
+                                          (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                          (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (@AddCommGroup.toAddGroup Complex
+                                              (@NormedAddCommGroup.toAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))
+                                            ⋯))
+                                        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                        (@AddSubgroup.instSetLike
+                                          (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                          (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (@AddCommGroup.toAddGroup Complex
+                                              (@NormedAddCommGroup.toAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))
+                                            ⋯)))
+                                      (@MeasureTheory.Lp SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                        (@Prod.instMeasurableSpace SquareIce.Environment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                        Complex.instNormedAddCommGroup
+                                        (@OfNat.ofNat ENNReal (nat_lit 2)
+                                          (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                              (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal
+                                                ENNReal.instAddCommMonoidWithOne))
+                                            SquareIce.InfiniteVolume.PhaseAugmented.phaseH._proof_2))
+                                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                      x)
+                                  (SquareIce.Analysis.O2RegularizedCutoff.regularizedCutoff D hfinite I s η))
+                                a))
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C
+                          (@HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@Nat.cast Real Real.instNatCast (@Finset.card Nat I))
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.exists_regularizedCutoff_eLpNorm_bound
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (E :
+        @SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+      SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+        ∀
+          (hfinite :
+            ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+              @Filter.Eventually SquareIce.Environment
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                    (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+                (@MeasureTheory.ae SquareIce.Environment
+                  (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯ D.π))
+          (q : Nat),
+          ∃ C,
+            And (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) C)
+              (∀ (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+                (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (p : ENNReal),
+                @LE.le ENNReal ENNReal.instLE p
+                    (@Nat.cast ENNReal
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))) →
+                  (∀ (j : Nat),
+                      @Membership.mem Nat (Finset Nat)
+                          (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                        @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+                    (∀ (j : Nat),
+                        @Membership.mem Nat (Finset Nat)
+                            (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                          ∀ (z : SquareIce.InfiniteVolume.Lattice),
+                            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+                                (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice)
+                                  SquareIce.InfiniteVolume.Lattice
+                                  (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+                                (s j) z →
+                              @LE.le Real Real.instLE
+                                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (η j z)) →
+                      (∀ (j : Nat),
+                          @Membership.mem Nat (Finset Nat)
+                              (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+                            @Eq Real (∑ z ∈ s j, η j z)
+                              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+                        @LE.le Real Real.instLE
+                          (@MeasureTheory.eLpNorm SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                              (@ContinuousENorm.toENorm Complex
+                                (@UniformSpace.toTopologicalSpace Complex
+                                  (@PseudoMetricSpace.toUniformSpace Complex
+                                    (@SeminormedAddGroup.toPseudoMetricSpace Complex
+                                      (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+                                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Complex
+                                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Complex
+                                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Complex
+                                              (@NormedCommRing.toSeminormedCommRing Complex
+                                                (@CommCStarAlgebra.toNormedCommRing Complex
+                                                  instCommCStarAlgebraComplex)))))))))
+                                (@SeminormedAddGroup.toContinuousENorm Complex
+                                  (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+                                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Complex
+                                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Complex
+                                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Complex
+                                          (@NormedCommRing.toSeminormedCommRing Complex
+                                            (@CommCStarAlgebra.toNormedCommRing Complex
+                                              instCommCStarAlgebraComplex))))))))
+                              (@Prod.instMeasurableSpace SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (@MeasureTheory.AEEqFun.cast SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                (@Prod.instMeasurableSpace SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                (@UniformSpace.toTopologicalSpace Complex
+                                  (@PseudoMetricSpace.toUniformSpace Complex
+                                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                        Complex.instNormedAddCommGroup))))
+                                (@Subtype.val
+                                  (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                    (@Prod.instMeasurableSpace SquareIce.Environment
+                                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                    (@UniformSpace.toTopologicalSpace Complex
+                                      (@PseudoMetricSpace.toUniformSpace Complex
+                                        (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                            Complex.instNormedAddCommGroup))))
+                                    (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                  (fun x =>
+                                    @Membership.mem
+                                      (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                        (@Prod.instMeasurableSpace SquareIce.Environment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                        (@UniformSpace.toTopologicalSpace Complex
+                                          (@PseudoMetricSpace.toUniformSpace Complex
+                                            (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))))
+                                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                      (@AddSubgroup
+                                        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                        (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                          Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (@AddCommGroup.toAddGroup Complex
+                                            (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                                          ⋯))
+                                      (@SetLike.instMembership
+                                        (@AddSubgroup
+                                          (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                          (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (@AddCommGroup.toAddGroup Complex
+                                              (@NormedAddCommGroup.toAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))
+                                            ⋯))
+                                        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                          (@Prod.instMeasurableSpace SquareIce.Environment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                          (@UniformSpace.toTopologicalSpace Complex
+                                            (@PseudoMetricSpace.toUniformSpace Complex
+                                              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                  Complex.instNormedAddCommGroup))))
+                                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                        (@AddSubgroup.instSetLike
+                                          (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                          (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            Complex
+                                            (@Prod.instMeasurableSpace SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@UniformSpace.toTopologicalSpace Complex
+                                              (@PseudoMetricSpace.toUniformSpace Complex
+                                                (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Complex
+                                                    Complex.instNormedAddCommGroup))))
+                                            (@AddCommGroup.toAddGroup Complex
+                                              (@NormedAddCommGroup.toAddCommGroup Complex
+                                                Complex.instNormedAddCommGroup))
+                                            ⋯)))
+                                      (@MeasureTheory.Lp SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                                        (@Prod.instMeasurableSpace SquareIce.Environment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                        Complex.instNormedAddCommGroup
+                                        (@OfNat.ofNat ENNReal (nat_lit 2)
+                                          (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                              (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal
+                                                ENNReal.instAddCommMonoidWithOne))
+                                            SquareIce.InfiniteVolume.PhaseAugmented.phaseH._proof_2))
+                                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                                      x)
+                                  (SquareIce.Analysis.O2RegularizedCutoff.regularizedCutoff D hfinite I s η)))
+                              p (SquareIce.InfiniteVolume.PhaseAugmented.law D)).toReal
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C
+                            (@Nat.cast Real Real.instNatCast (@Finset.card Nat I)).sqrt))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.expect_conditionalRegularized_pow_le
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω) (I : Finset Nat)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice) (q : Nat),
+  (∀ (j : Nat),
+      @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+        ∀ (a : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+              (s j) a →
+            @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (η j a)) →
+    (∀ (j : Nat),
+        @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I j →
+          @Eq Real (∑ a ∈ s j, η j a) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+      @LE.le Real Real.instLE
+        (@Finset.expect
+          (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) → Bool) Real
+          Real.instAddCommMonoid
+          (@Algebra.toModule NNRat Real instCommSemiringNNRat Real.semiring
+            (@DivisionSemiring.toNNRatAlgebra Real
+              (@Semifield.toDivisionSemiring Real (@Field.toSemifield Real Real.instField)) ⋯))
+          (@Finset.univ
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu) → Bool)
+            (@Pi.instFintype
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+              (fun a => Bool)
+              (fun a b =>
+                @Subtype.instDecidableEq (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+                  (@Membership.mem (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (Finset (Finset SquareIce.ComponentBandBridge.OddFaceIndex))
+                    (@SetLike.instMembership (Finset (Finset SquareIce.ComponentBandBridge.OddFaceIndex))
+                      (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (@Finset.instSetLike (Finset SquareIce.ComponentBandBridge.OddFaceIndex)))
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+                  (fun a b =>
+                    @Finset.decidableEq SquareIce.ComponentBandBridge.OddFaceIndex
+                      (fun a b =>
+                        @Subtype.instDecidableEq SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                          (fun a b => @instDecidableEqProd Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+                      a b)
+                  a b)
+              (@Finset.Subtype.fintype (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents u ω hu))
+              fun a => Bool.fintype))
+          fun ε =>
+          @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized u ω hu I s η x ε)
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@Nat.cast Real Real.instNatCast
+              (SquareIce.ComponentSigns.oddDF
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@Nat.cast Real Real.instNatCast (@Finset.card Nat I)) q))
+          (∑ j ∈ I,
+            ∑ a ∈ s j,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η j a)
+                (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                  (@SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentMoment
+                    (SquareIce.ComponentBandBridge.dyadicScale j) u ω hu
+                    (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a)
+                    (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a))
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.integral_originalRegularizedValue_even_le
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (E :
+        @SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+      SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+        ∀
+          (hfinite :
+            ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+              @Filter.Eventually SquareIce.Environment
+                (fun ω =>
+                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                    (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+                (@MeasureTheory.ae SquareIce.Environment
+                  (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯ D.π))
+          (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+          (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (x : SquareIce.InfiniteVolume.Lattice) (q : Nat),
+          (∀ (j : Nat),
+              @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I
+                  j →
+                @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+            (∀ (j : Nat),
+                @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) I
+                    j →
+                  ∀ (a : SquareIce.InfiniteVolume.Lattice),
+                    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+                        (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice)
+                          SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+                        (s j) a →
+                      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                        (η j a)) →
+              (∀ (j : Nat),
+                  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+                      I j →
+                    @Eq Real (∑ a ∈ s j, η j a) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) →
+                ∀ (K : Real),
+                  (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                      @LE.le Real Real.instLE
+                        (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                          @HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        K) →
+                    @LE.le Real Real.instLE
+                      (@MeasureTheory.integral SquareIce.Environment Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                        @HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (SquareIce.Analysis.O2RegularizedHigherMoments.originalRegularizedValue D hfinite I s η x ω)
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                          (@Nat.cast Real Real.instNatCast
+                            (SquareIce.ComponentSigns.oddDF
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                          (@HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@Nat.cast Real Real.instNatCast (@Finset.card Nat I))
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) q
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                        K)
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.memLp_regularizedCutoff
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (p : ENNReal),
+  @MeasureTheory.MemLp SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+    (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+    (@ContinuousENorm.toENorm Complex
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedAddGroup.toPseudoMetricSpace Complex
+            (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing Complex
+                    (@NormedCommRing.toSeminormedCommRing Complex
+                      (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))))
+      (@SeminormedAddGroup.toContinuousENorm Complex
+        (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Complex
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Complex
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))))
+    (@UniformSpace.toTopologicalSpace Complex
+      (@PseudoMetricSpace.toUniformSpace Complex
+        (@SeminormedRing.toPseudoMetricSpace Complex
+          (@SeminormedCommRing.toSeminormedRing Complex
+            (@NormedCommRing.toSeminormedCommRing Complex
+              (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+    (@MeasureTheory.AEEqFun.cast SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+      (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+      (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+      (@Subtype.val
+        (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+          (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+        (fun x =>
+          @Membership.mem
+            (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (@UniformSpace.toTopologicalSpace Complex
+                (@PseudoMetricSpace.toUniformSpace Complex
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+            (@AddSubgroup
+              (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup Complex
+                  (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                ⋯))
+            (@SetLike.instMembership
+              (@AddSubgroup
+                (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup Complex
+                    (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                  ⋯))
+              (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@UniformSpace.toTopologicalSpace Complex
+                  (@PseudoMetricSpace.toUniformSpace Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              (@AddSubgroup.instSetLike
+                (@MeasureTheory.AEEqFun SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@MeasureTheory.AEEqFun.instAddGroup SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup Complex
+                    (@NormedAddCommGroup.toAddCommGroup Complex Complex.instNormedAddCommGroup))
+                  ⋯)))
+            (@MeasureTheory.Lp SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              Complex.instNormedAddCommGroup
+              (@OfNat.ofNat ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.PhaseAugmented.phaseH._proof_2))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+            x)
+        (SquareIce.Analysis.O2RegularizedCutoff.regularizedCutoff D hfinite I s η)))
+    p (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.originalRegularizedValue
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+(D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Finset Nat →
+      (Nat → Finset SquareIce.InfiniteVolume.Lattice) →
+        (Nat → SquareIce.InfiniteVolume.Lattice → Real) →
+          SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Real
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+(D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Finset Nat →
+      (Nat → Finset SquareIce.InfiniteVolume.Lattice) →
+        (Nat → SquareIce.InfiniteVolume.Lattice → Real) → SquareIce.InfiniteVolume.PhaseAugmented.Ω → Real
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue_eq_original
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (ω : SquareIce.Environment)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+  @Eq Real
+    (SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue D hfinite I s η
+      (@Prod.mk SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ))
+    (SquareIce.Analysis.O2RegularizedHigherMoments.originalRegularizedValue D hfinite I s η
+      (@Neg.neg SquareIce.InfiniteVolume.Lattice (@Prod.instNeg Int Int Int.instNegInt Int.instNegInt)
+        (SquareIce.ComponentBandBridge.phaseAnchor σ))
+      (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω))
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.regularizedCandidates
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+(D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Finset Nat →
+      (Nat → Finset SquareIce.InfiniteVolume.Lattice) →
+        SquareIce.InfiniteVolume.Lattice → Finset SquareIce.ComponentBandBridge.OddFaceIndex
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.selectedFieldCoherent_conditionalRegularized
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) (I : Finset Nat)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice) (k : Nat),
+  @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent u fun {ω} hu ε =>
+    @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+      (@SquareIce.Analysis.O2RegularizedHigherMoments.conditionalRegularized u ω hu I s η x ε) k
+
+DECLARATION SquareIce.Analysis.O2RegularizedHigherMoments.sum_averagedAmplitude_sq_le
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (u : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hu : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds u ω)
+  (s : Nat → Finset SquareIce.InfiniteVolume.Lattice) (η : Nat → SquareIce.InfiniteVolume.Lattice → Real)
+  (x : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+  (∀ (a : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+          (s j) a →
+        @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (η j a)) →
+    @Eq Real (∑ a ∈ s j, η j a) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) →
+      @LE.le Real Real.instLE
+        (∑ c,
+          @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@SquareIce.Analysis.O2RegularizedHigherMoments.averagedAmplitude u ω hu s η x j c)
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (∑ a ∈ s j,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η j a)
+            (@SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentMoment
+              (SquareIce.ComponentBandBridge.dyadicScale j) u ω hu
+              (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x a)
+              (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x
+                a)))
+
+DECLARATION _private.SquareIce.Analysis.O2RegularizedHigherMoments.0.SquareIce.Analysis.O2RegularizedHigherMoments.abs_phaseRegularizedValue_le
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+  @LE.le Real Real.instLE
+    (@abs Real Real.lattice Real.instAddGroup
+      (SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue D hfinite I s η a))
+    (∑ j ∈ I,
+      ∑ z ∈ s j,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@abs Real Real.lattice Real.instAddGroup (η j z))
+          (@SquareIce.ComponentBandBridge.AEActualBandData.sameScaleValueBound D
+            SquareIce.ComponentBandBridge.OddFaceIndex
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j)))
+
+DECLARATION _private.SquareIce.Analysis.O2RegularizedHigherMoments.0.SquareIce.Analysis.O2RegularizedHigherMoments.measurable_phaseRegularizedValue
+GROUP O2RegularizedHigherMoments
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae SquareIce.Environment
+          (@MeasureTheory.Measure SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset Nat) (s : Nat → Finset SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real),
+  @Measurable SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+    (@Prod.instMeasurableSpace SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+    Real.measurableSpace (SquareIce.Analysis.O2RegularizedHigherMoments.phaseRegularizedValue D hfinite I s η)
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.circuitInAnnulus_recenter_zero
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {a v : SquareIce.InfiniteVolume.Lattice} {r R : Nat} {γ : List SquareIce.InfiniteVolume.Lattice},
+  SquareIce.CircuitInAnnulus a r R γ →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) v →
+      SquareIce.CircuitInAnnulus v (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) R)
+        γ
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.componentPotential_eq_of_path_disjoint
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {v x y : SquareIce.InfiniteVolume.Lattice}
+  (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)) (S : Set SquareIce.InfiniteVolume.Lattice),
+  @Disjoint (Set SquareIce.InfiniteVolume.Lattice)
+      (@CompletePartialOrder.toPartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+        (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+          (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+      (@CompletePartialOrder.toOrderBot (Set SquareIce.InfiniteVolume.Lattice)
+        (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+          (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+      S (SquareIce.complementComponent h v) →
+    @Relation.ReflTransGen SquareIce.InfiniteVolume.Lattice
+        (fun u w =>
+          And (SquareIce.Adjacent u w)
+            (And
+              (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S u)
+              (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w)))
+        x y →
+      @Eq Int (SquareIce.componentPotential h v hf x) (SquareIce.componentPotential h v hf y)
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_eq_of_mem
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {v w : SquareIce.InfiniteVolume.Lattice}
+  (hv : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v))
+  (hw : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h w)),
+  @Membership.mem SquareIce.InfiniteVolume.Lattice (Set (Prod Int Int)) (@Set.instMembership (Prod Int Int))
+      (SquareIce.complementComponent h v) w →
+    @Eq Real (SquareIce.dualRadius h v hv) (SquareIce.dualRadius h w hw)
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.dualRadius_le_of_enclosing_circuit
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {a v : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat} (C : SquareIce.SignedAgreementCircuit h κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) v →
+      @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+          (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal v) →
+        ∀ (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)),
+          @LE.le Real Real.instLE (SquareIce.dualRadius h v hf)
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                (@Nat.cast Real Real.instNatCast R)))
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.large_component_disjoint_of_enclosing_circuit
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {a v : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat} (C : SquareIce.SignedAgreementCircuit h κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    ∀ (S : Set SquareIce.InfiniteVolume.Lattice),
+      (∀ (w : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+              (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+              (SquareIce.centeredFaceBox a R) w) →
+        (∀ (w : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+              SquareIce.OddFace w →
+                @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal w)) →
+          SquareIce.OddFace v →
+            ∀ (hf : @Set.Finite (Prod Int Int) (SquareIce.complementComponent h v)),
+              @LT.lt Real Real.instLT
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                      (@Nat.cast Real Real.instNatCast R)))
+                  (SquareIce.dualRadius h v hf) →
+                @Disjoint (Set SquareIce.InfiniteVolume.Lattice)
+                  (@CompletePartialOrder.toPartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                    (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                      (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+                          (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+                  (@CompletePartialOrder.toOrderBot (Set SquareIce.InfiniteVolume.Lattice)
+                    (@CompleteLattice.toCompletePartialOrder (Set SquareIce.InfiniteVolume.Lattice)
+                      (@CompleteBooleanAlgebra.toCompleteLattice (Set SquareIce.InfiniteVolume.Lattice)
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set SquareIce.InfiniteVolume.Lattice)
+                          (@Set.instCompleteAtomicBooleanAlgebra SquareIce.InfiniteVolume.Lattice)))))
+                  S (SquareIce.complementComponent h v)
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.mem_centeredFaceBox_twice
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {a v z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+      (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+      (SquareIce.centeredFaceBox a R) v →
+    @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox a R) z →
+      @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+        (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+        (SquareIce.centeredFaceBox v
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            R))
+        z
+
+DECLARATION SquareIce.ComponentBandBridge.O1O3ProtectiveBatch.protective_of_enclosing_circuit
+GROUP EnclosingCircuitProtection
+DEVELOPMENT_AND_CANONICAL_TYPES_IDENTICAL TRUE
+∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (ω : SquareIce.Environment) {a x y : SquareIce.InfiniteVolume.Lattice} {κ : Int}
+  {γ : List SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+  (C : SquareIce.SignedAgreementCircuit (SquareIce.normalizedHeight ω) κ γ),
+  SquareIce.CircuitInAnnulus a r R γ →
+    ∀ (S : Set SquareIce.InfiniteVolume.Lattice),
+      (∀ (w : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset (Prod Int Int))
+              (@SetLike.instMembership (Finset (Prod Int Int)) (Prod Int Int) (@Finset.instSetLike (Prod Int Int)))
+              (SquareIce.centeredFaceBox a R) w) →
+        (∀ (w : SquareIce.InfiniteVolume.Lattice),
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w →
+              SquareIce.OddFace w →
+                @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                  (SquareIce.boundedComplementInterior
+                    (@SquareIce.agreementCircuitPolygon (SquareIce.normalizedHeight ω) κ γ C))
+                  (Pick.toReal w)) →
+          @Relation.ReflTransGen SquareIce.InfiniteVolume.Lattice
+              (fun u w =>
+                And (SquareIce.Adjacent u w)
+                  (And
+                    (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S u)
+                    (@Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership SquareIce.InfiniteVolume.Lattice) S w)))
+              x y →
+            @LE.le Real Real.instLE
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast R)))
+                (@SquareIce.ComponentBandBridge.AEActualBandData.scale D ι B) →
+              @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween D ι B x y
+                ω
