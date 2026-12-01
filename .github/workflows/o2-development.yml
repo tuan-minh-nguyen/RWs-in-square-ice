@@ -76,10 +76,26 @@ jobs:
           fi
           lake env lean "$probe"
           rm -rf -- "$MATHLIB_CACHE_DIR"
+      - name: Restore unchanged canonical O2 dependencies
+        id: canonical-cache
+        continue-on-error: true
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: .lake/o2-canonical-cache
+          key: square-ice-o2-canonical-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'development/o2/verify.py') }}-${{ github.sha }}
+          restore-keys: |
+            square-ice-o2-canonical-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'development/o2/verify.py') }}-
       - name: Compile O2 and audit all its declarations
         run: |
           set -o pipefail
-          lake env python3 development/o2/verify.py 2>&1 | tee "$RUNNER_TEMP/o2-verification/lean.log"
+          lake env python3 development/o2/verify.py --canonical-cache .lake/o2-canonical-cache 2>&1 | tee "$RUNNER_TEMP/o2-verification/lean.log"
+      - name: Save successfully compiled canonical dependencies
+        if: always() && steps.canonical-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: .lake/o2-canonical-cache
+          key: ${{ steps.canonical-cache.outputs.cache-primary-key }}
       - name: Preserve O2 verification diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

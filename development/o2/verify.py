@@ -6,11 +6,14 @@ Run with the pinned toolchain and Mathlib artifacts:
     python3 development/o2/verify.py --plan
     python3 development/o2/verify.py --mathlib-imports
 
-Every local dependency of the O2 audit is rebuilt from the current checkout
-into a fresh output directory. No cached local declaration is accepted as
-verification of a changed source. The shared repository build is unchanged.
+By default every local dependency is rebuilt. With --canonical-cache, only
+unchanged canonical modules with an exact transitive source/configuration
+hash and recorded artifact digest can be reused. Every pending O2 module
+is freshly compiled and the complete axiom audit remains mandatory.
 """
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -26,6 +29,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--plan", action="store_true")
 mode.add_argument("--mathlib-imports", action="store_true")
+parser.add_argument('--canonical-cache', type=Path,
+                    help='optional cache for unchanged canonical dependencies only')
 args = parser.parse_args()
 
 sources = {}
@@ -85,19 +90,98 @@ if args.mathlib_imports:
     raise SystemExit(0)
 
 subprocess.run(["python3", "scripts/check_pinned_dependencies.py"], cwd=ROOT, check=True)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+# A change in any transitive local source or pinned configuration
+# invalidates every affected cached canonical module.
+config = digest(json.dumps({
+    "version": 1,
+    "lean": subprocess.check_output(["lean", "--version"], cwd=ROOT, text=True),
+    "files": {name: digest((ROOT / name).read_bytes())
+              for name in ("lean-toolchain", "lakefile.lean", "lake-manifest.json")},
+    "verifier": digest(Path(__file__).read_bytes()),
+}, sort_keys=True).encode())
+deps = {m: [d for d in imports(sources[m][1]) if d in sources] for m in ordered}
+cluster = {}
+for m in ordered:
+    cluster[m] = digest((config + digest(sources[m][1].read_bytes()) +
+                         "".join(cluster[d] for d in sorted(deps[m]))).encode())
+
+cache = args.canonical_cache.resolve() if args.canonical_cache else None
+saved = {}
+if cache is not None:
+    cache.mkdir(parents=True, exist_ok=True)
+    try:
+        state = json.loads((cache / "state.json").read_text())
+        if state["config"] == config:
+            saved = dict(state["modules"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+
+def state_save():
+    tmp = cache / "state.json.tmp"
+    tmp.write_text(json.dumps({"config": config, "modules": saved}, sort_keys=True))
+    tmp.replace(cache / "state.json")
+
+def cache_files(out):
+    return [f for f in out.parent.glob(out.name + "*") if f.is_file()]
+
+def cached(module, out):
+    entry = saved.get(module, {})
+    if entry.get("cluster") != cluster[module] or not out.is_file():
+        return False
+    files = {f.name: digest(f.read_bytes()) for f in cache_files(out)}
+    return bool(files) and files == entry.get("artifacts")
+
 with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
-    out_root = Path(temporary)
+    draft_out = Path(temporary)
+    canonical_out = cache if cache is not None else draft_out
     env = dict(os.environ)
     env["LEAN_PATH"] = os.pathsep.join(
-        [str(out_root), *filter(None, [env.get("LEAN_PATH", "")])])
+        [str(draft_out), str(canonical_out), *filter(None, [env.get("LEAN_PATH", "")])])
+    failed, blocked, passed = {}, {}, set()
     for module in ordered:
         root, path = sources[module]
+        is_draft = root == DRAFT
+        missing = [d for d in deps[module] if d not in passed]
+        if missing:
+            blocked[module] = missing
+            print(f"BLOCKED {module}: {', '.join(missing)}", flush=True)
+            continue
+        out_root = draft_out if is_draft else canonical_out
         output = out_root / path.relative_to(root).with_suffix(".olean")
         output.parent.mkdir(parents=True, exist_ok=True)
-        flags = ["-DwarningAsError=true"] if root == DRAFT else []
+        if not is_draft and cache is not None and cached(module, output):
+            print(f"cached exact canonical {path.relative_to(ROOT)}", flush=True)
+            passed.add(module)
+            continue
+        # Do not leave an older artifact accessible if this source fails.
+        for artifact in cache_files(output):
+            artifact.unlink()
+        if not is_draft and cache is not None:
+            saved.pop(module, None)
+            state_save()
+        flags = ["-DwarningAsError=true"] if is_draft else []
         print(f"lean {path.relative_to(ROOT)}", flush=True)
-        subprocess.run(["lean", f"--root={root}", *flags, "-o", str(output), str(path)],
-                       cwd=ROOT, env=env, check=True)
+        result = subprocess.run(["lean", f"--root={root}", *flags, "-o", str(output), str(path)],
+                                cwd=ROOT, env=env)
+        if result.returncode != 0 or not output.is_file():
+            failed[module] = result.returncode
+            for artifact in cache_files(output):
+                artifact.unlink()
+            continue
+        passed.add(module)
+        if not is_draft and cache is not None:
+            saved[module] = {"cluster": cluster[module],
+                             "artifacts": {f.name: digest(f.read_bytes())
+                                           for f in cache_files(output)}}
+            state_save()
+    print(json.dumps({"passed_draft": sorted(passed & pending),
+                      "failed": failed, "blocked": blocked}, indent=2), flush=True)
+    if failed or blocked:
+        raise SystemExit(1)
     subprocess.run(["lean", f"--root={DRAFT}", "-DwarningAsError=true", str(audit)],
                    cwd=ROOT, env=env, check=True)
 print("O2 development sources and independent declaration audit passed.")
