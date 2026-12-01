@@ -46,7 +46,7 @@ private lemma weightedMean_sq_le {ι : Type*} [Fintype ι]
   have h := weightedCenteredSq_eq w v hs (weightedMean w v)
   have hnon : 0 ≤ ∑ i, w i * (v i - weightedMean w v) ^ 2 :=
     Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (sq_nonneg _)
-  linarith only [h, hnon]
+  nlinarith only [h, hnon]
 
 private lemma weightedCenteredSq_le_anchor {ι : Type*} [Fintype ι]
     (w v : ι → ℝ) (h : ∑ i, w i = 1) (a : ℝ) :
