@@ -183,6 +183,136 @@ theorem exists_actual_dyadic_forcing_bounds
   exact regularizedNativeBandLp_bounds D hfinite a j 8
     (hN j ((le_max_left _ _).trans hj)) C (hbound j ((le_max_right _ _).trans hj))
 
+
+/-- The two actual forcing operators, in the manuscript's axis order. -/
+def nativeForcing (D : StationaryModel) (i : Fin 2) :
+    Lp ℂ 8 (law D) →L[ℂ] Lp ℂ 8 (law D) :=
+  if i = 0 then phaseForcingOne D 8 else phaseForcingTwo D 8
+
+/-- Uniform positive constant for both half-rate estimates. -/
+def lowBandConstant (C : ℝ) : ℝ :=
+  C * (6401 + |16 * Real.sqrt Real.pi| +
+    |2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+      streamGradientMassUniformConstant 8| +
+    6400 * |8 * Real.sqrt Real.pi|)
+
+theorem lowBandConstant_pos {C : ℝ} (hC : 0 < C) :
+    0 < lowBandConstant C := by
+  unfold lowBandConstant
+  positivity
+
+/-- Specialize both positive-mass bounds to the actual regularized
+dyadic stream, retaining the minimum rather than just one bound. -/
+theorem actual_halfRate_band_bounds
+    (D : StationaryModel) (u : Lp ℂ 8 (law D)) (i : Fin 2)
+    {T C r : ℝ} (hT : 0 < T) (hC : 0 < C) (hr : 0 ≤ r)
+    (hu : ‖u‖ ≤ C) (hf : ‖nativeForcing D i u‖ ≤ 6400*C*r) :
+    let f := nativeForcing D i u
+    let w := (2 : ℂ) • walkResolvent D 8 (2 / T) f
+    ‖f‖ ≤ lowBandConstant C*r ∧
+    ‖w‖ ≤ lowBandConstant C*Real.sqrt T *
+      min 1 (Real.sqrt T*r) ∧
+    ∀ k : Fin 2, ‖translateLp D 8 (step k) w - w‖ ≤
+      lowBandConstant C * min 1 (Real.sqrt T*r) := by
+  dsimp only
+  let A : ℝ := 16 * Real.sqrt Real.pi
+  let B : ℝ := 2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+    streamGradientMassUniformConstant 8
+  let E : ℝ := 8 * Real.sqrt Real.pi
+  let K := lowBandConstant C
+  let f := nativeForcing D i u
+  let w := (2 : ℂ) • walkResolvent D 8 (2 / T) f
+  have hK : 0 < K := lowBandConstant_pos hC
+  have hK1 : 6400*C ≤ K := by
+    dsimp [K,lowBandConstant]
+    nlinarith only [hC,mul_nonneg hC.le (abs_nonneg A),
+      mul_nonneg hC.le (abs_nonneg B),mul_nonneg hC.le (abs_nonneg E)]
+  have hKA : |A|*C ≤ K := by
+    dsimp [K,lowBandConstant]
+    nlinarith only [hC,mul_nonneg hC.le (abs_nonneg B),
+      mul_nonneg hC.le (abs_nonneg E)]
+  have hKB : |B|*C ≤ K := by
+    dsimp [K,lowBandConstant]
+    nlinarith only [hC,mul_nonneg hC.le (abs_nonneg A),
+      mul_nonneg hC.le (abs_nonneg E)]
+  have hKE : |E|*(6400*C) ≤ K := by
+    dsimp [K,lowBandConstant]
+    nlinarith only [hC,mul_nonneg hC.le (abs_nonneg A),
+      mul_nonneg hC.le (abs_nonneg B)]
+  have hh : ‖w‖ ≤ min (A * Real.sqrt T * ‖u‖) (T * ‖f‖) ∧
+      ∀ k : Fin 2, ‖translateLp D 8 (step k) w-w‖ ≤
+        min (B * ‖u‖) (E * Real.sqrt T * ‖f‖) := by
+    fin_cases i
+    · simpa [w,f,A,B,E,nativeForcing,streamCorrectorOne] using
+        halfRate_streamCorrectorOne_bounds D 8 (by norm_num) hT u
+    · simpa [w,f,A,B,E,nativeForcing,streamCorrectorTwo] using
+        halfRate_streamCorrectorTwo_bounds D 8 (by norm_num) hT u
+  have hs := Real.sqrt_nonneg T
+  have hs2 := Real.sq_sqrt hT.le
+  change ‖f‖ ≤ K*r ∧ ‖w‖ ≤ K*Real.sqrt T*min 1 (Real.sqrt T*r) ∧
+    ∀ k : Fin 2, ‖translateLp D 8 (step k) w-w‖ ≤ K*min 1 (Real.sqrt T*r)
+  refine ⟨hf.trans (mul_le_mul_of_nonneg_right hK1 hr),?_,fun k => ?_⟩
+  · rw [mul_min_of_nonneg _ _ (mul_nonneg hK.le hs),mul_one]
+    apply le_min
+    · calc
+        ‖w‖ ≤ A*Real.sqrt T*‖u‖ := hh.1.trans (min_le_left _ _)
+        _ ≤ |A|*Real.sqrt T*‖u‖ :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (le_abs_self _) hs) (norm_nonneg _)
+        _ ≤ |A|*Real.sqrt T*C :=
+          mul_le_mul_of_nonneg_left hu (by positivity)
+        _ = (|A|*C)*Real.sqrt T := by ring
+        _ ≤ K*Real.sqrt T := mul_le_mul_of_nonneg_right hKA hs
+    · calc
+        ‖w‖ ≤ T*‖f‖ := hh.1.trans (min_le_right _ _)
+        _ ≤ T*(6400*C*r) := mul_le_mul_of_nonneg_left hf hT.le
+        _ ≤ T*(K*r) := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right hK1 hr) hT.le
+        _ = K*Real.sqrt T*(Real.sqrt T*r) := by
+          calc
+            _ = K*T*r := by ring
+            _ = _ := by rw [← hs2]; ring
+  · rw [mul_min_of_nonneg _ _ hK.le,mul_one]
+    apply le_min
+    · calc
+        _ ≤ B*‖u‖ := (hh.2 k).trans (min_le_left _ _)
+        _ ≤ |B|*‖u‖ := mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _)
+        _ ≤ |B|*C := mul_le_mul_of_nonneg_left hu (abs_nonneg _)
+        _ ≤ K := hKB
+    · calc
+        _ ≤ E*Real.sqrt T*‖f‖ := (hh.2 k).trans (min_le_right _ _)
+        _ ≤ |E|*Real.sqrt T*‖f‖ :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (le_abs_self _) hs) (norm_nonneg _)
+        _ ≤ |E|*Real.sqrt T*(6400*C*r) :=
+          mul_le_mul_of_nonneg_left hf (by positivity)
+        _ = (|E|*(6400*C))*(Real.sqrt T*r) := by ring
+        _ ≤ K*(Real.sqrt T*r) := mul_le_mul_of_nonneg_right hKE (mul_nonneg hs hr)
+
+/-- qlowmul with the same actual band and both physical directions. -/
+theorem exists_actual_halfRate_band_bounds
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (a : ℕ) :
+    ∃ N : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ j ≥ N, ∀ i : Fin 2,
+      ∀ T : ℝ, 0 < T →
+      let f := nativeForcing D i (regularizedNativeBandLp D hfinite a j 8)
+      let w := (2 : ℂ) • walkResolvent D 8 (2 / T) f
+      ‖f‖ ≤ K*dyadicRate a j ∧
+      ‖w‖ ≤ K*Real.sqrt T*min 1 (Real.sqrt T*dyadicRate a j) ∧
+      ∀ k : Fin 2, ‖translateLp D 8 (step k) w-w‖ ≤
+        K*min 1 (Real.sqrt T*dyadicRate a j) := by
+  obtain ⟨N,C,hC,hbounds⟩ := exists_actual_dyadic_forcing_bounds D S E hcross hfinite a
+  refine ⟨N,lowBandConstant C,lowBandConstant_pos hC,?_⟩
+  intro j hj i T hT
+  obtain ⟨hu,h1,h2⟩ := hbounds j hj
+  apply actual_halfRate_band_bounds D _ i hT hC (dyadicRate_nonneg a j) hu
+  fin_cases i
+  · simpa [nativeForcing] using h1
+  · simpa [nativeForcing] using h2
+
 end
 
 end SquareIce.Analysis.O2ActualBandLowFrequency
