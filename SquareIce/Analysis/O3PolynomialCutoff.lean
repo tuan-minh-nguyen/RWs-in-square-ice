@@ -272,5 +272,134 @@ theorem abs_cutoff_product_sub_le {L x y u v r : ℝ} (hL : 2≤L)
     _ = (32*r/L)*((1:ℝ)/8)^2 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hc2 (by positivity)
 
+variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
+
+private theorem tile_anchor_add_one_le (a : Fin N) :
+    a.val*r+1≤N*r := by
+  have h := Nat.mul_le_mul_right r (Nat.succ_le_of_lt a.isLt)
+  rw [Nat.add_mul,one_mul] at h
+  omega
+
+private theorem abs_tileIndex_sub_anchor (a : Fin N) (i : Fin r) :
+    |((tileIndex a i).val:ℝ)-(a.val*r:ℕ)|≤(r:ℝ) := by
+  have hi : (i.val:ℝ)≤(r:ℝ) := by exact_mod_cast i.isLt.le
+  change |((a.val*r+i.val:ℕ):ℝ)-((a.val*r:ℕ):ℝ)|≤_
+  rw [Nat.cast_add,add_sub_cancel_left,abs_of_nonneg (Nat.cast_nonneg _)]
+  exact hi
+
+private theorem abs_tileVertexIndex_sub_anchor (a : Fin N) (i : Fin (r+1)) :
+    |((tileVertexIndex a i).val:ℝ)-(a.val*r:ℕ)|≤(r:ℝ) := by
+  have hi : (i.val:ℝ)≤(r:ℝ) := by exact_mod_cast Nat.le_of_lt_succ i.isLt
+  change |((a.val*r+i.val:ℕ):ℝ)-((a.val*r:ℕ):ℝ)|≤_
+  rw [Nat.cast_add,add_sub_cancel_left,abs_of_nonneg (Nat.cast_nonneg _)]
+  exact hi
+
+/-- The reference gradient at the lower-left vertex, regarded as a
+two-vector and not as an identification of distinct edge copies. -/
+def tileCutoffDatum (q : Fin N × Fin N) : EuclideanSpace ℝ (Fin 2) :=
+  WithLp.toLp 2 (fun i : Fin 2 => if i=0 then
+    cutoffSlope (N*r:ℕ) (q.1.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.2.val*r:ℕ)/
+      (cutoffMeanFactor (N*r:ℕ))^2 else
+    cutoffSlope (N*r:ℕ) (q.2.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.1.val*r:ℕ)/
+      (cutoffMeanFactor (N*r:ℕ))^2)
+
+/-- The local oscillation of the actual cutoff gradient, with r/L². -/
+theorem abs_restrictTile_cutoffGradient_sub_le (hL : 2≤N*r)
+    (q : Fin N × Fin N) (e : Edge (smallSquare r hr)) :
+    |restrictTileEdge N r hN hr q
+      (gradient (largeSquare N r hN hr) (squareCutoff (N*r) (Nat.mul_pos hN hr))) e-
+      datumConstant (smallSquare r hr) (tileCutoffDatum N r q) e|≤
+      96*(r:ℝ)/((N*r:ℕ):ℝ)^2 := by
+  have hL' : (2:ℝ)≤((N*r:ℕ):ℝ) := by exact_mod_cast hL
+  have hq1 := tile_anchor_add_one_le N r hr q.1
+  have hq2 := tile_anchor_add_one_le N r hr q.2
+  cases e with
+  | inl e =>
+    change |gradient (largeSquare N r hN hr)
+      (squareCutoff (N*r) (Nat.mul_pos hN hr))
+        (Sum.inl (tileIndex q.1 e.1,tileVertexIndex q.2 e.2))-
+      _|≤_
+    rw [squareCutoff_gradient_horizontal]
+    change |cutoffSlope (N*r:ℕ) (tileIndex q.1 e.1).val*
+      cutoffBump (N*r:ℕ) (tileVertexIndex q.2 e.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
+      _|≤_
+    simp only [datumConstant,LinearMap.coe_mk,AddHom.coe_mk,constantField_h,
+      tileCutoffDatum,WithLp.ofLp_toLp,if_pos rfl]
+    apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
+      (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
+      (Nat.cast_nonneg _)
+    · exact_mod_cast Nat.succ_le_of_lt (tileIndex q.1 e.1).isLt
+    · exact_mod_cast hq1
+    · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 e.2).isLt
+    · exact_mod_cast (show q.2.val*r≤N*r by omega)
+    · exact abs_tileIndex_sub_anchor N r q.1 e.1
+    · exact abs_tileVertexIndex_sub_anchor N r q.2 e.2
+  | inr e =>
+    change |gradient (largeSquare N r hN hr)
+      (squareCutoff (N*r) (Nat.mul_pos hN hr))
+        (Sum.inr (tileVertexIndex q.1 e.1,tileIndex q.2 e.2))-
+      _|≤_
+    rw [squareCutoff_gradient_vertical]
+    change |cutoffSlope (N*r:ℕ) (tileIndex q.2 e.2).val*
+      cutoffBump (N*r:ℕ) (tileVertexIndex q.1 e.1).val/(cutoffMeanFactor (N*r:ℕ))^2-
+      _|≤_
+    simp only [datumConstant,LinearMap.coe_mk,AddHom.coe_mk,constantField_v,
+      tileCutoffDatum,WithLp.ofLp_toLp]
+    rw [if_neg (by decide : (1:Fin 2)≠0)]
+    apply abs_cutoff_product_slope_sub_le hL' (Nat.cast_nonneg _) _
+      (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
+      (Nat.cast_nonneg _)
+    · exact_mod_cast Nat.succ_le_of_lt (tileIndex q.2 e.2).isLt
+    · exact_mod_cast hq2
+    · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 e.1).isLt
+    · exact_mod_cast (show q.1.val*r≤N*r by omega)
+    · exact abs_tileIndex_sub_anchor N r q.2 e.2
+    · exact abs_tileVertexIndex_sub_anchor N r q.1 e.1
+
+/-- Value of the cutoff at the lower-left vertex of each actual cell. -/
+def tileCutoffValue (q : Fin N × Fin N) : ℝ :=
+  cutoffBump (N*r:ℕ) (q.1.val*r:ℕ)*cutoffBump (N*r:ℕ) (q.2.val*r:ℕ)/
+    (cutoffMeanFactor (N*r:ℕ))^2
+
+theorem abs_restrictTile_cutoff_sub_le (hL : 2≤N*r)
+    (q : Fin N × Fin N) (x : Vertex (smallSquare r hr)) :
+    |restrictTileVertex N r hN hr q (squareCutoff (N*r) (Nat.mul_pos hN hr)) x-
+      tileCutoffValue N r q|≤32*(r:ℝ)/((N*r:ℕ):ℝ) := by
+  have hL' : (2:ℝ)≤((N*r:ℕ):ℝ) := by exact_mod_cast hL
+  have hq1 := tile_anchor_add_one_le N r hr q.1
+  have hq2 := tile_anchor_add_one_le N r hr q.2
+  change |cutoffBump (N*r:ℕ) (tileVertexIndex q.1 x.1).val*
+    cutoffBump (N*r:ℕ) (tileVertexIndex q.2 x.2).val/(cutoffMeanFactor (N*r:ℕ))^2-
+    tileCutoffValue N r q|≤_
+  unfold tileCutoffValue
+  apply abs_cutoff_product_sub_le hL' (Nat.cast_nonneg _) _
+    (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _ (Nat.cast_nonneg _) _
+    (Nat.cast_nonneg _)
+  · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.1 x.1).isLt
+  · exact_mod_cast (show q.1.val*r≤N*r by omega)
+  · exact_mod_cast Nat.le_of_lt_succ (tileVertexIndex q.2 x.2).isLt
+  · exact_mod_cast (show q.2.val*r≤N*r by omega)
+  · exact abs_tileVertexIndex_sub_anchor N r q.1 x.1
+  · exact abs_tileVertexIndex_sub_anchor N r q.2 x.2
+
+theorem abs_tileCutoff_edgeAverage_sub_le (hL : 2≤N*r)
+    (q : Fin N × Fin N) (e : Edge (smallSquare r hr)) :
+    |cellEdgeAverage (smallSquare r hr)
+      (restrictTileVertex N r hN hr q (squareCutoff (N*r) (Nat.mul_pos hN hr))) e-
+      tileCutoffValue N r q|≤32*(r:ℝ)/((N*r:ℕ):ℝ) := by
+  let χ := restrictTileVertex N r hN hr q (squareCutoff (N*r) (Nat.mul_pos hN hr))
+  let c := tileCutoffValue N r q
+  have h1 := abs_restrictTile_cutoff_sub_le N r hN hr hL q (leftEndpoint (smallSquare r hr) e)
+  have h2 := abs_restrictTile_cutoff_sub_le N r hN hr hL q (rightEndpoint (smallSquare r hr) e)
+  change |(χ (leftEndpoint (smallSquare r hr) e)+χ (rightEndpoint (smallSquare r hr) e))/2-c|≤_
+  have he : (χ (leftEndpoint (smallSquare r hr) e)+χ (rightEndpoint (smallSquare r hr) e))/2-c =
+      ((χ (leftEndpoint (smallSquare r hr) e)-c)+(χ (rightEndpoint (smallSquare r hr) e)-c))/2 := by ring
+  rw [he,abs_div,show |(2:ℝ)|=2 by norm_num]
+  have h := abs_add_le (χ (leftEndpoint (smallSquare r hr) e)-c)
+    (χ (rightEndpoint (smallSquare r hr) e)-c)
+  change |χ (leftEndpoint (smallSquare r hr) e)-c|≤_ at h1
+  change |χ (rightEndpoint (smallSquare r hr) e)-c|≤_ at h2
+  linarith only [h,h1,h2]
+
 end
 end SquareIce.CellGrid.Rect
