@@ -303,8 +303,7 @@ theorem exists_nativeExtendedCurrentSq_bound
       add_le_add hd hg
     _ = ∫ a, nativeCellCurrentSq U (A.toFun a) P s ∂μ := by
       rw [← integral_add (A.integrable_comp (fun g => ‖Φd g‖^2))
-        (A.integrable_comp (fun g => ‖Φg g‖^2))]
-      rfl
+        (A.integrable_comp (fun g => ‖Φg g‖^2))] <;> rfl
     _ ≤ _ := hbound N U P s hU hcard hs hN hp hq
 
 end
