@@ -313,6 +313,53 @@ theorem abs_weights_mixedDifference (r : ℕ) (hr : 1 ≤ r) (x y : ℤ) :
       (abs_nonneg _) (by positivity)
     _ = _ := by ring
 
+/-- Passing to an arbitrary real radius changes constants only. -/
+theorem floor_radius_bounds {ρ : ℝ} (hρ : 1 ≤ ρ) :
+    1 ≤ ⌊ρ⌋₊ ∧ ρ / 2 ≤ (⌊ρ⌋₊ : ℝ) ∧ (⌊ρ⌋₊ : ℝ) ≤ ρ := by
+  have h₁ : 1 ≤ ⌊ρ⌋₊ := Nat.le_floor (by simpa using hρ)
+  have h₂ : (1 : ℝ) ≤ ⌊ρ⌋₊ := by exact_mod_cast h₁
+  refine ⟨h₁, ?_, Nat.floor_le (by linarith)⟩
+  linarith [Nat.lt_floor_add_one ρ]
+
+/-- The support and weight size for the real radii of the manuscript. -/
+theorem realRadius_weights_le {ρ : ℝ} (hρ : 1 ≤ ρ) (z : ℤ × ℤ) :
+    weights ⌊ρ⌋₊ z ≤ 64 / ρ^2 := by
+  obtain ⟨hr,hl,_hu⟩ := floor_radius_bounds hρ
+  have hp : 0 < (⌊ρ⌋₊ : ℝ) := by linarith
+  calc
+    _ ≤ 16/(⌊ρ⌋₊ : ℝ)^2 := weights_le _ hr _
+    _ ≤ 16/(ρ/2)^2 := by
+      gcongr
+    _ = _ := by ring
+
+theorem realRadius_firstDifference_le {ρ : ℝ} (hρ : 1 ≤ ρ) (x y : ℤ) :
+    |weights ⌊ρ⌋₊ (x+1,y)-weights ⌊ρ⌋₊ (x,y)| ≤ 512/ρ^3 := by
+  obtain ⟨hr,hl,_hu⟩ := floor_radius_bounds hρ
+  have hp : 0 < (⌊ρ⌋₊ : ℝ) := by linarith
+  calc
+    _ ≤ 64/(⌊ρ⌋₊ : ℝ)^3 := abs_weights_firstDifference_horizontal _ hr _ _
+    _ ≤ 64/(ρ/2)^3 := by gcongr
+    _ = _ := by ring
+
+theorem realRadius_secondDifference_le {ρ : ℝ} (hρ : 1 ≤ ρ) (x y : ℤ) :
+    |weights ⌊ρ⌋₊ (x+1,y)-2*weights ⌊ρ⌋₊ (x,y)+weights ⌊ρ⌋₊ (x-1,y)| ≤ 4608/ρ^4 := by
+  obtain ⟨hr,hl,_hu⟩ := floor_radius_bounds hρ
+  have hp : 0 < (⌊ρ⌋₊ : ℝ) := by linarith
+  calc
+    _ ≤ 288/(⌊ρ⌋₊ : ℝ)^4 := abs_weights_secondDifference_horizontal _ hr _ _
+    _ ≤ 288/(ρ/2)^4 := by gcongr
+    _ = _ := by ring
+
+theorem realRadius_mixedDifference_le {ρ : ℝ} (hρ : 1 ≤ ρ) (x y : ℤ) :
+    |weights ⌊ρ⌋₊ (x+1,y+1)-weights ⌊ρ⌋₊ (x+1,y)-
+      weights ⌊ρ⌋₊ (x,y+1)+weights ⌊ρ⌋₊ (x,y)| ≤ 4096/ρ^4 := by
+  obtain ⟨hr,hl,_hu⟩ := floor_radius_bounds hρ
+  have hp : 0 < (⌊ρ⌋₊ : ℝ) := by linarith
+  calc
+    _ ≤ 256/(⌊ρ⌋₊ : ℝ)^4 := abs_weights_mixedDifference _ hr _ _
+    _ ≤ 256/(ρ/2)^4 := by gcongr
+    _ = _ := by ring
+
 end
 
 end SquareIce.Analysis.O2AveragingWeights
