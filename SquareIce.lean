@@ -1921,6 +1921,7 @@ import SquareIce.Analysis.O3TileDualComparison
 import SquareIce.Analysis.O3BoundaryFlux
 import SquareIce.Analysis.O3CutoffOscillation
 import SquareIce.Analysis.O3TelescopingPairing
+import SquareIce.Analysis.O3BoundaryFluxClient
 import SquareIce.Analysis.O3TileFluxMoment
 import SquareIce.Analysis.O3CycleError
 import SquareIce.Analysis.O3CellMixingAverage
@@ -1933,6 +1934,7 @@ import SquareIce.Analysis.O3SingleScaleContractionClient
 import SquareIce.Analysis.O3PolynomialCutoff
 import SquareIce.Analysis.O3PolynomialCutoffClient
 import SquareIce.Analysis.O3CutoffEnergyComparison
+import SquareIce.Analysis.O3CutoffEnergyComparisonClient
 import SquareIce.Analysis.O3SingleScaleLocalized
 import SquareIce.Analysis.O3LocalizedExpectation
 import SquareIce.Components.O3ProtectedCutoffComparison

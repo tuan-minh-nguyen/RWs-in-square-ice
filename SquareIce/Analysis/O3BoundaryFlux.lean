@@ -43,6 +43,7 @@ private theorem endpoint_weight_sum {r : ℕ} (hr : 0<r) :
         simp [hv0,hv1,h,h']
   simp_rw [he,Finset.sum_add_distrib]
   simp
+  norm_num
 
 private theorem weighted_sum_sq_le {ι : Type*} [Fintype ι]
     (a f : ι → ℝ) (ha : ∀ i,0≤a i) :
@@ -83,7 +84,9 @@ private theorem boundary_array_mean_sq_le {r : ℕ} (hr : 0<r)
       a e*f e=coordWeight r e.2*f e ∧
       a e*(f e)^2=coordWeight r e.2*(f e)^2 := by
     by_cases h : e.2.val=0 ∨ e.2.val=r
-    · simp [a,h]
+    · dsimp [a]
+      rw [if_pos h]
+      constructor <;> rfl
     · have hz := hf e.1 e.2 (fun h0 => h (Or.inl h0)) (fun h1 => h (Or.inr h1))
       have hz' : f e=0 := by simpa using hz
       simp [hz']
@@ -97,7 +100,7 @@ private theorem boundary_array_mean_sq_le {r : ℕ} (hr : 0<r)
     _ ≤ (((r:ℝ)*(r:ℝ))⁻¹)^2*
         ((r:ℝ)*∑ e : Fin r × Fin (r+1),coordWeight r e.2*(f e)^2) :=
       mul_le_mul_of_nonneg_left h (sq_nonneg _)
-    _ = _ := by field_simp [hr'] <;> ring
+    _ = _ := by field_simp [hr']
 
 /-- The true weighted vector mean of a field supported on transverse
 boundary edges. No pointwise size bound on the field is needed. -/
@@ -114,9 +117,9 @@ theorem datumMean_boundary_sq_le (r : ℕ) (hr : 0<r)
     (fun j i hi0 hi1 => hV i j hi0 hi1)
   have hH' : (edgeMean U F 0)^2 ≤
       (r:ℝ)⁻¹*((area U)⁻¹*horizontalEnergy U F) := by
-    change _ ≤ _
     unfold edgeMean horizontalEnergy
-    simpa only [area,U,smallSquare,partitionSquare,mul_assoc,pow_two] using h₀
+    convert h₀ using 1 <;>
+      simp only [area,U,smallSquare,partitionSquare,mul_assoc,pow_two] <;> rfl
   have hV' : (edgeMean U F 1)^2 ≤
       (r:ℝ)⁻¹*((area U)⁻¹*verticalEnergy U F) := by
     have ha : (∑ e : Fin r × Fin (r+1),coordWeight r e.2*F (Sum.inr (e.2,e.1))) =
@@ -129,7 +132,8 @@ theorem datumMean_boundary_sq_le (r : ℕ) (hr : 0<r)
       exact Finset.sum_comm
     rw [ha,hb] at h₁
     unfold edgeMean verticalEnergy
-    simpa only [area,U,smallSquare,partitionSquare,mul_assoc,pow_two] using h₁
+    convert h₁ using 1 <;>
+      simp only [area,U,smallSquare,partitionSquare,mul_assoc,pow_two] <;> rfl
   rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two,norm_sq_eq_unnormalizedEnergy,
     unnormalizedEnergy_eq,mul_add,mul_add]
   change (‖edgeMean U F 0‖)^2+(‖edgeMean U F 1‖)^2 ≤ _
@@ -143,7 +147,7 @@ private theorem tileVertexIndex_interior {a : Fin N} {i : Fin (r+1)}
     (tileVertexIndex a i).val≠0 ∧ (tileVertexIndex a i).val≠N*r := by
   have hi : i.val<r := by have h := i.isLt; omega
   have h := Nat.mul_le_mul_right r (Nat.succ_le_of_lt a.isLt)
-  rw [Nat.add_mul,one_mul] at h
+  rw [Nat.succ_eq_add_one,Nat.add_mul,one_mul] at h
   change a.val*r+i.val≠0 ∧ a.val*r+i.val≠N*r
   omega
 
@@ -165,13 +169,17 @@ private theorem tile_faceA (q : Fin N × Fin N)
     (F : EdgeField (largeSquare N r hN hr)) (z : Face (smallSquare r hr)) :
     faceA (smallSquare r hr) (restrictTileEdge N r hN hr q F) z =
       faceA (largeSquare N r hN hr) F (tileFace N r hN hr q z) := by
-  simp [faceA,restrictTileEdge,tileEdge,tileFace]
+  simp only [faceA,restrictTileEdge,tileEdge,tileFace]
+  erw [tileVertexIndex_castSucc,tileVertexIndex_succ]
+  rfl
 
 private theorem tile_faceB (q : Fin N × Fin N)
     (F : EdgeField (largeSquare N r hN hr)) (z : Face (smallSquare r hr)) :
     faceB (smallSquare r hr) (restrictTileEdge N r hN hr q F) z =
       faceB (largeSquare N r hN hr) F (tileFace N r hN hr q z) := by
-  simp [faceB,restrictTileEdge,tileEdge,tileFace]
+  simp only [faceB,restrictTileEdge,tileEdge,tileFace]
+  erw [tileVertexIndex_castSucc,tileVertexIndex_succ]
+  rfl
 
 /-- The two incident faces of an interior horizontal tile edge coincide
 with the two incident faces of the global edge. -/
@@ -196,8 +204,9 @@ theorem restrictTile_stream_horizontal_interior
       (Sum.inl (tileIndex q.1 i,tileVertexIndex q.2 j)) = _
   rw [streamOperator_horizontal_interior _ _ _ _ hh.1 hh.2,
     streamOperator_horizontal_interior _ _ _ _ hj0 hjr]
-  simp only [tile_faceB,restrictTileFace,tileFace,Prod.fst,Prod.snd]
-  rw [ha,hb]
+  simp only [tile_faceB,restrictTileFace,tileFace]
+  erw [← ha,← hb]
+  rfl
 
 /-- The corresponding vertical interior identity. -/
 theorem restrictTile_stream_vertical_interior
@@ -218,15 +227,20 @@ theorem restrictTile_stream_vertical_interior
   have ha := tileIndex_at_vertex N r (a:=q.1) (i:=i) hi hg'
   have hb := tileIndex_before_vertex N r (a:=q.1) (i:=i) hi0 hprev hgprev
   change streamOperator (largeSquare N r hN hr) g F
-      (Sum.inr (tileVertexIndex q.1 i,tileVertexIndex q.2 j)) = _
+      (Sum.inr (tileVertexIndex q.1 i,tileIndex q.2 j)) = _
   rw [streamOperator_vertical_interior _ _ _ _ hh.1 hh.2,
     streamOperator_vertical_interior _ _ _ _ hi0 hir]
-  simp only [tile_faceA,restrictTileFace,tileFace,Prod.fst,Prod.snd]
-  rw [ha,hb]
+  simp only [tile_faceA,restrictTileFace,tileFace]
+  erw [← ha,← hb]
+  rfl
 
-/-- Summed boundary-flux comparison, with the same r^{-1} decay as
-the summed consequence of celbd. The symmetric flux cancels in the
-difference of the two fluxes, so only the skew part occurs here. -/
+/-- Summed boundary-flux comparison, with the same `r⁻¹` decay as
+the summed consequence of `celbd`. The symmetric flux cancels in the
+difference of the two fluxes, so only the skew part occurs here. Exact
+`sum_tileNormSq` bookkeeping replaces the bounded-overlap sum over the
+enlarged carriers `Q+`; no per-tile `Q+` estimate is asserted. Under
+`0 < ν ≤ s`, multiplication by `s⁻¹` and the elementary inequality
+`s⁻¹H² ≤ ν(1 + H/ν)²` give the manuscript's normalized coefficient. -/
 theorem sum_tileStream_mean_discrepancy_sq_le
     (g : Face (largeSquare N r hN hr) → ℝ)
     (F : EdgeField (largeSquare N r hN hr))
@@ -280,7 +294,7 @@ theorem sum_tileStream_mean_discrepancy_sq_le
             tileMass N r hN hr*(4*H^2*‖restrictTileEdge N r hN hr q F‖^2) =
             4*H^2*(tileMass N r hN hr*‖restrictTileEdge N r hN hr q F‖^2) := by ring
         simp_rw [he,← Finset.mul_sum]
-        rw [sum_tileNormSq N r hN hr]
+        rw [Finset.mul_sum,sum_tileNormSq N r hN hr]
   have hr0 : 0≤(r:ℝ)⁻¹ := inv_nonneg.mpr (Nat.cast_nonneg _)
   change (∑ q,tileMass N r hN hr*‖datumMean Q (A q-B q)‖^2)≤_
   calc

@@ -173,7 +173,6 @@ theorem abs_tileAdjointMean_pairing_le
     have hs : 0≤∑ q,m*‖J q-j q‖^2 :=
       Finset.sum_nonneg fun q _ => mul_nonneg (tileMass_nonneg N r hN hr) (sq_nonneg _)
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
-    dsimp only [D]
     rw [Real.sq_sqrt hs]
     have h := sum_tileAdjointMean_discrepancy_sq_le N r hN hr ν g F hH hg
     change (∑ q,m*‖J q-j q‖^2)≤_ at h
@@ -193,7 +192,8 @@ theorem abs_tileAdjointMean_pairing_le
         (abs_tileMean_pairing_le N r hN hr v (fun q => J q-j q))
     _ ≤ _ := by
       rw [mul_add]
-      exact add_le_add_left (mul_le_mul_of_nonneg_left hD (Real.sqrt_nonneg _)) _
+      have hT : 0 ≤ T := Real.sqrt_nonneg _
+      exact add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hD hT)
 
 end
 end SquareIce.FiniteCell.Grid

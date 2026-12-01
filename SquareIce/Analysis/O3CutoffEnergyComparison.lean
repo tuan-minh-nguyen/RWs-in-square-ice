@@ -15,14 +15,14 @@ open scoped BigOperators InnerProductSpace
 noncomputable section
 
 theorem abs_vertexMean_sub_le_of_pointwise (U : Rect) (f : Vertex U → ℝ)
-    {c E : ℝ} (hE : 0≤E) (hf : ∀ x, |f x-c|≤E) :
+    {c E : ℝ} (_hE : 0≤E) (hf : ∀ x, |f x-c|≤E) :
     |vertexMean U f-c|≤E := by
   have he : vertexMean U f-c=(area U)⁻¹*
       ∑ x : Vertex U,vertexWeight U x*(f x-c) := by
     unfold vertexMean vertexInner
     simp only [mul_one,mul_sub,Finset.sum_sub_distrib]
     rw [← Finset.sum_mul,total_vertexWeight]
-    field_simp [area_ne_zero U] <;> ring
+    field_simp [area_ne_zero U]
   rw [he,abs_mul,abs_of_nonneg (inv_nonneg.mpr (area_pos U).le)]
   calc
     _ ≤ (area U)⁻¹*∑ x : Vertex U,|vertexWeight U x*(f x-c)| :=
@@ -238,13 +238,27 @@ theorem polynomial_cutoff_localization_compare
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (hp q) (tileMass_nonneg N r hN hr)
     _ = _ := by
-      have h1 (q : Fin N × Fin N) : m*(2*localizedEdgeEnergy Q (χq q) (Fq q))=
-          2*(m*localizedEdgeEnergy Q (χq q) (Fq q)) := by ring
-      have h2 (q : Fin N × Fin N) : m*(8*‖Fq q-G q‖^2)=8*(m*‖Fq q-G q‖^2) := by ring
-      have h3 (q : Fin N × Fin N) : m*(E*‖G q‖^2)=E*(m*‖G q‖^2) := by ring
-      simp_rw [mul_add,Finset.sum_add_distrib,h1,h2,h3,← Finset.mul_sum]
-      rw [show (∑ q : Fin N × Fin N,m*localizedEdgeEnergy Q (χq q) (Fq q))=
-        localizedEdgeEnergy U χ F from sum_tileLocalizedEdgeEnergy N r hN hr χ F]
+      have hpoint (q : Fin N × Fin N) :
+          m*(2*localizedEdgeEnergy Q (χq q) (Fq q)+8*‖Fq q-G q‖^2+
+            E*‖G q‖^2)=
+          2*(m*localizedEdgeEnergy Q (χq q) (Fq q))+
+            8*(m*‖Fq q-G q‖^2)+E*(m*‖G q‖^2) := by ring
+      have h1 : (∑ q : Fin N × Fin N,2*(m*localizedEdgeEnergy Q (χq q) (Fq q)))=
+          2*∑ q : Fin N × Fin N,m*localizedEdgeEnergy Q (χq q) (Fq q) := by
+        rw [Finset.mul_sum]
+      have h2 : (∑ q : Fin N × Fin N,8*(m*‖Fq q-G q‖^2))=
+          8*∑ q : Fin N × Fin N,m*‖Fq q-G q‖^2 := by
+        rw [Finset.mul_sum]
+      have h3 : (∑ q : Fin N × Fin N,E*(m*‖G q‖^2))=
+          E*∑ q : Fin N × Fin N,m*‖G q‖^2 := by
+        rw [Finset.mul_sum]
+      have hloc : (∑ q : Fin N × Fin N,m*localizedEdgeEnergy Q (χq q) (Fq q))=
+          localizedEdgeEnergy U χ F := sum_tileLocalizedEdgeEnergy N r hN hr χ F
+      calc
+        _ = ∑ q : Fin N × Fin N,(2*(m*localizedEdgeEnergy Q (χq q) (Fq q))+
+            8*(m*‖Fq q-G q‖^2)+E*(m*‖G q‖^2)) :=
+          Finset.sum_congr rfl fun q _ => hpoint q
+        _ = _ := by rw [Finset.sum_add_distrib,Finset.sum_add_distrib,h1,h2,h3,hloc]
 
 end
 end SquareIce.FiniteCell.Grid
