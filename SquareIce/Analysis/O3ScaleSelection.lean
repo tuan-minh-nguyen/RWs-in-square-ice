@@ -7,6 +7,7 @@ namespace SquareIce.Analysis.CutoffComparison
 /-- Exact rounding to an integer power, including at the endpoint x = 1. -/
 theorem exists_power_rounding {b x : ℝ} (hb : 2 ≤ b) (hx : 1 ≤ x) :
     ∃ n : ℕ, x ≤ b ^ n ∧ b ^ n < b * x := by
+  classical
   have hb0 : 0 ≤ b := by linarith
   have hgrow (n : ℕ) : (n : ℝ) + 1 ≤ b ^ n := by
     induction n with
@@ -21,13 +22,13 @@ theorem exists_power_rounding {b x : ℝ} (hb : 2 ≤ b) (hx : 1 ≤ x) :
   refine ⟨Nat.find h, Nat.find_spec h, ?_⟩
   cases he : Nat.find h with
   | zero =>
-    rw [he, pow_zero]
+    simp only [pow_zero]
     nlinarith [mul_nonneg (show 0 ≤ b - 2 by linarith) (show 0 ≤ x - 1 by linarith)]
   | succ k =>
     have hk : k < Nat.find h := by omega
     have hlt : b ^ k < x := lt_of_not_ge (Nat.find_min h hk)
-    rw [he, pow_succ]
-    exact mul_lt_mul_of_pos_right hlt (by linarith)
+    rw [pow_succ]
+    simpa only [mul_comm x b] using mul_lt_mul_of_pos_right hlt (show 0 < b by linarith)
 
 /-- The triadic cell side and the dyadic cutoff can be chosen together,
 with the rounding losses kept explicitly. -/
