@@ -12,7 +12,7 @@ sharper order in celmass, nor finite covariance range for a new stream.
 Pending elaboration and axiom audit.
 -/
 
-open scoped BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
+open scoped InnerProduct BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
 open MeasureTheory InnerProductSpace RCLike Filter
 
 namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2MassZeroCovariance
