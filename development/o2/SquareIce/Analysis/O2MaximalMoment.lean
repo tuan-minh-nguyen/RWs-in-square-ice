@@ -38,6 +38,7 @@ theorem normalized_occupation_moment
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     have he : (j : ℝ) * (8 / (j : ℝ)) = 8 := by field_simp
     rw [he]
+    simpa only [Nat.cast_ofNat] using Real.rpow_natCast (f x) 8
   have hint' : Integrable (fun x => (f x ^ j) ^ (8 / (j : ℝ))) μ :=
     hint8.congr hpow.symm
   have ha : ∀ᵐ x ∂μ, f x ^ j ∈ Ici (0 : ℝ) := by
