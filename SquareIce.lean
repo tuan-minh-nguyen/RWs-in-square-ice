@@ -1936,6 +1936,8 @@ import SquareIce.Analysis.O3CellMixingAverage
 import SquareIce.Analysis.O3CellMixingAverageSignatureClient
 import SquareIce.Analysis.O3ActualCellCentering
 import SquareIce.Analysis.O3ActualCellCenteringClient
+import SquareIce.Analysis.O3ActualCellMixingAverage
+import SquareIce.Analysis.O3ActualCellMixingAverageClient
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
@@ -1957,6 +1959,8 @@ import SquareIce.TorusLimit.CommonLawCoherentGeometry
 import SquareIce.TorusLimit.CommonLawCoherentGeometryClient
 import SquareIce.Components.ActualStrictAnnulusInterface
 import SquareIce.Components.ActualStrictAnnulusInterfaceClient
+import SquareIce.Components.ActualSameScaleCrossingBridge
+import SquareIce.Components.ActualSameScaleCrossingBridgeClient
 import SquareIce.Analysis.O3FinalExpectation
 import SquareIce.Analysis.O3FinalExpectationClient
 import SquareIce.Analysis.O2QLowEight
@@ -1965,6 +1969,8 @@ import SquareIce.Analysis.O2ActualScalarOccupation
 import SquareIce.Analysis.O2ActualScalarOccupationClient
 import SquareIce.Analysis.O2ActualJointOccupation
 import SquareIce.Analysis.O2ActualJointOccupationClient
+import SquareIce.Analysis.O2ActualManuscriptBudget
+import SquareIce.Analysis.O2ActualManuscriptBudgetClient
 import SquareIce.Components.O3LocalDependenceClient
 import SquareIce.Components.O3LocalDependenceFullClient
 import SquareIce.TorusLimit.CommonLawNativeRealization
