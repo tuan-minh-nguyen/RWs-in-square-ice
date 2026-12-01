@@ -1361,6 +1361,8 @@ import SquareIce.InfiniteVolume.NativeN2DyadicBudget
 
 import SquareIce.InfiniteVolume.NativeN2DyadicBudgetClient
 
+import SquareIce.TorusLimit.PeriodicLocalReplacement
+import SquareIce.Components.BoxedComponentFlip
 import SquareIce.Components.NativeBoundedComponentDLR
 
 import SquareIce.Components.NativeBoundedComponentDLRClient

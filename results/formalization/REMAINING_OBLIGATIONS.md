@@ -693,12 +693,18 @@ sides and the DCHLRR finite-torus estimate as explicit cited inputs. See
 [the source notes](TORUS_LIMIT_SOURCES.md). A native proof of the broader
 rectangular convergence remains open.
 
+`PeriodicLocalReplacement.lean` turns the local arrow change on a
+fixed box into a permutation of the actual uniform tori.
+`BoxedComponentFlip.lean` transfers its invariance to the common limit,
+then exhausts the boxes. The resulting full-plane theorem covers the
+native component flip at every odd seed and fixes the configurations
+whose component at that seed is infinite.
+
 Open work:
 
-1. instantiate the corrected `CoherentE3Input` by actual conditional flips,
-   with finite parent/external geometry and nonempty changing sectors. Do not
-   port legacy unrestricted E3 to new covariance packages. Restricted flat
-   sector flipping is not the full-plane sign law;
+1. connect global flip invariance to the existing marked-sign theorem for
+   the corrected `CoherentE3Input`, and construct its full-plane application
+   with finite parent/external geometry and nonempty changing sectors;
 2. define actual parent/external entries, prove nesting/sign-reversal and
    reconstruct their potentials with finite-record measurability, then take
    the necessary countable AE intersections, sharing one finiteness witness;

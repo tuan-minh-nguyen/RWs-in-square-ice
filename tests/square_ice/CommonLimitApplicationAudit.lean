@@ -107,3 +107,36 @@ set_option pp.explicit true
 #print axioms SquareIce.TorusLimit.CommonLimitConstruction.exists_balancedPlaneLimit_log_heightVariance
 #print axioms SquareIce.TorusLimit.CommonLimitConstruction.logEuclideanFaceDistance
 #print axioms SquareIce.TorusLimit.CommonLimitConstruction.paperHeightVariance
+
+#check @SquareIce.TorusLimit.exists_arrowSites_for_normalizedHeight
+#print axioms SquareIce.TorusLimit.exists_arrowSites_for_normalizedHeight
+
+#check @SquareIce.TorusLimit.eventually_exists_periodicLocalReplacement
+#print axioms SquareIce.TorusLimit.eventually_exists_periodicLocalReplacement
+
+#check @SquareIce.TorusLimit.eventually_exists_periodicLocalInvolution
+#print axioms SquareIce.TorusLimit.eventually_exists_periodicLocalInvolution
+
+#check @SquareIce.TorusLimit.eventually_finiteVolumeMeasure_preimage_eq_of_localInvolution
+#print axioms SquareIce.TorusLimit.eventually_finiteVolumeMeasure_preimage_eq_of_localInvolution
+
+#check @SquareIce.Components.boxedComponentFlip
+#print axioms SquareIce.Components.boxedComponentFlip
+
+#check @SquareIce.Components.boxedComponentFlip_involutive
+#print axioms SquareIce.Components.boxedComponentFlip_involutive
+
+#check @SquareIce.Components.arrow_boxedComponentFlip_of_not_mem
+#print axioms SquareIce.Components.arrow_boxedComponentFlip_of_not_mem
+
+#check @SquareIce.Components.exists_arrowSites_boxedComponentFlip
+#print axioms SquareIce.Components.exists_arrowSites_boxedComponentFlip
+
+#check @SquareIce.Components.continuous_boxedComponentFlip
+#print axioms SquareIce.Components.continuous_boxedComponentFlip
+
+#check @SquareIce.Components.measurePreserving_boxedComponentFlip_of_evenTorusLimit
+#print axioms SquareIce.Components.measurePreserving_boxedComponentFlip_of_evenTorusLimit
+
+#check @SquareIce.Components.measurePreserving_componentFlip_of_evenTorusLimit
+#print axioms SquareIce.Components.measurePreserving_componentFlip_of_evenTorusLimit
