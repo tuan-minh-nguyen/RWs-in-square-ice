@@ -20,3 +20,6 @@ set_option pp.explicit true
 
 #check @SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_nativeCellFace_adjacent_abs_le_one
 #print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_nativeCellFace_adjacent_abs_le_one
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound_of_scale
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound_of_scale
