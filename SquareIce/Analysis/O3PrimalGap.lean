@@ -132,8 +132,7 @@ theorem tile_primal_quadratic_gap
   have hpar (q : Fin N × Fin N) :
       ‖b q - a q‖ ^ 2 + ‖a q + b q‖ ^ 2 =
         2 * (‖a q‖ ^ 2 + ‖b q‖ ^ 2) := by
-    rw [norm_sub_sq_real,norm_add_sq_real,real_inner_comm (b q) (a q)]
-    ring
+    rw [norm_sub_sq_real,norm_add_sq_real,real_inner_comm (b q) (a q)] <;> ring
   have hsum :
       (∑ q : Fin N × Fin N, m * ‖b q-a q‖^2) +
         (∑ q : Fin N × Fin N, m * ‖a q+b q‖^2) =
