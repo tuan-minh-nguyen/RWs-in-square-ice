@@ -2,6 +2,7 @@ import SquareIce.Analysis.O2DiscreteEighthMoment
 import SquareIce.Analysis.O2DyadicPathMaximum
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Probability.RealizedClockRandomCountOccupation
+import SquareIce.Probability.TiledCorrectorForwardBackwardResidualIntegrability
 
 /-!
 # Eighth powers of the actual completed-arrival current
@@ -21,6 +22,7 @@ open SquareIce SquareIce.InfiniteVolume SquareIce.InfiniteVolume.StationaryModel
 open SquareIce.FullPlaneWalk
 open SquareIce.FullPlaneWalk.RealTimeStrongMarkov
 open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
+open SquareIce.FullPlaneWalk.TiledCorrectorQbrsumDivergenceProbability
 open SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent
 open SquareIce.InfiniteVolume.StationaryCellTrial
 open CellGrid
@@ -473,6 +475,113 @@ theorem integral_rawInnovation_eight_le_skeletonBudget {U : Rect}
       exact integral_prod_mul (fun g : ℕ → ℝ => 6+390625*(g k)^8)
         (fun C => currentBudget V (tiledSkeletonState U a start C k)^8)
     _ = _ := by rw [integral_gapWeight]
+
+
+/-- Joint measurability of the actual completed-arrival innovation,
+with the initial environment and offset included. -/
+theorem measurable_rawInnovation_joint {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (k : ℕ) :
+    Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k) := by
+  have hp : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      (q.1,q.2.2)) := measurable_fst.prodMk
+        (measurable_snd.comp measurable_snd)
+  have hstate := (measurable_tiledSkeletonState_uncurry U start k).comp hp
+  have hchoice : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.2 k) := (measurable_pi_apply k).comp
+        (measurable_snd.comp measurable_snd)
+  have hgap : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.1 k) := (measurable_pi_apply k).comp
+        (measurable_fst.comp measurable_snd)
+  unfold qfbRawCompletedInnovation
+  exact ((residualIntegrability_measurable_signedJump_uncurried V hV).comp
+    (hstate.prodMk hchoice)).sub
+      (hgap.mul ((measurable_qfbForwardCompensator V hV).comp hstate))
+
+/-- Eighth powers of the literal innovations are integrable under the
+annealed offset law and have a bound independent of the arrival index.
+The final right-hand side contains the stationary current moment,
+not the uniform bound used to prove integrability. -/
+theorem integral_rawInnovation_eight_le_stationaryBudget
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    let F := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k ^8
+    Integrable F (tiledAugmentedQuenchedLaw D U start) ∧
+      (∫ q, F q ∂tiledAugmentedQuenchedLaw D U start) ≤
+        gapWeightMoment * ∫ a, currentBudget V a^8 ∂jointLaw D U := by
+  dsimp only
+  let F := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    qfbRawCompletedInnovation V q.1 start q.2 k ^8
+  let f : Environment × GridOffset U → ℝ := fun a => currentBudget V a^8
+  let J : Environment × GridOffset U → ℝ := fun a =>
+    ∫ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start
+  let κ := tiledAugmentedQuenchedKernel U start
+  have hF : Measurable F := (measurable_rawInnovation_joint V hV start k).pow_const 8
+  have hf : Measurable f := (measurable_currentBudget V hV).pow_const 8
+  have hfB (a : Environment × GridOffset U) : ‖f a‖ ≤ (4*B)^8 := by
+    dsimp [f]
+    rw [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (currentBudget_nonneg V a) _)]
+    exact pow_le_pow_left₀ (currentBudget_nonneg V a) (currentBudget_le_four V hB a) 8
+  have hJm : Measurable J := by
+    let fc : Environment × GridOffset U → ℂ := fun a => (f a : ℂ)
+    have hm := measurable_tiledSkeletonExpectation U fc
+      (Complex.measurable_ofReal.comp hf) start k
+    have he : J = fun a => (tiledSkeletonExpectation U fc a start k).re := by
+      funext a
+      unfold J tiledSkeletonExpectation fc
+      rw [integral_complex_ofReal,Complex.ofReal_re]
+    rw [he]
+    exact Complex.measurable_re.comp hm
+  have hJB (a : Environment × GridOffset U) : ‖J a‖ ≤ (4*B)^8 := by
+    exact norm_integral_le_of_norm_le_const
+      (ae_of_all _ fun C => hfB (tiledSkeletonState U a start C k))
+  have hJi : Integrable J (jointLaw D U) :=
+    Integrable.of_bound hJm.aestronglyMeasurable _ (ae_of_all _ hJB)
+  have hinner (a : Environment × GridOffset U) :
+      Integrable (fun z => F (a,z)) (κ a) := by
+    dsimp [κ,F]
+    rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    exact integrable_eighth_power (memLp_rawInnovation_eight V hB a start k)
+  have hle (a : Environment × GridOffset U) :
+      (∫ z, F (a,z) ∂κ a) ≤ gapWeightMoment*J a := by
+    dsimp [κ,F,J,f]
+    rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    exact integral_rawInnovation_eight_le_skeletonBudget V hV hB a start k
+  have houter : Integrable (fun a => ∫ z, ‖F (a,z)‖ ∂κ a) (jointLaw D U) := by
+    apply Integrable.of_bound
+      (hF.norm.stronglyMeasurable.integral_kernel_prod_right'.aestronglyMeasurable)
+      (gapWeightMoment*(4*B)^8)
+    filter_upwards with a
+    rw [Real.norm_of_nonneg (integral_nonneg fun z => norm_nonneg _)]
+    have he : (∫ z, ‖F (a,z)‖ ∂κ a) = ∫ z, F (a,z) ∂κ a := by
+      apply integral_congr_ae
+      exact ae_of_all _ fun z => Real.norm_of_nonneg (by dsimp [F]; positivity)
+    rw [he]
+    exact (hle a).trans (mul_le_mul_of_nonneg_left
+      ((le_abs_self _).trans (hJB a)) gapWeightMoment_nonneg)
+  have hi : Integrable F (tiledAugmentedQuenchedLaw D U start) := by
+    change Integrable F ((jointLaw D U).compProd κ)
+    exact (Measure.integrable_compProd_iff hF.aestronglyMeasurable).2
+      ⟨ae_of_all _ hinner,houter⟩
+  refine ⟨hi,?_⟩
+  change (∫ q, F q ∂tiledAugmentedQuenchedLaw D U start) ≤ _
+  rw [tiledAugmentedQuenchedLaw,Measure.integral_compProd hi]
+  have hFi : Integrable (fun a => ∫ z, F (a,z) ∂κ a) (jointLaw D U) := by
+    apply houter.congr
+    filter_upwards with a
+    apply integral_congr_ae
+    exact ae_of_all _ fun z => Real.norm_of_nonneg (by dsimp [F]; positivity)
+  calc
+    _ ≤ ∫ a, gapWeightMoment*J a ∂jointLaw D U :=
+      integral_mono_ae hFi (hJi.const_mul gapWeightMoment) (ae_of_all _ hle)
+    _ = _ := by
+      rw [integral_const_mul]
+      congr 1
+      exact integral_skeleton_currentBudget_eight_stationary D U V hV hB start k
 
 end
 
