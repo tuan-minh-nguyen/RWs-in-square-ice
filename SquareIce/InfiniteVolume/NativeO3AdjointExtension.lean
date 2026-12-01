@@ -193,8 +193,7 @@ theorem augmentedLocalVertexAdjoint_eq_anchoredDivergence
         x-step 1-localVertexDisplacement U (leftEndpoint U (Sum.inr e)) := by rw [h]; abel
     unfold f
     simp only [incidentVertex_iff_anchor,heq]
-  simp_rw [hH,hV,Finset.sum_sub_distrib]
-  rfl
+  simp_rw [hH,hV,Finset.sum_sub_distrib] <;> rfl
 
 private lemma sum_incident_face {N : ℕ} [NeZero N] (t : ZMod N)
     (f : Fin N → ℝ) :
@@ -315,16 +314,126 @@ theorem anchoredHorizontalValue_eq_augmentedLocalEdgeValue
   have hmain' : B i j.castSucc =
       coordWeight U.n j.castSucc*Φ (augmentedCellFaceData G U a x) (Sum.inl (i,j.castSucc)) := by
     unfold B
-    simp only [Fin.val_castSucc,hmain]
-    rfl
+    simp only [Fin.val_castSucc,hmain] <;> rfl
   rw [hmain']
   by_cases hz : u=0
   · simp only [hz,if_pos]
     unfold B
-    simp only [Fin.val_last,hprev hz]
-    rfl
+    simp only [Fin.val_last,hprev hz] <;> rfl
   · simp [hz]
 
+
+
+/-- The vertical anchor sum is precisely the original physical edge
+extension, including the predecessor half-weight on a grid line. -/
+theorem anchoredVerticalValue_eq_augmentedLocalEdgeValue
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect)
+    (Φ : (Face U → ℝ) → EdgeField U) (a : Ω × GridOffset U)
+    (x : Lattice) :
+    anchoredVerticalValue G U Φ a x = augmentedLocalEdgeValue G U Φ 1 a x := by
+  classical
+  let t : ZMod U.m := (x.1:ZMod U.m)-a.2.1
+  let u : ZMod U.n := (x.2:ZMod U.n)-a.2.2
+  let i : Fin U.m := ⟨t.val,ZMod.val_lt t⟩
+  let j : Fin U.n := ⟨u.val,ZMod.val_lt u⟩
+  let B (k : Fin (U.m+1)) (l : Fin U.n) : ℝ :=
+    coordWeight U.m k*Φ (anchoredFaceData G U a.1
+      (x-((k.val:ℤ),(l.val:ℤ)))) (Sum.inr (k,l))
+  have hsum : anchoredVerticalValue G U Φ a x =
+      ∑ l : Fin U.n, if (l.val:ZMod U.n)=u then
+        ∑ k : Fin (U.m+1), if (k.val:ZMod U.m)=t then B k l else 0 else 0 := by
+    unfold anchoredVerticalValue
+    rw [Fintype.sum_prod_type,Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro l _
+    by_cases hl : (l.val:ZMod U.n)=u
+    · simp only [if_pos hl]
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [incidentVertex_iff_components]
+      change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=_
+      simp [hl]
+    · simp only [if_neg hl]
+      apply Finset.sum_eq_zero
+      intro k _
+      rw [incidentVertex_iff_components]
+      change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=0
+      simp [hl]
+  rw [hsum,sum_incident_face,sum_incident_vertex]
+  change B i.castSucc j+(if t=0 then B (Fin.last U.m) j else 0)=_
+  have hmain : x-((i.val:ℤ),(j.val:ℤ))=cellAnchor U a.2 x := rfl
+  have ht : t=0 ↔ localCoordinate a.2.1 x.1=0 := by
+    change t=0 ↔ t.val=0
+    exact ZMod.val_eq_zero.symm
+  have hprev (hz : t=0) :
+      x-((U.m:ℤ),(j.val:ℤ))=cellAnchor U a.2 (x-step 0) := by
+    have hz' := ht.mp hz
+    have hi := localCoordinate_sub_one_of_zero a.2.1 x.1 hz'
+    have hM : (0:ℕ)<U.m := U.hm
+    apply Prod.ext
+    · change x.1-(U.m:ℤ)=x.1-1-(localCoordinate a.2.1 (x.1-1):ℤ)
+      rw [hi]
+      omega
+    · simp [cellAnchor,step,j,u,localCoordinate]
+  unfold augmentedLocalEdgeValue gluedCellData gluedCellVerticalData
+  change _ = coordWeight U.m (gridVEdge U a.2 x).1*
+    Φ (augmentedCellFaceData G U a x) (Sum.inr (gridVEdge U a.2 x))+
+    (if localCoordinate a.2.1 x.1=0 then coordWeight U.m (cellRightVEdge U a.2 x).1*
+      Φ (augmentedCellFaceData G U a (x-step 0)) (Sum.inr (cellRightVEdge U a.2 x)) else 0)
+  have hgrid : gridVEdge U a.2 x=(i.castSucc,j) := by
+    apply Prod.ext <;> apply Fin.ext <;> rfl
+  have hright : cellRightVEdge U a.2 x=(Fin.last U.m,j) := by
+    apply Prod.ext <;> apply Fin.ext <;> rfl
+  rw [hgrid,hright,← ht]
+  have hmain' : B i.castSucc j =
+      coordWeight U.m i.castSucc*Φ (augmentedCellFaceData G U a x) (Sum.inr (i.castSucc,j)) := by
+    unfold B
+    simp only [Fin.val_castSucc,hmain] <;> rfl
+  rw [hmain']
+  by_cases hz : t=0
+  · simp only [hz,if_pos]
+    unfold B
+    simp only [Fin.val_last,hprev hz] <;> rfl
+  · simp [hz]
+
+/-- Full-lattice adjoint identity for the two original weighted extensions. -/
+theorem augmentedLocalVertexAdjoint_eq_divergence
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect)
+    (Φ : (Face U → ℝ) → EdgeField U) (a : Ω × GridOffset U)
+    (x : Lattice) :
+    augmentedLocalVertexValue G U (fun g => cellGradientAdjoint U (Φ g)) a x =
+      MinimizerDivergence.currentDivergenceData
+        (fun i y => augmentedLocalEdgeValue G U Φ i a y) x := by
+  rw [augmentedLocalVertexAdjoint_eq_anchoredDivergence]
+  simp only [anchoredHorizontalValue_eq_augmentedLocalEdgeValue,
+    anchoredVerticalValue_eq_augmentedLocalEdgeValue,
+    MinimizerDivergence.currentDivergenceData]
+
+/-- Addition commutes with the original weighted vertex extension. -/
+theorem augmentedLocalVertexValue_add (G : AugmentedBoundedCovariantFaceField)
+    (U : Rect) (Φ Ψ : (Face U → ℝ) → Vertex U → ℝ)
+    (a : Ω × GridOffset U) (x : Lattice) :
+    augmentedLocalVertexValue G U (fun g v => Φ g v+Ψ g v) a x =
+      augmentedLocalVertexValue G U Φ a x+augmentedLocalVertexValue G U Ψ a x := by
+  unfold augmentedLocalVertexValue
+  simp only [mul_add,Finset.sum_add_distrib]
+
+/-- Local density identities imply the global density identities with no
+additional solenoidal or zero-boundary assumption on either current. -/
+theorem augmentedLocalDensity_eq_base_add_divergence
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect)
+    (d b : (Face U → ℝ) → Vertex U → ℝ) (V : (Face U → ℝ) → EdgeField U)
+    (h : ∀ g v, d g v=b g v+cellGradientAdjoint U (V g) v)
+    (a : Ω × GridOffset U) (x : Lattice) :
+    augmentedLocalVertexValue G U d a x =
+      augmentedLocalVertexValue G U b a x+
+      MinimizerDivergence.currentDivergenceData
+        (fun i y => augmentedLocalEdgeValue G U V i a y) x := by
+  have he : d = fun g v => b g v+cellGradientAdjoint U (V g) v := by
+    funext g v
+    exact h g v
+  rw [he,augmentedLocalVertexValue_add,
+    augmentedLocalVertexAdjoint_eq_divergence]
 
 end
 end SquareIce.InfiniteVolume.NativeO3AdjointExtension
