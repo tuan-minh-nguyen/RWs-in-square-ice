@@ -71,7 +71,9 @@ private theorem boundary_array_mean_sq_le {r : ℕ} (hr : 0<r)
     if e.2.val=0 ∨ e.2.val=r then coordWeight r e.2 else 0
   have ha (e : Fin r × Fin (r+1)) : 0≤a e := by
     unfold a
-    split <;> positivity
+    split
+    · exact (coordWeight_pos _).le
+    · exact le_refl _
   have hsum : ∑ e,a e=(r:ℝ) := by
     unfold a
     rw [Fintype.sum_prod_type]
