@@ -1,0 +1,72 @@
+@SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_sub_sq_eq_add_center_error_of_mean : ∀
+  {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ]
+  {X : α → ℝ} (m c : ℝ),
+  MeasureTheory.Integrable X μ →
+    MeasureTheory.Integrable (fun a => (X a - m) ^ 2) μ →
+      ∫ (a : α), X a ∂μ = m → ∫ (a : α), (X a - c) ^ 2 ∂μ = ∫ (a : α), (X a - m) ^ 2 ∂μ + (c - m) ^ 2
+'SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_sub_sq_eq_add_center_error_of_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_cumulativeCellObservable_sub_sq_eq_canonicalMean_add_error : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (Ncut : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (F : (U.Face → ℝ) → ℝ)
+  (x₀ : SquareIce.InfiniteVolume.Lattice) (c : ℝ),
+  ∫ (ω : SquareIce.Environment),
+      (SquareIce.ComponentBandBridge.O3ActualCellCentering.cumulativeCellObservable D hfinite Ncut σ U θ F x₀ ω - c) ^
+        2 ∂D.π =
+    ∫ (ω : SquareIce.Environment),
+        (SquareIce.ComponentBandBridge.O3ActualCellCentering.cumulativeCellObservable D hfinite Ncut σ U θ F x₀ ω -
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.O3ActualCellCentering.cumulativeCellObservable D hfinite Ncut σ U θ F x₀
+                ω ∂D.π) ^
+          2 ∂D.π +
+      (c -
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.O3ActualCellCentering.cumulativeCellObservable D hfinite Ncut σ U θ F x₀
+              ω ∂D.π) ^
+        2
+'SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_cumulativeCellObservable_sub_sq_eq_canonicalMean_add_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.native_actualCoarse_canonicalMean_leastSquares_explicit_bounds : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (L : ℝ),
+        0 ≤ L →
+          ∀ (Ncut : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+            (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x₀ : SquareIce.InfiniteVolume.Lattice)
+            (ν s : ℝ) (hν : 1 ≤ ν),
+            ν ≤ s →
+              ∀ (P : SquareIce.FiniteCell.Datum2),
+                ↑Ncut + 1 ≤ L * s ^ 2 →
+                  ‖WithLp.fst P‖ ^ 2 ≤ s⁻¹ →
+                    ‖WithLp.snd P‖ ^ 2 ≤ s →
+                      have X := fun ω =>
+                        SquareIce.ComponentBandBridge.O3ActualCellCentering.cumulativeCellObservable D ⋯ Ncut σ U θ
+                          (fun g => inner ℝ P ((SquareIce.CelisoDuality.cellCoarse U g ν ⋯) P)) x₀ ω;
+                      have m₀ := ∫ (ω : SquareIce.Environment), X ω ∂D.π;
+                      ∃ C,
+                        0 < C ∧
+                          ∀ (c : ℝ),
+                            ∫ (ω : SquareIce.Environment), (X ω - c) ^ 2 ∂D.π =
+                                ∫ (ω : SquareIce.Environment), (X ω - m₀) ^ 2 ∂D.π + (c - m₀) ^ 2 ∧
+                              (c - m₀) ^ 2 ≤ ∫ (ω : SquareIce.Environment), (X ω - c) ^ 2 ∂D.π ∧
+                                ∫ (ω : SquareIce.Environment), (X ω - m₀) ^ 2 ∂D.π ≤
+                                    ∫ (ω : SquareIce.Environment), (X ω - c) ^ 2 ∂D.π ∧
+                                  ∫ (ω : SquareIce.Environment), (X ω - c) ^ 2 ∂D.π ≤
+                                    (18 + 128 * C * L ^ 2) * s ^ 2 + (c - m₀) ^ 2
+'SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.native_actualCoarse_canonicalMean_leastSquares_explicit_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL|public|theorem|SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_cumulativeCellObservable_sub_sq_eq_canonicalMean_add_error
+DECL|public|theorem|SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.integral_sub_sq_eq_add_center_error_of_mean
+DECL|public|theorem|SquareIce.ComponentBandBridge.O3ActualCellSecondMomentLeastSquares.native_actualCoarse_canonicalMean_leastSquares_explicit_bounds

@@ -1973,6 +1973,9 @@ import SquareIce.Analysis.O3ActualCellSecondMomentBaseClient
 import SquareIce.Analysis.O3ActualCellCanonicalMean
 import SquareIce.Analysis.O3ActualCellCovariancePair
 import SquareIce.Analysis.O3ActualCellCovariancePairClient
+import SquareIce.Analysis.O3ActualCellSecondMomentLeastSquares
+import SquareIce.Analysis.O3ActualCellCovarianceTranslation
+import SquareIce.Analysis.O3ActualCellCovarianceTranslationClient
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
@@ -2018,6 +2021,8 @@ import SquareIce.Analysis.O2ActualLinearResidual
 import SquareIce.Analysis.O2ActualLinearResidualClient
 import SquareIce.Analysis.O2ActualBracketMaximal
 import SquareIce.Analysis.O2ActualBracketMaximalClient
+import SquareIce.Analysis.O2ForwardRealTimeGridMaximal
+import SquareIce.Analysis.O2ForwardRealTimeGridMaximalClient
 import SquareIce.Components.O3LocalDependenceClient
 import SquareIce.Components.O3LocalDependenceFullClient
 import SquareIce.TorusLimit.CommonLawNativeRealization
