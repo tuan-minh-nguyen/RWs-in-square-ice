@@ -1153,6 +1153,57 @@ assumed verified merely by their presence in development files.
 O3 remains open; no certified completion of the new code is claimed.
 
 
+
+**Weighted Neumann and fixed-cutoff contraction batch (submitted,
+not certified).** Thirty-five public declarations in three modules.
+
+- `O3CellNeumann.lean` (13 declarations) constructs the exact finite
+  gradient adjoint as a linear map, proves its full pairing against
+  arbitrary vertex functions, and constructs the positive Neumann
+  operator on the weighted mean-zero space. Finite-dimensional
+  injectivity gives existence and uniqueness on squares. The solution
+  satisfies ||grad phi||_U^2 <= r^2 <f,f>_U for the original right-hand side.
+- `O3CellNeumannHessian.lean` (18 declarations) separates the two
+  directional Neumann operators, using summation by parts on the
+  weighted one-dimensional intervals. The cross pairing is exactly
+  the normalized sum of squared mixed differences, and the two pure
+  terms include the reflected endpoint differences. For L phi=f,
+  ||f||_U^2=||L_1 phi||_U^2+||L_2 phi||_U^2+
+  2 mean_{faces} |D_2 D_1 phi|^2. The pure interior second differences
+  are exactly directional Neumann values. This is a direct finite
+  alternative to the Fourier calculation in celpoin.
+- `O3ContractionAssembly.lean` (4 declarations) proves the improved
+  Poincare estimate on the actual square conditional on the two
+  block-projection bounds and the orthogonal splitting of edge energy,
+  namely ||w-mean w||_U <= (a*r+b)||grad w||_U. The literal nested
+  subcell mean operator and the summed subcell oscillation estimate
+  are still to be supplied; the proposition is not celpoin itself.
+  The adjoint-harmonic flux comparison keeps the exact constant
+  4*C0*nu multiplying the gradient difference squared and twice
+  the normalized reference flux square. The final scalar Young
+  absorption in celdec has contraction factor
+  (B+A^2/2)/(B+A^2/2+1/2) < 1, retaining the full error.
+
+Independent exact-rational tests passed on 512 rectangular fields
+(sides 1 through 8), including the directional identity, the original
+summation-by-parts pairing, mean-zero equation, and pure interior
+difference estimates. The first derivative inequality was checked
+on the 64 square fields. The tests are not Lean elaboration. All
+35 public declarations have signature and axiom audits registered.
+No successful compiler run is established.
+
+**Remaining after this batch:** literal nested rectangular partition
+maps, weighted restriction/gluing and the summed subcell oscillation
+estimate (needed to instantiate the conditional improved Poincare
+theorem); boundary flux comparison and telescoping estimate for
+celdec; actual protective probability and separated-region mixing
+on the intended law; lattice regularization and celshort; actual
+spectral variance and comparison field insertion for celwide; and
+the complete celall induction and qrate. Earlier source submissions
+also remain to be certified. No changes to O1/O2, external
+hypotheses or pinned dependencies are made by this batch.
+
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
