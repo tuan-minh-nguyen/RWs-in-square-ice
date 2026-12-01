@@ -1,3 +1,4 @@
+import SquareIce.Analysis.O2FrequencyLattice
 import SquareIce.Analysis.NonperiodicFiniteRange
 import SquareIce.Analysis.O2FiniteSpectralDensity
 import SquareIce.Analysis.O2RegularizedCutoff
@@ -37,25 +38,6 @@ local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
-
-/-- The lattice identification used only for the torus frequencies. -/
-def frequencyLattice (z : Frequency) : Lattice := (z 0, z 1)
-
-def latticeFrequency (z : Lattice) : Frequency := ![z.1, z.2]
-
-@[simp] theorem frequencyLattice_latticeFrequency (z : Lattice) :
-    frequencyLattice (latticeFrequency z) = z := by
-  rcases z with ⟨a,b⟩
-  rfl
-
-@[simp] theorem latticeFrequency_frequencyLattice (z : Frequency) :
-    latticeFrequency (frequencyLattice z) = z := by
-  funext i
-  fin_cases i <;> rfl
-
-theorem latticeFrequency_injective : Function.Injective latticeFrequency := by
-  intro a b h
-  simpa only [frequencyLattice_latticeFrequency] using congrArg frequencyLattice h
 
 /-- The finite set of Fourier indices retains the exact lattice box size. -/
 def frequencyBox (R : ℕ) : Finset Frequency :=

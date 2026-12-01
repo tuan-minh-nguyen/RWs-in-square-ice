@@ -1,5 +1,5 @@
 import SquareIce.Analysis.O2FiniteSpectralDensity
-import SquareIce.Analysis.O2CutoffSpectralDensity
+import SquareIce.Analysis.O2FrequencyLattice
 import SquareIce.Analysis.NonperiodicWalkEnergy
 
 /-!
