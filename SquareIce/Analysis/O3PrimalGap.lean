@@ -31,7 +31,7 @@ theorem celmassR_streamNeg_fluxReflection (U : Rect) (g : Face U → ℝ)
   unfold celmassR celmassX
   rw [SignSymmetry.Grid.streamOperator_neg, primalMinimizer_neg_fluxReflection]
   simp only [residual, fluxReflection_fst, fluxReflection_snd, LinearMap.neg_apply]
-  rw [neg_sub_neg, smul_sub, smul_sub]
+  simp only [smul_sub,smul_neg]
   abel
 
 theorem cellDualGradient_streamNeg_fluxReflection (U : Rect) (g : Face U → ℝ)
