@@ -161,7 +161,7 @@ theorem scalar_contraction {g g0 e E A B : ℝ}
       _ = _ := by rw [mul_pow,h1,h2]
   have hlin : (C+1/2)*g≤C*g0+(A^2/2*e+E) := by
     dsimp only [C]
-    linarith only [h,hy]
+    nlinarith only [h,hy]
   change g≤_
   rw [div_mul_eq_mul_div,← add_div]
   apply (le_div_iff₀ hd).mpr
