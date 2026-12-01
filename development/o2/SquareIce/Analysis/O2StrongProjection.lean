@@ -109,6 +109,30 @@ theorem tendsto_normalEquation_projection (A : H →L[ℂ] V)
   exact tendsto_normalEquation_fittedValue A m hm hm0 u b hb
     (fun n => (hu n).trans he)
 
+/-- Strong convergence of the fitted values identifies the limiting dual
+energy with the squared norm of the actual orthogonal projection. This is
+the Hilbert-space part of the energy identity in celmult. -/
+theorem tendsto_projectionEnergy_of_tendsto_fittedValue
+    (A : H →L[ℂ] V) (u : ℕ → H) (Y : V)
+    (hfit : Tendsto (fun n => A (u n)) atTop
+      (𝓝 (A.range.topologicalClosure.starProjection Y))) :
+    Tendsto (fun n => re ⟪A† Y, u n⟫_ℂ) atTop
+      (𝓝 (‖A.range.topologicalClosure.starProjection Y‖ ^ 2)) := by
+  let K := A.range.topologicalClosure
+  let B := K.starProjection Y
+  have hb : B ∈ K := K.starProjection_apply_mem Y
+  have horth : ⟪Y - B, B⟫_ℂ = 0 :=
+    K.starProjection_inner_eq_zero Y B hb
+  rw [inner_sub_left, sub_eq_zero] at horth
+  have he : re ⟪Y, B⟫_ℂ = ‖B‖ ^ 2 := by
+    rw [horth, inner_self_eq_norm_sq]
+  have hconst : Tendsto (fun _ : ℕ => Y) atTop (𝓝 Y) := tendsto_const_nhds
+  have hlim : Tendsto (fun n => ⟪Y, A (u n)⟫_ℂ) atTop (𝓝 ⟪Y, B⟫_ℂ) :=
+    hconst.inner hfit
+  have hre := (Complex.continuous_re.tendsto ⟪Y, B⟫_ℂ).comp hlim
+  rw [he] at hre
+  simpa only [Function.comp_apply, ContinuousLinearMap.adjoint_inner_left] using hre
+
 end
 
 end SquareIce.Analysis.O2StrongProjection
