@@ -1,0 +1,613 @@
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.recOn module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        {motive : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → Sort u} →
+          (t : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) →
+            ((s e : ℕ) →
+                (hs : s < γ.length) →
+                  (he : e < γ.length) →
+                    (hstart :
+                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                          SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                      (hend :
+                          SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                            SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n) →
+                        (clean :
+                            ∀ (k : ℕ) (hk : k < γ.length),
+                              s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                                SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                                  SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                          motive
+                            { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean }) →
+              motive t
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.noConfusionType module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE=Sort
+    u →
+  {x : ℤ × ℤ} →
+    {n : ℕ} →
+      {d : Fin 4} →
+        {γ : List (ℤ × ℤ)} →
+          SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ →
+            {x' : ℤ × ℤ} →
+              {n' : ℕ} →
+                {d' : Fin 4} →
+                  {γ' : List (ℤ × ℤ)} → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x' n' d' γ' → Sort u
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk.inj module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)} {s e : ℕ} {hs : s < γ.length} {he : e < γ.length}
+  {hstart :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d}
+  {hend :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n}
+  {clean :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d}
+  {s_1 e_1 : ℕ} {hs_1 : s_1 < γ.length} {he_1 : e_1 < γ.length}
+  {hstart_1 :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s_1] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d}
+  {hend_1 :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e_1] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n}
+  {clean_1 :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s_1 < k ∧ k ≤ e_1 ∨ e_1 ≤ k ∧ k < s_1 →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d},
+  { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean } =
+      { s := s_1, e := e_1, hs := hs_1, he := he_1, hstart := hstart_1, hend := hend_1, clean := clean_1 } →
+    s = s_1 ∧ e = e_1
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=definition visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.RectangleContactWindow
+  SquareIce.ActualCutArmNonvacuous.oddSeed 1 0 SquareIce.ActualCutArmNonvacuous.oddInnerCircuit
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_5 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=13 < SquareIce.ActualCutArmNonvacuous.oddOuterCircuit.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_6 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e ≤ W.s →
+    ∀ q < γ.length,
+      γ.length - 1 - q < γ.length →
+        γ.length - 1 - W.s < q ∧ q ≤ γ.length - 1 - W.e → ¬(W.e ≤ γ.length - 1 - q ∧ γ.length - 1 - q < W.s) → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk._flat_ctor module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        (s e : ℕ) →
+          (hs : s < γ.length) →
+            (he : e < γ.length) →
+              SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                  SquareIce.OrderedRectangleCrossings.crossingStart n d →
+                SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                    SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n →
+                  (∀ (k : ℕ) (hk : k < γ.length),
+                      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                          SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                    SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.rec module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=recursor visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        {motive : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → Sort u} →
+          ((s e : ℕ) →
+              (hs : s < γ.length) →
+                (he : e < γ.length) →
+                  (hstart :
+                      SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                        SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                    (hend :
+                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                          SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n) →
+                      (clean :
+                          ∀ (k : ℕ) (hk : k < γ.length),
+                            s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                              SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                                SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                        motive { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean }) →
+            (t : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) → motive t
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.s < γ.length → ¬γ.length - 1 - W.s < γ.length → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk.noConfusion module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        {P : Sort u} →
+          {s e : ℕ} →
+            {hs : s < γ.length} →
+              {he : e < γ.length} →
+                {hstart :
+                    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                      SquareIce.OrderedRectangleCrossings.crossingStart n d} →
+                  {hend :
+                      SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                        SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n} →
+                    {clean :
+                        ∀ (k : ℕ) (hk : k < γ.length),
+                          s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                            SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                              SquareIce.OrderedRectangleCrossings.crossingStart n d} →
+                      {s' e' : ℕ} →
+                        {hs' : s' < γ.length} →
+                          {he' : e' < γ.length} →
+                            {hstart' :
+                                SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s'] - x) =
+                                  SquareIce.OrderedRectangleCrossings.crossingStart n d} →
+                              {hend' :
+                                  SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e'] - x) =
+                                    SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n} →
+                                {clean' :
+                                    ∀ (k : ℕ) (hk : k < γ.length),
+                                      s' < k ∧ k ≤ e' ∨ e' ≤ k ∧ k < s' →
+                                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                                          SquareIce.OrderedRectangleCrossings.crossingStart n d} →
+                                  { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend,
+                                        clean := clean } =
+                                      { s := s', e := e', hs := hs', he := he', hstart := hstart', hend := hend',
+                                        clean := clean' } →
+                                    (s = s' → e = e' → P) → P
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddTent_hasOrderedCrossings_two_of_annulus_contacts module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+  SquareIce.ActualCutArmNonvacuous.oddTentHeight SquareIce.ActualCutArmNonvacuous.oddSeed 1 0 1 2
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_3 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e ≤ W.s → W.s < γ.length → ¬γ.length - 1 - (γ.length - 1 - W.s) = W.s → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_12 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e ≤ W.s →
+    ∀ (q : ℕ) (hq : q < γ.reverse.length),
+      γ.length - 1 - W.s < q ∧ q ≤ γ.length - 1 - W.e ∨ γ.length - 1 - W.e ≤ q ∧ q < γ.length - 1 - W.s →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ.reverse[q] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE={x : ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) →
+          W.e ≤ W.s → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ.reverse
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_4 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e < γ.length → ¬γ.length - 1 - (γ.length - 1 - W.e) = W.e → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_6 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.crossingProgress 0
+    (SquareIce.ActualCutArmNonvacuous.oddOuterCircuit[14] - SquareIce.ActualCutArmNonvacuous.oddSeed) =
+  SquareIce.OrderedRectangleCrossings.crossingStart 1 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk.congr_simp module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)} (s s_1 : ℕ) (e_s : s = s_1) (e e_1 : ℕ) (e_e : e = e_1)
+  (hs : s < γ.length) (he : e < γ.length)
+  (hstart :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d)
+  (hend :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n)
+  (clean :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d),
+  { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean } =
+    { s := s_1, e := e_1, hs := ⋯, he := ⋯, hstart := ⋯, hend := ⋯, clean := ⋯ }
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.annulus_transverse_counterexample_large_radius module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.CircuitInAnnulus 0 0 25 [(0, 25)] ∧
+  ¬(-(24 * ↑1) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder 0 ((0, 25) - 0) ∧
+      SquareIce.OrderedRectangleCrossings.crossingOrder 0 ((0, 25) - 0) ≤ 24 * ↑1)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.e module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} → {d : Fin 4} → {γ : List (ℤ × ℤ)} → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → ℕ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_7 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e ≤ W.s →
+    ∀ (q : ℕ),
+      γ.length - 1 - q < γ.length →
+        γ.length - 1 - W.e ≤ q ∧ q < γ.length - 1 - W.s → ¬(W.e ≤ γ.length - 1 - q ∧ γ.length - 1 - q < W.s) → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_circuitInAnnulus_contactWindow module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {sign : ℤ} {r R n : ℕ} {d : Fin 4},
+  SquareIce.SignedAgreementCircuit h sign γ →
+    SquareIce.CircuitInAnnulus seed r R γ →
+      R ≤ 24 * n →
+        ∀ (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γ),
+          SquareIce.OrderedRectangleCrossings.CrossesFrom (SquareIce.SignedAgreementPath h) seed n d sign γ[W.s]
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.annulus_transverse_counterexample_shifted_center module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.CircuitInAnnulus 0 0 1 [(0, 0)] ∧
+  1 ≤ 24 * 1 ∧
+    ¬(-(24 * ↑1) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder 0 ((0, 0) - (0, 25)) ∧
+        SquareIce.OrderedRectangleCrossings.crossingOrder 0 ((0, 0) - (0, 25)) ≤ 24 * ↑1)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_7 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.crossingProgress 0
+    (SquareIce.ActualCutArmNonvacuous.oddOuterCircuit[13] - SquareIce.ActualCutArmNonvacuous.oddSeed) =
+  SquareIce.OrderedRectangleCrossings.crossingStart 1 0 + ↑1
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_10 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e ≤ W.s →
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ.reverse[γ.length - 1 - W.s] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.hs module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (self : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ), self.s < γ.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.he module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (self : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ), self.e < γ.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow._sizeOf_inst module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE=(x :
+    ℤ × ℤ) →
+  (n : ℕ) →
+    (d : Fin 4) → (γ : List (ℤ × ℤ)) → SizeOf (SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_11 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  SquareIce.OrderedRectangleCrossings.crossingProgress d (γ.reverse[γ.length - 1 - W.e] - x) =
+    SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_circuitInAnnulus_sameCenter module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {r R n : ℕ} {d : Fin 4},
+  SquareIce.CircuitInAnnulus seed r R γ →
+    R ≤ 24 * n →
+      ∀ (k : ℕ) (hk : k < γ.length),
+        -(24 * ↑n) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder d (γ[k] - seed) ∧
+          SquareIce.OrderedRectangleCrossings.crossingOrder d (γ[k] - seed) ≤ 24 * ↑n
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.s module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} → {d : Fin 4} → {γ : List (ℤ × ℤ)} → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → ℕ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddTentEnvironment_two_le_actualOrderedCrossingZ_of_annulus_contacts module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=2 ≤
+  SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ SquareIce.ActualCutArmNonvacuous.oddTentEnvironment
+    SquareIce.ActualCutArmNonvacuous.oddSeed 8 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_circuitInAnnulus_contactWindow._proof_1_3 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {R : ℕ} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γ),
+  ¬W.s ≤ W.e → ¬γ.length - 1 - W.s ≤ γ.length - 1 - W.e → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_mem_centeredFaceBox._proof_1_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {seed x z : ℤ × ℤ} {R B n : ℕ},
+  R + B ≤ 24 * n →
+    (-↑R ≤ z.1 - seed.1 ∧ z.1 - seed.1 ≤ ↑R) ∧ -↑R ≤ z.2 - seed.2 ∧ z.2 - seed.2 ≤ ↑R →
+      (-↑B ≤ x.1 - seed.1 ∧ x.1 - seed.1 ≤ ↑B) ∧ -↑B ≤ x.2 - seed.2 ∧ x.2 - seed.2 ≤ ↑B →
+        ¬(z.2 ≤ x.2 + 24 * ↑n ∧ x.2 ≤ 24 * ↑n + z.2) → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.noConfusion module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={P :
+    Sort u} →
+  {x : ℤ × ℤ} →
+    {n : ℕ} →
+      {d : Fin 4} →
+        {γ : List (ℤ × ℤ)} →
+          {t : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ} →
+            {x' : ℤ × ℤ} →
+              {n' : ℕ} →
+                {d' : Fin 4} →
+                  {γ' : List (ℤ × ℤ)} →
+                    {t' : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x' n' d' γ'} →
+                      x = x' →
+                        n = n' →
+                          d = d' →
+                            γ = γ' →
+                              t ≍ t' → SquareIce.OrderedRectangleCrossings.RectangleContactWindow.noConfusionType P t t'
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_8 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ), γ.length - 1 - W.s < γ.reverse.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow.eq_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow =
+  { s := 14, e := 13, hs := SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_4,
+    he := SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_5,
+    hstart := SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_6,
+    hend := SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_7,
+    clean := SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_8 }
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_two_of_jordanNestedAlternatingCircuits_contactWindows module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} {r R n : ℕ} {d : Fin 4}
+  (A : SquareIce.JordanNestedAlternatingCircuits h seed r R)
+  (Wp : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d A.outer)
+  (Wm : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d A.inner),
+  R ≤ 24 * n →
+    SquareIce.OrderedRectangleCrossings.crossingOrder d (A.outer[Wp.s] - seed) <
+        SquareIce.OrderedRectangleCrossings.crossingOrder d (A.inner[Wm.s] - seed) →
+      SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h seed n d 1 2
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.hstart module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (self : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[self.s] - x) =
+    SquareIce.OrderedRectangleCrossings.crossingStart n d
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_3 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=12 < SquareIce.ActualCutArmNonvacuous.oddInnerCircuit.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse.eq_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) (hes : W.e ≤ W.s),
+  W.reverse hes =
+    { s := γ.length - 1 - W.s, e := γ.length - 1 - W.e, hs := ⋯, he := ⋯, hstart := ⋯, hend := ⋯, clean := ⋯ }
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_4 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=14 < SquareIce.ActualCutArmNonvacuous.oddOuterCircuit.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_contactWindow_forward module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {h : ℤ × ℤ → ℤ} {x : ℤ × ℤ} {γ : List (ℤ × ℤ)} {n : ℕ} {d : Fin 4} {sign : ℤ},
+  SquareIce.SignedAgreementPath h sign γ →
+    ∀ (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+      W.s ≤ W.e →
+        (∀ (k : ℕ) (hk : k < γ.length),
+            -(24 * ↑n) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder d (γ[k] - x) ∧
+              SquareIce.OrderedRectangleCrossings.crossingOrder d (γ[k] - x) ≤ 24 * ↑n) →
+          SquareIce.OrderedRectangleCrossings.CrossesFrom (SquareIce.SignedAgreementPath h) x n d sign γ[W.s]
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_8 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ) (hk : k < SquareIce.ActualCutArmNonvacuous.oddOuterCircuit.length),
+  14 < k ∧ k ≤ 13 ∨ 13 ≤ k ∧ k < 14 →
+    SquareIce.OrderedRectangleCrossings.crossingProgress 0
+        (SquareIce.ActualCutArmNonvacuous.oddOuterCircuit[k] - SquareIce.ActualCutArmNonvacuous.oddSeed) ≠
+      SquareIce.OrderedRectangleCrossings.crossingStart 1 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_4 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=11 < SquareIce.ActualCutArmNonvacuous.oddInnerCircuit.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_mem_centeredFaceBox._proof_1_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {seed x z : ℤ × ℤ} {R B n : ℕ},
+  R + B ≤ 24 * n →
+    (-↑R ≤ z.1 - seed.1 ∧ z.1 - seed.1 ≤ ↑R) ∧ -↑R ≤ z.2 - seed.2 ∧ z.2 - seed.2 ≤ ↑R →
+      (-↑B ≤ x.1 - seed.1 ∧ x.1 - seed.1 ≤ ↑B) ∧ -↑B ≤ x.2 - seed.2 ∧ x.2 - seed.2 ≤ ↑B →
+        ¬(x.1 ≤ z.1 + 24 * ↑n ∧ z.1 ≤ 24 * ↑n + x.1) → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_contactWindow_forward._proof_1_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {γ : List (ℤ × ℤ)} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) (i j : ℕ) (z w : ℤ × ℤ),
+  ¬i ≤ W.s → ¬W.s < i → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_9 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ), γ.length - 1 - W.e < γ.reverse.length
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_mem_centeredFaceBox module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {seed x z : ℤ × ℤ} {R B n : ℕ} {d : Fin 4},
+  z ∈ SquareIce.centeredFaceBox seed R →
+    x ∈ SquareIce.centeredFaceBox seed B →
+      R + B ≤ 24 * n →
+        -(24 * ↑n) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder d (z - x) ∧
+          SquareIce.OrderedRectangleCrossings.crossingOrder d (z - x) ≤ 24 * ↑n
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ), 14 < k ∧ k ≤ 13 → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_mem_centeredFaceBox_sameCenter._proof_1_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x z : ℤ × ℤ} {R n : ℕ},
+  R ≤ 24 * n →
+    (-↑R ≤ z.1 - x.1 ∧ z.1 - x.1 ≤ ↑R) ∧ -↑R ≤ z.2 - x.2 ∧ z.2 - x.2 ≤ ↑R →
+      ¬(z.2 ≤ x.2 + 24 * ↑n ∧ x.2 ≤ 24 * ↑n + z.2) → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ), 11 ≤ k ∧ k < 12 → ¬k = 11 → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_circuitInAnnulus_contactWindow._proof_1_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {R : ℕ} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γ), ¬W.s ≤ W.e → ¬W.e ≤ W.s → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_two_of_annulus_contactWindows._proof_1_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γplus γminus : List (ℤ × ℤ)} {R : ℕ} {n : ℕ} {d : Fin 4}
+  (Wp : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γplus)
+  (Wm : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γminus) (j : ℕ), j + 1 < 1 → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddTopContactWindow_order module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.crossingOrder 0
+    (SquareIce.ActualCutArmNonvacuous.oddOuterCircuit[SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow.s] -
+      SquareIce.ActualCutArmNonvacuous.oddSeed) <
+  SquareIce.OrderedRectangleCrossings.crossingOrder 0
+    (SquareIce.ActualCutArmNonvacuous.oddInnerCircuit[SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow.s] -
+      SquareIce.ActualCutArmNonvacuous.oddSeed)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.clean module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (self : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) (k : ℕ) (hk : k < γ.length),
+  self.s < k ∧ k ≤ self.e ∨ self.e ≤ k ∧ k < self.s →
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+      SquareIce.OrderedRectangleCrossings.crossingStart n d
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow.eq_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow =
+  { s := 12, e := 11, hs := SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_3,
+    he := SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_4,
+    hstart := SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_5,
+    hend := SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_6,
+    clean := SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_7 }
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow._sizeOf_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} → {d : Fin 4} → {γ : List (ℤ × ℤ)} → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → ℕ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.two_le_orderedCrossingCount_of_annulus_contactWindows module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} {γplus γminus : List (ℤ × ℤ)} {r R n : ℕ} {d : Fin 4},
+  SquareIce.SignedAgreementCircuit h 1 γplus →
+    SquareIce.CircuitInAnnulus seed r R γplus →
+      ∀ (Wp : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γplus),
+        SquareIce.SignedAgreementCircuit h (-1) γminus →
+          SquareIce.CircuitInAnnulus seed r R γminus →
+            ∀ (Wm : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γminus),
+              R ≤ 24 * n →
+                SquareIce.OrderedRectangleCrossings.crossingOrder d (γplus[Wp.s] - seed) <
+                    SquareIce.OrderedRectangleCrossings.crossingOrder d (γminus[Wm.s] - seed) →
+                  2 ≤ SquareIce.OrderedRectangleCrossings.orderedCrossingCount h seed n d
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.ctorIdx module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} → {d : Fin 4} → {γ : List (ℤ × ℤ)} → SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → ℕ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_two_of_annulus_contactWindows module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} {γplus γminus : List (ℤ × ℤ)} {r R n : ℕ} {d : Fin 4},
+  SquareIce.SignedAgreementCircuit h 1 γplus →
+    SquareIce.CircuitInAnnulus seed r R γplus →
+      ∀ (Wp : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γplus),
+        SquareIce.SignedAgreementCircuit h (-1) γminus →
+          SquareIce.CircuitInAnnulus seed r R γminus →
+            ∀ (Wm : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γminus),
+              R ≤ 24 * n →
+                SquareIce.OrderedRectangleCrossings.crossingOrder d (γplus[Wp.s] - seed) <
+                    SquareIce.OrderedRectangleCrossings.crossingOrder d (γminus[Wm.s] - seed) →
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h seed n d 1 2
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_circuitInAnnulus_contactWindow._proof_1_4 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {R : ℕ} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γ),
+  ¬W.s ≤ W.e → W.e ≤ W.s → W.s < γ.length → ¬γ.length - 1 - (γ.length - 1 - W.s) = W.s → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=definition visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.RectangleContactWindow
+  SquareIce.ActualCutArmNonvacuous.oddSeed 1 0 SquareIce.ActualCutArmNonvacuous.oddOuterCircuit
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_3 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=NeZero
+  (3 + 1)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_contactWindow_forward._proof_1_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {γ : List (ℤ × ℤ)} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) (i j : ℕ) (z w : ℤ × ℤ),
+  i ≤ j → j < γ.length → ¬i < γ.length → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_1 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ), 12 < k ∧ k ≤ 11 → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_7 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ) (hk : k < SquareIce.ActualCutArmNonvacuous.oddInnerCircuit.length),
+  12 < k ∧ k ≤ 11 ∨ 11 ≤ k ∧ k < 12 →
+    SquareIce.OrderedRectangleCrossings.crossingProgress 0
+        (SquareIce.ActualCutArmNonvacuous.oddInnerCircuit[k] - SquareIce.ActualCutArmNonvacuous.oddSeed) ≠
+      SquareIce.OrderedRectangleCrossings.crossingStart 1 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk.sizeOf_spec module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)} (s e : ℕ) (hs : s < γ.length) (he : e < γ.length)
+  (hstart :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d)
+  (hend :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n)
+  (clean :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d),
+  sizeOf { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean } =
+    1 + sizeOf s + sizeOf e + sizeOf hs + sizeOf he + sizeOf hstart + sizeOf hend
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.hend module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (self : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[self.e] - x) =
+    SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk.injEq module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext] FULL_TYPE=∀
+  {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)} (s e : ℕ) (hs : s < γ.length) (he : e < γ.length)
+  (hstart :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d)
+  (hend :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n)
+  (clean :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d)
+  (s_1 e_1 : ℕ) (hs_1 : s_1 < γ.length) (he_1 : e_1 < γ.length)
+  (hstart_1 :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s_1] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d)
+  (hend_1 :
+    SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e_1] - x) =
+      SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n)
+  (clean_1 :
+    ∀ (k : ℕ) (hk : k < γ.length),
+      s_1 < k ∧ k ≤ e_1 ∨ e_1 ≤ k ∧ k < s_1 →
+        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+          SquareIce.OrderedRectangleCrossings.crossingStart n d),
+  ({ s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean } =
+      { s := s_1, e := e_1, hs := hs_1, he := he_1, hstart := hstart_1, hend := hend_1, clean := clean_1 }) =
+    (s = s_1 ∧ e = e_1)
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossingOrder_bounds_of_mem_centeredFaceBox_sameCenter module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=∀ {x z : ℤ × ℤ} {R n : ℕ},
+  z ∈ SquareIce.centeredFaceBox x R →
+    R ≤ 24 * n →
+      -(24 * ↑n) ≤ SquareIce.OrderedRectangleCrossings.crossingOrder 0 (z - x) ∧
+        SquareIce.OrderedRectangleCrossings.crossingOrder 0 (z - x) ≤ 24 * ↑n
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_5 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.crossingProgress 0
+    (SquareIce.ActualCutArmNonvacuous.oddInnerCircuit[12] - SquareIce.ActualCutArmNonvacuous.oddSeed) =
+  SquareIce.OrderedRectangleCrossings.crossingStart 1 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddTent_two_le_orderedCrossingCount_of_annulus_contacts module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=explicit axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=2 ≤
+  SquareIce.OrderedRectangleCrossings.orderedCrossingCount SquareIce.ActualCutArmNonvacuous.oddTentHeight
+    SquareIce.ActualCutArmNonvacuous.oddSeed 1 0
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=inductive visibility=public category=explicit axioms=[propext] FULL_TYPE=ℤ ×
+    ℤ →
+  ℕ → Fin 4 → List (ℤ × ℤ) → Type
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  W.e < γ.length → ¬γ.length - 1 - W.e < γ.length → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddInnerTopContactWindow._proof_6 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Classical.choice,
+ Quot.sound] FULL_TYPE=SquareIce.OrderedRectangleCrossings.crossingProgress 0
+    (SquareIce.ActualCutArmNonvacuous.oddInnerCircuit[11] - SquareIce.ActualCutArmNonvacuous.oddSeed) =
+  SquareIce.OrderedRectangleCrossings.crossingStart 1 0 + ↑1
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.oddOuterTopContactWindow._proof_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ (k : ℕ), 13 ≤ k ∧ k < 14 → ¬k = 13 → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.mk module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=constructor visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        (s e : ℕ) →
+          (hs : s < γ.length) →
+            (he : e < γ.length) →
+              SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                  SquareIce.OrderedRectangleCrossings.crossingStart n d →
+                SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                    SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n →
+                  (∀ (k : ℕ) (hk : k < γ.length),
+                      s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                          SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                    SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.casesOn module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=definition visibility=public category=generated axioms=[propext] FULL_TYPE={x :
+    ℤ × ℤ} →
+  {n : ℕ} →
+    {d : Fin 4} →
+      {γ : List (ℤ × ℤ)} →
+        {motive : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ → Sort u} →
+          (t : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ) →
+            ((s e : ℕ) →
+                (hs : s < γ.length) →
+                  (he : e < γ.length) →
+                    (hstart :
+                        SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[s] - x) =
+                          SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                      (hend :
+                          SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[e] - x) =
+                            SquareIce.OrderedRectangleCrossings.crossingStart n d + ↑n) →
+                        (clean :
+                            ∀ (k : ℕ) (hk : k < γ.length),
+                              s < k ∧ k ≤ e ∨ e ≤ k ∧ k < s →
+                                SquareIce.OrderedRectangleCrossings.crossingProgress d (γ[k] - x) ≠
+                                  SquareIce.OrderedRectangleCrossings.crossingStart n d) →
+                          motive
+                            { s := s, e := e, hs := hs, he := he, hstart := hstart, hend := hend, clean := clean }) →
+              motive t
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.crossesFrom_start_of_circuitInAnnulus_contactWindow._proof_1_2 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {seed : ℤ × ℤ} {γ : List (ℤ × ℤ)} {R : ℕ} {n : ℕ} {d : Fin 4}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow seed n d γ),
+  ∀ k < γ.length, ¬γ.length - 1 - k < γ.length → False
+DYNAMIC name=SquareIce.OrderedRectangleCrossings.RectangleContactWindow.reverse._proof_5 module=SquareIce.Components.ActualCircuitAnnulusContactAssembly kind=theorem visibility=public category=generated axioms=[propext,
+ Quot.sound] FULL_TYPE=∀ {x : ℤ × ℤ} {n : ℕ} {d : Fin 4} {γ : List (ℤ × ℤ)}
+  (W : SquareIce.OrderedRectangleCrossings.RectangleContactWindow x n d γ),
+  ∀ q < γ.length, ¬γ.length - 1 - q < γ.length → False
+CENSUS module=SquareIce.Components.ActualCircuitAnnulusContactAssembly total=55 public=10 generated=45 private=0
+CENSUS module=SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient total=25 public=8 generated=17 private=0
