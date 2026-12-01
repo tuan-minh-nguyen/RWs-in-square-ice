@@ -1121,6 +1121,7 @@ import SquareIce.Analysis.CumulativePhysicalCovarianceRangeClient
 import SquareIce.Components.ActualProtectiveCircuitOrientation
 import SquareIce.Components.ActualProtectiveCircuitOrientationClient
 import SquareIce.Components.EnclosingCircuitProbability
+import SquareIce.Components.ActualJordanCutArmBridge
 
 -- O1 follow-on: native source-energy dictionary and logarithmic original second moment (m1/d1).
 import SquareIce.Components.ActualNormalizedSourceEnergy

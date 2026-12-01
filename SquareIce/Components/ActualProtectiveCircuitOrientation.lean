@@ -15,8 +15,6 @@ invariance explicitly, and do not claim equality of the two orientation masses.
 No `ShellConstantAt` inclusion is asserted here.
 -/
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 open scoped BigOperators ENNReal Topology
 open MeasureTheory ProbabilityTheory Set Filter Classical

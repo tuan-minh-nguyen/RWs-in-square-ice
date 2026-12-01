@@ -17,8 +17,6 @@ Consequently a lower bound `p` on the circuit event transports to both
 or uniform positive-circuit theorem is proved here.
 -/
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 open scoped BigOperators ENNReal Topology
 open MeasureTheory ProbabilityTheory Set Filter Classical

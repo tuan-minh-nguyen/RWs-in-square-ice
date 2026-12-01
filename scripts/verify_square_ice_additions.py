@@ -810,6 +810,8 @@ AUDITS = [
     "CumulativeQhtailCorrectedMassAudit.lean",
     "CumulativePhysicalCovarianceRangeAudit.lean",
     "ActualProtectiveCircuitOrientationAudit.lean",
+    "ActualJordanCutArmBridgeAudit.lean",
+    "AssignedSupportAudit.lean",
     "EnclosingCircuitProbabilityAudit.lean",
     "ActualNormalizedSourceEnergyAudit.lean",
     "CumulativeLargePeriodSpectrumAudit.lean",
