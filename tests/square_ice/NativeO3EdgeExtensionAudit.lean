@@ -1,0 +1,34 @@
+import SquareIce.InfiniteVolume.NativeO3EdgeExtension
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_horizontal_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_horizontal_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_horizontal_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_horizontal_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_vertical_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_vertical_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_vertical_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_vertical_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_sq_sum_le
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.integral_augmentedLocalEdgeValue_sq_sum_le
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_translate
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue_translate
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalEnergyCurrent
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalEnergyCurrent
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalResidualCurrent
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalResidualCurrent
+
+#check @SquareIce.InfiniteVolume.NativeO3EdgeExtension.exists_nativeExtendedCurrentSq_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3EdgeExtension.exists_nativeExtendedCurrentSq_bound
