@@ -294,5 +294,101 @@ theorem ae_nativeCellFace_adjacent_abs_le_one (D : StationaryModel)
   exact cellFaceData_adjacent_bound U θ 0
     ((cumulativeAugmentedFaceField D hfinite N).toFun a) (ha a.2) z w hz
 
+/-- The normalized rough quadratic response has a second moment of order
+s² under the fourth face-moment bound. The area cancels exactly. -/
+theorem integral_normalizedCoarse_sq_le {α : Type*} [MeasurableSpace α]
+    (μ : Measure α) [IsProbabilityMeasure μ] (U : Rect)
+    (A : FiniteRangeMap α (Face U → ℝ)) (ν s : ℝ)
+    (hν : 1 ≤ ν) (hνs : ν ≤ s) (P : Datum2)
+    (hp : ‖WithLp.fst P‖^2 ≤ s⁻¹) (hq : ‖WithLp.snd P‖^2 ≤ s)
+    {C : ℝ} (hC : ∀ z : Face U, (∫ a, A.toFun a z ^ 4 ∂μ) ≤ C) :
+    (∫ a, (inner ℝ P (CelisoDuality.cellCoarse U (A.toFun a) ν
+      (by linarith) P))^2 ∂μ) ≤ 18*s^2+128*(s⁻¹)^2*C := by
+  have hν0 : 0 < ν := by linarith
+  have hs0 : 0 < s := lt_of_lt_of_le hν0 hνs
+  let Q := fun g : Face U → ℝ => inner ℝ P (CelisoDuality.cellCoarse U g ν hν0 P)
+  let T := fun g : Face U → ℝ => (area U)⁻¹ * ∑ z : Face U, g z^4
+  let c := 128*(s⁻¹)^2
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hpoint (g : Face U → ℝ) : Q g ^ 2 ≤ 18*s^2+c*T g := by
+    have h0 : 0 ≤ Q g := CelisoDuality.cellCoarse_quadratic_nonneg U g ν hν0 P
+    have h1 := cellCoarse_normalized_le_rough U g ν s hν hνs P hp hq
+    have h2 : 0 ≤ 3*s+8*s⁻¹*cellFaceMeanSq U g :=
+      add_nonneg (by positivity) (mul_nonneg (by positivity) (cellFaceMeanSq_nonneg U g))
+    have h3 := (sq_le_sq₀ h0 h2).mpr h1
+    have h4 : Q g ^ 2 ≤ 18*s^2+c*(cellFaceMeanSq U g)^2 := by
+      dsimp only [c]
+      nlinarith only [h3,sq_nonneg (3*s-8*s⁻¹*cellFaceMeanSq U g)]
+    have h5 : cellFaceMeanSq U g ^ 2 ≤ T g := by
+      simpa only [T,show (1:ℕ)+1=2 by decide,show (2:ℕ)*2=4 by decide] using
+        cellFaceMeanSq_pow_le_mean_even U g 1
+    exact h4.trans (add_le_add_left (mul_le_mul_of_nonneg_left h5 hc) _)
+  have hcard : (Fintype.card (Face U) : ℝ) = area U := by
+    simp [Face,area,Fintype.card_prod]
+  have hT : (∫ a, T (A.toFun a) ∂μ) ≤ C := by
+    dsimp only [T]
+    rw [integral_const_mul,integral_finset_sum Finset.univ]
+    · calc
+        _ ≤ (area U)⁻¹ * ∑ _z : Face U, C :=
+          mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun z _ => hC z)
+            (inv_nonneg.mpr (area_pos U).le)
+        _ = C := by
+          simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,hcard]
+          field_simp [area_ne_zero U]
+    · intro z _
+      exact A.integrable_comp (fun g => g z^4)
+  change (∫ a, Q (A.toFun a)^2 ∂μ) ≤ _
+  calc
+    _ ≤ ∫ a, 18*s^2+c*T (A.toFun a) ∂μ :=
+      integral_mono (A.integrable_comp fun g => Q g^2)
+        (A.integrable_comp fun g => 18*s^2+c*T g) (fun a => hpoint (A.toFun a))
+    _ = 18*s^2+c*(∫ a, T (A.toFun a) ∂μ) := by
+      rw [integral_add (integrable_const _) (A.integrable_comp fun g => c*T g),
+        integral_const_mul,integral_const]
+      simp
+    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left hT hc) _
+
+/-- Uniform normalized rough second moment on the original fixed-phase,
+fixed-offset cell field. The fourth face moments are those of the same
+physical-component sign law; no independence assumption is imposed. -/
+theorem exists_nativeFixedPhase_normalizedCoarse_sq_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (σ : Phase) (U : Rect)
+      (θ : GridOffset U) (x : Lattice) (ν s : ℝ) (hν : 1 ≤ ν) (hνs : ν ≤ s)
+      (P : Datum2), (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖^2 ≤ s⁻¹ → ‖WithLp.snd P‖^2 ≤ s →
+      (∫ ω, (inner ℝ P (CelisoDuality.cellCoarse U
+        (augmentedCellFaceData (cumulativeAugmentedFaceField D
+          (actualOddFiniteField D E hradius) N) U ((ω,σ),θ) x)
+        ν (by linarith) P))^2 ∂D.π) ≤ C*s^2 := by
+  obtain ⟨C,hC,hbound⟩ :=
+    exists_cumulativeOriginalNormalizedValue_even_bound D E hradius hcross S 2 (by norm_num)
+  refine ⟨18+128*C*L^2,by positivity,?_⟩
+  intro N σ U θ x ν s hν hνs P hN hp hq
+  have hs0 : 0 < s := by linarith
+  let hfinite := actualOddFiniteField D E hradius
+  let G := cumulativeAugmentedFaceField D hfinite N
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D hfinite N
+  let A := phaseCellDataFixedMapOfFiniteRange G hrange σ U θ x
+  have hface (z : Face U) : (∫ ω, A.toFun ω z^4 ∂D.π) ≤ C*(N+1:ℝ)^2 := by
+    change (∫ ω, ((cumulativeNormalizedPhaseField D hfinite N).toFun σ ω
+      (cellAnchor U θ x+((z.1.val:ℤ),(z.2.val:ℤ))))^(2*2) ∂D.π) ≤ _
+    rw [integral_cumulativePhase_even_eq_original]
+    exact hbound N _
+  have h := integral_normalizedCoarse_sq_le D.π U A ν s hν hνs P hp hq hface
+  have hN2 := pow_le_pow_left₀ (by positivity : 0 ≤ (N+1:ℝ)) hN 2
+  have hc : 0 ≤ 128*(s⁻¹)^2*C := by positivity
+  calc
+    _ ≤ 18*s^2+128*(s⁻¹)^2*(C*(N+1:ℝ)^2) := h
+    _ ≤ 18*s^2+128*(s⁻¹)^2*(C*(L*s^2)^2) := by
+      exact add_le_add_left (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hN2 hC.le) (by positivity)) _
+    _ = _ := by field_simp [hs0.ne'] <;> ring
+
+
 end
 end SquareIce.InfiniteVolume.NativeO3LocalMoments
