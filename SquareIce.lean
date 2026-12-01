@@ -1950,4 +1950,10 @@ import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Components.CumulativeChangingCellProtectedComparison
 import SquareIce.TorusLimit.CommonLawCoherentGeometry
 import SquareIce.TorusLimit.CommonLawCoherentGeometryClient
+import SquareIce.Components.ActualStrictAnnulusInterface
+import SquareIce.Components.ActualStrictAnnulusInterfaceClient
+import SquareIce.Analysis.O3FinalExpectation
+import SquareIce.Analysis.O3FinalExpectationClient
+import SquareIce.Analysis.O2QLowEight
+import SquareIce.Analysis.O2ActualPhaseCurrent
 import SquareIce.Analysis.O3ScaleSelection
