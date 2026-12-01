@@ -12,7 +12,7 @@ Its positive part with respect to normalized Haar measure is therefore
 the required finite spectral measure. Pending elaboration and audit.
 -/
 
-open scoped BigOperators InnerProduct ComplexConjugate ENNReal
+open scoped BigOperators InnerProduct ComplexConjugate ENNReal NNReal
 open MeasureTheory Set UnitAddTorus RCLike
 open Classical
 
@@ -52,6 +52,7 @@ theorem covariancePolynomial_real (s : Finset Frequency) (c : Frequency → ℂ)
     _ = ∑ z ∈ s, c (-z) * mFourier (-(-z)) x := by
       simp only [hc,neg_neg]
     _ = ∑ z ∈ s.image Neg.neg, c z * mFourier (-z) x := by
+      change _ = ∑ z ∈ s.image (⇑(Equiv.neg Frequency)), c z * mFourier (-z) x
       rw [Finset.sum_image (Equiv.neg Frequency).injective.injOn]
     _ = _ := by rw [hs]
 
@@ -68,7 +69,8 @@ theorem weightedIntegral_star_mul_nonneg_trig
   let L := weightedIntegral volume (covariancePolynomial s c)
   let f : C(Torus, ℂ) := ∑ z ∈ t, a z • mFourier z
   have hL (z : Frequency) : L (mFourier z) = c z := by
-    rw [L,weightedIntegral_apply,integral_character_covariancePolynomial]
+    change weightedIntegral volume (covariancePolynomial s c) (mFourier z) = c z
+    rw [weightedIntegral_apply,integral_character_covariancePolynomial]
     by_cases hz : z ∈ s
     · simp [hz]
     · simp [hz,hzero z hz]
@@ -89,7 +91,7 @@ theorem weightedIntegral_star_mul_nonneg_trig
   change 0 ≤ re (L (star f * f))
   rw [he]
   simp only [map_sum,map_smul,hL,smul_eq_mul]
-  exact hpos t a
+  simpa only [map_sum] using hpos t a
 
 /-- Extend the preceding positivity from finite trigonometric polynomials
 to all continuous functions by Stone-Weierstrass. -/
@@ -133,9 +135,11 @@ theorem ae_nonneg_covariancePolynomial_of_positiveCovariance
   let f : C(Torus, ℂ) := ⟨fun x => (g x : ℂ),Complex.continuous_ofReal.comp hg⟩
   have hp := weightedIntegral_star_mul_nonneg s c hzero hpos f
   change 0 ≤ re (weightedIntegral volume P (star f * f)) at hp
-  rw [weightedIntegral_apply, ← integral_re (integrable_continuous (star f * f * P))] at hp
+  rw [weightedIntegral_apply] at hp
+  change 0 ≤ re (∫ x, (star f * f * P) x) at hp
+  rw [← integral_re (integrable_continuous (star f * f * P))] at hp
   have he (x : Torus) :
-      re ((star f * f) x * P x) = -(g x)^3 := by
+      re ((star f * f * P) x) = -(g x)^3 := by
     simp only [ContinuousMap.mul_apply,ContinuousMap.star_apply,
       Complex.star_def,f,ContinuousMap.coe_mk,Complex.conj_ofReal,
       Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_mul,sub_zero]
@@ -216,8 +220,10 @@ theorem exists_spectralMeasure_of_finiteCovariance
         change ENNReal.ofReal (P x).re ≤ _
         exact ENNReal.ofReal_le_ofReal (hb x)
       _ < ∞ := by simp
-  refine ⟨ν,hfinite,rfl,fun z => ?_⟩
-  rw [ν,integral_withDensity_eq_integral_smul hg]
+  refine ⟨ν,hfinite,?_,fun z => ?_⟩
+  · rfl
+  change (∫ x, mFourier z x ∂volume.withDensity (fun x => (g x : ℝ≥0∞))) = c z
+  rw [integral_withDensity_eq_integral_smul hg]
   have he : (fun x : Torus => g x • mFourier z x) =
     fun x => mFourier z x * P x := by
     funext x

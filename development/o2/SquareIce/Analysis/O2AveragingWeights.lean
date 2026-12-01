@@ -228,7 +228,7 @@ lemma profile_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
   rw [profile, div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ (r : ℝ)^4 := bump_le r k
-    _ = (4 / (r : ℝ)) * ((r : ℝ)^5 / 4) := by field_simp <;> norm_num
+    _ = (4 / (r : ℝ)) * ((r : ℝ)^5 / 4) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 lemma abs_profile_firstDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
@@ -238,7 +238,9 @@ lemma abs_profile_firstDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
     div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ 4*(r : ℝ)^3 := abs_bump_firstDifference_le r k
-    _ = (16/(r : ℝ)^2)*((r : ℝ)^5/4) := by field_simp <;> norm_num
+    _ = (16/(r : ℝ)^2)*((r : ℝ)^5/4) := by
+      field_simp
+      norm_num <;> norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
@@ -251,7 +253,9 @@ lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
   rw [he,abs_div,abs_of_pos (mass_pos r hr),div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ 18*(r : ℝ)^2 := abs_bump_secondDifference_le r hr k
-    _ = (72/(r : ℝ)^3)*((r : ℝ)^5/4) := by field_simp <;> norm_num
+    _ = (72/(r : ℝ)^3)*((r : ℝ)^5/4) := by
+      field_simp
+      norm_num <;> norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 /-- Product weights on the square, with exact sum one. -/

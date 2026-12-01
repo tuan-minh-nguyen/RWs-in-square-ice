@@ -57,7 +57,8 @@ theorem forwardGradient_adjoint_comp_eq_phaseDirichlet (D : StationaryModel) :
   have hg : (forwardGradient D).adjoint.comp (forwardGradient D) =
       phaseGram (phaseDifference D (step 0)) +
         phaseGram (phaseDifference D (step 1)) := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     simp only [ContinuousLinearMap.comp_apply, adjoint_forwardGradient,
       forwardGradient_zero, forwardGradient_one, add_apply, phaseGram,
       adjoint_phaseDifference]
@@ -130,8 +131,12 @@ theorem tendsto_forwardGradient_projection (D : StationaryModel)
   intro n
   have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((forwardGradient D).adjoint Y)
   rw [phaseMassiveOperator, ← forwardGradient_adjoint_comp_eq_phaseDirichlet D] at h
-  simpa only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
-    ContinuousLinearMap.comp_apply, add_comm] using h
+  change (m n : ℂ) • walkResolvent D 2 (m n) ((forwardGradient D).adjoint Y) +
+    (forwardGradient D).adjoint
+      (forwardGradient D (walkResolvent D 2 (m n) ((forwardGradient D).adjoint Y))) =
+    (forwardGradient D).adjoint Y at h
+  rw [add_comm]
+  exact h
 
 /-- The projection of the first actual stream current is the limit of the
 forward gradients of the first actual scalar corrector. -/
