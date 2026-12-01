@@ -38,7 +38,7 @@ def streamCurrent (D : StationaryModel) (ψ : phaseH D) (a b : ℂ) :
 of the two actual manuscript sources. -/
 theorem adjoint_forwardGradient_streamCurrent (D : StationaryModel)
     (ψ : phaseH D) (a b : ℂ) :
-    (forwardGradient D)† (streamCurrent D ψ a b) =
+    (forwardGradient D).adjoint (streamCurrent D ψ a b) =
       a • phaseForcingOne D 2 ψ + b • phaseForcingTwo D 2 ψ := by
   simp only [streamCurrent, map_add, map_smul,
     adjoint_forwardGradient_streamCurrentOne, adjoint_forwardGradient_streamCurrentTwo]

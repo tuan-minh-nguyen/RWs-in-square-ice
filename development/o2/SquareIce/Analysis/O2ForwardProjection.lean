@@ -43,7 +43,7 @@ def forwardGradient (D : StationaryModel) :
 /-- The adjoint is the sum of the two backward differences. -/
 theorem adjoint_forwardGradient (D : StationaryModel)
     (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
-    (forwardGradient D)† Y =
+    (forwardGradient D).adjoint Y =
       phaseDifference D (-step 0) (Y 0) + phaseDifference D (-step 1) (Y 1) := by
   apply ext_inner_left ℂ
   intro v
@@ -53,8 +53,8 @@ theorem adjoint_forwardGradient (D : StationaryModel)
 
 /-- Exact normalization: the forward and four-face Gram operators agree. -/
 theorem forwardGradient_adjoint_comp_eq_phaseDirichlet (D : StationaryModel) :
-    (forwardGradient D)†.comp (forwardGradient D) = phaseDirichlet D 2 := by
-  have hg : (forwardGradient D)†.comp (forwardGradient D) =
+    (forwardGradient D).adjoint.comp (forwardGradient D) = phaseDirichlet D 2 := by
+  have hg : (forwardGradient D).adjoint.comp (forwardGradient D) =
       phaseGram (phaseDifference D (step 0)) +
         phaseGram (phaseDifference D (step 1)) := by
     ext v
@@ -91,7 +91,7 @@ def streamCurrentTwo (D : StationaryModel) (ψ : phaseH D) :
 
 /-- The first current has precisely the manuscript's first scalar forcing. -/
 theorem adjoint_forwardGradient_streamCurrentOne (D : StationaryModel) (ψ : phaseH D) :
-    (forwardGradient D)† (streamCurrentOne D ψ) = phaseForcingOne D 2 ψ := by
+    (forwardGradient D).adjoint (streamCurrentOne D ψ) = phaseForcingOne D 2 ψ := by
   rw [adjoint_forwardGradient]
   simp only [streamCurrentOne_zero, streamCurrentOne_one, map_zero, zero_add,
     phaseDifference, sub_apply, ContinuousLinearMap.id_apply, map_add]
@@ -106,7 +106,7 @@ theorem adjoint_forwardGradient_streamCurrentOne (D : StationaryModel) (ψ : pha
 
 /-- The second current has precisely the manuscript's second scalar forcing. -/
 theorem adjoint_forwardGradient_streamCurrentTwo (D : StationaryModel) (ψ : phaseH D) :
-    (forwardGradient D)† (streamCurrentTwo D ψ) = phaseForcingTwo D 2 ψ := by
+    (forwardGradient D).adjoint (streamCurrentTwo D ψ) = phaseForcingTwo D 2 ψ := by
   rw [adjoint_forwardGradient]
   simp only [streamCurrentTwo_zero, streamCurrentTwo_one, map_zero, add_zero,
     phaseDifference, sub_apply, ContinuousLinearMap.id_apply, map_sub, map_neg]
@@ -124,11 +124,11 @@ theorem tendsto_forwardGradient_projection (D : StationaryModel)
     (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
     (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
     Tendsto (fun n => forwardGradient D
-      (walkResolvent D 2 (m n) ((forwardGradient D)† Y))) atTop
+      (walkResolvent D 2 (m n) ((forwardGradient D).adjoint Y))) atTop
       (𝓝 ((forwardGradient D).range.topologicalClosure.starProjection Y)) := by
   apply tendsto_normalEquation_projection (forwardGradient D) m (fun n => (hm n).le) hm0
   intro n
-  have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((forwardGradient D)† Y)
+  have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((forwardGradient D).adjoint Y)
   rw [phaseMassiveOperator, ← forwardGradient_adjoint_comp_eq_phaseDirichlet D] at h
   simpa only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
     ContinuousLinearMap.comp_apply, add_comm] using h

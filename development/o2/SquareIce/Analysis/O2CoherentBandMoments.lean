@@ -253,8 +253,9 @@ theorem coherent_integral_originalEvenMoment_add_two_le
   have hcoherent : SelectedFieldCoherent F := by
     intro ω ζ hω hζ hgeom ε
     dsimp only [F]
-    rw [selectedFieldCoherent_conditionalNormalizedBand (dyadicScale n) s x
-      hω hζ hgeom ε]
+    exact congrArg (fun v : ℝ => v ^ (2 * p))
+      (selectedFieldCoherent_conditionalNormalizedBand (dyadicScale n) s x
+        hω hζ hgeom ε)
   let G : SelectedSignObservable s K := ⟨F, hbound, hcoherent⟩
   have hfair := S.fair_sign_observable s K G Set.univ
     MeasurableSet.univ (by simpa only [Measure.restrict_univ] using hint)

@@ -263,8 +263,8 @@ theorem regularizedCutoff_projection_errors
     let ψ := regularizedCutoff D hfinite I s η
     let Y := streamCurrent D ψ a b
     let B := (forwardGradient D).range.topologicalClosure.starProjection Y
-    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y))‖ ^ 2 +
-      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))‖ ^ 2 ≤
+    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y))‖ ^ 2 +
+      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))‖ ^ 2 ≤
       32 * μ * (((2 * (2 ^ N + 2 * A) + 1) ^ 2 : ℕ) : ℝ) *
         ((I.card : ℝ) * K) * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
   dsimp only

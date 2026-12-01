@@ -80,16 +80,16 @@ theorem projection_errors_sq_eq_massResidual_sq (D : StationaryModel)
     (a b : ℂ) :
     let Y := streamCurrent D ψ a b
     let B := (forwardGradient D).range.topologicalClosure.starProjection Y
-    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y))‖ ^ 2 +
-      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))‖ ^ 2 =
+    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y))‖ ^ 2 +
+      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))‖ ^ 2 =
       ‖massResidualField D μ Y‖ ^ 2 := by
   dsimp only
   let Y := streamCurrent D ψ a b
   let K := (forwardGradient D).range.topologicalClosure
   let J := (curlGradient D).range.topologicalClosure
   let B := K.starProjection Y
-  let F := forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y))
-  let C := curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))
+  let F := forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y))
+  let C := curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))
   have hB : B ∈ K := K.starProjection_apply_mem Y
   have hF : F ∈ K := (forwardGradient D).range.le_topologicalClosure ⟨_, rfl⟩
   have hC : C ∈ J := (curlGradient D).range.le_topologicalClosure ⟨_, rfl⟩
@@ -170,8 +170,8 @@ theorem projection_errors_sq_le_linear_mass (D : StationaryModel)
     (a b : ℂ) :
     let Y := streamCurrent D ψ a b
     let B := (forwardGradient D).range.topologicalClosure.starProjection Y
-    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y))‖ ^ 2 +
-      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))‖ ^ 2 ≤
+    ‖B - forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y))‖ ^ 2 +
+      ‖Y - B - curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))‖ ^ 2 ≤
       32 * μ * (((2 * R + 1) ^ 2 : ℕ) : ℝ) *
         ‖ψ‖ ^ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
   dsimp only

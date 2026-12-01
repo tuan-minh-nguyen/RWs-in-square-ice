@@ -27,11 +27,11 @@ variable {H V : Type*}
 normal-equation solution and an arbitrary competitor. -/
 theorem normalEquation_energy_identity (A : H →L[ℂ] V)
     (μ : ℝ) (u v : H) (b : V)
-    (h : A† (A u) + (μ : ℂ) • u = A† b) :
+    (h : A.adjoint (A u) + (μ : ℂ) • u = A.adjoint b) :
     ‖A v - b‖ ^ 2 + μ * ‖v‖ ^ 2 =
       ‖A u - b‖ ^ 2 + μ * ‖u‖ ^ 2 +
         ‖A (v - u)‖ ^ 2 + μ * ‖v - u‖ ^ 2 := by
-  have hn : A† (A u - b) = ((-μ : ℝ) : ℂ) • u := by
+  have hn : A.adjoint (A u - b) = ((-μ : ℝ) : ℂ) • u := by
     rw [map_sub, ← h, Complex.ofReal_neg, neg_smul]
     abel
   have hcross : re ⟪A u - b, A (v - u)⟫_ℂ =
@@ -54,7 +54,7 @@ theorem normalEquation_energy_identity (A : H →L[ℂ] V)
 approximant and its regularization cost. -/
 theorem normalEquation_error_le (A : H →L[ℂ] V)
     {μ : ℝ} (hμ : 0 ≤ μ) (u v : H) (b : V)
-    (h : A† (A u) + (μ : ℂ) • u = A† b) :
+    (h : A.adjoint (A u) + (μ : ℂ) • u = A.adjoint b) :
     ‖A u - b‖ ^ 2 ≤ ‖A v - b‖ ^ 2 + μ * ‖v‖ ^ 2 := by
   rw [normalEquation_energy_identity A μ u v b h]
   linarith only [mul_nonneg hμ (sq_nonneg ‖u‖), sq_nonneg ‖A (v - u)‖,
@@ -65,7 +65,7 @@ actual normal equations along any positive sequence of masses tending to zero. -
 theorem tendsto_normalEquation_fittedValue (A : H →L[ℂ] V)
     (m : ℕ → ℝ) (hm : ∀ n, 0 ≤ m n) (hm0 : Tendsto m atTop (𝓝 0))
     (u : ℕ → H) (b : V) (hb : b ∈ closure (Set.range A))
-    (hu : ∀ n, A† (A (u n)) + (m n : ℂ) • u n = A† b) :
+    (hu : ∀ n, A.adjoint (A (u n)) + (m n : ℂ) • u n = A.adjoint b) :
     Tendsto (fun n => A (u n)) atTop (𝓝 b) := by
   apply Metric.tendsto_atTop.mpr
   intro ε hε
@@ -90,7 +90,7 @@ orthogonal projection onto the closed range subspace. -/
 theorem tendsto_normalEquation_projection (A : H →L[ℂ] V)
     (m : ℕ → ℝ) (hm : ∀ n, 0 ≤ m n) (hm0 : Tendsto m atTop (𝓝 0))
     (u : ℕ → H) (Y : V)
-    (hu : ∀ n, A† (A (u n)) + (m n : ℂ) • u n = A† Y) :
+    (hu : ∀ n, A.adjoint (A (u n)) + (m n : ℂ) • u n = A.adjoint Y) :
     Tendsto (fun n => A (u n)) atTop
       (𝓝 (A.range.topologicalClosure.starProjection Y)) := by
   let K := A.range.topologicalClosure
@@ -102,8 +102,8 @@ theorem tendsto_normalEquation_projection (A : H →L[ℂ] V)
     intro w hw
     exact horth w (A.range.le_topologicalClosure hw)
   rw [A.orthogonal_range] at horth'
-  have he : A† Y = A† b := by
-    have hz : A† (Y - b) = 0 := horth'
+  have he : A.adjoint Y = A.adjoint b := by
+    have hz : A.adjoint (Y - b) = 0 := horth'
     rw [map_sub, sub_eq_zero] at hz
     exact hz
   exact tendsto_normalEquation_fittedValue A m hm hm0 u b hb
@@ -116,7 +116,7 @@ theorem tendsto_projectionEnergy_of_tendsto_fittedValue
     (A : H →L[ℂ] V) (u : ℕ → H) (Y : V)
     (hfit : Tendsto (fun n => A (u n)) atTop
       (𝓝 (A.range.topologicalClosure.starProjection Y))) :
-    Tendsto (fun n => re ⟪A† Y, u n⟫_ℂ) atTop
+    Tendsto (fun n => re ⟪A.adjoint Y, u n⟫_ℂ) atTop
       (𝓝 (‖A.range.topologicalClosure.starProjection Y‖ ^ 2)) := by
   let K := A.range.topologicalClosure
   let B := K.starProjection Y
@@ -152,12 +152,12 @@ theorem tendsto_phaseFace_projection (D : StationaryModel)
     (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
     (Y : PiLp 2 (fun _ : Fin 4 => phaseH D)) :
     Tendsto (fun n => phaseFaceMap D
-      (walkResolvent D 2 (m n) ((phaseFaceMap D)† Y))) atTop
+      (walkResolvent D 2 (m n) ((phaseFaceMap D).adjoint Y))) atTop
       (𝓝 ((phaseFaceMap D).range.topologicalClosure.starProjection Y)) := by
   apply tendsto_normalEquation_projection (phaseFaceMap D) m (fun n => (hm n).le) hm0
   intro n
   have h : phaseFaceMassiveOperator D (m n)
-      (walkResolvent D 2 (m n) ((phaseFaceMap D)† Y)) = (phaseFaceMap D)† Y := by
+      (walkResolvent D 2 (m n) ((phaseFaceMap D).adjoint Y)) = (phaseFaceMap D).adjoint Y := by
     rw [phaseFaceMassiveOperator_eq]
     exact phaseMassiveOperator_walkResolvent_apply D 2 (hm n) _
   simpa only [phaseFaceMassiveOperator, add_apply, smul_apply,

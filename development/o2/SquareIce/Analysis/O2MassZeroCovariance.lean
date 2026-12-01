@@ -145,7 +145,7 @@ theorem tendsto_curlGradient_streamCurrent_complement (D : StationaryModel)
       re ⟪ψ, translateLp D 2 z ψ⟫_ℂ = 0)
     (a b : ℂ) (k : Fin 2) :
     Tendsto (fun n => curlGradient D
-      (walkResolvent D 2 (m n) ((curlGradient D)† (streamCurrent D ψ a b))) k) atTop
+      (walkResolvent D 2 (m n) ((curlGradient D).adjoint (streamCurrent D ψ a b))) k) atTop
       (𝓝 (streamCurrent D ψ a b k -
         ((forwardGradient D).range.topologicalClosure.starProjection
           (streamCurrent D ψ a b)) k)) := by

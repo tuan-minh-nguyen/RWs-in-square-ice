@@ -42,23 +42,23 @@ def curlGradient (D : StationaryModel) :
 
 theorem adjoint_curlGradient (D : StationaryModel)
     (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
-    (curlGradient D)† Y =
+    (curlGradient D).adjoint Y =
       -phaseDifference D (step 1) (Y 0) + phaseDifference D (step 0) (Y 1) := by
   apply ext_inner_left ℂ
   intro v
   rw [(curlGradient D).adjoint_inner_right, PiLp.inner_apply, Fin.sum_univ_two]
   simp only [curlGradient_zero, curlGradient_one, inner_add_right, inner_neg_left,
     inner_neg_right]
-  have h1 : (phaseDifference D (-step 1))† = phaseDifference D (step 1) := by
+  have h1 : (phaseDifference D (-step 1)).adjoint = phaseDifference D (step 1) := by
     simpa only [neg_neg] using adjoint_phaseDifference D (-step 1)
-  have h0 : (phaseDifference D (-step 0))† = phaseDifference D (step 0) := by
+  have h0 : (phaseDifference D (-step 0)).adjoint = phaseDifference D (step 0) := by
     simpa only [neg_neg] using adjoint_phaseDifference D (-step 0)
   rw [← h1, ← h0]
   simp only [ContinuousLinearMap.adjoint_inner_right]
 
 /-- The first constant-vector current has the exact centred curl source. -/
 theorem adjoint_curlGradient_streamCurrentOne (D : StationaryModel) (ψ : phaseH D) :
-    (curlGradient D)† (streamCurrentOne D ψ) =
+    (curlGradient D).adjoint (streamCurrentOne D ψ) =
       phaseTranslate D (step 0) ψ - phaseTranslate D (-step 0) ψ := by
   rw [adjoint_curlGradient]
   simp only [streamCurrentOne_zero, streamCurrentOne_one, map_zero, neg_zero,
@@ -71,7 +71,7 @@ theorem adjoint_curlGradient_streamCurrentOne (D : StationaryModel) (ψ : phaseH
 
 /-- The second constant-vector current has the exact centred curl source. -/
 theorem adjoint_curlGradient_streamCurrentTwo (D : StationaryModel) (ψ : phaseH D) :
-    (curlGradient D)† (streamCurrentTwo D ψ) =
+    (curlGradient D).adjoint (streamCurrentTwo D ψ) =
       phaseTranslate D (step 1) ψ - phaseTranslate D (-step 1) ψ := by
   rw [adjoint_curlGradient]
   simp only [streamCurrentTwo_zero, streamCurrentTwo_one, map_zero, add_zero,
@@ -100,7 +100,7 @@ lemma phaseDifference_apply_comm (D : StationaryModel) (a b : Lattice) (u : phas
 
 /-- The curl is solenoidal on the actual stationary action. -/
 theorem adjoint_forwardGradient_curlGradient (D : StationaryModel) (u : phaseH D) :
-    (forwardGradient D)† (curlGradient D u) = 0 := by
+    (forwardGradient D).adjoint (curlGradient D u) = 0 := by
   simp only [adjoint_forwardGradient, curlGradient_zero, curlGradient_one, map_neg]
   rw [phaseDifference_apply_comm D (-step 0) (-step 1)]
   exact neg_add_cancel _
@@ -108,8 +108,8 @@ theorem adjoint_forwardGradient_curlGradient (D : StationaryModel) (u : phaseH D
 /-- The curl Gram operator has precisely the same normalization as the
 forward gradient Gram operator. -/
 theorem curlGradient_adjoint_comp_eq_phaseDirichlet (D : StationaryModel) :
-    (curlGradient D)†.comp (curlGradient D) = phaseDirichlet D 2 := by
-  have hg : (curlGradient D)†.comp (curlGradient D) =
+    (curlGradient D).adjoint.comp (curlGradient D) = phaseDirichlet D 2 := by
+  have hg : (curlGradient D).adjoint.comp (curlGradient D) =
       phaseGram (phaseDifference D (-step 1)) +
         phaseGram (phaseDifference D (-step 0)) := by
     ext v
@@ -136,8 +136,8 @@ lemma phaseDirichlet_eq_difference_sum (D : StationaryModel) (u : phaseH D) :
 /-- The exact componentwise stationary Hodge identity (celhodge). -/
 theorem hodge_identity (D : StationaryModel)
     (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) (k : Fin 2) :
-    (forwardGradient D ((forwardGradient D)† Y) +
-      curlGradient D ((curlGradient D)† Y)) k = phaseDirichlet D 2 (Y k) := by
+    (forwardGradient D ((forwardGradient D).adjoint Y) +
+      curlGradient D ((curlGradient D).adjoint Y)) k = phaseDirichlet D 2 (Y k) := by
   fin_cases k
   · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
       adjoint_forwardGradient, adjoint_curlGradient, map_add, map_neg,
@@ -169,8 +169,8 @@ lemma phaseDifference_walkResolvent_comm (D : StationaryModel)
 not assert that the residual vanishes on invariant observables. -/
 theorem massive_hodge_identity (D : StationaryModel)
     {μ : ℝ} (hμ : 0 < μ) (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) (k : Fin 2) :
-    (forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y)) +
-      curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))) k =
+    (forwardGradient D (walkResolvent D 2 μ ((forwardGradient D).adjoint Y)) +
+      curlGradient D (walkResolvent D 2 μ ((curlGradient D).adjoint Y))) k =
       Y k - (μ : ℂ) • walkResolvent D 2 μ (Y k) := by
   have he : walkResolvent D 2 μ (phaseDirichlet D 2 (Y k)) =
       Y k - (μ : ℂ) • walkResolvent D 2 μ (Y k) := by
@@ -191,11 +191,11 @@ theorem tendsto_curlGradient_projection (D : StationaryModel)
     (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
     (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
     Tendsto (fun n => curlGradient D
-      (walkResolvent D 2 (m n) ((curlGradient D)† Y))) atTop
+      (walkResolvent D 2 (m n) ((curlGradient D).adjoint Y))) atTop
       (𝓝 ((curlGradient D).range.topologicalClosure.starProjection Y)) := by
   apply tendsto_normalEquation_projection (curlGradient D) m (fun n => (hm n).le) hm0
   intro n
-  have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((curlGradient D)† Y)
+  have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((curlGradient D).adjoint Y)
   rw [phaseMassiveOperator, ← curlGradient_adjoint_comp_eq_phaseDirichlet D] at h
   simpa only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
     ContinuousLinearMap.comp_apply, add_comm] using h
@@ -209,16 +209,16 @@ theorem tendsto_curlGradient_complement_row (D : StationaryModel)
     (hzero : Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n) (Y k))
       atTop (𝓝 0)) :
     Tendsto (fun n => curlGradient D
-      (walkResolvent D 2 (m n) ((curlGradient D)† Y)) k) atTop
+      (walkResolvent D 2 (m n) ((curlGradient D).adjoint Y)) k) atTop
       (𝓝 (Y k - ((forwardGradient D).range.topologicalClosure.starProjection Y) k)) := by
   have hforward := tendsto_forwardGradient_projection D m hm hm0 Y
   have hrow := ((PiLp.proj 2 (fun _ : Fin 2 => phaseH D) k :
     PiLp 2 (fun _ : Fin 2 => phaseH D) →L[ℂ] phaseH D).continuous.tendsto _).comp hforward
   have hlim := (tendsto_const_nhds.sub hzero).sub hrow
   have he (n : ℕ) :
-      curlGradient D (walkResolvent D 2 (m n) ((curlGradient D)† Y)) k =
+      curlGradient D (walkResolvent D 2 (m n) ((curlGradient D).adjoint Y)) k =
         Y k - (m n : ℂ) • walkResolvent D 2 (m n) (Y k) -
-          forwardGradient D (walkResolvent D 2 (m n) ((forwardGradient D)† Y)) k := by
+          forwardGradient D (walkResolvent D 2 (m n) ((forwardGradient D).adjoint Y)) k := by
     have h := massive_hodge_identity D (hm n) Y k
     rw [PiLp.add_apply] at h
     rw [← h]

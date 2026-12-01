@@ -93,6 +93,7 @@ theorem norm_forwardDifference_le_faceMapLp
       change _ = _ • ((SquareIce.Stream.faceScale : ℂ) •
         (translateLp D p (step 0) v - v))
       rw [smul_smul, inv_mul_cancel₀ scale_ne_zero, one_smul]
+    change ‖translateLp D p (step 0) v - v‖ ≤ _
     rw [he, norm_smul]
     exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le _ 0) (norm_nonneg _)
   · have he : translateLp D p (step 1) v - v =
@@ -100,6 +101,7 @@ theorem norm_forwardDifference_le_faceMapLp
       change _ = _ • ((-(SquareIce.Stream.faceScale : ℂ)) •
         (translateLp D p (step 1) v - v))
       rw [smul_smul, inv_mul_cancel₀ (neg_ne_zero.mpr scale_ne_zero), one_smul]
+    change ‖translateLp D p (step 1) v - v‖ ≤ _
     rw [he, norm_smul, inv_neg, norm_neg]
     exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le _ 3) (norm_nonneg _)
 
