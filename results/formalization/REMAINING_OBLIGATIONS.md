@@ -931,6 +931,40 @@ hypotheses. No contraction or complete celall conclusion is asserted.
 All 14 declarations in this batch have registered signature and axiom
 checks. No completed Lean build for the new submissions has been confirmed.
 
+
+**Quantitative moment-order and maximum batch (submitted, not yet
+certified).** `O3QuantitativeBandMoments.lean` retains the same two
+constants for every moment order p. The physical count moment bound is
+controlled by A B^p p!, the exact arbitrary-radius band moment of order
+2p by A (B bandJ)^p (2p)!, and the complete cumulative field at cutoff
+2^N by A (B(N+1))^p (2p)!. The proof uses the audited exponential count
+moment bound, the exact conditional sign coefficient and the actual
+interval/level-zero decomposition; no independence between faces or
+levels is added.
+
+`NativeO3MaximumMoments.lean` transfers the factorial bound to the same
+fair-phase/offset cell law. For a cell with at most 4^N faces and fixed
+natural k, it bounds the expectation of the 2k-th power of the maximum
+absolute cumulative height by C_k (N+1)^(3k). The high moment order is
+p=N+k+1; the cardinality is absorbed before reducing to order k.
+This suffices for the cumulative-height maximum input in qmom when
+both cell sides are at most 2^N. It is not the full arbitrary-radius
+finite-set celmax statement with its optimal dependence on the size
+of that set.
+
+The generalized local energy result in `NativeO3LocalMoments.lean`
+now retains N+1 <= L*s^2 for any fixed nonnegative L. Combining its
+second energy moment with the audited area-exact fourth-energy estimate
+submits E[<|F|^4+|R|^4>_U] <= C area(U) s^4, stronger than the
+s^8 requirement of qmom on squares. This argument bypasses the maximum
+estimate for this particular fourth-moment obligation. The measurable
+centred residual, eighth potential maximum, current and base-density
+moments, full weighted stationary extension, and changing-cell
+comparisons still require assembly.
+
+All 13 new public declarations in this batch are individually registered
+for signature and axiom checks, with no confirmed new Lean build.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
