@@ -59,7 +59,9 @@ theorem vertexIncidenceWeight_nonneg (U : Rect) (θ : GridOffset U)
     (x : Lattice) (v : Vertex U) :
     0 ≤ vertexIncidenceWeight U θ x v := by
   unfold vertexIncidenceWeight
-  split <;> [exact (vertexWeight_pos U v).le; exact le_rfl]
+  split
+  · exact (vertexWeight_pos U v).le
+  · exact le_rfl
 
 /-- The vertex weights sum to one at every lattice point, including
 intersections of grid lines. -/
@@ -181,7 +183,7 @@ theorem integral_augmentedLocalVertexValue
         Φ (augmentedCellFaceData G U (a,θ) (x-localVertexDisplacement U v)) v ∂law D) = _
       rw [integral_const_mul,integral_augmentedCellObservable_fixedOffset D G U
         (fun g => Φ g v)]
-      rfl
+      <;> rfl
     simp_rw [hθ]
     rw [integral_offset_eq_area_inv_sum,← Fintype.sum_prod_type]
     congr 1
