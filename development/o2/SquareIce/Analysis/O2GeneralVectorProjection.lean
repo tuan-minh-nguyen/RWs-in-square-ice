@@ -9,7 +9,7 @@ identities for L2 representatives. The norm is the pointwise Euclidean norm.
 Pending elaboration and audit. The real-subspace identification is separate.
 -/
 
-open scoped BigOperators ENNReal NNReal Topology InnerProductSpace ComplexConjugate
+open scoped InnerProduct BigOperators ENNReal NNReal Topology InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
 
 namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2GeneralVectorProjection
