@@ -20,7 +20,7 @@ private theorem weighted_sum_sq_nonneg {ι : Type*} [Fintype ι]
     0≤∑ i,w i*(a i)^2 :=
   Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (sq_nonneg _)
 
-private theorem weighted_sum_mul_le {ι : Type*} [Fintype ι]
+theorem weighted_tile_sum_mul_le {ι : Type*} [Fintype ι]
     (w a b : ι → ℝ) (hw : ∀ i,0≤w i)
     (ha : ∀ i,0≤a i) (hb : ∀ i,0≤b i) :
     (∑ i,w i*a i*b i) ≤
@@ -175,7 +175,7 @@ theorem actual_tiled_adjointHarmonic_poincare
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans (abs_real_inner_le_norm _ _)) (hm0 q)
       _ ≤ Real.sqrt (∑ q,mass q*(mA q)^2)*Real.sqrt (∑ q,mass q*(mB q)^2) :=
-        weighted_sum_mul_le mass mA mB hm0 (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
+        weighted_tile_sum_mul_le mass mA mB hm0 (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
       _ ≤ _ := mul_le_mul hma (hmb.trans hB) (Real.sqrt_nonneg _) (mul_nonneg ha0 (norm_nonneg _))
   have hpairC : (∑ q,mass q*inner ℝ (centeredEdge Q (Aq q)) (centeredEdge Q (Bq q))) ≤
       ‖A‖*((r:ℝ)*v) := by
@@ -186,7 +186,7 @@ theorem actual_tiled_adjointHarmonic_poincare
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans (abs_real_inner_le_norm _ _)) (hm0 q)
       _ ≤ Real.sqrt (∑ q,mass q*(cA q)^2)*Real.sqrt (∑ q,mass q*(cB q)^2) :=
-        weighted_sum_mul_le mass cA cB hm0 (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
+        weighted_tile_sum_mul_le mass cA cB hm0 (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
       _ ≤ _ := mul_le_mul hca hcb (Real.sqrt_nonneg _) (norm_nonneg _)
   have hpair := cellNeumann_pairing U f φ
   rw [hsolve,hgrad] at hpair
