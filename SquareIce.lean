@@ -1942,6 +1942,8 @@ import SquareIce.Analysis.O3ActualCellSecondMomentNear
 import SquareIce.Analysis.O3ActualCellSecondMomentNearClient
 import SquareIce.Analysis.O3ActualCellSecondMomentTranslation
 import SquareIce.Analysis.O3ActualCellSecondMomentTranslationClient
+import SquareIce.Analysis.O3ActualCellSecondMomentBase
+import SquareIce.Analysis.O3ActualCellSecondMomentBaseClient
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
@@ -1969,6 +1971,8 @@ import SquareIce.Components.ActualCircuitRectangleArcs
 import SquareIce.Components.ActualCircuitRectangleArcsClient
 import SquareIce.Components.ActualCircuitRectangleAlternating
 import SquareIce.Components.ActualCircuitRectangleAlternatingClient
+import SquareIce.Components.ActualCircuitRectangleExtraction
+import SquareIce.Components.ActualCircuitRectangleExtractionClient
 import SquareIce.Analysis.O3FinalExpectation
 import SquareIce.Analysis.O3FinalExpectationClient
 import SquareIce.Analysis.O2QLowEight
@@ -1983,6 +1987,8 @@ import SquareIce.Analysis.O2ActualManuscriptLogScale
 import SquareIce.Analysis.O2ActualManuscriptLogScaleClient
 import SquareIce.Analysis.O2ActualLinearResidual
 import SquareIce.Analysis.O2ActualLinearResidualClient
+import SquareIce.Analysis.O2ActualBracketMaximal
+import SquareIce.Analysis.O2ActualBracketMaximalClient
 import SquareIce.Components.O3LocalDependenceClient
 import SquareIce.Components.O3LocalDependenceFullClient
 import SquareIce.TorusLimit.CommonLawNativeRealization
