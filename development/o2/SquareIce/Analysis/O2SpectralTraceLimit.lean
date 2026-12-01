@@ -273,6 +273,79 @@ theorem four_sub_half_lambda_le_transverseSymbol (x : Torus)
   nlinarith only [sq_nonneg
     (‖character (-step 0) x - 1‖^2 - ‖character (-step 1) x - 1‖^2)]
 
+
+/-- The zero of the Dirichlet symbol is the single neutral torus point.
+We use injectivity of the first Fourier character in each direction. -/
+theorem lambda_eq_zero_iff (x : Torus) : lambda x = 0 ↔ x = 0 := by
+  have hstep (i : Fin 2) : latticeFrequency (step i) = Pi.single i (1:ℤ) := by
+    fin_cases i <;> funext j <;> fin_cases j <;> norm_num [latticeFrequency,step,Pi.single]
+  have hchar (i : Fin 2) : character (step i) x = fourier 1 (x i) := by
+    rw [character,hstep,mFourier_single]
+  constructor
+  · intro h
+    have h0 : character (-step 0) x = 1 := by
+      unfold lambda at h
+      have hn : ‖character (-step 0) x - 1‖ = 0 := by
+        nlinarith only [h,sq_nonneg ‖character (-step 1) x-1‖]
+      exact sub_eq_zero.mp (norm_eq_zero.mp hn)
+    have h1 : character (-step 1) x = 1 := by
+      unfold lambda at h
+      have hn : ‖character (-step 1) x - 1‖ = 0 := by
+        nlinarith only [h,sq_nonneg ‖character (-step 0) x-1‖]
+      exact sub_eq_zero.mp (norm_eq_zero.mp hn)
+    have he (i : Fin 2) : character (step i) x = 1 := by
+      have hm := character_mul_conj (step i) x
+      rw [←character_neg] at hm
+      fin_cases i
+      · rw [h0,mul_one] at hm; exact hm
+      · rw [h1,mul_one] at hm; exact hm
+    funext i
+    apply AddCircle.injective_toCircle (T := (1:ℝ)) one_ne_zero
+    apply Subtype.ext
+    rw [←AddCircle.fourier_one,←AddCircle.fourier_one,←hchar,he]
+    simp
+  · rintro rfl
+    simp [lambda,character,mFourier,AddCircle.fourier_eval_zero]
+
+theorem transverseSymbol_bounds (x : Torus) :
+    0 ≤ transverseSymbol x ∧ transverseSymbol x ≤ 4 := by
+  refine ⟨div_nonneg (numerator_nonneg x) (lambda_nonneg x),?_⟩
+  by_cases h : lambda x = 0
+  · simp [transverseSymbol,h]
+  · exact (div_le_iff₀ (lt_of_le_of_ne (lambda_nonneg x) (Ne.symm h))).2
+      (by simpa [mul_comm] using numerator_le_four_lambda x)
+
+/-- On any finite measure with no atom at the origin, the exact trace
+lower bound holds after integration. The zero-frequency condition is
+proved separately for the actual cutoff density. -/
+theorem integral_transverseSymbol_bounds (ν : Measure Torus) [IsFiniteMeasure ν]
+    (hν : ν {0} = 0) :
+    4*ν.real Set.univ - (∫ x, lambda x ∂ν)/2 ≤
+      (∫ x, transverseSymbol x ∂ν) ∧
+    (∫ x, transverseSymbol x ∂ν) ≤ 4*ν.real Set.univ := by
+  have hm : Measurable transverseSymbol :=
+    continuous_numerator.measurable.div continuous_lambda.measurable
+  have hi : Integrable transverseSymbol ν := Integrable.of_bound
+    hm.aestronglyMeasurable 4 (ae_of_all _ fun x => by
+      rw [Real.norm_of_nonneg (transverseSymbol_bounds x).1]
+      exact (transverseSymbol_bounds x).2)
+  have hl : Integrable lambda ν :=
+    continuous_lambda.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hn : ∀ᵐ x ∂ν, x ≠ 0 := by
+    rw [ae_iff]
+    simpa using hν
+  have hlow : (∫ x, 4-lambda x/2 ∂ν) ≤ ∫ x, transverseSymbol x ∂ν := by
+    apply integral_mono_ae ((integrable_const 4).sub (hl.div_const 2)) hi
+    filter_upwards [hn] with x hx
+    exact four_sub_half_lambda_le_transverseSymbol x
+      (fun h => hx ((lambda_eq_zero_iff x).mp h))
+  have hup : (∫ x, transverseSymbol x ∂ν) ≤ ∫ _x : Torus, (4:ℝ) ∂ν :=
+    integral_mono_ae hi (integrable_const _) (ae_of_all _ fun x => (transverseSymbol_bounds x).2)
+  rw [integral_sub (integrable_const _) (hl.div_const 2),integral_div,integral_const,
+    smul_eq_mul,mul_comm (ν.real Set.univ)] at hlow
+  rw [integral_const,smul_eq_mul,mul_comm (ν.real Set.univ)] at hup
+  exact ⟨hlow,hup⟩
+
 end
 
 end SquareIce.Analysis.O2SpectralTraceLimit
