@@ -70,7 +70,7 @@ lemma incidentVertex_iff_anchor (U : Rect) (θ : GridOffset U)
       offsetCast U x+FiniteRangeJointField.vertexResidue U v := by
     apply Prod.ext <;>
       simp [offsetCast,localVertexDisplacement,FiniteRangeJointField.vertexResidue,
-        Int.cast_sub,sub_eq_add_neg]
+        sub_eq_add_neg]
   rw [he]
   exact eq_comm
 
@@ -80,7 +80,8 @@ lemma augmentedCellFaceData_eq_anchored_of_incident
     augmentedCellFaceData G U a (x-localVertexDisplacement U v) =
       anchoredFaceData G U a.1 (x-localVertexDisplacement U v) := by
   funext z
-  rw [augmentedCellFaceData_apply,cellAnchor_at_incidentVertex U a.2 x v hv] <;> rfl
+  rw [augmentedCellFaceData_apply,cellAnchor_at_incidentVertex U a.2 x v hv]
+  all_goals rfl
 
 /-- Equivalent anchor expression for the original weighted vertex extension. -/
 theorem augmentedLocalVertexValue_eq_anchored
@@ -97,7 +98,7 @@ theorem augmentedLocalVertexValue_eq_anchored
   intro v _
   by_cases hv : incidentVertex U a.2 x v
   · have h := augmentedCellFaceData_eq_anchored_of_incident G U a x v hv
-    simp [vertexIncidenceWeight,incidentVertex] at hv
+    simp [incidentVertex] at hv
     simp [vertexIncidenceWeight,incidentVertex,hv,h]
   · have hn : ¬ a.2 = offsetCast U x+FiniteRangeJointField.vertexResidue U v := hv
     simp [vertexIncidenceWeight,incidentVertex,hn]
@@ -192,7 +193,8 @@ theorem augmentedLocalVertexAdjoint_eq_anchoredDivergence
         x-step 1-localVertexDisplacement U (leftEndpoint U (Sum.inr e)) := by rw [h]; abel
     unfold f
     simp only [incidentVertex_iff_anchor,heq]
-  simp_rw [hH,hV,Finset.sum_sub_distrib] <;> rfl
+  simp_rw [hH,hV,Finset.sum_sub_distrib]
+  rfl
 
 private lemma sum_incident_face {N : ℕ} [NeZero N] (t : ZMod N)
     (f : Fin N → ℝ) :
@@ -275,13 +277,13 @@ theorem anchoredHorizontalValue_eq_augmentedLocalEdgeValue
     · simp only [if_pos hk]
       apply Finset.sum_congr rfl
       intro l _
-      rw [incidentVertex_iff_components]
+      simp only [incidentVertex_iff_components]
       change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=_
       simp [hk]
     · simp only [if_neg hk]
       apply Finset.sum_eq_zero
       intro l _
-      rw [incidentVertex_iff_components]
+      simp only [incidentVertex_iff_components]
       change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=0
       simp [hk]
   rw [hsum,sum_incident_face,sum_incident_vertex]
@@ -289,7 +291,7 @@ theorem anchoredHorizontalValue_eq_augmentedLocalEdgeValue
   have hmain : x-((i.val:ℤ),(j.val:ℤ))=cellAnchor U a.2 x := rfl
   have hu : u=0 ↔ localCoordinate a.2.2 x.2=0 := by
     change u=0 ↔ u.val=0
-    exact ZMod.val_eq_zero.symm
+    exact (ZMod.val_eq_zero u).symm
   have hprev (hz : u=0) :
       x-((i.val:ℤ),(U.n:ℤ))=cellAnchor U a.2 (x-step 1) := by
     have hz' := hu.mp hz
@@ -309,16 +311,19 @@ theorem anchoredHorizontalValue_eq_augmentedLocalEdgeValue
     apply Prod.ext <;> apply Fin.ext <;> rfl
   have htop : cellTopHEdge U a.2 x=(i,Fin.last U.n) := by
     apply Prod.ext <;> apply Fin.ext <;> rfl
-  rw [hgrid,htop,← hu]
+  rw [hgrid,htop]
+  simp only [← hu]
   have hmain' : B i j.castSucc =
       coordWeight U.n j.castSucc*Φ (augmentedCellFaceData G U a x) (Sum.inl (i,j.castSucc)) := by
     unfold B
-    simp only [Fin.val_castSucc,hmain] <;> rfl
+    simp only [Fin.val_castSucc,hmain]
+    rfl
   rw [hmain']
   by_cases hz : u=0
   · simp only [hz,if_pos]
     unfold B
-    simp only [Fin.val_last,hprev hz] <;> rfl
+    simp only [Fin.val_last,hprev hz]
+    rfl
   · simp [hz]
 
 
@@ -349,13 +354,13 @@ theorem anchoredVerticalValue_eq_augmentedLocalEdgeValue
     · simp only [if_pos hl]
       apply Finset.sum_congr rfl
       intro k _
-      rw [incidentVertex_iff_components]
+      simp only [incidentVertex_iff_components]
       change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=_
       simp [hl]
     · simp only [if_neg hl]
       apply Finset.sum_eq_zero
       intro k _
-      rw [incidentVertex_iff_components]
+      simp only [incidentVertex_iff_components]
       change (if (k.val:ZMod U.m)=t ∧ (l.val:ZMod U.n)=u then B k l else 0)=0
       simp [hl]
   rw [hsum,sum_incident_face,sum_incident_vertex]
@@ -363,7 +368,7 @@ theorem anchoredVerticalValue_eq_augmentedLocalEdgeValue
   have hmain : x-((i.val:ℤ),(j.val:ℤ))=cellAnchor U a.2 x := rfl
   have ht : t=0 ↔ localCoordinate a.2.1 x.1=0 := by
     change t=0 ↔ t.val=0
-    exact ZMod.val_eq_zero.symm
+    exact (ZMod.val_eq_zero t).symm
   have hprev (hz : t=0) :
       x-((U.m:ℤ),(j.val:ℤ))=cellAnchor U a.2 (x-step 0) := by
     have hz' := ht.mp hz
@@ -383,16 +388,19 @@ theorem anchoredVerticalValue_eq_augmentedLocalEdgeValue
     apply Prod.ext <;> apply Fin.ext <;> rfl
   have hright : cellRightVEdge U a.2 x=(Fin.last U.m,j) := by
     apply Prod.ext <;> apply Fin.ext <;> rfl
-  rw [hgrid,hright,← ht]
+  rw [hgrid,hright]
+  simp only [← ht]
   have hmain' : B i.castSucc j =
       coordWeight U.m i.castSucc*Φ (augmentedCellFaceData G U a x) (Sum.inr (i.castSucc,j)) := by
     unfold B
-    simp only [Fin.val_castSucc,hmain] <;> rfl
+    simp only [Fin.val_castSucc,hmain]
+    rfl
   rw [hmain']
   by_cases hz : t=0
   · simp only [hz,if_pos]
     unfold B
-    simp only [Fin.val_last,hprev hz] <;> rfl
+    simp only [Fin.val_last,hprev hz]
+    rfl
   · simp [hz]
 
 /-- Full-lattice adjoint identity for the two original weighted extensions. -/
@@ -474,9 +482,7 @@ theorem canonicalExtendedDensity_eq_base_add_divergence
     unfold canonicalDifferenceDensity cellBaseResidualDensity canonicalResidualCurrent
     rw [cellGradientAdjoint_smul]
     unfold cellBaseEnergyDensity
-    dsimp only
     have he := congrArg (fun z : ℝ => s⁻¹*z) h
-    dsimp only at he
     dsimp only [localGradient,localResidual]
     nlinarith only [he]
 

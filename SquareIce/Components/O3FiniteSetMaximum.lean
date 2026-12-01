@@ -103,7 +103,7 @@ theorem integral_finiteSetMaxSq_pow_le {α ι : Type*} [MeasurableSpace α]
       · have h := pow_le_pow_right₀ (le_of_lt (lt_of_not_ge hc)) hkp
         linarith
     calc
-      _ = T^k*(H ω/T)^k := by rw [div_pow]; field_simp [hT.ne'] <;> ring
+      _ = T^k*(H ω/T)^k := by rw [div_pow]; field_simp [hT.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity)
   have hI : Integrable (fun ω => (H ω/T)^p) μ := by
     simp_rw [div_pow]
@@ -118,7 +118,7 @@ theorem integral_finiteSetMaxSq_pow_le {α ι : Type*} [MeasurableSpace α]
     _ = T^k*(1+∫ ω, (H ω/T)^p ∂μ) := by
       rw [integral_const_mul,integral_add (integrable_const _) hI]
       simp
-    _ ≤ T^k*(1+A) := mul_le_mul_of_nonneg_left (add_le_add_left hn _) (by positivity)
+    _ ≤ T^k*(1+A) := mul_le_mul_of_nonneg_left (add_le_add_right hn 1) (by positivity)
     _ = _ := by dsimp [T]; ring
 
 /-- The high moment order needed to absorb the finite-set cardinality is
@@ -130,16 +130,18 @@ theorem exists_finiteSetMomentOrder {ι : Type*} (V : Finset ι) (k : ℕ)
   let x : ℝ := 2+(V.card:ℝ)
   let n := ⌈Real.logb 2 x⌉₊
   let p := k+n
-  have hx : 1 ≤ x := by dsimp [x]; positivity
+  have hx : 1 ≤ x := by
+    dsimp [x]
+    have : 0 ≤ (V.card : ℝ) := Nat.cast_nonneg _
+    linarith
   have hx0 : 0 < x := by linarith
   have hlog : 0 ≤ Real.logb 2 x := Real.logb_nonneg (by norm_num) hx
   have hn : x ≤ (2:ℝ)^n := by
     calc
       x = (2:ℝ)^Real.logb 2 x := by rw [Real.rpow_logb (by norm_num) (by norm_num) hx0]
-      _ ≤ (2:ℝ)^n := by
-        rw [← Real.rpow_natCast]
-        gcongr
-        exact Nat.le_ceil _
+      _ ≤ (2:ℝ)^(n:ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le (by norm_num) (Nat.le_ceil _)
+      _ = (2:ℝ)^n := Real.rpow_natCast _ _
   have hnp : n ≤ p := by dsimp [p]; omega
   have h2 : (2:ℝ)^n ≤ 4^p :=
     (pow_le_pow_right₀ (by norm_num : (1:ℝ)≤2) hnp).trans
@@ -184,7 +186,7 @@ theorem exists_intervalFiniteSetMaxSq_pow_bound
     positivity
   have hpoint (x : Lattice) (hx : x∈V) : (∫ ω, X x ω^(2*p) ∂D.π) ≤ A*K^p := by
     have h := hbound p hp R L hR x
-    rw [BandMoments.abs_pow_two_mul] at h
+    simp_rw [BandMoments.abs_pow_two_mul] at h
     change (∫ ω, X x ω^(2*p) ∂D.π) ≤ A*(B*J)^p*((2*p).factorial:ℝ) at h
     calc
       _ ≤ _ := h
@@ -219,11 +221,17 @@ theorem bandJ_le_natural_log_width {R L : ℝ} (hR : 1 ≤ R) (hRL : R ≤ L) :
   have hlog2 : 0<Real.log 2 := Real.log_pos (by norm_num)
   have hlogb : 0≤Real.logb 2 (L/R) := Real.logb_nonneg (by norm_num) hratio
   have hceil := (Nat.ceil_lt_add_one hlogb).le
+  have hinv : 0 ≤ (Real.log 2)⁻¹ := inv_nonneg.mpr hlog2.le
   unfold BandMoments.bandJ
   push_cast
-  rw [Real.logb] at hceil
-  rw [div_eq_mul_inv] at hceil
-  nlinarith [mul_nonneg hlog (inv_nonneg.mpr hlog2.le)]
+  calc
+    2 + (⌈Real.logb 2 (L / R)⌉₊ : ℝ) ≤
+        2 + (Real.logb 2 (L / R) + 1) := add_le_add_right hceil 2
+    _ = 3 + (Real.log 2)⁻¹ * Real.log (L / R) := by
+      rw [Real.logb, div_eq_mul_inv]
+      ring
+    _ ≤ (3 + (Real.log 2)⁻¹) * (1 + Real.log (L / R)) := by
+      nlinarith [mul_nonneg (show (0 : ℝ) ≤ 3 by norm_num) hlog]
 
 end
 end SquareIce.ComponentBandBridge.O3FiniteSetMaximum
