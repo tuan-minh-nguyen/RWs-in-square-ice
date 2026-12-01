@@ -129,8 +129,25 @@ theorem restrictTile_gradient (q : Fin N × Fin N)
     restrictTileEdge N r hN hr q (gradient (largeSquare N r hN hr) f) =
       gradient (smallSquare r hr) (restrictTileVertex N r hN hr q f) := by
   funext e
-  cases e <;> simp [restrictTileEdge,tileEdge,restrictTileVertex,tileVertex,
-    gradient_h,gradient_v]
+  cases e with
+  | inl e =>
+      have hs : (tileIndex q.1 e.1).succ = tileVertexIndex q.1 e.1.succ :=
+        (tileVertexIndex_succ q.1 e.1).symm
+      have hc : (tileIndex q.1 e.1).castSucc = tileVertexIndex q.1 e.1.castSucc :=
+        (tileVertexIndex_castSucc q.1 e.1).symm
+      simp only [restrictTileEdge,tileEdge,gradient_h,restrictTileVertex,tileVertex]
+      have h1 := congrArg (fun x : Fin (N*r+1) => (x,tileVertexIndex q.2 e.2)) hs
+      have h2 := congrArg (fun x : Fin (N*r+1) => (x,tileVertexIndex q.2 e.2)) hc
+      exact congrArg₂ (fun x y : Vertex (largeSquare N r hN hr) => f x-f y) h1 h2
+  | inr e =>
+      have hs : (tileIndex q.2 e.2).succ = tileVertexIndex q.2 e.2.succ :=
+        (tileVertexIndex_succ q.2 e.2).symm
+      have hc : (tileIndex q.2 e.2).castSucc = tileVertexIndex q.2 e.2.castSucc :=
+        (tileVertexIndex_castSucc q.2 e.2).symm
+      simp only [restrictTileEdge,tileEdge,gradient_v,restrictTileVertex,tileVertex]
+      have h1 := congrArg (fun x : Fin (N*r+1) => (tileVertexIndex q.1 e.1,x)) hs
+      have h2 := congrArg (fun x : Fin (N*r+1) => (tileVertexIndex q.1 e.1,x)) hc
+      exact congrArg₂ (fun x y : Vertex (largeSquare N r hN hr) => f x-f y) h1 h2
 
 /-- Ordinary two-dimensional face sum, by successive one-dimensional
 decompositions. -/
@@ -138,14 +155,21 @@ theorem sum_tileFace (f : Face (largeSquare N r hN hr) → ℝ) :
     (∑ q : Fin N × Fin N, ∑ z : Face (smallSquare r hr),
       f (tileFace N r hN hr q z)) =
       ∑ z : Face (largeSquare N r hN hr), f z := by
-  simp only [Face,smallSquare,largeSquare,partitionSquare,Fintype.sum_prod_type,
-    tileFace]
   calc
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ z : Face (smallSquare r hr),
+        f (tileFace N r hN hr (a,b) z) := Fintype.sum_prod_type _
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ i : Fin r, ∑ j : Fin r,
+        f (tileIndex a i,tileIndex b j) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      exact Fintype.sum_prod_type _
     _ = ∑ a : Fin N, ∑ i : Fin r, ∑ b : Fin N, ∑ j : Fin r,
         f (tileIndex a i,tileIndex b j) := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [Finset.sum_comm]
+      exact Finset.sum_comm
     _ = ∑ a : Fin N, ∑ i : Fin r, ∑ j : Fin (N*r),
         f (tileIndex a i,j) := by
       apply Finset.sum_congr rfl
@@ -153,7 +177,10 @@ theorem sum_tileFace (f : Face (largeSquare N r hN hr) → ℝ) :
       apply Finset.sum_congr rfl
       intro i _
       exact sum_tileIndex (fun j => f (tileIndex a i,j))
-    _ = _ := sum_tileIndex (fun i => ∑ j : Fin (N*r), f (i,j))
+    _ = ∑ i : Fin (N*r), ∑ j : Fin (N*r), f (i,j) :=
+      sum_tileIndex (fun i => ∑ j : Fin (N*r), f (i,j))
+    _ = _ := (Fintype.sum_prod_type
+      (fun z : Face (largeSquare N r hN hr) => f z)).symm
 
 /-- Horizontal edge sums use the ordinary partition in the horizontal
 direction and the trapezoidal partition in the vertical direction. -/
@@ -161,13 +188,22 @@ theorem sum_tileHorizontal (f : HEdge (largeSquare N r hN hr) → ℝ) :
     (∑ q : Fin N × Fin N, ∑ e : HEdge (smallSquare r hr),
       coordWeight r e.2 * f (tileIndex q.1 e.1,tileVertexIndex q.2 e.2)) =
       ∑ e : HEdge (largeSquare N r hN hr), coordWeight (N*r) e.2*f e := by
-  simp only [HEdge,smallSquare,largeSquare,partitionSquare,Fintype.sum_prod_type]
   calc
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ e : HEdge (smallSquare r hr),
+        coordWeight r e.2*f (tileIndex a e.1,tileVertexIndex b e.2) :=
+      Fintype.sum_prod_type _
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ i : Fin r, ∑ j : Fin (r+1),
+        coordWeight r j*f (tileIndex a i,tileVertexIndex b j) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      exact Fintype.sum_prod_type _
     _ = ∑ a : Fin N, ∑ i : Fin r, ∑ b : Fin N, ∑ j : Fin (r+1),
         coordWeight r j*f (tileIndex a i,tileVertexIndex b j) := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [Finset.sum_comm]
+      exact Finset.sum_comm
     _ = ∑ a : Fin N, ∑ i : Fin r, ∑ j : Fin (N*r+1),
         coordWeight (N*r) j*f (tileIndex a i,j) := by
       apply Finset.sum_congr rfl
@@ -175,32 +211,46 @@ theorem sum_tileHorizontal (f : HEdge (largeSquare N r hN hr) → ℝ) :
       apply Finset.sum_congr rfl
       intro i _
       exact sum_tileVertexIndex hN hr (fun j => f (tileIndex a i,j))
-    _ = _ := sum_tileIndex (fun i => ∑ j : Fin (N*r+1),coordWeight (N*r) j*f (i,j))
+    _ = ∑ i : Fin (N*r), ∑ j : Fin (N*r+1),coordWeight (N*r) j*f (i,j) :=
+      sum_tileIndex (fun i => ∑ j : Fin (N*r+1),coordWeight (N*r) j*f (i,j))
+    _ = _ := (Fintype.sum_prod_type (fun e : HEdge (largeSquare N r hN hr) =>
+      coordWeight (N*r) e.2*f e)).symm
 
 theorem sum_tileVertical (f : VEdge (largeSquare N r hN hr) → ℝ) :
     (∑ q : Fin N × Fin N, ∑ e : VEdge (smallSquare r hr),
       coordWeight r e.1*f (tileVertexIndex q.1 e.1,tileIndex q.2 e.2)) =
       ∑ e : VEdge (largeSquare N r hN hr), coordWeight (N*r) e.1*f e := by
-  simp only [VEdge,smallSquare,largeSquare,partitionSquare,Fintype.sum_prod_type]
   calc
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ e : VEdge (smallSquare r hr),
+        coordWeight r e.1*f (tileVertexIndex a e.1,tileIndex b e.2) :=
+      Fintype.sum_prod_type _
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ i : Fin (r+1), ∑ j : Fin r,
+        coordWeight r i*f (tileVertexIndex a i,tileIndex b j) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      exact Fintype.sum_prod_type _
     _ = ∑ a : Fin N, ∑ i : Fin (r+1), ∑ b : Fin N, ∑ j : Fin r,
         coordWeight r i*f (tileVertexIndex a i,tileIndex b j) := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [Finset.sum_comm]
+      exact Finset.sum_comm
     _ = ∑ a : Fin N, ∑ i : Fin (r+1), coordWeight r i*
         ∑ j : Fin (N*r), f (tileVertexIndex a i,j) := by
       apply Finset.sum_congr rfl
       intro a _
       apply Finset.sum_congr rfl
       intro i _
-      rw [Finset.mul_sum]
-      exact sum_tileIndex (fun j => coordWeight r i*f (tileVertexIndex a i,j))
-    _ = _ := by
-      rw [sum_tileVertexIndex hN hr]
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [Finset.mul_sum]
+      simpa only [Finset.mul_sum] using
+        sum_tileIndex (fun j => coordWeight r i*f (tileVertexIndex a i,j))
+    _ = ∑ i : Fin (N*r+1), coordWeight (N*r) i*
+        ∑ j : Fin (N*r), f (i,j) :=
+      sum_tileVertexIndex hN hr (fun i => ∑ j : Fin (N*r), f (i,j))
+    _ = ∑ i : Fin (N*r+1), ∑ j : Fin (N*r), coordWeight (N*r) i*f (i,j) := by
+      simp only [Finset.mul_sum]
+    _ = _ := (Fintype.sum_prod_type
+      (fun e : VEdge (largeSquare N r hN hr) => coordWeight (N*r) e.1*f e)).symm
 
 /-- Exact weighted vertex sum, retaining corner multiplicities. -/
 theorem sum_tileVertex (f : Vertex (largeSquare N r hN hr) → ℝ) :
@@ -208,35 +258,66 @@ theorem sum_tileVertex (f : Vertex (largeSquare N r hN hr) → ℝ) :
       vertexWeight (smallSquare r hr) x*f (tileVertex N r hN hr q x)) =
       ∑ x : Vertex (largeSquare N r hN hr),
         vertexWeight (largeSquare N r hN hr) x*f x := by
-  simp only [Vertex,smallSquare,largeSquare,partitionSquare,Fintype.sum_prod_type,
-    vertexWeight,tileVertex]
   calc
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ x : Vertex (smallSquare r hr),
+        vertexWeight (smallSquare r hr) x*f (tileVertex N r hN hr (a,b) x) :=
+      Fintype.sum_prod_type (fun q : Fin N × Fin N =>
+        ∑ x : Vertex (smallSquare r hr),
+          vertexWeight (smallSquare r hr) x*f (tileVertex N r hN hr q x))
+    _ = ∑ a : Fin N, ∑ b : Fin N, ∑ i : Fin (r+1), ∑ j : Fin (r+1),
+        coordWeight r i*coordWeight r j*f (tileVertexIndex a i,tileVertexIndex b j) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      exact Fintype.sum_prod_type (fun x : Vertex (smallSquare r hr) =>
+        vertexWeight (smallSquare r hr) x*f (tileVertex N r hN hr (a,b) x))
     _ = ∑ a : Fin N, ∑ i : Fin (r+1), ∑ b : Fin N, ∑ j : Fin (r+1),
         coordWeight r i*coordWeight r j*f (tileVertexIndex a i,tileVertexIndex b j) := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [Finset.sum_comm]
+      exact Finset.sum_comm
     _ = ∑ a : Fin N, ∑ i : Fin (r+1), coordWeight r i*
         ∑ j : Fin (N*r+1), coordWeight (N*r) j*f (tileVertexIndex a i,j) := by
       apply Finset.sum_congr rfl
       intro a _
       apply Finset.sum_congr rfl
       intro i _
-      simp only [mul_assoc,← Finset.mul_sum]
-      rw [sum_tileVertexIndex hN hr]
-    _ = _ := by
-      rw [sum_tileVertexIndex hN hr]
-      apply Finset.sum_congr rfl
-      intro i _
+      simpa only [Finset.mul_sum,mul_assoc] using congrArg (fun t : ℝ => coordWeight r i*t)
+        (sum_tileVertexIndex hN hr (fun y => f (tileVertexIndex a i,y)))
+    _ = ∑ i : Fin (N*r+1), coordWeight (N*r) i*
+        ∑ j : Fin (N*r+1), coordWeight (N*r) j*f (i,j) :=
+      sum_tileVertexIndex hN hr
+        (fun x => ∑ j : Fin (N*r+1), coordWeight (N*r) j*f (x,j))
+    _ = ∑ i : Fin (N*r+1), ∑ j : Fin (N*r+1),
+        coordWeight (N*r) i*coordWeight (N*r) j*f (i,j) := by
       simp only [Finset.mul_sum,mul_assoc]
+    _ = ∑ x : Vertex (largeSquare N r hN hr),
+        coordWeight (N*r) x.1*coordWeight (N*r) x.2*f x :=
+      (Fintype.sum_prod_type (fun x : Vertex (largeSquare N r hN hr) =>
+        coordWeight (N*r) x.1*coordWeight (N*r) x.2*f x)).symm
+    _ = _ := rfl
 
 theorem sum_tileEdge (f : Edge (largeSquare N r hN hr) → ℝ) :
     (∑ q : Fin N × Fin N, ∑ e : Edge (smallSquare r hr),
       edgeWeight (smallSquare r hr) e*f (tileEdge N r hN hr q e)) =
       ∑ e : Edge (largeSquare N r hN hr), edgeWeight (largeSquare N r hN hr) e*f e := by
-  simp only [Edge,Fintype.sum_sum_type,edgeWeight,tileEdge,Finset.sum_add_distrib]
-  rw [sum_tileHorizontal N r hN hr (fun e => f (Sum.inl e)),
-    sum_tileVertical N r hN hr (fun e => f (Sum.inr e))]
+  calc
+    _ = ∑ q : Fin N × Fin N,
+        ((∑ e : HEdge (smallSquare r hr), coordWeight r e.2*
+            f (Sum.inl (tileIndex q.1 e.1,tileVertexIndex q.2 e.2))) +
+          (∑ e : VEdge (smallSquare r hr), coordWeight r e.1*
+            f (Sum.inr (tileVertexIndex q.1 e.1,tileIndex q.2 e.2)))) := by
+      apply Finset.sum_congr rfl
+      intro q _
+      exact Fintype.sum_sum_type _
+    _ = (∑ e : HEdge (largeSquare N r hN hr), coordWeight (N*r) e.2*f (Sum.inl e)) +
+        (∑ e : VEdge (largeSquare N r hN hr), coordWeight (N*r) e.1*f (Sum.inr e)) := by
+      rw [Finset.sum_add_distrib,
+        sum_tileHorizontal N r hN hr (fun e => f (Sum.inl e)),
+        sum_tileVertical N r hN hr (fun e => f (Sum.inr e))]
+    _ = _ := (Fintype.sum_sum_type (fun e : Edge (largeSquare N r hN hr) =>
+      edgeWeight (largeSquare N r hN hr) e*f e)).symm
 
 def tileMass : ℝ := area (smallSquare r hr)/area (largeSquare N r hN hr)
 
@@ -290,20 +371,37 @@ theorem sum_tileStreamForm (g : Face (largeSquare N r hN hr) → ℝ)
   have hm : tileMass N r hN hr*(-(2/area (smallSquare r hr))) =
       -(2/area (largeSquare N r hN hr)) := by
     unfold tileMass
-    field_simp [area_ne_zero (smallSquare r hr),area_ne_zero (largeSquare N r hN hr)] <;> ring
+    field_simp [area_ne_zero (smallSquare r hr),area_ne_zero (largeSquare N r hN hr)]
   simp only [← mul_assoc,hm,← Finset.mul_sum]
   have hA (q : Fin N × Fin N) (A : EdgeField (largeSquare N r hN hr))
       (z : Face (smallSquare r hr)) :
       faceA (smallSquare r hr) (restrictTileEdge N r hN hr q A) z =
         faceA (largeSquare N r hN hr) A (tileFace N r hN hr q z) := by
-    simp [faceA,restrictTileEdge,tileEdge,tileFace]
+    have hc := tileVertexIndex_castSucc q.2 z.2
+    have hs := tileVertexIndex_succ q.2 z.2
+    simp only [faceA,restrictTileEdge,tileEdge,tileFace]
+    have h1 := congrArg (fun e : HEdge (largeSquare N r hN hr) => A (Sum.inl e))
+      (congrArg (fun x : Fin (N*r+1) => (tileIndex q.1 z.1,x)) hc)
+    have h2 := congrArg (fun e : HEdge (largeSquare N r hN hr) => A (Sum.inl e))
+      (congrArg (fun x : Fin (N*r+1) => (tileIndex q.1 z.1,x)) hs)
+    exact congrArg₂ (fun x y : ℝ => (x+y)/2) h1 h2
   have hB (q : Fin N × Fin N) (A : EdgeField (largeSquare N r hN hr))
       (z : Face (smallSquare r hr)) :
       faceB (smallSquare r hr) (restrictTileEdge N r hN hr q A) z =
         faceB (largeSquare N r hN hr) A (tileFace N r hN hr q z) := by
-    simp [faceB,restrictTileEdge,tileEdge,tileFace]
+    have hc := tileVertexIndex_castSucc q.1 z.1
+    have hs := tileVertexIndex_succ q.1 z.1
+    simp only [faceB,restrictTileEdge,tileEdge,tileFace]
+    have h1 := congrArg (fun e : VEdge (largeSquare N r hN hr) => A (Sum.inr e))
+      (congrArg (fun x : Fin (N*r+1) => (x,tileIndex q.2 z.2)) hc)
+    have h2 := congrArg (fun e : VEdge (largeSquare N r hN hr) => A (Sum.inr e))
+      (congrArg (fun x : Fin (N*r+1) => (x,tileIndex q.2 z.2)) hs)
+    exact congrArg₂ (fun x y : ℝ => (x+y)/2) h1 h2
   simp only [hA,hB,restrictTileFace]
-  rw [sum_tileFace]
+  exact congrArg (fun t : ℝ => -(2/area (largeSquare N r hN hr))*t)
+    (sum_tileFace N r hN hr (fun x => g x*
+      (faceA (largeSquare N r hN hr) F x*faceB (largeSquare N r hN hr) G x-
+        faceB (largeSquare N r hN hr) F x*faceA (largeSquare N r hN hr) G x)))
 
 end
 end SquareIce.CellGrid.Rect

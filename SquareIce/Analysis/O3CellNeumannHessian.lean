@@ -34,7 +34,7 @@ private theorem sum_lineIncidence {N : ℕ} (f : Fin (N+1) → ℝ) (k : Fin N) 
     · intro i _ hi
       simp [hi]
     · simp
-  rw [hs,hs]
+  rw [hs k.succ, hs k.castSucc]
 
 /-- One-dimensional summation by parts, with the actual endpoint weights. -/
 theorem lineNeumann_pairing {N : ℕ} (f g : Fin (N+1) → ℝ) :
@@ -45,7 +45,7 @@ theorem lineNeumann_pairing {N : ℕ} (f g : Fin (N+1) → ℝ) :
       ∑ k : Fin N, f i*(lineIncidence i k*lineDifference g k) := by
     unfold lineNeumann
     rw [← Finset.mul_sum]
-    field_simp [(coordWeight_pos i).ne'] <;> ring
+    field_simp [(coordWeight_pos i).ne']
   simp_rw [hterm]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -64,6 +64,7 @@ theorem lineNeumann_sub {N : ℕ} (f g : Fin (N+1) → ℝ) (i : Fin (N+1)) :
   have he (k : Fin N) : lineDifference (fun j => f j-g j) k =
       lineDifference f k-lineDifference g k := by unfold lineDifference; ring
   simp_rw [he,mul_sub,Finset.sum_sub_distrib]
+  ring
 
 def horizontalNeumann (U : Rect) (φ : Vertex U → ℝ) (x : Vertex U) : ℝ :=
   lineNeumann (fun i => φ (i,x.2)) x.1
@@ -94,10 +95,13 @@ theorem cellNeumann_eq_directional (U : Rect) (φ : Vertex U → ℝ) :
     apply Finset.sum_congr rfl
     intro k _
     rw [Finset.sum_eq_single j]
-    · simp only [gradient_h,cellVertexIndicator,Prod.mk.injEq,and_true,
-        lineIncidence,lineDifference,eq_comm] <;> ring
+    · rw [gradient_h]
+      simp only [gradient_h,cellVertexIndicator,Prod.mk.injEq,and_true,
+        lineIncidence,lineDifference,eq_comm]
+      ring
     · intro b _ hb
-      simp [gradient_h,cellVertexIndicator,Prod.mk.injEq,hb]
+      rw [gradient_h]
+      simp [cellVertexIndicator,Prod.mk.injEq,hb]
     · simp
   have hV :
       (∑ e : VEdge U, coordWeight U.m e.1*
@@ -108,16 +112,20 @@ theorem cellNeumann_eq_directional (U : Rect) (φ : Vertex U → ℝ) :
     · rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro k _
+      rw [gradient_v]
       simp only [gradient_v,cellVertexIndicator,Prod.mk.injEq,true_and,
-        lineIncidence,lineDifference,eq_comm] <;> ring _ ha
+        lineIncidence,lineDifference,eq_comm]
+      ring
+    · intro b _ hb
       apply Finset.sum_eq_zero
       intro k _
-      simp [gradient_v,cellVertexIndicator,Prod.mk.injEq,ha]
+      rw [gradient_v]
+      simp [cellVertexIndicator,Prod.mk.injEq,hb]
     · simp
   simp only [Fintype.sum_sum_type,edgeWeight]
   rw [hH,hV]
   unfold vertexWeight horizontalNeumann verticalNeumann lineNeumann
-  field_simp [(coordWeight_pos i).ne',(coordWeight_pos j).ne'] <;> ring
+  field_simp [(coordWeight_pos i).ne',(coordWeight_pos j).ne']
 
 /-- The mixed derivative commutes with the other directional Neumann
 operator. -/
@@ -209,11 +217,8 @@ theorem lineNeumann_interior {N : ℕ} (f : Fin (N+1) → ℝ)
     rfl
   have hw : coordWeight N k.succ=1 := by
     unfold coordWeight
-    have h0 : k.succ.val ≠ 0 := by simp
-    have hN : k.succ.val ≠ N := by
-      simp only [Fin.val_succ]
-      omega
-    simp [h0,hN]
+    simp only [Fin.val_succ]
+    rw [if_neg (by omega)]
   unfold lineNeumann
   rw [hw,inv_one,one_mul]
   have he (a : Fin N) :

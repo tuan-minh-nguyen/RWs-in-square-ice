@@ -62,7 +62,7 @@ theorem harmonic_free_energy (U : Rect) (g : Face U → ℝ)
   unfold streamEnergy
   change ν*‖w‖^2+ν⁻¹*‖-adjointFlux ν K w-K w‖^2 = _
   rw [he,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
-  field_simp [hν.ne'] <;> ring
+  field_simp [hν.ne'] ; ring
 
 /-- The exact celmean bound on the actual weighted rectangle, with no
 assumption that the adjoint-harmonic potential has zero boundary values.
@@ -120,7 +120,7 @@ theorem adjointHarmonic_mean_bound (U : Rect) (g : Face U → ℝ)
     dsimp only [Q,d]
     simp only [withLp_fst_pair,withLp_snd_pair,norm_smul,Real.norm_eq_abs,
       mul_pow,sq_abs]
-    field_simp [hs.ne'] <;> ring
+    field_simp [hs.ne'] ; ring
   have hQ : inner ℝ Q (A Q) ≤ C₀*d := by
     have h := hA Q
     rw [hQnorm] at h
@@ -161,7 +161,7 @@ theorem adjointHarmonic_localized_energy (U : Rect) (g : Face U → ℝ)
   let A := gradient U z
   let V := cellAverageMul U z (gradient U χ)
   let K := streamOperator U g
-  let test : dirichlet U := ⟨fun x => χ x*z x,fun x hx => by rw [hχ0 x hx,zero_mul]⟩
+  let test : dirichlet U := ⟨fun x => χ x*z x,fun x hx => by simp only [hχ0 x hx,zero_mul]⟩
   have ht := ((mem_adjointHarmonic_dirichlet_iff U ν K A).mp hw).2 test
   change inner ℝ (gradient U (fun x => χ x*z x)) (adjointFlux ν K A)=0 at ht
   rw [gradient_product_eq_cellAverageMul,inner_add_left] at ht

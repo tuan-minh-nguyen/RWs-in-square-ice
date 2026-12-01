@@ -28,6 +28,15 @@ open SquareIce.Analysis.CumulativeNonperiodicSpectral
 
 noncomputable section
 
+private lemma componentCountData_toNatExponentialTail_momentBound_eq
+    {Ω V X : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (Q : ComponentCountData Ω V X μ) [IsProbabilityMeasure μ]
+    (x₀ x : X) (t₀ t : ℝ) (ht₀ : 1 ≤ t₀) (ht : 1 ≤ t)
+    (hmeas₀ : Measurable (fun ω => Q.N ω x₀ t₀))
+    (hmeas : Measurable (fun ω => Q.N ω x t)) (p : ℕ) :
+    (Q.toNatExponentialTail x t ht hmeas).momentBound p =
+      (Q.toNatExponentialTail x₀ t₀ ht₀ hmeas₀).momentBound p := rfl
+
 /-- One pair of constants bounds the moments at every root, dyadic level
 and natural moment order. The exponent is not hidden in an existential
 constant depending on p. -/
@@ -93,8 +102,12 @@ theorem exists_sourceDyadicEnergy_factorial_bound
         (∫ ω, (sourceSameScaleCount (normalizedHeight ω) x (2 ^ (j + 1)) : ℝ) ^ p
           ∂D.π) ≤ ((p.factorial : ℝ) / (T₀.c / 2) ^ p) * a := by
       have hh := T.integral_moment_le p
-      change (∫ ω, (sourceSameScaleCount (normalizedHeight ω) x
-        (2 ^ (j + 1)) : ℝ) ^ p ∂D.π) ≤ T₀.momentBound p at hh
+      have heq : T.momentBound p = T₀.momentBound p :=
+        componentCountData_toNatExponentialTail_momentBound_eq
+          Q 0 x 1 (2 ^ (j + 1)) (by norm_num) ht
+          (measurable_sourceSameScaleCount 0 1)
+          (measurable_sourceSameScaleCount x _) p
+      rw [heq] at hh
       exact hh
     calc
       _ ≤ ∫ ω, (4 : ℝ) ^ p *
@@ -109,7 +122,7 @@ theorem exists_sourceDyadicEnergy_factorial_bound
       _ ≤ (4 : ℝ) ^ p * (((p.factorial : ℝ) / (T₀.c / 2) ^ p) * a) :=
         mul_le_mul_of_nonneg_left hcount (by positivity)
       _ = a * (4 / (T₀.c / 2)) ^ p * (p.factorial : ℝ) := by
-        rw [div_pow]
+        rw [div_pow (4 : ℝ) (T₀.c / 2) p]
         ring
       _ ≤ a * b ^ p * (p.factorial : ℝ) := by
         exact mul_le_mul_of_nonneg_right
@@ -141,9 +154,9 @@ theorem exists_normalizedBandBetween_factorial_bound
   have hB0 : 0 ≤ B := by linarith
   have hC : 0 ≤ A * B ^ p * (p.factorial : ℝ) := by positivity
   have h := (integral_normalizedBandBetween_le_of_source_bound
-    D E hcross S (actualOddFiniteField D E hradius) hR hp x
+    D E hcross S (actualOddFiniteField D E hradius) (R := R) (L := L) hR hp x
     (A * B ^ p * (p.factorial : ℝ)) hC (hsource p)).2
-  rw [BandMoments.abs_pow_two_mul]
+  simp only [BandMoments.abs_pow_two_mul]
   have hf := ComponentSigns.factorial_two_mul_cast p (by omega)
   have hfactor : (p.factorial : ℝ) * (ComponentSigns.oddDF p : ℝ) ≤
       ((2 * p).factorial : ℝ) := by
@@ -200,7 +213,7 @@ theorem exists_cumulativeOriginalNormalizedValue_factorial_bound
     integrable_originalNormalizedValue_pow D hfinite 0 (2*p) x
   have hYb : (∫ ω, Y ω ^ (2*p) ∂D.π) ≤ A * T ^ p * F := by
     have h := hband p hp 1 ((2 : ℝ)^N) (by norm_num) x
-    rw [BandMoments.abs_pow_two_mul, bandJ_one_pow] at h
+    simp only [BandMoments.abs_pow_two_mul, bandJ_one_pow] at h
     have hb : B * (N+2 : ℝ) ≤ T := by
       dsimp only [T]
       nlinarith [mul_nonneg (show 0 ≤ B by linarith)
@@ -262,8 +275,17 @@ theorem exists_cumulativeOriginalNormalizedValue_factorial_bound
       rw [integral_const_mul, integral_add hY hZ]
     _ ≤ (4:ℝ)^p * (A * T ^ p * F + T ^ p * F) :=
       mul_le_mul_of_nonneg_left (add_le_add hYb (hZb.trans h1)) (by positivity)
+    _ = (A + 1) * ((2 : ℝ) ^ p * (4 : ℝ) ^ p) * B ^ p *
+        (N + 1 : ℝ) ^ p * F := by
+      dsimp only [T]
+      simp only [mul_pow]
+      ring
     _ = _ := by
-      dsimp only [T,F]
+      have hpow : (2 : ℝ) ^ p * 4 ^ p = 8 ^ p := by
+        rw [← mul_pow]
+        norm_num
+      rw [hpow]
+      dsimp only [F]
       simp only [mul_pow]
       ring
 

@@ -30,13 +30,13 @@ theorem power_seven_fourths_increment {x y : ℝ} (hx : 0<x) (hxy : x≤y) :
 /-- The exact error budget in the completed iterations in qrate. -/
 theorem sum_cycle_errors_le {s : ℕ→ℝ} {c : ℝ}
     (hc : 0<c) (hs : ∀ j,0<s j)
-    (hstep : ∀ j,c*s j^(3/4:ℝ)≤s (j+1)-s j) (n : ℕ) :
+    (hstep : ∀ j,c*s j^(3/4:ℝ)≤ s (j+1)-s j) (n : ℕ) :
     c*(∑ j ∈ Finset.range n,s j^(3/2:ℝ))≤
       s n^(7/4:ℝ)-s 0^(7/4:ℝ) := by
   have hpoint (j : ℕ) :
-      c*s j^(3/2:ℝ)≤s (j+1)^(7/4:ℝ)-s j^(7/4:ℝ) := by
-    have hp : 0≤s j^(3/4:ℝ) := Real.rpow_nonneg (hs j).le _
-    have hmono : s j≤s (j+1) := by
+      c*s j^(3/2:ℝ)≤ s (j+1)^(7/4:ℝ)-s j^(7/4:ℝ) := by
+    have hp : 0≤ s j^(3/4:ℝ) := Real.rpow_nonneg (hs j).le _
+    have hmono : s j≤ s (j+1) := by
       have hnon := (mul_nonneg hc.le hp).trans (hstep j)
       linarith only [hnon]
     calc
@@ -57,7 +57,7 @@ qident estimate at every completed iteration. The sequence V records
 the transverse energy at the actual selected cutoff in each cycle. -/
 theorem cycle_identification_error_le {s V : ℕ→ℝ} {c C : ℝ}
     (hc : 0<c) (hC : 0≤C) (hs : ∀ j,0<s j)
-    (hstep : ∀ j,c*s j^(3/4:ℝ)≤s (j+1)-s j)
+    (hstep : ∀ j,c*s j^(3/4:ℝ)≤ s (j+1)-s j)
     (herr : ∀ j, |s (j+1)^2-s j^2-V (j+1)+V j|≤C*s j^(3/2:ℝ))
     (n : ℕ) :
     |s n^2-V n|≤|s 0^2-V 0|+(C/c)*(s n^(7/4:ℝ)-s 0^(7/4:ℝ)) := by
@@ -85,10 +85,10 @@ theorem cycle_identification_error_le {s V : ℕ→ℝ} {c C : ℝ}
       rw [htel]
       exact abs_add_le _ _
     _ ≤ |d 0|+∑ j ∈ Finset.range n,|d (j+1)-d j| :=
-      add_le_add_left (Finset.abs_sum_le_sum_abs _ _) _
+      add_le_add_right (Finset.abs_sum_le_sum_abs _ _) _
     _ ≤ |d 0|+∑ j ∈ Finset.range n,C*s j^(3/2:ℝ) :=
-      add_le_add_left (Finset.sum_le_sum fun j _ => he j) _
-    _ ≤ _ := by rw [← Finset.mul_sum]; exact add_le_add_left hbud _
+      add_le_add_right (Finset.sum_le_sum fun j _ => he j) _
+    _ ≤ _ := by rw [← Finset.mul_sum]; exact add_le_add_right hbud _
 
 end
 end SquareIce.Analysis.CutoffComparison

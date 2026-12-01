@@ -90,9 +90,12 @@ theorem chain_sq_le_mean_add_variation {N : ℕ} (hN : 0 < N)
       (∑ j : Fin (N + 1), coordWeight N j * f j ^ 2)) =
       ∑ j : Fin (N + 1), coordWeight N j * f j ^ 2 := by
     rw [← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul]
-  apply (mul_le_mul_left hn).mp
-  rw [mul_add, hm]
-  exact hs
+  have hscaled : (N : ℝ) * f i ^ 2 ≤ (N : ℝ) *
+      ((N : ℝ)⁻¹ * (∑ j : Fin (N + 1), coordWeight N j * f j ^ 2) +
+        2 * chainAbsSquareIncrement f) := by
+    rw [mul_add, hm]
+    exact hs
+  exact le_of_mul_le_mul_left hscaled hn
 
 /-- The inhomogeneous discrete fourth-moment bound on a square, with arbitrary
 vertex values and the manuscript's endpoint half-weights. -/
@@ -130,32 +133,124 @@ theorem vertexFourth_le_inhomogeneous_square (U : Rect) (hU : U.m = U.n)
     intro j _
     have hp := mul_le_mul_of_nonneg_left (hpoint i j)
       (mul_nonneg (coordWeight_pos i).le (coordWeight_pos j).le)
-    simpa only [vertexWeight, mul_assoc, mul_left_comm, mul_comm] using hp
+    simp only [vertexWeight]
+    calc
+      (coordWeight U.m i * coordWeight U.n j) * f (i, j) ^ 4 ≤
+          (coordWeight U.m i * coordWeight U.n j) * (R j * C i) := hp
+      _ = (coordWeight U.m i * C i) * (coordWeight U.n j * R j) := by ring
   have hR : (∑ j, coordWeight U.n j * R j) =
       (U.m : ℝ)⁻¹ * vertexSq U f + 2 * X := by
-    dsimp [R, X, weightedChainAbsSquareIncrement, vertexSq]
-    rw [Fintype.sum_prod_type]
-    have hswap : (∑ i : Fin (U.m + 1), ∑ j : Fin (U.n + 1),
-        vertexWeight U (i,j) * f (i,j) ^ 2) =
-        ∑ j : Fin (U.n + 1), ∑ i : Fin (U.m + 1),
-          vertexWeight U (i,j) * f (i,j) ^ 2 := Finset.sum_comm
-    rw [hswap]
-    simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, vertexWeight]
-    congr 1 <;> (apply Finset.sum_congr rfl; intro j _)
-    · apply Finset.sum_congr rfl
-      intro i _
-      ring
-    · ring
-  have hC : (∑ i, coordWeight U.m i * C i) =
-      (U.n : ℝ)⁻¹ * vertexSq U f + 2 * Y := by
-    dsimp [C, Y, weightedChainAbsSquareIncrement, vertexSq]
-    rw [Fintype.sum_prod_type]
-    simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, vertexWeight]
-    congr 1 <;> (apply Finset.sum_congr rfl; intro i _)
-    · apply Finset.sum_congr rfl
+    have hmean :
+        (∑ j, coordWeight U.n j * ((U.m : ℝ)⁻¹ *
+          ∑ i : Fin (U.m + 1), coordWeight U.m i * f (i, j) ^ 2)) =
+        (U.m : ℝ)⁻¹ * vertexSq U f := by
+      unfold vertexSq
+      rw [Fintype.sum_prod_type]
+      have hswap : (∑ i : Fin (U.m + 1), ∑ j : Fin (U.n + 1),
+          vertexWeight U (i, j) * f (i, j) * f (i, j)) =
+          ∑ j : Fin (U.n + 1), ∑ i : Fin (U.m + 1),
+            vertexWeight U (i, j) * f (i, j) * f (i, j) := Finset.sum_comm
+      rw [hswap]
+      calc
+        _ = ∑ j, (U.m : ℝ)⁻¹ * (∑ i : Fin (U.m + 1),
+            coordWeight U.n j * (coordWeight U.m i * f (i, j) ^ 2)) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          calc
+            coordWeight U.n j * ((U.m : ℝ)⁻¹ *
+                ∑ i : Fin (U.m + 1), coordWeight U.m i * f (i, j) ^ 2) =
+                (U.m : ℝ)⁻¹ * (coordWeight U.n j *
+                  ∑ i : Fin (U.m + 1), coordWeight U.m i * f (i, j) ^ 2) := by ring
+            _ = (U.m : ℝ)⁻¹ * (∑ i : Fin (U.m + 1),
+                coordWeight U.n j * (coordWeight U.m i * f (i, j) ^ 2)) := by
+              congr 1
+              rw [Finset.mul_sum]
+        _ = (U.m : ℝ)⁻¹ * (∑ j, ∑ i : Fin (U.m + 1),
+            coordWeight U.n j * (coordWeight U.m i * f (i, j) ^ 2)) := by
+          rw [Finset.mul_sum]
+        _ = (U.m : ℝ)⁻¹ * (∑ j : Fin (U.n + 1), ∑ i : Fin (U.m + 1),
+            vertexWeight U (i, j) * f (i, j) * f (i, j)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro j _
+          apply Finset.sum_congr rfl
+          intro i _
+          simp only [vertexWeight]
+          ring
+    have hvariation :
+        (∑ j, coordWeight U.n j *
+          (2 * chainAbsSquareIncrement (fun i => f (i, j)))) = 2 * X := by
+      dsimp only [X, weightedChainAbsSquareIncrement]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
       intro j _
       ring
-    · ring
+    calc
+      (∑ j, coordWeight U.n j * R j) =
+          (∑ j, coordWeight U.n j * ((U.m : ℝ)⁻¹ *
+            ∑ i : Fin (U.m + 1), coordWeight U.m i * f (i, j) ^ 2)) +
+          ∑ j, coordWeight U.n j *
+            (2 * chainAbsSquareIncrement (fun i => f (i, j))) := by
+        dsimp only [R]
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+      _ = (U.m : ℝ)⁻¹ * vertexSq U f + 2 * X := by rw [hmean, hvariation]
+  have hC : (∑ i, coordWeight U.m i * C i) =
+      (U.n : ℝ)⁻¹ * vertexSq U f + 2 * Y := by
+    have hmean :
+        (∑ i, coordWeight U.m i * ((U.n : ℝ)⁻¹ *
+          ∑ j : Fin (U.n + 1), coordWeight U.n j * f (i, j) ^ 2)) =
+        (U.n : ℝ)⁻¹ * vertexSq U f := by
+      unfold vertexSq
+      rw [Fintype.sum_prod_type]
+      calc
+        _ = ∑ i, (U.n : ℝ)⁻¹ * (∑ j : Fin (U.n + 1),
+            coordWeight U.m i * (coordWeight U.n j * f (i, j) ^ 2)) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          calc
+            coordWeight U.m i * ((U.n : ℝ)⁻¹ *
+                ∑ j : Fin (U.n + 1), coordWeight U.n j * f (i, j) ^ 2) =
+                (U.n : ℝ)⁻¹ * (coordWeight U.m i *
+                  ∑ j : Fin (U.n + 1), coordWeight U.n j * f (i, j) ^ 2) := by ring
+            _ = (U.n : ℝ)⁻¹ * (∑ j : Fin (U.n + 1),
+                coordWeight U.m i * (coordWeight U.n j * f (i, j) ^ 2)) := by
+              congr 1
+              rw [Finset.mul_sum]
+        _ = (U.n : ℝ)⁻¹ * (∑ i, ∑ j : Fin (U.n + 1),
+            coordWeight U.m i * (coordWeight U.n j * f (i, j) ^ 2)) := by
+          rw [Finset.mul_sum]
+        _ = (U.n : ℝ)⁻¹ * (∑ i : Fin (U.m + 1), ∑ j : Fin (U.n + 1),
+            vertexWeight U (i, j) * f (i, j) * f (i, j)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i _
+          apply Finset.sum_congr rfl
+          intro j _
+          simp only [vertexWeight]
+          ring
+    have hvariation :
+        (∑ i, coordWeight U.m i *
+          (2 * chainAbsSquareIncrement (fun j => f (i, j)))) = 2 * Y := by
+      dsimp only [Y, weightedChainAbsSquareIncrement]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    calc
+      (∑ i, coordWeight U.m i * C i) =
+          (∑ i, coordWeight U.m i * ((U.n : ℝ)⁻¹ *
+            ∑ j : Fin (U.n + 1), coordWeight U.n j * f (i, j) ^ 2)) +
+          ∑ i, coordWeight U.m i *
+            (2 * chainAbsSquareIncrement (fun j => f (i, j))) := by
+        dsimp only [C]
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = (U.n : ℝ)⁻¹ * vertexSq U f + 2 * Y := by rw [hmean, hvariation]
   have hX2 : X ^ 2 ≤ 8 * vertexSq U f * horizontalEnergy U (gradient U f) := by
     have h := weightedChainAbsSquareIncrement_sq_le U.hm
       (fun j : Fin (U.n + 1) => coordWeight U.n j)

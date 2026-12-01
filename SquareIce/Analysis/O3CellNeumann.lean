@@ -107,6 +107,7 @@ def cellMeanMap (U : Rect) : (Vertex U → ℝ) →ₗ[ℝ] ℝ where
       intro x _
       ring
     rw [he]
+    simp only [RingHom.id_apply]
     ring
 
 /-- The exact weighted gradient adjoint as a linear map. -/
@@ -128,6 +129,7 @@ def cellGradientAdjointMap (U : Rect) : EdgeField U →ₗ[ℝ] (Vertex U → �
       intro e _
       ring
     rw [he]
+    simp only [RingHom.id_apply]
     ring
 
 /-- Positive weighted Neumann Laplacian. -/
@@ -198,7 +200,7 @@ theorem cellNeumann_gradient_sq_le (U : Rect) (hU : U.m = U.n)
   have h := hc.trans (mul_le_mul_of_nonneg_right hp hf)
   by_cases hz : ‖gradient U φ‖ = 0
   · rw [hz]
-    positivity
+    simpa using (mul_nonneg (sq_nonneg (U.m : ℝ)) (weighted_vertex_self_nonneg U f))
   have hpos : 0 < ‖gradient U φ‖^2 := sq_pos_of_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hz))
   apply le_of_mul_le_mul_left _ hpos
   nlinarith only [h]

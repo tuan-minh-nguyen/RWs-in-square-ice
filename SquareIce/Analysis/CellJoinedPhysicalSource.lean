@@ -125,7 +125,7 @@ theorem exists_centered_joinedPhysicalSource (U : Rect) (g : Face U → ℝ)
           (gradient U (ψ - (localPotential U 1 one_pos g P).1)) -
         streamForm U g (gradient U vm)
           (gradient U (ψ - (localPotential U 1 one_pos g P).1)))) = _
-  simp only [inner_eq_edgeInner]
+  simp only [← inner_eq_edgeInner, inner_sub_right] at h ⊢
   have he := congrArg (fun a : ℝ => 2 * area U * a) h
   nlinarith only [he]
 
@@ -153,7 +153,7 @@ number of faces. The sum of its two plaquette averages is its exact
 edge weight, including boundary half-weights. -/
 theorem streamOperator_constantField_abs_le (U : Rect)
     (g : Face U → ℝ) (p : Fin 2 → ℝ) {H M : ℝ}
-    (hH : 0 ≤ H) (hM : 0 ≤ M)
+    (hH : 0 ≤ H) (_hM : 0 ≤ M)
     (hg : ∀ z, |g z| ≤ H) (hp : ∀ j, |p j| ≤ M)
     (e : Edge U) :
     |streamOperator U g (constantField U p) e| ≤ 2 * H * M := by
@@ -241,7 +241,11 @@ theorem streamOperator_constantField_abs_le (U : Rect)
             (mul_le_mul_of_nonneg_left (hp 0) (hb z))
         _ = _ := by ring
     rw [abs_mul]
-    exact mul_le_mul (hg z) hd (abs_nonneg _) hH
+    calc
+      |g z| * |faceA U F z * p 1 - faceB U F z * p 0| ≤
+          H * (M * (faceA U F z + faceB U F z)) :=
+        mul_le_mul (hg z) hd (abs_nonneg _) hH
+      _ = H * M * (faceA U F z + faceB U F z) := by ring
   have hsumabs :
       |∑ z : Face U, g z * (faceA U F z * p 1 - faceB U F z * p 0)| ≤
         H * M * edgeWeight U e := by
@@ -261,8 +265,8 @@ theorem streamOperator_constantField_abs_le (U : Rect)
     simp only [hconstA, hconstB]
   have hbound := congrArg abs hval
   simp only [abs_mul, abs_of_nonneg (edgeWeight_pos U e).le, show |(-2 : ℝ)| = 2 by norm_num] at hbound
-  apply (mul_le_mul_left (edgeWeight_pos U e)).mp
-  change edgeWeight U e * |K e| ≤ _
+  apply le_of_mul_le_mul_left _ (edgeWeight_pos U e)
+  change edgeWeight U e * |K e| ≤ edgeWeight U e * (2 * H * M)
   rw [hbound]
   have hm := mul_le_mul_of_nonneg_left hsumabs (by norm_num : (0 : ℝ) ≤ 2)
   nlinarith only [hm]
@@ -399,7 +403,7 @@ theorem joinedMoser_abs_sq_le_of_stream_source
           (2 * (∑ z, joinedWeight U z * F z ^ 2) + 4 * area U * b ^ 2) := by
         simpa only [mul_assoc] using hp
       _ = _ := by
-        field_simp [area_ne_zero U] <;> ring
+        field_simp [area_ne_zero U]; ring
   by_cases hx : 0 ≤ f x
   · have hle : f x ≤ shift b (f x) := by
       unfold shift
@@ -468,12 +472,10 @@ theorem joinedPhysicalPotential_normalized_sq (U : Rect)
     rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro x _
-    change vertexWeight U x * (ψ x - u x) ^ 2 +
-      vertexWeight U x * (ψ x + u x) ^ 2 =
-        2 * (vertexWeight U x * ψ x ^ 2 + vertexWeight U x * u x ^ 2)
+    simp only [Pi.sub_apply, Pi.add_apply]
     ring
   rw [h, hsum]
-  field_simp [area_ne_zero U] <;> ring
+  field_simp [area_ne_zero U]; ring
 
 /-- Remove the positive shift without changing the potential or introducing
 a separate choice of potential for each shift. The proof uses a positive
@@ -497,7 +499,7 @@ private lemma o3_remove_positive_shift (A E t : ℝ) (ht : 0 ≤ t)
   rw [hs] at hh
   have he : 2 * C * d = A - C * (E + t ^ 2) := by
     dsimp [d]
-    field_simp [hC.ne'] <;> ring
+    field_simp [hC.ne']
   nlinarith only [hh, he, hn]
 
 /-- Squared maximum estimate for the two original cell potentials under the
@@ -589,8 +591,9 @@ theorem exists_centered_cellMaximum_of_adjacent_faces
       0 ≤ (area U)⁻¹ * FiniteCell.Response.Grid.vertexSq U v := by
     apply mul_nonneg (inv_nonneg.mpr (area_pos U).le)
     unfold FiniteCell.Response.Grid.vertexSq
-    exact Finset.sum_nonneg fun z _ =>
-      mul_nonneg (vertexWeight_pos U z).le (sq_nonneg _)
+    exact Finset.sum_nonneg fun z _ => by
+      simpa only [mul_assoc, pow_two] using
+        (mul_nonneg (vertexWeight_pos U z).le (sq_nonneg (v z)))
   have ha2 : a ^ 2 = (area U)⁻¹ * FiniteCell.Response.Grid.vertexSq U u :=
     Real.sq_sqrt (hmoment u)
   have hc2 : c ^ 2 = (area U)⁻¹ * FiniteCell.Response.Grid.vertexSq U ψ :=
@@ -642,16 +645,20 @@ theorem cellFaceData_adjacent_bound (U : Rect) (θ : GridOffset U)
     have hh : (w.2.val : ℤ) = (z.2.val : ℤ) + 1 := by exact_mod_cast h₂.symm
     apply Prod.ext
     · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 0
-      rw [h₁] <;> ring
+      rw [h₁]
+      ring
     · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 1
-      rw [hh] <;> ring
+      rw [hh]
+      ring
   · refine Or.inl ?_
     have hh : (w.1.val : ℤ) = (z.1.val : ℤ) + 1 := by exact_mod_cast h₁.symm
     apply Prod.ext
     · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 1
-      rw [hh] <;> ring
+      rw [hh]
+      ring
     · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 0
-      rw [h₂] <;> ring
+      rw [h₂]
+      ring
 
 /-- The same restriction applies to the finite-range field in the stationary
 cell construction, at its actual environment and grid offset. -/

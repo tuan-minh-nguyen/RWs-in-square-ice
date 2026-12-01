@@ -20,6 +20,7 @@ open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
 open SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments
 open SquareIce.ComponentBandBridge.CompatibleO1
 open SquareIce.ComponentBandBridge.CumulativeFairResidual
+open SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing
 open SquareIce.ComponentBandBridge.O3QuantitativeBandMoments
 open SquareIce.TorusLimit
 open SquareIce.InfiniteVolume.StationaryCellTrial
@@ -218,11 +219,17 @@ theorem integral_augmentedLocalEdgeValue_sq_sum_le
   calc
     _ ≤ _ := add_le_add h₀ h₁
     _ = _ := by
+      change (∫ a, (area U)⁻¹ * horizontalEnergy U (Φ (A.toFun a))
+          ∂(law D).prod (offsetLaw U)) +
+        (∫ a, (area U)⁻¹ * verticalEnergy U (Φ (A.toFun a))
+          ∂(law D).prod (offsetLaw U)) =
+        ∫ a, ‖Φ (A.toFun a)‖ ^ 2 ∂(law D).prod (offsetLaw U)
       rw [← integral_add
         (A.integrable_comp (fun g => (area U)⁻¹ * horizontalEnergy U (Φ g)))
         (A.integrable_comp (fun g => (area U)⁻¹ * verticalEnergy U (Φ g)))]
       apply integral_congr_ae
       exact ae_of_all _ (fun a => by
+        dsimp only
         rw [norm_sq_eq_unnormalizedEnergy,unnormalizedEnergy_eq,mul_add])
 
 
@@ -303,7 +310,7 @@ theorem exists_nativeExtendedCurrentSq_bound
       add_le_add hd hg
     _ = ∫ a, nativeCellCurrentSq U (A.toFun a) P s ∂μ := by
       rw [← integral_add (A.integrable_comp (fun g => ‖Φd g‖^2))
-        (A.integrable_comp (fun g => ‖Φg g‖^2))] <;> rfl
+        (A.integrable_comp (fun g => ‖Φg g‖^2))] ; rfl
     _ ≤ _ := hbound N U P s hU hcard hs hN hp hq
 
 end

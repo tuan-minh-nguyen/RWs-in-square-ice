@@ -32,10 +32,10 @@ private theorem tileVertexIndex_endpoint_of_ne {N r : ℕ}
   have hne : a.val≠b.val := fun e => hab (Fin.ext e)
   rcases lt_or_gt_of_ne hne with hl | hl
   · have hh := Nat.mul_le_mul_right r (Nat.succ_le_of_lt hl)
-    rw [Nat.add_mul,one_mul] at hh
+    rw [Nat.succ_mul] at hh
     exact Or.inr (by omega)
   · have hh := Nat.mul_le_mul_right r (Nat.succ_le_of_lt hl)
-    rw [Nat.add_mul,one_mul] at hh
+    rw [Nat.succ_mul] at hh
     exact Or.inl (by omega)
 
 private theorem tileVertexIndex_endpoint_of_global {N r : ℕ}
@@ -46,7 +46,7 @@ private theorem tileVertexIndex_endpoint_of_global {N r : ℕ}
   rcases h with h | h
   · exact Or.inl (by omega)
   · have hh := Nat.mul_le_mul_right r (Nat.succ_le_of_lt a.isLt)
-    rw [Nat.add_mul,one_mul] at hh
+    rw [Nat.succ_mul] at hh
     have hi := Nat.le_of_lt_succ i.isLt
     exact Or.inr (by omega)
 
@@ -171,7 +171,10 @@ theorem sum_tileAdjointPairing (ν : ℝ)
         ν*(tileMass N r hN hr*inner ℝ (restrictTileEdge N r hN hr q F)
           (restrictTileEdge N r hN hr q G)) := by ring
   simp_rw [he,← Finset.mul_sum]
-  rw [sum_tileInner,sum_tileStreamForm]
+  have hInner := sum_tileInner N r hN hr F G
+  have hStream := sum_tileStreamForm N r hN hr g F G
+  rw [← Finset.mul_sum] at hInner hStream
+  rw [hInner,hStream]
 
 /-- The literal restriction identity eq:cell.restriction.harmonicity.
 The proof works for every zero-boundary local test, including cells

@@ -85,7 +85,10 @@ private lemma weightedPlaquetteCurrent_pairing (U : Rect)
         faceB U (cellAverageMul U η A) z * faceA U A z)) := by
   classical
   unfold weightedPlaquetteCurrent
-  simp_rw [mul_sub, Finset.sum_sub_distrib, current_edge_selector]
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [current_edge_selector U (gradient U η) (curBottom U z),
+    current_edge_selector U (gradient U η) (curLeft U z),
+    current_edge_selector U (gradient U η) (curRight U z)]
   simp only [curA0, curA1, curBottom, curTop, curLeft, curRight,
     gradient_h, gradient_v, faceA, faceB, cellAverageMul, cellEdgeAverage,
     leftEndpoint, rightEndpoint]
@@ -104,7 +107,7 @@ theorem cellSkewCurrent_commutator (U : Rect) (g : Face U → ℝ)
     unfold cellSkewCurrent
     calc
       _ = gradient U η e * ∑ z : Face U, weightedPlaquetteCurrent U g A z e := by
-        field_simp [(edgeWeight_pos U e).ne'] <;> ring
+        field_simp [(edgeWeight_pos U e).ne']
       _ = _ := Finset.mul_sum _ _ _
   simp_rw [hterm]
   rw [Finset.sum_comm]
@@ -144,7 +147,7 @@ theorem cellSkewCurrent_polarization (U : Rect) (g : Face U → ℝ)
   have ha := cellSkewCurrent_commutator U g A η
   have hb := cellSkewCurrent_commutator U g B η
   rw [cellAverageMul_add, map_add] at h
-  simp only [inner_add_left, inner_add_right, inner_sub_right]
+  simp only [inner_sub_right]
   simp only [inner_add_left, inner_add_right] at h
   linarith only [h, ha, hb]
 
@@ -238,6 +241,7 @@ theorem cellEnergyCurrent_weak (U : Rect) (g : Face U → ℝ)
           inner ℝ (cellAverageMul U η R) (K F - K p) := by
     calc
       _ = inner ℝ (cellAverageMul U η R) (R - (q - K p)) := by
+        symm
         rw [inner_sub_right]
       _ = _ := by rw [hB, hK, inner_sub_right]
   simp only [cellAverageMul_sub, inner_sub_left, inner_add_right] at hu
@@ -284,9 +288,10 @@ theorem cellResidualCurrent_weak (U : Rect) (g : Face U → ℝ)
   have hd := cellEnergyCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ
   have hc := cellGradientResidual_weak U g p F J R u η hF hR hJu
   have hs := cellAverageMul_inner_swap U η R F
+  simp only [cellAverageMul_sub, inner_sub_left] at hd
   unfold cellResidualCurrent
   simp only [cellAverageMul_sub, inner_sub_left, inner_sub_right,
-    inner_add_right, real_inner_smul_right, inner_neg_right]
+    inner_add_right, real_inner_smul_right]
   simp only [inner_sub_right, inner_neg_right] at hc
   linarith only [hd, hc, hs]
 
@@ -386,7 +391,7 @@ theorem cellProductDensity_indicator (U : Rect) (A B : EdgeField U)
     intro e _
     ring
   rw [hsum]
-  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U] <;> ring
+  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U]
 
 theorem cellGradientAdjoint_indicator (U : Rect) (V : EdgeField U)
     (x : Vertex U) :
@@ -394,7 +399,7 @@ theorem cellGradientAdjoint_indicator (U : Rect) (V : EdgeField U)
       ((area U)⁻¹ * vertexWeight U x) * cellGradientAdjoint U V x := by
   rw [inner_eq_edgeInner]
   unfold edgeInner cellGradientAdjoint
-  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U] <;> ring
+  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U]
 
 /-- The pointwise first local density equation, by a genuine single-vertex
 test. No boundary condition on the test is imposed. -/
@@ -516,7 +521,7 @@ theorem cellSkewCurrent_pairing (U : Rect) (g : Face U → ℝ)
     unfold cellSkewCurrent
     calc
       _ = B e * ∑ z : Face U, weightedPlaquetteCurrent U g A z e := by
-        field_simp [(edgeWeight_pos U e).ne'] <;> ring
+        field_simp [(edgeWeight_pos U e).ne']
       _ = _ := Finset.mul_sum _ _ _
   simp_rw [hterm]
   rw [Finset.sum_comm]
@@ -524,7 +529,10 @@ theorem cellSkewCurrent_pairing (U : Rect) (g : Face U → ℝ)
   apply Finset.sum_congr rfl
   intro z _
   unfold weightedPlaquetteCurrent
-  simp_rw [mul_sub, Finset.sum_sub_distrib, current_edge_selector]
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [current_edge_selector U B (curBottom U z),
+    current_edge_selector U B (curLeft U z),
+    current_edge_selector U B (curRight U z)]
 
 private lemma current_triple_bound {a b c h H M t X Y : ℝ}
     (hH : 0 ≤ H) (hM : 0 ≤ M) (ht : 0 < t)
@@ -676,7 +684,8 @@ theorem cellSkewCurrent_norm_le (U : Rect) (g : Face U → ℝ)
   rw [real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _)] at h
   have he : 2 * H * M * ((‖W‖ / ‖A‖) * ‖A‖ ^ 2 +
       (‖W‖ / ‖A‖)⁻¹ * ‖W‖ ^ 2) = ‖W‖ * (4 * H * M * ‖A‖) := by
-    field_simp [ha.ne', hw.ne'] <;> ring
+    field_simp [ha.ne', hw.ne']
+    ring
   rw [he] at h
   change ‖W‖ ≤ _
   apply le_of_mul_le_mul_left _ hw
@@ -797,12 +806,12 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
     streamOperator_norm_apply_le U g A hg
   have hJE : ‖J‖ ≤ (1 + 2 * H) * E := by
     rw [hJ]
-    have h := (norm_add_le R (K F)).trans (add_le_add_left (hK F) _)
+    have h := (norm_add_le R (K F)).trans (add_le_add_right (hK F) _)
     change ‖R + K F‖ ≤ _
     dsimp [E]
     nlinarith only [h, mul_nonneg hH (norm_nonneg R), norm_nonneg F]
   have hFE : ‖F + K R‖ ≤ (1 + 2 * H) * E := by
-    have h := (norm_add_le F (K R)).trans (add_le_add_left (hK R) _)
+    have h := (norm_add_le F (K R)).trans (add_le_add_right (hK R) _)
     dsimp [E]
     nlinarith only [h, mul_nonneg hH (norm_nonneg F), norm_nonneg R]
   have hJq : ‖J - q‖ ≤ (1 + 2 * H) * E + 2 * s :=
@@ -836,7 +845,7 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
   have hWpR : ‖cellSkewCurrent U g (p + R)‖ ≤ L :=
     (cellSkewCurrent_norm_le U g (p + R) hH hM hg hMpR).trans
       (mul_le_mul_of_nonneg_left ((norm_add_le p R).trans
-        (add_le_add_right hpn _)) hc)
+        (add_le_add_left hpn _)) hc)
   let A := cellAverageMul U u (F + K R)
   let B := cellAverageMul U ψ (J - q)
   have hA : ‖A‖ ≤ V * ((1 + 2 * H) * E) :=
@@ -855,13 +864,13 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
           norm_add_le _ _
       _ ≤ ‖-A - B - cellSkewCurrent U g (F + R)‖ +
         ‖cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ :=
-          add_le_add_right (norm_add_le _ _) _
+          add_le_add_left (norm_add_le _ _) _
       _ ≤ ‖-A - B‖ + ‖cellSkewCurrent U g (F + R)‖ +
         ‖cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ :=
-          add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _
+          add_le_add_left (add_le_add_left (norm_sub_le _ _) _) _
       _ ≤ _ := by
         rw [← norm_neg A]
-        exact add_le_add_right (add_le_add_right (add_le_add_right
+        exact add_le_add_left (add_le_add_left (add_le_add_left
           (norm_sub_le (-A) B) _) _) _
   have hG : ‖G‖ ≤ ‖D‖ + 2 * ‖cellAverageMul U u J‖ +
       2 * ‖cellSkewCurrent U g F‖ := by
@@ -872,8 +881,8 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
         ‖(2 : ℝ) • cellSkewCurrent U g F‖ := norm_add_le _ _
       _ ≤ ‖D‖ + ‖(2 : ℝ) • cellAverageMul U u J‖ +
         ‖(2 : ℝ) • cellSkewCurrent U g F‖ :=
-          add_le_add_right (norm_add_le _ _) _
-      _ = _ := by simp [norm_smul, Real.norm_eq_abs]
+          add_le_add_left (norm_add_le _ _) _
+      _ = _ := by simp [norm_smul]
   have hUj : ‖cellAverageMul U u J‖ ≤ V * ((1 + 2 * H) * E) :=
     (cellAverageMul_norm_le U u J hV hu).trans
       (mul_le_mul_of_nonneg_left hJE hV)
@@ -916,7 +925,7 @@ theorem sum_weighted_cellEdgeAverage (U : Rect) (v : Vertex U → ℝ) :
     intro j _
     have he := sum_adjacent_average_fin U.hm (fun i => v (i,j))
     simp only [edgeWeight, cellEdgeAverage, leftEndpoint, rightEndpoint,
-      vertexWeight, Prod.fst, Prod.snd]
+      vertexWeight]
     calc
       _ = coordWeight U.n j *
           (∑ i : Fin U.m, (v (i.castSucc,j) + v (i.succ,j)) / 2) := by
@@ -934,7 +943,7 @@ theorem sum_weighted_cellEdgeAverage (U : Rect) (v : Vertex U → ℝ) :
     intro i _
     have he := sum_adjacent_average_fin U.hn (fun j => v (i,j))
     simp only [edgeWeight, cellEdgeAverage, leftEndpoint, rightEndpoint,
-      vertexWeight, Prod.fst, Prod.snd]
+      vertexWeight]
     calc
       _ = coordWeight U.m i *
           (∑ j : Fin U.n, (v (i,j.castSucc) + v (i,j.succ)) / 2) := by
@@ -959,7 +968,8 @@ private lemma cellVertexIndicator_sum (U : Rect) (y : Vertex U) :
 private lemma cellEdgeAverage_indicator_sum (U : Rect) (e : Edge U) :
     (∑ x : Vertex U, cellEdgeAverage U (cellVertexIndicator U x) e) = 1 := by
   unfold cellEdgeAverage
-  simp_rw [add_div, Finset.sum_add_distrib, ← Finset.sum_div, cellVertexIndicator_sum] <;> norm_num
+  simp_rw [add_div, Finset.sum_add_distrib, ← Finset.sum_div, cellVertexIndicator_sum]
+  norm_num
 
 private lemma cellEdgeAverage_indicator_nonneg (U : Rect) (x : Vertex U)
     (e : Edge U) :
@@ -1018,14 +1028,14 @@ theorem cellProductDensity_vertexSq_le (U : Rect) (A B : EdgeField U) :
     rw [hexpand] at hsum
     have ha : T x = 2 * w * a := by
       dsimp [a]
-      field_simp [hw.ne'] <;> ring
+      field_simp [hw.ne']
     have hS : 2 * w * a ^ 2 ≤ S x := by
       rw [ha] at hsum
       nlinarith only [hsum]
     rw [hden, ha]
     change w * (w⁻¹ * (2 * w * a)) ^ 2 ≤ 2 * S x
     have he : w⁻¹ * (2 * w * a) = 2 * a := by
-      field_simp [hw.ne'] <;> ring
+      field_simp [hw.ne']
     rw [he]
     nlinarith only [hS]
   calc

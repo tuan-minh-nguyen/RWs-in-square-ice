@@ -75,7 +75,7 @@ theorem streamOperator_constant_pairing_sq_le (U : Rect)
     _ = _ := by
       rw [constantField_norm_sq, norm_sq_eq_unnormalizedEnergy U B]
       unfold cellFaceMeanSq
-      field_simp [area_ne_zero U] <;> ring
+      field_simp [area_ne_zero U] ; ring
 
 /-- Exact L2 estimate for the stream applied to a constant datum. -/
 theorem streamOperator_constant_norm_sq_le_meanSq (U : Rect)
@@ -153,7 +153,7 @@ theorem localMinimizer_primal_norm_sq_split (U : Rect)
   have h' : inner ℝ (dirichletGradient U (localPotential U 1 one_pos g P))
       (datumConstant U (WithLp.fst P)) = 0 := by
     rw [real_inner_comm, h]
-  simp only [h, h']
+  simp only [h]
   change _ = ‖datumConstant U (WithLp.fst P)‖ ^ 2 +
       ‖dirichletGradient U (localPotential U 1 one_pos g P)‖ ^ 2
   ring
@@ -267,7 +267,8 @@ theorem localCellEnergy_pow_le_faceMoments (U : Rect) (g : Face U → ℝ)
         _ ≤ 32 ^ (k + 1) * (2 ^ k * (s ^ (2 * (k + 1)) +
             (area U)⁻¹ * ∑ z : Face U, g z ^ (2 * (k + 1)))) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (add_le_add_left hJ _) (by positivity))
+            (mul_le_mul_of_nonneg_left
+              (add_le_add (le_refl _) hJ) (by positivity))
             (by positivity)
         _ = _ := by ring
 
@@ -307,17 +308,17 @@ theorem integral_localCellEnergy_pow_le_of_faceMoments {α : Type*}
     _ = c * (d + (area U)⁻¹ *
         ∑ z : Face U, ∫ a, A.toFun a z ^ (2 * (k + 1)) ∂μ) := by
       rw [integral_const_mul, integral_add (integrable_const d) hS, integral_const,
-        integral_const_mul, integral_finset_sum Finset.univ]
+        integral_const_mul, integral_finsetSum Finset.univ]
       · simp
       · intro z _
         exact A.integrable_comp (fun g => g z ^ (2 * (k + 1)))
     _ ≤ c * (d + (area U)⁻¹ * ∑ _z : Face U, C) :=
       mul_le_mul_of_nonneg_left
-        (add_le_add_left (mul_le_mul_of_nonneg_left
-          (Finset.sum_le_sum fun z _ => hC z) (inv_nonneg.mpr (area_pos U).le)) _) hc
+        (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum fun z _ => hC z) (inv_nonneg.mpr (area_pos U).le))) hc
     _ = _ := by
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard]
-      field_simp [area_ne_zero U] <;> ring
+      field_simp [area_ne_zero U] ; ring
 
 
 /-- The constant-competitor estimate at every positive symmetric

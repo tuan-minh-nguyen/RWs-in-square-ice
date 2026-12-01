@@ -54,7 +54,8 @@ theorem cellDualGradient_energy (U : Rect) (g : Face U → ℝ)
     (potZero_le_pot U) (datum_constant_inner U) (datum_mean_constant U)
     (datum_constant_pot U) (datum_constant_sol U) P
   change (ν/2)*‖cellDualGradient U g ν hν P‖^2 = _ at h
-  linarith only [h]
+  unfold solZero
+  linear_combination 2*h
 
 variable (N r : ℕ) (hN : 0<N) (hr : 0<r)
 
@@ -65,7 +66,7 @@ theorem sum_tileMass :
     nsmul_eq_mul,Nat.cast_mul,area,smallSquare,largeSquare,partitionSquare]
   have hN' : (N:ℝ)≠0 := Nat.cast_ne_zero.mpr hN.ne'
   have hr' : (r:ℝ)≠0 := Nat.cast_ne_zero.mpr hr.ne'
-  field_simp [hN',hr'] <;> ring
+  field_simp [hN',hr']
 
 theorem restrictTile_datumConstant (q : Fin N × Fin N)
     (d : EuclideanSpace ℝ (Fin 2)) :
@@ -200,10 +201,15 @@ theorem sum_tileDualGradient_gap
   change (∑ q,tileMass N r hN hr*inner ℝ (A q) (Wq q))=‖W‖^2 at h2
   have h3 (q : Fin N × Fin N) : tileMass N r hN hr*(2*inner ℝ (A q) (Wq q)) =
       2*(tileMass N r hN hr*inner ℝ (A q) (Wq q)) := by ring
-  have h4 (q : Fin N × Fin N) : tileMass N r hN hr*(ν*‖Wq q‖^2) =
-      ν*(tileMass N r hN hr*‖Wq q‖^2) := by ring
-  simp_rw [h3,h4,← Finset.mul_sum]
-  rw [show (∑ q,tileMass N r hN hr*‖A q‖^2)=‖W‖^2 from h1,h2]
+  simp_rw [h3,← Finset.mul_sum]
+  have h1' : tileMass N r hN hr*(∑ q,‖A q‖^2)=‖W‖^2 := by
+    rw [Finset.mul_sum]
+    exact h1
+  have h2' : tileMass N r hN hr*(∑ q,inner ℝ (A q) (Wq q))=‖W‖^2 := by
+    rw [Finset.mul_sum]
+    exact h2
+  rw [h1',h2']
+  dsimp only [Wq]
   ring
 
 /-- Actual subadditivity and the precise coarse quadratic difference

@@ -118,7 +118,8 @@ theorem exists_cumulativeOriginalNormalizedValue_even_bound
     _ ≤ c * (Cp * (N + 2 : ℝ) ^ p + 1) :=
       mul_le_mul_of_nonneg_left (add_le_add htail hzero) hc.le
     _ ≤ c * (Cp * 2 ^ p + 1) * (N + 1 : ℝ) ^ p := by
-      have hn : (1 : ℝ) ≤ (N + 1 : ℝ) := by positivity
+      have hn : (1 : ℝ) ≤ (N + 1 : ℝ) := by
+        nlinarith [Nat.cast_nonneg (α := ℝ) N]
       have hN : (N + 2 : ℝ) ≤ 2 * (N + 1 : ℝ) := by
         nlinarith [Nat.cast_nonneg (α := ℝ) N]
       have hpow := pow_le_pow_left₀ (by positivity : 0 ≤ (N + 2 : ℝ)) hN p
@@ -206,8 +207,8 @@ theorem exists_nativeLocalEnergy_even_bound
   calc
     _ ≤ c * (s ^ (2 * (k+1)) + C * (N+1 : ℝ) ^ (k+1)) := h
     _ ≤ c * (s ^ (2 * (k+1)) + C * s ^ (2 * (k+1))) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hpow hC.le) _)
-        (by positivity)
+      mul_le_mul_of_nonneg_left
+        (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hpow hC.le)) (by positivity)
     _ = _ := by ring
 
 /-- The cell-energy moment bound with the manuscript's arbitrary fixed
@@ -240,8 +241,8 @@ theorem exists_nativeLocalEnergy_even_bound_of_scale
   calc
     _ ≤ c * (s ^ (2 * (k+1)) + C * (N+1 : ℝ) ^ (k+1)) := h
     _ ≤ c * (s ^ (2 * (k+1)) + C * (L ^ (k+1) * s ^ (2 * (k+1)))) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hpow hC.le) _)
-        (by positivity)
+      mul_le_mul_of_nonneg_left
+        (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hpow hC.le)) (by positivity)
     _ = _ := by ring
 
 /-- Simultaneous unit increments at all adjacent full-plane faces, on one

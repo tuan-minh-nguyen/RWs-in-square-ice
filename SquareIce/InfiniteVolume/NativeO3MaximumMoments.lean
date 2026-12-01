@@ -89,7 +89,7 @@ theorem integral_cellFaceMaxSq_pow_le_of_high_moment
       _ ≤ ∫ a, ∑ z : Face U, G.toFun a z ^ (2*p) ∂μ :=
         integral_mono (hHpow p) hsum (fun a => cellFaceMaxSq_pow_le_sum U _ p)
       _ = ∑ z : Face U, ∫ a, G.toFun a z ^ (2*p) ∂μ := by
-        rw [integral_finset_sum Finset.univ]
+        rw [integral_finsetSum Finset.univ]
         intro z _
         exact G.integrable_comp (fun g => g z ^ (2*p))
       _ ≤ ∑ _z : Face U, A*K^p :=
@@ -111,7 +111,7 @@ theorem integral_cellFaceMaxSq_pow_le_of_high_moment
     calc
       _ = T^k * (H a / T)^k := by
         rw [div_pow]
-        field_simp [hT.ne'] <;> ring
+        field_simp [hT.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
   have hnormalized : Integrable (fun a => (H a/T)^p) μ :=
     G.integrable_comp (fun g => (cellFaceMaxSq U g / T)^p)
@@ -128,7 +128,7 @@ theorem integral_cellFaceMaxSq_pow_le_of_high_moment
     _ = T^k*(1+∫ a, (H a/T)^p ∂μ) := by
       rw [integral_const_mul, integral_add (integrable_const 1) hnormalized]
       simp
-    _ ≤ T^k*(1+A) := mul_le_mul_of_nonneg_left (add_le_add_left hn _) (by positivity)
+    _ ≤ T^k*(1+A) := mul_le_mul_of_nonneg_left (add_le_add_right hn 1) (by positivity)
     _ = _ := by dsimp only [T]; ring
 
 /-- Elementary factorial bound, with the natural exponent retained. -/

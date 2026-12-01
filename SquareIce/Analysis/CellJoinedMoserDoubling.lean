@@ -46,7 +46,7 @@ private lemma shiftedMoment_succ_ge_o3 (U : Rect) (n : ℕ) {b : ℝ}
     (sq_le_sq₀ hb.le (shift_nonneg hb _)).mpr hle
   have hm := mul_le_mul_of_nonneg_right hsq
     (mul_nonneg (joinedWeight_pos U x).le
-      (pow_nonneg (shift_nonneg hb _) (2 * n)))
+      (pow_nonneg (shift_nonneg hb (f x)) (2 * n)))
   rw [show 2 * (n + 1) = 2 * n + 2 by omega, pow_add]
   simpa only [mul_assoc, mul_comm, mul_left_comm] using hm
 
@@ -161,7 +161,7 @@ theorem joinedMoser_doubling_of_generator
           _ = 2 * (r ^ 2 * r⁻¹ ^ 2) * A ^ 2 +
               2048 * A * K * (r ^ 2 * β ^ 2 * C) := by ring
           _ = _ := by rw [hinv]; ring
-      _ ≤ _ := add_le_add_left hsource' _
+      _ ≤ _ := add_le_add (le_refl _) hsource'
   have harea : area U = r ^ 2 := by
     unfold area
     rw [← hU]

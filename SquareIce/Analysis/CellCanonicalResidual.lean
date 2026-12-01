@@ -66,7 +66,7 @@ theorem centeredResidual_unique_square (U : Rect) (hU : U.m = U.n)
   have hm : vertexMean U (v-w) = 0 := by
     unfold vertexMean vertexInner at *
     simp only [Pi.sub_apply, mul_one, mul_sub, Finset.sum_sub_distrib] at *
-    rw [mul_sub,hv,hw,sub_zero]
+    rw [hv,hw,sub_zero]
   have hg0 : gradient U (v-w) = 0 := by
     rw [map_sub,hg,sub_self]
   have h := vertexInner_meanZero_le_squareEnergy U hU (v-w) hm
@@ -133,19 +133,19 @@ theorem canonicalCellResidual_pointwise_sq_le (U : Rect) (hU : U.m = U.n)
   have he (v : Vertex U → ℝ) :
       (area U)⁻¹ * FiniteCell.Response.Grid.vertexSq U v = vertexInner U v v := rfl
   have hbound := hmax x
-  rw [mul_add,he,he] at hbound
+  rw [mul_add ((area U)⁻¹), he, he] at hbound
   have hsum : vertexInner U ψ ψ +
       vertexInner U (localPotential U 1 one_pos g P).1
         (localPotential U 1 one_pos g P).1 ≤
       (U.m:ℝ)^2 * localCellEnergy U g P := by
     rw [add_comm]
     exact hP
-  rw [canonicalCellResidual_eq U hU g P ψ hm hψ] at hbound
+  rw [canonicalCellResidual_eq U hU g P ψ hm hψ] at hbound hsum
   calc
     _ ≤ _ := hbound
     _ ≤ (2:ℝ)^17 * ((U.m:ℝ)^2 * localCellEnergy U g P +
         ((U.m:ℝ)*(N+2*H*M))^2) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right hsum _) (by positivity)
+      mul_le_mul_of_nonneg_left (add_le_add_left hsum _) (by positivity)
     _ = _ := by ring
 
 
@@ -245,11 +245,11 @@ theorem cellBaseDensities_vertexSq_le (U : Rect) (g : Face U → ℝ)
     change densitySq U d ≤ _ at h
     linarith only [h,hF,hR]
   have hJ : J = R+K F := by
-    simp only [J,R,K,F,FiniteCell.residual,inv_one,one_smul,localFlux] <;> abel
+    simp only [J,R,K,F,FiniteCell.residual,inv_one,one_smul,localFlux] ; abel
   have hK : ‖K F‖ ≤ 2*H*‖F‖ := streamOperator_norm_apply_le U g F hg
   have hJnorm : ‖J‖ ≤ ‖R‖+2*H*‖F‖ := by
     rw [hJ]
-    exact (norm_add_le _ _).trans (add_le_add_left hK _)
+    exact (norm_add_le _ _).trans (add_le_add_right hK _)
   have hJ2 : ‖J‖^2 ≤ 2*‖R‖^2+8*H^2*‖F‖^2 := by
     have hh := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr hJnorm
     nlinarith only [hh,sq_nonneg (‖R‖-2*H*‖F‖)]
@@ -274,7 +274,10 @@ theorem cellBaseDensities_vertexSq_le (U : Rect) (g : Face U → ℝ)
       simpa using pow_le_pow_left₀ (inv_nonneg.mpr hs0) hi 2
     have hnon : 0 ≤ densitySq U (d+(fun x => (-2:ℝ)*j x)) := by
       unfold densitySq
-      positivity
+      simp only [Pi.add_apply]
+      exact mul_nonneg (inv_nonneg.mpr (area_pos U).le)
+        (Finset.sum_nonneg fun x _ =>
+          mul_nonneg (vertexWeight_pos U x).le (sq_nonneg _))
     calc
       _ ≤ 1*densitySq U (d+(fun x => (-2:ℝ)*j x)) :=
         mul_le_mul_of_nonneg_right hi2 hnon

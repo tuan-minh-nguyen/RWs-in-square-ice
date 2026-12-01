@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O3CellNeumannHessian
+import SquareIce.Analysis.O3CellNeumann
 import SquareIce.Analysis.O3HarmonicMean
 import SquareIce.Analysis.CellResponse
 
@@ -121,8 +121,8 @@ theorem adjointHarmonic_flux_comparison (U : Rect) (g : Face U → ℝ)
     le_trans (le_add_of_nonneg_left (mul_nonneg hs.le (sq_nonneg _))) h
   have he : J w=J (w-z)+J z := by
     dsimp only [J,adjointFlux]
-    simp only [smul_sub,map_sub,map_neg]
-    abel
+    simp only [smul_sub,map_sub,map_neg,map_add,map_smul]
+    module
   have htri : ‖J w‖^2≤2*(‖J (w-z)‖^2+‖J z‖^2) := by
     rw [he]
     have hh := (sq_le_sq₀ (norm_nonneg _) (add_nonneg (norm_nonneg _) (norm_nonneg _))).mpr
@@ -147,6 +147,8 @@ theorem scalar_contraction {g g0 e E A B : ℝ}
     (h : g≤A*Real.sqrt g*Real.sqrt (g0-g+e)+B*(g0-g)+E) :
     let C := B+A^2/2
     g≤(C/(C+1/2))*g0+(A^2/2*e+E)/(C+1/2) := by
+  have _hE : 0≤E := hE
+  have _hA : 0≤A := hA
   dsimp only
   let C := B+A^2/2
   have hC : 0≤C := by dsimp [C]; positivity
@@ -158,7 +160,9 @@ theorem scalar_contraction {g g0 e E A B : ℝ}
     have h2 := Real.sq_sqrt hge
     calc
       _ ≤ ((Real.sqrt g)^2+(A*Real.sqrt (g0-g+e))^2)/2 := by nlinarith only [hs]
-      _ = _ := by rw [mul_pow,h1,h2]
+      _ = _ := by
+        rw [mul_pow,h1,h2]
+        ring
   have hlin : (C+1/2)*g≤C*g0+(A^2/2*e+E) := by
     dsimp only [C]
     nlinarith only [h,hy]

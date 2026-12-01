@@ -52,13 +52,18 @@ theorem cellPotentialMaxSq_nonneg (U : Rect) (g : Face U → ℝ) (P : Datum2) :
     0 ≤ cellPotentialMaxSq U g P := by
   unfold cellPotentialMaxSq
   exact (add_nonneg (sq_nonneg _) (sq_nonneg _)).trans
-    (Finset.le_sup' _ (Finset.mem_univ ((0,0) : Vertex U)))
+    (Finset.le_sup' (fun x : Vertex U =>
+      canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2)
+      (Finset.mem_univ ((0,0) : Vertex U)))
 
 theorem cellPotential_pointwise_sq_le_max (U : Rect) (g : Face U → ℝ)
     (P : Datum2) (x : Vertex U) :
     canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2 ≤
-      cellPotentialMaxSq U g P :=
-  Finset.le_sup' _ (Finset.mem_univ x)
+      cellPotentialMaxSq U g P := by
+  unfold cellPotentialMaxSq
+  exact Finset.le_sup' (fun x : Vertex U =>
+    canonicalCellResidual U g P x ^ 2 + (localPotential U 1 one_pos g P).1 x ^ 2)
+    (Finset.mem_univ x)
 
 private lemma datum_component_abs_le_norm (v : EuclideanSpace ℝ (Fin 2))
     (j : Fin 2) : |v.ofLp j| ≤ ‖v‖ := by
@@ -145,7 +150,9 @@ theorem exists_nativeCellPotentialMaxSq_four_bound
   let e : (Face U → ℝ) → ℝ := fun g => localCellEnergy U g P ^ 4
   let h : (Face U → ℝ) → ℝ := fun g => cellFaceMaxSq U g ^ 4
   let B : ℝ := K*(U.m:ℝ)^8
-  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hB : 0 ≤ B := by
+    change 0 ≤ K * (U.m : ℝ)^8
+    exact mul_nonneg hK.le (by positivity)
   have hs0 : 0 ≤ s := by linarith
   have hgood := ae_nativeCellFace_adjacent_abs_le_one D hfinite N U
   have hjoint : ∀ᵐ a ∂μ, ∀ θ : GridOffset U, ∀ z w : Face U,
@@ -171,9 +178,13 @@ theorem exists_nativeCellPotentialMaxSq_four_bound
           (localCellEnergy U g P+s^2+cellFaceMaxSq U g)^4 := by ring
       _ ≤ _ := by
         have hb := mul_le_mul_of_nonneg_left hsum
-          (show 0 ≤ (2:ℝ)^88*(U.m:ℝ)^8 by positivity)
+          (mul_nonneg (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) 88)
+            (pow_nonneg (Nat.cast_nonneg U.m) 8))
         dsimp [B,K,e,h]
-        convert hb using 1 <;> ring
+        calc
+          _ ≤ (2:ℝ)^88*(U.m:ℝ)^8 *
+              (64*(localCellEnergy U g P^4+(s^2)^4+cellFaceMaxSq U g^4)) := hb
+          _ = _ := by ring
   have hE : (∫ a, e (A.toFun a) ∂μ) ≤ CE*s^8 :=
     henergy N U P s hs hN hp hq
   have hH : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(N+1:ℝ)^12 :=
@@ -187,11 +198,15 @@ theorem exists_nativeCellPotentialMaxSq_four_bound
       integral_mono_ae (A.integrable_comp f)
         (A.integrable_comp (fun g => B*(e g+s^8+h g))) hpoint
     _ = B*((∫ a, e (A.toFun a) ∂μ)+s^8+(∫ a, h (A.toFun a) ∂μ)) := by
-      rw [integral_const_mul, integral_add ((A.integrable_comp e).add (integrable_const _))
-        (A.integrable_comp h), integral_add (A.integrable_comp e) (integrable_const _)]
+      rw [integral_const_mul,
+        integral_add (μ := μ) (f := fun a => e (A.toFun a) + s^8)
+          (g := fun a => h (A.toFun a))
+          ((A.integrable_comp e).add (integrable_const _)) (A.integrable_comp h),
+        integral_add (μ := μ) (f := fun a => e (A.toFun a)) (g := fun _ => s^8)
+          (A.integrable_comp e) (integrable_const _)]
       simp [μ]
     _ ≤ B*(CE*s^8+s^8+CH*(N+1:ℝ)^12) :=
-      mul_le_mul_of_nonneg_left (add_le_add (add_le_add_right hE _) hH) hB
+      mul_le_mul_of_nonneg_left (add_le_add (add_le_add hE (le_refl _)) hH) hB
     _ ≤ B*(CE*s^24+s^24+CH*(L^12*s^24)) :=
       mul_le_mul_of_nonneg_left
         (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hs8 hCE.le) hs8)
@@ -256,14 +271,14 @@ theorem exists_nativeCellBaseDensities_sq_bound
         have hsq := sq_nonneg ((s^2+H^2)/s^2-s^2*X)
         have he : ((s^2+H^2)/s^2-s^2*X)^2 =
             (s^2+H^2)^2/(s^4)+s^4*X^2-2*(s^2+H^2)*X := by
-          field_simp [hspos.ne'] <;> ring
+          field_simp [hspos.ne'] ; ring
         rw [he] at hsq
         linarith only [hsq]
       have h2 : (s^2+H^2)^2 ≤ 2*(s^4+(H^2)^2) := by
         nlinarith [sq_nonneg (s^2-H^2)]
       have h3 := div_le_div_of_nonneg_right h2 hs4.le
       have h4 : 2*(s^4+(H^2)^2)/s^4 = 2*(1+(s^4)⁻¹*(H^2)^2) := by
-        field_simp [hspos.ne'] <;> ring
+        field_simp [hspos.ne']
       rw [h4] at h3
       linarith only [h1,h3,mul_nonneg hs4.le (sq_nonneg X)]
     change f g ≤ _
@@ -272,7 +287,7 @@ theorem exists_nativeCellBaseDensities_sq_bound
       _ ≤ 1024*(1+(s^4)⁻¹*(H^2)^2+s^4*X^2) := by
         have hh := mul_le_mul_of_nonneg_left hprod (by norm_num : (0:ℝ) ≤ 1024)
         linarith only [hh]
-      _ = _ := by rw [hH2] <;> rfl
+      _ = _ := by rw [hH2]
   have hE : (∫ a, e (A.toFun a) ∂μ) ≤ CE*s^4 :=
     henergy N U P s hs hN hp hq
   have hH : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(N+1:ℝ)^6 :=
@@ -291,16 +306,20 @@ theorem exists_nativeCellBaseDensities_sq_bound
     _ = 1024*(1+(s^4)⁻¹*(∫ a, h (A.toFun a) ∂μ)+
         s^4*(∫ a, e (A.toFun a) ∂μ)) := by
       rw [integral_const_mul,
-        integral_add ((integrable_const (1:ℝ)).add ((A.integrable_comp h).const_mul _))
+        integral_add (μ := μ) (f := fun a => 1 + (s^4)⁻¹ * h (A.toFun a))
+          (g := fun a => s^4 * e (A.toFun a))
+          ((integrable_const (1:ℝ)).add ((A.integrable_comp h).const_mul _))
           ((A.integrable_comp e).const_mul _),
-        integral_add (integrable_const _) ((A.integrable_comp h).const_mul _),
-        integral_const_mul,integral_const_mul]
+        integral_add (μ := μ) (f := fun _ => (1:ℝ))
+          (g := fun a => (s^4)⁻¹ * h (A.toFun a))
+          (integrable_const _) ((A.integrable_comp h).const_mul _),
+        integral_const_mul, integral_const_mul]
       simp [μ]
     _ ≤ 1024*(s^8+(s^4)⁻¹*(CH*(L^6*s^12))+s^4*(CE*s^4)) :=
       mul_le_mul_of_nonneg_left
         (add_le_add (add_le_add h1 (mul_le_mul_of_nonneg_left hheight' (inv_nonneg.mpr hs4.le)))
           (mul_le_mul_of_nonneg_left hE hs4.le)) (by norm_num)
-    _ = _ := by field_simp [hspos.ne'] <;> ring
+    _ = _ := by field_simp [hspos.ne']
 
 
 /-- Instantiate the deterministic current estimate with the same canonical
@@ -364,7 +383,7 @@ theorem canonicalCellCurrent_norm_le (U : Rect) (g : Face U → ℝ)
   have hF : F = p+gradient U u := gradient_localPotential U 1 one_pos g P
   have hR : R = gradient U ψ := (canonicalCellResidual_gradient U g P).symm
   have hJ : J = R+streamOperator U g F := by
-    simp only [J,R,F,localFlux,FiniteCell.residual,inv_one,one_smul] <;> abel
+    simp only [J,R,F,localFlux,FiniteCell.residual,inv_one,one_smul] ; abel
   exact cellEnergyResidualCurrent_norm_le U g p q F J R u ψ
     hH hV hs hg hp' (localMinimizer_datum_norm_le_primal U g P)
     hqn hu hψ hF hR hJ
@@ -373,14 +392,13 @@ theorem canonicalCellCurrent_norm_le (U : Rect) (g : Face U → ℝ)
 physical currents. The fourth moments of the squared height and squared
 potential maxima and the second energy moment suffice. -/
 theorem nonnegative_triple_le_fourth_second {a b c : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hc : 0 ≤ c) :
     a*b*c ≤ (a^4+b^4+2*c^2)/4 := by
   have h1 : 2*(a*b)*c ≤ (a*b)^2+c^2 :=
     by nlinarith only [sq_nonneg (a*b-c)]
   have h2 : 2*(a*b)^2 ≤ a^4+b^4 :=
     by nlinarith only [sq_nonneg (a^2-b^2)]
   nlinarith only [h1,h2]
-
 
 /-- The actual two physical currents, with the second divided by s. -/
 def nativeCellCurrentSq (U : Rect) (g : Face U → ℝ) (P : Datum2) (s : ℝ) : ℝ :=
@@ -454,7 +472,7 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
   have habc := nonnegative_triple_le_fourth_second ha hb hc
   have hnorm : (1+H^2)*(1+V^2)*X = r^2*s^14*(a*b*c) := by
     dsimp [a,b,c]
-    field_simp [hrpos.ne',hspos.ne'] <;> ring
+    field_simp [hrpos.ne',hspos.ne']
   have hb4 : b ≤ 1+b^4 := by
     by_cases hle : b ≤ 1
     · linarith [pow_nonneg hb 4]
@@ -466,7 +484,7 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
     have hbase : s^2*V^2 ≤ r^2*s^8*b := by
       dsimp [b]
       have he : r^2*s^8*((1+V^2)/(r^2*s^6)) = s^2*(1+V^2) := by
-        field_simp [hrpos.ne',hspos.ne'] <;> ring
+        field_simp [hrpos.ne',hspos.ne']
       rw [he]
       nlinarith only [sq_nonneg s]
     calc
@@ -572,7 +590,7 @@ theorem exists_nativeCellCurrentSq_bound
       _ ≤ 8*(s^24+CH*(L^12*s^24))/s^24 :=
         div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_left (add_le_add hs24 hH') (by norm_num)) (by positivity)
-      _ = _ := by field_simp [hspos.ne'] <;> ring
+      _ = _ := by field_simp [hspos.ne']
   have hib : (∫ ω, b (A.toFun ω) ∂μ) ≤ 8*(1+CV) := by
     calc
       _ ≤ ∫ ω, 8*(1+V (A.toFun ω))/(r^8*s^24) ∂μ :=
@@ -584,7 +602,7 @@ theorem exists_nativeCellCurrentSq_bound
       _ ≤ 8*(r^8*s^24+CV*r^8*s^24)/(r^8*s^24) :=
         div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_left (add_le_add hr8s24 hV) (by norm_num)) (by positivity)
-      _ = _ := by field_simp [hrpos.ne',hspos.ne'] <;> ring
+      _ = _ := by field_simp [hrpos.ne',hspos.ne']
   have hic : (∫ ω, c (A.toFun ω) ∂μ) ≤ CE := by
     simp_rw [hc]
     rw [integral_div]
@@ -599,13 +617,18 @@ theorem exists_nativeCellCurrentSq_bound
     _ = K*(1+(∫ ω, a (A.toFun ω) ∂μ)+(∫ ω, b (A.toFun ω) ∂μ)+
         (∫ ω, c (A.toFun ω) ∂μ)) := by
       rw [integral_const_mul,
-        integral_add (((integrable_const (1:ℝ)).add (A.integrable_comp a)).add (A.integrable_comp b))
+        integral_add (μ := μ) (f := fun ω => 1 + a (A.toFun ω) + b (A.toFun ω))
+          (g := fun ω => c (A.toFun ω))
+          (((integrable_const (1:ℝ)).add (A.integrable_comp a)).add (A.integrable_comp b))
           (A.integrable_comp c),
-        integral_add ((integrable_const (1:ℝ)).add (A.integrable_comp a)) (A.integrable_comp b),
-        integral_add (integrable_const _) (A.integrable_comp a)]
+        integral_add (μ := μ) (f := fun ω => 1 + a (A.toFun ω))
+          (g := fun ω => b (A.toFun ω))
+          ((integrable_const (1:ℝ)).add (A.integrable_comp a)) (A.integrable_comp b),
+        integral_add (μ := μ) (f := fun _ => (1:ℝ)) (g := fun ω => a (A.toFun ω))
+          (integrable_const _) (A.integrable_comp a)]
       simp [μ]
     _ ≤ K*(1+8*(1+CH*L^12)+8*(1+CV)+CE) :=
-      mul_le_mul_of_nonneg_left (add_le_add (add_le_add (add_le_add_left hia _) hib) hic)
+      mul_le_mul_of_nonneg_left (add_le_add (add_le_add (add_le_add_right hia 1) hib) hic)
         (by dsimp [K]; positivity)
     _ = _ := by dsimp [K,r]; ring
 

@@ -29,6 +29,7 @@ theorem joinedFourth_eq_sum_vertexFourth (U : Rect)
       vertexFourth U fminus + vertexFourth U fplus := by
   have hs : BoundaryAgree U (fun x => fminus x ^ 2) (fun x => fplus x ^ 2) := by
     intro x hx
+    change fminus x ^ 2 = fplus x ^ 2
     rw [h x hx]
   have he : pairToJoined U (fun x => fminus x ^ 2) (fun x => fplus x ^ 2) =
       fun x => (pairToJoined U fminus fplus x) ^ 2 := by
@@ -37,7 +38,26 @@ theorem joinedFourth_eq_sum_vertexFourth (U : Rect)
   have hm := orderedVertexMoment_pairToJoined_eq_two_vertexSq U
     (fun x => fminus x ^ 2) (fun x => fplus x ^ 2) hs
   rw [he] at hm
-  simpa only [orderedVertexMoment, vertexSq, vertexFourth, ← pow_mul, show (2 : ℕ) * 2 = 4 by rfl] using hm
+  calc
+    (∑ x : JoinedVertex U, joinedWeight U x *
+        (pairToJoined U fminus fplus x) ^ 4) =
+        orderedVertexMoment (joinedWeight U)
+          (fun x => (pairToJoined U fminus fplus x) ^ 2) := by
+      unfold orderedVertexMoment
+      apply Finset.sum_congr rfl
+      intro x _
+      ring
+    _ = vertexSq U (fun x => fminus x ^ 2) +
+        vertexSq U (fun x => fplus x ^ 2) := hm
+    _ = vertexFourth U fminus + vertexFourth U fplus := by
+      unfold vertexSq vertexFourth
+      apply congrArg₂ (· + ·)
+      · apply Finset.sum_congr rfl
+        intro x _
+        ring
+      · apply Finset.sum_congr rfl
+        intro x _
+        ring
 
 /-- Exact energy identity with the two actual rectangular gradients. -/
 theorem joinedEnergy_eq_two_sum_cellEnergy (U : Rect)
@@ -62,7 +82,10 @@ theorem joinedEnergy_eq_two_sum_cellEnergy (U : Rect)
 private lemma vertexSq_nonneg_ijs (U : Rect) (f : Vertex U → ℝ) :
     0 ≤ vertexSq U f := by
   unfold vertexSq
-  exact Finset.sum_nonneg fun x _ => mul_nonneg (vertexWeight_pos U x).le (sq_nonneg _)
+  apply Finset.sum_nonneg
+  intro x _
+  rw [mul_assoc, ← pow_two]
+  exact mul_nonneg (vertexWeight_pos U x).le (sq_nonneg _)
 
 /-- Inhomogeneous fourth-moment inequality on the actual joined graph. -/
 theorem joinedFourth_le_inhomogeneous_square (U : Rect) (hU : U.m = U.n)

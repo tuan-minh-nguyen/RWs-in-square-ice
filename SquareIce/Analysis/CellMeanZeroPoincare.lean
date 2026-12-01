@@ -38,7 +38,7 @@ private lemma weightedCenteredSq_eq {ι : Type*} [Fintype ι]
   have he (i : ι) : w i * (v i - a) ^ 2 =
       w i * v i ^ 2 - (2 * a) * (w i * v i) + a ^ 2 * w i := by ring
   simp_rw [he, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  rw [← Finset.mul_sum, ← Finset.mul_sum, h, mul_one] <;> rfl
+  rw [← Finset.mul_sum, ← Finset.mul_sum, h, mul_one] ; rfl
 
 private lemma weightedMean_sq_le {ι : Type*} [Fintype ι]
     (w v : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1) :
@@ -62,7 +62,7 @@ private lemma fin_chain_left_diff_sq_le {N : ℕ}
   have h0 : f 0 = 0 := by simp [f]
   have h := FiniteCell.Response.nat_left_dirichlet_sq_le N i.val
     (Nat.le_of_lt_succ i.isLt) f h0
-  have hi : f i.val = v i - v 0 := by simp [f, i.isLt]
+  have hi : f i.val = v i - v 0 := by simp only [f, i.isLt, dite_true]
   rw [hi, ← Fin.sum_univ_eq_sum_range
     (fun k => (f (k + 1) - f k) ^ 2) N] at h
   have he (k : Fin N) : (f (k.val + 1) - f k.val) ^ 2 =
@@ -70,9 +70,9 @@ private lemma fin_chain_left_diff_sq_le {N : ℕ}
     have hk : k.val < N + 1 := by omega
     have hk' : k.val + 1 < N + 1 := by omega
     have h1 : f (k.val + 1) = v k.succ - v 0 := by
-      simp only [f, hk', dite_true] <;> rfl
+      simp only [f, hk', dite_true] ; rfl
     have h2 : f k.val = v k.castSucc - v 0 := by
-      simp only [f, hk, dite_true] <;> rfl
+      simp only [f, hk, dite_true] ; rfl
     rw [h1,h2]
     ring
   simpa only [he] using h
@@ -203,7 +203,7 @@ theorem vertexInner_sub_mean_sq_le_directionalEnergy (U : Rect)
       (area U)⁻¹ * ((U.m : ℝ) ^ 2 * horizontalEnergy U (gradient U v) +
         (U.n : ℝ) ^ 2 * verticalEnergy U (gradient U v)) := by
     unfold area
-    field_simp [hm,hn] <;> ring
+    field_simp [hm,hn]
   rw [← he]
   linarith only [h]
 
@@ -309,9 +309,18 @@ theorem square_edge_array_variance_le {r : ℕ} (hr : 0<r)
         b j*((r:ℝ)*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2) =
         coordWeight r j*∑ i : Fin r,(v (nextOrLast i) j-v i j)^2 := by
       dsimp [b,probWeight]
-      field_simp [hr0] <;> ring
-    simp only [mul_sub,Finset.sum_sub_distrib,he] at h
-    exact h
+      field_simp [hr0]
+    calc
+      (∑ j : Fin (r+1), b j * ∑ i : Fin r, a i * (v i j) ^ 2) -
+          ∑ j : Fin (r+1), b j * w j ^ 2 ≤
+          ∑ j : Fin (r+1), b j *
+            ((r : ℝ) * ∑ i : Fin r, (v (nextOrLast i) j - v i j) ^ 2) := by
+        simpa only [mul_sub, Finset.sum_sub_distrib] using h
+      _ = ∑ j : Fin (r+1), coordWeight r j *
+          ∑ i : Fin r, (v (nextOrLast i) j - v i j) ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact he j
   have hcol := coordWeight_variance_le_chainEnergy hr w
   have hd (j : Fin r) :
       w j.succ-w j.castSucc=weightedMean a (fun i => v i j.succ-v i j.castSucc) := by

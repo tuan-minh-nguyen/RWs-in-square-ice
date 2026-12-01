@@ -77,7 +77,7 @@ theorem dyadic_moser_pointwise_bound (a : ℕ → ℝ) (ha : ∀ j, 0 ≤ a j)
     have hh := (mul_le_mul_of_nonneg_left hp hw.le).trans (hpoint j)
     have hi := (mul_le_mul_of_nonneg_left hh
       (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) _)).trans (hbound j)
-    apply (mul_le_mul_right (pow_pos hC (2 ^ j))).mp
+    apply le_of_mul_le_mul_right ?_ (pow_pos hC (2 ^ j))
     calc
       (2 : ℝ) ^ (2 * j + 16) * w * C ^ (2 ^ j) =
           2 ^ (2 * j + 16) * (w * C ^ (2 ^ j)) := by ring
@@ -150,7 +150,7 @@ theorem joinedMoser_shift_sq_le_of_generator
     rw [← pow_mul]
     change joinedWeight U x / m * shift b (f x) ^ (2 * 2 ^ j) ≤ _
     rw [div_mul_eq_mul_div]
-    exact (div_le_div_right hm).mpr hle
+    exact (div_le_div_iff_of_pos_right hm).mpr hle
   have ha0 : 0 < a 0 := by
     have hp := hpoint 0
     exact (mul_pos (div_pos (joinedWeight_pos U x) hm)
@@ -164,6 +164,7 @@ theorem joinedMoser_shift_sq_le_of_generator
     have hd := joinedMoser_doubling_of_generator U hU n hb hβ hshift
       L hL hrow hcol f B hB (hbond n) (hqjoin n)
     rw [hn] at hd
+    push_cast at hd
     have hc := dyadic_doubling_constant j
     have hmul := mul_le_mul_of_nonneg_right hc
       (sq_nonneg (joinedShiftPowerMoment U (2 * 2 ^ j) b f))
@@ -175,11 +176,11 @@ theorem joinedMoser_shift_sq_le_of_generator
     dsimp [a]
     rw [he]
     -- Clear the exact positive normalization on both sides.
-    have hh := (div_le_div_right (pow_pos hm 2)).mpr h
+    have hh := (div_le_div_iff_of_pos_right (pow_pos hm 2)).mpr h
     calc
       joinedShiftPowerMoment U (4 * 2 ^ j) b f / m =
           (m * joinedShiftPowerMoment U (4 * 2 ^ j) b f) / m ^ 2 := by
-        field_simp [hm.ne'] <;> ring
+        field_simp [hm.ne']
       _ ≤ _ := hh
       _ = _ := by rw [div_pow]; ring
   have h := dyadic_moser_pointwise_bound a ha ha0 hrec

@@ -70,7 +70,8 @@ theorem sum_tileDualGradient_flux_mean_sq_le
     have ht := adjointHarmonic_flux_comparison Q (gq q) ν hν hs hC₀ (hA q)
       (A q) (Z q) (restrictTile_dualGradient_harmonic N r hN hr g ν hν P q)
       (cellDualGradient_harmonic Q (gq q) ν hν P)
-    simp only [map_neg,norm_neg,cellDualGradient_flux_mean] at ht
+    simp only [map_neg,norm_neg] at ht
+    rw [cellDualGradient_flux_mean] at ht
     exact ht
   have hgap := tile_coarse_quadratic_gap N r hN hr g ν hν P
   change (∑ q,m*inner ℝ P (B q P))-

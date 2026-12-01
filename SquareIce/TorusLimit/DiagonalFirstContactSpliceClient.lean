@@ -83,7 +83,8 @@ lemma crossesFromOnPath_braid_of_chain {path : List Lattice}
     (hvertices : ∀ z ∈ path, z ∈ braidVertices)
     (hchain : path.IsChain DiagonalAdjacent) :
     CrossesFromOnPath braidHeight (-6, 0) 6 0 1 (0, 0) path := by
-  refine ⟨(6, 0), hhead, hlast, ?_, ?_, ?_,⟩
+  unfold CrossesFromOnPath
+  refine ⟨(6, 0), hhead, hlast, ?_, ?_, ?_,
     signedAgreementPath_braidHeight_of_chain hvertices hchain⟩
   · norm_num [crossingProgress, crossingStart]
   · norm_num [crossingProgress, crossingStart]

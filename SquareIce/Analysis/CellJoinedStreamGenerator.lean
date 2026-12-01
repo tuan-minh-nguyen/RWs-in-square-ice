@@ -36,7 +36,7 @@ private lemma orderedBondIndicator_swap {ι : Type*} [DecidableEq ι]
     (a b x y : ι) :
     orderedBondIndicator a b y x = orderedBondIndicator b a x y := by
   unfold orderedBondIndicator
-  rw [and_comm (y = a) (x = b)]
+  simp only [and_comm]
 
 private lemma cycleRate_skew {ι : Type*} [DecidableEq ι]
     (a b c d x y : ι) :
@@ -401,7 +401,7 @@ theorem joinedStreamGenerator_pairing_eq (U : Rect) (g : Face U → ℝ)
         ∑ x, ∑ y, joinedStreamRate U g x y * (v x * f y) := by
     unfold generatorIncrement
     simp_rw [Finset.mul_sum, hterm, Finset.sum_sub_distrib,
-      Finset.sum_add_distrib, hzero, sub_zero]
+      Finset.sum_add_distrib, hzero, Finset.sum_const_zero, sub_zero]
   rw [he, neg_add, joinedGenerator_pairing_eq, joinedStreamRate_pairing]
   ring
 
@@ -478,7 +478,7 @@ theorem joinedStreamRate_eq_sum_edgeCirculation (U : Rect) (g : Face U → ℝ)
   rw [← Finset.mul_sum]
   congr 1
   unfold o3FaceBondSign
-  simp_rw [add_mul, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+  simp only [add_mul, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib,
     o3_sum_edge_selector]
 
 private lemma o3_sum_face_selector (U : Rect) (g : Face U → ℝ) (a : Face U) :
@@ -600,16 +600,18 @@ theorem cellEdgeCirculation_vertical (U : Rect) (g : Face U → ℝ)
   simp only [if_false, zero_add, sub_zero, mul_sub, Finset.sum_sub_distrib]
   rw [o3_sum_face_selector, o3_sum_face_selector]
 
+private lemma o3_indicator_sub_abs_le {P Q : Prop} [Decidable P] [Decidable Q] :
+    |(if P then (1 : ℝ) else 0) - (if Q then 1 else 0)| ≤
+      if P ∨ Q then 1 else 0 := by
+  by_cases hP : P <;> by_cases hQ : Q <;> simp [hP, hQ]
+
 private lemma o3_copyBondSkew_abs_le (U : Rect) (s : Bool) (e : Edge U)
     (x y : JoinedVertex U) :
     |o3CopyBondSkew U s e x y| ≤
       bondIndicator (copyVertex U s (leftEndpoint U e))
         (copyVertex U s (rightEndpoint U e)) x y := by
   unfold o3CopyBondSkew orderedBondIndicator bondIndicator
-  by_cases h₁ : x = copyVertex U s (leftEndpoint U e) ∧
-      y = copyVertex U s (rightEndpoint U e) <;>
-    by_cases h₂ : x = copyVertex U s (rightEndpoint U e) ∧
-      y = copyVertex U s (leftEndpoint U e) <;> norm_num [h₁, h₂]
+  exact o3_indicator_sub_abs_le
 
 private lemma o3_joinedBondSkew_abs_le (U : Rect) (e : Edge U)
     (x y : JoinedVertex U) :
@@ -641,12 +643,18 @@ private lemma o3_boundary_of_edgeWeight_ne_one (U : Rect) (e : Edge U)
   | inl e =>
     have h : e.2.val = 0 ∨ e.2.val = U.n := by
       by_contra hn
-      exact he (by simp [edgeWeight, coordWeight, hn])
+      apply he
+      change coordWeight U.n e.2 = 1
+      unfold coordWeight
+      rw [if_neg hn]
     exact ⟨Or.inr (Or.inr h), Or.inr (Or.inr h)⟩
   | inr e =>
     have h : e.1.val = 0 ∨ e.1.val = U.m := by
       by_contra hn
-      exact he (by simp [edgeWeight, coordWeight, hn])
+      apply he
+      change coordWeight U.m e.1 = 1
+      unfold coordWeight
+      rw [if_neg hn]
     rcases h with h | h
     · exact ⟨Or.inl h, Or.inl h⟩
     · exact ⟨Or.inr (Or.inl h), Or.inr (Or.inl h)⟩
@@ -665,7 +673,9 @@ theorem cellEdgeCirculation_abs_le_of_adjacent_faces (U : Rect) (g : Face U → 
     have hJ : ¬ (j.val = 0 ∨ j.val = U.n) := by
       intro h
       have hh : edgeWeight U (Sum.inl (i,j)) = (1 : ℝ) / 2 := by
-        simp [edgeWeight, coordWeight, h]
+        change coordWeight U.n j = (1 : ℝ) / 2
+        unfold coordWeight
+        rw [if_pos h]
       linarith
     have hjlt := j.isLt
     have hj0 : 0 < j.val := by omega
@@ -678,7 +688,9 @@ theorem cellEdgeCirculation_abs_le_of_adjacent_faces (U : Rect) (g : Face U → 
     have hI : ¬ (i.val = 0 ∨ i.val = U.m) := by
       intro h
       have hh : edgeWeight U (Sum.inr (i,j)) = (1 : ℝ) / 2 := by
-        simp [edgeWeight, coordWeight, h]
+        change coordWeight U.m i = (1 : ℝ) / 2
+        unfold coordWeight
+        rw [if_pos h]
       linarith
     have hilt := i.isLt
     have hi0 : 0 < i.val := by omega

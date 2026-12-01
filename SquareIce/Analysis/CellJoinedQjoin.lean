@@ -237,11 +237,9 @@ theorem qjoin_at_one_centered_forall_tests (U : Rect) (g : Face U → ℝ) (P : 
     unfold vertexMean vertexInner
     simp only [ψ, mul_one, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
       total_vertexWeight]
-    have he : (area U)⁻¹ * (area U * vertexMean U ψ₀) = vertexMean U ψ₀ := by
-      rw [← mul_assoc, inv_mul_cancel₀ (area_ne_zero U), one_mul]
-    rw [mul_sub, he]
-    change vertexMean U ψ₀ - vertexMean U ψ₀ = 0
-    exact sub_self _
+    rw [← mul_assoc, inv_mul_cancel₀ (area_ne_zero U), one_mul]
+    unfold vertexMean vertexInner
+    simp only [mul_one, sub_self]
   refine ⟨ψ, hmean, hψ, ?_⟩
   intro vplus vminus hvb
   let v : Vertex U → ℝ := fun x => (vplus x + vminus x) / 2
