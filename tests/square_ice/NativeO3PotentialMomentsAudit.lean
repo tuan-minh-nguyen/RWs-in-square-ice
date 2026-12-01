@@ -1,0 +1,28 @@
+import SquareIce.InfiniteVolume.NativeO3PotentialMoments
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq_nonneg
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq_nonneg
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotential_pointwise_sq_le_max
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotential_pointwise_sq_le_max
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.cellPotentialMaxSq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellPotentialMaxSq_four_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellPotentialMaxSq_four_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellBaseDensities_sq_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellBaseDensities_sq_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.canonicalCellCurrent_norm_le
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.canonicalCellCurrent_norm_le
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.nonnegative_triple_le_fourth_second
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.nonnegative_triple_le_fourth_second
