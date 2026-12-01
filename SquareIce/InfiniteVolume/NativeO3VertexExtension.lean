@@ -239,5 +239,158 @@ theorem integral_augmentedLocalVertexValue_sq_le
         intro v _
         ring)
 
+
+/-- Translation covariance of the same weighted vertex extension. -/
+theorem augmentedLocalVertexValue_translate
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect)
+    (Φ : (Face U → ℝ) → Vertex U → ℝ) (z x : Lattice)
+    (a : Ω × GridOffset U) :
+    augmentedLocalVertexValue G U Φ (augmentedJointTranslate U z a) (x-z) =
+      augmentedLocalVertexValue G U Φ a x := by
+  classical
+  unfold augmentedLocalVertexValue
+  apply Finset.sum_congr rfl
+  intro v _
+  have hw : vertexIncidenceWeight U (a.2-offsetCast U z) (x-z) v =
+      vertexIncidenceWeight U a.2 x v := by
+    unfold vertexIncidenceWeight
+    have he : offsetCast U (x-z) = offsetCast U x-offsetCast U z := by
+      apply Prod.ext <;> simp [offsetCast,Int.cast_sub]
+    rw [he]
+    have hiff : a.2-offsetCast U z =
+        offsetCast U x-offsetCast U z+FiniteRangeJointField.vertexResidue U v ↔
+        a.2 = offsetCast U x+FiniteRangeJointField.vertexResidue U v := by
+      constructor <;> intro h
+      · calc
+          a.2 = (a.2-offsetCast U z)+offsetCast U z := by abel
+          _ = _ := by rw [h]; abel
+      · rw [h]; abel
+    simp only [hiff]
+  have hg := augmentedCellFaceData_translate G U z (x-localVertexDisplacement U v) a
+  have hy : x-z-localVertexDisplacement U v =
+      x-localVertexDisplacement U v-z := by abel
+  change vertexIncidenceWeight U (a.2-offsetCast U z) (x-z) v *
+      Φ (augmentedCellFaceData G U (augmentedJointTranslate U z a)
+        (x-z-localVertexDisplacement U v)) v = _
+  rw [hw,hy,hg]
+
+/-- The base-density moment bound of qmom on the physical vertex extension. -/
+theorem exists_nativeExtendedBaseDensitySq_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ) (x : Lattice),
+      (Fintype.card (Face U) : ℝ) ≤ 4^N →
+      1 ≤ s → (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2*s →
+      let G := cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N
+      let μ := (law D).prod (offsetLaw U)
+      (∫ a, augmentedLocalVertexValue G U (fun g => cellBaseEnergyDensity U g P)
+        a x ^ 2 ∂μ) +
+      (∫ a, augmentedLocalVertexValue G U (fun g => cellBaseResidualDensity U g P s)
+        a x ^ 2 ∂μ) ≤ C*s^8 := by
+  obtain ⟨C,hC,hbound⟩ := exists_nativeCellBaseDensities_sq_bound D E hradius hcross S L hL
+  refine ⟨C,hC,?_⟩
+  intro N U P s x hcard hs hN hp hq
+  dsimp only
+  let G := cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N
+  let μ := (law D).prod (offsetLaw U)
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D (actualOddFiniteField D E hradius) N
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let d := fun g => cellBaseEnergyDensity U g P
+  let q := fun g => cellBaseResidualDensity U g P s
+  have hd := integral_augmentedLocalVertexValue_sq_le D G hrange U d x
+  have hq' := integral_augmentedLocalVertexValue_sq_le D G hrange U q x
+  calc
+    _ ≤ (∫ a, vertexInner U (d (A.toFun a)) (d (A.toFun a)) ∂μ) +
+      (∫ a, vertexInner U (q (A.toFun a)) (q (A.toFun a)) ∂μ) := add_le_add hd hq'
+    _ = ∫ a, vertexInner U (d (A.toFun a)) (d (A.toFun a)) +
+      vertexInner U (q (A.toFun a)) (q (A.toFun a)) ∂μ := by
+      rw [integral_add
+        (A.integrable_comp (fun g => vertexInner U (d g) (d g)))
+        (A.integrable_comp (fun g => vertexInner U (q g) (q g)))]
+    _ ≤ _ := hbound N U P s hcard hs hN hp hq
+
+/-- The literal local vertex energy and normalized difference densities. -/
+def canonicalEnergyDensity (U : Rect) (g : Face U → ℝ) (P : Datum2) :
+    Vertex U → ℝ :=
+  let F := localGradient U 1 one_pos g P
+  let R := localResidual U 1 one_pos g P
+  fun v => cellProductDensity U F F v + cellProductDensity U R R v
+
+def canonicalDifferenceDensity (U : Rect) (g : Face U → ℝ) (P : Datum2)
+    (s : ℝ) : Vertex U → ℝ :=
+  let Z := localGradient U 1 one_pos g P-localResidual U 1 one_pos g P
+  fun v => s⁻¹*cellProductDensity U Z Z v
+
+/-- The exact mean energy identity on the full weighted vertex extension. -/
+theorem integral_augmentedEnergyDensity_eq_coarse
+    (D : StationaryModel) (G : AugmentedBoundedCovariantFaceField)
+    (hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite)
+    (U : Rect) (P : Datum2) (x : Lattice) :
+    (∫ a, augmentedLocalVertexValue G U (fun g => canonicalEnergyDensity U g P)
+      a x ∂(law D).prod (offsetLaw U)) =
+      ∫ a, inner ℝ P (CelisoDuality.cellCoarse U
+        (augmentedCellFaceData G U a 0) 1 one_pos P) ∂(law D).prod (offsetLaw U) := by
+  rw [integral_augmentedLocalVertexValue D G hrange U]
+  apply integral_congr_ae
+  exact ae_of_all _ (fun a => by
+    let g := augmentedCellFaceData G U a 0
+    let F := localGradient U 1 one_pos g P
+    let R := localResidual U 1 one_pos g P
+    change (area U)⁻¹*∑ v : Vertex U, vertexWeight U v*
+      (cellProductDensity U F F v+cellProductDensity U R R v) = _
+    simp only [mul_add,Finset.sum_add_distrib]
+    rw [cellProductDensity_mean_eq_inner,cellProductDensity_mean_eq_inner,
+      real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq]
+    simpa only [one_mul,F,R,g] using
+      (FiniteCell.Response.Grid.celmass_coarseEnergy U g 1 one_pos P).symm)
+
+/-- Exact normalized residual-density mean: retain the original datum
+subtraction, with no rate assumption. -/
+theorem mul_integral_augmentedDifferenceDensity_eq_sub
+    (D : StationaryModel) (G : AugmentedBoundedCovariantFaceField)
+    (hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite)
+    (U : Rect) (P : Datum2) {s : ℝ} (hs : 0 < s) (x : Lattice) :
+    s*(∫ a, augmentedLocalVertexValue G U (fun g => canonicalDifferenceDensity U g P s)
+      a x ∂(law D).prod (offsetLaw U)) =
+      (∫ a, augmentedLocalVertexValue G U (fun g => canonicalEnergyDensity U g P)
+      a x ∂(law D).prod (offsetLaw U)) -
+      2*inner ℝ (WithLp.fst P) (WithLp.snd P) := by
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let μ := (law D).prod (offsetLaw U)
+  rw [integral_augmentedEnergyDensity_eq_coarse D G hrange U P x,
+    integral_augmentedLocalVertexValue D G hrange U]
+  have he (a : Ω × GridOffset U) :
+      (area U)⁻¹*∑ v : Vertex U, vertexWeight U v*
+        canonicalDifferenceDensity U (A.toFun a) P s v =
+      s⁻¹*‖localGradient U 1 one_pos (A.toFun a) P-
+        localResidual U 1 one_pos (A.toFun a) P‖^2 := by
+    let Z := localGradient U 1 one_pos (A.toFun a) P-
+      localResidual U 1 one_pos (A.toFun a) P
+    change (area U)⁻¹*∑ v : Vertex U, vertexWeight U v*
+        (s⁻¹*cellProductDensity U Z Z v) = s⁻¹*‖Z‖^2
+    have h : (∑ v : Vertex U, vertexWeight U v*
+        (s⁻¹*cellProductDensity U Z Z v)) =
+        s⁻¹*∑ v : Vertex U, vertexWeight U v*cellProductDensity U Z Z v := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro v _
+      ring
+    rw [h]
+    calc
+      _ = s⁻¹*((area U)⁻¹*∑ v : Vertex U, vertexWeight U v*
+          cellProductDensity U Z Z v) := by ring
+      _ = _ := by rw [cellProductDensity_mean_eq_inner,real_inner_self_eq_norm_sq]
+  change s*(∫ a, (area U)⁻¹*∑ v : Vertex U, vertexWeight U v*
+      canonicalDifferenceDensity U (A.toFun a) P s v ∂μ) = _
+  rw [integral_congr_ae (ae_of_all _ he),integral_const_mul,← mul_assoc,
+    mul_inv_cancel₀ hs.ne',one_mul]
+  simpa only [one_mul,SquareIce.CelisoDuality.AEChangingCellResidual.localDifferenceMoment]
+    using SquareIce.CelisoDuality.AEChangingCellResidual.localDifference_moment_eq U A μ 1 one_pos P
+
+
 end
 end SquareIce.InfiniteVolume.NativeO3VertexExtension
