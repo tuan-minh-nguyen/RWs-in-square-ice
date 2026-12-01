@@ -400,6 +400,8 @@ import SquareIce.Analysis.GeneralPActionTransference
 import SquareIce.InfiniteVolume.GeneralPPhaseTransference
 import SquareIce.Components.OriginalCellAnisotropy
 import SquareIce.Analysis.B2A2RawL2
+import SquareIce.Analysis.B2A2MassZeroRawL2
+import SquareIce.Analysis.B2A2MassZeroRawL2Client
 import SquareIce.Probability.AdaptiveDomainMarkov
 import SquareIce.TorusLimit.WiredRootedPathFKG
 import SquareIce.Analysis.RawConvolutionYoung

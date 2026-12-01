@@ -313,6 +313,7 @@ AUDITS = [
     "GeneralPTransferenceAudit.lean",
     "OriginalCellAnisotropyAudit.lean",
     "B2A2RawL2Audit.lean",
+    "B2A2MassZeroRawL2Audit.lean",
     "AdaptiveDomainMarkovAudit.lean",
     "WiredRootedPathFKGAudit.lean",
     "MassiveB1A2UntruncatedL2Audit.lean",
