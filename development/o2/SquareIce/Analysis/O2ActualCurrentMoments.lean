@@ -820,6 +820,100 @@ theorem forwardResidual_eight_le_countBudgetSum {U : Rect}
     _ = ((N:ℝ)+T)^8*(B j)^8 := mul_pow _ _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left hsum (by positivity)
 
+
+/-- Use the existing finite-offset construction to realize the actual
+fair checkerboard phase. The extra independent bit is discarded by
+a measure-preserving map, not fixed to a deterministic value. -/
+def phaseRect : Rect where
+  m := 2
+  n := 2
+  hm := by decide
+  hn := by decide
+
+def phaseOfOffset (a : GridOffset phaseRect) :
+    PhaseAugmented.Phase := a.1+a.2
+
+def phaseStateOfOffset (a : Environment × GridOffset phaseRect) :
+    PhaseAugmented.Ω := (a.1,phaseOfOffset a.2)
+
+theorem phaseOfOffset_translate (z : Lattice) (a : GridOffset phaseRect) :
+    phaseOfOffset (a-offsetCast phaseRect z) =
+      PhaseAugmented.phaseIncrement z+phaseOfOffset a := by
+  change (a.1-(z.1:ZMod 2))+(a.2-(z.2:ZMod 2)) =
+    (z.1:ZMod 2)+(z.2:ZMod 2)+(a.1+a.2)
+  have h (b : ZMod 2) : -b = b := by
+    fin_cases b <;> decide
+  simp only [sub_eq_add_neg,h]
+  ac_rfl
+
+theorem phaseStateOfOffset_translate (z : Lattice)
+    (a : Environment × GridOffset phaseRect) :
+    phaseStateOfOffset (jointTranslate phaseRect z a) =
+      PhaseAugmented.augTranslate z (phaseStateOfOffset a) := by
+  apply Prod.ext
+  · rfl
+  · exact phaseOfOffset_translate z a.2
+
+/-- Each fibre of the phase map has exactly two elements. -/
+def phaseOffsetFiberEquiv (σ : PhaseAugmented.Phase) :
+    (phaseOfOffset ⁻¹' ({σ} : Set PhaseAugmented.Phase)) ≃
+      PhaseAugmented.Phase where
+  toFun a := a.1.1
+  invFun b := ⟨(b,σ-b),by
+    change b+(σ-b) = σ
+    abel⟩
+  left_inv a := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · have h : a.1.1+a.1.2 = σ := a.2
+      change σ-a.1.1 = a.1.2
+      rw [← h]
+      abel
+  right_inv _ := rfl
+
+theorem measurePreserving_phaseOfOffset :
+    MeasurePreserving phaseOfOffset (offsetLaw phaseRect) PhaseAugmented.phaseLaw := by
+  classical
+  have hm : Measurable phaseOfOffset := measurable_of_finite _
+  refine ⟨hm,?_⟩
+  apply Measure.ext_of_singleton
+  intro σ
+  letI := Fintype.ofFinite (phaseOfOffset ⁻¹' ({σ} : Set PhaseAugmented.Phase))
+  letI := Fintype.ofFinite ({σ} : Set PhaseAugmented.Phase)
+  rw [Measure.map_apply hm (measurableSet_singleton σ)]
+  unfold offsetLaw PhaseAugmented.phaseLaw
+  rw [PMF.toMeasure_uniformOfFintype_apply _ ((measurableSet_singleton σ).preimage hm),
+    PMF.toMeasure_uniformOfFintype_apply _ (measurableSet_singleton σ),
+    Fintype.card_congr (phaseOffsetFiberEquiv σ)]
+  change (Fintype.card (ZMod 2) : ℝ≥0∞) / Fintype.card (ZMod 2 × ZMod 2) =
+    (Fintype.card ({σ} : Set PhaseAugmented.Phase) : ℝ≥0∞) / Fintype.card (ZMod 2)
+  simp only [Fintype.card_prod,ZMod.card,Fintype.card_ofSubsingleton]
+  norm_num
+
+theorem measurePreserving_phaseStateOfOffset (D : StationaryModel) :
+    MeasurePreserving phaseStateOfOffset (jointLaw D phaseRect) (PhaseAugmented.law D) := by
+  exact (MeasurePreserving.id D.π).prod measurePreserving_phaseOfOffset
+
+/-- A phase-dependent current can be evaluated on the actual offset path
+without losing its phase dependence or changing its initial law. -/
+def liftPhaseCurrent (V : Axis → PhaseAugmented.Ω → ℝ) :
+    Axis → (Environment × GridOffset phaseRect) → ℝ :=
+  fun i a => V i (phaseStateOfOffset a)
+
+theorem liftPhaseCurrent_translate (V : Axis → PhaseAugmented.Ω → ℝ)
+    (z : Lattice) (i : Axis) (a : Environment × GridOffset phaseRect) :
+    qfbCurrentTranslate (liftPhaseCurrent V) z i a =
+      V i (PhaseAugmented.augTranslate z (phaseStateOfOffset a)) := by
+  change V i (phaseStateOfOffset (jointTranslate phaseRect z a)) = _
+  rw [phaseStateOfOffset_translate]
+
+theorem phaseStateOfOffset_skeleton (a : Environment × GridOffset phaseRect)
+    (start : Lattice) (C : ℕ → Choice) (k : ℕ) :
+    phaseStateOfOffset (tiledSkeletonState phaseRect a start C k) =
+      PhaseAugmented.augTranslate (walkState start C k) (phaseStateOfOffset a) :=
+  phaseStateOfOffset_translate _ _
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
