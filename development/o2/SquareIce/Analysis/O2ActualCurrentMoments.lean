@@ -1288,6 +1288,109 @@ theorem exists_uniform_largeCountWeight_lintegral :
   rw [hr,← ofReal_integral_eq_lintegral_ofReal h.1 (ae_of_all _ hF)]
   exact ENNReal.ofReal_le_ofReal h.2
 
+
+/-- Evaluation of the recursive dyadic bound commutes with holding the
+initial augmented environment fixed. -/
+theorem blockBound_joint_eq {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (q : (Environment × GridOffset U) × QuenchedSpace) (n : ℕ) :
+    ∀ l, blockBound (fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2) l n q =
+        blockBound (qfbRawCompletedProcess V q.1 start) l n q.2 := by
+  induction n with
+  | zero => intro l; rfl
+  | succ n ih =>
+    intro l
+    simp only [blockBound,ih]
+
+/-- A single measurable nonnegative random variable controls the eighth
+power of the actual forward residual simultaneously at every time in [0,T].
+The third term is supported only on the large-count event. -/
+def forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (T : ℝ) (n : ℕ) (q : (Environment × GridOffset U) × QuenchedSpace) : ℝ≥0∞ :=
+  6 * ENNReal.ofReal ((blockBound
+    (fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2) 0 n q)^8) +
+  390625 * (∑ k ∈ Finset.range (2^n+1), ENNReal.ofReal
+    ((q.2.1 k)^8*currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)) +
+  ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal
+    (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+
+theorem measurable_forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (T : ℝ) (n : ℕ) :
+    Measurable (forwardMaxMajorant V start T n) := by
+  have hs (k : ℕ) : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)) :=
+    (measurable_currentBudget V hV).comp
+      ((measurable_tiledSkeletonState_uncurry U start k).comp
+        (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
+  have hgap (k : ℕ) : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.1 k) :=
+    (measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)
+  have hd := (measurable_blockBound _
+    (measurable_rawCompletedProcess_joint V hV start) n 0).pow_const 8
+  unfold forwardMaxMajorant
+  exact ((hd.ennreal_ofReal.const_mul 6).add
+    ((Finset.measurable_sum _ fun k _ =>
+      (((hgap k).pow_const 8).mul ((hs k).pow_const 8)).ennreal_ofReal).const_mul 390625)).add
+      (Measurable.tsum fun k => ((measurable_largeCountWeight T k).comp
+        (measurable_fst.comp measurable_snd)).mul ((hs k).pow_const 8).ennreal_ofReal)
+
+theorem forwardResidual_eight_le_forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (q : (Environment × GridOffset U) × QuenchedSpace)
+    (hg : GoodRateTwoGaps q.2.1) (n : ℕ) {T t : ℝ}
+    (ht : 0 ≤ t) (htT : t ≤ T) (hn : 8*T ≤ (2:ℝ)^n) :
+
+    ENNReal.ofReal ((qfbForwardResidual U V q.1 start t q.2)^8) ≤
+      forwardMaxMajorant V start T n q := by
+  let N := (realizedJumpClock q.2.1).count T
+  let B := fun k => currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)
+  by_cases hN : N ≤ 2^n
+  · have h := forwardResidual_eight_le_dyadic_and_holdingSum V q.1 start q.2 hg
+      n ht htT hN
+    have hsum : (∑ k ∈ Finset.range (N+1), (q.2.1 k)^8*(B k)^8) ≤
+        ∑ k ∈ Finset.range (2^n+1), (q.2.1 k)^8*(B k)^8 := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · exact Finset.range_mono (Nat.succ_le_succ hN)
+      · intro k hk hnot
+        positivity
+    have hh := h.trans (add_le_add_left
+      (mul_le_mul_of_nonneg_left hsum (by norm_num : (0:ℝ)≤390625)) _)
+    apply (ENNReal.ofReal_le_ofReal hh).trans
+    rw [ENNReal.ofReal_add (by positivity) (by positivity),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤6),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤390625),
+      ENNReal.ofReal_sum_of_nonneg (fun k _ => by positivity)]
+    unfold forwardMaxMajorant
+    rw [blockBound_joint_eq V start q n 0]
+    norm_num only [ENNReal.ofReal_ofNat]
+    exact le_add_of_nonneg_right (zero_le _)
+  · have hN' : 8*T < (N:ℝ) := by
+      apply lt_of_le_of_lt hn
+      exact_mod_cast (lt_of_not_ge hN)
+    have h := forwardResidual_eight_le_countBudgetSum V q.1 start q.2 hg ht htT
+    have htail : ENNReal.ofReal (((N:ℝ)+T)^8 *
+        ∑ k ∈ Finset.range (N+1), (B k)^8) =
+        ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal ((B k)^8) := by
+      rw [ENNReal.ofReal_mul (by positivity),
+        ENNReal.ofReal_sum_of_nonneg (fun k _ => by positivity),Finset.mul_sum]
+      rw [tsum_eq_sum (s := Finset.range (N+1))]
+      · apply Finset.sum_congr rfl
+        intro k hk
+        have hk' : k ≤ N := by have := Finset.mem_range.mp hk; omega
+        simp only [largeCountWeight,N,if_pos ⟨hN',hk'⟩]
+      · intro k hk
+        have hk' : ¬k ≤ N := by intro hh; exact hk (Finset.mem_range.mpr (by omega))
+        simp [largeCountWeight,←N,hk']
+    apply (ENNReal.ofReal_le_ofReal h).trans
+    change ENNReal.ofReal (((N:ℝ)+T)^8 *
+        ∑ k ∈ Finset.range (N+1), (B k)^8) ≤ _
+    rw [htail]
+    exact le_add_of_nonneg_left (zero_le _)
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
