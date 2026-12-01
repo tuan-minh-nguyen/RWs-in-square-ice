@@ -79,8 +79,17 @@ theorem sum_tileMeanPairing (d : EuclideanSpace ℝ (Fin 2))
     (∑ q : Fin N × Fin N,tileMass N r hN hr*
       inner ℝ d (datumMean (smallSquare r hr) (restrictTileEdge N r hN hr q F))) =
       inner ℝ d (datumMean (largeSquare N r hN hr) F) := by
-  simp_rw [← datum_constant_inner,← restrictTile_datumConstant N r hN hr]
-  exact sum_tileInner N r hN hr (datumConstant (largeSquare N r hN hr) d) F
+  calc
+    _ = ∑ q : Fin N × Fin N,tileMass N r hN hr*
+        inner ℝ (restrictTileEdge N r hN hr q
+          (datumConstant (largeSquare N r hN hr) d))
+          (restrictTileEdge N r hN hr q F) := by
+      apply Finset.sum_congr rfl
+      intro q _
+      rw [restrictTile_datumConstant,datum_constant_inner]
+    _ = inner ℝ (datumConstant (largeSquare N r hN hr) d) F :=
+      sum_tileInner N r hN hr _ F
+    _ = _ := datum_constant_inner _ d F
 
 theorem sum_tileAdjointMeanPairing (ν : ℝ)
     (g : Face (largeSquare N r hN hr) → ℝ) (d : EuclideanSpace ℝ (Fin 2))
@@ -91,9 +100,19 @@ theorem sum_tileAdjointMeanPairing (ν : ℝ)
           (restrictTileFace N r hN hr q g)) (restrictTileEdge N r hN hr q F)))) =
       inner ℝ d (datumMean (largeSquare N r hN hr)
         (adjointFlux ν (streamOperator (largeSquare N r hN hr) g) F)) := by
-  simp_rw [← datum_constant_inner,← restrictTile_datumConstant N r hN hr]
-  exact sum_tileAdjointPairing N r hN hr ν g
-    (datumConstant (largeSquare N r hN hr) d) F
+  calc
+    _ = ∑ q : Fin N × Fin N,tileMass N r hN hr*
+        inner ℝ (restrictTileEdge N r hN hr q
+          (datumConstant (largeSquare N r hN hr) d))
+          (adjointFlux ν (streamOperator (smallSquare r hr)
+            (restrictTileFace N r hN hr q g)) (restrictTileEdge N r hN hr q F)) := by
+      apply Finset.sum_congr rfl
+      intro q _
+      rw [restrictTile_datumConstant,datum_constant_inner]
+    _ = inner ℝ (datumConstant (largeSquare N r hN hr) d)
+        (adjointFlux ν (streamOperator (largeSquare N r hN hr) g) F) :=
+      sum_tileAdjointPairing N r hN hr ν g _ F
+    _ = _ := datum_constant_inner _ d _
 
 theorem restrictTile_dualGradient_harmonic
     (g : Face (largeSquare N r hN hr) → ℝ) (ν : ℝ) (hν : 0<ν)
