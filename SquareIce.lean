@@ -1069,6 +1069,7 @@ import SquareIce.Probability.CorrectedNaturalTwoPrefixVisibilityClient
 -- O1 accepted conditional transport E1, E and C.
 import SquareIce.TorusLimit.BalancedPlaneE1
 import SquareIce.TorusLimit.BalancedPlaneE1Client
+import SquareIce.TorusLimit.CommonLawBatch
 import SquareIce.Analysis.CumulativeNormalizedGeneration
 import SquareIce.Analysis.CumulativeNormalizedGenerationClient
 import SquareIce.Components.ExternalBoundaryNesting
@@ -1115,6 +1116,7 @@ import SquareIce.Analysis.CumulativePhysicalCovarianceRangeClient
 -- O1 follow-on: two-orientation circuits and the quiet-cover boundary (m4/d3).
 import SquareIce.Components.ActualProtectiveCircuitOrientation
 import SquareIce.Components.ActualProtectiveCircuitOrientationClient
+import SquareIce.Components.EnclosingCircuitProbability
 
 -- O1 follow-on: native source-energy dictionary and logarithmic original second moment (m1/d1).
 import SquareIce.Components.ActualNormalizedSourceEnergy
@@ -1921,8 +1923,10 @@ import SquareIce.Analysis.O3CycleError
 import SquareIce.Analysis.O3CellMixingAverage
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
+import SquareIce.Analysis.O3PrimalGapClient
 import SquareIce.Analysis.O3NormalizedFluxExpectation
 import SquareIce.Analysis.O3SingleScaleContraction
+import SquareIce.Analysis.O3SingleScaleContractionClient
 import SquareIce.Analysis.O3PolynomialCutoff
 import SquareIce.Analysis.O3CutoffEnergyComparison
 import SquareIce.Analysis.O3SingleScaleLocalized

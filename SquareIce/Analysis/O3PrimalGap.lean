@@ -74,13 +74,7 @@ theorem tile_primal_quadratic_gap
       ν * ∑ q : Fin N × Fin N, tileMass N r hN hr *
         (‖restrictTileEdge N r hN hr q F - Fq q‖ ^ 2 +
          ‖restrictTileEdge N r hN hr q R - Rq q‖ ^ 2) := by
-  dsimp only
-  let U := largeSquare N r hN hr
-  let Q := smallSquare r hr
-  let F := celmassF U g ν hν P
-  let R := celmassR U g ν hν P
-  let Fq := fun q => celmassF Q (restrictTileFace N r hN hr q g) ν hν P
-  let Rq := fun q => celmassR Q (restrictTileFace N r hN hr q g) ν hν P
+  intros U Q F R Fq Rq
   let m := tileMass N r hN hr
   let D := (∑ q : Fin N × Fin N, m *
       inner ℝ P (coarseOperator ν hν
@@ -105,8 +99,18 @@ theorem tile_primal_quadratic_gap
     rw [he]
     dsimp only [a,b]
     abel
-  simp_rw [heminus] at hminus
-  change D = ν * ∑ q : Fin N × Fin N, m * ‖b q - a q‖ ^ 2 at hminus
+  change D = ν * ∑ q : Fin N × Fin N, m *
+    ‖restrictTileEdge N r hN hr q (cellDualGradient U g ν hν P) -
+      cellDualGradient Q (restrictTileFace N r hN hr q g) ν hν P‖ ^ 2 at hminus
+  have hminusSum :
+      (∑ q : Fin N × Fin N, m *
+        ‖restrictTileEdge N r hN hr q (cellDualGradient U g ν hν P) -
+          cellDualGradient Q (restrictTileFace N r hN hr q g) ν hν P‖ ^ 2) =
+        ∑ q : Fin N × Fin N, m * ‖b q - a q‖ ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro q _
+    rw [heminus q]
+  rw [hminusSum] at hminus
   have hplus := tile_coarse_quadratic_gap N r hN hr (-g) ν hν
     (fluxReflection _ P)
   dsimp only at hplus
@@ -114,8 +118,38 @@ theorem tile_primal_quadratic_gap
       restrictTileFace N r hN hr q (-g) = -restrictTileFace N r hN hr q g := by
     funext z
     rfl
-  simp_rw [hface, coarseQuadratic_streamNeg_fluxReflection,
-    cellDualGradient_streamNeg_fluxReflection] at hplus
+  have hquadTiles :
+      (∑ q : Fin N × Fin N, tileMass N r hN hr *
+        inner ℝ (fluxReflection _ P) (coarseOperator ν hν
+          (streamOperator (smallSquare r hr) (restrictTileFace N r hN hr q (-g)))
+          (datumConstant (smallSquare r hr)) (potZero (smallSquare r hr))
+          (solZero (smallSquare r hr)) (fluxReflection _ P))) =
+        ∑ q : Fin N × Fin N, tileMass N r hN hr *
+          inner ℝ P (coarseOperator ν hν
+            (streamOperator (smallSquare r hr) (restrictTileFace N r hN hr q g))
+            (datumConstant (smallSquare r hr)) (potZero (smallSquare r hr))
+            (solZero (smallSquare r hr)) P) := by
+    apply Finset.sum_congr rfl
+    intro q _
+    rw [hface q, coarseQuadratic_streamNeg_fluxReflection]
+  have hgradSum :
+      (∑ q : Fin N × Fin N, tileMass N r hN hr *
+        ‖restrictTileEdge N r hN hr q
+            (cellDualGradient (largeSquare N r hN hr) (-g) ν hν (fluxReflection _ P)) -
+          cellDualGradient (smallSquare r hr) (restrictTileFace N r hN hr q (-g)) ν hν
+            (fluxReflection _ P)‖ ^ 2) =
+        ∑ q : Fin N × Fin N, m *
+          ‖restrictTileEdge N r hN hr q (-(F+R)) - (-(Fq q+Rq q))‖ ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro q _
+    dsimp only [m,F,R,Fq,Rq]
+    rw [hface q,
+      cellDualGradient_streamNeg_fluxReflection (largeSquare N r hN hr) g ν hν P,
+      cellDualGradient_streamNeg_fluxReflection (smallSquare r hr)
+        (restrictTileFace N r hN hr q g) ν hν P]
+  rw [hquadTiles,
+    coarseQuadratic_streamNeg_fluxReflection (largeSquare N r hN hr) g ν hν P,
+    hgradSum] at hplus
   have heplus (q : Fin N × Fin N) :
       restrictTileEdge N r hN hr q (-(F+R)) - (-(Fq q+Rq q)) =
         -(a q+b q) := by
@@ -128,11 +162,19 @@ theorem tile_primal_quadratic_gap
     abel
   change D = ν * ∑ q : Fin N × Fin N, m *
     ‖restrictTileEdge N r hN hr q (-(F+R)) - (-(Fq q+Rq q))‖ ^ 2 at hplus
-  simp_rw [heplus,norm_neg] at hplus
+  have hplusSum :
+      (∑ q : Fin N × Fin N, m *
+        ‖restrictTileEdge N r hN hr q (-(F+R)) - (-(Fq q+Rq q))‖ ^ 2) =
+        ∑ q : Fin N × Fin N, m * ‖a q + b q‖ ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro q _
+    rw [heplus q, norm_neg]
+  rw [hplusSum] at hplus
   have hpar (q : Fin N × Fin N) :
       ‖b q - a q‖ ^ 2 + ‖a q + b q‖ ^ 2 =
         2 * (‖a q‖ ^ 2 + ‖b q‖ ^ 2) := by
-    rw [norm_sub_sq_real,norm_add_sq_real,real_inner_comm (b q) (a q)] <;> ring
+    rw [norm_sub_sq_real,norm_add_sq_real,real_inner_comm (b q) (a q)]
+    ring
   have hsum :
       (∑ q : Fin N × Fin N, m * ‖b q-a q‖^2) +
         (∑ q : Fin N × Fin N, m * ‖a q+b q‖^2) =
