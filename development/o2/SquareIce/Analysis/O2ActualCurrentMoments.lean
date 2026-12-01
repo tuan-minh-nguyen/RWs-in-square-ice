@@ -3,6 +3,7 @@ import SquareIce.Analysis.O2DyadicPathMaximum
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Probability.RealizedClockRandomCountOccupation
 import SquareIce.Probability.TiledCorrectorForwardBackwardResidualIntegrability
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Eighth powers of the actual completed-arrival current
@@ -913,6 +914,120 @@ theorem phaseStateOfOffset_skeleton (a : Environment × GridOffset phaseRect)
     phaseStateOfOffset (tiledSkeletonState phaseRect a start C k) =
       PhaseAugmented.augTranslate (walkState start C k) (phaseStateOfOffset a) :=
   phaseStateOfOffset_translate _ _
+
+
+/-- Exponential tilting of the exact rate-two Poisson mass.
+No probabilistic exponential-moment theorem is needed. -/
+theorem rateTwoPoissonWeight_double_time (T : ℝ) (n : ℕ) :
+    rateTwoPoissonWeight T n =
+      Real.exp (2*T)*(1/2:ℝ)^n*rateTwoPoissonWeight (2*T) n := by
+  unfold rateTwoPoissonWeight
+  have h : (2*T)^n = (1/2:ℝ)^n*(2*(2*T))^n := by
+    rw [←mul_pow]
+    congr 1
+    ring
+  rw [h]
+  calc
+    _ = (Real.exp (2*T)*Real.exp (-(2*(2*T))))*
+        ((1/2:ℝ)^n*(2*(2*T))^n)/(n.factorial:ℝ) := by
+      rw [←Real.exp_add]
+      congr 2
+      ring_nf
+    _ = _ := by ring
+
+/-- On the large-count event, exponential tilting absorbs the degree-nine
+polynomial, using only eighth powers of the spatial current. -/
+theorem exists_uniform_largeCount_weight :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ T ≥ (0:ℝ), ∀ n : ℕ,
+      (if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0) *
+        rateTwoPoissonWeight T n ≤ K*rateTwoPoissonWeight (2*T) n := by
+  let f : ℕ → ℝ := fun n => ((n:ℝ)+1)^9*(3/4:ℝ)^n
+  have hf : Summable f := by
+    have hs : Summable (fun n : ℕ => (n:ℝ)^9*(3/4:ℝ)^n) :=
+      summable_pow_mul_geometric_of_norm_lt_one 9 (by norm_num)
+    have hs' := (summable_nat_add_iff
+      (f := fun n : ℕ => (n:ℝ)^9*(3/4:ℝ)^n) 1).2 hs
+    apply (hs'.mul_left (4/3:ℝ)).congr
+    intro n
+    dsimp [f]
+    rw [Nat.cast_add,Nat.cast_one,pow_succ]
+    ring
+  have hfn (n : ℕ) : 0 ≤ f n := by dsimp [f]; positivity
+  let K := 256 * ∑' n, f n
+  have hK : 0 ≤ K := mul_nonneg (by norm_num) (tsum_nonneg hfn)
+  refine ⟨K,hK,fun T hT n => ?_⟩
+  split_ifs with hn
+  · have hlog : (1/3:ℝ) ≤ Real.log (3/2) := by
+      have h := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2/3)
+      rw [show (2/3:ℝ) = (3/2:ℝ)⁻¹ by norm_num,Real.log_inv] at h
+      linarith
+    have hexp : Real.exp (2*T) ≤ (3/2:ℝ)^n := by
+      rw [←Real.exp_log (by norm_num : (0:ℝ)<3/2),←Real.exp_nat_mul]
+      apply Real.exp_le_exp.mpr
+      nlinarith only [hn,mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg n)]
+    have hpow : ((n:ℝ)+T)^8*((n:ℝ)+1) ≤ 256*((n:ℝ)+1)^9 := by
+      have hp := pow_le_pow_left₀ (show 0 ≤ (n:ℝ)+T by positivity)
+        (show (n:ℝ)+T ≤ 2*((n:ℝ)+1) by linarith [Nat.cast_nonneg n]) 8
+      calc
+        _ ≤ (2*((n:ℝ)+1))^8*((n:ℝ)+1) :=
+          mul_le_mul_of_nonneg_right hp (by positivity)
+        _ = _ := by ring
+    rw [rateTwoPoissonWeight_double_time T n]
+    have he : Real.exp (2*T)*(1/2:ℝ)^n ≤ (3/4:ℝ)^n := by
+      calc
+        _ ≤ (3/2:ℝ)^n*(1/2:ℝ)^n :=
+          mul_le_mul_of_nonneg_right hexp (by positivity)
+        _ = _ := by rw [←mul_pow]; norm_num
+    have hterm : ((n:ℝ)+T)^8*((n:ℝ)+1)*
+        (Real.exp (2*T)*(1/2:ℝ)^n) ≤ K := by
+      calc
+        _ ≤ (256*((n:ℝ)+1)^9)*(3/4:ℝ)^n :=
+          mul_le_mul hpow he (by positivity) (by positivity)
+        _ = 256*f n := by dsimp [f]; ring
+        _ ≤ K := mul_le_mul_of_nonneg_left (hf.le_tsum n (fun j _ => hfn j))
+          (by norm_num)
+    rw [←mul_assoc]
+    exact mul_le_mul_of_nonneg_right hterm
+      (rateTwoPoissonWeight_nonneg (by positivity) n)
+  · rw [zero_mul]
+    exact mul_nonneg hK (rateTwoPoissonWeight_nonneg (by positivity) n)
+
+/-- The tail polynomial is integrable under the original Poisson law,
+with a bound uniform in the continuous-time horizon. -/
+theorem exists_uniform_largeCount_integral :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (T : ℝ) (hT : 0 ≤ T),
+      let F := fun n : ℕ =>
+        if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+      Integrable F (ProbabilityTheory.poissonMeasure (clockRate T hT)) ∧
+        (∫ n, F n ∂ProbabilityTheory.poissonMeasure (clockRate T hT)) ≤ K := by
+  obtain ⟨K,hK,hbound⟩ := exists_uniform_largeCount_weight
+  refine ⟨K,hK,fun T hT => ?_⟩
+  dsimp only
+  let F := fun n : ℕ => if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+  have hF (n : ℕ) : 0 ≤ F n := by dsimp [F]; split_ifs <;> positivity
+  have hs : Summable (fun n => F n*rateTwoPoissonWeight T n) :=
+    Summable.of_nonneg_of_le
+      (fun n => mul_nonneg (hF n) (rateTwoPoissonWeight_nonneg hT n))
+      (hbound T hT) ((summable_rateTwoPoissonWeight (2*T)).mul_left K)
+  have hi : Integrable F (ProbabilityTheory.poissonMeasure (clockRate T hT)) := by
+    rw [ProbabilityTheory.integrable_poissonMeasure_iff]
+    apply hs.congr
+    intro n
+    rw [Real.norm_of_nonneg (hF n)]
+    simp only [rateTwoPoissonWeight,coe_clockRate]
+    ring
+  refine ⟨hi,?_⟩
+  rw [ProbabilityTheory.integral_poissonMeasure' hi]
+  calc
+    _ = ∑' n, F n*rateTwoPoissonWeight T n := by
+      apply tsum_congr
+      intro n
+      simp only [rateTwoPoissonWeight,coe_clockRate,smul_eq_mul]
+      ring
+    _ ≤ ∑' n, K*rateTwoPoissonWeight (2*T) n :=
+      Summable.tsum_le_tsum (hbound T hT) hs
+        ((summable_rateTwoPoissonWeight (2*T)).mul_left K)
+    _ = K := by rw [tsum_mul_left,tsum_rateTwoPoissonWeight,mul_one]
 
 end
 
