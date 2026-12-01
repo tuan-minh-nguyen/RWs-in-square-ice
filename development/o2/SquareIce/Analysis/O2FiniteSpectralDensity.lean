@@ -180,11 +180,11 @@ theorem ae_nonneg_covariancePolynomial (ν : Measure Torus) [IsFiniteMeasure ν]
   have h := integral_eq_covariancePolynomial ν s c hzero hν f
   have hre := congrArg (RCLike.re : ℂ → ℝ) h
   change RCLike.re (∫ x, f x ∂ν) =
-    RCLike.re (∫ x, f x * P x) at hre
+    RCLike.re (∫ x, (f * P) x) at hre
   rw [← integral_re (integrable_continuous ν f),
     ← integral_re (integrable_continuous volume (f * P))] at hre
   have hleft (x : Torus) : RCLike.re (f x) = g x := rfl
-  have hright (x : Torus) : RCLike.re (f x * P x) = g x * (P x).re := by
+  have hright (x : Torus) : RCLike.re ((f * P) x) = g x * (P x).re := by
     change ((g x : ℂ) * P x).re = _
     simp [Complex.mul_re]
   simp_rw [hleft,hright] at hre

@@ -38,7 +38,7 @@ theorem splitting_threshold (a J : ℕ) (T L B : ℝ) (_hT : 0 ≤ T)
       _ = _ := by rw [← pow_add]; congr 1; omega
   unfold dyadicRate
   have htwo : (0 : ℝ) < 2 ^ J := by positivity
-  rw [one_div, inv_pow, ← div_eq_mul_inv, div_le_iff₀ htwo, one_mul]
+  rw [one_div, inv_pow, ← div_eq_mul_inv, mul_div_assoc, div_le_iff₀ htwo, one_mul]
   exact (mul_le_mul_of_nonneg_left hpoly (Real.sqrt_nonneg T)).trans hpow
 
 /-- The prefix length is zero when the first band is beyond the
@@ -104,7 +104,7 @@ theorem eighth_moment_comparison (T C L A u g : ℝ)
   have he : (Real.sqrt T * L) ^ 8 = T ^ 4 * L ^ 8 := by
     calc
       _ = (Real.sqrt T)^8 * L^8 := mul_pow _ _ _
-      _ = ((Real.sqrt T)^2)^4 * L^8 := by rw [← pow_mul]; norm_num
+      _ = ((Real.sqrt T)^2)^4 * L^8 := by rw [← pow_mul]
       _ = _ := by rw [Real.sq_sqrt hT]
   rw [he] at huu
   calc

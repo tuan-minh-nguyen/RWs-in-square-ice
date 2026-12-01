@@ -130,6 +130,7 @@ theorem tendsto_projectionEnergy_of_tendsto_fittedValue
   have hlim : Tendsto (fun n => ⟪Y, A (u n)⟫_ℂ) atTop (𝓝 ⟪Y, B⟫_ℂ) :=
     hconst.inner hfit
   have hre := (Complex.continuous_re.tendsto ⟪Y, B⟫_ℂ).comp hlim
+  change Tendsto (fun n => re ⟪Y, A (u n)⟫_ℂ) atTop (𝓝 (re ⟪Y, B⟫_ℂ)) at hre
   rw [he] at hre
   simpa only [Function.comp_apply, ContinuousLinearMap.adjoint_inner_left] using hre
 
@@ -160,8 +161,12 @@ theorem tendsto_phaseFace_projection (D : StationaryModel)
       (walkResolvent D 2 (m n) ((phaseFaceMap D).adjoint Y)) = (phaseFaceMap D).adjoint Y := by
     rw [phaseFaceMassiveOperator_eq]
     exact phaseMassiveOperator_walkResolvent_apply D 2 (hm n) _
-  simpa only [phaseFaceMassiveOperator, add_apply, smul_apply,
-    ContinuousLinearMap.id_apply, ContinuousLinearMap.comp_apply, add_comm] using h
+  change (m n : ℂ) • walkResolvent D 2 (m n) ((phaseFaceMap D).adjoint Y) +
+    (phaseFaceMap D).adjoint
+      (phaseFaceMap D (walkResolvent D 2 (m n) ((phaseFaceMap D).adjoint Y))) =
+    (phaseFaceMap D).adjoint Y at h
+  rw [add_comm]
+  exact h
 
 end
 

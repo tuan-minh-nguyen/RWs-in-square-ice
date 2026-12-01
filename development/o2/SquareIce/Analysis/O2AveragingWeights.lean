@@ -1,5 +1,7 @@
 import SquareIce.Analysis.O2DyadicSummation
 import Mathlib.Data.Int.Interval
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Data.Finset.Prod
 import Mathlib.Algebra.Order.Floor.Semiring
 
 /-!
@@ -13,7 +15,7 @@ periodic quotient. The radius r is a positive integer; taking r=floor ρ
 for ρ≥1 retains the same orders in ρ.
 -/
 
-open scoped BigOperators
+open scoped BigOperators Pointwise
 open Classical
 
 namespace SquareIce.Analysis.O2AveragingWeights
@@ -35,14 +37,15 @@ lemma bump_le (r : ℕ) (k : ℤ) : bump r k ≤ (r : ℝ) ^ 4 := by
   nlinarith only [hb]
 
 @[simp] lemma bump_neg (r : ℕ) (k : ℤ) : bump r (-k) = bump r k := by
-  simp [bump, neg_sq]
+  simp [bump]
 
 lemma bump_eq_zero_of_le_neg {r : ℕ} {k : ℤ} (hk : k ≤ -(r : ℤ)) :
     bump r k = 0 := by
   have hk' : (k : ℝ) ≤ -(r : ℝ) := by exact_mod_cast hk
+  have hr : 0 ≤ (r : ℝ) := Nat.cast_nonneg r
   have h : (r : ℝ) ^ 2 ≤ (k : ℝ) ^ 2 := by
     nlinarith only [mul_nonneg (show 0 ≤ -(k : ℝ) - r by linarith)
-      (show 0 ≤ -(k : ℝ) + r by linarith [Nat.cast_nonneg r : 0 ≤ (r : ℝ)])]
+      (show 0 ≤ -(k : ℝ) + r by linarith)]
   simp [bump, max_eq_left (sub_nonpos.mpr h)]
 
 lemma bump_eq_zero_of_ge {r : ℕ} {k : ℤ} (hk : (r : ℤ) ≤ k) :
@@ -192,7 +195,10 @@ theorem mass_ge (r : ℕ) (hr : 1 ≤ r) : (r : ℝ)^5 / 4 ≤ mass r := by
     have hle : (r : ℝ)^2/2 ≤ (r : ℝ)^2-(k : ℝ)^2 := by nlinarith only [hk2,sq_nonneg (r:ℝ)]
     have hp := pow_le_pow_left₀ (by positivity : 0 ≤ (r : ℝ)^2/2) hle 2
     nlinarith only [hp]
-  have hc : r ≤ s.card := by rw [s,interval_card]; omega
+  have hc : r ≤ s.card := by
+    change r ≤ (interval (r / 2)).card
+    rw [interval_card]
+    omega
   have hc' : (r : ℝ) ≤ s.card := by exact_mod_cast hc
   calc
     _ = (r : ℝ) * ((r : ℝ)^4 / 4) := by ring
@@ -212,8 +218,9 @@ lemma profile_nonneg (r : ℕ) (hr : 1 ≤ r) (k : ℤ) : 0 ≤ profile r k :=
 
 lemma sum_profile (r : ℕ) (hr : 1 ≤ r) :
     ∑ k ∈ interval r, profile r k = 1 := by
-  simp only [profile, Finset.sum_div, ← mass]
-  exact div_self (mass_pos r hr).ne'
+  simp only [profile, div_eq_mul_inv, ← Finset.sum_mul]
+  change mass r * (mass r)⁻¹ = 1
+  exact mul_inv_cancel₀ (mass_pos r hr).ne'
 
 lemma profile_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
     profile r k ≤ 4 / (r : ℝ) := by
@@ -221,7 +228,7 @@ lemma profile_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
   rw [profile, div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ (r : ℝ)^4 := bump_le r k
-    _ = (4 / (r : ℝ)) * ((r : ℝ)^5 / 4) := by field_simp
+    _ = (4 / (r : ℝ)) * ((r : ℝ)^5 / 4) := by field_simp <;> norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 lemma abs_profile_firstDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
@@ -231,7 +238,7 @@ lemma abs_profile_firstDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
     div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ 4*(r : ℝ)^3 := abs_bump_firstDifference_le r k
-    _ = (16/(r : ℝ)^2)*((r : ℝ)^5/4) := by field_simp
+    _ = (16/(r : ℝ)^2)*((r : ℝ)^5/4) := by field_simp <;> norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
@@ -244,14 +251,14 @@ lemma abs_profile_secondDifference_le (r : ℕ) (hr : 1 ≤ r) (k : ℤ) :
   rw [he,abs_div,abs_of_pos (mass_pos r hr),div_le_iff₀ (mass_pos r hr)]
   calc
     _ ≤ 18*(r : ℝ)^2 := abs_bump_secondDifference_le r hr k
-    _ = (72/(r : ℝ)^3)*((r : ℝ)^5/4) := by field_simp
+    _ = (72/(r : ℝ)^3)*((r : ℝ)^5/4) := by field_simp <;> norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (mass_ge r hr) (by positivity)
 
 /-- Product weights on the square, with exact sum one. -/
 def weights (r : ℕ) (z : ℤ × ℤ) : ℝ := profile r z.1 * profile r z.2
 
 theorem sum_weights (r : ℕ) (hr : 1 ≤ r) :
-    ∑ z ∈ (interval r).product (interval r), weights r z = 1 := by
+    ∑ z ∈ (interval r ×ˢ interval r), weights r z = 1 := by
   rw [Finset.sum_product]
   simp only [weights, ← Finset.mul_sum, sum_profile r hr, mul_one]
 
@@ -259,7 +266,7 @@ theorem weights_nonneg (r : ℕ) (hr : 1 ≤ r) (z : ℤ × ℤ) : 0 ≤ weights
   mul_nonneg (profile_nonneg r hr _) (profile_nonneg r hr _)
 
 theorem weights_eq_zero_of_not_mem (r : ℕ) (z : ℤ × ℤ)
-    (hz : z ∉ (interval r).product (interval r)) : weights r z = 0 := by
+    (hz : z ∉ (interval r ×ˢ interval r)) : weights r z = 0 := by
   simp only [Finset.mem_product, not_and_or] at hz
   rcases hz with hz | hz
   · simp [weights,profile,bump_eq_zero_of_not_mem hz]
