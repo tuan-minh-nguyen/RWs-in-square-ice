@@ -1629,7 +1629,8 @@ theorem finiteDeparture_eq_arrival_sub {N : ℕ} (J : Fin N → ℝ)
     finiteDeparture J D i = finiteArrival J D i - D i := by
   have he : (∑ j : Fin (N+1), if j.val ≤ i.val then D j else 0) =
       (∑ j : Fin (N+1), if j.val < i.val then D j else 0) + D i := by
-    rw [← Finset.sum_ite_eq' Finset.univ i D, ← Finset.sum_add_distrib]
+    have hs : (∑ j : Fin (N+1), if j = i then D j else 0) = D i := by simp
+    rw [← hs, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro j hj
     by_cases hji : j = i
@@ -1807,6 +1808,229 @@ theorem finiteEndpointMoment_reverse_le {N : ℕ} (J : Fin N → ℝ)
     exact hdiff _ _ (hB (Fin.last N)) (hB i.rev)
   · rw [finiteDeparture_reverse]
     exact hdiff _ _ (hB (Fin.last N)) (hA i.rev)
+
+
+/-- The finite sums in the endpoint expressions reduce to the genuine
+natural-number skeleton prefix. -/
+theorem sum_fin_lt_eq_sum_range (f : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N) :
+    (∑ i : Fin N, if i.val < j then f i.val else 0) =
+      ∑ i ∈ Finset.range j, f i := by
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => if i < j then f i else 0) N,
+    ← Finset.sum_filter]
+  congr 1
+  ext i
+  simp only [Finset.mem_filter,Finset.mem_range]
+  omega
+
+/-- The same algebraic expression covers both signs of the compensated
+current on a finite time interval. -/
+def signedResidual {U : Rect} (V : Axis → (Environment × GridOffset U) → ℝ)
+    (s : ℝ) (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (t : ℝ) (z : QuenchedSpace) : ℝ :=
+  s * qfbSignedJumpSum U V a start ((realizedJumpClock z.1).count t) z.2 -
+    qfbCurrentOccupation U Φ a start t z
+
+def finitePathJumps {U : Rect} {N : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Z : Fin (N+1) → Environment × GridOffset U) (E : Fin N → Choice) :
+    Fin N → ℝ := fun i => s*qfbSignedJump V (Z i.castSucc) (E i)
+
+def finitePathDrifts {U : Rect} {N : ℕ}
+    (Φ : Environment × GridOffset U → ℝ)
+    (Z : Fin (N+1) → Environment × GridOffset U) (d : Fin (N+1) → ℝ) :
+    Fin (N+1) → ℝ := fun i => d i * Φ (Z i)
+
+theorem measurable_finitePathEndpointMoment {U : Rect} {k : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ) (hΦ : Measurable Φ) (T : ℝ) :
+    Measurable (fun w : ClockPrefix k × ((Fin (k+2) → Environment × GridOffset U) ×
+        (Fin (k+1) → Choice)) =>
+      finiteEndpointMoment (finitePathJumps V s w.2.1 w.2.2)
+        (finitePathDrifts Φ w.2.1 (clippedHoldingTimes T w.1))) := by
+  apply measurable_finiteEndpointMoment
+  · intro i
+    unfold finitePathJumps
+    apply Measurable.const_mul
+    exact (measurable_qfbSignedJump V hV).comp
+      (((measurable_pi_apply i.castSucc).comp (measurable_fst.comp measurable_snd)).prodMk
+        ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd)))
+  · intro i
+    unfold finitePathDrifts
+    exact ((measurable_clippedHoldingTimes_apply T i).comp measurable_fst).mul
+      (hΦ.comp ((measurable_pi_apply i).comp (measurable_fst.comp measurable_snd)))
+
+/-- All holding intervals, including the terminal clipped interval, have
+the exact physical length needed for the endpoint formula. -/
+theorem clippedHoldingTimes_eq_actual_duration {k : ℕ}
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) (T : ℝ)
+    (i : Fin (k+2)) :
+    clippedHoldingTimes T (rateTwoClockPrefix k z.1) i =
+      if i.val < k+1 then (realizedJumpClock z.1).holdingTime i.val
+      else T-(realizedJumpClock z.1).holdingStart (k+1) := by
+  refine Fin.lastCases ?_ (fun j => ?_) i
+  · simp only [clippedHoldingTimes,Fin.snoc_last,Fin.val_last,lt_self_iff_false,
+      if_false]
+    rw [holdingStart_eq_gapSum z hg (k+1),rateTwoClockPrefix,
+      Fin.sum_univ_eq_sum_range]
+  · simp only [clippedHoldingTimes,Fin.snoc_castSucc,rateTwoClockPrefix,
+      Fin.val_castSucc,j.isLt,if_true]
+    rw [realizedJumpClock_of_good z.1 hg]
+    exact (DeterministicTime.goodJumpClock_holdingTime_eq_quenchedGap z hg j.val).symm
+
+theorem finiteArrival_actual_prefix {U : Rect} {k : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) (T : ℝ)
+    (i : Fin (k+2)) :
+    finiteArrival
+      (finitePathJumps V s (qfbFiniteStatePath U a start z.2 (k+1))
+        (fun j => z.2 j.val))
+      (finitePathDrifts Φ (qfbFiniteStatePath U a start z.2 (k+1))
+        (clippedHoldingTimes T (rateTwoClockPrefix k z.1))) i =
+      s*qfbSignedJumpSum U V a start i.val z.2 -
+        ∑ j ∈ Finset.range i.val, (realizedJumpClock z.1).holdingTime j *
+          Φ (tiledSkeletonState U a start z.2 j) := by
+  have hi : i.val ≤ k+1 := by omega
+  unfold finiteArrival finitePathJumps finitePathDrifts
+  have hD : (∑ j : Fin (k+2), if j.val < i.val then
+        clippedHoldingTimes T (rateTwoClockPrefix k z.1) j *
+          Φ (qfbFiniteStatePath U a start z.2 (k+1) j) else 0) =
+      ∑ j : Fin (k+2), if j.val < i.val then
+        (realizedJumpClock z.1).holdingTime j.val *
+          Φ (tiledSkeletonState U a start z.2 j.val) else 0 := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases hji : j.val < i.val
+    · rw [if_pos hji,if_pos hji,clippedHoldingTimes_eq_actual_duration z hg,
+        if_pos (hji.trans_le hi)]
+      rfl
+    · simp [hji]
+  rw [hD,sum_fin_lt_eq_sum_range _ _ _ (by omega : i.val ≤ k+2)]
+  simp only [qfbFiniteStatePath,Fin.val_castSucc]
+  rw [sum_fin_lt_eq_sum_range _ _ _ hi,← Finset.mul_sum]
+  rfl
+
+/-- A linear compensated segment is bounded by its two endpoint values.
+No continuity of the jump process at a departure time is assumed. -/
+theorem abs_linear_segment_le (A c d r : ℝ) (hr : 0 ≤ r) (hrd : r ≤ d) :
+    |A-r*c| ≤ max |A| |A-d*c| := by
+  have hA := le_max_left |A| |A-d*c|
+  have hB := le_max_right |A| |A-d*c|
+  have ha := abs_le.mp hA
+  have hb := abs_le.mp hB
+  apply abs_le.mpr
+  rcases le_total 0 c with hc | hc
+  · have h1 := mul_nonneg hr hc
+    have h2 := mul_le_mul_of_nonneg_right hrd hc
+    constructor <;> linarith
+  · have h1 := mul_nonpos_of_nonneg_of_nonpos hr hc
+    have h2 := mul_le_mul_of_nonpos_right hrd hc
+    constructor <;> linarith
+
+/-- On every positive-count stratum, the finite endpoint maximum controls
+the whole actual signed residual, including its unfinished interval. -/
+theorem signedResidual_eight_le_finiteEndpointMoment {U : Rect} {k : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) {T t : ℝ}
+    (ht : 0 ≤ t) (htT : t ≤ T)
+    (hN : (realizedJumpClock z.1).count T = k+1) :
+    ENNReal.ofReal ((signedResidual V s Φ a start t z)^8) ≤
+      finiteEndpointMoment
+        (finitePathJumps V s (qfbFiniteStatePath U a start z.2 (k+1))
+          (fun j => z.2 j.val))
+        (finitePathDrifts Φ (qfbFiniteStatePath U a start z.2 (k+1))
+          (clippedHoldingTimes T (rateTwoClockPrefix k z.1))) := by
+  let c := realizedJumpClock z.1
+  have hj : c.count t ≤ k+1 := (c.monotone_count htT).trans (le_of_eq hN)
+  let i : Fin (k+2) := ⟨c.count t,by omega⟩
+  let Z := qfbFiniteStatePath U a start z.2 (k+1)
+  let d := clippedHoldingTimes T (rateTwoClockPrefix k z.1)
+  let J := finitePathJumps V s Z (fun j => z.2 j.val)
+  let D := finitePathDrifts Φ Z d
+  have hstart := SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_count_le c ht
+  have hrd : t-c.holdingStart i.val ≤ d i := by
+    dsimp [d]
+    rw [clippedHoldingTimes_eq_actual_duration z hg]
+    split_ifs with h
+    · unfold JumpClock.holdingTime
+      exact sub_le_sub_right (c.lt_jumpTime_count t).le _
+    · have he : i.val = k+1 := by dsimp [i] at *; omega
+      rw [he]
+      exact sub_le_sub_right htT _
+  have hA := finiteArrival_actual_prefix V s Φ a start z hg T i
+  have he : signedResidual V s Φ a start t z =
+      finiteArrival J D i - (t-c.holdingStart i.val)*Φ (Z i) := by
+    unfold signedResidual
+    rw [qfbCurrentOccupation_eq_holdingSum U Φ a start z ht]
+    change _ = finiteArrival
+      (finitePathJumps V s (qfbFiniteStatePath U a start z.2 (k+1))
+        (fun j => z.2 j.val))
+      (finitePathDrifts Φ (qfbFiniteStatePath U a start z.2 (k+1))
+        (clippedHoldingTimes T (rateTwoClockPrefix k z.1))) i - _
+    rw [hA]
+    simp only [i,Z,qfbFiniteStatePath,smul_eq_mul]
+    ring
+  have hb := abs_linear_segment_le (finiteArrival J D i) (Φ (Z i))
+    (d i) (t-c.holdingStart i.val) (sub_nonneg.mpr hstart) hrd
+  rw [← he,← show finiteDeparture J D i =
+      finiteArrival J D i-d i*Φ (Z i) from finiteDeparture_eq_arrival_sub J D i] at hb
+  have hp := pow_le_pow_left₀ (abs_nonneg _) hb 8
+  rw [abs_pow_eight] at hp
+  apply (ENNReal.ofReal_le_ofReal hp).trans
+  rcases le_total |finiteArrival J D i| |finiteDeparture J D i| with h | h
+  · rw [max_eq_right h,abs_pow_eight]
+    exact (le_max_right _ _).trans (le_iSup _ i)
+  · rw [max_eq_left h,abs_pow_eight]
+    exact (le_max_left _ _).trans (le_iSup _ i)
+
+/-- The reversed finite maximum uses exactly the adjoint signed jumps and
+clipped durations on the canonical reversed data. -/
+theorem finiteEndpointMoment_backward_le_reversed {U : Rect} {k : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice) (C : ℕ → Choice)
+    (T : ℝ) (p : ClockPrefix k) :
+    let Z := qfbFiniteStatePath U a start C (k+1)
+    let E : Fin (k+1) → Choice := fun j => C j.val
+    let R : Fin (k+1) → Choice := fun j => qfbReverseChoices (k+1) C j.val
+    finiteEndpointMoment (finitePathJumps V (-1) Z E)
+      (finitePathDrifts (qfbBackwardCompensator U V) Z (clippedHoldingTimes T p)) ≤
+      781250 * finiteEndpointMoment (finitePathJumps V 1 (Z ∘ Fin.rev) R)
+        (finitePathDrifts (qfbBackwardCompensator U V) (Z ∘ Fin.rev)
+          (clippedHoldingTimes T (reverseClockPrefix T p))) := by
+  dsimp only
+  let Z := qfbFiniteStatePath U a start C (k+1)
+  let E : Fin (k+1) → Choice := fun j => C j.val
+  let R : Fin (k+1) → Choice := fun j => qfbReverseChoices (k+1) C j.val
+  have hJ : finitePathJumps V 1 (Z ∘ Fin.rev) R =
+      finitePathJumps V (-1) Z E ∘ Fin.rev := by
+    funext j
+    have hstep : Z j.castSucc.rev =
+        jointTranslate U (spatialJump (C j.rev.val)) (Z j.rev.castSucc) := by
+      rw [Fin.rev_castSucc]
+      simpa only [Z,qfbFiniteStatePath,Fin.val_succ,Fin.val_castSucc] using
+        tiledSkeletonState_succ_eq_jointTranslate U a start C j.rev.val
+    have hR : R j = qfbFlipChoice (C j.rev.val) := by
+      simp only [R,qfbReverseChoices,j.isLt,↓reduceIte,Fin.val_rev]
+      congr 2
+      omega
+    unfold finitePathJumps
+    rw [Function.comp_apply,Function.comp_apply,hR,hstep,
+      qfbSignedJump_flip_at_forwardSucc]
+    simp [E]
+  have hD : finitePathDrifts (qfbBackwardCompensator U V) (Z ∘ Fin.rev)
+      (clippedHoldingTimes T (reverseClockPrefix T p)) =
+      finitePathDrifts (qfbBackwardCompensator U V) Z (clippedHoldingTimes T p) ∘ Fin.rev := by
+    rw [clippedHoldingTimes_reverse]
+    rfl
+  change finiteEndpointMoment (finitePathJumps V (-1) Z E) _ ≤
+    781250*finiteEndpointMoment (finitePathJumps V 1 (Z ∘ Fin.rev) R) _
+  rw [hJ,hD]
+  exact finiteEndpointMoment_reverse_le _ _
 
 end
 
