@@ -1,0 +1,177 @@
+import SquareIce.Components.BoxedComponentFlip
+import SquareIce.Components.NativeJointComponentDLR
+import SquareIce.Components.FullPlaneCoherentSignLaw
+import SquareIce.TorusLimit.BalancedPlaneE1
+import SquareIce.TorusLimit.UnpinnedComponentFiniteness
+import SquareIce.TorusLimit.PlanarComponentRadius
+import SquareIce.TorusLimit.PlanarExternalBoundary
+
+/-! O1 development batch. This file is outside the root import tree pending
+elaboration and axiom audits with the pinned toolchain.
+
+The common-law sign theorem uses native flip invariance, rather than assuming
+CoherentE3Input. Finiteness uses the cited unpinned boundedness theorem on the
+same arrow marginal. Local planar reconstruction retains the exact equality
+of the agreement graph on an enclosing region as a premise.
+-/
+
+open scoped BigOperators ENNReal ProbabilityTheory
+open MeasureTheory ProbabilityTheory Filter Classical Set Topology Metric
+open SquareIce.Components SquareIce.InfiniteVolume
+open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
+
+namespace SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch
+
+open CoherentE3 CoherentConsumer ComponentNormalized E3Integrity
+open NativeBoundedComponentDLR NativeJointComponentDLR FullPlaneSignLaw
+open SquareIce.TorusLimit
+
+noncomputable section
+
+/-- The bounded flip used by the joint sign theorem is the actual limit flip. -/
+theorem measurePreserving_nativeFlip_of_commonLimit
+    (E : E1.BalancedPlaneLimit)
+    (hraw : Tendsto evenTorusProbability atTop (𝓝 E.law))
+    (i : OddFaceIndex) :
+    MeasurePreserving (boundedComponentFlip i.1 i.2) E.model.π E.model.π := by
+  simpa only [boundedComponentFlip, FiniteComponentAt,
+    E1.BalancedPlaneLimit.model_pi] using
+    (SquareIce.Components.measurePreserving_componentFlip_of_evenTorusLimit
+      hraw i.1 i.2)
+
+/-- The repaired conditional sign law on the common limiting model. -/
+theorem coherentE3_of_commonLimit
+    (E : E1.BalancedPlaneLimit)
+    (hraw : Tendsto evenTorusProbability atTop (𝓝 E.law)) :
+    CoherentE3Input E.model :=
+  coherentE3Input_of_all_native_flips E.model
+    (measurePreserving_nativeFlip_of_commonLimit E hraw)
+
+/-- The exact marked sign probability tested on every selected-field event. -/
+theorem integral_markedSignEvent_of_commonLimit
+    (E : E1.BalancedPlaneLimit)
+    (hraw : Tendsto evenTorusProbability atTop (𝓝 E.law))
+    {s : Finset OddFaceIndex} (σ : s → Bool) (B : Set Environment)
+    (hB : MeasurableSet[selectedGeometrySigma] B) :
+    (∫ ω in B, if ω ∈ MarkedSignEvent σ then (1 : ℝ) else 0 ∂E.model.π) =
+      ∫ ω in B, markSignFairAverage σ ω ∂E.model.π :=
+  integral_markedSignEvent_eq_fair (coherentE3_of_commonLimit E hraw) σ B hB
+
+/-- No separate crossing-count interface is needed for the joint sign law and
+simultaneous finiteness. The unpinned boundedness and exact marginal remain
+the cited hypotheses of DKKLM Theorem 17.1(i) and Lemma 18.7(iii). -/
+theorem simultaneous_markedSignLaw_of_commonLimit
+    (E : E1.BalancedPlaneLimit)
+    (hraw : Tendsto evenTorusProbability atTop (𝓝 E.law))
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {arrows : Ω → Environment} (harrows : AEMeasurable arrows μ)
+    (hπ : Measure.map arrows μ = E.model.π) (height : Ω → Lattice → ℤ)
+    (hheight : ∀ᵐ s ∂μ, HeightRep (arrows s) (height s) ∧ Even (height s 0))
+    (hb : ∀ᵐ s ∂μ, ∀ seed, OddFace seed →
+      Bornology.IsBounded
+        (connectedComponentIn (embeddedAgreementEdges (height s))ᶜ (Pick.toReal seed))) :
+    (∀ᵐ ω ∂E.model.π, (∀ i : OddFaceIndex, FiniteComponentAt i.1 ω) ∧
+      ∀ s : Finset OddFaceIndex, GoodSeeds s ω) ∧
+    (∀ {s : Finset OddFaceIndex} (σ : s → Bool) (B : Set Environment),
+      MeasurableSet[selectedGeometrySigma] B →
+      (∫ ω in B, if ω ∈ MarkedSignEvent σ then (1 : ℝ) else 0 ∂E.model.π) =
+        ∫ ω in B, markSignFairAverage σ ω ∂E.model.π) := by
+  constructor
+  · filter_upwards [ae_allOddFacesFinite_of_unpinned_agreementComponents
+        harrows hπ height hheight hb] with ω hω
+    exact ⟨hω, fun _s i _hi => hω i⟩
+  · intro s σ B hB
+    exact integral_markedSignEvent_of_commonLimit E hraw σ B hB
+
+/-- Exact probability on any selected event on which the compatible partition
+has a fixed number of components. This does not assert positivity of B. -/
+theorem integral_markedSignEvent_fixedStratum
+    (E : E1.BalancedPlaneLimit)
+    (hraw : Tendsto evenTorusProbability atTop (𝓝 E.law))
+    {s : Finset OddFaceIndex} (σ : s → Bool) (B : Set Environment)
+    (hB : MeasurableSet[selectedGeometrySigma] B) (n : ℕ)
+    (hstratum : ∀ᵐ ω ∂E.model.π.restrict B, FairStratum σ n ω) :
+    (∫ ω in B, if ω ∈ MarkedSignEvent σ then (1 : ℝ) else 0 ∂E.model.π) =
+      ∫ _ω in B, (2 ^ n : ℝ)⁻¹ ∂E.model.π := by
+  rw [integral_markedSignEvent_of_commonLimit E hraw σ B hB]
+  apply integral_congr_ae
+  filter_upwards [hstratum] with ω hω
+  obtain ⟨hg, hc, hn⟩ := hω
+  simp only [markSignFairAverage, dif_pos hg, if_pos hc, hn]
+
+end
+end SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch
+
+namespace SquareIce.TorusLimit.O1PlanarBatch
+
+open InfiniteVolume
+
+/-- The fill contains the closure, not only the open component. -/
+theorem closure_subset_fill (C : Set (ℝ × ℝ)) :
+    closure C ⊆ filledPlanarRegion C := by
+  intro p hp
+  change Bornology.IsBounded (connectedComponentIn (closure C)ᶜ p)
+  rw [connectedComponentIn_eq_empty (by
+    simpa only [mem_compl_iff, not_not] using hp)]
+  exact Bornology.isBounded_empty
+
+/-- Every actual external agreement segment lies in the filled region. -/
+theorem externalEdge_subset_fill {h : Lattice → ℤ} {C : Set (ℝ × ℝ)}
+    {e : Lattice × Lattice} (he : e ∈ planarExternalBoundaryEdges h C) :
+    segment ℝ (Pick.toReal e.1) (Pick.toReal e.2) ⊆ filledPlanarRegion C :=
+  fun _ hp => closure_subset_fill C (he.2 hp).1
+
+/-- A connected component enclosed in a common observation region is
+independent of the agreement edges outside that region. -/
+theorem planarComponent_eq_of_local_agreement
+    {h g : Lattice → ℤ} {p : ℝ × ℝ} {S : Set (ℝ × ℝ)}
+    (hh : p ∈ (embeddedAgreementEdges h)ᶜ)
+    (hg : p ∈ (embeddedAgreementEdges g)ᶜ)
+    (hsub : connectedComponentIn (embeddedAgreementEdges h)ᶜ p ⊆ S)
+    (gsub : connectedComponentIn (embeddedAgreementEdges g)ᶜ p ⊆ S)
+    (hlocal : ∀ z ∈ S, z ∈ embeddedAgreementEdges h ↔ z ∈ embeddedAgreementEdges g) :
+    connectedComponentIn (embeddedAgreementEdges h)ᶜ p =
+      connectedComponentIn (embeddedAgreementEdges g)ᶜ p := by
+  apply le_antisymm
+  · apply isPreconnected_connectedComponentIn.subset_connectedComponentIn
+      (mem_connectedComponentIn hh)
+    intro z hz
+    have hn := connectedComponentIn_subset hz
+    exact fun he => hn ((hlocal z (hsub hz)).mpr he)
+  · apply isPreconnected_connectedComponentIn.subset_connectedComponentIn
+      (mem_connectedComponentIn hg)
+    intro z hz
+    have hn := connectedComponentIn_subset hz
+    exact fun he => hn ((hlocal z (gsub hz)).mp he)
+
+/-- Equality of the enclosed planar components determines the exact filled
+radius, including its unbounded branch. -/
+theorem planarRadiusGt_iff_of_component_eq
+    {h g : Lattice → ℤ} {v : Lattice} {L : ℝ}
+    (hc : connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal v) =
+      connectedComponentIn (embeddedAgreementEdges g)ᶜ (Pick.toReal v)) :
+    PlanarComponentRadiusGt h v L ↔ PlanarComponentRadiusGt g v L := by
+  unfold PlanarComponentRadiusGt
+  rw [hc]
+
+end SquareIce.TorusLimit.O1PlanarBatch
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.simultaneous_markedSignLaw_of_commonLimit
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_fixedStratum
+#check @SquareIce.TorusLimit.O1PlanarBatch.closure_subset_fill
+#check @SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill
+#check @SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement
+#check @SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq
+
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.simultaneous_markedSignLaw_of_commonLimit
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_fixedStratum
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.closure_subset_fill
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq
