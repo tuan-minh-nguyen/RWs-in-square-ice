@@ -1161,7 +1161,7 @@ private lemma current_face_pairing_bound_test (U : Rect) (g : Face U → ℝ)
     have h := current_triple_bound hH hL (show (0:ℝ)<1 by norm_num) (hg z) (hB c) ha hb
     rw [show g z * A a * A b * B c = g z * B c * A a * A b by ring]
     calc
-      _ ≤ H * L * (1 * X + (1:ℝ)⁻¹ * X) / 2 := by linarith only [h]
+      _ ≤ H * L * ((1 * X + (1:ℝ)⁻¹ * X) / 2) := h
       _ = D := by dsimp [D]; ring
   have h0 := htrip (curTop U z) (curRight U z) (curBottom U z) hXt hXr
   have h1 := htrip (curBottom U z) (curLeft U z) (curBottom U z) hXb hXl
