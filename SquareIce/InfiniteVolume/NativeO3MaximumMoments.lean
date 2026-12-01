@@ -264,7 +264,7 @@ theorem localPrimalResidual_fourthEnergy_le (U : Rect)
   calc
     _ ≤ 2 * area U * ‖F‖ ^ 4 + 2 * area U * ‖R‖ ^ 4 := add_le_add hF hR
     _ = 2 * area U * (‖F‖ ^ 4 + ‖R‖ ^ 4) := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity [area_pos U])
+    _ ≤ _ := mul_le_mul_of_nonneg_left he (mul_nonneg (by norm_num) (area_pos U).le)
 
 /-- The fourth edge moment in qmom, with the stronger s^4 bound instead
 of s^8. It is valid on the same joint law and requires no comparison
@@ -310,7 +310,7 @@ theorem exists_nativeLocalPrimalResidual_fourth_bound
     _ = 2 * area U * (∫ a, localCellEnergy U (A.toFun a) P ^ 2
         ∂(law D).prod (offsetLaw U)) := by rw [integral_const_mul]
     _ ≤ 2 * area U * (C*s^4) :=
-      mul_le_mul_of_nonneg_left h (by positivity [area_pos U])
+      mul_le_mul_of_nonneg_left h (mul_nonneg (by norm_num) (area_pos U).le)
     _ = _ := by ring
 
 end
