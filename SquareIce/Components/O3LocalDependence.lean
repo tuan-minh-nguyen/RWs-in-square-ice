@@ -1,5 +1,6 @@
 import SquareIce.Components.CumulativeFairResidual
 import SquareIce.Components.ActualComponentLocality
+import SquareIce.Components.SingleSeedRadiusTailAllFinite
 
 /-!
 # Uniform finite spatial dependence of the retained component field
@@ -22,6 +23,8 @@ open SquareIce Components InfiniteVolume
 open ComponentNormalized ComponentConditionalOrthogonality
 open InfiniteVolume.StationaryCellTrial InfiniteVolume.PhaseAugmented
 open RawCumulativePhysicalComparison CumulativeFixedPhaseCeliso
+open RawCumulativeMeanCellCorrection CellGrid FiniteCell FiniteCell.Grid
+open SquareIce.CelisoReflection.AEObservableResponse
 
 noncomputable section
 
@@ -178,6 +181,127 @@ theorem saturatedNormalizedValue_eq_of_translatedArrowBox {D : StationaryModel}
   rw [← AEActualBandData.normalizedValue_translate_of_isSeedSaturated B hS z hz x ω,
     ← AEActualBandData.normalizedValue_translate_of_isSeedSaturated B hS z hz x η]
   exact normalizedValue_eq_of_arrowBox B hR x hx1 hx2 h
+
+
+/-- The full cumulative phase field, with all dyadic levels retained,
+has one fixed arrow radius. -/
+theorem cumulativeNormalizedPhaseValue_eq_of_translatedArrowBox
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (N : ℕ) (σ : Phase) (z x : Lattice) (hz : EvenFace z)
+    {M : ℕ} (hx1 : |(x-phaseAnchor σ-z).1| ≤ (M:ℤ))
+    (hx2 : |(x-phaseAnchor σ-z).2| ≤ (M:ℤ))
+    {ω η : Environment}
+    (h : BoxArrowAgreement (M+2^N+1)
+      (translate z (translate (phaseAnchor σ) ω))
+      (translate z (translate (phaseAnchor σ) η))) :
+    cumulativeNormalizedPhaseValue D hfinite N σ x ω =
+      cumulativeNormalizedPhaseValue D hfinite N σ x η := by
+  unfold cumulativeNormalizedPhaseValue
+  apply Finset.sum_congr rfl
+  intro n hn
+  have hn' : n ≤ N := by have hh := Finset.mem_range.mp hn; omega
+  have hR : 2*(AEActualBandData.dyadicBand D hfinite n).scale ≤
+      ((2^N:ℕ):ℝ)+1 := by
+    rw [AEActualBandData.dyadicBand_scale,two_mul_dyadicScale,Nat.cast_pow,Nat.cast_ofNat]
+    have hh := pow_le_pow_right₀ (by norm_num : (1:ℝ)≤2) hn'
+    linarith
+  have he := saturatedNormalizedValue_eq_of_translatedArrowBox
+    (AEActualBandData.dyadicBand D hfinite n)
+    (AEActualBandData.saturated_isSeedSaturated D (dyadicScale n) hfinite)
+    hR z (x-phaseAnchor σ-z) hz hx1 hx2 h
+  simpa only [sub_add_cancel,normalizedPhaseValue] using he
+
+local instance localDependenceNeZeroM (U : Rect) : NeZero U.m := ⟨U.hm.ne'⟩
+local instance localDependenceNeZeroN (U : Rect) : NeZero U.n := ⟨U.hn.ne'⟩
+
+/-- Choose the center of the arrow observations within one lattice step
+of the cell anchor. The same center works for every face in the cell. -/
+theorem exists_even_center_for_cell (U : Rect) (θ : GridOffset U)
+    (x : Lattice) (σ : Phase) :
+    ∃ z : Lattice, EvenFace z ∧
+      (∀ f : Rect.Face U,
+        |(cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))-phaseAnchor σ-z).1| ≤
+          ((max U.m U.n+1:ℕ):ℤ) ∧
+        |(cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))-phaseAnchor σ-z).2| ≤
+          ((max U.m U.n+1:ℕ):ℤ)) ∧
+      |(cellAnchor U θ x-phaseAnchor σ-z).1| ≤ 1 ∧
+      |(cellAnchor U θ x-phaseAnchor σ-z).2| ≤ 1 := by
+  let y := cellAnchor U θ x-phaseAnchor σ
+  rcases evenFace_or_oddFace y with he | ho
+  · refine ⟨y,he,?_,?_,?_⟩
+    · intro f
+      have hxy : cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))-phaseAnchor σ-y =
+          ((f.1.val:ℤ),(f.2.val:ℤ)) := by dsimp [y]; abel
+      rw [hxy]
+      have hm := f.1.isLt
+      have hn := f.2.isLt
+      have hm' := le_max_left U.m U.n
+      have hn' := le_max_right U.m U.n
+      constructor <;> simp only [Prod.fst,Prod.snd,abs_of_nonneg (Int.natCast_nonneg _)] <;> omega
+    · change |(y-y).1| ≤ 1
+      simp
+    · change |(y-y).2| ≤ 1
+      simp
+  · let z := y-phaseOneAnchor
+    refine ⟨z,evenFace_sub_of_oddFace ho oddFace_phaseOneAnchor,?_,?_,?_⟩
+    · intro f
+      have hxy : cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))-phaseAnchor σ-z =
+          ((f.1.val:ℤ),(f.2.val:ℤ))+phaseOneAnchor := by dsimp [z,y]; abel
+      rw [hxy]
+      have hm := f.1.isLt
+      have hn := f.2.isLt
+      have hm' := le_max_left U.m U.n
+      have hn' := le_max_right U.m U.n
+      constructor <;> simp only [phaseOneAnchor,Prod.fst_add,Prod.snd_add] <;>
+        rw [abs_le] <;> omega
+    · change |(y-z).1| ≤ 1
+      have h : y-z=phaseOneAnchor := by dsimp [z]; abel
+      rw [h]
+      norm_num [phaseOneAnchor]
+    · change |(y-z).2| ≤ 1
+      have h : y-z=phaseOneAnchor := by dsimp [z]; abel
+      rw [h]
+      norm_num [phaseOneAnchor]
+
+/-- Fixed-phase, fixed-offset spatial determination of the literal cell
+face data. For a square of side r and cutoff 2^N, the radius of the
+observed arrow box is at most r+2^N+2 about a point at distance at most
+one from the cell anchor. Every observable of the cell minimizer is
+therefore determined by the same observations. -/
+theorem exists_cumulativeCellData_arrowBox
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (N : ℕ) (σ : Phase) (U : Rect) (θ : GridOffset U) (x : Lattice) :
+    ∃ z : Lattice,
+      |(cellAnchor U θ x-z).1| ≤ 1 ∧ |(cellAnchor U θ x-z).2| ≤ 1 ∧
+      ∀ ω η : Environment,
+        BoxArrowAgreement (max U.m U.n+1+2^N+1)
+          (translate z ω) (translate z η) →
+        cellFaceData U θ x (fun y => cumulativeNormalizedPhaseObservable D hfinite N σ y ω) =
+          cellFaceData U θ x (fun y => cumulativeNormalizedPhaseObservable D hfinite N σ y η) := by
+  obtain ⟨z,hz,hfaces,h1,h2⟩ := exists_even_center_for_cell U θ x σ
+  let w := phaseAnchor σ+z
+  refine ⟨w,?_,?_,?_⟩
+  · have he : cellAnchor U θ x-w=cellAnchor U θ x-phaseAnchor σ-z := by dsimp [w]; abel
+    rwa [he]
+  · have he : cellAnchor U θ x-w=cellAnchor U θ x-phaseAnchor σ-z := by dsimp [w]; abel
+    rwa [he]
+  · intro ω η h
+    funext f
+    have h' : BoxArrowAgreement (max U.m U.n+1+2^N+1)
+        (translate z (translate (phaseAnchor σ) ω))
+        (translate z (translate (phaseAnchor σ) η)) := by
+      intro v hv1 hv2
+      have hh := h v hv1 hv2
+      simpa only [translate, w,add_assoc,add_comm z (phaseAnchor σ)] using hh
+    change cumulativeNormalizedPhaseValue D hfinite N σ
+        (cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))) ω =
+      cumulativeNormalizedPhaseValue D hfinite N σ
+        (cellAnchor U θ x+((f.1.val:ℤ),(f.2.val:ℤ))) η
+    exact cumulativeNormalizedPhaseValue_eq_of_translatedArrowBox D hfinite N σ z _
+      hz (hfaces f).1 (hfaces f).2 h'
+
 
 end
 end SquareIce.ComponentBandBridge.O3LocalDependence
