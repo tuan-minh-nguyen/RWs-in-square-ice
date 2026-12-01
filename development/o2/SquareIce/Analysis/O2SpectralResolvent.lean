@@ -253,7 +253,6 @@ theorem finiteTranslation_covariance (D : StationaryModel)
       ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul,
       Complex.star_def,map_sum,map_mul,← character_neg,Finset.sum_mul,
       Finset.mul_sum]
-    rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro j hj
     apply Finset.sum_congr rfl
@@ -269,6 +268,7 @@ theorem finiteTranslation_covariance (D : StationaryModel)
     inner_shift_pair]
   apply Finset.sum_congr rfl
   intro j hj
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   ring
@@ -303,7 +303,10 @@ theorem finiteTranslation_massiveEnergy (D : StationaryModel)
   rw [he]
   change (∫ x, coefficientTransform (complexWalkKernel μ) x * (star P * P) x ∂ν) = _
   apply integral_congr_ae
-  exact ae_of_all _ fun x => by rw [massive_transform_eq_inv hμ]
+  exact ae_of_all _ fun x => by
+    change coefficientTransform (complexWalkKernel μ) x * (star P * P) x =
+      ((μ : ℂ) + dirichletSymbol x)⁻¹ * (star P * P) x
+    rw [massive_transform_eq_inv hμ]
 
 /-- The four translation terms common to the two physical sources. -/
 def sourceShifts : Fin 4 → Lattice :=
