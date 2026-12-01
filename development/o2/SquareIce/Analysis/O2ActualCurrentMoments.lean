@@ -2880,8 +2880,6 @@ theorem exists_divergence_occupation_eighth_moment_le
   have hb : (∫⁻ q, G q ∂μ) ≤ ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
     h V hV hI start T hT false
   have ht : 0 ≤ T := by linarith
-  have hi : 0 ≤ ∫ a, currentBudget V a^8 ∂jointLaw D U :=
-    integral_nonneg fun _ => by positivity
   calc
     _ ≤ ∫⁻ q, 6 * F q + 390625 * G q ∂μ := by
       apply lintegral_mono_ae
@@ -2922,7 +2920,9 @@ theorem exists_divergence_occupation_eighth_moment_le
         390625 * ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
       add_le_add (mul_le_mul_left' hf _) (mul_le_mul_left' hb _)
     _ = _ := by
-      rw [← add_mul, ← ENNReal.ofReal_ofNat,
+      rw [← add_mul]
+      norm_num only [show (6 + 390625 : ℝ≥0∞) = 390631 by norm_num]
+      rw [← ENNReal.ofReal_ofNat,
         ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 390631)]
       congr 1
       ring
