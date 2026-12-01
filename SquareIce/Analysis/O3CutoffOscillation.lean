@@ -98,7 +98,8 @@ theorem cellAverageMul_oscillation_le (U : Rect)
   have hc : vertexInner U (fun _ => c) (fun _ => c)=c^2 := by
     unfold vertexInner
     have h (x : Vertex U) : vertexWeight U x*c*c=vertexWeight U x*c^2 := by ring
-    simp_rw [h,← Finset.sum_mul,total_vertexWeight]
+    simp_rw [h]
+    rw [← Finset.sum_mul,total_vertexWeight]
     field_simp [area_ne_zero U]
   rw [hc] at hy
   have hsum : ‖X+Y‖^2≤2*(‖X‖^2+‖Y‖^2) := by
