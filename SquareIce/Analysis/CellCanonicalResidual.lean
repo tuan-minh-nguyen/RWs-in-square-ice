@@ -48,13 +48,15 @@ private theorem vertexInner_sub_self (U : Rect) (v w : Vertex U → ℝ)
     ring
   rw [he] at h
   have hsum : (∑ x : Vertex U, vertexWeight U x * (v x-w x)^2) ≤ 0 := by
-    apply nonpos_of_mul_nonpos_right h (inv_pos.mpr (area_pos U))
+    exact nonpos_of_mul_nonpos_left (by simpa only [mul_comm] using h) (inv_pos.mpr (area_pos U))
   funext x
   have hx : vertexWeight U x * (v x-w x)^2 ≤ 0 :=
     (Finset.single_le_sum (fun y _ => hp y) (Finset.mem_univ x)).trans hsum
   have hsq : (v x-w x)^2 ≤ 0 :=
-    nonpos_of_mul_nonpos_right hx (vertexWeight_pos U x)
-  nlinarith [sq_nonneg (v x-w x)]
+    nonpos_of_mul_nonpos_left (by simpa only [mul_comm] using hx) (vertexWeight_pos U x)
+  have hz : (v x-w x)^2 = 0 := le_antisymm hsq (sq_nonneg _)
+  rw [pow_two] at hz
+  rcases mul_eq_zero.mp hz with h | h <;> exact sub_eq_zero.mp h
 
 /-- Any centred representative of the same gradient is the canonical one. -/
 theorem centeredResidual_unique_square (U : Rect) (hU : U.m = U.n)
@@ -138,7 +140,7 @@ theorem canonicalCellResidual_pointwise_sq_le (U : Rect) (hU : U.m = U.n)
       (U.m:ℝ)^2 * localCellEnergy U g P := by
     rw [add_comm]
     exact hP
-  rw [canonicalCellResidual_eq U hU g P ψ hm hψ] at hbound ⊢
+  rw [canonicalCellResidual_eq U hU g P ψ hm hψ] at hbound
   calc
     _ ≤ _ := hbound
     _ ≤ (2:ℝ)^17 * ((U.m:ℝ)^2 * localCellEnergy U g P +
