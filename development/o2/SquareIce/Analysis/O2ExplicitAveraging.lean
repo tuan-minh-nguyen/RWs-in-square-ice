@@ -19,6 +19,7 @@ namespace SquareIce.Analysis.O2ExplicitAveraging
 open SquareIce SquareIce.InfiniteVolume
 open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
+open InfiniteVolume.PhaseAugmented.StreamResolvent.O2LowFrequency
 open SquareIce.Analysis.NonperiodicWalkEnergy
 open SquareIce.MassiveHeat
 open SquareIce.Analysis.O2AveragingWeights
