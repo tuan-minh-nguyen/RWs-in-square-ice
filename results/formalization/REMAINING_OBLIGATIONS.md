@@ -1371,6 +1371,52 @@ scripts also remain subject to compiler verification. O1/O2 source files
 and the pinned dependencies are unchanged.
 
 
+
+**Single-scale contraction route (submitted, not certified).** See
+[O3_SINGLE_SCALE_PROOF.md](O3_SINGLE_SCALE_PROOF.md) for the mathematical
+argument. The exact adjoint pairing decomposition is applied to both
+restricted fields at one partition level. In particular, it does not
+identify the local adjoint flux with the restriction of the global flux.
+This removes the multiscale telescoping and boundary-flux replacement from
+the proof of contraction (the separate boundary estimates can remain useful
+elsewhere).
+
+- `O3PrimalGap.lean`: the primal difference-energy identity follows by
+  applying the dual difference identity at the original and sign-reflected
+  data, using the audited sign-reflection results and the parallelogram identity.
+- `O3NormalizedFluxExpectation.lean`: the actual normalized coarse-operator
+  error and the good-event local flux second-moment estimate.
+- `O3SingleScaleContraction.lean`: the exact local mean/centered splitting of
+  the global adjoint pairing at one scale.
+- `O3PolynomialCutoff.lean`: an explicit boundary-zero cutoff with normalized
+  vertex mean one, upper bound four, and local gradient oscillation bounds.
+  The cutoff need not have support a positive fraction of the side length
+  away from the boundary for this proof.
+- `O3CutoffEnergyComparison.lean`, `O3SingleScaleLocalized.lean` and
+  `O3LocalizedExpectation.lean`: localization and comparison of expected
+  energies at the same partition level. The error in the mathematical
+  contraction argument is proportional to the ratio of the two side
+  lengths, without a separate boundary-flux error.
+
+The seven modules contain 60 public declarations registered for declaration
+and axiom audit; registration is not a successful compiler or axiom check.
+Exact rational consistency tests passed for 120 tiled fields and the
+polynomial cutoff on sides 2 through 80. The namespace of the residual-energy
+identity in `CellLocalEnergyMoments.lean` was corrected to
+`FiniteCell.Response.Grid`. No manuscript, O1/O2 source, or pinned dependency
+was changed.
+
+**Still open:** compile and repair the new and earlier O3 declarations;
+instantiate the nested a/m partitions and both Poincare estimates on the
+actual fields, supply the actual integrability/stationarity hypotheses, and
+finish the final expectation and scalar absorption in Lean. For the
+short/wide comparisons and the scale induction, the actual protective-event
+and conditional mixing estimates, the spectral variance and trial-field
+insertion, and the uniform complex envelope and real-rate conclusions
+remain to be established or imported from genuinely verified results.
+The single-scale proof replaces the earlier telescoping approach for
+contraction; it does not constitute a certified proof of all O3.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
