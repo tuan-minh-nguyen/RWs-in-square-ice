@@ -1035,6 +1035,69 @@ the qrate mean inputs, and the fixed-phase/offset local-arrow
 dependence. The arbitrary-radius celmax and the changing-cell
 comparisons remain open.
 
+
+**Current cross-obligation batch (submitted, not certified).** Three new
+modules and two general-coefficient energy estimates add 40 public
+declarations; each is registered for declaration and axiom inspection.
+
+- `NativeO3VertexExtension.lean` (16 declarations) uses the original
+  offset residue identity and vertex weights to identify the incident
+  cell sum, including all four quarter-weight copies at a corner.
+  Pointwise Jensen, translation covariance and exact offset averaging
+  transfer the combined base-density second moment to the stationary
+  lattice observable with bound C*s^8 under the existing native
+  moment hypotheses. The exact energy-density mean is the original
+  coarse quadratic response; the normalized difference-density mean
+  satisfies s*E[g] = E[d] - 2*<p,q>. At q=s*p, a coarse response
+  error bounded by s*delta gives E[g] <= delta and
+  |E[d]-2*s*|p|^2| <= s*delta. The coarse rate itself remains a
+  hypothesis, not a conclusion of this transfer.
+- `NativeO3AdjointExtension.lean` (15 declarations) interchanges
+  finite vertex and edge incidence sums at each full-lattice point.
+  The horizontal and vertical anchor sums are identified with the
+  same physical edge extension used for the current moment bound.
+  Both normalized local density identities are then transferred to
+  the full-lattice divergence identities, retaining the inverse
+  normalization of the second current. No boundary term is dropped.
+  Independent exact-rational tests of total vertex weights, both
+  edge extensions and the adjoint equality passed at all offsets
+  of rectangles with sides 1 through 6 (2,646 point/offset cases).
+- `O3FiniteSetMaximum.lean` (7 declarations) submits the general
+  even-order finite-set maximum estimate for the literal arbitrary
+  radius interval on the original environment section. The moment
+  order p=k+ceil(log_2(2+|V|)) absorbs cardinality; the bound is
+  A*(B*bandJ(R,L))^k*(k+1+log_2(2+|V|))^(2*k).
+  The comparison of bandJ to 1+log(L/R) is explicit. This does not
+  yet discharge every phase, real moment order, or cumulative-cutoff
+  version of celmax.
+- `CellLocalEnergyMoments.lean` now also submits the constant
+  competitor bound at arbitrary nu>0:
+  Q(P) <= (nu+8*nu^(-1)*mean(g^2))*|p|^2+2*nu^(-1)*|q|^2.
+  For 1<=nu<=s and normalized data, the resulting rough bound is
+  3*s+8*s^(-1)*mean(g^2). This is a deterministic input for
+  exceptional-event control, not a changing-cutoff comparison.
+
+The adjacent-face increment proof in NativeO3LocalMoments was revised
+to pass the translated adjacency and translated environment in the
+actual theorem's argument order. Other proof scripts received explicit
+algebraic normalization fixes. The registered audits and rational
+checks do not establish elaboration.
+
+**Outstanding after this batch:** (i) certify the submitted O3 modules
+and fix any Lean errors; (ii) prove the finite spatial arrow dependence
+at fixed phase and offset (finite range of values alone is insufficient),
+the remaining maximum variants and the actual qrate mean input;
+(iii) connect the common-law protective geometry to the failure
+probability, and assemble the rough-response exceptional-event bound,
+regularization and coarse-block mixing. The audited
+`ComponentNormalized.ProtectiveTail.integral_sq_le_sqrt_integral_four_mul_sqrt_measureReal_compl`
+can be reused at its stated fourth-moment and vanishing hypotheses;
+it does not supply the protective probability. The fixed-cutoff celdec
+contraction, actual wide-interval variance and trial/corrector
+insertion, and the complete celshort/celwide/celall scale iteration
+remain open. Recent O2 spectral developments must be used only once
+verified with the literal hypotheses. O3 is not closed.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
