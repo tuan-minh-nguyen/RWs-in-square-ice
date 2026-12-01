@@ -2032,6 +2032,175 @@ theorem finiteEndpointMoment_backward_le_reversed {U : Rect} {k : ℕ}
   rw [hJ,hD]
   exact finiteEndpointMoment_reverse_le _ _
 
+
+/-- A holding interval is tested at its initial point and its midpoint.
+The terminal value before the next jump is twice the midpoint value minus
+the initial value, including when the final clipped duration is zero. -/
+theorem departure_eight_le_of_midpoint_bound (A B : ℝ) (M : ℝ≥0∞)
+    (hA : ENNReal.ofReal (A^8) ≤ M)
+    (hB : ENNReal.ofReal (B^8) ≤ M) :
+    ENNReal.ofReal ((2*B-A)^8) ≤ 400000*M := by
+  have h := pow_le_pow_left₀ (norm_nonneg (2*B-A)) (norm_sub_le (2*B) A) 8
+  have h' := h.trans (add_pow_eight_le ‖2*B‖ ‖A‖ (norm_nonneg _) (norm_nonneg _))
+  simp only [Real.norm_eq_abs,abs_pow_eight,mul_pow] at h'
+  apply (ENNReal.ofReal_le_ofReal h').trans
+  have he : 6*((2:ℝ)^8*B^8)+390625*A^8 =
+      1536*B^8+390625*A^8 := by ring
+  rw [he,ENNReal.ofReal_add (by positivity) (by positivity),
+    ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 1536),
+    ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 390625)]
+  norm_num only [ENNReal.ofReal_ofNat]
+  calc
+    _ ≤ 1536*M+390625*M := add_le_add (mul_le_mul_left' hB _) (mul_le_mul_left' hA _)
+    _ = (1536+390625)*M := (add_mul _ _ _).symm
+    _ ≤ _ := mul_le_mul_right' (by norm_num) _
+
+theorem count_holdingStart_eq (c : JumpClock) (n : ℕ) :
+    c.count (c.holdingStart n) = n := by
+  cases n with
+  | zero => exact (c.count_eq_zero_iff 0).2 c.first_pos
+  | succ n => exact c.count_jumpTime n
+
+theorem holdingStart_le_of_le_count (c : JumpClock) {T : ℝ} (hT : 0 ≤ T)
+    {j : ℕ} (hj : j ≤ c.count T) : c.holdingStart j ≤ T := by
+  cases j with
+  | zero => exact hT
+  | succ n =>
+    exact c.jumpTime_le_of_lt_count (by omega)
+
+theorem holdingTime_pos (c : JumpClock) (j : ℕ) : 0 < c.holdingTime j := by
+  cases j with
+  | zero => simpa [JumpClock.holdingTime,JumpClock.holdingStart] using c.first_pos
+  | succ n => exact sub_pos.mpr (c.strictMono (Nat.lt_succ_self n))
+
+theorem count_eq_of_holdingStart_le_lt_jumpTime (c : JumpClock)
+    (j : ℕ) (t : ℝ) (h₁ : c.holdingStart j ≤ t) (h₂ : t < c.jumpTime j) :
+    c.count t = j := by
+  cases j with
+  | zero => exact (c.count_eq_zero_iff t).2 h₂
+  | succ j => exact (c.count_eq_succ_iff t j).2 ⟨h₁,h₂⟩
+
+/-- The finite maximum on an actual positive-count stratum is controlled
+by the whole-path maximum. We avoid a separate proof of left-limit
+measurability by evaluating at the midpoint of every occupied interval. -/
+theorem finiteEndpointMoment_le_signedPathSup {U : Rect} {k : ℕ}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (s : ℝ)
+    (Φ : Environment × GridOffset U → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1) {T : ℝ}
+    (hT : 0 ≤ T) (hN : (realizedJumpClock z.1).count T = k+1) :
+    finiteEndpointMoment
+      (finitePathJumps V s (qfbFiniteStatePath U a start z.2 (k+1))
+        (fun j => z.2 j.val))
+      (finitePathDrifts Φ (qfbFiniteStatePath U a start z.2 (k+1))
+        (clippedHoldingTimes T (rateTwoClockPrefix k z.1))) ≤
+      400000 * (⨆ t : Set.Icc (0:ℝ) T,
+        ENNReal.ofReal ((signedResidual V s Φ a start t.val z)^8)) := by
+  let c := realizedJumpClock z.1
+  let Z := qfbFiniteStatePath U a start z.2 (k+1)
+  let d := clippedHoldingTimes T (rateTwoClockPrefix k z.1)
+  let J := finitePathJumps V s Z (fun j => z.2 j.val)
+  let D := finitePathDrifts Φ Z d
+  let M := ⨆ t : Set.Icc (0:ℝ) T,
+    ENNReal.ofReal ((signedResidual V s Φ a start t.val z)^8)
+  change finiteEndpointMoment J D ≤ 400000*M
+  unfold finiteEndpointMoment
+  apply iSup_le
+  intro i
+  have hi : i.val ≤ k+1 := by omega
+  have hiN : i.val ≤ c.count T := by rw [hN]; exact hi
+  let t₀ := c.holdingStart i.val
+  let t₁ := t₀ + d i/2
+  have ht₀ : 0 ≤ t₀ :=
+    SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_nonneg c _
+  have ht₀T : t₀ ≤ T := holdingStart_le_of_le_count c hT hiN
+  have hd₁ : 0 ≤ d i := by
+    dsimp [d]
+    rw [clippedHoldingTimes_eq_actual_duration z hg]
+    split_ifs with h
+    · exact (holdingTime_pos c _).le
+    · have he : i.val = k+1 := by omega
+      rw [← he]
+      exact sub_nonneg.mpr ht₀T
+  have hd₂ : d i ≤ c.holdingTime i.val := by
+    dsimp [d]
+    rw [clippedHoldingTimes_eq_actual_duration z hg]
+    split_ifs with h
+    · exact le_rfl
+    · have he : i.val = k+1 := by omega
+      rw [← he,JumpClock.holdingTime]
+      have hc := c.lt_jumpTime_count T
+      rw [hN,← he] at hc
+      exact sub_le_sub_right hc.le _
+  have ht₁T : t₁ ≤ T := by
+    have hfull : t₀+d i ≤ T := by
+      dsimp [d]
+      rw [clippedHoldingTimes_eq_actual_duration z hg]
+      split_ifs with h
+      · have hlt : i.val < c.count T := by rw [hN]; exact h
+        have hh := c.jumpTime_le_of_lt_count hlt
+        unfold JumpClock.holdingTime
+        dsimp [t₀]
+        linarith
+      · have he : i.val = k+1 := by omega
+        rw [← he]
+        dsimp [t₀]
+        ring_nf
+        exact le_rfl
+    dsimp [t₁]
+    linarith
+  have ht₁ : 0 ≤ t₁ := by dsimp [t₁]; linarith
+  have hc₀ : c.count t₀ = i.val := count_holdingStart_eq c _
+  have hc₁ : c.count t₁ = i.val := by
+    apply count_eq_of_holdingStart_le_lt_jumpTime c i.val t₁
+    · dsimp [t₁,t₀]; linarith
+    · have hp := holdingTime_pos c i.val
+      change 0 < c.jumpTime i.val-c.holdingStart i.val at hp
+      change d i ≤ c.jumpTime i.val-c.holdingStart i.val at hd₂
+      dsimp [t₁,t₀]
+      linarith
+  have hA : finiteArrival J D i =
+      s*qfbSignedJumpSum U V a start i.val z.2 -
+        ∑ j ∈ Finset.range i.val, c.holdingTime j *
+          Φ (tiledSkeletonState U a start z.2 j) :=
+    finiteArrival_actual_prefix V s Φ a start z hg T i
+  have he (t : ℝ) (ht : 0 ≤ t) (hc : c.count t = i.val) :
+      signedResidual V s Φ a start t z =
+      finiteArrival J D i-(t-t₀)*Φ (Z i) := by
+    unfold signedResidual
+    rw [qfbCurrentOccupation_eq_holdingSum U Φ a start z ht]
+    change s*qfbSignedJumpSum U V a start (c.count t) z.2 -
+      ((∑ j ∈ Finset.range (c.count t), c.holdingTime j •
+        Φ (tiledSkeletonState U a start z.2 j)) +
+        (t-c.holdingStart (c.count t)) •
+          Φ (tiledSkeletonState U a start z.2 (c.count t))) = _
+    rw [hc,hA]
+    simp only [smul_eq_mul,Z,qfbFiniteStatePath,t₀]
+    ring
+  have he₀ : signedResidual V s Φ a start t₀ z = finiteArrival J D i := by
+    rw [he t₀ ht₀ hc₀,sub_self,zero_mul,sub_zero]
+  have he₁ : signedResidual V s Φ a start t₁ z =
+      finiteArrival J D i - d i/2*Φ (Z i) := by
+    rw [he t₁ ht₁ hc₁]
+    dsimp [t₁]
+    ring
+  have ha : ENNReal.ofReal ((finiteArrival J D i)^8) ≤ M := by
+    rw [← he₀]
+    exact le_iSup _ (⟨t₀,ht₀,ht₀T⟩ : Set.Icc (0:ℝ) T)
+  have hb : ENNReal.ofReal ((signedResidual V s Φ a start t₁ z)^8) ≤ M :=
+    le_iSup _ (⟨t₁,ht₁,ht₁T⟩ : Set.Icc (0:ℝ) T)
+  have hdep : finiteDeparture J D i =
+      2*signedResidual V s Φ a start t₁ z-finiteArrival J D i := by
+    rw [finiteDeparture_eq_arrival_sub,he₁]
+    unfold D finitePathDrifts
+    ring
+  apply max_le
+  · exact ha.trans (by
+      have h : 1 ≤ (400000:ℝ≥0∞) := by norm_num
+      simpa only [one_mul] using mul_le_mul_right' h M)
+  · rw [hdep]
+    exact departure_eight_le_of_midpoint_bound _ _ M ha hb
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
