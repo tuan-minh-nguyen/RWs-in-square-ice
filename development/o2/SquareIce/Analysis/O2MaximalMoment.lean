@@ -36,8 +36,7 @@ theorem normalized_occupation_moment
     filter_upwards [hf] with x hx
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     have he : (j : ℝ) * (8 / (j : ℝ)) = 8 := by field_simp
-    rw [he]
-    norm_cast
+    rw [he, Real.rpow_natCast]
   have hint' : Integrable (fun x => (f x ^ j) ^ (8 / (j : ℝ))) μ :=
     hint8.congr hpow.symm
   have ha : ∀ᵐ x ∂μ, f x ^ j ∈ Ici (0 : ℝ) := by
@@ -100,7 +99,6 @@ theorem absorb_stopped_eighth_moment
   have hK : 1 ≤ K := by dsimp [K]; linarith
   have hKpos : 0 < K := by linarith
   have hA : 0 ≤ A := integral_nonneg (fun x => pow_nonneg (ha x) _)
-  have hB : ∀ j, 0 ≤ B j := fun j => integral_nonneg (fun x => pow_nonneg (hb j x) _)
   have hterm (j : ℕ) (hj : j ∈ Finset.Icc 2 8) :
       (∫ x, a x^(8-j)*b j x^j ∂μ) ≤ A/K + K^8*B j := by
     have hj' := Finset.mem_Icc.mp hj
@@ -112,9 +110,10 @@ theorem absorb_stopped_eighth_moment
           mixed_power_le (a x) (b j x) K (ha x) (hb j x) hK j
             (by omega) hj'.2)
       _ = _ := by
+        change (∫ x, a x^8/K+K^8*b j x^8 ∂μ) =
+          (∫ x, a x^8 ∂μ)/K + K^8*(∫ x, b j x^8 ∂μ)
         rw [integral_add (ha8.div_const K) ((hb8 j hj).const_mul (K^8)),
           integral_div,integral_const_mul]
-        rfl
   have hs : (∑ j ∈ Finset.Icc 2 8, ∫ x, a x^(8-j)*b j x^j ∂μ) ≤
       7*(A/K)+K^8*∑ j ∈ Finset.Icc 2 8, B j := by
     calc

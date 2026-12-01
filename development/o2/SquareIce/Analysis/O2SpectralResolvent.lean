@@ -62,8 +62,7 @@ theorem coefficientTransform_apply {K : Lattice → ℂ} (hK : Summable K)
     (x : Torus) :
     coefficientTransform K x = ∑' z, K z * character z x := by
   change (ContinuousMap.evalCLM ℂ x) (∑' z, K z • character z) = _
-  rw [(ContinuousMap.evalCLM ℂ x).map_tsum (summable_character_terms hK)]
-  rfl
+  exact (ContinuousMap.evalCLM ℂ x).map_tsum (summable_character_terms hK)
 
 lemma summable_character_values {K : Lattice → ℂ} (hK : Summable K)
     (x : Torus) : Summable (fun z => K z * character z x) := by
@@ -205,8 +204,7 @@ lemma latticeFrequency_neg (z : Lattice) :
 
 lemma character_neg (z : Lattice) (x : Torus) :
     character (-z) x = conj (character z x) := by
-  rw [character, latticeFrequency_neg, mFourier_neg]
-  rfl
+  simp only [character,latticeFrequency_neg,mFourier_neg]
 
 /-- A finite linear combination of actual translations has the corresponding
 trigonometric polynomial as its multiplier. No periodicity premise occurs. -/
@@ -223,7 +221,9 @@ private lemma inner_shift_pair (D : StationaryModel) (V : phaseH D)
     ⟪translateLp D 2 a V, translateLp D 2 b V⟫_ℂ =
       ⟪V, translateLp D 2 (b-a) V⟫_ℂ := by
   have h : (b-a)+a = b := sub_add_cancel b a
-  rw [← h, translateLp_add, (translateLp D 2 a).inner_map_map]
+  calc
+    _ = ⟪translateLp D 2 a V,translateLp D 2 ((b-a)+a) V⟫_ℂ := by rw [h]
+    _ = _ := by rw [translateLp_add,(translateLp D 2 a).inner_map_map]
 
 /-- Covariance of a finite translation combination: multiplication by the
 squared modulus of its trigonometric polynomial on the original spectral

@@ -17,34 +17,33 @@ inspect the dependency closure.
 
 ## Batch status
 
-Completed run 46554816120 elaborated O2PhysicalFaceLp,
-O2CorrectorExponentCompatibility, O2ManuscriptMultiplier, O2ProjectionFatou,
-and O2DyadicSummation. The remaining three reported error classes were addressed
-in 3f412e6138059548cc621a3ba241ccfa218314ab. Completed run 46559060921
-additionally reported two spectral elaboration failures; their corrections
-are in 9a7494752fca52d05a5b810dce4b5ab1456910dd. These corrections and the
-subsequently added modules have not yet passed the complete gate.
+Completed run 46570186600 elaborated eleven O2 development modules:
+O2PhysicalFaceLp, O2CorrectorExponentCompatibility, O2ManuscriptMultiplier,
+O2ProjectionFatou, O2DyadicSummation, O2CoherentBandMoments,
+O2LowFrequency, O2StationaryComparison, O2StrongProjection,
+O2FiniteSpectralDensity, and O2ForwardProjection. This is elaboration,
+not final certification. The direct failures in that run were addressed
+in d3f939f4c378920356ca6a03ac4e048720fb7e42 and
+e91e0bad87c0b7d7cd79226921e1d9c2ad690b6b.
 
-The batch includes explicit symmetric averaging weights and real-radius
-rescaling, the actual low-frequency resolvent series and splitting estimate,
-transport of massive and projected energies under reflection and transposition,
-the regularized cutoff at finite exponents, and a construction of the
-finite-covariance spectral measure from positivity of the actual translation
-Gram matrices. The new declarations are development proofs, not certified
-results. The averaging weights use a compactly supported piecewise polynomial
-profile with two controlled finite differences. The spectral convention uses
-normalized Haar measure on the unit torus, as in Mathlib's multivariate Fourier
-file.
+The latest development batch additionally includes the nonperiodic spectral
+quadratic form of the massive inverse, the finite translation polynomial
+covariance identity for the physical forcing functions, the zero-mass trace
+identification by dominated convergence, normalized occupation Jensen, and
+stopped eighth-moment absorption. These new declarations remain pending
+elaboration and the complete audit. They are registered in O2VerificationGate.
 
-Outstanding work includes complete elaboration and axiom checking of all
-modules, the literal manuscript consumers (including the averaging derivative
-and forcing estimates at the chosen scales), the logarithmic choice of
-splitting index, identification of the limiting trace with the manuscript
-spectral integral and its normalization, and the maximal-current eighth-moment
-probability estimate needed for qlow8. The native component moments depend on
-the repaired coherent E3 interface, not the invalid legacy unrestricted
-sign law. The conditional eighth-moment algebra does not establish the
-probabilistic maximal estimate.
+Remaining tasks: complete Lean elaboration and declaration-level axiom
+checking of all pending modules; verify the actual component moments and
+cutoff applications, the real-radius and dyadic-scale derivative/forcing
+estimates and logarithmic splitting choice, the square symmetries and
+conversion to the manuscript's angular normalization. In qlow8 the stopped
+jump formula, maximal martingale inequality, actual occupation moment
+bounds and localization limit remain substantive probabilistic obligations.
+The stopped-moment absorption theorem takes the stopped Taylor/Doob
+inequality as a premise and does not prove it. Native component moments
+use the repaired coherent E3 interface rather than the invalid legacy
+unrestricted sign law. No pending theorem is counted as certified.
 
 After independent verification succeeds, integrate the checked modules into
 the canonical paths and register the full audit. Do not mark O2 closed before

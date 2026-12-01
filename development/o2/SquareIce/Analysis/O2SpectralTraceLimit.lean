@@ -33,8 +33,7 @@ lemma norm_character_value (z : Lattice) (x : Torus) :
     ‖character z x‖ = 1 := by
   have h := character_mul_conj z x
   rw [Complex.mul_conj'] at h
-  have hre := congrArg Complex.re h
-  push_cast at hre
+  have hre : ‖character z x‖^2 = (1 : ℝ) := by exact_mod_cast h
   nlinarith only [hre,norm_nonneg (character z x)]
 
 /-- The real nonnegative Laplacian symbol. -/
@@ -118,7 +117,7 @@ theorem massiveTransverseSymbol_bounds {μ : ℝ} (hμ : 0 < μ) (x : Torus) :
 Dirichlet symbol the numerator is zero, so no division-continuity
 assumption at zero is needed. -/
 theorem tendsto_massiveTransverseSymbol
-    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (m : ℕ → ℝ) (_hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
     (x : Torus) :
     Tendsto (fun n => massiveTransverseSymbol (m n) x) atTop (𝓝 (transverseSymbol x)) := by
   by_cases h : lambda x = 0
