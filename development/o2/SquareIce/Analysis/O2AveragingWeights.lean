@@ -42,7 +42,7 @@ lemma bump_eq_zero_of_le_neg {r : ℕ} {k : ℤ} (hk : k ≤ -(r : ℤ)) :
   have hk' : (k : ℝ) ≤ -(r : ℝ) := by exact_mod_cast hk
   have h : (r : ℝ) ^ 2 ≤ (k : ℝ) ^ 2 := by
     nlinarith only [mul_nonneg (show 0 ≤ -(k : ℝ) - r by linarith)
-      (show 0 ≤ -(k : ℝ) + r by positivity [show 0 ≤ -(k : ℝ) by linarith])]
+      (show 0 ≤ -(k : ℝ) + r by linarith [Nat.cast_nonneg r : 0 ≤ (r : ℝ)])]
   simp [bump, max_eq_left (sub_nonpos.mpr h)]
 
 lemma bump_eq_zero_of_ge {r : ℕ} {k : ℤ} (hk : (r : ℤ) ≤ k) :
@@ -183,10 +183,9 @@ theorem mass_ge (r : ℕ) (hr : 1 ≤ r) : (r : ℝ)^5 / 4 ≤ mass r := by
     have hu : k ≤ (r : ℤ) := by omega
     rw [bump_eq_polynomial hl hu]
     have hl' : -(r : ℝ)/2 ≤ (k : ℝ) := by
-      have h' : -(r : ℤ) ≤ 2*k := by omega
-      exact_mod_cast (show -(r : ℤ) ≤ 2*k from h')
+      apply (div_le_iff₀ (by norm_num : (0:ℝ)<2)).2
+      exact_mod_cast (show -(r : ℤ) ≤ k*2 by omega)
     have hu' : (k : ℝ) ≤ (r : ℝ)/2 := by
-      have h' : 2*k ≤ (r : ℤ) := by omega
       exact (le_div_iff₀ (by norm_num : (0:ℝ)<2)).2 (by exact_mod_cast (show k*2 ≤ (r:ℤ) by omega))
     have hk2 : (k : ℝ)^2 ≤ (r : ℝ)^2/4 := by
       nlinarith only [mul_nonneg (sub_nonneg.mpr hu') (by linarith : 0 ≤ (r:ℝ)/2+k)]
