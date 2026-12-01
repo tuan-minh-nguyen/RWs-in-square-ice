@@ -55,7 +55,7 @@ theorem regularizedPhaseAt_translate (D : StationaryModel)
   intro j hj
   apply Finset.sum_congr rfl
   intro z hz
-  simp only [augTranslate, Prod.fst, Prod.snd]
+  simp only [augTranslate]
   rw [add_comm (phaseIncrement w) a.2,
     normalizedPhaseValue_translate_of_isSeedSaturated _
       (AEActualBandData.saturated_isSeedSaturated D (dyadicScale j) hfinite)]
@@ -105,10 +105,10 @@ theorem regularizedPhaseAt_transpose (D : StationaryModel)
         rw [normalizedPhaseValue_transpose_of_isSeedSaturated _
           (AEActualBandData.saturated_isSeedSaturated D (dyadicScale j) hfinite)
           htrans, transposeEnvironment_involutive, neg_one_mul]
-        congr 2
-        rcases x with ⟨a,b⟩
-        rcases z with ⟨c,d⟩
-        rfl)
+        rw [show swapPoint (x - z) = swapPoint x - swapPoint z by
+          rcases x with ⟨a,b⟩
+          rcases z with ⟨c,d⟩
+          rfl])
   simpa only [neg_one_mul] using h
 
 /-- Reflection without height reversal survives averaging without a sign. -/
@@ -194,21 +194,72 @@ theorem inner_translate_regularizedCutoff_transpose (D : StationaryModel)
   calc
     _ = ∫ a, ((regularizedPhaseAt D hfinite I s η x (transposeEnvironment a.1,a.2) *
         regularizedPhaseAt D hfinite I s η y (transposeEnvironment a.1,a.2) : ℝ) : ℂ) ∂law D := by
-      symm
-      apply hp.integral_comp
-      apply (L2.integrable_inner (𝕜 := ℂ)
+      have hm : AEStronglyMeasurable (fun a : Ω =>
+          ((regularizedPhaseAt D hfinite I s η x a *
+            regularizedPhaseAt D hfinite I s η y a : ℝ) : ℂ)) (law D) := by
+        apply (L2.integrable_inner (𝕜 := ℂ)
         (translateLp D 2 x (regularizedCutoff D hfinite I s η))
         (translateLp D 2 y (regularizedCutoff D hfinite I s η))).aestronglyMeasurable.congr
-      filter_upwards [coeFn_translate_regularizedCutoff D hfinite I s η x,
-        coeFn_translate_regularizedCutoff D hfinite I s η y] with a hx hy
-      rw [hx,hy]
-      simp only [RCLike.inner_apply, Complex.conj_ofReal, Complex.ofReal_mul]
-      ring
+        filter_upwards [coeFn_translate_regularizedCutoff D hfinite I s η x,
+          coeFn_translate_regularizedCutoff D hfinite I s η y] with a hx hy
+        rw [hx,hy]
+        simp only [RCLike.inner_apply, Complex.conj_ofReal, Complex.ofReal_mul]
+        ring
+      have hmap := integral_map hp.measurable.aemeasurable
+        (show AEStronglyMeasurable _ (Measure.map
+          (Prod.map transposeEnvironment (id : Phase → Phase)) (law D)) by
+          rw [hp.map_eq]
+          exact hm)
+      rw [hp.map_eq] at hmap
+      exact hmap
     _ = _ := by
       apply integral_congr_ae
       exact ae_of_all _ fun a => by
         rw [regularizedPhaseAt_transpose D hfinite I s η htrans hs hη,
           regularizedPhaseAt_transpose D hfinite I s η htrans hs hη, neg_mul_neg]
+
+/-- Reflection invariance of the two-point covariances. -/
+theorem inner_translate_regularizedCutoff_reflect (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
+    (hs : ∀ j ∈ I, (s j).image reflectPoint = s j)
+    (hη : ∀ j ∈ I, ∀ z ∈ s j, η j (reflectPoint z) = η j z)
+    (x y : Lattice) :
+    ⟪translateLp D 2 x (regularizedCutoff D hfinite I s η),
+      translateLp D 2 y (regularizedCutoff D hfinite I s η)⟫_ℂ =
+    ⟪translateLp D 2 (reflectPoint x) (regularizedCutoff D hfinite I s η),
+      translateLp D 2 (reflectPoint y) (regularizedCutoff D hfinite I s η)⟫_ℂ := by
+  rw [inner_translate_regularizedCutoff_eq_integral,
+    inner_translate_regularizedCutoff_eq_integral]
+  have hp : MeasurePreserving (Prod.map reflectEnvironment (id : Phase → Phase))
+      (law D) (law D) := hreflect.prod (MeasurePreserving.id phaseLaw)
+  calc
+    _ = ∫ a, ((regularizedPhaseAt D hfinite I s η x (reflectEnvironment a.1,a.2) *
+        regularizedPhaseAt D hfinite I s η y (reflectEnvironment a.1,a.2) : ℝ) : ℂ) ∂law D := by
+      have hm : AEStronglyMeasurable (fun a : Ω =>
+          ((regularizedPhaseAt D hfinite I s η x a *
+            regularizedPhaseAt D hfinite I s η y a : ℝ) : ℂ)) (law D) := by
+        apply (L2.integrable_inner (𝕜 := ℂ)
+        (translateLp D 2 x (regularizedCutoff D hfinite I s η))
+        (translateLp D 2 y (regularizedCutoff D hfinite I s η))).aestronglyMeasurable.congr
+        filter_upwards [coeFn_translate_regularizedCutoff D hfinite I s η x,
+          coeFn_translate_regularizedCutoff D hfinite I s η y] with a hx hy
+        rw [hx,hy]
+        simp only [RCLike.inner_apply, Complex.conj_ofReal, Complex.ofReal_mul]
+        ring
+      have hmap := integral_map hp.measurable.aemeasurable
+        (show AEStronglyMeasurable _ (Measure.map
+          (Prod.map reflectEnvironment (id : Phase → Phase)) (law D)) by
+          rw [hp.map_eq]
+          exact hm)
+      rw [hp.map_eq] at hmap
+      exact hmap
+    _ = _ := by
+      apply integral_congr_ae
+      exact ae_of_all _ fun a => by
+        rw [regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη,
+          regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη]
 
 end
 
