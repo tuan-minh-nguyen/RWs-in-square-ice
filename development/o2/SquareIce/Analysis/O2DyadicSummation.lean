@@ -139,7 +139,7 @@ theorem summable_and_norm_tsum_le_min_dyadicRate
       apply add_le_add (norm_sum_le _ _)
       simpa only [Nat.add_comm] using hb
     _ ≤ (∑ _k ∈ Finset.range K, C) + C * dyadicRateSum a :=
-      add_le_add_right (Finset.sum_le_sum fun k _ => hprefix k) _
+      add_le_add (Finset.sum_le_sum fun k _ => hprefix k) le_rfl
     _ = _ := by simp [nsmul_eq_mul]; ring
 
 end

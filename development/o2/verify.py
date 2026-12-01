@@ -17,6 +17,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -137,10 +138,13 @@ def cached(module, out):
 
 with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
     draft_out = Path(temporary)
-    canonical_out = cache if cache is not None else draft_out
+    # Lean resolves a module's package directory from LEAN_PATH; a
+    # separate directory containing the same package name may shadow it.
+    # All canonical and draft outputs must therefore share a single staging
+    # directory. Cached outputs are copied in only after hash validation.
     env = dict(os.environ)
     env["LEAN_PATH"] = os.pathsep.join(
-        [str(draft_out), str(canonical_out), *filter(None, [env.get("LEAN_PATH", "")])])
+        [str(draft_out), *filter(None, [env.get("LEAN_PATH", "")])])
     failed, blocked, passed = {}, {}, set()
     for module in ordered:
         root, path = sources[module]
@@ -150,18 +154,23 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
             blocked[module] = missing
             print(f"BLOCKED {module}: {', '.join(missing)}", flush=True)
             continue
-        out_root = draft_out if is_draft else canonical_out
-        output = out_root / path.relative_to(root).with_suffix(".olean")
+        rel = path.relative_to(root).with_suffix(".olean")
+        output = draft_out / rel
         output.parent.mkdir(parents=True, exist_ok=True)
-        if not is_draft and cache is not None and cached(module, output):
+        cached_output = cache / rel if cache is not None and not is_draft else None
+        if cached_output is not None and cached(module, cached_output):
+            for artifact in cache_files(cached_output):
+                shutil.copy2(artifact, output.parent / artifact.name)
             print(f"cached exact canonical {path.relative_to(ROOT)}", flush=True)
             passed.add(module)
             continue
         # Do not leave an older artifact accessible if this source fails.
         for artifact in cache_files(output):
             artifact.unlink()
-        if not is_draft and cache is not None:
+        if cached_output is not None:
             saved.pop(module, None)
+            for artifact in cache_files(cached_output):
+                artifact.unlink()
             state_save()
         flags = ["-DwarningAsError=true"] if is_draft else []
         print(f"lean {path.relative_to(ROOT)}", flush=True)
@@ -173,10 +182,13 @@ with tempfile.TemporaryDirectory(prefix="square-ice-o2-") as temporary:
                 artifact.unlink()
             continue
         passed.add(module)
-        if not is_draft and cache is not None:
+        if cached_output is not None:
+            cached_output.parent.mkdir(parents=True, exist_ok=True)
+            for artifact in cache_files(output):
+                shutil.copy2(artifact, cached_output.parent / artifact.name)
             saved[module] = {"cluster": cluster[module],
                              "artifacts": {f.name: digest(f.read_bytes())
-                                           for f in cache_files(output)}}
+                                           for f in cache_files(cached_output)}}
             state_save()
     print(json.dumps({"passed_draft": sorted(passed & pending),
                       "failed": failed, "blocked": blocked}, indent=2), flush=True)
