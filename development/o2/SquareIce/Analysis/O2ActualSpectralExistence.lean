@@ -295,6 +295,116 @@ theorem regularizedCutoff_spectralMeasure_noAtoms
   rw [hν]
   exact withDensity_absolutelyContinuous _ _ (torus_volume_singleton x)
 
+
+/-- The angular character with the manuscript's Fourier convention. -/
+def angularCharacter (z : Lattice) (θ : Fin 2 → ℝ) : ℂ :=
+  Complex.exp (Complex.I * ((z.1 : ℂ) * (θ 0 : ℂ) +
+    (z.2 : ℂ) * (θ 1 : ℂ)))
+
+/-- The inverse map, understood modulo the periods on the entire plane. -/
+def angleToTorus (θ : Fin 2 → ℝ) : Torus :=
+  fun i => ((θ i / (2 * Real.pi) : ℝ) : UnitAddCircle)
+
+theorem measurable_angleToTorus : Measurable angleToTorus := by
+  apply measurable_pi_lambda
+  intro i
+  exact AddCircle.measurable_mk'.comp ((measurable_pi_apply i).div_const _)
+
+theorem angleToTorus_angularRepresentative (x : Torus) :
+    angleToTorus (angularRepresentative x) = x := by
+  let a : Fin 2 → ℝ := fun _ => 0
+  have h := (measurableEquivPiIoc a).symm_apply_apply x
+  rw [coe_symm_measurableEquivPiIoc_apply] at h
+  funext i
+  change (((2 * Real.pi * unitRepresentative x i) / (2 * Real.pi) : ℝ) :
+    UnitAddCircle) = x i
+  rw [mul_div_cancel_left₀ _ (show (2 * Real.pi : ℝ) ≠ 0 by positivity)]
+  exact congrFun h i
+
+theorem character_angleToTorus (z : Lattice) (θ : Fin 2 → ℝ) :
+    character z (angleToTorus θ) = angularCharacter z θ := by
+  unfold character angularCharacter angleToTorus
+  simp only [mFourier,ContinuousMap.coe_mk,Fin.prod_univ_two,
+    latticeFrequency,Matrix.cons_val_zero,Matrix.cons_val_one,
+    Matrix.head_cons,AddCircle.fourier_coe_apply]
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  field_simp
+  ring
+
+theorem angularCharacter_angularRepresentative (z : Lattice) (x : Torus) :
+    angularCharacter z (angularRepresentative x) = character z x := by
+  rw [← character_angleToTorus,angleToTorus_angularRepresentative]
+
+/-- Fourier moments are transported with no multiplicative factor in the
+spectral measure itself. The Jacobian is in the normalized Lebesgue density. -/
+theorem integral_angularCharacter_map (ν : Measure Torus) (z : Lattice) :
+    (∫ θ, angularCharacter z θ ∂Measure.map angularRepresentative ν) =
+      ∫ x, character z x ∂ν := by
+  have hm : Measurable (angularCharacter z) := by
+    unfold angularCharacter
+    fun_prop
+  rw [integral_map measurable_angularRepresentative.aemeasurable
+    hm.aestronglyMeasurable]
+  apply integral_congr_ae
+  exact ae_of_all _ (angularCharacter_angularRepresentative z)
+
+/-- The pushed-forward density with respect to the normalized angular
+Lebesgue measure, without assuming a density transformation theorem. -/
+theorem map_angularRepresentative_withDensity
+    (P : Torus → ℝ≥0∞) (hP : Measurable P) :
+    Measure.map angularRepresentative ((volume : Measure Torus).withDensity P) =
+      (Measure.map angularRepresentative (volume : Measure Torus)).withDensity
+        (fun θ => P (angleToTorus θ)) := by
+  ext s hs
+  rw [Measure.map_apply measurable_angularRepresentative hs,
+    withDensity_apply _ (hs.preimage measurable_angularRepresentative),
+    withDensity_apply _ hs]
+  have hQ : Measurable (fun θ => P (angleToTorus θ)) :=
+    hP.comp measurable_angleToTorus
+  rw [← lintegral_indicator hs,
+    lintegral_map (hQ.indicator hs) measurable_angularRepresentative,
+    ← lintegral_indicator (hs.preimage measurable_angularRepresentative)]
+  apply lintegral_congr
+  intro x
+  by_cases hx : angularRepresentative x ∈ s
+  · simp [Set.indicator_of_mem,hx,angleToTorus_angularRepresentative]
+  · simp [Set.indicator_of_notMem,hx]
+
+/-- Literal angular Laplacian and source symbols. The negative character
+convention is retained; its squared moduli are the same as in the paper. -/
+def angularLambda (θ : Fin 2 → ℝ) : ℝ :=
+  ‖angularCharacter (-step 0) θ - 1‖^2 +
+    ‖angularCharacter (-step 1) θ - 1‖^2
+
+def angularNumerator (θ : Fin 2 → ℝ) : ℝ :=
+  ‖(angularCharacter (-step 1) θ - 1) *
+    (angularCharacter (-step 0) θ + 1)‖^2 +
+  ‖(angularCharacter (-step 0) θ - 1) *
+    (angularCharacter (-step 1) θ + 1)‖^2
+
+def angularTransverse (θ : Fin 2 → ℝ) : ℝ :=
+  angularNumerator θ / angularLambda θ
+
+theorem angularTransverse_angularRepresentative (x : Torus) :
+    angularTransverse (angularRepresentative x) = transverseSymbol x := by
+  unfold angularTransverse angularNumerator angularLambda transverseSymbol numerator lambda
+  simp only [angularCharacter_angularRepresentative,finiteSymbol_one_apply,
+    finiteSymbol_two_apply,norm_neg]
+
+theorem integral_angularTransverse_map (ν : Measure Torus) :
+    (∫ θ, angularTransverse θ ∂Measure.map angularRepresentative ν) =
+      ∫ x, transverseSymbol x ∂ν := by
+  have hm : Measurable angularTransverse := by
+    unfold angularTransverse angularNumerator angularLambda angularCharacter
+    fun_prop
+  rw [integral_map measurable_angularRepresentative.aemeasurable
+    hm.aestronglyMeasurable]
+  apply integral_congr_ae
+  exact ae_of_all _ angularTransverse_angularRepresentative
+
 end
 
 end SquareIce.Analysis.O2ActualSpectralExistence
