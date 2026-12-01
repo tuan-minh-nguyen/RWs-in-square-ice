@@ -6,6 +6,7 @@ import SquareIce.Analysis.O2DyadicSummation
 import SquareIce.Analysis.O2StationaryComparison
 import SquareIce.Analysis.O2FiniteSpectralDensity
 import SquareIce.Analysis.O2CutoffSpectralDensity
+import SquareIce.Analysis.O2RegularizedSymmetry
 import Lean
 
 /-!
@@ -73,3 +74,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2StationaryComparison
 audit_o2_module_axioms SquareIce.Analysis.O2FiniteSpectralDensity
 
 audit_o2_module_axioms SquareIce.Analysis.O2CutoffSpectralDensity
+
+audit_o2_module_axioms SquareIce.Analysis.O2RegularizedSymmetry
