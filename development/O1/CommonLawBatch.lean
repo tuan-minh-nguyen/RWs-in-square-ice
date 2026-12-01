@@ -207,6 +207,47 @@ theorem planarRadiusGt_iff_of_component_eq
   unfold PlanarComponentRadiusGt
   rw [hc]
 
+/-- Transfer of the planar radius bound after restricting the common law
+to a measurable event. No conditional independence is assumed. -/
+theorem measure_inter_radius_gt_le_source_defect
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {π : Measure Environment}
+    {arrows : Ω → Environment} (harrows : Measurable arrows)
+    (hπ : Measure.map arrows μ = π) (height : Ω → Lattice → ℤ)
+    (hheight : ∀ᵐ s ∂μ, HeightRep (arrows s) (height s) ∧ Even (height s 0))
+    (B : Set Environment) (hB : MeasurableSet B)
+    (seed : Lattice) {L : ℝ} (hL : 64 ≤ L) :
+    π ({ω | PlanarComponentRadiusGt (normalizedHeight ω) seed L} ∩ B) ≤
+      μ ({s | ¬ Nonempty (JordanNestedAlternatingCircuits (height s) seed 4 ⌊L / 8⌋₊)} ∩
+        (arrows ⁻¹' B)) := by
+  have hpre : MeasurableSet (arrows ⁻¹' B) := harrows hB
+  have hm : Measure.map arrows (μ.restrict (arrows ⁻¹' B)) = π.restrict B := by
+    ext T hT
+    rw [Measure.map_apply harrows hT, Measure.restrict_apply' hpre,
+      Measure.restrict_apply' hB, ← hπ,
+      Measure.map_apply harrows (hT.inter hB), Set.preimage_inter]
+  have h := measure_filledPlanarComponent_radius_gt_le_circuit_defect
+    (μ := μ.restrict (arrows ⁻¹' B)) (π := π.restrict B)
+    harrows.aemeasurable hm height (ae_restrict_of_ae hheight) seed hL
+  simpa only [Measure.restrict_apply' hB, Measure.restrict_apply' hpre] using h
+
+/-- Transfer of a multiplicative source estimate on an eligible conditioning
+event. The source estimate must be established separately for that event. -/
+theorem measure_inter_radius_gt_le_of_source_conditional
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {π : Measure Environment}
+    {arrows : Ω → Environment} (harrows : Measurable arrows)
+    (hπ : Measure.map arrows μ = π) (height : Ω → Lattice → ℤ)
+    (hheight : ∀ᵐ s ∂μ, HeightRep (arrows s) (height s) ∧ Even (height s 0))
+    (B : Set Environment) (hB : MeasurableSet B)
+    (seed : Lattice) {L : ℝ} (hL : 64 ≤ L) (q : ℝ≥0∞)
+    (hsource :
+      μ ({s | ¬ Nonempty (JordanNestedAlternatingCircuits (height s) seed 4 ⌊L / 8⌋₊)} ∩
+        (arrows ⁻¹' B)) ≤ q * μ (arrows ⁻¹' B)) :
+    π ({ω | PlanarComponentRadiusGt (normalizedHeight ω) seed L} ∩ B) ≤ q * π B := by
+  have hm : μ (arrows ⁻¹' B) = π B := by
+    rw [← hπ, Measure.map_apply harrows hB]
+  exact (measure_inter_radius_gt_le_source_defect harrows hπ height hheight B hB seed hL).trans
+    (by simpa only [hm] using hsource)
+
 end SquareIce.TorusLimit.O1PlanarBatch
 
 namespace SquareIce.TorusLimit.CommonLimitConstruction
@@ -272,3 +313,8 @@ end SquareIce.TorusLimit.CommonLimitConstruction
 #print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq
 #check @SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3
 #print axioms SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3
+
+#check @SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_source_defect
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_source_defect
+#check @SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_of_source_conditional
+#print axioms SquareIce.TorusLimit.O1PlanarBatch.measure_inter_radius_gt_le_of_source_conditional
