@@ -2,6 +2,7 @@ import SquareIce.Analysis.O2SpectralExistence
 import SquareIce.Analysis.O2CutoffSpectralDensity
 import SquareIce.Analysis.O2RegularizedSymmetry
 import SquareIce.Analysis.O2SpectralTraceLimit
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # The positive spectral measure of the actual regularized cutoff
@@ -204,6 +205,95 @@ theorem exists_regularizedCutoff_spectralTrace
     have hm0 : Filter.Tendsto m Filter.atTop (𝓝 0) :=
       tendsto_one_div_add_atTop_nhds_zero_nat
     exact projection_trace_eq_spectralIntegral D V ν hchar m hm hm0
+
+
+/-- Representatives on a fundamental domain of the unit torus. -/
+def unitRepresentative (x : Torus) : Fin 2 → ℝ :=
+  (measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ)) x).1
+
+theorem measurable_unitRepresentative : Measurable unitRepresentative :=
+  measurable_subtype_coe.comp (measurableEquivPiIoc _).measurable
+
+theorem unitRepresentative_injective : Function.Injective unitRepresentative := by
+  intro x y h
+  apply (measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))).injective
+  exact Subtype.ext h
+
+theorem map_unitRepresentative :
+    Measure.map unitRepresentative (volume : Measure Torus) =
+      (volume : Measure (Fin 2 → ℝ)).restrict
+        {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1} := by
+  let a : Fin 2 → ℝ := fun _ => 0
+  change Measure.map (Subtype.val ∘ measurableEquivPiIoc a) _ = _
+  rw [← Measure.map_map measurable_subtype_coe (measurableEquivPiIoc a).measurable,
+    (measurePreserving_equivPiIoc a).map_eq]
+  simpa [a] using
+    (map_comap_subtype_coe
+      (MeasurableSet.univ_pi' (fun i : Fin 2 => measurableSet_Ioc
+        (a := a i) (b := a i + 1))) (volume : Measure (Fin 2 → ℝ)))
+
+theorem torus_volume_singleton (x : Torus) :
+    (volume : Measure Torus) {x} = 0 := by
+  have hpre : unitRepresentative ⁻¹' {unitRepresentative x} = {x} := by
+    ext y
+    simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    exact unitRepresentative_injective.eq_iff
+  have h := congrArg (fun μ : Measure (Fin 2 → ℝ) => μ {unitRepresentative x})
+    map_unitRepresentative
+  rw [Measure.map_apply measurable_unitRepresentative (measurableSet_singleton _),
+    hpre, Measure.restrict_apply (measurableSet_singleton _)] at h
+  exact h.trans (measure_mono_null Set.inter_subset_left (measure_singleton _))
+
+/-- Angular representatives, on the fundamental domain (0,2π] in each
+direction. This choice retains normalized Haar measure. -/
+def angularRepresentative (x : Torus) : Fin 2 → ℝ :=
+  (2 * Real.pi) • unitRepresentative x
+
+theorem measurable_angularRepresentative : Measurable angularRepresentative :=
+  measurable_unitRepresentative.const_smul _
+
+theorem map_angularRepresentative :
+    Measure.map angularRepresentative (volume : Measure Torus) =
+      ENNReal.ofReal ((2 * Real.pi)^2)⁻¹ •
+        (volume : Measure (Fin 2 → ℝ)).restrict
+          {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) (2 * Real.pi)} := by
+  let r : ℝ := 2 * Real.pi
+  have hr : 0 < r := by dsimp [r]; positivity
+  let A : Set (Fin 2 → ℝ) := {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1}
+  let B : Set (Fin 2 → ℝ) := {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) r}
+  have hpre : (r • ·) ⁻¹' B = A := by
+    ext x
+    change (∀ i, (r • x) i ∈ Set.Ioc (0 : ℝ) r) ↔
+      ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1
+    simp only [Pi.smul_apply, smul_eq_mul, Set.mem_Ioc,
+      mul_pos_iff_of_pos_left hr]
+    constructor
+    · intro h i
+      exact ⟨(h i).1, (mul_le_mul_left hr).mp (by simpa using (h i).2)⟩
+    · intro h i
+      exact ⟨(h i).1, by simpa using mul_le_mul_of_nonneg_left (h i).2 hr.le⟩
+  change Measure.map ((r • ·) ∘ unitRepresentative) _ =
+    ENNReal.ofReal (r^2)⁻¹ • (volume : Measure (Fin 2 → ℝ)).restrict B
+  rw [← Measure.map_map (measurable_const_smul r) measurable_unitRepresentative,
+    map_unitRepresentative]
+  ext s hs
+  rw [Measure.map_apply (measurable_const_smul r) hs,
+    Measure.restrict_apply (hs.preimage (measurable_const_smul r)),
+    Measure.smul_apply, Measure.restrict_apply hs]
+  change (volume : Measure (Fin 2 → ℝ)) ((r • ·) ⁻¹' s ∩ A) =
+    ENNReal.ofReal (r^2)⁻¹ * volume (s ∩ B)
+  rw [← hpre, ← Set.preimage_inter,
+    addHaar_preimage_smul volume hr.ne']
+  simp [Module.finrank_pi, abs_of_nonneg (by positivity : 0 ≤ (r^2)⁻¹)]
+
+/-- The density and its trace are carried by a measure without atoms. -/
+theorem regularizedCutoff_spectralMeasure_noAtoms
+    (P : Torus → ℂ) (ν : Measure Torus)
+    (hν : ν = volume.withDensity (fun x => ENNReal.ofReal (P x).re)) :
+    ∀ x : Torus, ν {x} = 0 := by
+  intro x
+  rw [hν]
+  exact withDensity_absolutelyContinuous _ _ (torus_volume_singleton x)
 
 end
 
