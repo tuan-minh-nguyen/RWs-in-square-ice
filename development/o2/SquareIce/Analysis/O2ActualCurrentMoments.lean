@@ -583,6 +583,180 @@ theorem integral_rawInnovation_eight_le_stationaryBudget
       congr 1
       exact integral_skeleton_currentBudget_eight_stationary D U V hV hB start k
 
+
+/-- Membership in L8 from the annealed eighth moment just proved. -/
+theorem memLp_rawInnovation_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    MemLp (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k) 8
+      (tiledAugmentedQuenchedLaw D U start) := by
+  apply (integrable_norm_rpow_iff (p := (8 : ℝ≥0∞))
+    (measurable_rawInnovation_joint V hV start k).aestronglyMeasurable
+    (by norm_num) (by simp)).1
+  have h := (integral_rawInnovation_eight_le_stationaryBudget D U V hV hB start k).1
+  have hp : (8:ℝ≥0∞).toReal = ((8:ℕ):ℝ) := by norm_num
+  rw [hp]
+  simpa only [Real.norm_eq_abs,Real.rpow_natCast,abs_pow_eight] using h
+
+theorem measurable_rawCompletedProcess_joint {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (n : ℕ) :
+    Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedProcess V q.1 start n q.2) := by
+  unfold qfbRawCompletedProcess
+  exact Finset.measurable_sum _ (fun k _ => measurable_rawInnovation_joint V hV start k)
+
+theorem memLp_rawCompletedProcess_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (n : ℕ) :
+    MemLp (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedProcess V q.1 start n q.2) 8
+      (tiledAugmentedQuenchedLaw D U start) := by
+  unfold qfbRawCompletedProcess
+  apply memLp_finsetSum (Finset.range n) (p := 8)
+  intro k hk
+  exact memLp_rawInnovation_eight_annealed D U V hV hB start k
+
+/-- The mixed Taylor term is integrable for two L8 functions. -/
+private theorem integrable_mixed_eight {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} {f d : α → ℝ} (hf : MemLp f 8 μ) (hd : MemLp d 8 μ) :
+    Integrable (fun x => f x^7*d x) μ := by
+  apply ((integrable_eighth_power hf).add (integrable_eighth_power hd)).mono'
+    ((hf.aestronglyMeasurable.pow 7).mul hd.aestronglyMeasurable)
+  exact ae_of_all _ fun x => by
+    rw [Real.norm_eq_abs]
+    exact abs_mixed_linear_le _ _
+
+/-- Cancellation of the actual mixed term after any deterministic
+arrival index l. We first prove it on each quenched fibre with its
+original completed-arrival filtration. -/
+theorem integral_shifted_rawCompleted_linearTerm_zero {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    {B : ℝ} (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (l n : ℕ) :
+    (∫ z, (qfbRawCompletedProcess V a start (l+n) z -
+        qfbRawCompletedProcess V a start l z)^7 *
+        qfbRawCompletedInnovation V a start z (l+n)
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) = 0 := by
+  let P := dynkinQuenchedClockSkeletonLaw a.1 start
+  let F := completedJumpFiltration
+  let M := qfbRawCompletedProcess V a start
+  let d := fun z => qfbRawCompletedInnovation V a start z (l+n)
+  let f := fun z => M (l+n) z-M l z
+  have hM := martingale_qfbRawCompletedProcess V hB a start
+  have hmeas : StronglyMeasurable[F (l+n)] f :=
+    (hM.stronglyMeasurable (l+n)).sub
+      ((hM.stronglyMeasurable l).mono (F.mono (Nat.le_add_right l n)))
+  have hf : MemLp f 8 P := (memLp_rawCompletedProcess_eight V hB a start (l+n)).sub
+    (memLp_rawCompletedProcess_eight V hB a start l)
+  have hd : MemLp d 8 P := memLp_rawInnovation_eight V hB a start (l+n)
+  have he : d = M (l+n+1)-M (l+n) := by
+    funext z
+    simp only [d,M,Pi.sub_apply,qfbRawCompletedProcess,Finset.sum_range_succ]
+    ring
+  have hc : P[d | F (l+n)] =ᵐ[P] 0 := by
+    rw [he]
+    filter_upwards [condExp_sub (hM.integrable (l+n+1))
+      (hM.integrable (l+n)) (F (l+n)),
+      hM.condExp_ae_eq (Nat.le_succ (l+n)),
+      hM.condExp_ae_eq (le_refl (l+n))] with z h₀ h₁ h₂
+    simpa only [Pi.sub_apply,Pi.zero_apply,h₁,h₂,sub_self] using h₀
+  exact integral_linear_term_eq_zero P (F (l+n)) (F.le (l+n))
+    f d hmeas (hd.integrable (by norm_num)) (integrable_mixed_eight hf hd) hc
+
+/-- Genuine annealed eighth-moment estimate for each deterministic
+completed-arrival block. The increment moment is annealed; no uniform
+quenched moment bound is substituted for it. -/
+theorem integral_rawCompleted_block_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (l n : ℕ) :
+    (∫ q : (Environment × GridOffset U) × QuenchedSpace,
+      (qfbRawCompletedProcess V q.1 start (l+n) q.2 -
+        qfbRawCompletedProcess V q.1 start l q.2)^8
+          ∂tiledAugmentedQuenchedLaw D U start) ≤
+      4294967296*(gapWeightMoment *
+        ∫ a, currentBudget V a^8 ∂jointLaw D U)*(n:ℝ)^4 := by
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start (l+k) q.2 -
+      qfbRawCompletedProcess V q.1 start l q.2
+  let d := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedInnovation V q.1 start q.2 (l+k)
+  let K := gapWeightMoment * ∫ a, currentBudget V a^8 ∂jointLaw D U
+  have hK : 0 ≤ K := mul_nonneg gapWeightMoment_nonneg
+    (integral_nonneg (fun a => by positivity))
+  have hM (k : ℕ) : MemLp (M k) 8 μ :=
+    (memLp_rawCompletedProcess_eight_annealed D U V hV hB start (l+k)).sub
+      (memLp_rawCompletedProcess_eight_annealed D U V hV hB start l)
+  have hd (k : ℕ) : MemLp (d k) 8 μ :=
+    memLp_rawInnovation_eight_annealed D U V hV hB start (l+k)
+  have hstep (k : ℕ) (q : (Environment × GridOffset U) × QuenchedSpace) :
+      M (k+1) q = M k q+d k q := by
+    simp only [M,d,Nat.add_assoc,qfbRawCompletedProcess,Finset.sum_range_succ]
+    ring
+  have hcancel (k : ℕ) : (∫ q, M k q^7*d k q ∂μ) = 0 := by
+    have hi := integrable_mixed_eight (hM k) (hd k)
+    change (∫ q, M k q^7*d k q ∂tiledAugmentedQuenchedLaw D U start) = 0
+    rw [tiledAugmentedQuenchedLaw,Measure.integral_compProd hi]
+    simp_rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    have he : (fun a => ∫ z, M k (a,z)^7*d k (a,z)
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) = fun _ => (0:ℝ) := by
+      funext a
+      exact integral_shifted_rawCompleted_linearTerm_zero V hB a start l k
+    rw [he,integral_zero]
+  have hb (k : ℕ) : (∫ q, d k q^8 ∂μ) ≤ K :=
+    (integral_rawInnovation_eight_le_stationaryBudget D U V hV hB start (l+k)).2
+  exact terminal_eighth_moment_of_cancellation μ M d K hK
+    (fun q => by simp [M]) hstep
+    (fun k => integrable_eighth_power (hM k)) (fun k => integrable_eighth_power (hd k))
+    (fun k => integrable_mixed_eight (hM k) (hd k)) hcancel hb n
+
+/-- Apply the dyadic pathwise majorant on the actual annealed offset law.
+Every deterministic block is controlled, not only the block at index zero. -/
+theorem integral_rawCompleted_blockBound_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (n l : ℕ) :
+    let μ := tiledAugmentedQuenchedLaw D U start
+    let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2
+    let C := 4294967296*(gapWeightMoment *
+      ∫ a, currentBudget V a^8 ∂jointLaw D U)
+    Integrable (fun q => blockBound M l n q^8) μ ∧
+      (∫ q, blockBound M l n q^8 ∂μ) ≤ 100000*C*(2:ℝ)^(4*n) := by
+  dsimp only
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start k q.2
+  let C := 4294967296*(gapWeightMoment *
+    ∫ a, currentBudget V a^8 ∂jointLaw D U)
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    exact mul_nonneg (by norm_num) (mul_nonneg gapWeightMoment_nonneg
+      (integral_nonneg fun a => by positivity))
+  apply integral_blockBound_eight_le μ M
+    (measurable_rawCompletedProcess_joint V hV start) C hC
+  · intro j k
+    have h := integrable_eighth_power
+      ((memLp_rawCompletedProcess_eight_annealed D U V hV hB start (j+2^k)).sub
+        (memLp_rawCompletedProcess_eight_annealed D U V hV hB start j))
+    simpa only [M,Pi.sub_apply,abs_pow_eight] using h
+  · intro j k
+    have h := integral_rawCompleted_block_eight_annealed D U V hV hB start j (2^k)
+    change (∫ q, |M (j+2^k) q-M j q|^8 ∂μ) ≤ C*(2:ℝ)^(4*k)
+    simp only [abs_pow_eight]
+    calc
+      _ ≤ C*((2^k : ℕ):ℝ)^4 := h
+      _ = _ := by rw [Nat.cast_pow,Nat.cast_ofNat,←pow_mul,Nat.mul_comm]
+
 end
 
 end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
