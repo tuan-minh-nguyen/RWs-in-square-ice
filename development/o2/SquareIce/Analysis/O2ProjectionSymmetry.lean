@@ -216,6 +216,137 @@ theorem projection_energy_symmetry (D : StationaryModel) (ψ : phaseH D)
     exact (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 0)).congr'
       (Eventually.of_forall fun n => (hmix (m n) (hm n)).symm)
 
+/-- On the phase product, swapping axes and reversing the horizontal axis
+preserve the phase increment. -/
+lemma phaseIncrement_swap (z : Lattice) :
+    phaseIncrement (swapPoint z) = phaseIncrement z := by
+  rcases z with ⟨a,b⟩
+  exact add_comm _ _
+
+lemma phaseIncrement_reflect (z : Lattice) :
+    phaseIncrement (reflectPoint z) = phaseIncrement z := by
+  rcases z with ⟨a,b⟩
+  have h (c : Phase) : -c = c := by fin_cases c <;> decide
+  simp only [phaseIncrement,reflectPoint,Int.cast_neg,h]
+
+/-- The augmented actions, including the checkerboard phase, intertwine
+with the actual environment involutions. -/
+theorem transpose_augTranslate (z : Lattice) (a : Ω) :
+    augTranslate z (Prod.map transposeEnvironment (id : Phase → Phase) a) =
+      Prod.map transposeEnvironment (id : Phase → Phase) (augTranslate (swapPoint z) a) := by
+  apply Prod.ext
+  · exact SquareIce.Analysis.AxisInterchange.translate_transpose z a.1
+  · change phaseIncrement z + a.2 = phaseIncrement (swapPoint z) + a.2
+    rw [phaseIncrement_swap]
+
+theorem reflect_augTranslate (z : Lattice) (a : Ω) :
+    augTranslate z (Prod.map reflectEnvironment (id : Phase → Phase) a) =
+      Prod.map reflectEnvironment (id : Phase → Phase) (augTranslate (reflectPoint z) a) := by
+  apply Prod.ext
+  · change translate z (reflectEnvironment a.1) =
+      reflectEnvironment (translate (reflectPoint z) a.1)
+    rw [reflectEnvironment_translate,reflectPoint_involutive]
+  · change phaseIncrement z + a.2 = phaseIncrement (reflectPoint z) + a.2
+    rw [phaseIncrement_reflect]
+
+/-- The actual averaged stream is odd for oriented transposition. -/
+theorem symmetryIsometry_transpose_regularizedCutoff (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
+    (hs : ∀ j ∈ I, (s j).image swapPoint = s j)
+    (hη : ∀ j ∈ I, ∀ z ∈ s j, η j (swapPoint z) = η j z) :
+    let V := regularizedCutoff D hfinite I s η
+    symmetryIsometry D (Prod.map transposeEnvironment (id : Phase → Phase))
+      (htrans.prod (MeasurePreserving.id phaseLaw)) V = -V := by
+  dsimp only
+  let V := regularizedCutoff D hfinite I s η
+  let f := Prod.map transposeEnvironment (id : Phase → Phase)
+  have hf : MeasurePreserving f (law D) (law D) :=
+    htrans.prod (MeasurePreserving.id phaseLaw)
+  have hrep : (V : Ω → ℂ) =ᵐ[law D]
+      fun a => (regularizedPhaseAt D hfinite I s η 0 a : ℂ) := by
+    simpa only [translateLp_zero] using
+      coeFn_translate_regularizedCutoff D hfinite I s η 0
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_compMeasurePreserving V hf,ae_comp hf hrep,
+    hrep,Lp.coeFn_neg V] with a h₁ h₂ h₃ h₄
+  change (symmetryIsometry D f hf V) a = (-V) a
+  rw [h₁,h₂,h₄,h₃]
+  change ((regularizedPhaseAt D hfinite I s η 0
+    (transposeEnvironment a.1,a.2) : ℝ) : ℂ) = _
+  rw [regularizedPhaseAt_transpose D hfinite I s η htrans hs hη,
+    show swapPoint (0 : Lattice) = 0 by rfl,Complex.ofReal_neg]
+
+/-- The actual averaged stream is even for the vertical-axis reflection. -/
+theorem symmetryIsometry_reflect_regularizedCutoff (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
+    (hs : ∀ j ∈ I, (s j).image reflectPoint = s j)
+    (hη : ∀ j ∈ I, ∀ z ∈ s j, η j (reflectPoint z) = η j z) :
+    let V := regularizedCutoff D hfinite I s η
+    symmetryIsometry D (Prod.map reflectEnvironment (id : Phase → Phase))
+      (hreflect.prod (MeasurePreserving.id phaseLaw)) V = V := by
+  dsimp only
+  let V := regularizedCutoff D hfinite I s η
+  let f := Prod.map reflectEnvironment (id : Phase → Phase)
+  have hf : MeasurePreserving f (law D) (law D) :=
+    hreflect.prod (MeasurePreserving.id phaseLaw)
+  have hrep : (V : Ω → ℂ) =ᵐ[law D]
+      fun a => (regularizedPhaseAt D hfinite I s η 0 a : ℂ) := by
+    simpa only [translateLp_zero] using
+      coeFn_translate_regularizedCutoff D hfinite I s η 0
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_compMeasurePreserving V hf,ae_comp hf hrep,hrep] with a h₁ h₂ h₃
+  change (symmetryIsometry D f hf V) a = V a
+  rw [h₁,h₂,h₃]
+  change ((regularizedPhaseAt D hfinite I s η 0
+    (reflectEnvironment a.1,a.2) : ℝ) : ℂ) = _
+  rw [regularizedPhaseAt_reflect D hfinite I s η hreflect hs hη,reflectPoint_zero]
+
+/-- Square symmetry for the actual regularized stream, including its
+projected fields, at every sequence of positive masses tending to zero.
+Only the measure-preserving symmetries and finite-weight invariance
+remain as explicit geometric hypotheses. -/
+theorem regularizedCutoff_projection_energy_symmetry (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
+    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
+    (hst : ∀ j ∈ I, (s j).image swapPoint = s j)
+    (hsr : ∀ j ∈ I, (s j).image reflectPoint = s j)
+    (hηt : ∀ j ∈ I, ∀ z ∈ s j, η j (swapPoint z) = η j z)
+    (hηr : ∀ j ∈ I, ∀ z ∈ s j, η j (reflectPoint z) = η j z)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0)) :
+    let ψ := regularizedCutoff D hfinite I s η
+    let K := (forwardGradient D).range.topologicalClosure
+    let b₁ := K.starProjection (streamCurrentOne D ψ)
+    let b₂ := K.starProjection (streamCurrentTwo D ψ)
+    ‖b₁‖ ^ 2 = ‖b₂‖ ^ 2 ∧ ⟪b₁,b₂⟫_ℂ = 0 := by
+  dsimp only
+  let ψ := regularizedCutoff D hfinite I s η
+  let Ut := symmetryIsometry D (Prod.map transposeEnvironment (id : Phase → Phase))
+    (htrans.prod (MeasurePreserving.id phaseLaw))
+  let Ur := symmetryIsometry D (Prod.map reflectEnvironment (id : Phase → Phase))
+    (hreflect.prod (MeasurePreserving.id phaseLaw))
+  have ht : ∀ z v, Ut (translateLp D 2 z v) = translateLp D 2 (swapPoint z) (Ut v) :=
+    symmetryIsometry_translate D _ _ swapPoint transpose_augTranslate
+  have hr : ∀ z v, Ur (translateLp D 2 z v) = translateLp D 2 (reflectPoint z) (Ur v) :=
+    symmetryIsometry_translate D _ _ reflectPoint reflect_augTranslate
+  have htψ : Ut ψ = -ψ :=
+    symmetryIsometry_transpose_regularizedCutoff D hfinite I s η htrans hst hηt
+  have hrψ : Ur ψ = ψ :=
+    symmetryIsometry_reflect_regularizedCutoff D hfinite I s η hreflect hsr hηr
+  obtain ⟨ht₁,_ht₂⟩ := transpose_forcing D Ut ht ψ htψ
+  obtain ⟨hr₁,hr₂⟩ := reflect_forcing D Ur hr ψ hrψ
+  apply projection_energy_symmetry D ψ m hm hm0
+  · intro μ hμ
+    exact massive_diagonal_energy_eq D Ut (transpose_dirichlet D Ut ht) _ _ ht₁ hμ
+  · intro μ hμ
+    exact massive_mixed_energy_eq_zero D Ur (reflect_dirichlet D Ur hr) _ _
+      (step 0) hr₁ hr₂ hμ
+
 end
 
 end SquareIce.Analysis.O2ProjectionSymmetry
