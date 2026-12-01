@@ -1094,6 +1094,8 @@ AUDITS = [
     "CellMeanZeroPoincareAudit.lean",
     "CellLocalEnergyMomentsAudit.lean",
     "NativeO3LocalMomentsAudit.lean",
+    "O3QuantitativeBandMomentsAudit.lean",
+    "NativeO3MaximumMomentsAudit.lean",
     "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
