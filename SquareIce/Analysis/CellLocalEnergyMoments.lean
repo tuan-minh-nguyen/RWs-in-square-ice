@@ -372,8 +372,8 @@ theorem cellCoarse_normalized_le_rough (U : Rect) (g : Face U → ℝ)
   have hs : 1 ≤ s := hν.trans hνs
   have hs0 : 0 < s := by linarith
   have hiν : ν⁻¹ ≤ 1 := by
-    apply (inv_le_iff₀ hν0).mpr
-    simpa using hν
+    rw [← one_div]
+    exact (div_le_iff₀ hν0).mpr (by simpa using hν)
   have hM := cellFaceMeanSq_nonneg U g
   have h := cellCoarse_le_faceMeanSq U g ν hν0 P
   have h1 := mul_le_mul_of_nonneg_left hp
