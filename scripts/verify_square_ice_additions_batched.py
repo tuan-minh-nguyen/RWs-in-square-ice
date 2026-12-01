@@ -234,6 +234,36 @@ def main():
     env["LEAN_PATH"] = (str(ROOT / ".lake/build/lib/lean") + ":" +
                         env.get("LEAN_PATH", ""))
 
+    # Keep the legacy development audit reproducible without promoting its
+    # older circuit API into the ordinary import graph.  Its qualified module
+    # name comes from the canonical directory under ROOT, not a guessed Lean
+    # installation search path.  Always rebuild this target privately.
+    if "DevelopmentO1O3Audit.lean" in audits:
+        relative = Path("development/O1O3/EnclosingCircuitProtection.lean")
+        source = ROOT / relative
+        if not source.is_file():
+            raise SystemExit(f"missing legacy development source: {source}")
+        legacy_lib = work / "legacy-lib"
+        artifact = legacy_lib / relative.with_suffix(".olean")
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        if artifact.exists() or artifact.is_symlink():
+            artifact.unlink()
+        legacy_build_log = work / "legacy-development-build.log"
+        build = subprocess.run(
+            ["lean", f"--root={ROOT}", "-DwarningAsError=true",
+             "-o", str(artifact), str(source)],
+            cwd=ROOT, env=env, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        legacy_build_log.write_text(build.stdout)
+        if build.returncode:
+            raise SystemExit(
+                f"legacy development build failed ({build.returncode}); "
+                f"see {legacy_build_log}")
+        if not artifact.is_file() or artifact.is_symlink() or artifact.stat().st_size == 0:
+            raise SystemExit(f"legacy development did not emit a regular olean: {artifact}")
+        env["LEAN_PATH"] = str(legacy_lib) + ":" + env["LEAN_PATH"]
+        print(f"Prepared private legacy development overlay for DevelopmentO1O3Audit: {legacy_lib}")
+
     # Bundle source includes no original elaborator declarations: the strict
     # white-list above excludes them. Only #check/#print commands are shared.
     for index, names in enumerate(bundles):
