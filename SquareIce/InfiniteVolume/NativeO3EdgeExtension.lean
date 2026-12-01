@@ -225,5 +225,87 @@ theorem integral_augmentedLocalEdgeValue_sq_sum_le
       exact ae_of_all _ (fun a => by
         rw [norm_sq_eq_unnormalizedEnergy,unnormalizedEnergy_eq,mul_add])
 
+
+/-- Covariance of the extension with the offset translated along with the
+environment and the checkerboard phase. -/
+theorem augmentedLocalEdgeValue_translate
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect)
+    (Φ : (Face U → ℝ) → EdgeField U) (i : Axis)
+    (z x : Lattice) (a : Ω × GridOffset U) :
+    augmentedLocalEdgeValue G U Φ i (augmentedJointTranslate U z a) (x-z) =
+      augmentedLocalEdgeValue G U Φ i a x := by
+  let S : CellIndexedField U := fun θ y =>
+    Φ (augmentedCellFaceData G U (augTranslate z a.1,θ) y)
+  let T : CellIndexedField U := fun θ y =>
+    Φ (augmentedCellFaceData G U (a.1,θ) y)
+  have hST (y : Lattice) :
+      S (a.2-offsetCast U z) (y-z) = T a.2 y := by
+    exact congrArg Φ (augmentedCellFaceData_translate G U z y a)
+  change gluedCellData U S i (a.2-offsetCast U z) (x-z) =
+    gluedCellData U T i a.2 x
+  fin_cases i
+  · exact gluedCellHorizontalData_translate_of_eq U S T z x (a.1.1,a.2) hST
+  · exact gluedCellVerticalData_translate_of_eq U S T z x (a.1.1,a.2) hST
+
+/-- The two current fields used by qdens, as functions of the actual
+local face configuration. -/
+def canonicalEnergyCurrent (U : Rect) (g : Face U → ℝ) (P : Datum2) :
+    EdgeField U :=
+  cellEnergyCurrent U g (datumConstant U (WithLp.fst P))
+    (datumConstant U (WithLp.snd P))
+    (WithLp.fst (localPrimalMinimizer U 1 one_pos g P))
+    (localFlux U 1 one_pos g P)
+    (FiniteCell.residual 1 (streamOperator U g) (localPrimalMinimizer U 1 one_pos g P))
+    (localPotential U 1 one_pos g P).1 (canonicalCellResidual U g P)
+
+def canonicalResidualCurrent (U : Rect) (g : Face U → ℝ) (P : Datum2)
+    (s : ℝ) : EdgeField U :=
+  s⁻¹ • cellResidualCurrent U g (datumConstant U (WithLp.fst P))
+    (datumConstant U (WithLp.snd P))
+    (WithLp.fst (localPrimalMinimizer U 1 one_pos g P))
+    (localFlux U 1 one_pos g P)
+    (FiniteCell.residual 1 (streamOperator U g) (localPrimalMinimizer U 1 one_pos g P))
+    (localPotential U 1 one_pos g P).1 (canonicalCellResidual U g P)
+
+/-- The required squared moment of the four stationary current
+observables (two currents, two positive edge directions). -/
+theorem exists_nativeExtendedCurrentSq_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ) (x : Lattice),
+      U.m = U.n → (Fintype.card (Face U) : ℝ) ≤ 4^N →
+      1 ≤ s → (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2*s →
+      let G := cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N
+      let μ := (law D).prod (offsetLaw U)
+      ((∫ a, augmentedLocalEdgeValue G U (fun g => canonicalEnergyCurrent U g P) 0 a x ^ 2 ∂μ) +
+       (∫ a, augmentedLocalEdgeValue G U (fun g => canonicalEnergyCurrent U g P) 1 a x ^ 2 ∂μ)) +
+      ((∫ a, augmentedLocalEdgeValue G U (fun g => canonicalResidualCurrent U g P s) 0 a x ^ 2 ∂μ) +
+       (∫ a, augmentedLocalEdgeValue G U (fun g => canonicalResidualCurrent U g P s) 1 a x ^ 2 ∂μ)) ≤
+        C*(U.m:ℝ)^2*s^14 := by
+  obtain ⟨C,hC,hbound⟩ := exists_nativeCellCurrentSq_bound D E hradius hcross S L hL
+  refine ⟨C,hC,?_⟩
+  intro N U P s x hU hcard hs hN hp hq
+  dsimp only
+  let G := cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N
+  let μ := (law D).prod (offsetLaw U)
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D (actualOddFiniteField D E hradius) N
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let Φd := fun g => canonicalEnergyCurrent U g P
+  let Φg := fun g => canonicalResidualCurrent U g P s
+  have hd := integral_augmentedLocalEdgeValue_sq_sum_le D G hrange U Φd x
+  have hg := integral_augmentedLocalEdgeValue_sq_sum_le D G hrange U Φg x
+  calc
+    _ ≤ (∫ a, ‖Φd (A.toFun a)‖^2 ∂μ) + ∫ a, ‖Φg (A.toFun a)‖^2 ∂μ :=
+      add_le_add hd hg
+    _ = ∫ a, nativeCellCurrentSq U (A.toFun a) P s ∂μ := by
+      rw [← integral_add (A.integrable_comp (fun g => ‖Φd g‖^2))
+        (A.integrable_comp (fun g => ‖Φg g‖^2))]
+      rfl
+    _ ≤ _ := hbound N U P s hU hcard hs hN hp hq
+
 end
 end SquareIce.InfiniteVolume.NativeO3EdgeExtension
