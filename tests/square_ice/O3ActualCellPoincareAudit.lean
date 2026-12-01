@@ -8,3 +8,6 @@ set_option pp.explicit true
 
 #check @SquareIce.FiniteCell.Grid.actual_tiled_adjointHarmonic_poincare
 #print axioms SquareIce.FiniteCell.Grid.actual_tiled_adjointHarmonic_poincare
+
+#check @SquareIce.FiniteCell.Grid.weighted_tile_sum_mul_le
+#print axioms SquareIce.FiniteCell.Grid.weighted_tile_sum_mul_le
