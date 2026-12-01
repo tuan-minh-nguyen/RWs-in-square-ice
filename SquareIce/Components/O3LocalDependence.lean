@@ -40,11 +40,17 @@ private lemma intSum_eq_of_interval {R : ℕ} {f g : ℤ → ℤ} {n : ℤ}
   rw [abs_le] at hn
   cases n with
   | ofNat n =>
+    have hnR : n ≤ R := by
+      have hi : Int.ofNat n ≤ (R : ℤ) := hn.2
+      change (n : ℤ) ≤ (R : ℤ) at hi
+      exact_mod_cast hi
     simp only [intSum_ofNat]
     apply Finset.sum_congr rfl
     intro k hk
     have hk' := Finset.mem_range.mp hk
-    apply h <;> omega
+    apply h
+    · omega
+    · exact_mod_cast hk'.trans_le hnR
   | negSucc n =>
     simp only [intSum_negSucc]
     congr 1
@@ -178,8 +184,8 @@ theorem saturatedNormalizedValue_eq_of_translatedArrowBox {D : StationaryModel}
     (h : BoxArrowAgreement (M+R+1) (translate z ω) (translate z η)) :
     AEActualBandData.normalizedValue B (x+z) ω =
       AEActualBandData.normalizedValue B (x+z) η := by
-  rw [← AEActualBandData.normalizedValue_translate_of_isSeedSaturated B hS z hz x ω,
-    ← AEActualBandData.normalizedValue_translate_of_isSeedSaturated B hS z hz x η]
+  rw [← normalizedValue_translate_of_isSeedSaturated B hS z hz x ω,
+    ← normalizedValue_translate_of_isSeedSaturated B hS z hz x η]
   exact normalizedValue_eq_of_arrowBox B hR x hx1 hx2 h
 
 
@@ -238,7 +244,7 @@ theorem exists_even_center_for_cell (U : Rect) (θ : GridOffset U)
       have hn := f.2.isLt
       have hm' := le_max_left U.m U.n
       have hn' := le_max_right U.m U.n
-      constructor <;> rw [abs_le] <;> simp only [Prod.fst,Prod.snd] <;> omega
+      constructor <;> rw [abs_le] <;> omega
     · change |(y-y).1| ≤ 1
       simp
     · change |(y-y).2| ≤ 1

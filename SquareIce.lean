@@ -1958,4 +1958,12 @@ import SquareIce.Analysis.O3FinalExpectation
 import SquareIce.Analysis.O3FinalExpectationClient
 import SquareIce.Analysis.O2QLowEight
 import SquareIce.Analysis.O2ActualPhaseCurrent
+import SquareIce.Analysis.O2ActualScalarOccupation
+import SquareIce.Analysis.O2ActualScalarOccupationClient
+import SquareIce.Components.O3LocalDependenceClient
+import SquareIce.Components.O3LocalDependenceFullClient
+import SquareIce.TorusLimit.CommonLawNativeRealization
+import SquareIce.TorusLimit.CommonLawNativeRealizationClient
+import SquareIce.Components.CumulativeChangingCellFairComparison
+import SquareIce.Components.CumulativeChangingCellFairComparisonClient
 import SquareIce.Analysis.O3ScaleSelection
