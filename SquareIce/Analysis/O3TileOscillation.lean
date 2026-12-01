@@ -54,12 +54,12 @@ theorem cellNormSq_mean_centered (U : Rect) (F : EdgeField U) :
 
 theorem cellMean_norm_sq_le (U : Rect) (F : EdgeField U) :
     ‖datumMean U F‖^2≤‖F‖^2 := by
-  rw [cellNormSq_mean_centered]
+  rw [cellNormSq_mean_centered U F]
   linarith [sq_nonneg ‖centeredEdge U F‖]
 
 theorem centeredEdge_norm_sq_le (U : Rect) (F : EdgeField U) :
     ‖centeredEdge U F‖^2≤‖F‖^2 := by
-  rw [cellNormSq_mean_centered]
+  rw [cellNormSq_mean_centered U F]
   linarith [sq_nonneg ‖datumMean U F‖]
 
 variable (r : ℕ) (hr : 0<r)
@@ -91,7 +91,7 @@ theorem horizontal_centeredEnergy_le (F : EdgeField (smallSquare r hr)) :
     rfl
   change (area U)⁻¹*horizontalEnergy U (centeredEdge U F) ≤ _
   unfold horizontalEnergy
-  simp only [he,← pow_two]
+  simp only [he,mul_assoc,← pow_two]
   rw [ha,Fintype.sum_prod_type,Finset.sum_comm]
   have h := square_edge_array_variance_le hr v
   dsimp only at h
@@ -123,7 +123,7 @@ theorem vertical_centeredEnergy_le (F : EdgeField (smallSquare r hr)) :
     rfl
   change (area U)⁻¹*verticalEnergy U (centeredEdge U F) ≤ _
   unfold verticalEnergy
-  simp only [he,← pow_two]
+  simp only [he,mul_assoc,← pow_two]
   rw [ha,Fintype.sum_prod_type]
   have h := square_edge_array_variance_le hr v
   dsimp only at h
