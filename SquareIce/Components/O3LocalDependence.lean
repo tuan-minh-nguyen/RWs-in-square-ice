@@ -81,8 +81,8 @@ theorem component_containedInBox_of_active
     ContainedInBox (M+R) (complementComponent h seed) := by
   intro z hz
   have hd := dist_le_dualRadius_sub_one hC
-    (mem_dualFill_of_componentPotential_ne_zero hC hx)
     (complementComponent_subset_dualFill hseed hC hz)
+    (mem_dualFill_of_componentPotential_ne_zero hC hx)
   rw [dist_integerToPlane, lInfinityDist] at hd
   push_cast at hd
   have h1 : |(z.1:ℝ)-(x.1:ℝ)| ≤ (R:ℝ) := by
@@ -164,8 +164,8 @@ theorem normalizedValue_eq_of_arrowBox {D : StationaryModel} {ι : Type*}
   intro z hz
   simp only [boxFaces,Finset.mem_product,Finset.mem_Icc] at hz
   apply normalizedHeight_eq_of_boxArrowAgreement h
-  · rw [abs_le]; exact ⟨hz.1.1,hz.2.1⟩
-  · rw [abs_le]; exact ⟨hz.1.2,hz.2.2⟩
+  · rw [abs_le]; exact hz.1
+  · rw [abs_le]; exact hz.2
 
 /-- The finite spatial support transports under any even translation,
 rather than depending on the distance of the observation from the origin. -/
@@ -238,7 +238,7 @@ theorem exists_even_center_for_cell (U : Rect) (θ : GridOffset U)
       have hn := f.2.isLt
       have hm' := le_max_left U.m U.n
       have hn' := le_max_right U.m U.n
-      constructor <;> simp only [Prod.fst,Prod.snd,abs_of_nonneg (Int.natCast_nonneg _)] <;> omega
+      constructor <;> rw [abs_le] <;> simp only [Prod.fst,Prod.snd] <;> omega
     · change |(y-y).1| ≤ 1
       simp
     · change |(y-y).2| ≤ 1
