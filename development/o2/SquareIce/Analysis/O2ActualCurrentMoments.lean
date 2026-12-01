@@ -1,6 +1,7 @@
 import SquareIce.Analysis.O2DiscreteEighthMoment
 import SquareIce.Analysis.O2DyadicPathMaximum
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
+import SquareIce.Probability.RealizedClockRandomCountOccupation
 
 /-!
 # Eighth powers of the actual completed-arrival current
@@ -334,6 +335,71 @@ theorem norm_forwardResidual_le_completed_add_elapsed {U : Rect}
   rw [norm_mul,Real.norm_eq_abs (t - _)]
   exact add_le_add_left (mul_le_mul_of_nonneg_left
     (norm_forwardCompensator_le_currentBudget V _) (abs_nonneg _)) _
+
+
+/-- The unfinished part of the actual holding interval is bounded by
+the corresponding full gap, not by the length of the time horizon. -/
+theorem abs_elapsed_le_current_gap (z : QuenchedSpace)
+    (hg : GoodRateTwoGaps z.1) {t : ℝ} (ht : 0 ≤ t) :
+    |t - (realizedJumpClock z.1).holdingStart ((realizedJumpClock z.1).count t)| ≤
+      z.1 ((realizedJumpClock z.1).count t) := by
+  let c := realizedJumpClock z.1
+  have hstart := SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_count_le c ht
+  have hgap : c.holdingTime (c.count t) = z.1 (c.count t) := by
+    dsimp only [c]
+    rw [realizedJumpClock_of_good z.1 hg]
+    exact DeterministicTime.goodJumpClock_holdingTime_eq_quenchedGap z hg _
+  change |t-c.holdingStart (c.count t)| ≤ z.1 (c.count t)
+  rw [abs_of_nonneg (sub_nonneg.mpr hstart),← hgap,JumpClock.holdingTime]
+  exact sub_le_sub_right (c.lt_jumpTime_count t).le _
+
+/-- Simultaneous bound for all times up to T on the event that the
+actual count is at most 2^n. The unfinished term includes every
+holding interval encountered by that horizon. -/
+theorem forwardResidual_eight_le_dyadic_and_holdingSum {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    (n : ℕ) {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
+    (hcount : (realizedJumpClock z.1).count T ≤ 2^n) :
+    (qfbForwardResidual U V a start t z)^8 ≤
+      6*(blockBound (qfbRawCompletedProcess V a start) 0 n z)^8 +
+        390625*∑ k ∈ Finset.range ((realizedJumpClock z.1).count T+1),
+          (z.1 k)^8*currentBudget V (tiledSkeletonState U a start z.2 k)^8 := by
+  let c := realizedJumpClock z.1
+  let k := c.count t
+  let S := qfbRawCompletedProcess V a start
+  let B := fun j => currentBudget V (tiledSkeletonState U a start z.2 j)
+  have hkT : k ≤ c.count T := c.monotone_count htT
+  have hk : k ≤ 2^n := hkT.trans hcount
+  have hzero : S 0 z = 0 := by simp [S,qfbRawCompletedProcess]
+  have hblock : ‖S k z‖ ≤ blockBound S 0 n z := by
+    have h := abs_increment_le_blockBound S n 0 k z hk
+    simpa only [Nat.zero_add,hzero,sub_zero,Real.norm_eq_abs] using h
+  have helapsed : |t-c.holdingStart k| ≤ z.1 k :=
+    abs_elapsed_le_current_gap z hg ht
+  have hB : 0 ≤ B k := currentBudget_nonneg V _
+  have hpoint : ‖qfbForwardResidual U V a start t z‖ ≤
+      blockBound S 0 n z + z.1 k*B k := by
+    apply (norm_forwardResidual_le_completed_add_elapsed V a start z hg ht).trans
+    exact add_le_add hblock (mul_le_mul_of_nonneg_right helapsed hB)
+  have hsum : (z.1 k)^8*(B k)^8 ≤
+      ∑ j ∈ Finset.range (c.count T+1), (z.1 j)^8*(B j)^8 := by
+    apply Finset.single_le_sum
+    · intro j hj
+      positivity
+    · exact Finset.mem_range.mpr (by omega)
+  calc
+    _ = ‖qfbForwardResidual U V a start t z‖^8 := by
+      rw [Real.norm_eq_abs,abs_pow_eight]
+    _ ≤ (blockBound S 0 n z+z.1 k*B k)^8 :=
+      pow_le_pow_left₀ (norm_nonneg _) hpoint _
+    _ ≤ 6*(blockBound S 0 n z)^8+390625*(z.1 k*B k)^8 :=
+      add_pow_eight_le _ _ (blockBound_nonneg S n 0 z)
+        (mul_nonneg (hg.positive k).le hB)
+    _ ≤ _ := by
+      rw [mul_pow]
+      exact add_le_add_left (mul_le_mul_of_nonneg_left hsum (by norm_num)) _
 
 end
 
