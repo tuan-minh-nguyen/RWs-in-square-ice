@@ -1912,5 +1912,12 @@ import SquareIce.Analysis.O3RectRestriction
 import SquareIce.Analysis.O3TileOscillation
 import SquareIce.Analysis.O3ActualCellPoincare
 import SquareIce.Analysis.O3TileDualComparison
+import SquareIce.Analysis.O3BoundaryFlux
+import SquareIce.Analysis.O3CutoffOscillation
+import SquareIce.Analysis.O3TelescopingPairing
+import SquareIce.Analysis.O3TileFluxMoment
+import SquareIce.Analysis.O3CycleError
+import SquareIce.Analysis.O3CellMixingAverage
+import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
