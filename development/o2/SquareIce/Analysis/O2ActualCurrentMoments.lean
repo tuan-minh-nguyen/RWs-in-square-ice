@@ -3,7 +3,7 @@ import SquareIce.Analysis.O2DyadicPathMaximum
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Probability.RealizedClockRandomCountOccupation
 import SquareIce.Probability.AEIncrementClockBridge
-import SquareIce.Probability.TiledCorrectorForwardBackwardResidualIntegrability
+import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
@@ -15,7 +15,7 @@ bound on the current is used for integrability, not in that majorant.
 Annealed occupation, stopping and adjoint transfer remain to be assembled.
 -/
 
-open MeasureTheory ProbabilityTheory
+open MeasureTheory ProbabilityTheory Set Filter
 open scoped BigOperators ENNReal NNReal ProbabilityTheory
 
 namespace SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
@@ -1390,6 +1390,164 @@ theorem forwardResidual_eight_le_forwardMaxMajorant {U : Rect}
         ∑ k ∈ Finset.range (N+1), (B k)^8) ≤ _
     rw [htail]
     exact le_add_of_nonneg_left (zero_le _)
+
+
+/-- A dyadic integer within a factor two of the deterministic time cutoff. -/
+theorem exists_dyadic_count_cutoff (T : ℝ) (hT : 1 ≤ T) :
+    ∃ n : ℕ, 8*T ≤ (2:ℝ)^n ∧ (2:ℝ)^n ≤ 16*T := by
+  have hle (n : ℕ) : (n:ℝ)+1 ≤ (2:ℝ)^n := by
+    induction n with
+    | zero => norm_num
+    | succ n ih =>
+      rw [Nat.cast_succ,pow_succ]
+      linarith [show 0 ≤ (n:ℝ) by positivity]
+  obtain ⟨j,hj⟩ := exists_nat_gt (8*T)
+  have hex : ∃ n : ℕ, 8*T ≤ (2:ℝ)^n :=
+    ⟨j,by linarith [hle j]⟩
+  let n := Nat.find hex
+  have hn : 8*T ≤ (2:ℝ)^n := Nat.find_spec hex
+  refine ⟨n,hn,?_⟩
+  cases he : n with
+  | zero => simp [he]; linarith
+  | succ k =>
+    have hk : (2:ℝ)^k < 8*T := by
+      apply lt_of_not_ge
+      intro h
+      have hmin := Nat.find_min' hex h
+      change n ≤ k at hmin
+      omega
+    rw [he,pow_succ]
+    linarith
+
+/-- Integrate the common maximal majorant on the original annealed law.
+All three terms have finite expectation. The estimate is uniform in
+the bounded-current cap, which is used only for integrability. -/
+theorem exists_integral_forwardMaxMajorant_le
+    (D : StationaryModel) (U : Rect) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (T : ℝ),
+      1 ≤ T → ∃ n : ℕ, 8*T ≤ (2:ℝ)^n ∧
+        (∫⁻ q, forwardMaxMajorant V start T n q
+          ∂tiledAugmentedQuenchedLaw D U start) ≤
+        ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨K,hK,htail⟩ := exists_uniform_largeCountWeight_lintegral
+  let d : ℝ := (Nat.factorial 8:ℝ)/(2:ℝ)^8
+  let A : ℝ := 100000*4294967296*gapWeightMoment
+  let C : ℝ := 6*A*16^4+390625*17*d+K
+  have hd : 0 ≤ d := by dsimp [d]; positivity
+  have hA : 0 ≤ A := by dsimp [A]; exact mul_nonneg (by norm_num) gapWeightMoment_nonneg
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  refine ⟨C,hC,?_⟩
+  intro V hV B hB start T hT
+  obtain ⟨n,hn,hn'⟩ := exists_dyadic_count_cutoff T hT
+  refine ⟨n,hn,?_⟩
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let b : ℝ := ∫ a, currentBudget V a^8 ∂jointLaw D U
+  have hb : 0 ≤ b := integral_nonneg (fun a => by positivity)
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start k q.2
+  let F := fun q => ENNReal.ofReal (blockBound M 0 n q^8)
+  let G := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    ∑ k ∈ Finset.range (2^n+1), ENNReal.ofReal
+      ((q.2.1 k)^8*currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+  let H := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal
+      (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+  have hFm : Measurable F := ((measurable_blockBound M
+    (measurable_rawCompletedProcess_joint V hV start) n 0).pow_const 8).ennreal_ofReal
+  have hGm : Measurable G := by
+    unfold G
+    apply Finset.measurable_sum
+    intro k hk
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact ((((measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)).pow_const 8).mul
+      (((measurable_currentBudget V hV).comp hs).pow_const 8)).ennreal_ofReal
+  have hblock := integral_rawCompleted_blockBound_eight_annealed D U V hV hB start n 0
+  have hF : (∫⁻ q, F q ∂μ) ≤ ENNReal.ofReal (A*(16*T)^4*b) := by
+    unfold F
+    rw [← ofReal_integral_eq_lintegral_ofReal hblock.1 (ae_of_all _ fun q => by positivity)]
+    apply ENNReal.ofReal_le_ofReal
+    have h := hblock.2
+    change (∫ q, blockBound M 0 n q^8 ∂μ) ≤
+      100000*(4294967296*(gapWeightMoment*b))*(2:ℝ)^(4*n) at h
+    have hp : (2:ℝ)^(4*n) ≤ (16*T)^4 := by
+      rw [Nat.mul_comm, pow_mul]
+      exact pow_le_pow_left₀ (by positivity) hn' 4
+    calc
+      _ ≤ A*b*(2:ℝ)^(4*n) := by
+        convert h using 1 <;> dsimp [A] <;> ring
+      _ ≤ A*b*(16*T)^4 := mul_le_mul_of_nonneg_left hp (mul_nonneg hA hb)
+      _ = _ := by ring
+  have hG : (∫⁻ q, G q ∂μ) ≤ ENNReal.ofReal (17*T*d*b) := by
+    unfold G
+    rw [lintegral_holdingSum_eight D U V hV hB start (2^n+1)]
+    change ((2^n+1:ℕ):ℝ≥0∞)*ENNReal.ofReal d*ENNReal.ofReal b ≤ _
+    have hnum : ((2^n+1:ℕ):ℝ) ≤ 17*T := by
+      push_cast
+      linarith
+    rw [← ENNReal.ofReal_natCast,← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hnum hd) hb)
+  have hH : (∫⁻ q, H q ∂μ) ≤ ENNReal.ofReal (K*b) := by
+    unfold H
+    rw [lintegral_tsum_clockWeight_mul_budget_eight D U V hV hB start
+      (largeCountWeight T) (measurable_largeCountWeight T),
+      ENNReal.ofReal_mul hK]
+    exact mul_le_mul_right' (htail T (by linarith)) _
+  change (∫⁻ q, 6*F q+390625*G q+H q ∂μ) ≤ _
+  rw [lintegral_add_left ((hFm.const_mul 6).add (hGm.const_mul 390625)),
+    lintegral_add_left (hFm.const_mul 6),
+    lintegral_const_mul _ hFm,lintegral_const_mul _ hGm]
+  calc
+    _ ≤ 6*ENNReal.ofReal (A*(16*T)^4*b) +
+        390625*ENNReal.ofReal (17*T*d*b) + ENNReal.ofReal (K*b) := by
+      gcongr
+    _ = ENNReal.ofReal (6*(A*(16*T)^4*b)+390625*(17*T*d*b)+K*b) := by
+      rw [ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤6),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤390625)]
+      norm_num
+    _ ≤ _ := by
+      apply ENNReal.ofReal_le_ofReal
+      have hT4 : T ≤ T^4 := by
+        simpa only [pow_one] using pow_le_pow_right₀ hT (by decide : 1 ≤ 4)
+      have hT4' : 1 ≤ T^4 := hT.trans hT4
+      change _ ≤ C*T^4*b
+      dsimp [C]
+      nlinarith only [mul_le_mul_of_nonneg_right hT4
+        (show 0 ≤ 390625*17*d*b by positivity),
+        mul_le_mul_of_nonneg_right hT4' (mul_nonneg hK hb)]
+
+/-- Bounded real currents: the eighth moment of the forward path supremum
+on the actual augmented law, with the required fourth power in time.
+The extended integral also bounds every measurable version of the maximum. -/
+theorem exists_forward_path_eighth_moment_le
+    (D : StationaryModel) (U : Rect) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (T : ℝ),
+      1 ≤ T →
+      (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+        ⨆ t : Set.Icc (0:ℝ) T, ENNReal.ofReal
+          ((qfbForwardResidual U V q.1 start t.1 q.2)^8)
+        ∂tiledAugmentedQuenchedLaw D U start) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C,hC,hbound⟩ := exists_integral_forwardMaxMajorant_le D U
+  refine ⟨C,hC,?_⟩
+  intro V hV B hB start T hT
+  obtain ⟨n,hn,hi⟩ := hbound V hV B hB start T hT
+  refine (lintegral_mono_ae ?_).trans hi
+  filter_upwards [ae_goodRateTwoGaps_tiledAugmentedQuenchedLaw D U start] with q hg
+  apply iSup_le
+  intro t
+  exact forwardResidual_eight_le_forwardMaxMajorant V start q hg n t.2.1 t.2.2 hn
 
 end
 
