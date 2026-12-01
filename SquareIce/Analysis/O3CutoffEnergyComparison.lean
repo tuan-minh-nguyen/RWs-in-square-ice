@@ -148,7 +148,7 @@ theorem localizedEdgeEnergy_compare (U : Rect) (χ : Vertex U → ℝ)
       (mul_nonneg (edgeWeight_pos U e).le (sq_nonneg (F e-G e)))
     change _≤2*(edgeWeight U e*cellEdgeAverage U χ e*(G e)^2)+
       2*M*(edgeWeight U e*(F e-G e)*(F e-G e))
-    linarith only [h2,h3]
+    nlinarith only [h2,h3]
   calc
     _ ≤ (area U)⁻¹*∑ e : Edge U,
         (2*(edgeWeight U e*cellEdgeAverage U χ e*(G e)^2)+
@@ -170,7 +170,7 @@ theorem const_mul_edgeEnergy_le_localized_add (U : Rect) (χ : Vertex U → ℝ)
       linarith only [h0]
     have he := mul_le_mul_of_nonneg_right h
       (mul_nonneg (edgeWeight_pos U e).le (sq_nonneg (F e)))
-    linarith only [he]
+    nlinarith only [he]
   calc
     _ = (area U)⁻¹*∑ e : Edge U,c*(edgeWeight U e*F e*F e) := by
       rw [← Finset.mul_sum]
