@@ -18,8 +18,7 @@ namespace SquareIce.Analysis.O2DiscreteEighthMoment
 noncomputable section
 
 lemma abs_pow_eight (x : ℝ) : |x|^8 = x^8 := by
-  rw [← abs_pow,abs_of_nonneg]
-  exact (by positivity : 0 ≤ x^8)
+  rw [← abs_pow,abs_of_nonneg (by positivity : 0 ≤ x^8)]
 
 lemma mixed_power_scaled (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hs : 1 ≤ s) (j : ℕ) (hj : 2 ≤ j) (hj' : j ≤ 8) :
@@ -65,7 +64,7 @@ theorem pow_eight_taylor_le (a b s : ℝ) (hs : 1 ≤ s) :
   have h7 := signed_mixed_power_scaled a b s hs 7 (by decide) (by decide)
   have h8 := signed_mixed_power_scaled a b s hs 8 (by decide) (by decide)
   norm_num at h2 h3 h4 h5 h6 h7 h8
-  linarith only [h2,h3,h4,h5,h6,h7,h8]
+  nlinarith only [h2,h3,h4,h5,h6,h7,h8]
 
 /-- Choose the Taylor parameter proportional to sqrt(n+1). The
 coefficient of the previous eighth moment is at most 1+1/(n+1). -/
@@ -86,18 +85,24 @@ theorem pow_eight_taylor_time (a b : ℝ) (n : ℕ) :
       s^6 = (s^2)^3 := by ring
       _ = _ := by rw [hs2,mul_pow]
   have hc : 247*(a^8/(256*t)) ≤ a^8/t := by
-    rw [show 247*(a^8/(256*t)) = (247/256)*(a^8/t) by ring]
+    rw [show 247*(a^8/(256*t)) = (247/256)*(a^8/t) by
+      field_simp [ht0.ne']; ring]
     exact (mul_le_mul_of_nonneg_right (by norm_num : (247:ℝ)/256 ≤ 1)
       (by positivity : 0 ≤ a^8/t)).trans_eq (one_mul _)
   have hd : 247*(256^3*t^3*b^8) ≤ 4294967296*t^3*b^8 := by
     have h := mul_le_mul_of_nonneg_right
       (by norm_num : (247:ℝ)*256^3 ≤ 4294967296)
       (by positivity : 0 ≤ t^3*b^8)
-    linarith only [h]
+    simpa only [mul_assoc] using h
   have h := pow_eight_taylor_le a b s hs
   rw [hs2,hs6] at h
   change _ ≤ (1+1/t)*a^8+8*a^7*b+4294967296*t^3*b^8
-  linarith only [h,hc,hd]
+  calc
+    _ ≤ a^8+8*a^7*b+(247*(a^8/(256*t))+247*(256^3*t^3*b^8)) := by
+      simpa only [mul_add] using h
+    _ ≤ a^8+8*a^7*b+(a^8/t+4294967296*t^3*b^8) :=
+      add_le_add_left (add_le_add hc hd) _
+    _ = _ := by ring
 
 /-- The scalar induction has precisely fourth-power growth. -/
 lemma fourth_power_recurrence (n : ℕ) :
@@ -107,7 +112,11 @@ lemma fourth_power_recurrence (n : ℕ) :
   have h : (n:ℝ)^4/((n:ℝ)+1) ≤ (n:ℝ)^3 := by
     apply (div_le_iff₀ hd).2
     nlinarith only [pow_nonneg hn 3]
-  nlinarith only [h,hn,sq_nonneg (n:ℝ),pow_nonneg hn 3]
+  calc
+    _ = (n:ℝ)^4+(n:ℝ)^4/((n:ℝ)+1)+((n:ℝ)+1)^3 := by ring
+    _ ≤ (n:ℝ)^4+(n:ℝ)^3+((n:ℝ)+1)^3 :=
+      add_le_add_right (add_le_add_left h _) _
+    _ ≤ _ := by nlinarith only [hn,sq_nonneg (n:ℝ),pow_nonneg hn 3]
 
 /-- Integrated Taylor recurrence for a centered-increment process.
 The product cancellation is proved from the conditional expectation
@@ -129,7 +138,7 @@ theorem terminal_eighth_moment_of_cancellation
   | succ n ih =>
     let t : ℝ := (n:ℝ)+1
     have ht : 0 < t := by dsimp [t]; positivity
-    have hc : 0 ≤ 1+1/t := by positivity
+    have hc : 0 ≤ 1+1/t := add_nonneg zero_le_one (div_nonneg zero_le_one ht.le)
     have hC : 0 ≤ 4294967296*t^3 := by positivity
     have hmaj : Integrable
         (fun x => (1+1/t)*M n x^8+8*(M n x^7*d n x)+
@@ -140,8 +149,8 @@ theorem terminal_eighth_moment_of_cancellation
           (4294967296*t^3)*d n x^8 ∂μ := by
         apply integral_mono_ae (hM (n+1)) hmaj
         exact ae_of_all _ fun x => by
-          rw [hstep]
-          convert pow_eight_taylor_time (M n x) (d n x) n using 1 <;> ring
+          rw [hstep n x]
+          simpa only [t,mul_assoc] using pow_eight_taylor_time (M n x) (d n x) n
       _ = (1+1/t)*(∫ x, M n x^8 ∂μ)+(4294967296*t^3)*(∫ x, d n x^8 ∂μ) := by
         rw [integral_add (((hM n).const_mul _).add ((hmix n).const_mul _))
           ((hd n).const_mul _),
@@ -163,13 +172,72 @@ theorem integral_linear_term_eq_zero
     (hd : Integrable d μ) (hprod : Integrable (fun x => f x^7*d x) μ)
     (hcenter : μ[d | m] =ᵐ[μ] 0) :
     (∫ x, f x^7*d x ∂μ) = 0 := by
-  have hp : StronglyMeasurable[m] (fun x => f x^7) := hf.pow 7
+  have hp : StronglyMeasurable[m] (fun x => f x^7) :=
+    (hf.measurable.pow_const 7).stronglyMeasurable
   have hce := condExp_mul_of_stronglyMeasurable_left hp hprod hd
   have he : μ[(fun x => f x^7*d x) | m] =ᵐ[μ] 0 := by
     filter_upwards [hce,hcenter] with x h1 h2
     simpa only [Pi.mul_apply,Pi.zero_apply,h2,mul_zero] using h1
   rw [← integral_condExp hm]
   exact (integral_congr_ae he).trans (integral_zero _ _)
+
+lemma abs_mixed_linear_le (a b : ℝ) :
+    |a^7*b| ≤ a^8+b^8 := by
+  rw [abs_mul,abs_pow]
+  by_cases h : |a| ≤ |b|
+  · calc
+      _ ≤ |b|^7*|b| :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg a) h 7) (abs_nonneg b)
+      _ = b^8 := by rw [← pow_succ,abs_pow_eight]
+      _ ≤ _ := le_add_of_nonneg_left (by positivity)
+  · calc
+      _ ≤ |a|^7*|a| :=
+        mul_le_mul_of_nonneg_left (le_of_not_ge h) (pow_nonneg (abs_nonneg _) _)
+      _ = a^8 := by rw [← pow_succ,abs_pow_eight]
+      _ ≤ _ := le_add_of_nonneg_right (by positivity)
+
+lemma integrable_eighth_power {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {f : Ω → ℝ} (hf : MemLp f 8 μ) :
+    Integrable (fun x => f x^8) μ := by
+  have h := hf.integrable_norm_pow (p := 8) (by decide)
+  simpa only [Real.norm_eq_abs,abs_pow_eight] using h
+
+/-- The terminal moment theorem applied to a genuine discrete martingale.
+The only quantitative input is the uniform eighth moment of its increments.
+In particular, the cancellation is not an additional assumption. -/
+theorem terminal_eighth_moment_martingale
+    {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
+    (F : Filtration ℕ mΩ) (M : ℕ → Ω → ℝ)
+    (hM : Martingale M F μ) (hm : ∀ n, MemLp (M n) 8 μ)
+    (hzero : ∀ x, M 0 x = 0) (K : ℝ) (hK : 0 ≤ K)
+    (hbound : ∀ n, (∫ x, (M (n+1) x-M n x)^8 ∂μ) ≤ K) :
+    ∀ n, (∫ x, M n x^8 ∂μ) ≤ 4294967296*K*(n:ℝ)^4 := by
+  let d : ℕ → Ω → ℝ := fun n x => M (n+1) x-M n x
+  have hmem (n : ℕ) : MemLp (d n) 8 μ := (hm (n+1)).sub (hm n)
+  have hint (n : ℕ) : Integrable (fun x => M n x^7*d n x) μ := by
+    have hf : StronglyMeasurable (M n) :=
+      (hM.stronglyMeasurable n).mono (F.le n)
+    have hD : StronglyMeasurable (d n) :=
+      ((hM.stronglyMeasurable (n+1)).mono (F.le (n+1))).sub hf
+    apply ((integrable_eighth_power (hm n)).add
+      (integrable_eighth_power (hmem n))).mono'
+      ((hf.measurable.pow_const 7).mul hD.measurable).aestronglyMeasurable
+    exact ae_of_all _ fun x => by
+      rw [Real.norm_eq_abs]
+      exact abs_mixed_linear_le _ _
+  have hcenter (n : ℕ) : μ[d n | F n] =ᵐ[μ] 0 := by
+    change μ[M (n+1)-M n | F n] =ᵐ[μ] 0
+    filter_upwards [condExp_sub (hM.integrable (n+1)) (hM.integrable n) (F n),
+      hM.condExp_ae_eq (Nat.le_succ n),hM.condExp_ae_eq (le_refl n)] with x h₀ h₁ h₂
+    simpa only [Pi.sub_apply,Pi.zero_apply,h₁,h₂,sub_self] using h₀
+  apply terminal_eighth_moment_of_cancellation μ M d K hK hzero
+    (fun n x => by dsimp [d]; ring)
+    (fun n => integrable_eighth_power (hm n))
+    (fun n => integrable_eighth_power (hmem n)) hint
+  · intro n
+    exact integral_linear_term_eq_zero μ (F n) (F.le n) (M n) (d n)
+      (hM.stronglyMeasurable n) ((hmem n).integrable (by norm_num)) (hint n) (hcenter n)
+  · exact hbound
 
 end
 
