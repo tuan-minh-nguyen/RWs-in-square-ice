@@ -874,6 +874,57 @@ residual and maximum estimates, base-density assembly, weighted
 stationary extension, and the use of the rate theorem for the first
 line of qmom remain obligations. O3 remains open.
 
+
+**Cross-obligation batch (submitted, not yet certified).** The verified
+`CumulativeFairResidual.cumulativeNormalized_fairMeanCellMatrix_celiso`
+already supplies the full fair-phase four-block identity for the normalized
+cumulative augmented carrier under the stated finiteness and symmetry
+hypotheses, including positive flux coefficient, nonnegative defect and
+inverse-flux scale at least nu. Use this result rather than repeating
+fixed-phase scalarity. Its audit is recorded in
+`verification/CumulativeFairResidualAudit.log`. Identification of the
+manuscript law and all retained geometry/sign inputs remains explicit.
+
+- `NativeO3LocalMoments.lean`: six declarations transport all even
+  cumulative height moments, of order (N+1)^p at moment 2p, through the
+  native phase and actual offset cell, using the original arbitrary-radius
+  physical-component moments and the level-zero amplitude bound. The
+  resulting energy moment bound is on the same joint law, with the explicit
+  scale premise N+1 <= s^2 (the version with a constant multiplier still
+  needs to be exposed). The simultaneous adjacent-face increment bound
+  uses the verified cumulative masked-gradient identity and all-offset
+  restriction. The common-law crossing, radius and E3 sign inputs are
+  hypotheses, not new axioms.
+- `CellLocalCurrent.lean`: two additional exact identities identify the
+  weighted mean of the local density with the edge pairing and the total
+  weighted divergence with zero. The infinite stationary weighted extension
+  is not yet established.
+- `O3ProtectedCutoffComparison.lean`: four declarations replace the
+  cutoff-dependent bound for the protected quadratic shear by the pure-flux
+  zero-variation bound 4/nu times the squared potential datum norm. The
+  resulting error is that factor times the original interval second-moment
+  bound. The integrated protected response difference uses the audited
+  added-sign cancellation, with integrability of the two indicated terms
+  retained. The exceptional-event estimate and contraction are not proved.
+- `O3ScaleSelection.lean`: two declarations submit exact power rounding
+  and joint triadic-side/dyadic-cutoff rounding, retaining factors three
+  and two. This does not establish admissibility or iteration through all
+  intermediate scales.
+
+The remaining height maximum needs the quantitative dependence on moment
+order (fixed-order height moments alone are insufficient). The verified
+exponential-count estimates, factorial moment bound and conditional-sign
+even-moment constants provide a route to that dependence. The audited
+`fourthEnergy_le_two_area_mul_norm_pow_four` also supplies a direct
+alternative for the fourth edge moment, without the height maximum.
+The wide-interval variance and insertion estimates still need the actual
+nonperiodic spectral/multiplier and changing-cell inputs; use the verified
+deterministic results in `WideInterval` and O2 only at their literal
+hypotheses. No contraction or complete celall conclusion is asserted.
+
+All 14 declarations in this batch have registered signature and axiom
+checks. No completed Lean build for the new submissions has been confirmed.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
@@ -885,10 +936,9 @@ Needed:
 3. establish genuine Moser/Sobolev exponent improvement for both adjoints, then
    integrate in changing fields. Semi-algebraic solitary bounds are not a full
    `L∞` or changing-cell iteration;
-4. complete four-block mean `celiso`: actual mixed-block cancellation under
-   height/sign reversal and pp/qq scalarity at the same measure/band, with
-   `ab≥1`, `d=2(ab-1)≥0`, `b>0`, `sbar=b⁻¹≥ν`; prove all necessary `P,Q`
-   coarse integrability on nonempty actual data;
+4. instantiate the audited fair four-block `celiso` theorem on the intended
+   law with all its explicit symmetry/finiteness hypotheses; retain the common
+   fair normalization and check any additional coarse integrability premises;
 5. derive `celshort`, `celwide` and `celall`, including exact scale ladders,
    any remaining focal-slit effects and real error rates.
 
