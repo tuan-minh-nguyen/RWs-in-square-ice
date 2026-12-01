@@ -37,7 +37,9 @@ theorem card_nearbyCells_le {N : ℕ} (k : Fin N × Fin N) (d : ℕ) :
     intro x hx
     obtain ⟨l,hl,rfl⟩ := Finset.mem_map.mp hx
     simp only [nearbyCells,Finset.mem_filter,Finset.mem_univ,true_and] at hl
-    simp only [Finset.mem_product,I,J,Finset.mem_Icc,e,Function.Embedding.coeFn_mk]
+    simp only [Finset.mem_product,I,J,Finset.mem_Icc]
+    change (k.1.val-d ≤ l.1.val ∧ l.1.val ≤ k.1.val+d) ∧
+      (k.2.val-d ≤ l.2.val ∧ l.2.val ≤ k.2.val+d)
     omega
   have hI : I.card≤2*d+1 := by
     dsimp [I]
@@ -71,14 +73,14 @@ theorem integral_gridAverage_sq_eq
         ∑ k : Fin N × Fin N,∑ l : Fin N × Fin N,X k ω*X l ω := by
     rw [pow_two,Finset.sum_mul_sum]
   simp only [he]
-  rw [integral_finset_sum Finset.univ]
+  rw [integral_finsetSum Finset.univ]
   · apply Finset.sum_congr rfl
     intro k _
-    rw [integral_finset_sum Finset.univ]
+    rw [integral_finsetSum Finset.univ]
     intro l _
     exact hprod k l
   · intro k _
-    exact integrable_finset_sum _ (fun l _ => hprod k l)
+    exact integrable_finsetSum _ (fun l _ => hprod k l)
 
 /-- Near/far covariance summation on the actual N-by-N grid. A
 different fixed-phase mean can be subtracted from each X before
@@ -123,14 +125,18 @@ theorem integral_gridAverage_sq_le_of_covariance
         linarith only [h]
   rw [integral_gridAverage_sq_eq μ X hprod]
   change (K⁻¹)^2*(∑ k : Fin N × Fin N,∑ l : Fin N × Fin N,C k l)≤_
+  have hsum :
+      (∑ k : Fin N × Fin N,∑ l : Fin N × Fin N,C k l)≤
+        ∑ _k : Fin N × Fin N,(A*(2*(d:ℝ)+1)^2+B*K) :=
+    Finset.sum_le_sum fun k _ => hrow k
   calc
-    _ ≤ (K⁻¹)^2*(∑ _k : Fin N × Fin N,A*(2*(d:ℝ)+1)^2+B*K) :=
-      mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => hrow k) (sq_nonneg _)
+    _ ≤ (K⁻¹)^2*(∑ _k : Fin N × Fin N,(A*(2*(d:ℝ)+1)^2+B*K)) :=
+      mul_le_mul_of_nonneg_left hsum (sq_nonneg _)
     _ = _ := by
       simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,hcard]
-      dsimp [K]
       have hn : (N:ℝ)≠0 := Nat.cast_ne_zero.mpr hN.ne'
-      field_simp [hn] <;> ring
+      dsimp [K]
+      field_simp [hn]
 
 /-- A scalar estimate for the choice d approximately sqrt(N*T).
 Here T is the old radius measured in units of the side-r cell.
@@ -160,15 +166,17 @@ theorem near_far_scale_bound {N T d p : ℝ}
     have he := mul_le_mul_of_nonneg_right hh (sq_nonneg N⁻¹)
     calc
       _ = (2*d+1)^2*(N⁻¹)^2 := by rw [div_eq_mul_inv,mul_pow]
-      _ ≤ 25*(N*T)*(N⁻¹)^2 := he
-      _ = _ := by field_simp [hn.ne'] <;> ring
+      _ ≤ 25*(N*T)*(N⁻¹)^2 := by
+        norm_num at he
+        simpa only [inv_pow] using he
+      _ = _ := by field_simp [hn.ne']
   have hfar0 : T/d≤Real.sqrt (T/N) := by
     have h1 : T^2≤(T/N)*d^2 := by
       have hd2 := (sq_le_sq₀ (Real.sqrt_nonneg _) hd0.le).mpr hd
       rw [hs2] at hd2
       have h := mul_le_mul_of_nonneg_left hd2 (div_nonneg ht.le hn.le)
       calc
-        _ = T/N*(N*T) := by field_simp [hn.ne'] <;> ring
+        _ = T/N*(N*T) := by field_simp [hn.ne']
         _ ≤ _ := h
     apply (sq_le_sq₀ (div_nonneg ht.le hd0.le) (Real.sqrt_nonneg _)).mp
     rw [Real.sq_sqrt (div_nonneg ht.le hn.le),div_pow]
