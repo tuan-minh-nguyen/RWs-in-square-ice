@@ -189,5 +189,56 @@ theorem integral_protective_coarse_difference_eq_quadratic
       change (∫ ω, A.indicator (fun ω => -2 * c ω * inner ℝ J (old ω P)) ω ∂D.π) = 0 at hz
       rw [hz, zero_add]
 
+/-- Exceptional-event estimate for a nonnegative quadratic response.
+The probability factor is retained explicitly. -/
+theorem integral_indicator_response_le {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsFiniteMeasure μ] {Q : Ω → ℝ}
+    (hQ : MemLp Q 2 μ) (hnon : ∀ ω, 0 ≤ Q ω)
+    {G : Set Ω} (hG : MeasurableSet G) :
+    (∫ ω, G.indicator Q ω ∂μ) ≤
+      Real.sqrt (∫ ω, Q ω^2 ∂μ) * Real.sqrt (μ.real G) := by
+  let g : Ω → ℝ := G.indicator (fun _ => 1)
+  have hg : MemLp g 2 μ := MemLp.indicator hG (memLp_const 1)
+  have hpq : (2:ℝ).HolderConjugate 2 := by
+    rw [Real.holderConjugate_iff]
+    norm_num
+  have hcs := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) hpq
+    (f := Q) (g := g) (ae_of_all _ hnon)
+    (ae_of_all _ (fun ω => by by_cases hω : ω ∈ G <;> simp [g,hω]))
+    (by simpa only [ENNReal.ofReal_ofNat] using hQ)
+    (by simpa only [ENNReal.ofReal_ofNat] using hg)
+  have hleft : (∫ ω, Q ω*g ω ∂μ) = ∫ ω, G.indicator Q ω ∂μ := by
+    apply integral_congr_ae
+    filter_upwards [] with ω
+    by_cases hω : ω ∈ G <;> simp [g,hω]
+  have hg_sq : (fun ω => g ω^(2:ℝ)) = g := by
+    funext ω
+    by_cases hω : ω ∈ G <;> simp [g,hω]
+  have hg_int : (∫ ω, g ω^(2:ℝ) ∂μ) = μ.real G := by
+    rw [hg_sq]
+    exact integral_indicator_one hG
+  have hQ_int : (∫ ω, Q ω^(2:ℝ) ∂μ) = ∫ ω, Q ω^2 ∂μ := by
+    apply integral_congr_ae
+    filter_upwards [] with ω
+    rw [Real.rpow_two]
+  rw [hleft,hQ_int,hg_int] at hcs
+  simpa only [Real.sqrt_eq_rpow,one_div] using hcs
+
+/-- With a rough second-moment estimate, the exceptional response is of
+order s times the square root of the exceptional probability. -/
+theorem integral_indicator_response_le_of_sq_bound
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {Q : Ω → ℝ} (hQ : MemLp Q 2 μ) (hnon : ∀ ω, 0 ≤ Q ω)
+    {G : Set Ω} (hG : MeasurableSet G) {C s : ℝ}
+    (hC : 0 ≤ C) (hs : 0 ≤ s)
+    (hM : (∫ ω, Q ω^2 ∂μ) ≤ C*s^2) :
+    (∫ ω, G.indicator Q ω ∂μ) ≤
+      Real.sqrt C * s * Real.sqrt (μ.real G) := by
+  apply (integral_indicator_response_le hQ hnon hG).trans
+  have h := Real.sqrt_le_sqrt hM
+  rw [Real.sqrt_mul hC, Real.sqrt_sq hs] at h
+  exact mul_le_mul_of_nonneg_right h (Real.sqrt_nonneg _)
+
+
 end
 end SquareIce.ComponentBandBridge.O3ProtectedCutoffComparison
