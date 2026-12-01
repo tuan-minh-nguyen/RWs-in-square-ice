@@ -20,6 +20,7 @@ import SquareIce.Analysis.O2MaximalMoment
 import SquareIce.Analysis.O2SpectralTraceLimit
 import SquareIce.Analysis.O2LogarithmicSplit
 import SquareIce.Analysis.O2FrequencyLattice
+import SquareIce.Analysis.O2ActualBandLowFrequency
 import Lean
 
 /-!
@@ -114,3 +115,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2SpectralTraceLimit
 
 audit_o2_module_axioms SquareIce.Analysis.O2LogarithmicSplit
 audit_o2_module_axioms SquareIce.Analysis.O2FrequencyLattice
+
+audit_o2_module_axioms SquareIce.Analysis.O2ActualBandLowFrequency
