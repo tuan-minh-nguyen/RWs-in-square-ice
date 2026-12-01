@@ -111,6 +111,50 @@ been elaborated or audited; the active older run does not certify the new
 commits. Do not integrate them into the canonical import tree until the
 full pinned verification and literal clients pass.
 
+
+## Continuous-time and angular batch (submitted, not certified)
+
+The latest O2ActualCurrentMoments additions implement the fair phase as
+the sum modulo two of the two uniform residues on a 2-by-2 cell. The
+pushforward and translation equivariance retain the original
+phase-augmented observable; no new current distribution is assumed.
+
+The forward maximal estimate for bounded measurable currents is now
+submitted on the actual environment/offset/clock/choice law. Its proof
+uses the stationary eighth moment of the sum of absolute incident
+currents. For T >= 1, choose a dyadic count 2^n between 8T and 16T.
+The completed-arrival dyadic bound and the deterministic holding sum
+control the small-count event. For the large-count event, the exact
+Poisson weight at T equals exp(2T) times 2^(-k) times the weight at 2T;
+the resulting degree-nine weighted polynomial has uniformly bounded
+expectation. Tonelli and the actual independent clock law factor the
+clock weights from the stationary spatial moments. These three bounds
+are combined into a single measurable forward maximal majorant, with
+eighth moment bounded by C T^4 times the stationary current moment.
+The bounded-current cap is used for integrability only.
+
+The eighth-power terminal adjoint transport on each positive-count
+stratum and the deterministic reversed-difference inequality have
+also been submitted. These do not yet prove the reversed path maximal
+estimate. The latter requires the finite-prefix maximum including
+both endpoints of each holding interval, its measurable reversal,
+the zero-count contribution, and its adjoint-law integration.
+Clipping for arbitrary L8 currents and the literal phase-corrector
+occupation and qtnorm/qlow8 clients remain open.
+
+O2SpectralTraceLimit now submits the exact zero-frequency identity
+and integrated transverse-symbol bounds. O2ActualSpectralExistence
+submits the representative map from the unit torus to (0,1]^2,
+its angular rescaling to (0,2pi]^2 with normalized Lebesgue factor
+(2pi)^(-2), and absence of atoms for the actual spectral density.
+The literal angular Fourier/trace client still needs to be checked
+and connected to the manuscript formulation.
+
+All these additions are pending Lean elaboration and the full
+declaration-level and manuscript audits. The older CI run cannot
+certify these new revisions. No status in the canonical obligations
+register is upgraded on the basis of submitted source alone.
+
 After independent verification succeeds, integrate the checked modules into
 the canonical paths and register the full audit. Do not mark O2 closed before
 all the actual manuscript consumers and their dependencies are checked.
