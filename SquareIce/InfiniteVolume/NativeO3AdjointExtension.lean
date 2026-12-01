@@ -80,8 +80,7 @@ lemma augmentedCellFaceData_eq_anchored_of_incident
     augmentedCellFaceData G U a (x-localVertexDisplacement U v) =
       anchoredFaceData G U a.1 (x-localVertexDisplacement U v) := by
   funext z
-  rw [augmentedCellFaceData_apply,cellAnchor_at_incidentVertex U a.2 x v hv]
-  rfl
+  rw [augmentedCellFaceData_apply,cellAnchor_at_incidentVertex U a.2 x v hv] <;> rfl
 
 /-- Equivalent anchor expression for the original weighted vertex extension. -/
 theorem augmentedLocalVertexValue_eq_anchored
@@ -434,6 +433,53 @@ theorem augmentedLocalDensity_eq_base_add_divergence
     exact h g v
   rw [he,augmentedLocalVertexValue_add,
     augmentedLocalVertexAdjoint_eq_divergence]
+
+
+/-- The finite-cell adjoint commutes with multiplication by a scalar. -/
+lemma cellGradientAdjoint_smul (U : Rect) (V : EdgeField U) (s : ℝ)
+    (v : Vertex U) :
+    cellGradientAdjoint U (s • V) v = s*cellGradientAdjoint U V v := by
+  unfold cellGradientAdjoint
+  simp only [edgeField_smul_apply]
+  have h : (∑ e : Edge U, edgeWeight U e*
+      gradient U (cellVertexIndicator U v) e*(s*V e)) =
+      s*∑ e : Edge U, edgeWeight U e*gradient U (cellVertexIndicator U v) e*V e := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro e _
+    ring
+  rw [h]
+  ring
+
+/-- Both normalized qdens identities, on the full lattice, for the same
+canonical local minimizer and the two physical currents. -/
+theorem canonicalExtendedDensity_eq_base_add_divergence
+    (G : AugmentedBoundedCovariantFaceField) (U : Rect) (hU : U.m=U.n)
+    (P : Datum2) (s : ℝ) (a : Ω × GridOffset U) (x : Lattice) :
+    (augmentedLocalVertexValue G U (fun g => canonicalEnergyDensity U g P) a x =
+      augmentedLocalVertexValue G U (fun g => cellBaseEnergyDensity U g P) a x+
+      MinimizerDivergence.currentDivergenceData
+        (fun i y => augmentedLocalEdgeValue G U (fun g => canonicalEnergyCurrent U g P) i a y) x) ∧
+    (augmentedLocalVertexValue G U (fun g => canonicalDifferenceDensity U g P s) a x =
+      augmentedLocalVertexValue G U (fun g => cellBaseResidualDensity U g P s) a x+
+      MinimizerDivergence.currentDivergenceData
+        (fun i y => augmentedLocalEdgeValue G U (fun g => canonicalResidualCurrent U g P s) i a y) x) := by
+  constructor
+  · apply augmentedLocalDensity_eq_base_add_divergence
+    intro g v
+    exact (canonicalCellResidual_density U hU g P v).1
+  · apply augmentedLocalDensity_eq_base_add_divergence
+    intro g v
+    have h := (canonicalCellResidual_density U hU g P v).2
+    unfold canonicalDifferenceDensity cellBaseResidualDensity canonicalResidualCurrent
+    rw [cellGradientAdjoint_smul]
+    unfold cellBaseEnergyDensity
+    dsimp only
+    have he := congrArg (fun z : ℝ => s⁻¹*z) h
+    dsimp only at he
+    dsimp only [localGradient,localResidual]
+    linarith only [he]
+
 
 end
 end SquareIce.InfiniteVolume.NativeO3AdjointExtension
