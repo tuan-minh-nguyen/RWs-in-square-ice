@@ -245,8 +245,7 @@ theorem cellBaseDensities_vertexSq_le (U : Rect) (g : Face U → ℝ)
     change densitySq U d ≤ _ at h
     linarith only [h,hF,hR]
   have hJ : J = R+K F := by
-    simp only [J,R,K,F,FiniteCell.residual,inv_one,one_smul,localFlux]
-    abel
+    simp only [J,R,K,F,FiniteCell.residual,inv_one,one_smul,localFlux] <;> abel
   have hK : ‖K F‖ ≤ 2*H*‖F‖ := streamOperator_norm_apply_le U g F hg
   have hJnorm : ‖J‖ ≤ ‖R‖+2*H*‖F‖ := by
     rw [hJ]
