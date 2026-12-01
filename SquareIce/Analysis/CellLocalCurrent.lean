@@ -1135,6 +1135,111 @@ theorem sum_weighted_cellGradientAdjoint_eq_zero (U : Rect) (V : EdgeField U) :
             cellVertexIndicator_sum, sub_self]
       rw [h, mul_zero]
 
+private lemma current_face_pairing_bound_test (U : Rect) (g : Face U → ℝ)
+    (A B : EdgeField U) {H L : ℝ} (hH : 0 ≤ H) (hL : 0 ≤ L)
+    (hg : ∀ z, |g z| ≤ H) (hB : ∀ e, |B e| ≤ L) (z : Face U) :
+    |B (curBottom U z) * (g z * (curA0 U A z - curA1 U A z) / 4) -
+         B (curLeft U z) * (g z * curA0 U A z / 4) -
+         B (curRight U z) * (g z * curA1 U A z / 4)| ≤
+      2 * H * L * cellFaceEdgeSq U A z := by
+  let X := cellFaceEdgeSq U A z
+  let D := H * L * X
+  have hXt : A (curTop U z)^2 ≤ X := by
+    dsimp [X,cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curBottom U z)),sq_nonneg (A (curLeft U z)),sq_nonneg (A (curRight U z))]
+  have hXb : A (curBottom U z)^2 ≤ X := by
+    dsimp [X,cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curTop U z)),sq_nonneg (A (curLeft U z)),sq_nonneg (A (curRight U z))]
+  have hXl : A (curLeft U z)^2 ≤ X := by
+    dsimp [X,cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curTop U z)),sq_nonneg (A (curBottom U z)),sq_nonneg (A (curRight U z))]
+  have hXr : A (curRight U z)^2 ≤ X := by
+    dsimp [X,cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curTop U z)),sq_nonneg (A (curBottom U z)),sq_nonneg (A (curLeft U z))]
+  have htrip (a b c : Edge U) (ha : A a ^ 2 ≤ X) (hb : A b ^ 2 ≤ X) :
+      |g z * A a * A b * B c| ≤ D := by
+    have h := current_triple_bound hH hL (show (0:ℝ)<1 by norm_num) (hg z) (hB c) ha hb
+    rw [show g z * A a * A b * B c = g z * B c * A a * A b by ring]
+    calc
+      _ ≤ H * L * (1 * X + (1:ℝ)⁻¹ * X) / 2 := by linarith only [h]
+      _ = D := by dsimp [D]; ring
+  have h0 := htrip (curTop U z) (curRight U z) (curBottom U z) hXt hXr
+  have h1 := htrip (curBottom U z) (curLeft U z) (curBottom U z) hXb hXl
+  have h2 := htrip (curTop U z) (curLeft U z) (curBottom U z) hXt hXl
+  have h3 := htrip (curBottom U z) (curRight U z) (curBottom U z) hXb hXr
+  have h4 := htrip (curTop U z) (curRight U z) (curLeft U z) hXt hXr
+  have h5 := htrip (curBottom U z) (curLeft U z) (curLeft U z) hXb hXl
+  have h6 := htrip (curTop U z) (curLeft U z) (curRight U z) hXt hXl
+  have h7 := htrip (curBottom U z) (curRight U z) (curRight U z) hXb hXr
+  let T0 := g z * A (curTop U z) * A (curRight U z) * B (curBottom U z)
+  let T1 := g z * A (curBottom U z) * A (curLeft U z) * B (curBottom U z)
+  let T2 := g z * A (curTop U z) * A (curLeft U z) * B (curBottom U z)
+  let T3 := g z * A (curBottom U z) * A (curRight U z) * B (curBottom U z)
+  let T4 := g z * A (curTop U z) * A (curRight U z) * B (curLeft U z)
+  let T5 := g z * A (curBottom U z) * A (curLeft U z) * B (curLeft U z)
+  let T6 := g z * A (curTop U z) * A (curLeft U z) * B (curRight U z)
+  let T7 := g z * A (curBottom U z) * A (curRight U z) * B (curRight U z)
+  have he :
+      B (curBottom U z) * (g z * (curA0 U A z - curA1 U A z) / 4) -
+         B (curLeft U z) * (g z * curA0 U A z / 4) -
+         B (curRight U z) * (g z * curA1 U A z / 4) =
+      (T0 - T1 - T2 + T3 - T4 + T5 - T6 + T7) / 4 := by
+    dsimp [T0,T1,T2,T3,T4,T5,T6,T7,curA0,curA1]
+    ring
+  rw [he, abs_div, show |(4 : ℝ)| = 4 by norm_num]
+  change |T0| ≤ D at h0
+  change |T1| ≤ D at h1
+  change |T2| ≤ D at h2
+  change |T3| ≤ D at h3
+  change |T4| ≤ D at h4
+  change |T5| ≤ D at h5
+  change |T6| ≤ D at h6
+  change |T7| ≤ D at h7
+  have hh0 := abs_le.mp h0
+  have hh1 := abs_le.mp h1
+  have hh2 := abs_le.mp h2
+  have hh3 := abs_le.mp h3
+  have hh4 := abs_le.mp h4
+  have hh5 := abs_le.mp h5
+  have hh6 := abs_le.mp h6
+  have hh7 := abs_le.mp h7
+  have hh : |T0 - T1 - T2 + T3 - T4 + T5 - T6 + T7| ≤ 8 * D :=
+    abs_le.mpr ⟨by linarith, by linarith⟩
+  calc
+    _ ≤ (8 * D) / 4 := div_le_div_of_nonneg_right hh (by norm_num)
+    _ = _ := by dsimp [D,X]; ring
+
+/-- Bound the localized skew contribution using only a uniform bound on
+the edge test, not a maximum bound on the gradient being tested. -/
+theorem abs_cellSkewCurrent_pairing_le_of_test_bound (U : Rect)
+    (g : Face U → ℝ) (A B : EdgeField U) {H L : ℝ}
+    (hH : 0 ≤ H) (hL : 0 ≤ L)
+    (hg : ∀ z, |g z| ≤ H) (hB : ∀ e, |B e| ≤ L) :
+    |inner ℝ B (cellSkewCurrent U g A)| ≤ 4*H*L*‖A‖^2 := by
+  rw [cellSkewCurrent_pairing,abs_mul,abs_of_nonneg (inv_nonneg.mpr (area_pos U).le)]
+  apply le_trans (mul_le_mul_of_nonneg_left
+    (Finset.abs_sum_le_sum_abs _ _) (inv_nonneg.mpr (area_pos U).le))
+  calc
+    _ ≤ (area U)⁻¹ * ∑ z : Face U, 2*H*L*cellFaceEdgeSq U A z :=
+      mul_le_mul_of_nonneg_left
+        (Finset.sum_le_sum fun z _ => current_face_pairing_bound_test U g A B hH hL hg hB z)
+        (inv_nonneg.mpr (area_pos U).le)
+    _ = _ := by
+      rw [← Finset.mul_sum,sum_cellFaceEdgeSq,norm_sq_eq_unnormalizedEnergy]
+      ring
+
+/-- The skew part of the localized adjoint energy has the correct
+first-difference factor on the cutoff. -/
+theorem abs_localized_stream_le (U : Rect) (g : Face U → ℝ)
+    (A : EdgeField U) (χ : Vertex U → ℝ) {H L : ℝ}
+    (hH : 0 ≤ H) (hL : 0 ≤ L)
+    (hg : ∀ z, |g z| ≤ H) (hχ : ∀ e, |gradient U χ e| ≤ L) :
+    |inner ℝ (cellAverageMul U χ A) (streamOperator U g A)| ≤
+      4*H*L*‖A‖^2 := by
+  rw [cellSkewCurrent_commutator]
+  exact abs_cellSkewCurrent_pairing_le_of_test_bound U g A (gradient U χ) hH hL hg hχ
+
+
 end
 
 end SquareIce.CellGrid.Rect
