@@ -140,10 +140,7 @@ theorem inner_translate_regularizedCutoff_eq_zero
       have h1 := dist_triangle z (-a + z) w
       have h2 := dist_triangle (-a + z) (-b + w) w
       rw [dist_comm z (-a + z)] at h1
-      rw [← lInfinityDist_eq_dist, ← lInfinityDist_eq_dist,
-        ← lInfinityDist_eq_dist] at h1
-      rw [← lInfinityDist_eq_dist, ← lInfinityDist_eq_dist,
-        ← lInfinityDist_eq_dist] at h2
+      simp only [← lInfinityDist_eq_dist] at h1 h2
       rw [lInfinityDist_shift] at h1 h2
       linarith only [h1,h2]
     have hpow : (2 : ℝ) ^ m ≤ (2 : ℝ) ^ N :=
@@ -176,7 +173,7 @@ theorem norm_regularizedCutoff_sq_eq_sum
         exact ha hn
       simpa only [translateLp_zero] using
         inner_translate_regularizedBand_eq_zero_of_ne S hfinite s η hne 0 0
-    rw [hcross, map_zero, mul_zero, add_zero, ih]
+    rw [hcross, RCLike.zero_re, mul_zero, add_zero, ih]
 
 /-- The physical second moment is linear in the number of bands,
 not quadratic in that number. -/

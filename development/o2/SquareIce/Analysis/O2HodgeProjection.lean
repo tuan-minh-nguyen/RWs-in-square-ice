@@ -112,7 +112,8 @@ theorem curlGradient_adjoint_comp_eq_phaseDirichlet (D : StationaryModel) :
   have hg : (curlGradient D).adjoint.comp (curlGradient D) =
       phaseGram (phaseDifference D (-step 1)) +
         phaseGram (phaseDifference D (-step 0)) := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     simp only [ContinuousLinearMap.comp_apply, adjoint_curlGradient,
       curlGradient_zero, curlGradient_one, map_neg, neg_neg, add_apply,
       phaseGram, adjoint_phaseDifference]
@@ -197,8 +198,12 @@ theorem tendsto_curlGradient_projection (D : StationaryModel)
   intro n
   have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((curlGradient D).adjoint Y)
   rw [phaseMassiveOperator, ← curlGradient_adjoint_comp_eq_phaseDirichlet D] at h
-  simpa only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
-    ContinuousLinearMap.comp_apply, add_comm] using h
+  change (m n : ℂ) • walkResolvent D 2 (m n) ((curlGradient D).adjoint Y) +
+    (curlGradient D).adjoint
+      (curlGradient D (walkResolvent D 2 (m n) ((curlGradient D).adjoint Y))) =
+    (curlGradient D).adjoint Y at h
+  rw [add_comm]
+  exact h
 
 /-- The complementary limit in celprojection, row by row. The vanishing
 mass term is precisely the hypothesis to be supplied by celdensity for
@@ -214,7 +219,8 @@ theorem tendsto_curlGradient_complement_row (D : StationaryModel)
   have hforward := tendsto_forwardGradient_projection D m hm hm0 Y
   have hrow := ((PiLp.proj 2 (fun _ : Fin 2 => phaseH D) k :
     PiLp 2 (fun _ : Fin 2 => phaseH D) →L[ℂ] phaseH D).continuous.tendsto _).comp hforward
-  have hlim := (tendsto_const_nhds.sub hzero).sub hrow
+  have hc : Tendsto (fun _ : ℕ => Y k) atTop (𝓝 (Y k)) := tendsto_const_nhds
+  have hlim := (hc.sub hzero).sub hrow
   have he (n : ℕ) :
       curlGradient D (walkResolvent D 2 (m n) ((curlGradient D).adjoint Y)) k =
         Y k - (m n : ℂ) • walkResolvent D 2 (m n) (Y k) -
