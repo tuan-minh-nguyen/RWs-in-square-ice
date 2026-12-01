@@ -1,0 +1,200 @@
+import SquareIce.Analysis.O3CellNeumann
+
+/-!
+# Second differences of the weighted Neumann solution
+
+Separate the two directions of the rectangular grid. Summation by parts
+in the two directions gives the mixed energy exactly. In particular the
+half weights on the sides, including their product at corners, are not
+replaced by interior weights.
+-/
+
+namespace SquareIce.CellGrid.Rect
+open scoped BigOperators InnerProductSpace
+noncomputable section
+
+def lineDifference {N : ℕ} (f : Fin (N+1) → ℝ) (k : Fin N) : ℝ :=
+  f k.succ-f k.castSucc
+
+def lineIncidence {N : ℕ} (i : Fin (N+1)) (k : Fin N) : ℝ :=
+  (if i=k.succ then 1 else 0)-(if i=k.castSucc then 1 else 0)
+
+def lineNeumann {N : ℕ} (f : Fin (N+1) → ℝ) (i : Fin (N+1)) : ℝ :=
+  (coordWeight N i)⁻¹ * ∑ k : Fin N, lineIncidence i k*lineDifference f k
+
+private theorem sum_lineIncidence {N : ℕ} (f : Fin (N+1) → ℝ) (k : Fin N) :
+    (∑ i : Fin (N+1), f i*lineIncidence i k) = lineDifference f k := by
+  classical
+  unfold lineIncidence lineDifference
+  simp_rw [mul_sub,Finset.sum_sub_distrib]
+  have hs (a : Fin (N+1)) :
+      (∑ i : Fin (N+1), f i*(if i=a then (1:ℝ) else 0)) = f a := by
+    rw [Finset.sum_eq_single a]
+    · simp
+    · intro i _ hi
+      simp [hi]
+    · simp
+  rw [hs,hs]
+
+/-- One-dimensional summation by parts, with the actual endpoint weights. -/
+theorem lineNeumann_pairing {N : ℕ} (f g : Fin (N+1) → ℝ) :
+    (∑ i : Fin (N+1), coordWeight N i*f i*lineNeumann g i) =
+      ∑ k : Fin N, lineDifference f k*lineDifference g k := by
+  have hterm (i : Fin (N+1)) :
+      coordWeight N i*f i*lineNeumann g i =
+      ∑ k : Fin N, f i*(lineIncidence i k*lineDifference g k) := by
+    unfold lineNeumann
+    rw [← Finset.mul_sum]
+    field_simp [(coordWeight_pos i).ne'] <;> ring
+  simp_rw [hterm]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  calc
+    _ = (∑ i : Fin (N+1), f i*lineIncidence i k)*lineDifference g k := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by rw [sum_lineIncidence]
+
+theorem lineNeumann_sub {N : ℕ} (f g : Fin (N+1) → ℝ) (i : Fin (N+1)) :
+    lineNeumann (fun j => f j-g j) i = lineNeumann f i-lineNeumann g i := by
+  unfold lineNeumann
+  have he (k : Fin N) : lineDifference (fun j => f j-g j) k =
+      lineDifference f k-lineDifference g k := by unfold lineDifference; ring
+  simp_rw [he,mul_sub,Finset.sum_sub_distrib]
+
+def horizontalNeumann (U : Rect) (φ : Vertex U → ℝ) (x : Vertex U) : ℝ :=
+  lineNeumann (fun i => φ (i,x.2)) x.1
+
+def verticalNeumann (U : Rect) (φ : Vertex U → ℝ) (x : Vertex U) : ℝ :=
+  lineNeumann (fun j => φ (x.1,j)) x.2
+
+def mixedCellDifference (U : Rect) (φ : Vertex U → ℝ) (z : Face U) : ℝ :=
+  lineDifference (fun j => lineDifference (fun i => φ (i,j)) z.1) z.2
+
+/-- The actual finite-cell adjoint is the sum of the two weighted
+one-dimensional Neumann operators. -/
+theorem cellNeumann_eq_directional (U : Rect) (φ : Vertex U → ℝ) :
+    cellNeumann U φ = horizontalNeumann U φ+verticalNeumann U φ := by
+  classical
+  funext x
+  rcases x with ⟨i,j⟩
+  change (vertexWeight U (i,j))⁻¹ *
+      (∑ e : Edge U, edgeWeight U e*gradient U (cellVertexIndicator U (i,j)) e*
+        gradient U φ e) =
+      horizontalNeumann U φ (i,j)+verticalNeumann U φ (i,j)
+  have hH :
+      (∑ e : HEdge U, coordWeight U.n e.2*
+        gradient U (cellVertexIndicator U (i,j)) (Sum.inl e)*gradient U φ (Sum.inl e)) =
+      coordWeight U.n j*(∑ k : Fin U.m,
+        lineIncidence i k*lineDifference (fun a => φ (a,j)) k) := by
+    rw [Fintype.sum_prod_type,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [Finset.sum_eq_single j]
+    · simp only [gradient_h,cellVertexIndicator,Prod.mk.injEq,and_true,
+        lineIncidence,lineDifference,eq_comm]
+    · intro b _ hb
+      simp [gradient_h,cellVertexIndicator,Prod.mk.injEq,hb]
+    · simp
+  have hV :
+      (∑ e : VEdge U, coordWeight U.m e.1*
+        gradient U (cellVertexIndicator U (i,j)) (Sum.inr e)*gradient U φ (Sum.inr e)) =
+      coordWeight U.m i*(∑ k : Fin U.n,
+        lineIncidence j k*lineDifference (fun b => φ (i,b)) k) := by
+    rw [Fintype.sum_prod_type,Finset.sum_eq_single i]
+    · rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp only [gradient_v,cellVertexIndicator,Prod.mk.injEq,true_and,
+        lineIncidence,lineDifference,eq_comm]
+    · intro a _ ha
+      apply Finset.sum_eq_zero
+      intro k _
+      simp [gradient_v,cellVertexIndicator,Prod.mk.injEq,ha]
+    · simp
+  simp only [Fintype.sum_sum_type,edgeWeight]
+  rw [hH,hV]
+  unfold vertexWeight horizontalNeumann verticalNeumann lineNeumann
+  field_simp [(coordWeight_pos i).ne',(coordWeight_pos j).ne'] <;> ring
+
+/-- The mixed derivative commutes with the other directional Neumann
+operator. -/
+theorem lineDifference_verticalNeumann (U : Rect) (φ : Vertex U → ℝ)
+    (k : Fin U.m) (j : Fin (U.n+1)) :
+    lineDifference (fun i => verticalNeumann U φ (i,j)) k =
+      lineNeumann (fun b => lineDifference (fun i => φ (i,b)) k) j := by
+  unfold lineDifference verticalNeumann
+  exact (lineNeumann_sub (fun b => φ (k.succ,b)) (fun b => φ (k.castSucc,b)) j).symm
+
+/-- The cross pairing of the directional Neumann operators is the
+nonnegative mixed-difference energy. -/
+theorem directionalNeumann_mixed_pairing (U : Rect) (φ : Vertex U → ℝ) :
+    vertexInner U (horizontalNeumann U φ) (verticalNeumann U φ) =
+      (area U)⁻¹ * ∑ z : Face U, (mixedCellDifference U φ z)^2 := by
+  unfold vertexInner
+  rw [Fintype.sum_prod_type,Finset.sum_comm]
+  have hr (j : Fin (U.n+1)) :
+      (∑ i : Fin (U.m+1), vertexWeight U (i,j)*
+        horizontalNeumann U φ (i,j)*verticalNeumann U φ (i,j)) =
+      coordWeight U.n j*∑ k : Fin U.m,
+        lineDifference (fun i => verticalNeumann U φ (i,j)) k*
+        lineDifference (fun i => φ (i,j)) k := by
+    rw [← lineNeumann_pairing]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold vertexWeight horizontalNeumann
+    ring
+  simp_rw [hr,lineDifference_verticalNeumann]
+  congr 1
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm,Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro k _
+  calc
+    _ = ∑ j : Fin (U.n+1), coordWeight U.n j*
+        lineDifference (fun i => φ (i,j)) k*
+        lineNeumann (fun b => lineDifference (fun i => φ (i,b)) k) j := by
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ = _ := by
+      rw [lineNeumann_pairing]
+      simp only [mixedCellDifference,pow_two]
+
+theorem weighted_vertex_add_sq (U : Rect) (f g : Vertex U → ℝ) :
+    vertexInner U (f+g) (f+g) = vertexInner U f f+
+      vertexInner U g g+2*vertexInner U f g := by
+  unfold vertexInner
+  have he (x : Vertex U) : vertexWeight U x*(f+g) x*(f+g) x =
+      vertexWeight U x*f x*f x+vertexWeight U x*g x*g x+
+        2*(vertexWeight U x*f x*g x) := by
+    simp only [Pi.add_apply]
+    ring
+  simp_rw [he,Finset.sum_add_distrib]
+  rw [← Finset.mul_sum]
+  ring
+
+/-- Exact second-derivative energy identity for the actual Neumann
+equation. The two pure terms include the reflected endpoint differences. -/
+theorem cellNeumann_hessian_energy (U : Rect) (φ : Vertex U → ℝ) :
+    vertexInner U (cellNeumann U φ) (cellNeumann U φ) =
+      vertexInner U (horizontalNeumann U φ) (horizontalNeumann U φ)+
+      vertexInner U (verticalNeumann U φ) (verticalNeumann U φ)+
+      2*((area U)⁻¹*∑ z : Face U,(mixedCellDifference U φ z)^2) := by
+  rw [cellNeumann_eq_directional,weighted_vertex_add_sq,directionalNeumann_mixed_pairing]
+
+theorem cellNeumann_mixed_sq_le (U : Rect) (f φ : Vertex U → ℝ)
+    (hsolve : cellNeumann U φ=f) :
+    2*((area U)⁻¹*∑ z : Face U,(mixedCellDifference U φ z)^2) ≤
+      vertexInner U f f := by
+  have he := cellNeumann_hessian_energy U φ
+  rw [hsolve] at he
+  linarith only [he,weighted_vertex_self_nonneg U (horizontalNeumann U φ),
+    weighted_vertex_self_nonneg U (verticalNeumann U φ)]
+
+end
+end SquareIce.CellGrid.Rect
