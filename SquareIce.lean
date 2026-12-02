@@ -315,6 +315,7 @@ import SquareIce.TorusLimit.M2PlanarRadiusPaperClient
 import SquareIce.TorusLimit.PlanarExternalBoundary
 import SquareIce.TorusLimit.DualBoundaryCycle
 import SquareIce.TorusLimit.DualBoundaryCycleClient
+import SquareIce.TorusLimit.PlanarExternalBoundaryConcrete
 import SquareIce.Probability.RaySpinkaAdaptiveLoop
 import SquareIce.TorusLimit.SourceInitialDyadicCell
 import SquareIce.TorusLimit.WiredRootedSmallScaleMoment
@@ -2027,6 +2028,7 @@ import SquareIce.Components.ActualStrictAnnulusProtectiveMomentClient
 import SquareIce.Components.CumulativeChangingCellCircuitTransport
 import SquareIce.Components.O3ActualInitialEnergy
 import SquareIce.Components.O3ActualInitialEnergyClient
+import SquareIce.Components.O3ActualInitialEnergyCelstart
 import SquareIce.Components.ActualSameScaleCrossingBridge
 import SquareIce.Components.ActualSameScaleCrossingBridgeClient
 import SquareIce.Components.ActualCircuitRectangleArcs
@@ -2069,6 +2071,7 @@ import SquareIce.Analysis.O2BackwardAdjointRealIntervalMaximal
 import SquareIce.Analysis.O2BackwardAdjointRealIntervalMaximalClient
 import SquareIce.Analysis.O2OriginalQcurFixedInterval
 import SquareIce.Analysis.O2OriginalQcurFixedIntervalClient
+import SquareIce.Probability.OriginalLeftLimitReflectedPath
 import SquareIce.Analysis.O2BackwardReversalObstruction
 import SquareIce.Analysis.O2BackwardReversalObstructionClient
 import SquareIce.Components.O3LocalDependenceClient
