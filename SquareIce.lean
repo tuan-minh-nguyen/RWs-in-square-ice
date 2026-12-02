@@ -64,6 +64,7 @@ import SquareIce.Components.ZeroEvenCircuit
 import SquareIce.Components.CrossingCount
 import SquareIce.Components.LevelLineCost
 import SquareIce.Components.ActualSignMoments
+import SquareIce.Components.ActualSeparatedSignMoments
 import SquareIce.Components.NestedTent
 import SquareIce.Analysis.CellVariational
 import SquareIce.Analysis.CellPerturbation
@@ -674,6 +675,7 @@ import SquareIce.Analysis.ReversibleSourceMassPerturbation
 import SquareIce.Probability.ContinuousNaturalTimeGridCovariation
 import SquareIce.Probability.FiniteGridSmallLagClockCorrector
 import SquareIce.Probability.RaySpinkaAdaptiveCommonInteriorCoupling
+import SquareIce.Probability.RaySpinkaNativeColoringLocalDetermination
 import SquareIce.TorusLimit.ZeroWindingBandOpenSupport
 import SquareIce.Analysis.NormalizedGridRateOneCellBound
 import SquareIce.Probability.NormalizedDyadicChangingCellIntegration
@@ -1673,6 +1675,8 @@ import SquareIce.Components.ChangingScaleActualMixedObstructionClient
 import SquareIce.TorusLimit.NativeRectangularCoherentRealizationClient
 
 import SquareIce.Probability.ObservedFiniteSegmentPredictableTwoPeriodClient
+import SquareIce.Probability.ObservedFiniteSegmentPredictableProduct
+import SquareIce.Probability.ObservedNextChoicePredictableProduct
 import SquareIce.InfiniteVolume.NativeAbsoluteBandConversionClient
 import SquareIce.TorusLimit.NativeBalancedSliceSharpTwoClient
 import SquareIce.Analysis.PhysicalDyadicSourceBandClient
