@@ -2144,3 +2144,6 @@ import SquareIce.Probability.OriginalBackwardReverseFiltrationMaximal
 import SquareIce.Probability.OriginalBackwardReverseFiltrationMaximalClient
 import SquareIce.Analysis.O3ChangingCellRecursion
 import SquareIce.Analysis.O3ChangingCellRecursionClient
+import SquareIce.Components.CoherentWindowChangingBand
+import SquareIce.TorusLimit.CommonLawWindowChangingBand
+import SquareIce.TorusLimit.CommonLawWindowChangingBandClient
