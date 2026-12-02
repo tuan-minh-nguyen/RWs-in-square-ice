@@ -404,6 +404,8 @@ import SquareIce.Components.OriginalCellAnisotropy
 import SquareIce.Analysis.B2A2RawL2
 import SquareIce.Analysis.B2A2MassZeroRawL2
 import SquareIce.Analysis.B2A2MassZeroRawL2Client
+import SquareIce.Analysis.B2A2MassZeroAugmentedAction
+import SquareIce.Analysis.B2A2MassZeroAugmentedActionClient
 import SquareIce.Probability.AdaptiveDomainMarkov
 import SquareIce.TorusLimit.WiredRootedPathFKG
 import SquareIce.Analysis.RawConvolutionYoung
@@ -2047,6 +2049,8 @@ import SquareIce.Analysis.O2ForwardRealIntervalMaximal
 import SquareIce.Analysis.O2ForwardRealIntervalMaximalClient
 import SquareIce.Analysis.O2BackwardResidualEnergy
 import SquareIce.Analysis.O2BackwardResidualEnergyClient
+import SquareIce.Analysis.O2BackwardAdjointRealIntervalMaximal
+import SquareIce.Analysis.O2BackwardAdjointRealIntervalMaximalClient
 import SquareIce.Analysis.O2BackwardReversalObstruction
 import SquareIce.Analysis.O2BackwardReversalObstructionClient
 import SquareIce.Components.O3LocalDependenceClient
