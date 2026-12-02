@@ -2160,3 +2160,5 @@ import SquareIce.TorusLimit.PlanarExternalBoundaryAllOrientationsClient
 import SquareIce.Analysis.B1A2MassZeroSpectralStrong
 import SquareIce.Analysis.B1A2MassZeroCanonical
 import SquareIce.Analysis.B1A2MassZeroRawMatrixClient
+import SquareIce.Analysis.O3NativeProtectedProbability
+import SquareIce.Analysis.O3NativeProtectedContraction
