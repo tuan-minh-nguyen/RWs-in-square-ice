@@ -1230,6 +1230,7 @@ AUDITS = [
     "CommonLawSomeChangingBandAudit.lean",
     "BacktrackingUpperDetourSurgeryAudit.lean",
     "CommonLimitChangingCellStatisticsAudit.lean",
+    "DKKLMExteriorFiniteEnergyAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
