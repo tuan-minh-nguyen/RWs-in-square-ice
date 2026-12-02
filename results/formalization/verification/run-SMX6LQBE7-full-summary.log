@@ -1,0 +1,67 @@
+SOURCE=94439ecbc1c7aaf4f56aaa391024c1a4c2bc0fbb
+REF=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main6-reference/results/formalization/verification
+REGISTERED_AUDITS=1331
+RAW_BYTES=203562582
+RAW_LINES=2669490
+RAW_SHA256=8839ed39082d9c7b720d26dd8483734ddcacc8d2c63af0bc78e70d8ea0c2fc62
+COMPRESSED_BYTES=2187832
+COMPRESSED_SHA256=81bbda083abcc5bb6e9db7bdf60cd22da324407ff0cc69437a24f40d08451b6d
+DECOMPRESSION_SHA256_VERIFIED=8839ed39082d9c7b720d26dd8483734ddcacc8d2c63af0bc78e70d8ea0c2fc62
+XZ_INTEGRITY=PASS
+MANIFEST_GENERATED=ONE_ENTRY_PER_REGISTERED_AUDIT
+
+  Nat
+  (@Set.ncard.{0} SquareIce.InfiniteVolume.Lattice
+    (@SimpleGraph.neighborSet.{0} SquareIce.InfiniteVolume.Lattice
+      (@SquareIce.TorusLimit.planarExternalBoundaryGraph SquareIce.NestedTent.height
+        SquareIce.FiniteParentExternalBoundary.innermostOrderedComponent)
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+SquareIce.FiniteParentExternalBoundary.innermost_root_external_neighbor_ncard_eq_two : @Eq.{1} Nat
+  (@Set.ncard.{0} SquareIce.InfiniteVolume.Lattice
+    (@SimpleGraph.neighborSet.{0} SquareIce.InfiniteVolume.Lattice
+      (@SquareIce.TorusLimit.planarExternalBoundaryGraph SquareIce.NestedTent.height
+        SquareIce.FiniteParentExternalBoundary.innermostOrderedComponent)
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.FiniteParentExternalBoundary.innermost_root_external_neighbor_ncard_eq_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-REGULARITY-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalLocalTwoRegularityClient|PUBLIC_OR_GENERATED|SquareIce.FiniteParentExternalBoundary.innermost_root_external_neighbor_ncard_eq_two|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-REGULARITY-AUDIT-OK|SquareIce.TorusLimit.PlanarExternalLocalTwoRegularityClient
+EXTERNAL-REGULARITY-MODULE-COUNTS|SquareIce.TorusLimit.PlanarExternalLocalTwoRegularityClient|total=2|publicGenerated=2|private=0|metadataOnly=0|axiomInfoUnavailable=0
+EXTERNAL-REGULARITY-AUDIT-COUNTS|total=52|publicGenerated=52|private=0|metadataOnly=0|axiomInfoUnavailable=0
+Verified 1331 audits and scanned 2137 local Lean source files.
+Only propext, Classical.choice and Quot.sound occur in audited declarations.
+Batched 1026 safe audits into 33 bundles; 305 audits ran independently; 0 bundles replayed.
+Lean invocations including any fallback and reference replays: 343.
+Reference-covered logs compared: 864; new audits without references: 467.
+Reference mismatches repaired by independent replay: 5.
+PASS: every reference-covered recovered audit log is byte-identical to /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main6-reference/results/formalization/verification.
+	Command being timed: "python3 scripts/verify_square_ice_additions_batched.py --jobs 2 --batch-size 32 --reference-dir /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-next4-integration/../main6-reference/results/formalization/verification"
+	User time (seconds): 3318.37
+	System time (seconds): 322.63
+	Percent of CPU this job got: 204%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:38.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8015540
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1904
+	Minor (reclaiming a frame) page faults: 80978707
+	Voluntary context switches: 532846
+	Involuntary context switches: 262165
+	Swaps: 0
+	File system inputs: 1343632
+	File system outputs: 887960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
