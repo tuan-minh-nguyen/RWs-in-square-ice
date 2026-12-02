@@ -425,12 +425,13 @@ and `thm:main` remain open.
 ## Build
 
 The current verification gate is documented in
-[SMX5R7NIV_FULL_VERIFICATION.md](SMX5R7NIV_FULL_VERIFICATION.md): **2,002
-modules** and **1,267 registered audits** passed at source revision `2a6b9e4`,
-with permitted axioms only. Its full log, per-audit receipt and bounded
-mathematical scope are linked there. Earlier consolidation and verification
-records remain available. The build uses exact dependency-aware caches, not a
-cold-cache build; O1–O3 and the principal mathematical obligations remain open.
+[SMX5VUA7L_FULL_VERIFICATION.md](SMX5VUA7L_FULL_VERIFICATION.md): **2,012
+modules** and **1,275 registered audits** passed at source revision `7929ed8`,
+with permitted axioms only. Its compressed full log, per-audit receipt and
+bounded mathematical scope are linked there. Earlier consolidation and
+verification records remain available. The build uses exact dependency-aware
+caches, not a cold-cache build; O1–O3 and the principal mathematical obligations
+remain open.
 
 From the repository root:
 
