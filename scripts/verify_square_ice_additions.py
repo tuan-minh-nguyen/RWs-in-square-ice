@@ -1247,6 +1247,7 @@ AUDITS = [
     "LowerWitnessHighestAudit.lean",
     "DKKLMBothZeroSmallScaleAudit.lean",
     "OriginalBackwardStoppedIntervalAudit.lean",
+    "O3ChangingCellMeanMatrixAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
