@@ -1,0 +1,299 @@
+BASE=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+MATHLIB_MANIFEST_REV_OK=0df444a360eaa60ab8c11dca51a86af692955474
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/paper/main.tex: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/lake-manifest.json: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/SquareIce/TorusLimit/CommonLawNativeRealization.lean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/.lake/build/lib/lean/SquareIce/TorusLimit/CommonLawNativeRealization.olean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/.lake/packages/mathlib/Mathlib.lean: OK
+/opt/mathlib/Mathlib.lean: OK
+/opt/mathlib/.lake/build/lib/lean/Mathlib.olean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/SquareIce/TorusLimit/CommonLimitInvariantAEPackage.lean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/tests/square_ice/CommonLimitInvariantAEPackageAudit.lean: OK
+FORBIDDEN_CONSTRUCT_SCAN_OK files=2
+NATIVE_ELABORATION module=SquareIce.TorusLimit.CommonLimitInvariantAEPackage source=SquareIce/TorusLimit/CommonLimitInvariantAEPackage.lean
+SEPARATE_FULL_MODULE_INDEX_AUDIT module=SquareIce.TorusLimit.CommonLimitInvariantAEPackage
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent|(E :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit) →
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ E.model.π)) →
+    SquareIce.Environment → Prop
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent : (E :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit) →
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ E.model.π)) →
+    SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent|[propext,
+ Classical.choice,
+ Quot.sound]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_comp_of_countable_measurePreserving|∀
+  {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace.{u_1} Ω] [Countable.{u_2 + 1} ι]
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} (T : ι → Ω → Ω),
+  (∀ (i : ι), @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst (T i) μ μ) →
+    ∀ {P : Ω → Prop},
+      @Filter.Eventually.{u_1} Ω (fun ω => P ω)
+          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ) →
+        @Filter.Eventually.{u_1} Ω (fun ω => ∀ (i : ι), P (T i ω))
+          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ)
+@SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_comp_of_countable_measurePreserving.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace.{u_1} Ω] [Countable.{u_2 + 1} ι]
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} (T : ι → Ω → Ω),
+  (∀ (i : ι), @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst (T i) μ μ) →
+    ∀ {P : Ω → Prop},
+      @Filter.Eventually.{u_1} Ω (fun ω => P ω)
+          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ) →
+        @Filter.Eventually.{u_1} Ω (fun ω => ∀ (i : ι), P (T i ω))
+          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_comp_of_countable_measurePreserving' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_comp_of_countable_measurePreserving|[propext,
+ Classical.choice,
+ Quot.sound]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry|∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {P : SquareIce.Environment → Prop},
+  @Filter.Eventually.{0} SquareIce.Environment (fun ω => P ω)
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ E.model.π) →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        ∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+          P (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w (SquareIce.translate z ω)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ E.model.π)
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {P : SquareIce.Environment → Prop},
+  @Filter.Eventually.{0} SquareIce.Environment (fun ω => P ω)
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ E.model.π) →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        ∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+          P (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w (SquareIce.translate z ω)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ E.model.π)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry|[propext,
+ Classical.choice,
+ Quot.sound]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1|(motive :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1) →
+  (x : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator) →
+    (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect) →
+      (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose) → motive x
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.{u_1} : (motive :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1) →
+  (x : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator) →
+    (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect) →
+      (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose) → motive x
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1' does not depend on any axioms
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1|[]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.commonLimit_nativeFiniteGeometryEvent_on_orbit|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π A ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    have E := (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit;
+    ∃ (hfinite :
+      ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        @Filter.Eventually.{0} SquareIce.Environment
+          (fun ω =>
+            SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+          (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            ⋯ E.model.π)),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          And
+            (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent E
+              hfinite ω)
+            (∀ (z : SquareIce.InfiniteVolume.Lattice)
+              (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+              SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent E
+                hfinite (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w (SquareIce.translate z ω))))
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ E.model.π)
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.commonLimit_nativeFiniteGeometryEvent_on_orbit : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π A ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    have E := (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit;
+    ∃ (hfinite :
+      ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        @Filter.Eventually.{0} SquareIce.Environment
+          (fun ω =>
+            SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+          (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            ⋯ E.model.π)),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          And
+            (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent E
+              hfinite ω)
+            (∀ (z : SquareIce.InfiniteVolume.Lattice)
+              (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+              SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent E
+                hfinite (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w (SquareIce.translate z ω))))
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ E.model.π)
+'SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.commonLimit_nativeFiniteGeometryEvent_on_orbit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|publicGenerated|SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.commonLimit_nativeFiniteGeometryEvent_on_orbit|[propext,
+ Classical.choice,
+ Quot.sound]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_1|∀
+  (motive : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1)
+  (h_1 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+  (h_2 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose),
+  @Eq.{u_1} (motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.{u_1}
+      motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect h_1 h_2)
+    (h_1 Unit.unit)
+_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_1.{u_1} : ∀
+  (motive : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1)
+  (h_1 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+  (h_2 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose),
+  @Eq.{u_1} (motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.{u_1}
+      motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect h_1 h_2)
+    (h_1 Unit.unit)
+'_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_1' does not depend on any axioms
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_1|[]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_2|∀
+  (motive : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1)
+  (h_1 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+  (h_2 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose),
+  @Eq.{u_1} (motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose)
+    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.{u_1}
+      motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose h_1 h_2)
+    (h_2 Unit.unit)
+_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_2.{u_1} : ∀
+  (motive : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1)
+  (h_1 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect)
+  (h_2 : Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose),
+  @Eq.{u_1} (motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose)
+    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.{u_1}
+      motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose h_1 h_2)
+    (h_2 Unit.unit)
+'_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_2' does not depend on any axioms
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.eq_2|[]
+COMMON_LIMIT_INVARIANT_AE_SIGNATURE|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter|(motive :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1) →
+  (x : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator) →
+    (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect) →
+      (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose) → motive x
+_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter.{u_1} : (motive :
+    SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator → Sort u_1) →
+  (x : SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator) →
+    (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.reflect) →
+      (Unit → motive SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator.transpose) → motive x
+'_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter' does not depend on any axioms
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter|[]
+COMMON_LIMIT_INVARIANT_AE_COMPILER_METADATA_NO_CONSTANT_INFO|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._boxed|signatureUnavailable=true
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._boxed|[]
+COMMON_LIMIT_INVARIANT_AE_COMPILER_METADATA_NO_CONSTANT_INFO|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._redArg|signatureUnavailable=true
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._redArg|[]
+COMMON_LIMIT_INVARIANT_AE_COMPILER_METADATA_NO_CONSTANT_INFO|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._redArg._boxed|signatureUnavailable=true
+COMMON_LIMIT_INVARIANT_AE_COLLECT_AXIOMS|SquareIce.TorusLimit.CommonLimitInvariantAEPackage|private|_private.SquareIce.TorusLimit.CommonLimitInvariantAEPackage.0.SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.ae_all_translate_generatedIsometry.match_1_1.splitter._redArg._boxed|[]
+COMMON_LIMIT_INVARIANT_AE_AUDIT_OK|SquareIce.TorusLimit.CommonLimitInvariantAEPackage
+COMMON_LIMIT_INVARIANT_AE_AUDIT_COUNTS|total=11|publicGenerated=5|private=6|compilerMetadata=3|compilerMetadataAxiomInfoUnavailable=0
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/paper/main.tex: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/SquareIce/TorusLimit/CommonLawNativeRealization.lean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-critical/.lake/build/lib/lean/SquareIce/TorusLimit/CommonLawNativeRealization.olean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/SquareIce/TorusLimit/CommonLimitInvariantAEPackage.lean: OK
+/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/tests/square_ice/CommonLimitInvariantAEPackageAudit.lean: OK
+f26409325a435d79134e97cf6e400752d50889ef592b23090f07051c7da43a9a  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/.reproduce/build/lib/lean/SquareIce/TorusLimit/CommonLimitInvariantAEPackage.olean
+REPRODUCE_OK module=SquareIce.TorusLimit.CommonLimitInvariantAEPackage
+	Command being timed: "bash /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5vua7l/m1/reproduce.sh"
+	User time (seconds): 4.64
+	System time (seconds): 2.19
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7031268
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 554135
+	Voluntary context switches: 1609
+	Involuntary context switches: 789
+	Swaps: 0
+	File system inputs: 240
+	File system outputs: 456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

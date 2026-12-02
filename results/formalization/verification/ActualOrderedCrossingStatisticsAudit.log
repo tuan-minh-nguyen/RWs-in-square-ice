@@ -1,0 +1,538 @@
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount : SquareIce.Environment →
+  SquareIce.InfiniteVolume.Lattice → Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Nat
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount.eq_1 : ∀
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Eq.{1} Nat (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d)
+    (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+      (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount.eq_1 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (E :
+      @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π) →
+    (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+        (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+        @Eq.{1} Nat
+          (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+            SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+          (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+      SquareIce.InfiniteVolume.Lattice →
+        {t : Real} →
+          @LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+            Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+              @SquareIce.NatExponentialTail.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat
+    Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_1 : [propext]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_2 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) {t : Real}
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat) (ω : SquareIce.Environment),
+  Not
+      (Iff
+        (@LE.le.{0} Nat instLENat m
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+            (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+          (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))) →
+    False
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_2 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_3 : (@HAdd.hAdd.{0, 0, 0} Nat
+    Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_3 : [propext]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_4 : @LT.lt.{0} Real
+  (@Preorder.toLT.{0} Real (@PartialOrder.toPreorder.{0} Real Real.partialOrder))
+  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@OfNat.ofNat.{0} Real (nat_lit 2)
+    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+      SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_3))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_4 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_5 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  @LT.lt.{0} Real
+    (@Preorder.toLT.{0} Real
+      (@PartialOrder.toPreorder.{0} Real (@LinearOrder.toPartialOrder.{0} Real Real.linearOrder)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@Neg.neg.{0} Real Real.instNeg
+      (Real.log
+        (@SquareIce.CrossingArmTails.q.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_5 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_6 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) {t : Real},
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 32)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast
+              SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_1))
+          t →
+        ∀ (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+          @LE.le.{0} ENNReal ENNReal.instLE
+            (@DFunLike.coe.{1, 1, 1}
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              D.π
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                @LE.le.{0} Nat instLENat m
+                  (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d)))
+            (ENNReal.ofReal
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                    SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_3))
+                (Real.exp
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@Neg.neg.{0} Real Real.instNeg
+                      (@Neg.neg.{0} Real Real.instNeg
+                        (Real.log
+                          (@SquareIce.CrossingArmTails.q.{0, 0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E))))
+                    (@Nat.cast.{0} Real Real.instNatCast m)))))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail._proof_6 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ_eq_two_mul_pairCount : ∀
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Eq.{1} Nat (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ_eq_two_mul_pairCount : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ_eq_two_mul_pairCount._proof_1_1 : ∀
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  Not
+      (@Eq.{1} Nat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@Nat.findGreatest
+            (fun j =>
+              SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x
+                (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+            (fun a =>
+              Classical.propDecidable
+                (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x
+                  (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) (SquareIce.crossingN t))))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@Nat.findGreatest
+                (fun j =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x
+                    (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+                (fun a =>
+                  Classical.propDecidable
+                    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x
+                      (SquareIce.crossingN t) d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) (SquareIce.crossingN t))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))) →
+    False
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ_eq_two_mul_pairCount._proof_1_1 : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.instMeasurableSpaceListNat_squareIce : MeasurableSpace.{0}
+  (List.{0} Nat)
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.instMeasurableSpaceListNat_squareIce : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.instMeasurableSpaceOptionNat_squareIce : MeasurableSpace.{0}
+  (Option.{0} Nat)
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.instMeasurableSpaceOptionNat_squareIce : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.integrable_actualOrderedCrossingPairCount_moment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) {t : Real},
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+        ∀ (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (p : Nat),
+          @MeasureTheory.Integrable.{0, 0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+            SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (fun ω =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d))
+                p)
+            D.π
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.integrable_actualOrderedCrossingPairCount_moment : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.integrable_actualOrderedCrossingZ_moment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) {t : Real},
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+        ∀ (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (p : Nat),
+          @MeasureTheory.Integrable.{0, 0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+            SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (fun ω =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))
+                p)
+            D.π
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.integrable_actualOrderedCrossingZ_moment : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.integral_actualOrderedCrossingPairCount_moment_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hZ :
+    ∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))
+  (x : SquareIce.InfiniteVolume.Lattice) {t : Real}
+  (ht :
+    @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (p : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d))
+        p)
+    (@SquareIce.NatExponentialTail.momentBound.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+      (@SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail D E hZ x t ht d) p)
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.integral_actualOrderedCrossingPairCount_moment_le : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.integral_actualOrderedCrossingZ_moment_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hZ :
+    ∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))
+  (x : SquareIce.InfiniteVolume.Lattice) {t : Real}
+  (ht :
+    @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (p : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Nat.cast.{0} Real Real.instNatCast (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) p)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) p)
+      (@SquareIce.NatExponentialTail.momentBound.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+        (@SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairTail D E hZ x t ht d) p))
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.integral_actualOrderedCrossingZ_moment_le : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurableSet_orderedCrossingEvent_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m)
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurableSet_orderedCrossingEvent_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurable_actualOrderedCrossingPairCount_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω => SquareIce.OrderedRectangleCrossings.actualOrderedCrossingPairCount ω x t d
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurable_actualOrderedCrossingPairCount_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurable_actualOrderedCrossingZ_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω => SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurable_actualOrderedCrossingZ_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurable_highestStartObservation_get?_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat),
+  @Measurable.{0, 0} SquareIce.Environment (Option.{0} Nat) SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    SquareIce.OrderedRectangleCrossings.instMeasurableSpaceOptionNat_squareIce fun ω =>
+    @GetElem?.getElem?.{0, 0, 0} (List.{0} Nat) Nat Nat
+      (fun as i => @LT.lt.{0} Nat instLTNat i (@List.length.{0} Nat as)) (@List.instGetElem?NatLtLength.{0} Nat)
+      (SquareIce.OrderedRectangleCrossings.highestStartObservation (SquareIce.normalizedHeight ω) x n d sign) i
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurable_highestStartObservation_get?_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurable_highestStartObservation_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  @Measurable.{0, 0} SquareIce.Environment (List.{0} Nat) SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    SquareIce.OrderedRectangleCrossings.instMeasurableSpaceListNat_squareIce fun ω =>
+    SquareIce.OrderedRectangleCrossings.highestStartObservation (SquareIce.normalizedHeight ω) x n d sign
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurable_highestStartObservation_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.OrderedRectangleCrossings.measurable_maximalOrderedPrefixLength_native : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω =>
+    SquareIce.OrderedRectangleCrossings.maximalOrderedPrefixLength (SquareIce.normalizedHeight ω) x n d sign
+COLLECT-AXIOMS SquareIce.OrderedRectangleCrossings.measurable_maximalOrderedPrefixLength_native : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.TorusLimit.orderedCrossingEvent.eq_1 : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @Eq.{1} (Set.{0} SquareIce.Environment) (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m)
+    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+      SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x (SquareIce.crossingN t) d
+        sign m)
+COLLECT-AXIOMS SquareIce.TorusLimit.orderedCrossingEvent.eq_1 : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.alternatingArmsEvent : SquareIce.InfiniteVolume.Lattice →
+  Nat → Nat → Nat → Set.{0} SquareIce.Environment
+COLLECT-AXIOMS SquareIce.alternatingArmsEvent : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.alternatingArms_congr_on_box : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int}
+  {seed : SquareIce.InfiniteVolume.Lattice} {r R m : Nat},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+            (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+          (SquareIce.centeredFaceBox seed R) z →
+        @Eq.{1} Int (h z) (g z)) →
+    Iff (SquareIce.AlternatingArms h seed r R m) (SquareIce.AlternatingArms g seed r R m)
+COLLECT-AXIOMS SquareIce.alternatingArms_congr_on_box : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.crossingN.eq_1 : ∀ (t : Real),
+  @Eq.{1} Nat (SquareIce.crossingN t)
+    (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+      (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) t
+        (@OfNat.ofNat.{0} Real (nat_lit 8)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast SquareIce.crossingN._proof_1))))
+COLLECT-AXIOMS SquareIce.crossingN.eq_1 : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.isClopen_alternatingArmsEvent : ∀ (seed : SquareIce.InfiniteVolume.Lattice) (r R m : Nat),
+  @IsClopen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (SquareIce.alternatingArmsEvent seed r R m)
+COLLECT-AXIOMS SquareIce.isClopen_alternatingArmsEvent : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_K_of_eq_actualJordanCutArmK : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        Nat.instMeasurableSpace fun ω =>
+        @SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r
+COLLECT-AXIOMS SquareIce.measurable_K_of_eq_actualJordanCutArmK : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_K_of_eq_actualStrictJordanCutArmK : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualStrictJordanCutArmK ω seed R r)) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        Nat.instMeasurableSpace fun ω =>
+        @SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r
+COLLECT-AXIOMS SquareIce.measurable_K_of_eq_actualStrictJordanCutArmK : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_Z_of_eq_actualOrderedCrossingZ : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        Nat.instMeasurableSpace fun ω =>
+        @SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω x t d
+COLLECT-AXIOMS SquareIce.measurable_Z_of_eq_actualOrderedCrossingZ : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_actualJordanCutArmK_native : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  (R r : Real),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω => SquareIce.actualJordanCutArmK ω seed R r
+COLLECT-AXIOMS SquareIce.measurable_actualJordanCutArmK_native : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_actualStrictJordanCutArmK_native : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  (R r : Real),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω => SquareIce.actualStrictJordanCutArmK ω seed R r
+COLLECT-AXIOMS SquareIce.measurable_actualStrictJordanCutArmK_native : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.measurable_alternatingArmNumber_native : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  @Measurable.{0, 0} SquareIce.Environment Nat SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    Nat.instMeasurableSpace fun ω => SquareIce.alternatingArmNumber (SquareIce.normalizedHeight ω) seed r R
+COLLECT-AXIOMS SquareIce.measurable_alternatingArmNumber_native : [propext, Classical.choice, Quot.sound]
+DYNAMIC-SIGNATURE _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.alternatingArms_congr_on_aux : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {r R m : Nat},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+            (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+          (SquareIce.centeredFaceBox seed R) z →
+        @Eq.{1} Int (h z) (g z)) →
+    SquareIce.AlternatingArms h seed r R m → SquareIce.AlternatingArms g seed r R m
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.alternatingArms_congr_on_aux : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.signedAgreementPath_congr_on : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {sign : Int} {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path z →
+        @Eq.{1} Int (h z) (g z)) →
+    SquareIce.SignedAgreementPath h sign path → SquareIce.SignedAgreementPath g sign path
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.signedAgreementPath_congr_on : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox : {seed :
+    Prod.{0, 0} Int Int} →
+  {R r : Nat} →
+    {h g : SquareIce.InfiniteVolume.Lattice → Int} →
+      (∀ (z : Prod.{0, 0} Int Int),
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.centeredFaceBox seed R) z →
+            @Eq.{1} Int (h z) (g z)) →
+        {κ : Int} → SquareIce.SignedAgreementArm h κ seed r R → SquareIce.SignedAgreementArm g κ seed r R
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox : [propext,
+ Classical.choice,
+ Quot.sound]
+COMPILER-ARTIFACT-NO-CONSTANT-INFO _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._boxed
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._boxed : []
+DYNAMIC-SIGNATURE _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._proof_1 : ∀
+  {seed : Prod.{0, 0} Int Int} {R r : Nat} {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+            (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+          (SquareIce.centeredFaceBox seed R) z →
+        @Eq.{1} Int (h z) (g z)) →
+    ∀ {κ : Int} (A : SquareIce.SignedAgreementArm h κ seed r R),
+      SquareIce.SignedAgreementPath g κ (@SquareIce.SignedAgreementArm.vertices h κ seed r R A)
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._proof_1 : [propext,
+ Classical.choice,
+ Quot.sound]
+COMPILER-ARTIFACT-NO-CONSTANT-INFO _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._redArg
+COLLECT-AXIOMS _private.SquareIce.Components.ActualOrderedCrossingStatistics.0.SquareIce.transportArmOnBox._redArg : []
+DYNAMIC-AUDIT-OK module=SquareIce.Components.ActualOrderedCrossingStatistics; total=40; signatures=38; publicGenerated=34; private=6; compilerArtifactsWithoutConstantInfo=2
