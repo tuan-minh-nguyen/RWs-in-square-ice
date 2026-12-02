@@ -2235,3 +2235,5 @@ import SquareIce.TorusLimit.PlanarExternalRootCycle
 import SquareIce.TorusLimit.PlanarExternalWinding
 import SquareIce.TorusLimit.PlanarExternalReachability
 import SquareIce.TorusLimit.PlanarExternalReachabilityClient
+import SquareIce.TorusLimit.PlanarExternalLocalTwoRegularity
+import SquareIce.TorusLimit.PlanarExternalLocalTwoRegularityClient

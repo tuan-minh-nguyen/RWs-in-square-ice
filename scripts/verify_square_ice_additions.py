@@ -1394,6 +1394,7 @@ AUDITS = [
     "OriginalBackwardStoppedRangeAudit.lean",
     "RaySpinkaNativeCellCovarianceAudit.lean",
     "PlanarExternalReachabilityAudit.lean",
+    "PlanarExternalLocalTwoRegularityAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
