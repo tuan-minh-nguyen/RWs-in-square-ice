@@ -1380,6 +1380,7 @@ AUDITS = [
     "O2ManuscriptMultiplierAudit.lean",
     "O2VerificationGate.lean",
     "ChangingPhysicalOccupationAudit.lean",
+    "OriginalBackwardEndpointChannelAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
