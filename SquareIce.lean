@@ -2237,3 +2237,5 @@ import SquareIce.TorusLimit.PlanarExternalReachability
 import SquareIce.TorusLimit.PlanarExternalReachabilityClient
 import SquareIce.TorusLimit.PlanarExternalLocalTwoRegularity
 import SquareIce.TorusLimit.PlanarExternalLocalTwoRegularityClient
+import SquareIce.TorusLimit.NativeRectangularCommonLaw
+import SquareIce.TorusLimit.NativeRectangularCommonLawClient
