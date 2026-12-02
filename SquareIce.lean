@@ -2149,3 +2149,7 @@ import SquareIce.TorusLimit.CommonLawWindowChangingBand
 import SquareIce.TorusLimit.CommonLawWindowChangingBandClient
 import SquareIce.TorusLimit.DKKLMSpinLowerFiniteEnergy
 import SquareIce.TorusLimit.DKKLMSpinLowerFiniteEnergyClient
+import SquareIce.TorusLimit.ExteriorBoundarySeed
+import SquareIce.TorusLimit.ExteriorBoundarySeedMeasurability
+import SquareIce.TorusLimit.PlanarOddComponent
+import SquareIce.TorusLimit.PlanarExternalSideCells
