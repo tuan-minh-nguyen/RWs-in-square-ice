@@ -406,6 +406,8 @@ import SquareIce.Analysis.B2A2MassZeroRawL2
 import SquareIce.Analysis.B2A2MassZeroRawL2Client
 import SquareIce.Analysis.B2A2MassZeroAugmentedAction
 import SquareIce.Analysis.B2A2MassZeroAugmentedActionClient
+import SquareIce.Analysis.B2A2MassZeroDuality
+import SquareIce.Analysis.B2A2MassZeroDualityClient
 import SquareIce.Probability.AdaptiveDomainMarkov
 import SquareIce.TorusLimit.WiredRootedPathFKG
 import SquareIce.Analysis.RawConvolutionYoung
@@ -1931,6 +1933,7 @@ import SquareIce.Analysis.CellInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedMoserDoubling
 import SquareIce.Analysis.CellJoinedMoserIteration
+import SquareIce.Analysis.CellJoinedMoserResidualMaximum
 import SquareIce.Analysis.CellJoinedStreamGenerator
 import SquareIce.Analysis.CellJoinedPhysicalSource
 import SquareIce.Analysis.CellLocalCurrent
@@ -1942,6 +1945,7 @@ import SquareIce.InfiniteVolume.NativeO3MaximumMoments
 import SquareIce.Analysis.CellCanonicalResidual
 import SquareIce.InfiniteVolume.NativeO3PotentialMoments
 import SquareIce.InfiniteVolume.NativeO3EdgeExtension
+import SquareIce.InfiniteVolume.NativeO3QmomFourth
 import SquareIce.InfiniteVolume.NativeO3VertexExtension
 import SquareIce.InfiniteVolume.NativeO3VertexExtensionClient
 import SquareIce.InfiniteVolume.NativeO3AdjointExtension
