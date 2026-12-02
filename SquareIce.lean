@@ -2231,3 +2231,7 @@ import SquareIce.Probability.OriginalBackwardStoppedRange
 import SquareIce.Probability.OriginalBackwardStoppedRangeClient
 import SquareIce.Probability.RaySpinkaNativeCellCovariance
 import SquareIce.Probability.RaySpinkaNativeCellCovarianceClient
+import SquareIce.TorusLimit.PlanarExternalRootCycle
+import SquareIce.TorusLimit.PlanarExternalWinding
+import SquareIce.TorusLimit.PlanarExternalReachability
+import SquareIce.TorusLimit.PlanarExternalReachabilityClient
