@@ -425,13 +425,12 @@ and `thm:main` remain open.
 ## Build
 
 The current verification gate is documented in
-[SMX5OPZ16_FULL_VERIFICATION.md](SMX5OPZ16_FULL_VERIFICATION.md): **1,994
-modules** and **1,259 registered audits** passed at source revision `46473b5`,
+[SMX5R7NIV_FULL_VERIFICATION.md](SMX5R7NIV_FULL_VERIFICATION.md): **2,002
+modules** and **1,267 registered audits** passed at source revision `2a6b9e4`,
 with permitted axioms only. Its full log, per-audit receipt and bounded
-mathematical scope are linked there. The earlier
-[CONSOLIDATION_MAIN.md](CONSOLIDATION_MAIN.md) record remains available. Both
-gates use exact dependency-aware caches, not cold-cache builds; the manuscript
-and main mathematical obligations remain open.
+mathematical scope are linked there. Earlier consolidation and verification
+records remain available. The build uses exact dependency-aware caches, not a
+cold-cache build; O1–O3 and the principal mathematical obligations remain open.
 
 From the repository root:
 
