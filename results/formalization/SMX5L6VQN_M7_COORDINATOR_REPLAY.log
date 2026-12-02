@@ -1,0 +1,230 @@
+BASE=e129bc5bcec2819e90ce02930fb5efd32080e7e2
+MANUSCRIPT_SHA256=84b7ab36fa9f5f3a57cd8224d9e6e914bf9c80ec72ac6440dfc20361012dda63
+MATHLIB=0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bb46c7cbffe321a837e35ebfa6d32f3a42630180a182bb7a14d9273f162b63cd  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5l6vqn/m7/NativeO3WeakQlocal.lean
+3d283bf51476d588b16cbccdbb905a5996da291874da8fcdd2ce3d2cf6d864ec  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5l6vqn/m7/NativeO3WeakQlocalAudit.lean
+COMPILER-ARTIFACT-NO-CONSTANT-INFO Finset.image._at_.SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil.spec_0
+COLLECT-AXIOMS Finset.image._at_.SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil.spec_0 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO Finset.image._at_.SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil.spec_0._redArg
+COLLECT-AXIOMS Finset.image._at_.SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil.spec_0._redArg : []
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.augmentedLocalDensity_weak : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (d b : (U.Face → Real) → U.Vertex → Real) (V : (U.Face → Real) → U.EdgeField),
+  (∀ (a : Prod SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (x : SquareIce.InfiniteVolume.Lattice),
+      @Eq Real (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U d a x)
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U b a x)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence.currentDivergenceData
+            (fun i y => SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue G U V i a y) x))) →
+    ∀ (a : Prod SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (η : SquareIce.InfiniteVolume.Lattice → Real) (S : Finset SquareIce.InfiniteVolume.Lattice),
+      (∀ (x : SquareIce.InfiniteVolume.Lattice),
+          @Ne Real (η x) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+              S x) →
+        @Eq Real
+          (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+            @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+              (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U d a x))
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+                (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U b a x))
+            (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+              ∑ i,
+                @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient η i x)
+                  (SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue G U V i a x)))
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.augmentedLocalDensity_weak : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.canonicalExtendedDensity_weak : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect),
+  @Eq Nat U.m U.n →
+    ∀ (P : SquareIce.FiniteCell.Datum2) (s : Real)
+      (a : Prod SquareIce.InfiniteVolume.PhaseAugmented.Ω (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (η : SquareIce.InfiniteVolume.Lattice → Real) (S : Finset SquareIce.InfiniteVolume.Lattice),
+      (∀ (x : SquareIce.InfiniteVolume.Lattice),
+          @Ne Real (η x) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+            @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+              (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+              S x) →
+        And
+          (@Eq Real
+            (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+                (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U
+                  (fun g => SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalEnergyDensity U g P) a x))
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+                @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+                  (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U
+                    (fun g => U.cellBaseEnergyDensity g P) a x))
+              (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+                ∑ i,
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient η i x)
+                    (SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue G U
+                      (fun g => SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalEnergyCurrent U g P) i a x))))
+          (@Eq Real
+            (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+                (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U
+                  (fun g => SquareIce.InfiniteVolume.NativeO3VertexExtension.canonicalDifferenceDensity U g P s) a x))
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+                @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+                  (SquareIce.InfiniteVolume.NativeO3VertexExtension.augmentedLocalVertexValue G U
+                    (fun g => U.cellBaseResidualDensity g P s) a x))
+              (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+                ∑ i,
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient η i x)
+                    (SquareIce.InfiniteVolume.NativeO3EdgeExtension.augmentedLocalEdgeValue G U
+                      (fun g => SquareIce.InfiniteVolume.NativeO3EdgeExtension.canonicalResidualCurrent U g P s) i a
+                      x))))
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.canonicalExtendedDensity_weak : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil : Finset
+    SquareIce.InfiniteVolume.Lattice →
+  Finset SquareIce.InfiniteVolume.Lattice
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil : [propext,
+ Classical.choice,
+ Quot.sound]
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._closed_0
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._closed_0 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._closed_1
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._closed_1 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0._closed_0
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0._closed_0 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0._closed_1
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_0._closed_1 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1._closed_0
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1._closed_0 : []
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1._closed_1
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._lam_1._closed_1 : []
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._proof_1 : @NeZero Nat
+  (@Zero.ofOfNat0 Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil._proof_1 : [propext]
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient : (SquareIce.InfiniteVolume.Lattice →
+    Real) →
+  SquareIce.InfiniteVolume.Axis → SquareIce.InfiniteVolume.Lattice → Real
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient : [propext, Classical.choice, Quot.sound]
+COMPILER-ARTIFACT-NO-CONSTANT-INFO SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient._boxed
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient._boxed : []
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_backwardDifference_eq_forwardGradient : ∀
+  (η V : SquareIce.InfiniteVolume.Lattice → Real) (i : SquareIce.InfiniteVolume.Axis)
+  (S T : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ (x : SquareIce.InfiniteVolume.Lattice),
+      @Ne Real (η x) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+        @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+          S x) →
+    @LE.le (Finset SquareIce.InfiniteVolume.Lattice)
+        (@Preorder.toLE (Finset SquareIce.InfiniteVolume.Lattice)
+          (@PartialOrder.toPreorder (Finset SquareIce.InfiniteVolume.Lattice)
+            (@Finset.instPartialOrder SquareIce.InfiniteVolume.Lattice)))
+        S T →
+      @LE.le (Finset SquareIce.InfiniteVolume.Lattice)
+          (@Preorder.toLE (Finset SquareIce.InfiniteVolume.Lattice)
+            (@PartialOrder.toPreorder (Finset SquareIce.InfiniteVolume.Lattice)
+              (@Finset.instPartialOrder SquareIce.InfiniteVolume.Lattice)))
+          (@Finset.image SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            (fun a b => @instDecidableEqProd Int Int Int.instDecidableEq Int.instDecidableEq a b)
+            (fun x =>
+              @HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x
+                (SquareIce.InfiniteVolume.step i))
+            S)
+          T →
+        @Eq Real
+          (∑ x ∈ T,
+            @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                (V
+                  (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice
+                    (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub)) x
+                    (SquareIce.InfiniteVolume.step i)))
+                (V x)))
+          (∑ x ∈ T,
+            @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient η i x) (V x))
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_backwardDifference_eq_forwardGradient : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_backwardDifference_eq_forwardGradient._abel_1_1 : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (y : SquareIce.InfiniteVolume.Lattice),
+  @Eq SquareIce.InfiniteVolume.Lattice
+    (@HSub.hSub SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      (@instHSub SquareIce.InfiniteVolume.Lattice (@Prod.instSub Int Int Int.instSub Int.instSub))
+      (@HAdd.hAdd SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        (@instHAdd SquareIce.InfiniteVolume.Lattice (@Prod.instAdd Int Int Int.instAdd Int.instAdd)) y
+        (SquareIce.InfiniteVolume.step i))
+      (SquareIce.InfiniteVolume.step i))
+    y
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_backwardDifference_eq_forwardGradient._abel_1_1 : [propext,
+ Quot.sound]
+DYNAMIC-SIGNATURE SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_divergence_eq_forwardGradient : ∀
+  (η : SquareIce.InfiniteVolume.Lattice → Real)
+  (V : SquareIce.InfiniteVolume.Axis → SquareIce.InfiniteVolume.Lattice → Real)
+  (S : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ (x : SquareIce.InfiniteVolume.Lattice),
+      @Ne Real (η x) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+        @Membership.mem SquareIce.InfiniteVolume.Lattice (Finset SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership (Finset SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike SquareIce.InfiniteVolume.Lattice))
+          S x) →
+    @Eq Real
+      (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (η x)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence.currentDivergenceData V x))
+      (∑ x ∈ SquareIce.InfiniteVolume.NativeO3WeakQlocal.divergenceTestStencil S,
+        ∑ i,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (SquareIce.InfiniteVolume.NativeO3WeakQlocal.forwardGradient η i x) (V i x))
+COLLECT-AXIOMS SquareIce.InfiniteVolume.NativeO3WeakQlocal.sum_mul_divergence_eq_forwardGradient : [propext,
+ Classical.choice,
+ Quot.sound]
+DYNAMIC-AUDIT-OK module=NativeO3WeakQlocal; total=19; publicGenerated=19; private=0; compilerArtifactsWithoutConstantInfo=11
+REPRODUCTION_OK: weak qlocal identities and complete dynamic module-index axiom audit passed.
+	Command being timed: "bash /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5l6vqn/m7/reproduce.sh"
+	User time (seconds): 4.35
+	System time (seconds): 2.30
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6995080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 546344
+	Voluntary context switches: 2974
+	Involuntary context switches: 639
+	Swaps: 0
+	File system inputs: 3344
+	File system outputs: 472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

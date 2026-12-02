@@ -1,0 +1,1262 @@
+SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow : ∀ (M N : Nat),
+  @Eq.{1} Real
+    (Real.log
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Nat.cast.{0} Real Real.instNatCast N)
+        (@Nat.cast.{0} Real Real.instNatCast M))
+      (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow_le_of_rpow_le : ∀ {M N : Nat},
+  @LE.le.{0} Nat instLENat M N →
+    ∀ {s κ : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        @LE.le.{0} Real Real.instLE
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N M))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ) →
+          @LE.le.{0} Real Real.instLE
+            (Real.log
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  M)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) κ (Real.log s))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow_le_of_rpow_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.rpow_log_sub_log_two_le_log_two_pow_div : ∀ {M N : Nat},
+  @LE.le.{0} Nat instLENat M N →
+    ∀ {s κ : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        @LE.le.{0} Real Real.instLE (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N M))) →
+          @LE.le.{0} Real Real.instLE
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) κ (Real.log s))
+              (Real.log
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+            (Real.log
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  M)))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.rpow_log_sub_log_two_le_log_two_pow_div' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_pos_dyadic_rpow_band : ∀ {s κ : Real},
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ) →
+    ∃ n,
+      And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n)
+        (And
+          (@LT.lt.{0} Real Real.instLT
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n)
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ))
+          (@LE.le.{0} Real Real.instLE
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n))))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_pos_dyadic_rpow_band' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio : ∀ (M : Nat),
+  @Eq.{1} Real
+    (Real.log
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+    (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio_le_log : ∀ {s : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) s →
+    ∀ (M : Nat),
+      @LE.le.{0} Real Real.instLE
+        (Real.log
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (Real.log s))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio_le_log' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logWidth_qrateCompatible : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualStrictJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.CelisoReflection.reflectEnvironment D.π
+            D.π →
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.TorusLimit.transposeEnvironment D.π
+              D.π →
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+              ∀ (M : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+                (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+                (θ :
+                  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell))
+                (x : SquareIce.InfiniteVolume.Lattice) (ν : Real)
+                (hν :
+                  @LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    ν)
+                (p : EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))),
+                @Eq.{1} Real
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@PiLp.instNorm.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.norm)
+                        p)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                  ∀ (Cs : Real),
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+                      (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                          @LE.le.{0} Real Real.instLE
+                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                              SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                            Cs) →
+                        ∀ {R r : Real},
+                          @LE.le.{0} Real Real.instLE
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                              r →
+                            @LE.le.{0} Real Real.instLE r
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                              @LE.le.{0} Nat instLENat Ncell
+                                  (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                      Real.instFloorRing)
+                                    r) →
+                                @LE.le.{0} Nat instLENat Ncell
+                                    (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                      (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                        Real.instFloorRing)
+                                      r) →
+                                  @LE.le.{0} Nat instLENat Ncell
+                                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                          Real.instFloorRing)
+                                        R) →
+                                    @LE.le.{0} Nat instLENat Ncell
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          R) →
+                                      @LE.le.{0} Real Real.instLE
+                                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                              (@Nat.cast.{0} Real Real.instNatCast
+                                                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                    Real.instFloorRing)
+                                                  R))))
+                                          (SquareIce.ComponentBandBridge.dyadicScale
+                                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                                        ∃ C,
+                                          And
+                                            (@LT.lt.{0} Real Real.instLT
+                                              (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                (@Zero.toOfNat0.{0} Real Real.instZero))
+                                              C)
+                                            (@LE.le.{0} Real Real.instLE
+                                              (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                                Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                                                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                                  (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                    D ⋯
+                                                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                                    σ (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell)
+                                                    θ x ν ⋯
+                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                      D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                    ω)
+                                                  (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                    D ⋯ M σ
+                                                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell) θ
+                                                    x ν ⋯
+                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                      D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                    ω))
+                                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                                      (@Inv.inv.{0} Real Real.instInv ν))
+                                                    (@Inv.inv.{0} Real Real.instInv
+                                                      (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                        D ⋯ M σ Ncell hNcell ν ⋯)))
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                        (@instHMul.{0} Real Real.instMul)
+                                                        (@Nat.cast.{0} Real Real.instNatCast
+                                                          (SquareIce.ComponentSigns.oddDF
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 1)
+                                                              (instOfNatNat (nat_lit 1)))))
+                                                        Cs)
+                                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                        (@instHAdd.{0} Real Real.instAdd)
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                                                            ⋯))
+                                                        (@Inv.inv.{0} Real Real.instInv
+                                                          (Real.log
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                Real.instNatCast ⋯))))))
+                                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                      (@instHAdd.{0} Real Real.instAdd)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                        (@One.toOfNat1.{0} Real Real.instOne))
+                                                      (Real.log
+                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                          D ⋯ M σ Ncell hNcell ν ⋯)))))
+                                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                                                              ⋯))
+                                                          C).sqrt
+                                                      (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                        D ⋯ M σ Ncell hNcell ν ⋯))
+                                                    (Real.sqrt
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                          ⋯))))
+                                                  (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                    (@instHPow.{0, 0} Real Real Real.instPow)
+                                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                      (@instHDiv.{0} Real
+                                                        (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                      r R)
+                                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                      (@instHDiv.{0} Real
+                                                        (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment
+                                                        SquareIce.InfiniteVolume.Lattice
+                                                        SquareIce.InfiniteVolume.Lattice
+                                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                          ⋯)))))))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logWidth_qrateCompatible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualStrictJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.CelisoReflection.reflectEnvironment D.π
+            D.π →
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.TorusLimit.transposeEnvironment D.π
+              D.π →
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+              ∀ (M : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+                (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+                (θ :
+                  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell))
+                (x : SquareIce.InfiniteVolume.Lattice) (ν : Real)
+                (hν :
+                  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    ν)
+                (p : EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))),
+                @Eq.{1} Real
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@PiLp.instNorm.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.norm)
+                        p)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                  ∀ (κ : Real),
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) κ →
+                      @LT.lt.{0} Real Real.instLT
+                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                            (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale D ⋯ M
+                              σ Ncell hNcell ν ⋯)
+                            κ) →
+                        ∀ (Cs : Real),
+                          @LE.le.{0} Real Real.instLE
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+                            (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                                @LE.le.{0} Real Real.instLE
+                                  (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                                    SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                                  Cs) →
+                              ∀ {R r : Real},
+                                @LE.le.{0} Real Real.instLE
+                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                    r →
+                                  @LE.le.{0} Real Real.instLE r
+                                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                                    @LE.le.{0} Nat instLENat Ncell
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          r) →
+                                      @LE.le.{0} Nat instLENat Ncell
+                                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                              Real.instFloorRing)
+                                            r) →
+                                        @LE.le.{0} Nat instLENat Ncell
+                                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                Real.instFloorRing)
+                                              R) →
+                                          @LE.le.{0} Nat instLENat Ncell
+                                              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                  Real.instFloorRing)
+                                                R) →
+                                            @LE.le.{0} Real Real.instLE
+                                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                  (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                    (@One.toOfNat1.{0} Real Real.instOne))
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                                    (@Nat.cast.{0} Real Real.instNatCast
+                                                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing
+                                                          Real.linearOrder Real.instFloorRing)
+                                                        R))))
+                                                (SquareIce.ComponentBandBridge.dyadicScale
+                                                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                                              ∃ N,
+                                                And (@LT.lt.{0} Nat instLTNat M N)
+                                                  (And
+                                                    (@LT.lt.{0} Real Real.instLT
+                                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                        (@instHPow.{0, 0} Real Nat
+                                                          (@NPow.toPow.{0} Real
+                                                            (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                            ⋯))
+                                                        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                                                          N M))
+                                                      (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                        (@instHPow.{0, 0} Real Real Real.instPow)
+                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                          D ⋯ M σ Ncell hNcell ν ⋯)
+                                                        κ))
+                                                    (And
+                                                      (@LE.le.{0} Real Real.instLE
+                                                        (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                          (@instHPow.{0, 0} Real Real Real.instPow)
+                                                          (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                            D ⋯ M σ Ncell hNcell ν ⋯)
+                                                          κ)
+                                                        (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                              ⋯))
+                                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                            (@instHPow.{0, 0} Real Nat
+                                                              (@NPow.toPow.{0} Real
+                                                                (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                Real.instNatCast ⋯))
+                                                            (@HSub.hSub.{0, 0, 0} Nat Nat Nat
+                                                              (@instHSub.{0} Nat instSubNat) N M))))
+                                                      (∃ C,
+                                                        And
+                                                          (@LT.lt.{0} Real Real.instLT
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                              (@Zero.toOfNat0.{0} Real Real.instZero))
+                                                            C)
+                                                          (@LE.le.{0} Real Real.instLE
+                                                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                                              Real.normedAddCommGroup
+                                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real
+                                                                Real.instRCLike
+                                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                                  Real.normedAddCommGroup)
+                                                                (@RCLike.toInnerProductSpaceReal.{0} Real
+                                                                  Real.instRCLike))
+                                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                              D.π fun ω =>
+                                                              @HSub.hSub.{0, 0, 0} Real Real Real
+                                                                (@instHSub.{0} Real Real.instSub)
+                                                                (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                                  D ⋯ N σ
+                                                                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                                                                    Ncell hNcell)
+                                                                  θ x ν ⋯
+                                                                  (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                                    D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                                  ω)
+                                                                (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                                  D ⋯ M σ
+                                                                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                                                                    Ncell hNcell)
+                                                                  θ x ν ⋯
+                                                                  (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                                    D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                                  ω))
+                                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                              (@instHAdd.{0} Real Real.instAdd)
+                                                              (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                (@instHMul.{0} Real Real.instMul)
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4)
+                                                                        Real.instNatCast ⋯))
+                                                                    (@Inv.inv.{0} Real Real.instInv ν))
+                                                                  (@Inv.inv.{0} Real Real.instInv
+                                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                      D ⋯ M σ Ncell hNcell ν ⋯)))
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                      (@instHMul.{0} Real Real.instMul)
+                                                                      (@Nat.cast.{0} Real Real.instNatCast
+                                                                        (SquareIce.ComponentSigns.oddDF
+                                                                          (@OfNat.ofNat.{0} Nat (nat_lit 1)
+                                                                            (instOfNatNat (nat_lit 1)))))
+                                                                      Cs)
+                                                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                                      (@instHAdd.{0} Real Real.instAdd)
+                                                                      (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 3)
+                                                                          Real.instNatCast ⋯))
+                                                                      (@Inv.inv.{0} Real Real.instInv
+                                                                        (Real.log
+                                                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                              Real.instNatCast ⋯))))))
+                                                                  (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                                    (@instHAdd.{0} Real Real.instAdd)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                                      (@One.toOfNat1.{0} Real Real.instOne))
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                      (@instHMul.{0} Real Real.instMul) κ
+                                                                      (Real.log
+                                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                          D ⋯ M σ Ncell hNcell ν ⋯))))))
+                                                              (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                (@instHMul.{0} Real Real.instMul)
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                        (@instHMul.{0} Real Real.instMul)
+                                                                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4)
+                                                                            Real.instNatCast ⋯))
+                                                                        C).sqrt
+                                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                      D ⋯ M σ Ncell hNcell ν ⋯))
+                                                                  (Real.sqrt
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                        Real.instNatCast ⋯))))
+                                                                (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                                  (@instHPow.{0, 0} Real Real Real.instPow)
+                                                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                                    (@instHDiv.{0} Real
+                                                                      (@DivInvMonoid.toDiv.{0} Real
+                                                                        Real.instDivInvMonoid))
+                                                                    r R)
+                                                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                                    (@instHDiv.{0} Real
+                                                                      (@DivInvMonoid.toDiv.{0} Real
+                                                                        Real.instDivInvMonoid))
+                                                                    (@SquareIce.CrossingArmTails.beta.{0, 0, 0}
+                                                                      SquareIce.Environment
+                                                                      SquareIce.InfiniteVolume.Lattice
+                                                                      SquareIce.InfiniteVolume.Lattice
+                                                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                                      D.π E)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                        Real.instNatCast ⋯))))))))))
+'SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logWidth_qrateCompatible : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualStrictJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.CelisoReflection.reflectEnvironment D.π
+            D.π →
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.TorusLimit.transposeEnvironment D.π
+              D.π →
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+              ∀ (M : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+                (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+                (θ :
+                  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell))
+                (x : SquareIce.InfiniteVolume.Lattice) (ν : Real)
+                (hν :
+                  @LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    ν)
+                (p : EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))),
+                @Eq.{1} Real
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@PiLp.instNorm.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.norm)
+                        p)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                  ∀ (Cs : Real),
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+                      (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                          @LE.le.{0} Real Real.instLE
+                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                              SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                            Cs) →
+                        ∀ {R r : Real},
+                          @LE.le.{0} Real Real.instLE
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                              r →
+                            @LE.le.{0} Real Real.instLE r
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                              @LE.le.{0} Nat instLENat Ncell
+                                  (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                    (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                      Real.instFloorRing)
+                                    r) →
+                                @LE.le.{0} Nat instLENat Ncell
+                                    (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                      (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                        Real.instFloorRing)
+                                      r) →
+                                  @LE.le.{0} Nat instLENat Ncell
+                                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                          Real.instFloorRing)
+                                        R) →
+                                    @LE.le.{0} Nat instLENat Ncell
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          R) →
+                                      @LE.le.{0} Real Real.instLE
+                                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                              (@Nat.cast.{0} Real Real.instNatCast
+                                                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                    Real.instFloorRing)
+                                                  R))))
+                                          (SquareIce.ComponentBandBridge.dyadicScale
+                                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                                        ∃ C,
+                                          And
+                                            (@LT.lt.{0} Real Real.instLT
+                                              (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                (@Zero.toOfNat0.{0} Real Real.instZero))
+                                              C)
+                                            (@LE.le.{0} Real Real.instLE
+                                              (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                                Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                                                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                                  (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                    D ⋯
+                                                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                                    σ (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell)
+                                                    θ x ν ⋯
+                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                      D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                    ω)
+                                                  (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                    D ⋯ M σ
+                                                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell) θ
+                                                    x ν ⋯
+                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                      D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                    ω))
+                                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                                      (@Inv.inv.{0} Real Real.instInv ν))
+                                                    (@Inv.inv.{0} Real Real.instInv
+                                                      (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                        D ⋯ M σ Ncell hNcell ν ⋯)))
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                        (@instHMul.{0} Real Real.instMul)
+                                                        (@Nat.cast.{0} Real Real.instNatCast
+                                                          (SquareIce.ComponentSigns.oddDF
+                                                            (@OfNat.ofNat.{0} Nat (nat_lit 1)
+                                                              (instOfNatNat (nat_lit 1)))))
+                                                        Cs)
+                                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                        (@instHAdd.{0} Real Real.instAdd)
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                                                            ⋯))
+                                                        (@Inv.inv.{0} Real Real.instInv
+                                                          (Real.log
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                Real.instNatCast ⋯))))))
+                                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                      (@instHAdd.{0} Real Real.instAdd)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                        (@One.toOfNat1.{0} Real Real.instOne))
+                                                      (Real.log
+                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                          D ⋯ M σ Ncell hNcell ν ⋯)))))
+                                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                                                              ⋯))
+                                                          C).sqrt
+                                                      (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                        D ⋯ M σ Ncell hNcell ν ⋯))
+                                                    (Real.sqrt
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                          ⋯))))
+                                                  (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                    (@instHPow.{0, 0} Real Real Real.instPow)
+                                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                      (@instHDiv.{0} Real
+                                                        (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                      r R)
+                                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                      (@instHDiv.{0} Real
+                                                        (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment
+                                                        SquareIce.InfiniteVolume.Lattice
+                                                        SquareIce.InfiniteVolume.Lattice
+                                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+                                                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                          ⋯)))))))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logWidth_qrateCompatible: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (SquareIce.actualStrictJordanCutArmK ω seed R r)) →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.CelisoReflection.reflectEnvironment D.π
+            D.π →
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.TorusLimit.transposeEnvironment D.π
+              D.π →
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.reverse D.π D.π →
+              ∀ (M : Nat) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {Ncell : Nat}
+                (hNcell : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Ncell)
+                (θ :
+                  SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect Ncell hNcell))
+                (x : SquareIce.InfiniteVolume.Lattice) (ν : Real)
+                (hν :
+                  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    ν)
+                (p : EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))),
+                @Eq.{1} Real
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@PiLp.instNorm.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.norm)
+                        p)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                  ∀ (κ : Real),
+                    @LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) κ →
+                      @LT.lt.{0} Real Real.instLT
+                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                            (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale D ⋯ M
+                              σ Ncell hNcell ν ⋯)
+                            κ) →
+                        ∀ (Cs : Real),
+                          @LE.le.{0} Real Real.instLE
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+                            (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                                @LE.le.{0} Real Real.instLE
+                                  (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                                    SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                                  Cs) →
+                              ∀ {R r : Real},
+                                @LE.le.{0} Real Real.instLE
+                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                    r →
+                                  @LE.le.{0} Real Real.instLE r
+                                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                                    @LE.le.{0} Nat instLENat Ncell
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          r) →
+                                      @LE.le.{0} Nat instLENat Ncell
+                                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                              Real.instFloorRing)
+                                            r) →
+                                        @LE.le.{0} Nat instLENat Ncell
+                                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                Real.instFloorRing)
+                                              R) →
+                                          @LE.le.{0} Nat instLENat Ncell
+                                              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                                  Real.instFloorRing)
+                                                R) →
+                                            @LE.le.{0} Real Real.instLE
+                                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                  (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                    (@One.toOfNat1.{0} Real Real.instOne))
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                                    (@Nat.cast.{0} Real Real.instNatCast
+                                                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing
+                                                          Real.linearOrder Real.instFloorRing)
+                                                        R))))
+                                                (SquareIce.ComponentBandBridge.dyadicScale
+                                                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                                                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+                                              ∃ N,
+                                                And (@LT.lt.{0} Nat instLTNat M N)
+                                                  (And
+                                                    (@LT.lt.{0} Real Real.instLT
+                                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                        (@instHPow.{0, 0} Real Nat
+                                                          (@NPow.toPow.{0} Real
+                                                            (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                            ⋯))
+                                                        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                                                          N M))
+                                                      (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                        (@instHPow.{0, 0} Real Real Real.instPow)
+                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                          D ⋯ M σ Ncell hNcell ν ⋯)
+                                                        κ))
+                                                    (And
+                                                      (@LE.le.{0} Real Real.instLE
+                                                        (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                          (@instHPow.{0, 0} Real Real Real.instPow)
+                                                          (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                            D ⋯ M σ Ncell hNcell ν ⋯)
+                                                          κ)
+                                                        (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                                              ⋯))
+                                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                            (@instHPow.{0, 0} Real Nat
+                                                              (@NPow.toPow.{0} Real
+                                                                (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                Real.instNatCast ⋯))
+                                                            (@HSub.hSub.{0, 0, 0} Nat Nat Nat
+                                                              (@instHSub.{0} Nat instSubNat) N M))))
+                                                      (∃ C,
+                                                        And
+                                                          (@LT.lt.{0} Real Real.instLT
+                                                            (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                              (@Zero.toOfNat0.{0} Real Real.instZero))
+                                                            C)
+                                                          (@LE.le.{0} Real Real.instLE
+                                                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                                              Real.normedAddCommGroup
+                                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real
+                                                                Real.instRCLike
+                                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                                  Real.normedAddCommGroup)
+                                                                (@RCLike.toInnerProductSpaceReal.{0} Real
+                                                                  Real.instRCLike))
+                                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                              D.π fun ω =>
+                                                              @HSub.hSub.{0, 0, 0} Real Real Real
+                                                                (@instHSub.{0} Real Real.instSub)
+                                                                (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                                  D ⋯ N σ
+                                                                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                                                                    Ncell hNcell)
+                                                                  θ x ν ⋯
+                                                                  (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                                    D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                                  ω)
+                                                                (SquareIce.ComponentBandBridge.CumulativeChangingCellCircuitTransport.cumulativeNativeCoarseResponse
+                                                                  D ⋯ M σ
+                                                                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                                                                    Ncell hNcell)
+                                                                  θ x ν ⋯
+                                                                  (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartDatum
+                                                                    D ⋯ M σ Ncell hNcell ν ⋯ p)
+                                                                  ω))
+                                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                              (@instHAdd.{0} Real Real.instAdd)
+                                                              (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                (@instHMul.{0} Real Real.instMul)
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 4)
+                                                                        Real.instNatCast ⋯))
+                                                                    (@Inv.inv.{0} Real Real.instInv ν))
+                                                                  (@Inv.inv.{0} Real Real.instInv
+                                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                      D ⋯ M σ Ncell hNcell ν ⋯)))
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                      (@instHMul.{0} Real Real.instMul)
+                                                                      (@Nat.cast.{0} Real Real.instNatCast
+                                                                        (SquareIce.ComponentSigns.oddDF
+                                                                          (@OfNat.ofNat.{0} Nat (nat_lit 1)
+                                                                            (instOfNatNat (nat_lit 1)))))
+                                                                      Cs)
+                                                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                                      (@instHAdd.{0} Real Real.instAdd)
+                                                                      (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 3)
+                                                                          Real.instNatCast ⋯))
+                                                                      (@Inv.inv.{0} Real Real.instInv
+                                                                        (Real.log
+                                                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                              Real.instNatCast ⋯))))))
+                                                                  (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                                    (@instHAdd.{0} Real Real.instAdd)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                                      (@One.toOfNat1.{0} Real Real.instOne))
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                      (@instHMul.{0} Real Real.instMul) κ
+                                                                      (Real.log
+                                                                        (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                          D ⋯ M σ Ncell hNcell ν ⋯))))))
+                                                              (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                (@instHMul.{0} Real Real.instMul)
+                                                                (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                  (@instHMul.{0} Real Real.instMul)
+                                                                  (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                    (@instHMul.{0} Real Real.instMul)
+                                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                                        (@instHMul.{0} Real Real.instMul)
+                                                                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4)
+                                                                            Real.instNatCast ⋯))
+                                                                        C).sqrt
+                                                                    (@SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.cumulativeCelstartScale
+                                                                      D ⋯ M σ Ncell hNcell ν ⋯))
+                                                                  (Real.sqrt
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                        Real.instNatCast ⋯))))
+                                                                (@HPow.hPow.{0, 0, 0} Real Real Real
+                                                                  (@instHPow.{0, 0} Real Real Real.instPow)
+                                                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                                    (@instHDiv.{0} Real
+                                                                      (@DivInvMonoid.toDiv.{0} Real
+                                                                        Real.instDivInvMonoid))
+                                                                    r R)
+                                                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                                    (@instHDiv.{0} Real
+                                                                      (@DivInvMonoid.toDiv.{0} Real
+                                                                        Real.instDivInvMonoid))
+                                                                    (@SquareIce.CrossingArmTails.beta.{0, 0, 0}
+                                                                      SquareIce.Environment
+                                                                      SquareIce.InfiniteVolume.Lattice
+                                                                      SquareIce.InfiniteVolume.Lattice
+                                                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                                      D.π E)
+                                                                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
+                                                                        Real.instNatCast ⋯))))))))))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand._proof_1_1 : ∀
+  (M : Nat) {Ncell : Nat} {R r : Real} (n : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    Not (@LT.lt.{0} Nat instLTNat M (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M n)) → False
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand._proof_1_2 : ∀
+  (M : Nat) {Ncell : Nat} {R r : Real} (n : Nat),
+  @LT.lt.{0} Nat instLTNat M (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M n) →
+    Not
+        (@Eq.{1} Nat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M n) M)
+          n) →
+      False
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_celstart_fixedOffset_logarithmicBand._proof_1_2: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_pos_dyadic_rpow_band : ∀
+  {s κ : Real},
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ) →
+    ∃ n,
+      And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n)
+        (And
+          (@LT.lt.{0} Real Real.instLT
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n)
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ))
+          (@LE.le.{0} Real Real.instLE
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) n))))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.exists_pos_dyadic_rpow_band: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow : ∀ (M N : Nat),
+  @Eq.{1} Real
+    (Real.log
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Nat.cast.{0} Real Real.instNatCast N)
+        (@Nat.cast.{0} Real Real.instNatCast M))
+      (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow_le_of_rpow_le : ∀
+  {M N : Nat},
+  @LE.le.{0} Nat instLENat M N →
+    ∀ {s κ : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        @LE.le.{0} Real Real.instLE
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N M))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ) →
+          @LE.le.{0} Real Real.instLE
+            (Real.log
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  M)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) κ (Real.log s))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_two_pow_div_two_pow_le_of_rpow_le: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio : ∀ (M : Nat),
+  @Eq.{1} Real
+    (Real.log
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+    (Real.log (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio_le_log : ∀ {s : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) s →
+    ∀ (M : Nat),
+      @LE.le.{0} Real Real.instLE
+        (Real.log
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) M)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (Real.log s))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.log_unitDyadicRatio_le_log: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.rpow_log_sub_log_two_le_log_two_pow_div : ∀
+  {M N : Nat},
+  @LE.le.{0} Nat instLENat M N →
+    ∀ {s κ : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        @LE.le.{0} Real Real.instLE (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) s κ)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N M))) →
+          @LE.le.{0} Real Real.instLE
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) κ (Real.log s))
+              (Real.log
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+            (Real.log
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  M)))
+PRINT_AXIOMS SquareIce.ComponentBandBridge.O3ActualInitialEnergyCelstart.rpow_log_sub_log_two_le_log_two_pow_div: [propext,
+ Classical.choice,
+ Quot.sound]
+CELSTART_QRATE_SCALE_AUDIT_OK module=SquareIce.Components.O3CelstartQrateScale
+declarations=10 authored=8 publicGenerated=10 private=0 compilerArtifacts=0

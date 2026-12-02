@@ -1,0 +1,537 @@
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.originalBackward_zeroCount_eq_terminal.{u_1} : ∀ {E : Type u_1}
+  [inst : TopologicalSpace.{u_1} E] [@T2Space.{u_1} E inst] (c : SquareIce.FullPlaneWalk.JumpClock) (A : Nat → E)
+  {T : Real},
+  @Eq.{1} Nat (c.count T) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Set.EqOn.{0, u_1} Real E
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.originalLeftLimitReflectedPath.{u_1} E inst c A T)
+      (fun x => A (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        T)
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbBackwardResidual_zeroCount_path : ∀ {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    ∀ {t : NNReal},
+      @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t T →
+        @Eq.{1} Real
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑t) z)
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑t)
+              (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+                (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbOriginalBackwardResidualIntervalMaxSqENN_of_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Eq.{1} ENNReal
+      (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (@MeasureTheory.Measure.restrict.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          SquareIce.FullPlaneWalk.rateTwoGapLaw
+          (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+            @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.univ.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace)))
+SquareIce.Probability.OriginalLeftLimitZeroStratum.measure_rateTwo_realizedCount_zero : ∀ (T : NNReal),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      SquareIce.FullPlaneWalk.rateTwoGapLaw
+      (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+        @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    (ENNReal.ofReal
+      (Real.exp
+        (@Neg.neg.{0} Real Real.instNeg
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero_exp : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (ENNReal.ofReal
+        (Real.exp
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T)))))
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (@MeasureTheory.Measure.restrict.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          SquareIce.FullPlaneWalk.rateTwoGapLaw
+          (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+            @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.univ.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace)))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+        (@MeasureTheory.Measure.restrict.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          SquareIce.FullPlaneWalk.rateTwoGapLaw
+          (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+            @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.univ.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace)))
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero_exp : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (ENNReal.ofReal
+        (Real.exp
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T)))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero_exp : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+  @Eq.{1} ENNReal
+    (@MeasureTheory.lintegral.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (@MeasureTheory.Measure.restrict.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw
+          (@Prod.fst.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a) start)
+        (@Set.ofPred.{0} (Prod.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice)) fun z =>
+          @Eq.{1} Nat
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} (Nat → Real) (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+              ↑T)
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      fun z =>
+      @SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (ENNReal.ofReal
+        (Real.exp
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T)))))
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.lintegral_qfbOriginalBackwardResidualIntervalMaxSqENN_restrict_count_zero_exp: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.measure_rateTwo_realizedCount_zero : ∀ (T : NNReal),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      SquareIce.FullPlaneWalk.rateTwoGapLaw
+      (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+        @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    (ENNReal.ofReal
+      (Real.exp
+        (@Neg.neg.{0} Real Real.instNeg
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T))))
+SquareIce.Probability.OriginalLeftLimitZeroStratum.measure_rateTwo_realizedCount_zero : ∀ (T : NNReal),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      (Set.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace))
+      SquareIce.FullPlaneWalk.rateTwoGapLaw
+      (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+        @Eq.{1} Nat ((SquareIce.FullPlaneWalk.realizedJumpClock g).count ↑T)
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    (ENNReal.ofReal
+      (Real.exp
+        (@Neg.neg.{0} Real Real.instNeg
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑T))))
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.measure_rateTwo_realizedCount_zero: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.originalBackward_zeroCount_eq_terminal : ∀
+  {E : Type u_1} [inst : TopologicalSpace.{u_1} E] [@T2Space.{u_1} E inst] (c : SquareIce.FullPlaneWalk.JumpClock)
+  (A : Nat → E) {T : Real},
+  @Eq.{1} Nat (c.count T) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Set.EqOn.{0, u_1} Real E
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.originalLeftLimitReflectedPath.{u_1} E inst c A T)
+      (fun x => A (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        T)
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.originalBackward_zeroCount_eq_terminal.{u_1} : ∀ {E : Type u_1}
+  [inst : TopologicalSpace.{u_1} E] [@T2Space.{u_1} E inst] (c : SquareIce.FullPlaneWalk.JumpClock) (A : Nat → E)
+  {T : Real},
+  @Eq.{1} Nat (c.count T) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Set.EqOn.{0, u_1} Real E
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.originalLeftLimitReflectedPath.{u_1} E inst c A T)
+      (fun x => A (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        T)
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.originalBackward_zeroCount_eq_terminal: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbBackwardResidual_zeroCount_path : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    ∀ {t : NNReal},
+      @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t T →
+        @Eq.{1} Real
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑t) z)
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑t)
+              (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+                (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbBackwardResidual_zeroCount_path : ∀ {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    ∀ {t : NNReal},
+      @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t T →
+        @Eq.{1} Real
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑t) z)
+          (@Neg.neg.{0} Real Real.instNeg
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑t)
+              (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+                (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a))))
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbBackwardResidual_zeroCount_path: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_SIGNATURE @SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbOriginalBackwardResidualIntervalMaxSqENN_of_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Eq.{1} ENNReal
+      (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+@SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbOriginalBackwardResidualIntervalMaxSqENN_of_count_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+        ↑T)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @Eq.{1} ENNReal
+      (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+      (ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (↑T)
+            (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+              (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U start a)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+COLLECT_AXIOMS SquareIce.Probability.OriginalLeftLimitZeroStratum.qfbOriginalBackwardResidualIntervalMaxSqENN_of_count_zero: [propext,
+ Classical.choice,
+ Quot.sound]
+ZERO_STRATUM_AUDIT_OK module=SquareIce.Probability.OriginalLeftLimitZeroStratum
+declarations=6 publicGenerated=6 private=0 compilerArtifacts=0

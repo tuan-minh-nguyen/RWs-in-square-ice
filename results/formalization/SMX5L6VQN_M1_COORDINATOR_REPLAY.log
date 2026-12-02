@@ -1,0 +1,1346 @@
+OriginalBackwardTerminalIncrement.lean: OK
+OriginalBackwardTerminalIncrementAudit.lean: OK
+reproduce.sh: OK
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (d : Nat → Real) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (age : Real),
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d n
+          age)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d N
+            (d N))
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse U V a
+            start C d N r (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (d n) age)))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    ∀ {T t : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+          @LE.le.{0} Real Real.instLE t T →
+            ∀ {k n : Nat},
+              @Eq.{1} Nat
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    T)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                @Eq.{1} Nat
+                    ((SquareIce.FullPlaneWalk.realizedJumpClock
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                      t)
+                    n →
+                  @Eq.{1} Real
+                    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start t z)
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start T z)
+                      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse
+                        U V a start
+                        (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                          k)
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          n)
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                              (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                            k n)
+                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t
+                            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                    (Nat → SquareIce.FullPlaneWalk.Choice) z)).holdingStart
+                              n)))))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @LE.le.{0} ENNReal ENNReal.instLE
+        (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+        (@HAdd.hAdd.{0, 0, 0} ENNReal ENNReal ENNReal (@instHAdd.{0} ENNReal ENNReal.instAdd)
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@HPow.hPow.{0, 0, 0} ENNReal Nat ENNReal
+              (@instHPow.{0, 0} ENNReal Nat
+                (@NPow.toPow.{0} ENNReal
+                  (@Monoid.toNPow.{0} ENNReal
+                    (@Semiring.toMonoid.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)))))
+              (ENNReal.ofReal
+                (@Norm.norm.{0} Real Real.norm
+                  (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑T)
+                    z)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN U
+              V a start T k z)))
+BACKWARD_CELL_AUDIT_INDEX_ONLY|OriginalBackwardTerminalIncrement|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration._boxed|ConstantInfo unavailable in full environment
+BACKWARD_CELL_AUDIT_INDEX_ONLY|OriginalBackwardTerminalIncrement|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime._boxed|ConstantInfo unavailable in full environment
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    ∀ {T t : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+        @LE.le.{0} Real Real.instLE t T →
+          ∀ {k n : Nat},
+            @Eq.{1} Nat
+                ((SquareIce.FullPlaneWalk.realizedJumpClock
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)).count
+                  T)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+              @Eq.{1} Nat
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    t)
+                  n →
+                @Eq.{1} Real
+                  (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start t z)
+                  (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a
+                    start
+                    (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)
+                    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)
+                      k)
+                    n
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t
+                      ((SquareIce.FullPlaneWalk.realizedJumpClock
+                            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                              (Nat → SquareIce.FullPlaneWalk.Choice) z)).holdingStart
+                        n)))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    ∀ {T t : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+        @LE.le.{0} Real Real.instLE t T →
+          ∀ {k n : Nat},
+            @Eq.{1} Nat
+                ((SquareIce.FullPlaneWalk.realizedJumpClock
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)).count
+                  T)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+              @Eq.{1} Nat
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    t)
+                  n →
+                @Eq.{1} Real
+                  (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start t z)
+                  (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a
+                    start
+                    (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)
+                    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)
+                      k)
+                    n
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t
+                      ((SquareIce.FullPlaneWalk.realizedJumpClock
+                            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                              (Nat → SquareIce.FullPlaneWalk.Choice) z)).holdingStart
+                        n)))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual._proof_1_1|∀
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {T t : Real} {k n : Nat},
+  @LE.le.{0} Nat instLENat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (j : Nat),
+      @LT.lt.{0} Nat instLTNat j n →
+        Not
+            (@LT.lt.{0} Nat instLTNat j
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+          False
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual._proof_1_1 : ∀
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {T t : Real} {k n : Nat},
+  @LE.le.{0} Nat instLENat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    ∀ (j : Nat),
+      @LT.lt.{0} Nat instLTNat j n →
+        Not
+            (@LT.lt.{0} Nat instLTNat j
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+          False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_finiteBackwardCellResidual._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    ∀ {T t : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+          @LE.le.{0} Real Real.instLE t T →
+            ∀ {k n : Nat},
+              @Eq.{1} Nat
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    T)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                @Eq.{1} Nat
+                    ((SquareIce.FullPlaneWalk.realizedJumpClock
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                      t)
+                    n →
+                  @Eq.{1} Real
+                    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start t z)
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start T z)
+                      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse
+                        U V a start
+                        (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                          k)
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          n)
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                              (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                            k n)
+                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t
+                            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                    (Nat → SquareIce.FullPlaneWalk.Choice) z)).holdingStart
+                              n)))))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    ∀ {T t : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t →
+          @LE.le.{0} Real Real.instLE t T →
+            ∀ {k n : Nat},
+              @Eq.{1} Nat
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    T)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                @Eq.{1} Nat
+                    ((SquareIce.FullPlaneWalk.realizedJumpClock
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                      t)
+                    n →
+                  @Eq.{1} Real
+                    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start t z)
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start T z)
+                      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse
+                        U V a start
+                        (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                          (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                            (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                          k)
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          n)
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T
+                            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                              (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                            k n)
+                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t
+                            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                    (Nat → SquareIce.FullPlaneWalk.Choice) z)).holdingStart
+                              n)))))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts._proof_1_1|∀
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {T t : Real} {k n : Nat},
+  @LE.le.{0} Nat instLENat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Nat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              n))) →
+      False
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts._proof_1_1 : ∀
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {T t : Real} {k n : Nat},
+  @LE.le.{0} Nat instLENat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Nat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              n))) →
+      False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual_eq_terminal_sub_adjointCell_of_counts._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse|{U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice → (Nat → SquareIce.FullPlaneWalk.Choice) → (Nat → Real) → Nat → Nat → Real → Real
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse : {U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice → (Nat → SquareIce.FullPlaneWalk.Choice) → (Nat → Real) → Nat → Nat → Real → Real
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual|{U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice → (Nat → SquareIce.FullPlaneWalk.Choice) → (Nat → Real) → Nat → Real → Real
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual : {U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice → (Nat → SquareIce.FullPlaneWalk.Choice) → (Nat → Real) → Nat → Real → Real
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (d : Nat → Real) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (age : Real),
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d n
+          age)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d N
+            (d N))
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse U V a
+            start C d N r (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (d n) age)))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (d : Nat → Real) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (age : Real),
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d n
+          age)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U V a start C d N
+            (d N))
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteAdjointCellResidualOnReverse U V a
+            start C d N r (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (d n) age)))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_1|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not (@LE.le.{0} Nat instLENat r N) → False
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_1 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not (@LE.le.{0} Nat instLENat r N) → False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_2
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_2|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N r) n) → False
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_2 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N r) n) → False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_2|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_3
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_3|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not
+        (@Eq.{1} Nat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            r)) →
+      False
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_3 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    Not
+        (@Eq.{1} Nat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            r)) →
+      False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual_eq_terminal_sub_adjoint._proof_1_3|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN|{U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice →
+        NNReal → Nat → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ENNReal
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN : {U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice →
+        NNReal → Nat → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ENNReal
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual|{U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice →
+        NNReal → Nat → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → Real
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual : {U :
+    SquareIce.CellGrid.Rect} →
+  (SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+      SquareIce.InfiniteVolume.Lattice →
+        NNReal → Nat → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → Real
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_terminal
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_terminal|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual U V a start T
+          k T z)
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_terminal : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual U V a start T
+          k T z)
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_terminal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_terminal|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_zero
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_zero|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual U V a start T
+          k (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) z)
+        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑T) z)
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_zero : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @Eq.{1} Real
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual U V a start T
+          k (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) z)
+        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑T) z)
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellResidual_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @LE.le.{0} ENNReal ENNReal.instLE
+        (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+        (@HAdd.hAdd.{0, 0, 0} ENNReal ENNReal ENNReal (@instHAdd.{0} ENNReal ENNReal.instAdd)
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@HPow.hPow.{0, 0, 0} ENNReal Nat ENNReal
+              (@instHPow.{0, 0} ENNReal Nat
+                (@NPow.toPow.{0} ENNReal
+                  (@Monoid.toNPow.{0} ENNReal
+                    (@Semiring.toMonoid.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)))))
+              (ENNReal.ofReal
+                (@Norm.norm.{0} Real Real.norm
+                  (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑T)
+                    z)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN U
+              V a start T k z)))
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal) (k : Nat)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Nat
+        ((SquareIce.FullPlaneWalk.realizedJumpClock
+              (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                z)).count
+          ↑T)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @LE.le.{0} ENNReal ENNReal.instLE
+        (@SquareIce.Analysis.O2OriginalQcurFixedInterval.qfbOriginalBackwardResidualIntervalMaxSqENN U V a start T z)
+        (@HAdd.hAdd.{0, 0, 0} ENNReal ENNReal ENNReal (@instHAdd.{0} ENNReal ENNReal.instAdd)
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@HPow.hPow.{0, 0, 0} ENNReal Nat ENNReal
+              (@instHPow.{0, 0} ENNReal Nat
+                (@NPow.toPow.{0} ENNReal
+                  (@Monoid.toNPow.{0} ENNReal
+                    (@Semiring.toMonoid.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)))))
+              (ENNReal.ofReal
+                (@Norm.norm.{0} Real Real.norm
+                  (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardResidual U V a start (↑T)
+                    z)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalAdjointClockCellIntervalMaxSqENN U
+              V a start T k z)))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalBackwardResidualIntervalMaxSqENN_le_terminal_add_clockCell|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration|Real →
+  SquareIce.FullPlaneWalk.RateTwoClockSpace → Nat → Nat → Real
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration : Real →
+  SquareIce.FullPlaneWalk.RateTwoClockSpace → Nat → Nat → Real
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last|∀
+  (T : Real) (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) (k : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T g k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) T
+      (∑ i,
+        @Prod.fst.{0, 0}
+          (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+            Real)
+          Real (SquareIce.FullPlaneWalk.rateTwoClockPrefix k g) i))
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last : ∀ (T : Real)
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) (k : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T g k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) T
+      (∑ i,
+        @Prod.fst.{0, 0}
+          (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+            Real)
+          Real (SquareIce.FullPlaneWalk.rateTwoClockPrefix k g) i))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last._proof_1_1|∀
+  (k : Nat),
+  Not
+      (@LT.lt.{0} Nat instLTNat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+    False
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last._proof_1_1 : ∀ (k : Nat),
+  Not
+      (@LT.lt.{0} Nat instLTNat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+    False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_last._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt|∀
+  (T : Real) (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) {k n : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T g k n) (g n)
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt : ∀ (T : Real)
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) {k n : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration T g k n) (g n)
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt._proof_1_1|∀
+  {k n : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not
+        (@LT.lt.{0} Nat instLTNat n
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt._proof_1_1 : ∀
+  {k n : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not
+        (@LT.lt.{0} Nat instLTNat n
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration_of_lt._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime|Nat →
+  (Nat → Real) → Nat → Real
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime : Nat →
+  (Nat → Real) → Nat → Real
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime.eq_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime.eq_1|∀
+  (N : Nat) (d : Nat → Real) (k : Nat),
+  @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime N d k)
+    (@ite.{1} Real (@Eq.{1} Nat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (instDecidableEqNat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) (d N)
+      (d (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)))
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime.eq_1 : ∀ (N : Nat)
+  (d : Nat → Real) (k : Nat),
+  @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime N d k)
+    (@ite.{1} Real (@Eq.{1} Nat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (instDecidableEqNat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) (d N)
+      (d (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (d : Nat → Real) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    @Eq.{1} Real
+      (∑ k ∈ Finset.range r,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime N d k)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C) k)))
+      (∑ k ∈ Finset.range r,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (d
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k))))
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (d : Nat → Real) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    @Eq.{1} Real
+      (∑ k ∈ Finset.range r,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteHoldingTime N d k)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+              (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C) k)))
+      (∑ k ∈ Finset.range r,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (d
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k))))
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_1|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat), @LT.lt.{0} Nat instLTNat k r → Not (@LE.le.{0} Nat instLENat k N) → False
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_1 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat), @LT.lt.{0} Nat instLTNat k r → Not (@LE.le.{0} Nat instLENat k N) → False
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_3
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_3|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat),
+      @LT.lt.{0} Nat instLTNat k r →
+        Not
+            (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) r
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k))) →
+          False
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_3 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat),
+      @LT.lt.{0} Nat instLTNat k r →
+        Not
+            (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) r
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k))) →
+          False
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReversedFiniteOccupation_prefix._proof_1_3|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    @Eq.{1} Real
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum U V
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C))
+      (@Neg.neg.{0} Real Real.instNeg
+        (∑ k ∈ Finset.range r,
+          @SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n k))
+            (C (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n k))))
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    @Eq.{1} Real
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum U V
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C))
+      (@Neg.neg.{0} Real Real.instNeg
+        (∑ k ∈ Finset.range r,
+          @SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n k))
+            (C (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n k))))
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_1|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat), @LT.lt.{0} Nat instLTNat k r → Not (@LT.lt.{0} Nat instLTNat k N) → False
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_1 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat), @LT.lt.{0} Nat instLTNat k r → Not (@LT.lt.{0} Nat instLTNat k N) → False
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_2
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_2|∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat),
+      @LT.lt.{0} Nat instLTNat k r →
+        Not
+            (@Eq.{1} Nat
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) r
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k))) →
+          False
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_2 : ∀
+  {N n r : Nat},
+  @Eq.{1} Nat N (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n r) →
+    ∀ (k : Nat),
+      @LT.lt.{0} Nat instLTNat k r →
+        Not
+            (@Eq.{1} Nat
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                k)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) r
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  k))) →
+          False
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum_reverseChoices_prefix._proof_1_2|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at|∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N k : Nat},
+  @LT.lt.{0} Nat instLTNat k N →
+    @Eq.{1} Real
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C) k)
+        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C k))
+      (@Neg.neg.{0} Real Real.instNeg
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))
+          (C
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))))
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at : ∀
+  {U : SquareIce.CellGrid.Rect}
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N k : Nat},
+  @LT.lt.{0} Nat instLTNat k N →
+    @Eq.{1} Real
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C N)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C) k)
+        (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbReverseChoices N C k))
+      (@Neg.neg.{0} Real Real.instNeg
+        (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U V
+          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U a start C
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))
+          (C
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k))))
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at|[propext,
+ Classical.choice,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._abel_1_2
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._abel_1_2|∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N k : Nat},
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice
+    (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice
+      (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+      (SquareIce.FullPlaneWalk.walkState start C
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+      (SquareIce.FullPlaneWalk.spatialJump
+        (C
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            k))))
+    (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice
+      (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+      (SquareIce.FullPlaneWalk.spatialJump
+        (C
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            k)))
+      (SquareIce.FullPlaneWalk.walkState start C
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k)))
+_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._abel_1_2 : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) {N k : Nat},
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice
+    (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice
+      (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+      (SquareIce.FullPlaneWalk.walkState start C
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k))
+      (SquareIce.FullPlaneWalk.spatialJump
+        (C
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            k))))
+    (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice
+      (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+      (SquareIce.FullPlaneWalk.spatialJump
+        (C
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            k)))
+      (SquareIce.FullPlaneWalk.walkState start C
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          k)))
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._abel_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._abel_1_2|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_BEGIN|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._proof_1_1
+BACKWARD_CELL_AUDIT_SIGNATURE|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._proof_1_1|∀
+  {N k : Nat},
+  @LT.lt.{0} Nat instLTNat k N →
+    Not
+        (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+@_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._proof_1_1 : ∀
+  {N k : Nat},
+  @LT.lt.{0} Nat instLTNat k N →
+    Not
+        (@Eq.{1} Nat (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N k)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+'_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+BACKWARD_CELL_AUDIT_AXIOMS|OriginalBackwardTerminalIncrement|private|_private.OriginalBackwardTerminalIncrement.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump_reverseChoices_at._proof_1_1|[propext,
+ Quot.sound]
+BACKWARD_CELL_AUDIT_DONE|OriginalBackwardTerminalIncrement|total=31|publicGenerated=22|private=9|indexOnly=2
+OriginalBackwardTerminalIncrement.lean: OK
+OriginalBackwardTerminalIncrementAudit.lean: OK
+reproduce.sh: OK
+	Command being timed: "bash /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx5l6vqn/m1/reproduce.sh"
+	User time (seconds): 5.19
+	System time (seconds): 2.23
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6903640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 534939
+	Voluntary context switches: 3440
+	Involuntary context switches: 749
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 1440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
