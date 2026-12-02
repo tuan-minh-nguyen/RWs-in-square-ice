@@ -1399,6 +1399,10 @@ AUDITS = [
     "DKKLMSquareLowCircuitAudit.lean",
     "O2SecondScalarMassMatchedSaturationAudit.lean",
     "PlanarExternalNoncrossingAudit.lean",
+    "PlanarRegionDetourStabilityAudit.lean",
+    "RaySpinkaNativeColoringCouplingAudit.lean",
+    "MeasurableFiniteCircuitParentAudit.lean",
+    "OriginalBackwardRightChannelObstructionAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

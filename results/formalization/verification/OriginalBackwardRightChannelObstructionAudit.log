@@ -1,0 +1,1402 @@
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator.eq_1|∀
+  (U : SquareIce.CellGrid.Rect)
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V a)
+    (∑ i,
+      @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbAdjointForwardRate U i a) (V i a))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbAdjointBackwardRate U i a)
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbCurrentTranslate U V
+            (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+              (SquareIce.InfiniteVolume.step i))
+            i a)))
+SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator.eq_1 : ∀
+  (U : SquareIce.CellGrid.Rect)
+  (V :
+    SquareIce.InfiniteVolume.Axis →
+      Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @Eq.{1} Real (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U V a)
+    (∑ i,
+      @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbAdjointForwardRate U i a) (V i a))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbAdjointBackwardRate U i a)
+          (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbCurrentTranslate U V
+            (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+              (SquareIce.InfiniteVolume.step i))
+            i a)))
+'SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.InfiniteVolume.arrow.eq_1|∀
+  (x : SquareIce.Environment) (x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      x x_1)
+    (x.omega1 x_1)
+SquareIce.InfiniteVolume.arrow.eq_1 : ∀ (x : SquareIce.Environment) (x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      x x_1)
+    (x.omega1 x_1)
+'SquareIce.InfiniteVolume.arrow.eq_1' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.InfiniteVolume.arrow.eq_1|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.InfiniteVolume.arrow.eq_2|∀
+  (x : SquareIce.Environment) (x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      x x_1)
+    (x.omega2 x_1)
+SquareIce.InfiniteVolume.arrow.eq_2 : ∀ (x : SquareIce.Environment) (x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      x x_1)
+    (x.omega2 x_1)
+'SquareIce.InfiniteVolume.arrow.eq_2' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.InfiniteVolume.arrow.eq_2|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment|SquareIce.Environment
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment : SquareIce.Environment
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment|[propext]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._closed_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._closed_0|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._closed_1|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._closed_1|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0._boxed|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0._closed_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._lam_0._closed_0|[]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1|∀
+  (x : Prod.{0, 0} Int Int),
+  Or
+    (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1 : ∀ (x : Prod.{0, 0} Int Int),
+  Or
+    (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1' does not depend on any axioms
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1|[]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2|∀
+  (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2 : ∀ (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment.eq_1|@Eq.{1}
+  SquareIce.Environment SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+  { omega1 := fun x => @OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)),
+    omega2 := fun x => @OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)),
+    omega1_pm := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1,
+    omega2_pm := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1,
+    ice := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2 }
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment.eq_1 : @Eq.{1} SquareIce.Environment
+  SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+  { omega1 := fun x => @OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)),
+    omega2 := fun x => @OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)),
+    omega1_pm := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1,
+    omega2_pm := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_1,
+    ice := SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment._proof_2 }
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment.eq_1' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment.eq_1|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalLeftOscillation_forwardPath|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : NNReal),
+  @Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+        (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+        (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalLeftOscillation_forwardPath : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : NNReal),
+  @Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+        (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+        (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalLeftOscillation_forwardPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalLeftOscillation_forwardPath|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : NNReal),
+  @Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+        (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+        (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+    (@HPow.hPow.{0, 0, 0} ENNReal Nat ENNReal
+      (@instHPow.{0, 0} ENNReal Nat
+        (@NPow.toPow.{0} ENNReal
+          (@Monoid.toNPow.{0} ENNReal
+            (@Semiring.toMonoid.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)))))
+      (ENNReal.ofReal
+        (@Norm.norm.{0} Real Real.norm
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑r)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : NNReal),
+  @Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+        (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+        (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+    (@HPow.hPow.{0, 0, 0} ENNReal Nat ENNReal
+      (@instHPow.{0, 0} ENNReal Nat
+        (@NPow.toPow.{0} ENNReal
+          (@Monoid.toNPow.{0} ENNReal
+            (@Semiring.toMonoid.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)))))
+      (ENNReal.ofReal
+        (@Norm.norm.{0} Real Real.norm
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ↑r)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath._proof_1_1|Not
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+  False
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath._proof_1_1 : Not
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+  False
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.arrivalRightMax_forwardPath._proof_1_1|[propext,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_one|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_one : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_zero|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_zero : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_left_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_one|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_one : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_zero|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_zero : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbFiniteBackwardCellResidual U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+          (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.cellResidual_forwardPath_right_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath|Real →
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath : Real →
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._closed_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._closed_0|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_0|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_0._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_0._boxed|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._boxed|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._closed_0|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._closed_0|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._closed_1|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._lam_1._closed_1|[]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1|@NeZero.{0}
+  Nat (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath.eq_1|∀
+  (r : Real),
+  @Eq.{1} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+    (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r)
+    (@Prod.mk.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) (fun x => r)
+      fun x =>
+      @Prod.mk.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1 (nat_lit 0)))
+        Bool.true)
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath.eq_1 : ∀ (r : Real),
+  @Eq.{1} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+    (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r)
+    (@Prod.mk.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) (fun x => r)
+      fun x =>
+      @Prod.mk.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath._proof_1 (nat_lit 0)))
+        Bool.true)
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath_mem_quenchedStraddle_one|∀
+  (r : NNReal),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ↑r →
+    @Membership.mem.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+      (Set.{0} (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)))
+      (@Set.instMembership.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)))
+      (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle
+        (↑(@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+            (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r)
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath_mem_quenchedStraddle_one : ∀ (r : NNReal),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ↑r →
+    @Membership.mem.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+      (Set.{0} (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)))
+      (@Set.instMembership.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)))
+      (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle
+        (↑(@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+            (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r)
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath_mem_quenchedStraddle_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath_mem_quenchedStraddle_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.goodRateTwoGaps_forwardPath|∀
+  {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.goodRateTwoGaps_forwardPath : ∀ {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.goodRateTwoGaps_forwardPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.goodRateTwoGaps_forwardPath|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_one|∀
+  (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_one : ∀ (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero|∀
+  (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    r
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero : ∀ (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbOriginalHorizonDuration
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    r
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero._proof_1_1|Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+  False
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero._proof_1_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+  False
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.horizonDuration_forwardPath_zero._proof_1_1|[propext,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.no_finite_rightMax_multiplier_of_arrivalLeftOscillation|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Not
+    (∃ C,
+      ∀ (r : NNReal),
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN U
+            (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+            (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+              SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+            start
+            (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+              (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+              r (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (↑C)
+            (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN U
+              (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+              start
+              (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+                (@instHAdd.{0} NNReal
+                  (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+                r (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.no_finite_rightMax_multiplier_of_arrivalLeftOscillation : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Not
+    (∃ C,
+      ∀ (r : NNReal),
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN U
+            (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+            (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+              SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+            start
+            (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+              (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+              r (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))
+          (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+            (@instHMul.{0} ENNReal
+              (@Distrib.toMul.{0} ENNReal
+                (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+            (↑C)
+            (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN U
+              (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+              start
+              (@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+                (@instHAdd.{0} NNReal
+                  (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring)))
+                r (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.no_finite_rightMax_multiplier_of_arrivalLeftOscillation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.no_finite_rightMax_multiplier_of_arrivalLeftOscillation|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbBackwardCompensator_allPlus_unitCurrent|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (n : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+        (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+        start C n))
+    (@Neg.neg.{0} Real Real.instNeg
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbBackwardCompensator_allPlus_unitCurrent : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice) (n : Nat),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbBackwardCompensator U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+        (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+          SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+        start C n))
+    (@Neg.neg.{0} Real Real.instNeg
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbBackwardCompensator_allPlus_unitCurrent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbBackwardCompensator_allPlus_unitCurrent|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJumpSum_forwardPath_allPlus_unitCurrent|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r)))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJumpSum_forwardPath_allPlus_unitCurrent : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (r : Real),
+  @Eq.{1} Real
+    (SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJumpSum U
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+      (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+      start (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath r)))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJumpSum_forwardPath_allPlus_unitCurrent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJumpSum_forwardPath_allPlus_unitCurrent|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJump_allPlus_unitCurrent|∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice)
+  {i : SquareIce.InfiniteVolume.Axis},
+  @Eq.{1} SquareIce.FullPlaneWalk.Choice (C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Prod.mk.{0, 0} SquareIce.InfiniteVolume.Axis Bool i Bool.true) →
+    @Eq.{1} Real
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U
+        (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+          (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+          start C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJump_allPlus_unitCurrent : ∀
+  {U : SquareIce.CellGrid.Rect} (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : Nat → SquareIce.FullPlaneWalk.Choice)
+  {i : SquareIce.InfiniteVolume.Axis},
+  @Eq.{1} SquareIce.FullPlaneWalk.Choice (C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Prod.mk.{0, 0} SquareIce.InfiniteVolume.Axis Bool i Bool.true) →
+    @Eq.{1} Real
+      (@SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbSignedJump U
+        (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+          (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+            SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment θ)
+          start C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (C (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJump_allPlus_unitCurrent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.qfbSignedJump_allPlus_unitCurrent|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.realizedCount_forwardPath_one|∀
+  (r : NNReal),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ↑r →
+    @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))).count
+        ↑(@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+            (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+SquareIce.Probability.OriginalBackwardRightChannelObstruction.realizedCount_forwardPath_one : ∀ (r : NNReal),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ↑r →
+    @Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath ↑r))).count
+        ↑(@HAdd.hAdd.{0, 0, 0} NNReal NNReal NNReal
+            (@instHAdd.{0} NNReal (@Distrib.toAdd.{0} NNReal (@instDistribOfSemiring.{0} NNReal NNReal.instSemiring))) r
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.realizedCount_forwardPath_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.realizedCount_forwardPath_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent|{U :
+    SquareIce.CellGrid.Rect} →
+  SquareIce.InfiniteVolume.Axis →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent : {U : SquareIce.CellGrid.Rect} →
+  SquareIce.InfiniteVolume.Axis →
+    Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent._boxed|[]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent.eq_1|∀
+  {U : SquareIce.CellGrid.Rect} (x : SquareIce.InfiniteVolume.Axis)
+  (x_1 : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @Eq.{1} Real (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U x x_1)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent.eq_1 : ∀ {U : SquareIce.CellGrid.Rect}
+  (x : SquareIce.InfiniteVolume.Axis)
+  (x_1 : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+  @Eq.{1} Real (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent U x x_1)
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_1|∀
+  (motive : SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1)
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice)
+  (h_1 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          ω x)
+  (h_2 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          ω x),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      ω x)
+    (SquareIce.InfiniteVolume.arrow.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      ω x h_1 h_2)
+    (h_1 ω x)
+_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_1.{u_1} : ∀
+  (motive : SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1)
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice)
+  (h_1 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          ω x)
+  (h_2 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          ω x),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      ω x)
+    (SquareIce.InfiniteVolume.arrow.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      ω x h_1 h_2)
+    (h_1 ω x)
+'_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_1' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_1|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_2|∀
+  (motive : SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1)
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice)
+  (h_1 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          ω x)
+  (h_2 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          ω x),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      ω x)
+    (SquareIce.InfiniteVolume.arrow.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      ω x h_1 h_2)
+    (h_2 ω x)
+_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_2.{u_1} : ∀
+  (motive : SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1)
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice)
+  (h_1 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          ω x)
+  (h_2 :
+    (ω : SquareIce.Environment) →
+      (x : SquareIce.InfiniteVolume.Lattice) →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          ω x),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      ω x)
+    (SquareIce.InfiniteVolume.arrow.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      ω x h_1 h_2)
+    (h_2 ω x)
+'_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_2' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.eq_2|[propext]
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter|(motive :
+    SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1) →
+  (x : SquareIce.InfiniteVolume.Axis) →
+    (x_1 : SquareIce.Environment) →
+      (x_2 : SquareIce.InfiniteVolume.Lattice) →
+        ((ω : SquareIce.Environment) →
+            (x : SquareIce.InfiniteVolume.Lattice) →
+              motive
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                ω x) →
+          ((ω : SquareIce.Environment) →
+              (x : SquareIce.InfiniteVolume.Lattice) →
+                motive
+                  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                  ω x) →
+            motive x x_1 x_2
+_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter.{u_1} : (motive :
+    SquareIce.InfiniteVolume.Axis → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Sort u_1) →
+  (x : SquareIce.InfiniteVolume.Axis) →
+    (x_1 : SquareIce.Environment) →
+      (x_2 : SquareIce.InfiniteVolume.Lattice) →
+        ((ω : SquareIce.Environment) →
+            (x : SquareIce.InfiniteVolume.Lattice) →
+              motive
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                ω x) →
+          ((ω : SquareIce.Environment) →
+              (x : SquareIce.InfiniteVolume.Lattice) →
+                motive
+                  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                  ω x) →
+            motive x x_1 x_2
+'_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter' depends on axioms: [propext]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter|[propext]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._boxed|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._redArg|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._redArg|[]
+RIGHT-CHANNEL-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._redArg._boxed|signatureUnavailable=true
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|private|_private.SquareIce.Probability.OriginalBackwardRightChannelObstruction.0.SquareIce.InfiniteVolume.arrow.match_1.splitter._redArg._boxed|[]
+RIGHT-CHANNEL-MODULE-AUDIT-OK|module=SquareIce.Probability.OriginalBackwardRightChannelObstruction|total=48|publicGenerated=42|private=6|compilerMetadata=16|compilerMetadataAxiomInfoUnavailable=0
+RIGHT-CHANNEL-FULL-SIGNATURE|module=SquareIce.Probability.OriginalBackwardRightChannelObstructionClient|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstructionClient.native_one_jump_right_nine_left_one_count_one|And
+  (@Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN
+      (SquareIce.CelisoReflection.GridTranspose.squareRect (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        ⋯)
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent
+        (SquareIce.CelisoReflection.GridTranspose.squareRect
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      (@Prod.mk.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+          (SquareIce.CelisoReflection.GridTranspose.squareRect
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+        (@OfNat.ofNat.{0}
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+              (SquareIce.CelisoReflection.GridTranspose.squareRect
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+            (@Prod.instZero.{0, 0}
+              (ZMod
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+              (ZMod
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+              (@MulZeroClass.toZero.{0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                (@instMulZeroClassOfSemiring.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                  (@CommSemiring.toSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                    (@CommRing.toCommSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                      (ZMod.commRing
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)))))
+              (@MulZeroClass.toZero.{0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                (@instMulZeroClassOfSemiring.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                  (@CommSemiring.toSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                    (@CommRing.toCommSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                      (ZMod.commRing
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)))))))))
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+        (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+          (@AddMonoidWithOne.toNatCast.{0} NNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+              (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+          ⋯))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 9)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 9)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯)))
+  (And
+    (@Eq.{1} ENNReal
+      (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN
+        (SquareIce.CelisoReflection.GridTranspose.squareRect
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯)
+        (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent
+          (SquareIce.CelisoReflection.GridTranspose.squareRect
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+        (@Prod.mk.{0, 0} SquareIce.Environment
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+          SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+          (@OfNat.ofNat.{0}
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+              (SquareIce.CelisoReflection.GridTranspose.squareRect
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+            (nat_lit 0)
+            (@Zero.toOfNat0.{0}
+              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+              (@Prod.instZero.{0, 0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                (@MulZeroClass.toZero.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                  (@instMulZeroClassOfSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                    (@CommSemiring.toSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                      (@CommRing.toCommSemiring.{0}
+                        (ZMod
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                        (ZMod.commRing
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)))))
+                (@MulZeroClass.toZero.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                  (@instMulZeroClassOfSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                    (@CommSemiring.toSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                      (@CommRing.toCommSemiring.{0}
+                        (ZMod
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                        (ZMod.commRing
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)))))))))
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+          (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+            (@AddMonoidWithOne.toNatCast.{0} NNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                  (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+            ⋯))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne)))
+    (@Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))).count
+        (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+SquareIce.Probability.OriginalBackwardRightChannelObstructionClient.native_one_jump_right_nine_left_one_count_one : And
+  (@Eq.{1} ENNReal
+    (@SquareIce.Probability.OriginalBackwardEndpointChannel.qfbOriginalArrivalRightMaxSqENN
+      (SquareIce.CelisoReflection.GridTranspose.squareRect (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        ⋯)
+      (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent
+        (SquareIce.CelisoReflection.GridTranspose.squareRect
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      (@Prod.mk.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+          (SquareIce.CelisoReflection.GridTranspose.squareRect
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+        SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+        (@OfNat.ofNat.{0}
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+              (SquareIce.CelisoReflection.GridTranspose.squareRect
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+            (@Prod.instZero.{0, 0}
+              (ZMod
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+              (ZMod
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+              (@MulZeroClass.toZero.{0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                (@instMulZeroClassOfSemiring.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                  (@CommSemiring.toSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                    (@CommRing.toCommSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                      (ZMod.commRing
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)))))
+              (@MulZeroClass.toZero.{0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                (@instMulZeroClassOfSemiring.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                  (@CommSemiring.toSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                    (@CommRing.toCommSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                      (ZMod.commRing
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)))))))))
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+        (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+          (@AddMonoidWithOne.toNatCast.{0} NNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+              (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+          ⋯))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 9)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 9)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯)))
+  (And
+    (@Eq.{1} ENNReal
+      (@SquareIce.Probability.OriginalBackwardStoppedRange.qfbOriginalArrivalLeftOscillationSqENN
+        (SquareIce.CelisoReflection.GridTranspose.squareRect
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯)
+        (@SquareIce.Probability.OriginalBackwardRightChannelObstruction.unitCurrent
+          (SquareIce.CelisoReflection.GridTranspose.squareRect
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+        (@Prod.mk.{0, 0} SquareIce.Environment
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+            (SquareIce.CelisoReflection.GridTranspose.squareRect
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+          SquareIce.Probability.OriginalBackwardRightChannelObstruction.allPlusEnvironment
+          (@OfNat.ofNat.{0}
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+              (SquareIce.CelisoReflection.GridTranspose.squareRect
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+            (nat_lit 0)
+            (@Zero.toOfNat0.{0}
+              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+                (SquareIce.CelisoReflection.GridTranspose.squareRect
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+              (@Prod.instZero.{0, 0}
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                (ZMod
+                  (SquareIce.CelisoReflection.GridTranspose.squareRect
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                (@MulZeroClass.toZero.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                  (@instMulZeroClassOfSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                    (@CommSemiring.toSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                      (@CommRing.toCommSemiring.{0}
+                        (ZMod
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)
+                        (ZMod.commRing
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).m)))))
+                (@MulZeroClass.toZero.{0}
+                  (ZMod
+                    (SquareIce.CelisoReflection.GridTranspose.squareRect
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                  (@instMulZeroClassOfSemiring.{0}
+                    (ZMod
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect
+                          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                    (@CommSemiring.toSemiring.{0}
+                      (ZMod
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                      (@CommRing.toCommSemiring.{0}
+                        (ZMod
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)
+                        (ZMod.commRing
+                          (SquareIce.CelisoReflection.GridTranspose.squareRect
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯).n)))))))))
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+          (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+            (@AddMonoidWithOne.toNatCast.{0} NNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                  (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+            ⋯))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne)))
+    (@Eq.{1} Nat
+      ((SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+              (SquareIce.Probability.OriginalBackwardRightChannelObstruction.forwardPath
+                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))).count
+        (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.Probability.OriginalBackwardRightChannelObstructionClient.native_one_jump_right_nine_left_one_count_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RIGHT-CHANNEL-COLLECT-AXIOMS|module=SquareIce.Probability.OriginalBackwardRightChannelObstructionClient|publicGenerated|SquareIce.Probability.OriginalBackwardRightChannelObstructionClient.native_one_jump_right_nine_left_one_count_one|[propext,
+ Classical.choice,
+ Quot.sound]
+RIGHT-CHANNEL-MODULE-AUDIT-OK|module=SquareIce.Probability.OriginalBackwardRightChannelObstructionClient|total=1|publicGenerated=1|private=0|compilerMetadata=0|compilerMetadataAxiomInfoUnavailable=0
+RIGHT-CHANNEL-DYNAMIC-AUDIT-OK modules=2
