@@ -1235,6 +1235,8 @@ AUDITS = [
     "BacktrackingVerticalHighestAudit.lean",
     "O2MassZeroFaceEqMul3Audit.lean",
     "OriginalBackwardReverseFiltrationMaximalAudit.lean",
+    "O3ChangingCellRecursionAudit.lean",
+    "O3ChangingCellRecursionClientAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
