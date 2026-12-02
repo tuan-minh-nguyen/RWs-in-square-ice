@@ -1240,6 +1240,7 @@ AUDITS = [
     "CommonLawWindowChangingBandAudit.lean",
     "DKKLMSpinLowerFiniteEnergyAudit.lean",
     "ExteriorParentsAudit.lean",
+    "CommonLawDyadicExteriorAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",

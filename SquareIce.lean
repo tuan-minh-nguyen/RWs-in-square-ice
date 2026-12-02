@@ -2153,3 +2153,5 @@ import SquareIce.TorusLimit.ExteriorBoundarySeed
 import SquareIce.TorusLimit.ExteriorBoundarySeedMeasurability
 import SquareIce.TorusLimit.PlanarOddComponent
 import SquareIce.TorusLimit.PlanarExternalSideCells
+import SquareIce.TorusLimit.CommonLawDyadicExterior
+import SquareIce.TorusLimit.CommonLawDyadicExteriorClient
