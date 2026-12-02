@@ -2191,3 +2191,5 @@ import SquareIce.Analysis.O2MassZeroFirstRawMatrix
 import SquareIce.Analysis.O2MassZeroFirstRawMatrixClient
 import SquareIce.Probability.QuenchedJ1ChangingTerminalL2Covariance
 import SquareIce.Probability.QuenchedJ1ChangingTiledTerminalClient
+import SquareIce.TorusLimit.DKKLMNormalizedCircuitLaw
+import SquareIce.TorusLimit.DKKLMNormalizedCircuitLawClient
