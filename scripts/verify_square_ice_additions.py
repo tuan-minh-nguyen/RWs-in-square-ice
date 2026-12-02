@@ -1387,6 +1387,7 @@ AUDITS = [
     "DCKMOGeneratedDomainApplicationAudit.lean",
     "BacktrackingDetourExteriorStabilityAudit.lean",
     "O3ChangingCellSmallMixingAudit.lean",
+    "O2MassZeroVectorLpAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
