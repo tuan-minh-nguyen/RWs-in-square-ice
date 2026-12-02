@@ -2155,3 +2155,8 @@ import SquareIce.TorusLimit.PlanarOddComponent
 import SquareIce.TorusLimit.PlanarExternalSideCells
 import SquareIce.TorusLimit.CommonLawDyadicExterior
 import SquareIce.TorusLimit.CommonLawDyadicExteriorClient
+import SquareIce.TorusLimit.PlanarExternalBoundaryAllOrientations
+import SquareIce.TorusLimit.PlanarExternalBoundaryAllOrientationsClient
+import SquareIce.Analysis.B1A2MassZeroSpectralStrong
+import SquareIce.Analysis.B1A2MassZeroCanonical
+import SquareIce.Analysis.B1A2MassZeroRawMatrixClient

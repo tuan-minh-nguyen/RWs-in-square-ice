@@ -1241,6 +1241,8 @@ AUDITS = [
     "DKKLMSpinLowerFiniteEnergyAudit.lean",
     "ExteriorParentsAudit.lean",
     "CommonLawDyadicExteriorAudit.lean",
+    "PlanarExternalAllOrientationsAudit.lean",
+    "B1A2MassZeroRawMatrixAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
