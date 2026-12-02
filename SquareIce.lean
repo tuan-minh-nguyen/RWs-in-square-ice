@@ -457,6 +457,7 @@ import SquareIce.Probability.RaySpinkaSecondChildScale
 import SquareIce.TorusLimit.ZeroWindingNestedDLR
 import SquareIce.Probability.TiledCorrectorQbrackResidual
 import SquareIce.Probability.ActualOmittedResidualCurrent
+import SquareIce.Probability.ActualBandResidualCurrent
 import SquareIce.Probability.ActualTiledCorrectorQjump
 import SquareIce.Probability.RaySpinkaPositiveSecondChild
 import SquareIce.Probability.RaySpinkaPositiveSecondChildTrace
@@ -2011,6 +2012,8 @@ import SquareIce.Components.ActualStrictAnnulusInterfaceClient
 import SquareIce.Components.ActualStrictAnnulusProtectiveMoment
 import SquareIce.Components.ActualStrictAnnulusProtectiveMomentClient
 import SquareIce.Components.CumulativeChangingCellCircuitTransport
+import SquareIce.Components.O3ActualInitialEnergy
+import SquareIce.Components.O3ActualInitialEnergyClient
 import SquareIce.Components.ActualSameScaleCrossingBridge
 import SquareIce.Components.ActualSameScaleCrossingBridgeClient
 import SquareIce.Components.ActualCircuitRectangleArcs
