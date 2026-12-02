@@ -1,0 +1,1297 @@
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u z : SquareIce.InfiniteVolume.Lattice},
+  @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u z →
+    SquareIce.AgreementDiagonal h u z
+@SquareIce.TorusLimit.agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u z : SquareIce.InfiniteVolume.Lattice},
+  @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u z →
+    SquareIce.AgreementDiagonal h u z
+'SquareIce.TorusLimit.agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.exists_signedAgreementCircuit_boundedOddComponent|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h),
+  ∃ u p,
+    And
+      (@SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u p)
+      (SquareIce.SignedAgreementCircuit h (SquareIce.evenSpin h u)
+        (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.TorusLimit.dualBoundaryGraph
+            (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+              (fun C =>
+                And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                  (∃ v,
+                    And (SquareIce.OddFace v)
+                      (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+              C))
+          u u p))
+@SquareIce.TorusLimit.exists_signedAgreementCircuit_boundedOddComponent : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int}
+  (C : SquareIce.BoundedOddComponent h),
+  ∃ u p,
+    And
+      (@SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u p)
+      (SquareIce.SignedAgreementCircuit h (SquareIce.evenSpin h u)
+        (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.TorusLimit.dualBoundaryGraph
+            (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+              (fun C =>
+                And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                  (∃ v,
+                    And (SquareIce.OddFace v)
+                      (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+              C))
+          u u p))
+'SquareIce.TorusLimit.exists_signedAgreementCircuit_boundedOddComponent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.exists_signedAgreementCircuit_boundedOddComponent|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph|∀
+  {F : Set.{0} SquareIce.InfiniteVolume.Lattice} {u : SquareIce.InfiniteVolume.Lattice}
+  {p : @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u},
+  @SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u p →
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u p)
+@SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph : ∀ {F : Set.{0} SquareIce.InfiniteVolume.Lattice}
+  {u : SquareIce.InfiniteVolume.Lattice}
+  {p : @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u},
+  @SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u p →
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u p)
+'SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph._proof_1_1|∀
+  {F : Set.{0} SquareIce.InfiniteVolume.Lattice} {u : SquareIce.InfiniteVolume.Lattice}
+  {p : @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u p) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u
+            p)) →
+      Not
+          (@Eq.{1} Nat
+            (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u
+              u p)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) →
+        False
+@SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph._proof_1_1 : ∀
+  {F : Set.{0} SquareIce.InfiniteVolume.Lattice} {u : SquareIce.InfiniteVolume.Lattice}
+  {p : @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u p) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u u
+            p)) →
+      Not
+          (@Eq.{1} Nat
+            (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u
+              u p)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) →
+        False
+'SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.four_le_length_of_isCycle_dualBoundaryGraph._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph|∀
+  {F : Set.{0} SquareIce.InfiniteVolume.Lattice} {u v w : SquareIce.InfiniteVolume.Lattice},
+  @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u v →
+    @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) v w →
+      @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) w u → False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph : ∀ {F : Set.{0} SquareIce.InfiniteVolume.Lattice}
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) u v →
+    @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) v w →
+      @SimpleGraph.Adj.{0} SquareIce.InfiniteVolume.Lattice (SquareIce.TorusLimit.dualBoundaryGraph F) w u → False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_1|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_1 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_1' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_1|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_2|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_2 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_2' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_2|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_3|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_3 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_3' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_3|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_4|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_4 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_4' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_4|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_5|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_5 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_5' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_5|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_6|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_6 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_6' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_6|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_7|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_7 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_7' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_7|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_8|∀
+  {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+@SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_8 : ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int (@Prod.fst.{0, 0} Int Int w)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      @Eq.{1} Int (@Prod.fst.{0, 0} Int Int u)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+        False
+'SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_8' depends on axioms: [propext, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.not_triangle_dualBoundaryGraph._proof_1_8|[propext,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.rootSign_values_of_dualBoundaryCycle|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {u : SquareIce.InfiniteVolume.Lattice},
+  Or (@Eq.{1} Int (SquareIce.evenSpin h u) (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (SquareIce.evenSpin h u)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+@SquareIce.TorusLimit.rootSign_values_of_dualBoundaryCycle : ∀ {h : SquareIce.InfiniteVolume.Lattice → Int}
+  {u : SquareIce.InfiniteVolume.Lattice},
+  Or (@Eq.{1} Int (SquareIce.evenSpin h u) (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@Eq.{1} Int (SquareIce.evenSpin h u)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.TorusLimit.rootSign_values_of_dualBoundaryCycle' depends on axioms: [propext]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.rootSign_values_of_dualBoundaryCycle|[propext]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u : SquareIce.InfiniteVolume.Lattice}
+  {p :
+    @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u u},
+  @SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u p →
+    SquareIce.SignedAgreementCircuit h (SquareIce.evenSpin h u)
+      (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u u p)
+@SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u : SquareIce.InfiniteVolume.Lattice}
+  {p :
+    @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u u},
+  @SimpleGraph.Walk.IsCycle.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u p →
+    SquareIce.SignedAgreementCircuit h (SquareIce.evenSpin h u)
+      (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u u p)
+'SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle._proof_1_1|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u : SquareIce.InfiniteVolume.Lattice}
+  {p :
+    @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u u},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u u p) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@SimpleGraph.Walk.length.{0} (Prod.{0, 0} Int Int)
+              (SquareIce.TorusLimit.dualBoundaryGraph
+                (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+                  (fun C =>
+                    And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                      (∃ v,
+                        And (SquareIce.OddFace v)
+                          (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+                  C))
+              u u p)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+@SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle._proof_1_1 : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (C : SquareIce.BoundedOddComponent h)
+  {u : SquareIce.InfiniteVolume.Lattice}
+  {p :
+    @SimpleGraph.Walk.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+          (fun C =>
+            And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+              (∃ v,
+                And (SquareIce.OddFace v)
+                  (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+          C))
+      u u},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@SimpleGraph.Walk.length.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+            (fun C =>
+              And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                (∃ v,
+                  And (SquareIce.OddFace v)
+                    (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+            C))
+        u u p) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@SimpleGraph.Walk.length.{0} (Prod.{0, 0} Int Int)
+              (SquareIce.TorusLimit.dualBoundaryGraph
+                (@Subtype.val.{1} (Set.{0} (Prod.{0, 0} Int Int))
+                  (fun C =>
+                    And (@Set.Finite.{0} (Prod.{0, 0} Int Int) C)
+                      (∃ v,
+                        And (SquareIce.OddFace v)
+                          (@Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (SquareIce.complementComponent h v) C)))
+                  C))
+              u u p)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+'SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuit|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.signedAgreementCircuit_support_of_dualBoundaryCycle._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-AUDIT-OK|SquareIce.TorusLimit.DualBoundarySignedCircuit
+EXTERNAL-CHAIN-AUDIT-COUNTS|SquareIce.TorusLimit.DualBoundarySignedCircuit|total=16|publicGenerated=16|private=0|metadataOnly=0|metadataAxiomInformationUnavailable=0
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.CertifiedPlanarExternalBoundary|(SquareIce.InfiniteVolume.Lattice →
+    Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Int →
+      List.{0} SquareIce.InfiniteVolume.Lattice →
+        Nat → Nat → Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice) → Prop
+SquareIce.TorusLimit.CertifiedPlanarExternalBoundary : (SquareIce.InfiniteVolume.Lattice → Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Int →
+      List.{0} SquareIce.InfiniteVolume.Lattice →
+        Nat → Nat → Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice) → Prop
+'SquareIce.TorusLimit.CertifiedPlanarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.CertifiedPlanarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.embeddedAgreementEdges_iff_of_agree_on_centeredFaceBox|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+            (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+          (SquareIce.centeredFaceBox seed
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          z →
+        @Eq.{1} Int (h z) (g z)) →
+    ∀ {p : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@Metric.closedBall.{0} (Prod.{0, 0} Real Real)
+            (@Prod.pseudoMetricSpaceMax.{0, 0} Real Real Real.pseudoMetricSpace Real.pseudoMetricSpace)
+            (Pick.toReal seed) (@Nat.cast.{0} Real Real.instNatCast R))
+          p →
+        Iff
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.embeddedAgreementEdges h) p)
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.embeddedAgreementEdges g) p)
+@SquareIce.TorusLimit.embeddedAgreementEdges_iff_of_agree_on_centeredFaceBox : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+            (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+          (SquareIce.centeredFaceBox seed
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          z →
+        @Eq.{1} Int (h z) (g z)) →
+    ∀ {p : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@Metric.closedBall.{0} (Prod.{0, 0} Real Real)
+            (@Prod.pseudoMetricSpaceMax.{0, 0} Real Real Real.pseudoMetricSpace Real.pseudoMetricSpace)
+            (Pick.toReal seed) (@Nat.cast.{0} Real Real.instNatCast R))
+          p →
+        Iff
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.embeddedAgreementEdges h) p)
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.embeddedAgreementEdges g) p)
+'SquareIce.TorusLimit.embeddedAgreementEdges_iff_of_agree_on_centeredFaceBox' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.embeddedAgreementEdges_iff_of_agree_on_centeredFaceBox|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary|∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+      (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)),
+      SquareIce.ComponentBandBridge.HeightLocallyPersistent fun ω =>
+        SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E
+SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+      (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)),
+      SquareIce.ComponentBandBridge.HeightLocallyPersistent fun ω =>
+        SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E
+'SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary.match_1_1|∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+  (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+  (ω : SquareIce.Environment)
+  (motive : SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E → Prop)
+  (h : SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E),
+  (∀ (C : SquareIce.SignedAgreementCircuit (SquareIce.normalizedHeight ω) κ γ)
+      (hann : SquareIce.CircuitInAnnulus seed r R γ)
+      (hin :
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon (SquareIce.normalizedHeight ω) κ γ C))
+          (Pick.toReal seed))
+      (hext :
+        @Eq.{1} (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+          (SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight ω)
+            (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+              (@instTopologicalSpaceProd.{0, 0} Real Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+              (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+              (Pick.toReal seed)))
+          E),
+      motive ⋯) →
+    motive h
+SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary.match_1_1 : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+  (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+  (ω : SquareIce.Environment)
+  (motive : SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E → Prop)
+  (h : SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E),
+  (∀ (C : SquareIce.SignedAgreementCircuit (SquareIce.normalizedHeight ω) κ γ)
+      (hann : SquareIce.CircuitInAnnulus seed r R γ)
+      (hin :
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon (SquareIce.normalizedHeight ω) κ γ C))
+          (Pick.toReal seed))
+      (hext :
+        @Eq.{1} (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+          (SquareIce.TorusLimit.planarExternalBoundaryEdges (SquareIce.normalizedHeight ω)
+            (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+              (@instTopologicalSpaceProd.{0, 0} Real Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+              (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+              (Pick.toReal seed)))
+          E),
+      motive ⋯) →
+    motive h
+'SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary.match_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.heightLocallyPersistent_certifiedPlanarExternalBoundary.match_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurableSet_certifiedPlanarExternalBoundary|∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+      (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)),
+      @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+          SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E)
+SquareIce.TorusLimit.measurableSet_certifiedPlanarExternalBoundary : ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (κ : Int) (γ : List.{0} SquareIce.InfiniteVolume.Lattice) (r R : Nat)
+      (E : Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)),
+      @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+          SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω) seed κ γ r R E)
+'SquareIce.TorusLimit.measurableSet_certifiedPlanarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurableSet_certifiedPlanarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall|∀
+  {seed u z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  SquareIce.DiagonalAdjacent u z →
+    ∀ {p : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@segment.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+            (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+            (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+              (@instSMulOfMul.{0} Real Real.instMul))
+            (Pick.toReal u) (Pick.toReal z))
+          p →
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+            (@Metric.closedBall.{0} (Prod.{0, 0} Real Real)
+              (@Prod.pseudoMetricSpaceMax.{0, 0} Real Real Real.pseudoMetricSpace Real.pseudoMetricSpace)
+              (Pick.toReal seed) (@Nat.cast.{0} Real Real.instNatCast R))
+            p →
+          And
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.centeredFaceBox seed
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              u)
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.centeredFaceBox seed
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              z)
+@SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall : ∀
+  {seed u z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  SquareIce.DiagonalAdjacent u z →
+    ∀ {p : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@segment.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+            (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+            (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+              (@instSMulOfMul.{0} Real Real.instMul))
+            (Pick.toReal u) (Pick.toReal z))
+          p →
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+            (@Metric.closedBall.{0} (Prod.{0, 0} Real Real)
+              (@Prod.pseudoMetricSpaceMax.{0, 0} Real Real Real.pseudoMetricSpace Real.pseudoMetricSpace)
+              (Pick.toReal seed) (@Nat.cast.{0} Real Real.instNatCast R))
+            p →
+          And
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.centeredFaceBox seed
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              u)
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.centeredFaceBox seed
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              z)
+'SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_1|∀
+  {α : Type u} [inst : PseudoMetricSpace.{u} α] {x y : α} {ε : Real},
+  @Eq.{1} Prop (@Membership.mem.{u, u} α (Set.{u} α) (@Set.instMembership.{u} α) (@Metric.closedBall.{u} α inst x ε) y)
+    (@LE.le.{0} Real Real.instLE (@Dist.dist.{u} α (@PseudoMetricSpace.toDist.{u} α inst) y x) ε)
+@SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_1.{u_1} : ∀ {α : Type u_1}
+  [inst : PseudoMetricSpace.{u_1} α] {x y : α} {ε : Real},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) (@Metric.closedBall.{u_1} α inst x ε) y)
+    (@LE.le.{0} Real Real.instLE (@Dist.dist.{u_1} α (@PseudoMetricSpace.toDist.{u_1} α inst) y x) ε)
+'SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_2|∀
+  {α : Type u} [inst : LinearOrder.{u} α] {a b c : α},
+  @Eq.{1} Prop
+    (@LE.le.{u} α
+      (@Preorder.toLE.{u} α
+        (@PartialOrder.toPreorder.{u} α
+          (@SemilatticeSup.toPartialOrder.{u} α
+            (@Lattice.toSemilatticeSup.{u} α
+              (@DistribLattice.toLattice.{u} α (@instDistribLatticeOfLinearOrder.{u} α inst))))))
+      (@Max.max.{u} α
+        (@SemilatticeSup.toMax.{u} α
+          (@Lattice.toSemilatticeSup.{u} α
+            (@DistribLattice.toLattice.{u} α (@instDistribLatticeOfLinearOrder.{u} α inst))))
+        a b)
+      c)
+    (And
+      (@LE.le.{u} α
+        (@Preorder.toLE.{u} α
+          (@PartialOrder.toPreorder.{u} α
+            (@SemilatticeSup.toPartialOrder.{u} α
+              (@Lattice.toSemilatticeSup.{u} α
+                (@DistribLattice.toLattice.{u} α (@instDistribLatticeOfLinearOrder.{u} α inst))))))
+        a c)
+      (@LE.le.{u} α
+        (@Preorder.toLE.{u} α
+          (@PartialOrder.toPreorder.{u} α
+            (@SemilatticeSup.toPartialOrder.{u} α
+              (@Lattice.toSemilatticeSup.{u} α
+                (@DistribLattice.toLattice.{u} α (@instDistribLatticeOfLinearOrder.{u} α inst))))))
+        b c))
+@SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_2.{u_1} : ∀ {α : Type u_1}
+  [inst : LinearOrder.{u_1} α] {a b c : α},
+  @Eq.{1} Prop
+    (@LE.le.{u_1} α
+      (@Preorder.toLE.{u_1} α
+        (@PartialOrder.toPreorder.{u_1} α
+          (@SemilatticeSup.toPartialOrder.{u_1} α
+            (@Lattice.toSemilatticeSup.{u_1} α
+              (@DistribLattice.toLattice.{u_1} α (@instDistribLatticeOfLinearOrder.{u_1} α inst))))))
+      (@Max.max.{u_1} α
+        (@SemilatticeSup.toMax.{u_1} α
+          (@Lattice.toSemilatticeSup.{u_1} α
+            (@DistribLattice.toLattice.{u_1} α (@instDistribLatticeOfLinearOrder.{u_1} α inst))))
+        a b)
+      c)
+    (And
+      (@LE.le.{u_1} α
+        (@Preorder.toLE.{u_1} α
+          (@PartialOrder.toPreorder.{u_1} α
+            (@SemilatticeSup.toPartialOrder.{u_1} α
+              (@Lattice.toSemilatticeSup.{u_1} α
+                (@DistribLattice.toLattice.{u_1} α (@instDistribLatticeOfLinearOrder.{u_1} α inst))))))
+        a c)
+      (@LE.le.{u_1} α
+        (@Preorder.toLE.{u_1} α
+          (@PartialOrder.toPreorder.{u_1} α
+            (@SemilatticeSup.toPartialOrder.{u_1} α
+              (@Lattice.toSemilatticeSup.{u_1} α
+                (@DistribLattice.toLattice.{u_1} α (@instDistribLatticeOfLinearOrder.{u_1} α inst))))))
+        b c))
+'SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_2' depends on axioms: [propext]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.mem_centeredFaceBox_add_one_of_mem_segment_closedBall._simp_1_2|[propext]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.planarComponent_eq_of_signedCircuit_of_agree_on_centeredFaceBox|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (Ch : SquareIce.SignedAgreementCircuit h κ γ),
+      SquareIce.SignedAgreementCircuit g κ γ →
+        SquareIce.CircuitInAnnulus seed r R γ →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ Ch)) (Pick.toReal seed) →
+            (∀ (z : Prod.{0, 0} Int Int),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                      (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                    (SquareIce.centeredFaceBox seed
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                    z →
+                  @Eq.{1} Int (h z) (g z)) →
+              @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real))
+                (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                  (@instTopologicalSpaceProd.{0, 0} Real Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                  (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges h))
+                  (Pick.toReal seed))
+                (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                  (@instTopologicalSpaceProd.{0, 0} Real Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                  (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges g))
+                  (Pick.toReal seed))
+@SquareIce.TorusLimit.planarComponent_eq_of_signedCircuit_of_agree_on_centeredFaceBox : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (Ch : SquareIce.SignedAgreementCircuit h κ γ),
+      SquareIce.SignedAgreementCircuit g κ γ →
+        SquareIce.CircuitInAnnulus seed r R γ →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ Ch)) (Pick.toReal seed) →
+            (∀ (z : Prod.{0, 0} Int Int),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                      (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                    (SquareIce.centeredFaceBox seed
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                    z →
+                  @Eq.{1} Int (h z) (g z)) →
+              @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real))
+                (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                  (@instTopologicalSpaceProd.{0, 0} Real Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                  (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges h))
+                  (Pick.toReal seed))
+                (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                  (@instTopologicalSpaceProd.{0, 0} Real Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                  (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                    (SquareIce.TorusLimit.embeddedAgreementEdges g))
+                  (Pick.toReal seed))
+'SquareIce.TorusLimit.planarComponent_eq_of_signedCircuit_of_agree_on_centeredFaceBox' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.planarComponent_eq_of_signedCircuit_of_agree_on_centeredFaceBox|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_signedCircuit_of_agree_on_centeredFaceBox|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (Ch : SquareIce.SignedAgreementCircuit h κ γ),
+      SquareIce.SignedAgreementCircuit g κ γ →
+        SquareIce.CircuitInAnnulus seed r R γ →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ Ch)) (Pick.toReal seed) →
+            (∀ (z : Prod.{0, 0} Int Int),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                      (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                    (SquareIce.centeredFaceBox seed
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                    z →
+                  @Eq.{1} Int (h z) (g z)) →
+              @Eq.{1} (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+                (SquareIce.TorusLimit.planarExternalBoundaryEdges h
+                  (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                    (@instTopologicalSpaceProd.{0, 0} Real Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                    (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                      (SquareIce.TorusLimit.embeddedAgreementEdges h))
+                    (Pick.toReal seed)))
+                (SquareIce.TorusLimit.planarExternalBoundaryEdges g
+                  (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                    (@instTopologicalSpaceProd.{0, 0} Real Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                    (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                      (SquareIce.TorusLimit.embeddedAgreementEdges g))
+                    (Pick.toReal seed)))
+@SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_signedCircuit_of_agree_on_centeredFaceBox : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (Ch : SquareIce.SignedAgreementCircuit h κ γ),
+      SquareIce.SignedAgreementCircuit g κ γ →
+        SquareIce.CircuitInAnnulus seed r R γ →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ Ch)) (Pick.toReal seed) →
+            (∀ (z : Prod.{0, 0} Int Int),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                      (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                    (SquareIce.centeredFaceBox seed
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                    z →
+                  @Eq.{1} Int (h z) (g z)) →
+              @Eq.{1} (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+                (SquareIce.TorusLimit.planarExternalBoundaryEdges h
+                  (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                    (@instTopologicalSpaceProd.{0, 0} Real Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                    (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                      (SquareIce.TorusLimit.embeddedAgreementEdges h))
+                    (Pick.toReal seed)))
+                (SquareIce.TorusLimit.planarExternalBoundaryEdges g
+                  (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+                    (@instTopologicalSpaceProd.{0, 0} Real Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+                    (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+                      (SquareIce.TorusLimit.embeddedAgreementEdges g))
+                    (Pick.toReal seed)))
+'SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_signedCircuit_of_agree_on_centeredFaceBox' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_signedCircuit_of_agree_on_centeredFaceBox|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-AUDIT-OK|SquareIce.TorusLimit.PlanarExternalBoundaryLocality
+EXTERNAL-CHAIN-AUDIT-COUNTS|SquareIce.TorusLimit.PlanarExternalBoundaryLocality|total=10|publicGenerated=10|private=0|metadataOnly=0|metadataAxiomInformationUnavailable=0
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.CircuitInAnnulus.eq_1|∀
+  (seed : Prod.{0, 0} Int Int) (r R : Nat) (γ : List.{0} (Prod.{0, 0} Int Int)),
+  @Eq.{1} Prop (SquareIce.CircuitInAnnulus seed r R γ)
+    (@List.Forall.{0} (Prod.{0, 0} Int Int)
+      (fun z =>
+        And
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+            (SquareIce.centeredFaceBox seed R) z)
+          (@LE.le.{0} Nat instLENat r (SquareIce.latticeRadius seed z)))
+      γ)
+SquareIce.CircuitInAnnulus.eq_1 : ∀ (seed : Prod.{0, 0} Int Int) (r R : Nat) (γ : List.{0} (Prod.{0, 0} Int Int)),
+  @Eq.{1} Prop (SquareIce.CircuitInAnnulus seed r R γ)
+    (@List.Forall.{0} (Prod.{0, 0} Int Int)
+      (fun z =>
+        And
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+            (SquareIce.centeredFaceBox seed R) z)
+          (@LE.le.{0} Nat instLENat r (SquareIce.latticeRadius seed z)))
+      γ)
+'SquareIce.CircuitInAnnulus.eq_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.CircuitInAnnulus.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.innermost_certifiedPlanarExternalBoundary|SquareIce.TorusLimit.CertifiedPlanarExternalBoundary
+  SquareIce.NestedTent.height SquareIce.FiniteParentExternalBoundary.innermostSeed
+  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+  SquareIce.FiniteParentExternalBoundary.innermostOrientedExternalEdges
+SquareIce.TorusLimit.innermost_certifiedPlanarExternalBoundary : SquareIce.TorusLimit.CertifiedPlanarExternalBoundary
+  SquareIce.NestedTent.height SquareIce.FiniteParentExternalBoundary.innermostSeed
+  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+  SquareIce.FiniteParentExternalBoundary.innermostOrientedExternalEdges
+'SquareIce.TorusLimit.innermost_certifiedPlanarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.innermost_certifiedPlanarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurableSet_innermost_certifiedPlanarExternalBoundary|@MeasurableSet.{0}
+  SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+  (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+    SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω)
+      SquareIce.FiniteParentExternalBoundary.innermostSeed
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      SquareIce.FiniteParentExternalBoundary.innermostOrientedExternalEdges)
+SquareIce.TorusLimit.measurableSet_innermost_certifiedPlanarExternalBoundary : @MeasurableSet.{0} SquareIce.Environment
+  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+  (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+    SquareIce.TorusLimit.CertifiedPlanarExternalBoundary (SquareIce.normalizedHeight ω)
+      SquareIce.FiniteParentExternalBoundary.innermostSeed
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      SquareIce.FiniteParentExternalBoundary.innermostOrientedExternalEdges)
+'SquareIce.TorusLimit.measurableSet_innermost_certifiedPlanarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurableSet_innermost_certifiedPlanarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeBoundedOddComponent|SquareIce.BoundedOddComponent
+  SquareIce.NestedTent.height
+SquareIce.TorusLimit.radiusThreeBoundedOddComponent : SquareIce.BoundedOddComponent SquareIce.NestedTent.height
+'SquareIce.TorusLimit.radiusThreeBoundedOddComponent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeBoundedOddComponent|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_agreementCircuitPolygon_isSimple|(@SquareIce.agreementCircuitPolygon
+    SquareIce.NestedTent.height (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+    SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive).IsSimple
+SquareIce.TorusLimit.radiusThreeOuterCycle_agreementCircuitPolygon_isSimple : (@SquareIce.agreementCircuitPolygon
+    SquareIce.NestedTent.height (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.dualBoundaryGraph
+        (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+      SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+    SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive).IsSimple
+'SquareIce.TorusLimit.radiusThreeOuterCycle_agreementCircuitPolygon_isSimple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_agreementCircuitPolygon_isSimple|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_edges_mem_planarExternalBoundary|∀
+  {u z : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice)
+      (List.{0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice))
+      (@List.instMembership.{0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice))
+      (@SimpleGraph.Walk.edges.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+      (@Sym2.mk.{0} SquareIce.InfiniteVolume.Lattice u z) →
+    @Membership.mem.{0, 0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)
+      (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (@Set.instMembership.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (SquareIce.TorusLimit.planarExternalBoundaryEdges SquareIce.NestedTent.height
+        (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+          (@instTopologicalSpaceProd.{0, 0} Real Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+          (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.TorusLimit.embeddedAgreementEdges SquareIce.NestedTent.height))
+          (Pick.toReal SquareIce.NestedTent.seedInner)))
+      (@Prod.mk.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice u z)
+@SquareIce.TorusLimit.radiusThreeOuterCycle_edges_mem_planarExternalBoundary : ∀
+  {u z : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice)
+      (List.{0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice))
+      (@List.instMembership.{0} (Sym2.{0} SquareIce.InfiniteVolume.Lattice))
+      (@SimpleGraph.Walk.edges.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.dualBoundaryGraph
+          (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+      (@Sym2.mk.{0} SquareIce.InfiniteVolume.Lattice u z) →
+    @Membership.mem.{0, 0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice)
+      (Set.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (@Set.instMembership.{0} (Prod.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice))
+      (SquareIce.TorusLimit.planarExternalBoundaryEdges SquareIce.NestedTent.height
+        (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+          (@instTopologicalSpaceProd.{0, 0} Real Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+          (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.TorusLimit.embeddedAgreementEdges SquareIce.NestedTent.height))
+          (Pick.toReal SquareIce.NestedTent.seedInner)))
+      (@Prod.mk.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice u z)
+'SquareIce.TorusLimit.radiusThreeOuterCycle_edges_mem_planarExternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_edges_mem_planarExternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_rootSign|@Eq.{1}
+  Int
+  (SquareIce.evenSpin SquareIce.NestedTent.height
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+SquareIce.TorusLimit.radiusThreeOuterCycle_rootSign : @Eq.{1} Int
+  (SquareIce.evenSpin SquareIce.NestedTent.height
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.TorusLimit.radiusThreeOuterCycle_rootSign' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_rootSign|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit|SquareIce.SignedAgreementCircuit
+  SquareIce.NestedTent.height
+  (SquareIce.evenSpin SquareIce.NestedTent.height
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+  (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.TorusLimit.dualBoundaryGraph
+      (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit : SquareIce.SignedAgreementCircuit
+  SquareIce.NestedTent.height
+  (SquareIce.evenSpin SquareIce.NestedTent.height
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+  (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.TorusLimit.dualBoundaryGraph
+      (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+'SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive|SquareIce.SignedAgreementCircuit
+  SquareIce.NestedTent.height (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.TorusLimit.dualBoundaryGraph
+      (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive : SquareIce.SignedAgreementCircuit
+  SquareIce.NestedTent.height (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@SimpleGraph.Walk.support.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.TorusLimit.dualBoundaryGraph
+      (SquareIce.complementComponent SquareIce.NestedTent.height SquareIce.NestedTent.seedInner))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    SquareIce.FiniteParentExternalBoundary.radiusThreeOuterCycle)
+'SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.radiusThreeOuterCycle_signedAgreementCircuit_positive|[propext,
+ Classical.choice,
+ Quot.sound]
+EXTERNAL-CHAIN-SIGNATURE|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.latticeRadius.eq_1|∀
+  (seed z : Prod.{0, 0} Int Int),
+  @Eq.{1} Nat (SquareIce.latticeRadius seed z)
+    (@Max.max.{0} Nat Nat.instMax
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+          (@Prod.fst.{0, 0} Int Int seed)).natAbs
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+          (@Prod.snd.{0, 0} Int Int seed)).natAbs)
+SquareIce.latticeRadius.eq_1 : ∀ (seed z : Prod.{0, 0} Int Int),
+  @Eq.{1} Nat (SquareIce.latticeRadius seed z)
+    (@Max.max.{0} Nat Nat.instMax
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+          (@Prod.fst.{0, 0} Int Int seed)).natAbs
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+          (@Prod.snd.{0, 0} Int Int seed)).natAbs)
+'SquareIce.latticeRadius.eq_1' does not depend on any axioms
+EXTERNAL-CHAIN-COLLECT-AXIOMS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|PUBLIC_OR_GENERATED|SquareIce.latticeRadius.eq_1|[]
+EXTERNAL-CHAIN-AUDIT-OK|SquareIce.TorusLimit.DualBoundarySignedCircuitClient
+EXTERNAL-CHAIN-AUDIT-COUNTS|SquareIce.TorusLimit.DualBoundarySignedCircuitClient|total=10|publicGenerated=10|private=0|metadataOnly=0|metadataAxiomInformationUnavailable=0

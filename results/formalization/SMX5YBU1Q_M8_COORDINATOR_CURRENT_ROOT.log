@@ -1,0 +1,95 @@
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentSomeChangingBand.exists_integral_normalizedValue_sq_pos : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∃ n,
+        0 <
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) (↑i) ω ^
+              2 ∂D.π
+SquareIce.ComponentBandBridge.CompatibleO1.CommonLawSomeChangingBand.commonLimit_nativeRealization_someChangingBand : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+      A.K ω seed R r = SquareIce.actualJordanCutArmK ω seed R r) →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      have E := (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit;
+      Filter.Tendsto SquareIce.TorusLimit.evenTorusProbability Filter.atTop (nhds E.law) ∧
+        Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds E.law) ∧
+          Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds E.law) ∧
+            (∀ (j : SquareIce.ComponentBandBridge.OddFaceIndex),
+                MeasureTheory.MeasurePreserving
+                  (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip ↑j ⋯)
+                  E.model.π E.model.π) ∧
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model ∧
+                (∃ (hfinite :
+                    ∀ (j : SquareIce.ComponentBandBridge.OddFaceIndex),
+                      ∀ᵐ (ω : SquareIce.Environment) ∂E.model.π,
+                        SquareIce.ComponentBandBridge.FiniteComponentAt (↑j) ω),
+                    (∀ᵐ (ω : SquareIce.Environment) ∂E.model.π,
+                        (∀ p ∈ (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω))ᶜ,
+                            Bornology.IsBounded
+                              (connectedComponentIn
+                                (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω))ᶜ p)) ∧
+                          (∀ (j : SquareIce.ComponentBandBridge.OddFaceIndex),
+                              SquareIce.ComponentBandBridge.FiniteComponentAt (↑j) ω) ∧
+                            (∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+                                SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) ∧
+                              (∀ {u v : SquareIce.InfiniteVolume.Lattice}
+                                  (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+                                  ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u) =
+                                    SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedPathSum ω p) ∧
+                                ∀ (n : ℕ) {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v)
+                                  (hu : SquareIce.EvenFace u),
+                                  SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient
+                                      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) u v
+                                      ω =
+                                    if
+                                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                              n).IsActiveAt
+                                          ⟨v, ⋯⟩ v ω then
+                                      ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u)
+                                    else 0) ∧
+                      (∃ n,
+                          0 <
+                            ∫ (ω : SquareIce.Environment),
+                              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) (↑i) ω ^
+                                2 ∂E.model.π) ∧
+                        (∀ (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice),
+                            ∫ (ω : SquareIce.Environment),
+                                SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                                    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite m) x ω *
+                                  SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                                    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) y
+                                    ω ∂E.model.π =
+                              ∫ (ω : SquareIce.Environment),
+                                SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                                  E.model hfinite m n x y ω ∂E.model.π) ∧
+                          ∀ {m n : ℕ},
+                            m ≠ n →
+                              ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                ∫ (ω : SquareIce.Environment),
+                                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite m) x
+                                        ω *
+                                      SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) y
+                                        ω ∂E.model.π =
+                                  0) ∧
+                  ∀ {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                    (B : Set SquareIce.Environment),
+                    MeasurableSet B →
+                      ∫ (ω : SquareIce.Environment) in B,
+                          if ω ∈ SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent σ then 1
+                          else 0 ∂E.model.π =
+                        ∫ (ω : SquareIce.Environment) in B,
+                          SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage σ ω ∂E.model.π
