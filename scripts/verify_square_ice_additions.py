@@ -1389,6 +1389,7 @@ AUDITS = [
     "O3ChangingCellSmallMixingAudit.lean",
     "O2MassZeroVectorLpAudit.lean",
     "O3ChangingCellMatrixMixingAudit.lean",
+    "DKKLMIntermediateLevelScaleAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
