@@ -2195,3 +2195,5 @@ import SquareIce.TorusLimit.DKKLMNormalizedCircuitLaw
 import SquareIce.TorusLimit.DKKLMNormalizedCircuitLawClient
 import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepair
 import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepairClient
+import SquareIce.TorusLimit.PlanarExternalExteriorSides
+import SquareIce.TorusLimit.PlanarExternalExteriorSidesClient
