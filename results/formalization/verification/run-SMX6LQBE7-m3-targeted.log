@@ -1,0 +1,2117 @@
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_mul_measureReal_le_of_mem|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice)
+  (O E B : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+  (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+      (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+      (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+        (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) B E)
+      η →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+            (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω))
+          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) O E)))
+      (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+        (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω))
+        (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) B E))
+@SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_mul_measureReal_le_of_mem.{u_1} : ∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice)
+  (O E B : Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+  (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @Membership.mem.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+      (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+      (@Set.instMembership.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+      (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+        (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) B E)
+      η →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+            (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+        (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω))
+          (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+            (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) O E)))
+      (@MeasureTheory.Measure.real.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+        (@PMF.toMeasure.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst)
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω))
+        (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@Set.instInter.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)) B E))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_mul_measureReal_le_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_mul_measureReal_le_of_mem|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_eq_inv_card_of_related|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice) (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain η ω →
+    @Eq.{1} Real
+      (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+          (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+      (@Inv.inv.{0} Real Real.instInv
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber.{u_1} n inst ι summary domain η)
+            (@SquareIce.TorusLimit.relationFiberFintype.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+              (@SquareIce.TorusLimit.zeroWindingFintype n inst)
+              (@SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain) η))))
+@SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_eq_inv_card_of_related.{u_1} : ∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice) (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain η ω →
+    @Eq.{1} Real
+      (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+          (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+      (@Inv.inv.{0} Real Real.instInv
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber.{u_1} n inst ι summary domain η)
+            (@SquareIce.TorusLimit.relationFiberFintype.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+              (@SquareIce.TorusLimit.zeroWindingFintype n inst)
+              (@SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain) η))))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_eq_inv_card_of_related' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_eq_inv_card_of_related|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_pos_of_related|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice) (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain η ω →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+          (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+@SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_pos_of_related.{u_1} : ∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] {ι : Type u_1}
+  (summary : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice) (ω η : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  @SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{u_1} n inst ι summary domain η ω →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@DFunLike.coe.{1, 1, 1} (PMF.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) (fun x => ENNReal)
+          (@PMF.instFunLike.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst))
+          (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1} n inst ι summary domain ω) η).toReal
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_pos_of_related' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.adaptiveExterior_atom_toReal_pos_of_related|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.pmf_toReal_apply_mul_measureReal_le_of_mem|∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst] (μ : PMF.{u_1} α)
+  (O B : Set.{u_1} α) (η : α),
+  @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) B η →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α) μ η).toReal
+        (@MeasureTheory.Measure.real.{u_1} α inst (@PMF.toMeasure.{u_1} α inst μ) O))
+      (@MeasureTheory.Measure.real.{u_1} α inst (@PMF.toMeasure.{u_1} α inst μ) B)
+@SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.pmf_toReal_apply_mul_measureReal_le_of_mem.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst] (μ : PMF.{u_1} α)
+  (O B : Set.{u_1} α) (η : α),
+  @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) B η →
+    @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α) μ η).toReal
+        (@MeasureTheory.Measure.real.{u_1} α inst (@PMF.toMeasure.{u_1} α inst μ) O))
+      (@MeasureTheory.Measure.real.{u_1} α inst (@PMF.toMeasure.{u_1} α inst μ) B)
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.pmf_toReal_apply_mul_measureReal_le_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator.pmf_toReal_apply_mul_measureReal_le_of_mem|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-AUDIT-OK|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator
+ADAPTIVE-NUMERATOR-MODULE-COUNTS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator|total=4|publicGenerated=4|private=0|metadataOnly=0|axiomInfoUnavailable=0
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock.congr_simp|∀
+  (L : Nat) [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (x x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice x x_1 →
+    ∀ (t t_1 : Real),
+      @Eq.{1} Real t t_1 →
+        ∀ (d d_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+          @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) d d_1 →
+            ∀ (j j_1 : Nat),
+              @Eq.{1} Nat j j_1 →
+                ∀ (a a_1 : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst),
+                  @Eq.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) a a_1 →
+                    @Eq.{1} Prop
+                      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1 x
+                        t d j a)
+                      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1
+                        x_1 t_1 d_1 j_1 a_1)
+SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock.congr_simp : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (x x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice x x_1 →
+    ∀ (t t_1 : Real),
+      @Eq.{1} Real t t_1 →
+        ∀ (d d_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+          @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) d d_1 →
+            ∀ (j j_1 : Nat),
+              @Eq.{1} Nat j j_1 →
+                ∀ (a a_1 : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst),
+                  @Eq.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) a a_1 →
+                    @Eq.{1} Prop
+                      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1 x
+                        t d j a)
+                      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock L inst inst_1
+                        x_1 t_1 d_1 j_1 a_1)
+'SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient|Nonempty.{1}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient : Nonempty.{1}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta|Real
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta : Real
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1|@NeZero.{0}
+  Nat (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 63) (instOfNatNat (nat_lit 63)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1 : @NeZero.{0} Nat
+  (@Zero.ofOfNat0.{0} Nat (instOfNatNat (nat_lit 0)))
+  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@OfNat.ofNat.{0} Nat (nat_lit 63) (instOfNatNat (nat_lit 63)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1' depends on axioms: [propext]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1|[propext]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta.eq_1|@Eq.{1}
+  Real SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+  (@DFunLike.coe.{1, 1, 1}
+      (PMF.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1))
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1)
+      (fun x => ENNReal)
+      (@PMF.instFunLike.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1))
+      (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1
+        (Option.{0} (List.{0} Nat)) SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState)
+      SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState).toReal
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta.eq_1 : @Eq.{1} Real
+  SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+  (@DFunLike.coe.{1, 1, 1}
+      (PMF.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1))
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1)
+      (fun x => ENNReal)
+      (@PMF.instFunLike.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1))
+      (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta._proof_1
+        (Option.{0} (List.{0} Nat)) SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState)
+      SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState).toReal
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_eq_inv_card|@Eq.{1}
+  Real SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+  (@Inv.inv.{0} Real Real.instInv
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0}
+        (@SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState)
+        (@SquareIce.TorusLimit.relationFiberFintype.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingFintype (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+          (@SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{0}
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+            SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+            SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain)
+          SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState))))
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_eq_inv_card : @Eq.{1} Real
+  SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+  (@Inv.inv.{0} Real Real.instInv
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0}
+        (@SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState)
+        (@SquareIce.TorusLimit.relationFiberFintype.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingFintype (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+          (@SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior.{0}
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+            SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+            SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain)
+          SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState))))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_eq_inv_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_eq_inv_card|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_hlocal|@LE.le.{0}
+  Real Real.instLE
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@PMF.toMeasure.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+      (@Inter.inter.{0}
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@Set.instInter.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.crossingN
+            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω))))
+  (@MeasureTheory.Measure.real.{0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+    (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+    (@PMF.toMeasure.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+    (@Inter.inter.{0}
+      (Set.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          ⋯))
+      (@Set.instInter.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          ⋯))
+      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Set.ofPred.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω)))
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_hlocal : @LE.le.{0} Real
+  Real.instLE
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@PMF.toMeasure.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+      (@Inter.inter.{0}
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@Set.instInter.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.crossingN
+            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω))))
+  (@MeasureTheory.Measure.real.{0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+    (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+    (@PMF.toMeasure.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+    (@Inter.inter.{0}
+      (Set.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          ⋯))
+      (@Set.instInter.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+          ⋯))
+      (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+        SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@Set.ofPred.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω)))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_hlocal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_hlocal|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_numerator_pos|@LT.lt.{0}
+  Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@PMF.toMeasure.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+      (@Inter.inter.{0}
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@Set.instInter.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.crossingN
+            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω))))
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_numerator_pos : @LT.lt.{0}
+  Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+    (@MeasureTheory.Measure.real.{0}
+      (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        ⋯)
+      (@PMF.toMeasure.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{0}
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ (Option.{0} (List.{0} Nat))
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState))
+      (@Inter.inter.{0}
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@Set.instInter.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯))
+        (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+          SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.flatBlockStateNonemptyClient
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.crossingN
+            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          fun ω => SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω))))
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_numerator_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_numerator_pos|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_pos|@LT.lt.{0}
+  Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_pos : @LT.lt.{0} Real
+  Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta
+'SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient.topPathFlatProtectiveDelta_pos|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-SIGNATURE|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent.congr_simp|∀
+  (L : Nat) [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (x x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice x x_1 →
+    ∀ (n n_1 : Nat),
+      @Eq.{1} Nat n n_1 →
+        ∀ (d d_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+          @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) d d_1 →
+            ∀ (sign sign_1 : Int),
+              @Eq.{1} Int sign sign_1 →
+                ∀ (m m_1 : Nat),
+                  @Eq.{1} Nat m m_1 →
+                    ∀ (a a_1 : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst),
+                      @Eq.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) a a_1 →
+                        @Eq.{1} Prop
+                          (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x n d sign
+                            m a)
+                          (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x_1 n_1
+                            d_1 sign_1 m_1 a_1)
+SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent.congr_simp : ∀ (L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  (x x_1 : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice x x_1 →
+    ∀ (n n_1 : Nat),
+      @Eq.{1} Nat n n_1 →
+        ∀ (d d_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+          @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) d d_1 →
+            ∀ (sign sign_1 : Int),
+              @Eq.{1} Int sign sign_1 →
+                ∀ (m m_1 : Nat),
+                  @Eq.{1} Nat m m_1 →
+                    ∀ (a a_1 : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst),
+                      @Eq.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) a a_1 →
+                        @Eq.{1} Prop
+                          (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x n d sign
+                            m a)
+                          (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent L inst inst_1 x_1 n_1
+                            d_1 sign_1 m_1 a_1)
+'SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ADAPTIVE-NUMERATOR-COLLECT-AXIOMS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+ADAPTIVE-NUMERATOR-AUDIT-OK|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient
+ADAPTIVE-NUMERATOR-MODULE-COUNTS|SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient|total=10|publicGenerated=10|private=0|metadataOnly=0|axiomInfoUnavailable=0
+ADAPTIVE-NUMERATOR-AUDIT-COUNTS|total=14|publicGenerated=14|private=0|metadataOnly=0|axiomInfoUnavailable=0
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.abs_intermediateLevel_sub_height_seed_le_outerRadius|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+      (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @LE.le.{0} Int Int.instLEInt
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (h seed)))
+        (@Nat.cast.{0} Int instNatCastInt R)
+@SquareIce.DKKLMIntermediateLevelGeometry.abs_intermediateLevel_sub_height_seed_le_outerRadius : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+      (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @LE.le.{0} Int Int.instLEInt
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (h seed)))
+        (@Nat.cast.{0} Int instNatCastInt R)
+'SquareIce.DKKLMIntermediateLevelGeometry.abs_intermediateLevel_sub_height_seed_le_outerRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.abs_intermediateLevel_sub_height_seed_le_outerRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_latticeRadius|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {k : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+      {seed : SquareIce.InfiniteVolume.Lattice},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon h
+              (SquareIce.signPow
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              γ ⋯))
+          (Pick.toReal seed) →
+        ∃ z,
+          And
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z)
+            (And (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@Prod.snd.{0, 0} Int Int seed))
+              (@LE.le.{0} Int Int.instLEInt
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) k (h seed)))
+                (@Nat.cast.{0} Int instNatCastInt (SquareIce.latticeRadius seed z))))
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_latticeRadius : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {k : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+      {seed : SquareIce.InfiniteVolume.Lattice},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon h
+              (SquareIce.signPow
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              γ ⋯))
+          (Pick.toReal seed) →
+        ∃ z,
+          And
+            (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z)
+            (And (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@Prod.snd.{0, 0} Int Int seed))
+              (@LE.le.{0} Int Int.instLEInt
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) k (h seed)))
+                (@Nat.cast.{0} Int instNatCastInt (SquareIce.latticeRadius seed z))))
+'SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_latticeRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_latticeRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_outerRadius|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {k : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon h
+              (SquareIce.signPow
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              γ ⋯))
+          (Pick.toReal seed) →
+        ∀ {R : Nat},
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                    (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                  (SquareIce.centeredFaceBox seed R) z) →
+            @LE.le.{0} Int Int.instLEInt
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) k (h seed)))
+              (@Nat.cast.{0} Int instNatCastInt R)
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_outerRadius : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {k : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+      (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior
+            (@SquareIce.agreementCircuitPolygon h
+              (SquareIce.signPow
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+              γ ⋯))
+          (Pick.toReal seed) →
+        ∀ {R : Nat},
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                    (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                  (SquareIce.centeredFaceBox seed R) z) →
+            @LE.le.{0} Int Int.instLEInt
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) k (h seed)))
+              (@Nat.cast.{0} Int instNatCastInt R)
+'SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_outerRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_axis_heightDisplacement_le_outerRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (C : SquareIce.SignedAgreementCircuit h κ γ) {seed : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+      (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal seed) →
+    ∃ z,
+      And
+        (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z)
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@Prod.snd.{0, 0} Int Int seed))
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {κ : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (C : SquareIce.SignedAgreementCircuit h κ γ) {seed : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+      (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) (Pick.toReal seed) →
+    ∃ z,
+      And
+        (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ z)
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@Prod.snd.{0, 0} Int Int seed))
+'SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior._proof_1_1|∀
+  {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (@List.length.{0} (Prod.{0, 0} Int Int) γ) →
+    @Eq.{1} Nat
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@List.length.{0} SquareIce.InfiniteVolume.Lattice γ)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0)
+          (@Zero.toOfNat0.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))) →
+      False
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior._proof_1_1 : ∀
+  {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (@List.length.{0} (Prod.{0, 0} Int Int) γ) →
+    @Eq.{1} Nat
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@List.length.{0} SquareIce.InfiniteVolume.Lattice γ)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0)
+          (@Zero.toOfNat0.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))) →
+      False
+'SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.exists_mem_snd_eq_of_mem_boundedComplementInterior._proof_1_1|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native|∀
+  {seed z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.centeredFaceBox seed R) z →
+    @LE.le.{0} Nat instLENat (SquareIce.latticeRadius seed z) R
+@SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native : ∀
+  {seed z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.centeredFaceBox seed R) z →
+    @LE.le.{0} Nat instLENat (SquareIce.latticeRadius seed z) R
+'SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native._proof_1_1|∀
+  {seed z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  And
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int seed)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int seed))
+          (@Nat.cast.{0} Int instNatCastInt R)))
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int seed)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int seed))
+          (@Nat.cast.{0} Int instNatCastInt R))) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@Max.max.{0} Nat Nat.instMax
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                (@Prod.fst.{0, 0} Int Int seed)).natAbs
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                (@Prod.snd.{0, 0} Int Int seed)).natAbs)
+          R) →
+      False
+@SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native._proof_1_1 : ∀
+  {seed z : SquareIce.InfiniteVolume.Lattice} {R : Nat},
+  And
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int seed)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int seed))
+          (@Nat.cast.{0} Int instNatCastInt R)))
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int seed)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int seed))
+          (@Nat.cast.{0} Int instNatCastInt R))) →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@Max.max.{0} Nat Nat.instMax
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                (@Prod.fst.{0, 0} Int Int seed)).natAbs
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                (@Prod.snd.{0, 0} Int Int seed)).natAbs)
+          R) →
+      False
+'SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.latticeRadius_le_of_mem_centeredFaceBox_native._proof_1_1|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R),
+      @Eq.{1} Int (h seed) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R
+@SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OneLipschitz h →
+    ∀ {seed : SquareIce.InfiniteVolume.Lattice} {r R : Nat}
+      (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R),
+      @Eq.{1} Int (h seed) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R
+'SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero._proof_1_1|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  Not
+      (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+    False
+@SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero._proof_1_1 : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice},
+  Not
+      (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+    False
+'SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.DKKLMIntermediateLevelGeometry.ninetyEight_le_outerRadius_of_height_seed_zero._proof_1_1|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_of_intermediateLevel_counting_small_outerRadius|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+      (seed : SquareIce.InfiniteVolume.Lattice) (r R : Nat),
+      (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+          @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+            (@abs.{0} Int instLatticeInt Int.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+                (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (fun f =>
+                    And (SquareIce.OneLipschitz f)
+                      (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                        @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                  f seed)))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D a seed r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_of_intermediateLevel_counting_small_outerRadius : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+      (seed : SquareIce.InfiniteVolume.Lattice) (r R : Nat),
+      (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+          @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+            (@abs.{0} Int instLatticeInt Int.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+                (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (fun f =>
+                    And (SquareIce.OneLipschitz f)
+                      (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                        @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                  f seed)))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D a seed r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_of_intermediateLevel_counting_small_outerRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_of_intermediateLevel_counting_small_outerRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_false_of_outerRadius_lt_ninetyEight|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (r R : Nat),
+      @LT.lt.{0} Nat instLTNat R (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false)))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false)
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_false_of_outerRadius_lt_ninetyEight : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (r R : Nat),
+      @LT.lt.{0} Nat instLTNat R (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false)))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.false)
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_false_of_outerRadius_lt_ninetyEight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_false_of_outerRadius_lt_ninetyEight|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_true_of_outerRadius_lt_ninetySix|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (r R : Nat),
+      @LT.lt.{0} Nat instLTNat R (@OfNat.ofNat.{0} Nat (nat_lit 96) (instOfNatNat (nat_lit 96))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true)))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true)
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_true_of_outerRadius_lt_ninetySix : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  [Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst)]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (r R : Nat),
+      @LT.lt.{0} Nat instLTNat R (@OfNat.ofNat.{0} Nat (nat_lit 96) (instOfNatNat (nat_lit 96))) →
+        ∀ {δ : ENNReal},
+          @LE.le.{0} ENNReal ENNReal.instLE
+              (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                (@instHMul.{0} ENNReal
+                  (@Distrib.toMul.{0} ENNReal
+                    (@instDistribOfSemiring.{0} ENNReal
+                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                δ
+                (@Nat.cast.{0} ENNReal
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  (Nat.card.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true)))))
+              (@Nat.cast.{0} ENNReal
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                (Nat.card.{0}
+                  (@Set.Elem.{0}
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D
+                      (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst
+                      D (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool ω Bool.true)
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      r R)))) →
+            @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_true_of_outerRadius_lt_ninetySix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.delta_eq_zero_origin_true_of_outerRadius_lt_ninetySix|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+      @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f seed)))) →
+    @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst D a seed r R)
+      (@EmptyCollection.emptyCollection.{0}
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+        (@Set.instEmptyCollection.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+      @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f seed)))) →
+    @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst D a seed r R)
+      (@EmptyCollection.emptyCollection.{0}
+        (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+        (@Set.instEmptyCollection.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._proof_1_2|Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+  False
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._proof_1_2 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+  False
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._proof_1_2|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._simp_1_1|∀
+  {α : Type u} (x : α),
+  @Eq.{1} Prop
+    (@Membership.mem.{u, u} α (Set.{u} α) (@Set.instMembership.{u} α)
+      (@EmptyCollection.emptyCollection.{u} (Set.{u} α) (@Set.instEmptyCollection.{u} α)) x)
+    False
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._simp_1_1.{u_1} : ∀
+  {α : Type u_1} (x : α),
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α)
+      (@EmptyCollection.emptyCollection.{u_1} (Set.{u_1} α) (@Set.instEmptyCollection.{u_1} α)) x)
+    False
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._simp_1_1' depends on axioms: [propext]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent_eq_empty_of_small_outerRadius._simp_1_1|[propext]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.natCard_intermediateLevelFamilyEvent_eq_zero_of_small_outerRadius|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+      @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f seed)))) →
+    @Eq.{1} Nat
+      (Nat.card.{0}
+        (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst D a seed
+            r R)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.natCard_intermediateLevelFamilyEvent_eq_zero_of_small_outerRadius : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : Nat),
+  (∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+      @LT.lt.{0} Int Int.instLTInt (@Nat.cast.{0} Int instNatCastInt R)
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98)))
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f seed)))) →
+    @Eq.{1} Nat
+      (Nat.card.{0}
+        (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent L inst D a seed
+            r R)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.natCard_intermediateLevelFamilyEvent_eq_zero_of_small_outerRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.natCard_intermediateLevelFamilyEvent_eq_zero_of_small_outerRadius|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.planarHeightFibre_apply_origin|∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @Eq.{1} Int
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      f
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.planarHeightFibre_apply_origin : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @Eq.{1} Int
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      f
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.planarHeightFibre_apply_origin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.planarHeightFibre_apply_origin|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|private|_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span|∀
+  {a b s : Int},
+  Or
+      (@Eq.{1} Int b
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Eq.{1} Int b
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    Or (And (@LE.le.{0} Int Int.instLEInt a s) (@LT.lt.{0} Int Int.instLTInt s b))
+        (And (@LE.le.{0} Int Int.instLEInt b s) (@LT.lt.{0} Int Int.instLTInt s a)) →
+      Or (@Eq.{1} Int a s) (@Eq.{1} Int b s)
+@_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span : ∀
+  {a b s : Int},
+  Or
+      (@Eq.{1} Int b
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Eq.{1} Int b
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    Or (And (@LE.le.{0} Int Int.instLEInt a s) (@LT.lt.{0} Int Int.instLTInt s b))
+        (And (@LE.le.{0} Int Int.instLEInt b s) (@LT.lt.{0} Int Int.instLTInt s a)) →
+      Or (@Eq.{1} Int a s) (@Eq.{1} Int b s)
+'_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|private|_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|private|_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span._proof_1_1|∀
+  {a b s : Int},
+  Or
+      (@Eq.{1} Int b
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Eq.{1} Int b
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    Or (And (@LE.le.{0} Int Int.instLEInt a s) (@LT.lt.{0} Int Int.instLTInt s b))
+        (And (@LE.le.{0} Int Int.instLEInt b s) (@LT.lt.{0} Int Int.instLTInt s a)) →
+      Not (Or (@Eq.{1} Int a s) (@Eq.{1} Int b s)) → False
+@_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span._proof_1_1 : ∀
+  {a b s : Int},
+  Or
+      (@Eq.{1} Int b
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Eq.{1} Int b
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) a
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    Or (And (@LE.le.{0} Int Int.instLEInt a s) (@LT.lt.{0} Int Int.instLTInt s b))
+        (And (@LE.le.{0} Int Int.instLEInt b s) (@LT.lt.{0} Int Int.instLTInt s a)) →
+      Not (Or (@Eq.{1} Int a s) (@Eq.{1} Int b s)) → False
+'_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|private|_private.SquareIce.TorusLimit.DKKLMIntermediateLevelScale.0.SquareIce.DKKLMIntermediateLevelGeometry.endpoint_eq_of_unit_step_span._proof_1_1|[propext,
+ Quot.sound]
+SCALE-DYNAMIC-MODULE-AUDIT-OK|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScale|total=19|publicGenerated=17|private=2|compilerMetadata=0|axiomInfoUnavailable=0
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale|(R :
+    Nat) →
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale : (R :
+    Nat) →
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._boxed|signatureUnavailable=true
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._boxed|[]
+SCALE-METADATA-ONLY-NO-CONSTANT-INFO|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._closed_0|signatureUnavailable=true
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._closed_0|[]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_1|∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit
+    SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_1 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit
+    SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_2|∀
+  (R : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    ∀ (z : Prod.{0, 0} Int Int),
+      And
+          (And
+            (And
+              (@LE.le.{0} Int Int.instLEInt
+                (@Neg.neg.{0} Int Int.instNegInt
+                  (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                  (@Prod.fst.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+              (@LE.le.{0} Int Int.instLEInt
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                  (@Prod.fst.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))))))
+            (And
+              (@LE.le.{0} Int Int.instLEInt
+                (@Neg.neg.{0} Int Int.instNegInt
+                  (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                  (@Prod.snd.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+              (@LE.le.{0} Int Int.instLEInt
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                  (@Prod.snd.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))))
+          (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+            (SquareIce.latticeRadius
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              z)) →
+        Not
+            (And
+              (And
+                (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt R)))
+              (And
+                (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt R)))) →
+          False
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_2 : ∀
+  (R : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    ∀ (z : Prod.{0, 0} Int Int),
+      And
+          (And
+            (And
+              (@LE.le.{0} Int Int.instLEInt
+                (@Neg.neg.{0} Int Int.instNegInt
+                  (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                  (@Prod.fst.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+              (@LE.le.{0} Int Int.instLEInt
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                  (@Prod.fst.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))))))
+            (And
+              (@LE.le.{0} Int Int.instLEInt
+                (@Neg.neg.{0} Int Int.instNegInt
+                  (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                  (@Prod.snd.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+              (@LE.le.{0} Int Int.instLEInt
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                  (@Prod.snd.{0, 0} Int Int
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))))))
+          (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+            (SquareIce.latticeRadius
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              z)) →
+        Not
+            (And
+              (And
+                (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt R)))
+              (And
+                (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt R))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt R)))) →
+          False
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_2|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_3|∀
+  (R : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_3 : ∀
+  (R : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R →
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_3|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_4|∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.SignedAgreementCircuit SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+    (SquareIce.signPow
+      (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_4 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.SignedAgreementCircuit SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+    (SquareIce.signPow
+      (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_4|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_5|∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+    (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+    (SquareIce.boundedComplementInterior
+      (@SquareIce.agreementCircuitPolygon
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+        ⋯))
+    (Pick.toReal
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_5 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+    (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+    (SquareIce.boundedComplementInterior
+      (@SquareIce.agreementCircuitPolygon
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+          SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily i)
+        ⋯))
+    (Pick.toReal
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_5' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._proof_5|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._simp_1|∀
+  {x z : Prod.{0, 0} Int Int} {n : Nat},
+  @Eq.{1} Prop
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.centeredFaceBox x n) z)
+    (And
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt n))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt n)))
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt n))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt n))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._simp_1 : ∀
+  {x z : Prod.{0, 0} Int Int} {n : Nat},
+  @Eq.{1} Prop
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.centeredFaceBox x n) z)
+    (And
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt n))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int z)
+            (@Prod.fst.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt n)))
+      (And
+        (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt n))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int z)
+            (@Prod.snd.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt n))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._simp_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily_scale._simp_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact|∃
+  z,
+  And
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily
+        (@Fin.mk (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      z)
+    (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact : ∃
+  z,
+  And
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concreteIntermediateLevelFamily
+        (@Fin.mk (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      z)
+    (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int z) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact._proof_1|Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+  False
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact._proof_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) →
+  False
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact._proof_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.concrete_negative_circuit_has_horizontal_contact._proof_1|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero|∀
+  (r : Nat) {δ : ENNReal},
+  @LE.le.{0} ENNReal ENNReal.instLE
+      (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+        (@instHMul.{0} ENNReal
+          (@Distrib.toMul.{0} ENNReal
+            (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+        δ
+        (@Nat.cast.{0} ENNReal
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          (Nat.card.{0}
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))))
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (Nat.card.{0}
+          (@Set.Elem.{0}
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              r (@OfNat.ofNat.{0} Nat (nat_lit 97) (instOfNatNat (nat_lit 97))))))) →
+    @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero : ∀
+  (r : Nat) {δ : ENNReal},
+  @LE.le.{0} ENNReal ENNReal.instLE
+      (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+        (@instHMul.{0} ENNReal
+          (@Distrib.toMul.{0} ENNReal
+            (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+        δ
+        (@Nat.cast.{0} ENNReal
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          (Nat.card.{0}
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32))))
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (Nat.card.{0}
+          (@Set.Elem.{0}
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.intermediateLevelFamilyEvent
+              (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯
+              SquareIce.TorusLimit.DKKLMAuxiliary.ProtectiveFiniteFibre.outerDomain
+              SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              r (@OfNat.ofNat.{0} Nat (nat_lit 97) (instOfNatNat (nat_lit 97))))))) →
+    @Eq.{1} ENNReal δ (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero._proof_1_1|Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 97) (instOfNatNat (nat_lit 97)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))) →
+  False
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero._proof_1_1 : Not
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 97) (instOfNatNat (nat_lit 97)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98)))) →
+  False
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.flatGauge32_outerRadius97_intermediate_count_delta_zero._proof_1_1|[propext,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.nonempty_radialIntermediateLevelFamily_iff_ninetyEight_le|∀
+  (R : Nat),
+  Iff
+    (Nonempty.{1}
+      (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R))
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R)
+SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.nonempty_radialIntermediateLevelFamily_iff_ninetyEight_le : ∀
+  (R : Nat),
+  Iff
+    (Nonempty.{1}
+      (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily
+        SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.radialHeight
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) R))
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 98) (instOfNatNat (nat_lit 98))) R)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.nonempty_radialIntermediateLevelFamily_iff_ninetyEight_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.HighHeightCircuitTransport.Client.nonempty_radialIntermediateLevelFamily_iff_ninetyEight_le|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-FULL-SIGNATURE|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32.eq_1|@Eq.{1}
+  (Prod.{0, 0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)
+    Bool)
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+  (@Prod.mk.{0, 0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1)
+    Bool
+    (@SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample
+      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_2)
+    Bool.false)
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32.eq_1 : @Eq.{1}
+  (Prod.{0, 0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))) ⋯)
+    Bool)
+  SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32
+  (@Prod.mk.{0, 0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_1)
+    Bool
+    (@SquareIce.TorusLimit.FiniteComponentFlipDLR.flatOddSample
+      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))
+      SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32._proof_2)
+    Bool.false)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SCALE-COLLECT-AXIOMS|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|publicGenerated|SquareIce.TorusLimit.DKKLMAuxiliary.SignedLowHeightObstruction.flatGauge32.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-DYNAMIC-MODULE-AUDIT-OK|module=SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient|total=15|publicGenerated=15|private=0|compilerMetadata=2|axiomInfoUnavailable=0
+Selected 2 of 1327 registered audits.
+Verified 2 audits and scanned 2127 local Lean source files.
+Only propext, Classical.choice and Quot.sound occur in audited declarations.
+Batched 0 safe audits into 0 bundles; 2 audits ran independently; 0 bundles replayed.
+Lean invocations including any fallback and reference replays: 2.
+	Command being timed: "python3 scripts/verify_square_ice_additions_batched.py --jobs 1 --audit NonFrozenAdaptiveProtectiveNumeratorAudit.lean --audit DKKLMIntermediateLevelScaleAudit.lean"
+	User time (seconds): 10.92
+	System time (seconds): 1.89
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7024848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 395978
+	Voluntary context switches: 4742
+	Involuntary context switches: 379
+	Swaps: 0
+	File system inputs: 71608
+	File system outputs: 632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

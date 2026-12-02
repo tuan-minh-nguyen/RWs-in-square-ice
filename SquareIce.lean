@@ -2225,3 +2225,5 @@ import SquareIce.Analysis.O3ChangingCellMatrixMixing
 import SquareIce.Analysis.O3ChangingCellMatrixMixingClient
 import SquareIce.TorusLimit.DKKLMIntermediateLevelScale
 import SquareIce.TorusLimit.DKKLMIntermediateLevelScaleClient
+import SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumerator
+import SquareIce.TorusLimit.NonFrozenAdaptiveProtectiveNumeratorClient
