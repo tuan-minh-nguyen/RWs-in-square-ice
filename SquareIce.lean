@@ -2211,3 +2211,5 @@ import SquareIce.TorusLimit.PlanarExternalOrderedCircuit
 import SquareIce.TorusLimit.PlanarExternalOrderedCircuitClient
 import SquareIce.TorusLimit.FiniteComponentSignRecord
 import SquareIce.TorusLimit.FiniteComponentSignRecordClient
+import SquareIce.Analysis.O2MassZeroFaceLengthLp
+import SquareIce.Analysis.O2MassZeroFaceLengthLpClient
