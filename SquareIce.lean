@@ -2193,3 +2193,5 @@ import SquareIce.Probability.QuenchedJ1ChangingTerminalL2Covariance
 import SquareIce.Probability.QuenchedJ1ChangingTiledTerminalClient
 import SquareIce.TorusLimit.DKKLMNormalizedCircuitLaw
 import SquareIce.TorusLimit.DKKLMNormalizedCircuitLawClient
+import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepair
+import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepairClient

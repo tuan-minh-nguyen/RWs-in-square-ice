@@ -1259,6 +1259,7 @@ AUDITS = [
     "O2MassZeroFirstRawMatrixAudit.lean",
     "ChangingTerminalCovarianceAudit.lean",
     "DKKLMNormalizedCircuitLawAudit.lean",
+    "AdaptivePolarFibreSupportRepairAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
