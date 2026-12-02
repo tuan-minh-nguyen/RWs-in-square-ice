@@ -1252,6 +1252,7 @@ AUDITS = [
     "DKKLMHighHeightCircuitTransportAudit.lean",
     "SecondFamilyMassZeroScalarStrongAudit.lean",
     "OriginalBackwardExactPositiveMassAudit.lean",
+    "O3ChangingCellFairInitialAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
