@@ -1384,6 +1384,7 @@ AUDITS = [
     "PlanarExternalOrderedCircuitAudit.lean",
     "FiniteComponentSignRecordAudit.lean",
     "O2MassZeroFaceLengthLpAudit.lean",
+    "DCKMOGeneratedDomainApplicationAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
