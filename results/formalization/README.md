@@ -425,8 +425,8 @@ and `thm:main` remain open.
 ## Build
 
 The current verification gate is documented in
-[SMX6DB2ZF_FULL_VERIFICATION.md](SMX6DB2ZF_FULL_VERIFICATION.md): **2,103
-modules** and **1,315 registered audits** passed at source revision `32e7548`,
+[SMX6GXT9I_FULL_VERIFICATION.md](SMX6GXT9I_FULL_VERIFICATION.md): **2,119
+modules** and **1,323 registered audits** passed at source revision `edafc81`,
 with permitted axioms only. Its compressed full log, per-audit receipt and
 bounded mathematical scope are linked there. Earlier consolidation and
 verification records remain available. The build uses exact dependency-aware
