@@ -2200,3 +2200,4 @@ import SquareIce.TorusLimit.PlanarExternalExteriorSidesClient
 import SquareIce.TorusLimit.MeasurablePlanarExteriorSelection
 import SquareIce.TorusLimit.MeasurablePlanarExteriorSelectionClient
 import SquareIce.TorusLimit.MeasurablePlanarExteriorCellMomentsClient
+import SquareIce.Analysis.O3ChangingCellOuterMoment
