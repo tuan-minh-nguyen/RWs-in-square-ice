@@ -1233,6 +1233,8 @@ AUDITS = [
     "DKKLMExteriorFiniteEnergyAudit.lean",
     "B2A2MassZeroGlobalStrongAudit.lean",
     "BacktrackingVerticalHighestAudit.lean",
+    "O2MassZeroFaceEqMul3Audit.lean",
+    "OriginalBackwardReverseFiltrationMaximalAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
