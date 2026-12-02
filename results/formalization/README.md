@@ -424,12 +424,14 @@ and `thm:main` remain open.
 
 ## Build
 
-The current consolidation gate is documented in
-[CONSOLIDATION_MAIN.md](CONSOLIDATION_MAIN.md): **1,986 modules** and **1,251
-registered audits** passed at source revision `d7ad3aa`, with permitted axioms
-only. Its full log, per-audit receipt and preservation analysis are linked
-there. This is an exact-cache dependency-aware gate, not a cold-cache build;
-the manuscript and main mathematical obligations remain open.
+The current verification gate is documented in
+[SMX5OPZ16_FULL_VERIFICATION.md](SMX5OPZ16_FULL_VERIFICATION.md): **1,994
+modules** and **1,259 registered audits** passed at source revision `46473b5`,
+with permitted axioms only. Its full log, per-audit receipt and bounded
+mathematical scope are linked there. The earlier
+[CONSOLIDATION_MAIN.md](CONSOLIDATION_MAIN.md) record remains available. Both
+gates use exact dependency-aware caches, not cold-cache builds; the manuscript
+and main mathematical obligations remain open.
 
 From the repository root:
 
