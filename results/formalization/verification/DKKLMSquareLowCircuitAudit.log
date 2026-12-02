@@ -1,0 +1,2082 @@
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenFace_of_mem_squareEvenBoundary|∀
+  {a m : Int} {z : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a m) z →
+    SquareIce.EvenFace z
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenFace_of_mem_squareEvenBoundary : ∀ {a m : Int}
+  {z : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a m) z →
+    SquareIce.EvenFace z
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenFace_of_mem_squareEvenBoundary' does not depend on any axioms
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenFace_of_mem_squareEvenBoundary|[]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenSpin_squareEvenBoundaryWalk_eq_one_of_extension|∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        ∀ {z : SquareIce.InfiniteVolume.Lattice},
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) z →
+            @Eq.{1} Int (SquareIce.evenSpin f z) (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenSpin_squareEvenBoundaryWalk_eq_one_of_extension : ∀ {a : Int}
+  {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        ∀ {z : SquareIce.InfiniteVolume.Lattice},
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) z →
+            @Eq.{1} Int (SquareIce.evenSpin f z) (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenSpin_squareEvenBoundaryWalk_eq_one_of_extension' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.evenSpin_squareEvenBoundaryWalk_eq_one_of_extension|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero|∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit f
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero : ∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit f
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_1|∀
+  {m : Nat} (k : Nat),
+  @Eq.{1} Nat m
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+        (@instHAdd.{0} Nat (@Distrib.toAdd.{0} Nat (@instDistribOfSemiring.{0} Nat Nat.instSemiring)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat
+          (@instHMul.{0} Nat (@Distrib.toMul.{0} Nat (@instDistribOfSemiring.{0} Nat Nat.instSemiring)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Nat (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} Nat
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Nat
+                  (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Nat
+                    (@Semiring.toNonAssocSemiring.{0} Nat Nat.instSemiring))))
+              Odd._proof_1))
+          k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1)
+          (@One.toOfNat1.{0} Nat
+            (@AddMonoidWithOne.toOne.{0} Nat
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Nat
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Nat
+                  (@Semiring.toNonAssocSemiring.{0} Nat Nat.instSemiring))))))) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) m)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) →
+      False
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_1 : ∀
+  {m : Nat} (k : Nat),
+  @Eq.{1} Nat m
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+        (@instHAdd.{0} Nat (@Distrib.toAdd.{0} Nat (@instDistribOfSemiring.{0} Nat Nat.instSemiring)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat
+          (@instHMul.{0} Nat (@Distrib.toMul.{0} Nat (@instDistribOfSemiring.{0} Nat Nat.instSemiring)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Nat (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} Nat
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Nat
+                  (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Nat
+                    (@Semiring.toNonAssocSemiring.{0} Nat Nat.instSemiring))))
+              Odd._proof_1))
+          k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1)
+          (@One.toOfNat1.{0} Nat
+            (@AddMonoidWithOne.toOne.{0} Nat
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Nat
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Nat
+                  (@Semiring.toNonAssocSemiring.{0} Nat Nat.instSemiring))))))) →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) m)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) →
+      False
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_1|[propext,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_2|∀
+  {a : Int} {m : Nat} (i : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@List.length.{0} (Prod.{0, 0} Int Int) (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)) →
+    Not
+        (@LT.lt.{0} Nat instLTNat i
+          (@List.length.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))) →
+      False
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_2 : ∀
+  {a : Int} {m : Nat} (i : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@List.length.{0} (Prod.{0, 0} Int Int) (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)) →
+    Not
+        (@LT.lt.{0} Nat instLTNat i
+          (@List.length.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))) →
+      False
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exactLevelAgreementCircuit_squareEvenBoundaryWalk_zero._proof_1_2|[propext,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exists_squareEvenBoundary_zeroCircuit_enclosure|∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        have r :=
+          @Prod.mk.{0, 0} Real Real
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)));
+        ∃ u p,
+          And
+            (@SimpleGraph.Walk.IsCycle.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                (@Nat.cast.{0} Int instNatCastInt m))
+              u p)
+            (And
+              (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.map.{0, 0}
+                  (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      x)
+                  SquareIce.InfiniteVolume.Lattice
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      x)
+                  (@SimpleGraph.Walk.support.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    u u p))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+              (And
+                (SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit f
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+                (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      u u p))
+                  r)))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exists_squareEvenBoundary_zeroCircuit_enclosure : ∀ {a : Int}
+  {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        have r :=
+          @Prod.mk.{0, 0} Real Real
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)));
+        ∃ u p,
+          And
+            (@SimpleGraph.Walk.IsCycle.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast.{0} Int instNatCastInt m)))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                (@Nat.cast.{0} Int instNatCastInt m))
+              u p)
+            (And
+              (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.map.{0, 0}
+                  (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      x)
+                  SquareIce.InfiniteVolume.Lattice
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+                    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      x)
+                  (@SimpleGraph.Walk.support.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    u u p))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+              (And
+                (SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit f
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+                (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      u u p))
+                  r)))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exists_squareEvenBoundary_zeroCircuit_enclosure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.exists_squareEvenBoundary_zeroCircuit_enclosure|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.signedAgreementCircuit_squareEvenBoundaryWalk_one|∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        SquareIce.SignedAgreementCircuit f (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.signedAgreementCircuit_squareEvenBoundaryWalk_one : ∀ {a : Int}
+  {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        SquareIce.SignedAgreementCircuit f (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.signedAgreementCircuit_squareEvenBoundaryWalk_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.signedAgreementCircuit_squareEvenBoundaryWalk_one|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenBoundaryWalk_eq_zero_of_extension|∀
+  {a : Int} {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        ∀ {z : SquareIce.InfiniteVolume.Lattice},
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) z →
+            @Eq.{1} Int (f z) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenBoundaryWalk_eq_zero_of_extension : ∀ {a : Int}
+  {m : Nat},
+  @Odd.{0} Nat Nat.instSemiring m →
+    ∀ (f : SquareIce.InfiniteVolume.Lattice → Int)
+      (g :
+        @SquareIce.RaySpinkaPlanarFKG.SignedHom
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a (@Nat.cast.{0} Int instNatCastInt m)))),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+          (hz :
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a (@Nat.cast.{0} Int instNatCastInt m))
+              z),
+          @Eq.{1} Int (f z)
+            (@Subtype.val.{1}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)) →
+                Int)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m)) →
+                    Int)
+                  (@Sublattice.{0}
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Pi.instLattice.{0, 0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)))
+                      (fun a => Int) fun i => instLatticeInt))
+                  (@SetLike.instMembership.{0, 0}
+                    (@Sublattice.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt))
+                    (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                          (@Nat.cast.{0} Int instNatCastInt m)) →
+                      Int)
+                    (@Sublattice.instSetLike.{0}
+                      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)) →
+                        Int)
+                      (@Pi.instLattice.{0, 0}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                            (@Nat.cast.{0} Int instNatCastInt m)))
+                        (fun a => Int) fun i => instLatticeInt)))
+                  (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m)))
+                  x)
+              (@Subtype.val.{1}
+                (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                    (@Nat.cast.{0} Int instNatCastInt m)))
+                (fun h =>
+                  @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                        (@Nat.cast.{0} Int instNatCastInt m))
+                      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a
+                        (@Nat.cast.{0} Int instNatCastInt m)))
+                    h)
+                g)
+              (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a
+                      (@Nat.cast.{0} Int instNatCastInt m))
+                    x)
+                z hz))) →
+        ∀ {z : SquareIce.InfiniteVolume.Lattice},
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) z →
+            @Eq.{1} Int (f z) (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenBoundaryWalk_eq_zero_of_extension' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenBoundaryWalk_eq_zero_of_extension|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenZeroBoundary_apply_zero|∀
+  {a m : Int}
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+  (z :
+    @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a m)
+      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) x)
+        z) →
+    @Eq.{1} Int
+      (@Subtype.val.{1}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+          Int)
+        (fun x =>
+          @Membership.mem.{0, 0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Sublattice.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt))
+            (@SetLike.instMembership.{0, 0}
+              (@Sublattice.{0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                  Int)
+                (@Pi.instLattice.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                  (fun a => Int) fun i => instLatticeInt))
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Sublattice.instSetLike.{0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                  Int)
+                (@Pi.instLattice.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                  (fun a => Int) fun i => instLatticeInt)))
+            (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+            x)
+        (@Subtype.val.{1}
+          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          (fun h =>
+            @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+              h)
+          g)
+        z)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenZeroBoundary_apply_zero : ∀ {a m : Int}
+  (g :
+    @SquareIce.RaySpinkaPlanarFKG.SignedHom (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+      (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m)))
+  (z :
+    @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a m)
+      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) x)
+        z) →
+    @Eq.{1} Int
+      (@Subtype.val.{1}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+          Int)
+        (fun x =>
+          @Membership.mem.{0, 0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Sublattice.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt))
+            (@SetLike.instMembership.{0, 0}
+              (@Sublattice.{0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                  Int)
+                (@Pi.instLattice.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                  (fun a => Int) fun i => instLatticeInt))
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Sublattice.instSetLike.{0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                  Int)
+                (@Pi.instLattice.{0, 0}
+                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                  (fun a => Int) fun i => instLatticeInt)))
+            (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+            x)
+        (@Subtype.val.{1}
+          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          (fun h =>
+            @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+              h)
+          g)
+        z)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenZeroBoundary_apply_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.squareEvenZeroBoundary_apply_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  And
+      (@Eq.{1} Int
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int u)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@Eq.{1} Int
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int u)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    SquareIce.DiagonalAdjacent u v
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  And
+      (@Eq.{1} Int
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int u)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@Eq.{1} Int
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int u)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    SquareIce.DiagonalAdjacent u v
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_1|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  Not
+      (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    False
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_1 : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  Not
+      (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    False
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_1|[propext,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_2|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_2 : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_2|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_3|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@Neg.neg.{0} Int
+          (@NegZeroClass.toNeg.{0} Int
+            (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+              (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+                (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                  (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_3 : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@Neg.neg.{0} Int
+          (@NegZeroClass.toNeg.{0} Int
+            (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+              (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+                (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                  (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_3|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_4|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@Neg.neg.{0} Int
+        (@NegZeroClass.toNeg.{0} Int
+          (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+            (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+              (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_4 : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@Neg.neg.{0} Int
+        (@NegZeroClass.toNeg.{0} Int
+          (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+            (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+              (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_4|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_5|∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@Neg.neg.{0} Int
+        (@NegZeroClass.toNeg.{0} Int
+          (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+            (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+              (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@Neg.neg.{0} Int
+          (@NegZeroClass.toNeg.{0} Int
+            (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+              (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+                (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                  (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+@_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_5 : ∀
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+        (@Prod.fst.{0, 0} Int Int u))
+      (@Neg.neg.{0} Int
+        (@NegZeroClass.toNeg.{0} Int
+          (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+            (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+              (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} Int
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+          (@Prod.snd.{0, 0} Int Int u))
+        (@Neg.neg.{0} Int
+          (@NegZeroClass.toNeg.{0} Int
+            (@SubNegZeroMonoid.toNegZeroClass.{0} Int
+              (@SubtractionMonoid.toSubNegZeroMonoid.{0} Int
+                (@SubtractionCommMonoid.toSubtractionMonoid.{0} Int
+                  (@AddCommGroup.toDivisionAddCommMonoid.{0} Int Int.instAddCommGroup)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Not
+          (Or
+            (And
+              (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+              (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+            (Or
+              (And
+                (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (Or
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (And
+                  (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int v)
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                  (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int v)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int u)
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))) →
+        False
+'_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_5' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuit|private|_private.SquareIce.Probability.DKKLMSquareLowCircuit.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.diagonalAdjacent_of_abs_eq_one._proof_1_5|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-DYNAMIC-MODULE-AUDIT-OK|module=SquareIce.Probability.DKKLMSquareLowCircuit|total=15|publicGenerated=9|private=6|compilerMetadata=0|axiomInfoUnavailable=0
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_enclosure|∃
+  u p,
+  And
+    (@SimpleGraph.Walk.IsCycle.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+        (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+      u p)
+    (And
+      (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (@List.map.{0, 0}
+          (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+              x)
+          SquareIce.InfiniteVolume.Lattice
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+              x)
+          (@SimpleGraph.Walk.support.{0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            u u p))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+      (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            u u p))
+        (@Prod.mk.{0, 0} Real Real
+          (@Neg.neg.{0} Real Real.instNeg
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+          (@Neg.neg.{0} Real Real.instNeg
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_enclosure : ∃ u p,
+  And
+    (@SimpleGraph.Walk.IsCycle.{0}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+        (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+      u p)
+    (And
+      (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (@List.map.{0, 0}
+          (@Subtype.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+              x)
+          SquareIce.InfiniteVolume.Lattice
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice fun x =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+              x)
+          (@SimpleGraph.Walk.support.{0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+                (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            u u p))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+      (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.boundedComplement
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkTrace
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5))))
+            u u p))
+        (@Prod.mk.{0, 0} Real Real
+          (@Neg.neg.{0} Real Real.instNeg
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+          (@Neg.neg.{0} Real Real.instNeg
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_enclosure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_enclosure|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_exactLowCircuit|SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_exactLowCircuit : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit
+  SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_exactLowCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_exactLowCircuit|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_length|@Eq.{1}
+  Nat
+  (@List.length.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 23) (instOfNatNat (nat_lit 23)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_length : @Eq.{1} Nat
+  (@List.length.{0} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 23) (instOfNatNat (nat_lit 23)))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_length' does not depend on any axioms
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.client_n_one_length|[]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight|SquareIce.InfiniteVolume.Lattice →
+  Int
+SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight : SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-FULL-SIGNATURE|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight_agrees_squareZeroReference|∀
+  (a m : Int) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz :
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) z),
+  @Eq.{1} Int (SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight z)
+    (@Subtype.val.{1}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+        Int)
+      (fun x =>
+        @Membership.mem.{0, 0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+            Int)
+          (@Sublattice.{0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Pi.instLattice.{0, 0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+              (fun a => Int) fun i => instLatticeInt))
+          (@SetLike.instMembership.{0, 0}
+            (@Sublattice.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt))
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Sublattice.instSetLike.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt)))
+          (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          x)
+      (@Subtype.val.{1}
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+        (fun h =>
+          @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+            h)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroReference a m))
+      (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) x)
+        z hz))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight_agrees_squareZeroReference : ∀ (a m : Int)
+  (z : SquareIce.InfiniteVolume.Lattice)
+  (hz :
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) z),
+  @Eq.{1} Int (SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight z)
+    (@Subtype.val.{1}
+      (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+        Int)
+      (fun x =>
+        @Membership.mem.{0, 0}
+          (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+            Int)
+          (@Sublattice.{0}
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Pi.instLattice.{0, 0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+              (fun a => Int) fun i => instLatticeInt))
+          (@SetLike.instMembership.{0, 0}
+            (@Sublattice.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt))
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+              Int)
+            (@Sublattice.instSetLike.{0}
+              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) →
+                Int)
+              (@Pi.instLattice.{0, 0}
+                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+                (fun a => Int) fun i => instLatticeInt)))
+          (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+          x)
+      (@Subtype.val.{1}
+        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m))
+        (fun h =>
+          @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+            (@SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.data
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m)
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroBoundary a m))
+            h)
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenZeroReference a m))
+      (@Subtype.mk.{1} SquareIce.InfiniteVolume.Lattice
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenDomainFaces a m) x)
+        z hz))
+'SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight_agrees_squareZeroReference' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+LOWCIRCUIT-COLLECT-AXIOMS|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|publicGenerated|SquareIce.RaySpinka.DCKMOBoundaryPushing.LowCircuit.Client.globalParityHeight_agrees_squareZeroReference|[propext,
+ Classical.choice,
+ Quot.sound]
+LOWCIRCUIT-DYNAMIC-MODULE-AUDIT-OK|module=SquareIce.Probability.DKKLMSquareLowCircuitClient|total=5|publicGenerated=5|private=0|compilerMetadata=0|axiomInfoUnavailable=0
