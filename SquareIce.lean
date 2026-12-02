@@ -2207,3 +2207,5 @@ import SquareIce.Probability.ChangingCorrectedPhysicalOccupation
 import SquareIce.Probability.ChangingTiledPhysicalOccupationClient
 import SquareIce.Probability.OriginalBackwardEndpointChannel
 import SquareIce.Probability.OriginalBackwardEndpointChannelClient
+import SquareIce.TorusLimit.PlanarExternalOrderedCircuit
+import SquareIce.TorusLimit.PlanarExternalOrderedCircuitClient
