@@ -1382,6 +1382,7 @@ AUDITS = [
     "ChangingPhysicalOccupationAudit.lean",
     "OriginalBackwardEndpointChannelAudit.lean",
     "PlanarExternalOrderedCircuitAudit.lean",
+    "FiniteComponentSignRecordAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

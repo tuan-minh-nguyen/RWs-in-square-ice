@@ -2209,3 +2209,5 @@ import SquareIce.Probability.OriginalBackwardEndpointChannel
 import SquareIce.Probability.OriginalBackwardEndpointChannelClient
 import SquareIce.TorusLimit.PlanarExternalOrderedCircuit
 import SquareIce.TorusLimit.PlanarExternalOrderedCircuitClient
+import SquareIce.TorusLimit.FiniteComponentSignRecord
+import SquareIce.TorusLimit.FiniteComponentSignRecordClient
