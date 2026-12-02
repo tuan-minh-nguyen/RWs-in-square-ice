@@ -1245,6 +1245,7 @@ AUDITS = [
     "B1A2MassZeroRawMatrixAudit.lean",
     "O3NativeProtectedProbabilityAudit.lean",
     "LowerWitnessHighestAudit.lean",
+    "DKKLMBothZeroSmallScaleAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
