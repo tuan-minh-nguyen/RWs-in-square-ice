@@ -409,6 +409,8 @@ import SquareIce.Analysis.B2A2MassZeroAugmentedAction
 import SquareIce.Analysis.B2A2MassZeroAugmentedActionClient
 import SquareIce.Analysis.B2A2MassZeroDuality
 import SquareIce.Analysis.B2A2MassZeroDualityClient
+import SquareIce.Analysis.B2A2MassZeroPeriodicPhaseAction
+import SquareIce.Analysis.B2A2MassZeroPeriodicPhaseActionClient
 import SquareIce.Probability.AdaptiveDomainMarkov
 import SquareIce.TorusLimit.WiredRootedPathFKG
 import SquareIce.Analysis.RawConvolutionYoung

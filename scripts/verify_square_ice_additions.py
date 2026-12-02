@@ -317,6 +317,7 @@ AUDITS = [
     "B2A2MassZeroRawL2Audit.lean",
     "B2A2MassZeroAugmentedActionAudit.lean",
     "B2A2MassZeroDualityAudit.lean",
+    "B2A2MassZeroPeriodicPhaseActionAudit.lean",
     "AdaptiveDomainMarkovAudit.lean",
     "WiredRootedPathFKGAudit.lean",
     "MassiveB1A2UntruncatedL2Audit.lean",
