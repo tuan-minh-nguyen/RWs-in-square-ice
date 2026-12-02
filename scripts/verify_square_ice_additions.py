@@ -1257,6 +1257,7 @@ AUDITS = [
     "PlanarExteriorSeedIdentificationAudit.lean",
     "CommonLawDyadicCellMomentsAudit.lean",
     "O2MassZeroFirstRawMatrixAudit.lean",
+    "ChangingTerminalCovarianceAudit.lean",
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
