@@ -1,0 +1,67 @@
+SOURCE=32e7548178f990e7660e4ad26503d6762c689738
+REF=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main6-reference/results/formalization/verification
+REGISTERED_AUDITS=1315
+RAW_BYTES=196085397
+RAW_LINES=2571656
+RAW_SHA256=feb87dc247a6726d5bf366bcf85abd8c0da053de461964177ad05e8ca3de257e
+COMPRESSED_BYTES=2109780
+COMPRESSED_SHA256=a090c0ed3acca09684e05c8e8062fada1009539f20ffff2e0f10621805eaa841
+DECOMPRESSION_SHA256_VERIFIED=feb87dc247a6726d5bf366bcf85abd8c0da053de461964177ad05e8ca3de257e
+XZ_INTEGRITY=PASS
+MANIFEST_GENERATED=ONE_ENTRY_PER_REGISTERED_AUDIT
+
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 8)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        μ →
+      @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst
+        (fun x =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (f x)
+              (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))))
+            (d x))
+        μ
+_private.SquareIce.Analysis.O2ActualCurrentMoments.0.SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments.integrable_mixed_eight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 194 declarations in SquareIce.Analysis.O2ActualCurrentMoments
+Verified 1315 audits and scanned 2103 local Lean source files.
+Only propext, Classical.choice and Quot.sound occur in audited declarations.
+Batched 1026 safe audits into 33 bundles; 289 audits ran independently; 0 bundles replayed.
+Lean invocations including any fallback and reference replays: 327.
+Reference-covered logs compared: 864; new audits without references: 451.
+Reference mismatches repaired by independent replay: 5.
+PASS: every reference-covered recovered audit log is byte-identical to /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main6-reference/results/formalization/verification.
+	Command being timed: "python3 scripts/verify_square_ice_additions_batched.py --jobs 2 --batch-size 32 --reference-dir /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/main-o123-next2-integration/../main6-reference/results/formalization/verification"
+	User time (seconds): 3386.56
+	System time (seconds): 348.41
+	Percent of CPU this job got: 202%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 30:46.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7726924
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3383
+	Minor (reclaiming a frame) page faults: 76650289
+	Voluntary context switches: 536750
+	Involuntary context switches: 253239
+	Swaps: 0
+	File system inputs: 2358272
+	File system outputs: 858680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
