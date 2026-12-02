@@ -1,0 +1,601 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start
+        (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start s
+        z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) s →
+    @Eq.{1} ((fun x => Complex) i)
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        ((fun x => Complex) i) Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real ((fun x => Complex) i) Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} ((fun x => Complex) i) Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        @HMul.hMul.{0, 0, 0} ((fun x => Complex) i) ((fun x => Complex) j) ((fun x => Complex) i)
+          (@instHMul.{0} ((fun x => Complex) i) Complex.instMul)
+          (@WithLp.ofLp.{0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) i)
+          (@DFunLike.coe.{1, 1, 1}
+            (@RingHom.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            ((fun x => Complex) j) (fun x => (fun x => Complex) j)
+            (@RingHom.instFunLike.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            (@starRingEnd.{0} ((fun x => Complex) j) Complex.instCommSemiring Complex.instStarRing)
+            (@WithLp.ofLp.{0}
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) j)))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s z)
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation : ∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @Eq.{1} Complex
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) t)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+      (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+        (@instHPow.{0, 0} Complex Nat
+          (@NPow.toPow.{0} Complex (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+        (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t z))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub : ∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {r t : NNReal},
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) r t →
+    @Eq.{1} Complex
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+        r t)
+      (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+        (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+          (@instHPow.{0, 0} Complex Nat
+            (@NPow.toPow.{0} Complex
+              (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+          (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t
+              z)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start r
+              z)))
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero|∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start s
+        z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start s
+        z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+'SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_eq_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero|∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start
+        (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Complex
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start
+        (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) z)
+    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+'SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_hermitianCompletedHoldingResidual_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos|∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) s →
+    @Eq.{1} ((fun x => Complex) i)
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        ((fun x => Complex) i) Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real ((fun x => Complex) i) Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} ((fun x => Complex) i) Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        @HMul.hMul.{0, 0, 0} ((fun x => Complex) i) ((fun x => Complex) j) ((fun x => Complex) i)
+          (@instHMul.{0} ((fun x => Complex) i) Complex.instMul)
+          (@WithLp.ofLp.{0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) i)
+          (@DFunLike.coe.{1, 1, 1}
+            (@RingHom.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            ((fun x => Complex) j) (fun x => (fun x => Complex) j)
+            (@RingHom.instFunLike.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            (@starRingEnd.{0} ((fun x => Complex) j) Complex.instCommSemiring Complex.instStarRing)
+            (@WithLp.ofLp.{0}
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) j)))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s z)
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) s →
+    @Eq.{1} ((fun x => Complex) i)
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        ((fun x => Complex) i) Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real ((fun x => Complex) i) Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} ((fun x => Complex) i) Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        @HMul.hMul.{0, 0, 0} ((fun x => Complex) i) ((fun x => Complex) j) ((fun x => Complex) i)
+          (@instHMul.{0} ((fun x => Complex) i) Complex.instMul)
+          (@WithLp.ofLp.{0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) i)
+          (@DFunLike.coe.{1, 1, 1}
+            (@RingHom.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            ((fun x => Complex) j) (fun x => (fun x => Complex) j)
+            (@RingHom.instFunLike.{0, 0} ((fun x => Complex) j) ((fun x => Complex) j)
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring))
+              (@Semiring.toNonAssocSemiring.{0} ((fun x => Complex) j)
+                (@CommSemiring.toSemiring.{0} ((fun x => Complex) j) Complex.instCommSemiring)))
+            (@starRingEnd.{0} ((fun x => Complex) j) Complex.instCommSemiring Complex.instStarRing)
+            (@WithLp.ofLp.{0}
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) j)))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start s z)
+'SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.integral_realizedHermitianProduct_eq_occupation_of_pos|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub|∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {r t : NNReal},
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) r t →
+    @Eq.{1} Complex
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+        r t)
+      (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+        (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+          (@instHPow.{0, 0} Complex Nat
+            (@NPow.toPow.{0} Complex
+              (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+          (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t
+              z)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start r
+              z)))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub : ∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {r t : NNReal},
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) r t →
+    @Eq.{1} Complex
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+        r t)
+      (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+        (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+          (@instHPow.{0, 0} Complex Nat
+            (@NPow.toPow.{0} Complex
+              (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+          (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t
+              z)
+          (@MeasureTheory.integral.{0, 0}
+            (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start r
+              z)))
+'SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_eq_integral_occupation_sub|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation|∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @Eq.{1} Complex
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) t)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+      (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+        (@instHPow.{0, 0} Complex Nat
+          (@NPow.toPow.{0} Complex (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+        (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t z))
+SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation : ∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @Eq.{1} Complex
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) t)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+      (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+        (@instHPow.{0, 0} Complex Nat
+          (@NPow.toPow.{0} Complex (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+        (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@MeasureTheory.integral.{0, 0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          instInnerProductSpaceRealComplex)
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start t z))
+'SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.CorrectedNaturalPhysicalResidualMean.normalizedRealizedCorrectedIncrementCovariance_zero_left_eq_occupation|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_BEGIN|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance.eq_1
+PHYSICAL_RESIDUAL_AUDIT_SIGNATURE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance.eq_1|∀
+  (a : Real) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  @Eq.{1} Complex
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start s
+      t)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+      (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+        (@instHPow.{0, 0} Complex Nat
+          (@NPow.toPow.{0} Complex (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+        (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.realizedCorrectedIncrementCovariance i j F ω start s t))
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance.eq_1 : ∀ (a : Real)
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  @Eq.{1} Complex
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω start s
+      t)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+      (@HPow.hPow.{0, 0, 0} Complex Nat Complex
+        (@instHPow.{0, 0} Complex Nat
+          (@NPow.toPow.{0} Complex (@Monoid.toNPow.{0} Complex (@Semiring.toMonoid.{0} Complex Complex.instSemiring))))
+        (@Inv.inv.{0} Complex Complex.instInv ↑a) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.realizedCorrectedIncrementCovariance i j F ω start s t))
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+PHYSICAL_RESIDUAL_AUDIT_AXIOMS|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|publicGenerated|SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+PHYSICAL_RESIDUAL_AUDIT_DONE|SquareIce.Probability.CorrectedNaturalPhysicalResidualMean|total=6|publicGenerated=6|private=0|indexOnly=0|required=5
