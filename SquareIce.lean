@@ -2170,3 +2170,5 @@ import SquareIce.TorusLimit.DKKLMSmallScaleCircuitLaw
 import SquareIce.TorusLimit.DKKLMSmallScaleCircuitLawClient
 import SquareIce.Probability.OriginalBackwardStoppedInterval
 import SquareIce.Analysis.O3ChangingCellMeanMatrixClient
+import SquareIce.Analysis.O3NativeProtectedPositivity
+import SquareIce.Analysis.O3NativeProtectedPositiveRecursion
