@@ -1,0 +1,2747 @@
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour|(SquareIce.InfiniteVolume.Lattice →
+    Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        Int → Nat → List.{0} SquareIce.InfiniteVolume.Lattice → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour : (SquareIce.InfiniteVolume.Lattice →
+    Int) →
+  SquareIce.InfiniteVolume.Lattice →
+    Nat →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        Int → Nat → List.{0} SquareIce.InfiniteVolume.Lattice → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {v : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower d) v →
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {v : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower d) v →
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_1|∀
+  {α : Type u_1} {a : α} {s t : List.{u_1} α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@HAppend.hAppend.{u_1, u_1, u_1} (List.{u_1} α) (List.{u_1} α) (List.{u_1} α)
+        (@instHAppendOfAppend.{u_1} (List.{u_1} α) (@List.instAppend.{u_1} α)) s t)
+      a)
+    (Or (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) s a)
+      (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) t a))
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_1.{u_1} : ∀
+  {α : Type u_1} {a : α} {s t : List.{u_1} α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@HAppend.hAppend.{u_1, u_1, u_1} (List.{u_1} α) (List.{u_1} α) (List.{u_1} α)
+        (@instHAppendOfAppend.{u_1} (List.{u_1} α) (@List.instAppend.{u_1} α)) s t)
+      a)
+    (Or (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) s a)
+      (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) t a))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_1' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_1|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_2|∀
+  {α : Type u_1} {b : α} {l : List.{u_1} α} {a : α},
+  @Eq.{1} Prop (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) (@List.cons.{u_1} α b l) a)
+    (Or (@Eq.{u_1 + 1} α a b) (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) l a))
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_2.{u_1} : ∀
+  {α : Type u_1} {b : α} {l : List.{u_1} α} {a : α},
+  @Eq.{1} Prop (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) (@List.cons.{u_1} α b l) a)
+    (Or (@Eq.{u_1 + 1} α a b) (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) l a))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_2' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_lower_of_mem_lowerPrefix._simp_1_2|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_left|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+    (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_left : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+    (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_left' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_left|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {v : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d) v →
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper v
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {v : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d) v →
+    @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper v
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_1|∀
+  {α : Type u_1} {a : α} {s t : List.{u_1} α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@HAppend.hAppend.{u_1, u_1, u_1} (List.{u_1} α) (List.{u_1} α) (List.{u_1} α)
+        (@instHAppendOfAppend.{u_1} (List.{u_1} α) (@List.instAppend.{u_1} α)) s t)
+      a)
+    (Or (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) s a)
+      (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) t a))
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_1.{u_1} : ∀
+  {α : Type u_1} {a : α} {s t : List.{u_1} α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@HAppend.hAppend.{u_1, u_1, u_1} (List.{u_1} α) (List.{u_1} α) (List.{u_1} α)
+        (@instHAppendOfAppend.{u_1} (List.{u_1} α) (@List.instAppend.{u_1} α)) s t)
+      a)
+    (Or (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) s a)
+      (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) t a))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_1' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_1|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_2|∀
+  {α : Type u_1} {b : α} {l : List.{u_1} α} {a : α},
+  @Eq.{1} Prop (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) (@List.cons.{u_1} α b l) a)
+    (Or (@Eq.{u_1 + 1} α a b) (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) l a))
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_2.{u_1} : ∀
+  {α : Type u_1} {b : α} {l : List.{u_1} α} {a : α},
+  @Eq.{1} Prop (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) (@List.cons.{u_1} α b l) a)
+    (Or (@Eq.{u_1 + 1} α a b) (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α) l a))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_2' depends on axioms: [propext]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.mem_upper_of_mem_upperPrefix._simp_1_2|[propext]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix_nodup|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower),
+  @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice upper →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix_nodup : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower),
+  @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice upper →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice
+      (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix_nodup' depends on axioms: [propext,
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix_nodup|[propext,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign y : Int},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n dir sign z upper →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice upper →
+      @SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.SeparatedBelow upper lower d y →
+        @LT.lt.{0} Nat instLTNat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper lower d))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign y : Int},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n dir sign z upper →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice upper →
+      @SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.SeparatedBelow upper lower d y →
+        @LT.lt.{0} Nat instLTNat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper lower d))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt._proof_1_1|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int},
+  @LT.lt.{0} Nat instLTNat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower d)) →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+              (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.commonPrefix upper lower d))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                  (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower
+                    d))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.right upper lower d))
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerSuffix upper
+                      lower d))))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+              (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.commonPrefix upper lower d))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                  (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower
+                    d))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.right upper lower d))
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerSuffix upper
+                      lower d))))))) →
+      False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt._proof_1_1 : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int},
+  @LT.lt.{0} Nat instLTNat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower d))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower d)) →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+              (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.commonPrefix upper lower d))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                  (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.upperPrefix upper lower
+                    d))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.right upper lower d))
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerSuffix upper
+                      lower d))))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+              (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.commonPrefix upper lower d))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.left upper lower d))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                  (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerPrefix upper lower
+                    d))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.right upper lower d))
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.lowerSuffix upper
+                      lower d))))))) →
+      False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt_of_startIndex|∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {i : Nat} {y : Int},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i upper →
+    SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i lower →
+      @SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.SeparatedBelow upper lower d y →
+        @LT.lt.{0} Nat instLTNat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper lower d))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt_of_startIndex : ∀
+  {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (d : SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper lower)
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {i : Nat} {y : Int},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i upper →
+    SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i lower →
+      @SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.SeparatedBelow upper lower d y →
+        @LT.lt.{0} Nat instLTNat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper lower d))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt_of_startIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.verticalAreaRank_replacement_lt_of_startIndex|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.length_lt_verticalRankBase_of_crossing|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice path →
+      @LT.lt.{0} Nat instLTNat (@List.length.{0} SquareIce.InfiniteVolume.Lattice path)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.length_lt_verticalRankBase_of_crossing : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path →
+    @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice path →
+      @LT.lt.{0} Nat instLTNat (@List.length.{0} SquareIce.InfiniteVolume.Lattice path)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.length_lt_verticalRankBase_of_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.length_lt_verticalRankBase_of_crossing|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  {raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour h x n dir sign i
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne) raised →
+    False
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  {raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour h x n dir sign i
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne) raised →
+    False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing._proof_1_1|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  (upper : List.{0} SquareIce.InfiniteVolume.Lattice)
+  (d :
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)),
+  @LT.lt.{0} Nat instLTNat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne) d))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)) →
+    @LE.le.{0} Nat instLENat
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne))
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+          (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+            d)) →
+      False
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing._proof_1_1 : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  (upper : List.{0} SquareIce.InfiniteVolume.Lattice)
+  (d :
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour upper
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)),
+  @LT.lt.{0} Nat instLTNat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne) d))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)) →
+    @LE.le.{0} Nat instLENat
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne))
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+          (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement upper
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+            d)) →
+      False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.not_separatedUpperDetour_verticalHighestCrossing._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling|∀
+  {x v : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+      (SquareIce.Components.integerToPlane v) →
+    @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling : ∀
+  {x v : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+      (SquareIce.Components.integerToPlane v) →
+    @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling._proof_1_1|∀
+  {x v : SquareIce.InfiniteVolume.Lattice} {n : Nat},
+  And
+      (And
+        (@LE.le.{0} Int Int.instLEInt
+          (@Neg.neg.{0} Int Int.instNegInt
+            (@Nat.cast.{0} Int instNatCastInt
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))))
+      (And
+        (@LE.le.{0} Int Int.instLEInt
+          (@Neg.neg.{0} Int Int.instNegInt
+            (@Nat.cast.{0} Int instNatCastInt
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))) →
+    Not
+        (@LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int x)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))) →
+      False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling._proof_1_1 : ∀
+  {x v : SquareIce.InfiniteVolume.Lattice} {n : Nat},
+  And
+      (And
+        (@LE.le.{0} Int Int.instLEInt
+          (@Neg.neg.{0} Int Int.instNegInt
+            (@Nat.cast.{0} Int instNatCastInt
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+            (@Prod.fst.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))))
+      (And
+        (@LE.le.{0} Int Int.instLEInt
+          (@Neg.neg.{0} Int Int.instNegInt
+            (@Nat.cast.{0} Int instNatCastInt
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+            (@Prod.snd.{0, 0} Int Int x))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))) →
+    Not
+        (@LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int x)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))) →
+      False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertex_le_verticalRankCeiling._proof_1_1|[propext,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank|SquareIce.InfiniteVolume.Lattice →
+  Nat → List.{0} SquareIce.InfiniteVolume.Lattice → Nat
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank : SquareIce.InfiniteVolume.Lattice →
+  Nat → List.{0} SquareIce.InfiniteVolume.Lattice → Nat
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank.eq_1|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (path : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path)
+    (@List.sum.{0} Nat instAddNat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+      (@List.map.{0, 0} SquareIce.InfiniteVolume.Lattice Nat
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n) path))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank.eq_1 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (path : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path)
+    (@List.sum.{0} Nat instAddNat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+      (@List.map.{0, 0} SquareIce.InfiniteVolume.Lattice Nat
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n) path))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_append|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (p q : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@HAppend.hAppend.{0, 0, 0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (List.{0} SquareIce.InfiniteVolume.Lattice) (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (@instHAppendOfAppend.{0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instAppend.{0} SquareIce.InfiniteVolume.Lattice))
+        p q))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n p)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n q))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_append : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (p q : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@HAppend.hAppend.{0, 0, 0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (List.{0} SquareIce.InfiniteVolume.Lattice) (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (@instHAppendOfAppend.{0} (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instAppend.{0} SquareIce.InfiniteVolume.Lattice))
+        p q))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n p)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n q))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_append' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_append|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_cons|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (v : SquareIce.InfiniteVolume.Lattice)
+  (path : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@List.cons.{0} SquareIce.InfiniteVolume.Lattice v path))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_cons : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (v : SquareIce.InfiniteVolume.Lattice)
+  (path : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@List.cons.{0} SquareIce.InfiniteVolume.Lattice v path))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_cons' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_cons|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separatedUpperDetour|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {i : Nat}
+  {lower raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour h x n dir sign i lower raised →
+    SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i lower →
+      @LT.lt.{0} Nat instLTNat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n raised)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separatedUpperDetour : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int} {i : Nat}
+  {lower raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour h x n dir sign i lower raised →
+    SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i lower →
+      @LT.lt.{0} Nat instLTNat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n raised)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separatedUpperDetour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separatedUpperDetour|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists|∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Int Int.instLEInt y (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    (∀ (v : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper v →
+          @LE.le.{0} Int Int.instLEInt y (@Prod.snd.{0, 0} Int Int v)) →
+      (∀ (v : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v →
+            @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v) y) →
+        (∃ v,
+            And
+              (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v)
+              (@LT.lt.{0} Int Int.instLTInt (@Prod.snd.{0, 0} Int Int v) y)) →
+          @LT.lt.{0} Nat instLTNat (@List.length.{0} SquareIce.InfiniteVolume.Lattice upper)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n) →
+            @LT.lt.{0} Nat instLTNat
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n upper)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists : ∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper lower : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Int Int.instLEInt y (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    (∀ (v : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) upper v →
+          @LE.le.{0} Int Int.instLEInt y (@Prod.snd.{0, 0} Int Int v)) →
+      (∀ (v : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+              (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v →
+            @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v) y) →
+        (∃ v,
+            And
+              (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) lower v)
+              (@LT.lt.{0} Int Int.instLTInt (@Prod.snd.{0, 0} Int Int v) y)) →
+          @LT.lt.{0} Nat instLTNat (@List.length.{0} SquareIce.InfiniteVolume.Lattice upper)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n) →
+            @LT.lt.{0} Nat instLTNat
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n upper)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n lower)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_1|∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Int Int.instLEInt y (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      Not
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y)) →
+        False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_1 : ∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} Int Int.instLEInt y (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      Not
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y)) →
+        False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_2|∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    @Eq.{1} Int
+        (@Nat.cast.{0} Int instNatCastInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y) →
+      Not
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+              (@Prod.snd.{0, 0} Int Int v))) →
+        False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_2 : ∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) →
+    @Eq.{1} Int
+        (@Nat.cast.{0} Int instNatCastInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y) →
+      Not
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+              (@Prod.snd.{0, 0} Int Int v))) →
+        False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_2|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_3|∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @LT.lt.{0} Int Int.instLTInt (@Prod.snd.{0, 0} Int Int v) y →
+    @Eq.{1} Int
+        (@Nat.cast.{0} Int instNatCastInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y) →
+      @Eq.{1} Int
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+                (@Prod.snd.{0, 0} Int Int v)).toNat)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+            (@Prod.snd.{0, 0} Int Int v)) →
+        Not
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+                  (@Prod.snd.{0, 0} Int Int v)).toNat) →
+          False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_3 : ∀
+  {x : SquareIce.InfiniteVolume.Lattice} {n : Nat} {y : Int} {upper : List.{0} SquareIce.InfiniteVolume.Lattice}
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @LT.lt.{0} Int Int.instLTInt (@Prod.snd.{0, 0} Int Int v) y →
+    @Eq.{1} Int
+        (@Nat.cast.{0} Int instNatCastInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat)
+        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y) →
+      @Eq.{1} Int
+          (@Nat.cast.{0} Int instNatCastInt
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+                (@Prod.snd.{0, 0} Int Int v)).toNat)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+            (@Prod.snd.{0, 0} Int Int v)) →
+        Not
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n) y).toNat
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+                  (@Prod.snd.{0, 0} Int Int v)).toNat) →
+          False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_lt_of_separated_lists._proof_1_3|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_nil|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@List.nil.{0} SquareIce.InfiniteVolume.Lattice))
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_nil : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (n : Nat),
+  @Eq.{1} Nat
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+      (@List.nil.{0} SquareIce.InfiniteVolume.Lattice))
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_nil' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank_nil|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing|(h :
+    SquareIce.InfiniteVolume.Lattice → Int) →
+  (x : SquareIce.InfiniteVolume.Lattice) →
+    (n : Nat) →
+      (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+        (sign : Int) →
+          (i : Nat) →
+            @Finset.Nonempty.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+              List.{0} SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing : (h :
+    SquareIce.InfiniteVolume.Lattice → Int) →
+  (x : SquareIce.InfiniteVolume.Lattice) →
+    (n : Nat) →
+      (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+        (sign : Int) →
+          (i : Nat) →
+            @Finset.Nonempty.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+              List.{0} SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing.eq_1|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+      (SquareIce.centeredFaceBox x
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing.eq_1 : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+      (SquareIce.centeredFaceBox x
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_congr|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat),
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h g →
+    ∀
+      (hneh :
+        @Finset.Nonempty.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+      (hneg :
+        @Finset.Nonempty.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths g x n dir sign i)),
+      @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hneh)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing g x n dir sign i hneg)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_congr : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int} (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat),
+  @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h g →
+    ∀
+      (hneh :
+        @Finset.Nonempty.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+      (hneg :
+        @Finset.Nonempty.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths g x n dir sign i)),
+      @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hneh)
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing g x n dir sign i hneg)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_congr|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_min|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i path →
+    @LE.le.{0} Nat instLENat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_min : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i))
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i path →
+    @LE.le.{0} Nat instLENat
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n path)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_min' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_min|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_spec|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_spec : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex h x n dir sign i
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing h x n dir sign i hne)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_spec' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing_spec|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase|SquareIce.InfiniteVolume.Lattice →
+  Nat → Nat
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase : SquareIce.InfiniteVolume.Lattice → Nat → Nat
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase.eq_1|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@Finset.card.{0} (Prod.{0, 0} Int Int)
+        (SquareIce.centeredFaceBox x
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase.eq_1 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@Finset.card.{0} (Prod.{0, 0} Int Int)
+        (SquareIce.centeredFaceBox x
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase_pos|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase_pos : ∀ (x : SquareIce.InfiniteVolume.Lattice)
+  (n : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase_pos|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling|SquareIce.InfiniteVolume.Lattice →
+  Nat → Int
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling : SquareIce.InfiniteVolume.Lattice →
+  Nat → Int
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling' does not depend on any axioms
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling|[]
+VERTICAL-HIGHEST-METADATA-ONLY|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling._boxed|signatureUnavailable=true
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling._boxed|[]
+VERTICAL-HIGHEST-METADATA-ONLY|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling._closed_0|signatureUnavailable=true
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling._closed_0|[]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath|(h :
+    SquareIce.InfiniteVolume.Lattice → Int) →
+  (x : SquareIce.InfiniteVolume.Lattice) →
+    (n : Nat) →
+      (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+        (sign : Int) →
+          (i : Nat) →
+            @Finset.Nonempty.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+              @Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath : (h :
+    SquareIce.InfiniteVolume.Lattice → Int) →
+  (x : SquareIce.InfiniteVolume.Lattice) →
+    (n : Nat) →
+      (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+        (sign : Int) →
+          (i : Nat) →
+            @Finset.Nonempty.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+              @Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath._proof_1|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat),
+  @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+    ∃ x_1,
+      And
+        (@Membership.mem.{0, 0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (Finset.{0}
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l))
+          (@SetLike.instMembership.{0, 0}
+            (Finset.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l))
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l)
+            (@Finset.instSetLike.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) x_1)
+        (∀
+          (x' :
+            @Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l),
+          @Membership.mem.{0, 0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)
+              (Finset.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l))
+              (@SetLike.instMembership.{0, 0}
+                (Finset.{0}
+                  (@Subtype.{1}
+                    (List.{0}
+                      ↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    fun l =>
+                    @List.Nodup.{0}
+                      (↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                      l))
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (@Finset.instSetLike.{0}
+                  (@Subtype.{1}
+                    (List.{0}
+                      ↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    fun l =>
+                    @List.Nodup.{0}
+                      (↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                      l)))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) x' →
+            @LE.le.{0} Nat
+              (@Preorder.toLE.{0} Nat
+                (@PartialOrder.toPreorder.{0} Nat
+                  (@SemilatticeInf.toPartialOrder.{0} Nat
+                    (@Lattice.toSemilatticeInf.{0} Nat
+                      (@DistribLattice.toLattice.{0} Nat
+                        (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder))))))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+                  (SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+                  x_1))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+                  (SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+                  x')))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath._proof_1 : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat),
+  @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) →
+    ∃ x_1,
+      And
+        (@Membership.mem.{0, 0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (Finset.{0}
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l))
+          (@SetLike.instMembership.{0, 0}
+            (Finset.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l))
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l)
+            (@Finset.instSetLike.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) x_1)
+        (∀
+          (x' :
+            @Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l),
+          @Membership.mem.{0, 0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)
+              (Finset.{0}
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l))
+              (@SetLike.instMembership.{0, 0}
+                (Finset.{0}
+                  (@Subtype.{1}
+                    (List.{0}
+                      ↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    fun l =>
+                    @List.Nodup.{0}
+                      (↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                      l))
+                (@Subtype.{1}
+                  (List.{0}
+                    ↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  fun l =>
+                  @List.Nodup.{0}
+                    (↥(SquareIce.centeredFaceBox x
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    l)
+                (@Finset.instSetLike.{0}
+                  (@Subtype.{1}
+                    (List.{0}
+                      ↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                    fun l =>
+                    @List.Nodup.{0}
+                      (↥(SquareIce.centeredFaceBox x
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                      l)))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) x' →
+            @LE.le.{0} Nat
+              (@Preorder.toLE.{0} Nat
+                (@PartialOrder.toPreorder.{0} Nat
+                  (@SemilatticeInf.toPartialOrder.{0} Nat
+                    (@Lattice.toSemilatticeInf.{0} Nat
+                      (@DistribLattice.toLattice.{0} Nat
+                        (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder))))))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+                  (SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+                  x_1))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+                (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+                  (SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+                  x')))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath._proof_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath._proof_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath.congr_simp|∀
+  (h h_1 : SquareIce.InfiniteVolume.Lattice → Int) (e_h : @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h h_1)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir dir_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (e_dir : @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) dir dir_1) (sign sign_1 : Int)
+  (e_sign : @Eq.{1} Int sign sign_1) (i i_1 : Nat) (e_i : @Eq.{1} Nat i i_1)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  @Eq.{1}
+    (@Subtype.{1}
+      (List.{0}
+        ↥(SquareIce.centeredFaceBox x
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+      fun l =>
+      @List.Nodup.{0}
+        (↥(SquareIce.centeredFaceBox x
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        l)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h_1 x n dir_1 sign_1 i_1 ⋯)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath.congr_simp : ∀
+  (h h_1 : SquareIce.InfiniteVolume.Lattice → Int) (e_h : @Eq.{1} (SquareIce.InfiniteVolume.Lattice → Int) h h_1)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir dir_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (e_dir : @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) dir dir_1) (sign sign_1 : Int)
+  (e_sign : @Eq.{1} Int sign sign_1) (i i_1 : Nat) (e_i : @Eq.{1} Nat i i_1)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  @Eq.{1}
+    (@Subtype.{1}
+      (List.{0}
+        ↥(SquareIce.centeredFaceBox x
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+      fun l =>
+      @List.Nodup.{0}
+        (↥(SquareIce.centeredFaceBox x
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        l)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne)
+    (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h_1 x n dir_1 sign_1 i_1 ⋯)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath_spec|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  And
+    (@Membership.mem.{0, 0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (Finset.{0}
+        (@Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l))
+      (@SetLike.instMembership.{0, 0}
+        (Finset.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l))
+        (@Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l)
+        (@Finset.instSetLike.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne))
+    (∀
+      (p :
+        @Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l),
+      @Membership.mem.{0, 0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (Finset.{0}
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l))
+          (@SetLike.instMembership.{0, 0}
+            (Finset.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l))
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l)
+            (@Finset.instSetLike.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) p →
+        @LE.le.{0} Nat instLENat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+              (SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+              (SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+              p)))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath_spec : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+  (dir : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (i : Nat)
+  (hne :
+    @Finset.Nonempty.{0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)),
+  And
+    (@Membership.mem.{0, 0}
+      (@Subtype.{1}
+        (List.{0}
+          ↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+        fun l =>
+        @List.Nodup.{0}
+          (↥(SquareIce.centeredFaceBox x
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          l)
+      (Finset.{0}
+        (@Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l))
+      (@SetLike.instMembership.{0, 0}
+        (Finset.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l))
+        (@Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l)
+        (@Finset.instSetLike.{0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i)
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne))
+    (∀
+      (p :
+        @Subtype.{1}
+          (List.{0}
+            ↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+          fun l =>
+          @List.Nodup.{0}
+            (↥(SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            l),
+      @Membership.mem.{0, 0}
+          (@Subtype.{1}
+            (List.{0}
+              ↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+            fun l =>
+            @List.Nodup.{0}
+              (↥(SquareIce.centeredFaceBox x
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              l)
+          (Finset.{0}
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l))
+          (@SetLike.instMembership.{0, 0}
+            (Finset.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l))
+            (@Subtype.{1}
+              (List.{0}
+                ↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+              fun l =>
+              @List.Nodup.{0}
+                (↥(SquareIce.centeredFaceBox x
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                l)
+            (@Finset.instSetLike.{0}
+              (@Subtype.{1}
+                (List.{0}
+                  ↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                fun l =>
+                @List.Nodup.{0}
+                  (↥(SquareIce.centeredFaceBox x
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n)))
+                  l)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths h x n dir sign i) p →
+        @LE.le.{0} Nat instLENat
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+              (SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+              (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath h x n dir sign i hne)))
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank x n
+            (@SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+              (SquareIce.centeredFaceBox x
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+              p)))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath_spec' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalUpperBoxPath_spec|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight|SquareIce.InfiniteVolume.Lattice →
+  Nat → SquareIce.InfiniteVolume.Lattice → Nat
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight : SquareIce.InfiniteVolume.Lattice →
+  Nat → SquareIce.InfiniteVolume.Lattice → Nat
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertices_le_verticalRankCeiling|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path v →
+        @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertices_le_verticalRankCeiling : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {x z : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OrderedRectangleCrossings.CrossesFromOnPath h x n d sign z path →
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path v →
+        @LE.le.{0} Int Int.instLEInt (@Prod.snd.{0, 0} Int Int v)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertices_le_verticalRankCeiling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.vertices_le_verticalRankCeiling|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath.congr_simp|∀
+  {s : Finset.{0} SquareIce.InfiniteVolume.Lattice} (path path_1 : List.{0} SquareIce.InfiniteVolume.Lattice)
+  (e_path : @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice) path path_1)
+  (hbox :
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path v →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+          s v)
+  (hnodup : @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice path),
+  @Eq.{1} (@Subtype.{1} (List.{0} ↥s) fun l => @List.Nodup.{0} (↥s) l)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath s path hbox hnodup)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath s path_1 ⋯ ⋯)
+@SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath.congr_simp : ∀
+  {s : Finset.{0} SquareIce.InfiniteVolume.Lattice} (path path_1 : List.{0} SquareIce.InfiniteVolume.Lattice)
+  (e_path : @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice) path path_1)
+  (hbox :
+    ∀ (v : SquareIce.InfiniteVolume.Lattice),
+      @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+          (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path v →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+          s v)
+  (hnodup : @List.Nodup.{0} SquareIce.InfiniteVolume.Lattice path),
+  @Eq.{1} (@Subtype.{1} (List.{0} ↥s) fun l => @List.Nodup.{0} (↥s) l)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath s path hbox hnodup)
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath s path_1 ⋯ ⋯)
+'SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighest|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-MODULE-AUDIT-OK|SquareIce.TorusLimit.BacktrackingVerticalHighest
+VERTICAL-HIGHEST-MODULE-COUNTS|SquareIce.TorusLimit.BacktrackingVerticalHighest|total=45|publicGenerated=45|private=0|metadataOnly=2|metadataAxiomInfoUnavailable=0
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexTopUpperContactDetour_verticalAreaRank_lt|@LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement
+      SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+      SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath
+      SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactClient.lexTopUpperContactDetour))
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexTopUpperContactDetour_verticalAreaRank_lt : @LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactDetour.replacement
+      SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+      SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath
+      SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.UpperContactClient.lexTopUpperContactDetour))
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexTopUpperContactDetour_verticalAreaRank_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexTopUpperContactDetour_verticalAreaRank_lt|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty|@Finset.Nonempty.{0}
+  (@Subtype.{1}
+    (List.{0}
+      ↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+    fun l =>
+    @List.Nodup.{0}
+      (↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      l)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty : @Finset.Nonempty.{0}
+  (@Subtype.{1}
+    (List.{0}
+      ↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+    fun l =>
+    @List.Nodup.{0}
+      (↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      l)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty|@Finset.Nonempty.{0}
+  (@Subtype.{1}
+    (List.{0}
+      ↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+    fun l =>
+    @List.Nodup.{0}
+      (↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      l)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty : @Finset.Nonempty.{0}
+  (@Subtype.{1}
+    (List.{0}
+      ↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+    fun l =>
+    @List.Nodup.{0}
+      (↥(SquareIce.centeredFaceBox
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      l)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_not_separatedUpperDetour_verticalHighestCrossing|∀
+  {raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour
+      (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+        (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+      raised →
+    False
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_not_separatedUpperDetour_verticalHighestCrossing : ∀
+  {raised : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.SeparatedUpperDetour
+      (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+        (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+      raised →
+    False
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_not_separatedUpperDetour_verticalHighestCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_not_separatedUpperDetour_verticalHighestCrossing|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_eq_topChord|@Eq.{1}
+  (List.{0} SquareIce.InfiniteVolume.Lattice)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+  SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_eq_topChord : @Eq.{1}
+  (List.{0} SquareIce.InfiniteVolume.Lattice)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+  SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_eq_topChord' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_eq_topChord|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_separated_maximum|∀
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+      (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) path →
+    Or
+      (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice) path
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+          (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyDominatedSeparatedBranch
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+          (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+        path (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@OfNat.ofNat.{0} Int (nat_lit 40) (@instOfNat (nat_lit 40))))
+@SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_separated_maximum : ∀
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+      (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) path →
+    Or
+      (@Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice) path
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+          (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyDominatedSeparatedBranch
+        (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+          (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+        path (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@OfNat.ofNat.{0} Int (nat_lit 40) (@instOfNat (nat_lit 40))))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_separated_maximum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_separated_maximum|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_spec|SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+  (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_spec : SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+  (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    (SquareIce.normalizedHeight SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState)
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_lexVerticalCatalogueNonempty)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_spec' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.normalized_verticalHighestCrossing_spec|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_lowerChord|@LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_lowerChord : @LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_lowerChord' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_lowerChord|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_topChordLower|@LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_topChordLower : @LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_topChordLower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_topChordLower|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_upper|@LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_upper : @LT.lt.{0}
+  Nat instLTNat
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalAreaRank
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_upper' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalAreaRank_topChord_lt_upper|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalHighestCrossing_lexEnvelope_eq_topChord|@Eq.{1}
+  (List.{0} SquareIce.InfiniteVolume.Lattice)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty)
+  SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalHighestCrossing_lexEnvelope_eq_topChord : @Eq.{1}
+  (List.{0} SquareIce.InfiniteVolume.Lattice)
+  (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalHighestCrossing
+    SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.lexVerticalCatalogueNonempty)
+  SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalHighestCrossing_lexEnvelope_eq_topChord' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.VerticalHighestClient.verticalHighestCrossing_lexEnvelope_eq_topChord|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling.eq_1|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @Eq.{1} Int (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int x)
+      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+        (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling.eq_1 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+  @Eq.{1} Int (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int x)
+      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+        (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling.eq_1' does not depend on any axioms
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling.eq_1|[]
+VERTICAL-HIGHEST-SIGNATURE|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight.eq_1|∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (v : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n v)
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+          (@Prod.snd.{0, 0} Int Int v)).toNat)
+SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight.eq_1 : ∀
+  (x : SquareIce.InfiniteVolume.Lattice) (n : Nat) (v : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Nat (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight x n v)
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankBase x n)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+          (SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalRankCeiling x n)
+          (@Prod.snd.{0, 0} Int Int v)).toNat)
+'SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+VERTICAL-HIGHEST-COLLECT-AXIOMS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope.verticalVertexWeight.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+VERTICAL-HIGHEST-MODULE-AUDIT-OK|SquareIce.TorusLimit.BacktrackingVerticalHighestClient
+VERTICAL-HIGHEST-MODULE-COUNTS|SquareIce.TorusLimit.BacktrackingVerticalHighestClient|total=13|publicGenerated=13|private=0|metadataOnly=0|metadataAxiomInfoUnavailable=0
+VERTICAL-HIGHEST-AUDIT-OK
+VERTICAL-HIGHEST-AUDIT-COUNTS|total=58|private=0|metadataOnly=2
