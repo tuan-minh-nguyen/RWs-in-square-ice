@@ -150,10 +150,21 @@ now proves the optional-domain return-gate link, all-arrow-colour enclosure,
 fixed-horizon tau<zeta/common-zero whole-box agreement, conditional
 `F_{2j}` two-attempt tail and explicit positive finite-power conversion for the
 whole native arrow-support disagreement event. The equation-(4.7) MGF engine
-is reused only under its real adapted-loss input. Still missing are the actual
-adaptive conditional process failure bounds and full histories, the
-scale-exit-to-loss threshold inclusion, exact initialization and global
-controlled-loop mass. Thus `measureReal_protectedArrowSupportDisagreement_le_power`
+is reused only under its real adapted-loss input.
+`Probability/RaySpinkaProtectedProcessInputs` now proves the scale-exit
+inclusion into this exact native stopped loss, using StoppedStepSpec telescopes
+at the first failed gate and `le_enclosedDyadicExponent` for the initial
+`q₀+L` enclosure. It proves its conditional-annulus MGF bound, finite-prefix
+measurability and the complementary raw `tau≤n` failure bound without
+strengthening to `tau<zeta`. Its client feeds all three into the same
+finite-power theorem. The actual annulus probabilities, adaptedness, raw
+two-attempt success bound, stopped histories/initial geometry and
+common-zero/colour data remain explicit inputs. No full coupling or local
+mixing is claimed. See
+[SMX83RGLC_M3_INTEGRATION.md](SMX83RGLC_M3_INTEGRATION.md). The focused
+increment reaches 2,271 modules and 1,391 registered audits. The actual adaptive
+histories, initial geometries and global controlled-loop mass remain open.
+Thus `measureReal_protectedArrowSupportDisagreement_le_power`
 is a real `C*(rObs/t)^alpha` client with no observation-cardinality loss, not
 yet the completed finite coupling or local mixing. The second resampling also
 must be fed this estimate. See

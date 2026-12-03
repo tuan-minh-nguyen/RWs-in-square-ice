@@ -2369,3 +2369,5 @@ import SquareIce.Analysis.O3ContiguousCellChangedMatrix
 import SquareIce.Analysis.O3CelwideScalarTrial
 import SquareIce.Analysis.O3CelwideScalarCutoffMoments
 import SquareIce.Analysis.O3CelwideScalarTrialClient
+import SquareIce.Probability.RaySpinkaProtectedProcessInputs
+import SquareIce.Probability.RaySpinkaProtectedProcessInputsClient
