@@ -1,0 +1,1997 @@
+NATIVE-RECTANGULAR-COMMON-SIGNATURE|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_actualJordanCutArmTails|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀
+            (A :
+              @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                      hcond).model.π),
+            (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+                @Eq.{1} Nat
+                  (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                          hcond).model.π
+                    A ω seed R r)
+                  (SquareIce.actualJordanCutArmK ω seed R r)) →
+              have E :=
+                @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+              And
+                (@Filter.Tendsto.{0, 0} Nat
+                  (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                  (@nhds.{0}
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                    E.law))
+                (And
+                  (@Filter.Tendsto.{0, 0} Nat
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    SquareIce.TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                    (@nhds.{0}
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                      E.law))
+                  (And
+                    (@Filter.Tendsto.{0, 0} Nat
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                      (@nhds.{0}
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                        E.law))
+                    (And
+                      (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯)
+                          E.model.π E.model.π)
+                      (And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                        (And
+                          (∃ K,
+                            And
+                              (@LT.lt.{0} Real Real.instLT
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                              (∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                And
+                                  (@LE.le.{0} Real Real.instLE
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@Inv.inv.{0} Real Real.instInv K) (SquareIce.TorusLimit.logL1Distance x y))
+                                    (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y))
+                                  (@LE.le.{0} Real Real.instLE
+                                    (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                      (SquareIce.TorusLimit.logL1Distance x y)))))
+                          (∃ (hfinite :
+                            ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                              @Filter.Eventually.{0} SquareIce.Environment
+                                (fun ω =>
+                                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                                    (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i)
+                                    ω)
+                                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  ⋯ E.model.π)),
+                            And
+                              (@Filter.Eventually.{0} SquareIce.Environment
+                                (fun ω =>
+                                  And
+                                    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                      E hfinite ω)
+                                    (∀ (z : SquareIce.InfiniteVolume.Lattice)
+                                      (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                        E hfinite
+                                        (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w
+                                          (SquareIce.translate z ω))))
+                                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  ⋯ E.model.π))
+                              (And
+                                (∀ (m n : Nat) (x y : SquareIce.InfiniteVolume.Lattice),
+                                  @Eq.{1} Real
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                          E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite m)
+                                          x ω)
+                                        (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                          E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n)
+                                          y ω))
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                                        E.model hfinite m n x y ω))
+                                (And
+                                  (∀ {m n : Nat},
+                                    @Ne.{1} Nat m n →
+                                      ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                        @Eq.{1} Real
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                  hfinite m)
+                                                x ω)
+                                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                  hfinite n)
+                                                y ω))
+                                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                  (∀ {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                                    (B : Set.{0} SquareIce.Environment),
+                                    @MeasurableSet.{0} SquareIce.Environment
+                                        SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+                                      @Eq.{1} Real
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                          Real.normedAddCommGroup
+                                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                              Real.normedAddCommGroup)
+                                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                          fun ω =>
+                                          @ite.{1} Real
+                                            (@Membership.mem.{0, 0} SquareIce.Environment
+                                              (Set.{0} SquareIce.Environment)
+                                              (@Set.instMembership.{0} SquareIce.Environment)
+                                              (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                s σ)
+                                              ω)
+                                            (Classical.propDecidable
+                                              (@Membership.mem.{0, 0} SquareIce.Environment
+                                                (Set.{0} SquareIce.Environment)
+                                                (@Set.instMembership.{0} SquareIce.Environment)
+                                                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                  s σ)
+                                                ω))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                          Real.normedAddCommGroup
+                                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                              Real.normedAddCommGroup)
+                                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                          fun ω =>
+                                          @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage
+                                            s σ ω))))))))))
+SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_actualJordanCutArmTails : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀
+            (A :
+              @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                      hcond).model.π),
+            (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+                @Eq.{1} Nat
+                  (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                          hcond).model.π
+                    A ω seed R r)
+                  (SquareIce.actualJordanCutArmK ω seed R r)) →
+              have E :=
+                @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+              And
+                (@Filter.Tendsto.{0, 0} Nat
+                  (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                  (@nhds.{0}
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                    E.law))
+                (And
+                  (@Filter.Tendsto.{0, 0} Nat
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    SquareIce.TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                    (@nhds.{0}
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                      E.law))
+                  (And
+                    (@Filter.Tendsto.{0, 0} Nat
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                      (@nhds.{0}
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                        E.law))
+                    (And
+                      (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                        @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯)
+                          E.model.π E.model.π)
+                      (And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                        (And
+                          (∃ K,
+                            And
+                              (@LT.lt.{0} Real Real.instLT
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                              (∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                And
+                                  (@LE.le.{0} Real Real.instLE
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@Inv.inv.{0} Real Real.instInv K) (SquareIce.TorusLimit.logL1Distance x y))
+                                    (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y))
+                                  (@LE.le.{0} Real Real.instLE
+                                    (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y)
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                      (SquareIce.TorusLimit.logL1Distance x y)))))
+                          (∃ (hfinite :
+                            ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                              @Filter.Eventually.{0} SquareIce.Environment
+                                (fun ω =>
+                                  SquareIce.ComponentBandBridge.FiniteComponentAt
+                                    (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i)
+                                    ω)
+                                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  ⋯ E.model.π)),
+                            And
+                              (@Filter.Eventually.{0} SquareIce.Environment
+                                (fun ω =>
+                                  And
+                                    (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                      E hfinite ω)
+                                    (∀ (z : SquareIce.InfiniteVolume.Lattice)
+                                      (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                        E hfinite
+                                        (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w
+                                          (SquareIce.translate z ω))))
+                                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                  ⋯ E.model.π))
+                              (And
+                                (∀ (m n : Nat) (x y : SquareIce.InfiniteVolume.Lattice),
+                                  @Eq.{1} Real
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                          E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite m)
+                                          x ω)
+                                        (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                          E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n)
+                                          y ω))
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                                        E.model hfinite m n x y ω))
+                                (And
+                                  (∀ {m n : Nat},
+                                    @Ne.{1} Nat m n →
+                                      ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                        @Eq.{1} Real
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                  hfinite m)
+                                                x ω)
+                                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                  hfinite n)
+                                                y ω))
+                                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                  (∀ {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                                    (B : Set.{0} SquareIce.Environment),
+                                    @MeasurableSet.{0} SquareIce.Environment
+                                        SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+                                      @Eq.{1} Real
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                          Real.normedAddCommGroup
+                                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                              Real.normedAddCommGroup)
+                                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                          fun ω =>
+                                          @ite.{1} Real
+                                            (@Membership.mem.{0, 0} SquareIce.Environment
+                                              (Set.{0} SquareIce.Environment)
+                                              (@Set.instMembership.{0} SquareIce.Environment)
+                                              (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                s σ)
+                                              ω)
+                                            (Classical.propDecidable
+                                              (@Membership.mem.{0, 0} SquareIce.Environment
+                                                (Set.{0} SquareIce.Environment)
+                                                (@Set.instMembership.{0} SquareIce.Environment)
+                                                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                  s σ)
+                                                ω))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                          Real.normedAddCommGroup
+                                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                              Real.normedAddCommGroup)
+                                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                          (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                          fun ω =>
+                                          @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage
+                                            s σ ω))))))))))
+'SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_actualJordanCutArmTails' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-RECTANGULAR-COMMON-COLLECT-AXIOMS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_actualJordanCutArmTails|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-RECTANGULAR-COMMON-SIGNATURE|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_two_mul_circuit_tail|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀ {β : Real},
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+              (∀ (v : SquareIce.InfiniteVolume.Lattice),
+                  SquareIce.OddFace v →
+                    ∀ (R : Nat),
+                      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) R →
+                        @LE.le.{0} ENNReal ENNReal.instLE
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@MeasureTheory.Measure.{0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                                  hcond).model.π
+                            (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                              Not
+                                (Nonempty.{1}
+                                  (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) v
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) R))))
+                          (ENNReal.ofReal
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                  (@Nat.cast.{0} Real Real.instNatCast R))
+                                β)))) →
+                have E :=
+                  @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+                And
+                  (@Filter.Tendsto.{0, 0} Nat
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                    (@nhds.{0}
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                      E.law))
+                  (And
+                    (@Filter.Tendsto.{0, 0} Nat
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      SquareIce.TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                      (@nhds.{0}
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                        E.law))
+                    (And
+                      (@Filter.Tendsto.{0, 0} Nat
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                        (@nhds.{0}
+                          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                          E.law))
+                      (And
+                        (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯)
+                            E.model.π E.model.π)
+                        (And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                          (And
+                            (∃ K,
+                              And
+                                (@LT.lt.{0} Real Real.instLT
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                                (∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                  And
+                                    (@LE.le.{0} Real Real.instLE
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@Inv.inv.{0} Real Real.instInv K) (SquareIce.TorusLimit.logL1Distance x y))
+                                      (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y))
+                                    (@LE.le.{0} Real Real.instLE
+                                      (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                        (SquareIce.TorusLimit.logL1Distance x y)))))
+                            (∃ (hfinite :
+                              ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                                @Filter.Eventually.{0} SquareIce.Environment
+                                  (fun ω =>
+                                    SquareIce.ComponentBandBridge.FiniteComponentAt
+                                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x)
+                                        i)
+                                      ω)
+                                  (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    ⋯ E.model.π)),
+                              And
+                                (@Filter.Eventually.{0} SquareIce.Environment
+                                  (fun ω =>
+                                    And
+                                      (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                        E hfinite ω)
+                                      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+                                        (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+                                        SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                          E hfinite
+                                          (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w
+                                            (SquareIce.translate z ω))))
+                                  (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    ⋯ E.model.π))
+                                (And
+                                  (∀ (m n : Nat) (x y : SquareIce.InfiniteVolume.Lattice),
+                                    @Eq.{1} Real
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                            Real.normedAddCommGroup)
+                                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                          (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                            E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                              m)
+                                            x ω)
+                                          (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                            E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                              n)
+                                            y ω))
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                            Real.normedAddCommGroup)
+                                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                        SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                                          E.model hfinite m n x y ω))
+                                  (And
+                                    (∀ {m n : Nat},
+                                      @Ne.{1} Nat m n →
+                                        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                          @Eq.{1} Real
+                                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                              Real.normedAddCommGroup
+                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                  Real.normedAddCommGroup)
+                                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                  E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                    hfinite m)
+                                                  x ω)
+                                                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                  E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                    hfinite n)
+                                                  y ω))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    (∀ {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                                      (B : Set.{0} SquareIce.Environment),
+                                      @MeasurableSet.{0} SquareIce.Environment
+                                          SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+                                        @Eq.{1} Real
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                            fun ω =>
+                                            @ite.{1} Real
+                                              (@Membership.mem.{0, 0} SquareIce.Environment
+                                                (Set.{0} SquareIce.Environment)
+                                                (@Set.instMembership.{0} SquareIce.Environment)
+                                                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                  s σ)
+                                                ω)
+                                              (Classical.propDecidable
+                                                (@Membership.mem.{0, 0} SquareIce.Environment
+                                                  (Set.{0} SquareIce.Environment)
+                                                  (@Set.instMembership.{0} SquareIce.Environment)
+                                                  (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                    s σ)
+                                                  ω))
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                              (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                            fun ω =>
+                                            @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage
+                                              s σ ω))))))))))
+SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_two_mul_circuit_tail : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀ {β : Real},
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+              (∀ (v : SquareIce.InfiniteVolume.Lattice),
+                  SquareIce.OddFace v →
+                    ∀ (R : Nat),
+                      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) R →
+                        @LE.le.{0} ENNReal ENNReal.instLE
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@MeasureTheory.Measure.{0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                            (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                                  hcond).model.π
+                            (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                              Not
+                                (Nonempty.{1}
+                                  (SquareIce.JordanNestedAlternatingCircuits (SquareIce.normalizedHeight ω) v
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) R))))
+                          (ENNReal.ofReal
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                  (@Nat.cast.{0} Real Real.instNatCast R))
+                                β)))) →
+                have E :=
+                  @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+                And
+                  (@Filter.Tendsto.{0, 0} Nat
+                    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    SquareIce.TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                    (@nhds.{0}
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                      E.law))
+                  (And
+                    (@Filter.Tendsto.{0, 0} Nat
+                      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      SquareIce.TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                      (@nhds.{0}
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                        E.law))
+                    (And
+                      (@Filter.Tendsto.{0, 0} Nat
+                        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+                        (@nhds.{0}
+                          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+                          E.law))
+                      (And
+                        (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯)
+                            E.model.π E.model.π)
+                        (And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                          (And
+                            (∃ K,
+                              And
+                                (@LT.lt.{0} Real Real.instLT
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                                (∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                  And
+                                    (@LE.le.{0} Real Real.instLE
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@Inv.inv.{0} Real Real.instInv K) (SquareIce.TorusLimit.logL1Distance x y))
+                                      (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y))
+                                    (@LE.le.{0} Real Real.instLE
+                                      (SquareIce.TorusLimit.centeredHeightSecondMoment E.model.π x y)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                        (SquareIce.TorusLimit.logL1Distance x y)))))
+                            (∃ (hfinite :
+                              ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                                @Filter.Eventually.{0} SquareIce.Environment
+                                  (fun ω =>
+                                    SquareIce.ComponentBandBridge.FiniteComponentAt
+                                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x)
+                                        i)
+                                      ω)
+                                  (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    ⋯ E.model.π)),
+                              And
+                                (@Filter.Eventually.{0} SquareIce.Environment
+                                  (fun ω =>
+                                    And
+                                      (SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                        E hfinite ω)
+                                      (∀ (z : SquareIce.InfiniteVolume.Lattice)
+                                        (w : List.{0} SquareIce.TorusLimit.E1.BalancedPlaneLimit.IsometryGenerator),
+                                        SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                                          E hfinite
+                                          (SquareIce.TorusLimit.E1.BalancedPlaneLimit.generatedIsometry w
+                                            (SquareIce.translate z ω))))
+                                  (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                                    ⋯ E.model.π))
+                                (And
+                                  (∀ (m n : Nat) (x y : SquareIce.InfiniteVolume.Lattice),
+                                    @Eq.{1} Real
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                            Real.normedAddCommGroup)
+                                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                          (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                            E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                              m)
+                                            x ω)
+                                          (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                            E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                              n)
+                                            y ω))
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                            Real.normedAddCommGroup)
+                                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                        SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                                          E.model hfinite m n x y ω))
+                                  (And
+                                    (∀ {m n : Nat},
+                                      @Ne.{1} Nat m n →
+                                        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+                                          @Eq.{1} Real
+                                            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                              Real.normedAddCommGroup
+                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                  Real.normedAddCommGroup)
+                                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                                              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                  E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                    hfinite m)
+                                                  x ω)
+                                                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                                  E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model
+                                                    hfinite n)
+                                                  y ω))
+                                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    (∀ {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex} (σ : ↥s → Bool)
+                                      (B : Set.{0} SquareIce.Environment),
+                                      @MeasurableSet.{0} SquareIce.Environment
+                                          SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma B →
+                                        @Eq.{1} Real
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                            fun ω =>
+                                            @ite.{1} Real
+                                              (@Membership.mem.{0, 0} SquareIce.Environment
+                                                (Set.{0} SquareIce.Environment)
+                                                (@Set.instMembership.{0} SquareIce.Environment)
+                                                (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                  s σ)
+                                                ω)
+                                              (Classical.propDecidable
+                                                (@Membership.mem.{0, 0} SquareIce.Environment
+                                                  (Set.{0} SquareIce.Environment)
+                                                  (@Set.instMembership.{0} SquareIce.Environment)
+                                                  (@SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.MarkedSignEvent
+                                                    s σ)
+                                                  ω))
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                              (@OfNat.ofNat.{0} Real (nat_lit 0)
+                                                (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π B)
+                                            fun ω =>
+                                            @SquareIce.ComponentBandBridge.CompatibleO1.FullPlaneSignLaw.markSignFairAverage
+                                              s σ ω))))))))))
+'SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_two_mul_circuit_tail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-RECTANGULAR-COMMON-COLLECT-AXIOMS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.coherentPlane_nativeCommonLaw_of_two_mul_circuit_tail|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-RECTANGULAR-COMMON-SIGNATURE|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PRIVATE|_private.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.0.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.allOddFinite_of_planarBounded_sourceTail|∀
+  {ω : SquareIce.Environment},
+  (∀ (p : Prod.{0, 0} Real Real),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+          p →
+        @Bornology.IsBounded.{0} (Prod.{0, 0} Real Real)
+          (@Prod.instBornology.{0, 0} Real Real (@PseudoMetricSpace.toBornology.{0} Real Real.pseudoMetricSpace)
+            (@PseudoMetricSpace.toBornology.{0} Real Real.pseudoMetricSpace))
+          (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+            (@instTopologicalSpaceProd.{0, 0} Real Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+            (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+            p)) →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      SquareIce.ComponentBandBridge.FiniteComponentAt
+        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω
+@_private.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.0.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.allOddFinite_of_planarBounded_sourceTail : ∀
+  {ω : SquareIce.Environment},
+  (∀ (p : Prod.{0, 0} Real Real),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+          p →
+        @Bornology.IsBounded.{0} (Prod.{0, 0} Real Real)
+          (@Prod.instBornology.{0, 0} Real Real (@PseudoMetricSpace.toBornology.{0} Real Real.pseudoMetricSpace)
+            (@PseudoMetricSpace.toBornology.{0} Real Real.pseudoMetricSpace))
+          (@connectedComponentIn.{0} (Prod.{0, 0} Real Real)
+            (@instTopologicalSpaceProd.{0, 0} Real Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+            (@Compl.compl.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instCompl.{0} (Prod.{0, 0} Real Real))
+              (SquareIce.TorusLimit.embeddedAgreementEdges (SquareIce.normalizedHeight ω)))
+            p)) →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      SquareIce.ComponentBandBridge.FiniteComponentAt
+        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω
+'_private.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.0.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.allOddFinite_of_planarBounded_sourceTail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-RECTANGULAR-COMMON-COLLECT-AXIOMS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|PRIVATE|_private.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.0.SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.allOddFinite_of_planarBounded_sourceTail|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-RECTANGULAR-COMMON-AUDIT-OK|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail
+NATIVE-RECTANGULAR-COMMON-MODULE-COUNTS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail|total=3|publicGenerated=2|private=1|metadataOnly=0|axiomInfoUnavailable=0
+NATIVE-RECTANGULAR-COMMON-SIGNATURE|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTailClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.Client.coherentPlane_nativeCommonLaw_sourceTail_antipodal_client|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀
+            (A :
+              @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                      hcond).model.π),
+            (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+                @Eq.{1} Nat
+                  (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                          hcond).model.π
+                    A ω seed R r)
+                  (SquareIce.actualJordanCutArmK ω seed R r)) →
+              have E :=
+                @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+              And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                (∃ (hfinite :
+                  ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                    @Filter.Eventually.{0} SquareIce.Environment
+                      (fun ω =>
+                        SquareIce.ComponentBandBridge.FiniteComponentAt
+                          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                        (@MeasureTheory.Measure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        ⋯ E.model.π)),
+                  And
+                    (∃ K,
+                      And
+                        (@LT.lt.{0} Real Real.instLT
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                        (And
+                          (@LE.le.{0} Real Real.instLE
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@Inv.inv.{0} Real Real.instInv K)
+                              (Real.log
+                                (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))))
+                            (SquareIce.TorusLimit.heightSecondMoment E.model.π
+                              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                          (@LE.le.{0} Real Real.instLE
+                            (SquareIce.TorusLimit.heightSecondMoment E.model.π
+                              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                              (Real.log
+                                (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))))))
+                    (And
+                      (@Filter.Eventually.{0} SquareIce.Environment
+                        (fun ω =>
+                          SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                            E hfinite ω)
+                        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                          (@MeasureTheory.Measure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          ⋯ E.model.π))
+                      (And
+                        (@Eq.{1} Real
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω))
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                              E.model hfinite (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                              ω))
+                        (@Eq.{1} Real
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω))
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))))
+SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.Client.coherentPlane_nativeCommonLaw_sourceTail_antipodal_client : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S :
+    (m l : Nat) →
+      Nat →
+        Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  {ε : Real}
+  (hε0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hε1 : @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hsub :
+    ∀ (m l n : Nat),
+      @LE.le.{0}
+        (Set.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@Set.instLE.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (S m l n)
+        (@Set.ofPred.{0}
+          (SquareIce.TorusLimit.RectIceEnvironment
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun ω =>
+          @SquareIce.TorusLimit.RectBalanced
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯ ⋯ ω))
+  (hcond :
+    ∀ (m l j : Nat),
+      @LT.lt.{0} Nat instLTNat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LE.le.{0} Real Real.instLE ε
+          (@MeasureTheory.Measure.real.{0}
+            (SquareIce.TorusLimit.RectIceEnvironment
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@ProbabilityTheory.cond.{0}
+              (SquareIce.TorusLimit.RectIceEnvironment
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@SquareIce.TorusLimit.rectUniformMeasure
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯ ⋯)
+              (@Compl.compl.{0}
+                (Set.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Set.instCompl.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                  (SquareIce.TorusLimit.RectIceEnvironment
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (S m l) j)))
+            (S m l j)))
+  {p : Real},
+  @Filter.Tendsto.{0, 0} Nat Real SquareIce.TorusLimit.balancedHorizontalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        p) →
+    @Ne.{1} Real p (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+      (∀ (C : Set.{0} SquareIce.Environment),
+          @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+              (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteArrowCylinders C →
+            @Filter.Tendsto.{0, 0} Nat Real
+              (fun k =>
+                @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (SquareIce.TorusLimit.balancedProbability k))
+                      C)
+                    (SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)))
+              (@Filter.atTop.{0} Nat Nat.instPreorder)
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) →
+        SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+          ∀
+            (A :
+              @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                      hcond).model.π),
+            (∀ (ω : SquareIce.Environment) (seed : SquareIce.InfiniteVolume.Lattice) (R r : Real),
+                @Eq.{1} Nat
+                  (@SquareIce.CrossingArmTails.K.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                    SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub
+                          hcond).model.π
+                    A ω seed R r)
+                  (SquareIce.actualJordanCutArmK ω seed R r)) →
+              have E :=
+                @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane H S ε hε0 hε1 hsub hcond;
+              And (SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input E.model)
+                (∃ (hfinite :
+                  ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                    @Filter.Eventually.{0} SquareIce.Environment
+                      (fun ω =>
+                        SquareIce.ComponentBandBridge.FiniteComponentAt
+                          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                        (@MeasureTheory.Measure.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                        ⋯ E.model.π)),
+                  And
+                    (∃ K,
+                      And
+                        (@LT.lt.{0} Real Real.instLT
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K)
+                        (And
+                          (@LE.le.{0} Real Real.instLE
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@Inv.inv.{0} Real Real.instInv K)
+                              (Real.log
+                                (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))))
+                            (SquareIce.TorusLimit.heightSecondMoment E.model.π
+                              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                          (@LE.le.{0} Real Real.instLE
+                            (SquareIce.TorusLimit.heightSecondMoment E.model.π
+                              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                              (Real.log
+                                (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))))))
+                    (And
+                      (@Filter.Eventually.{0} SquareIce.Environment
+                        (fun ω =>
+                          SquareIce.ComponentBandBridge.CompatibleO1.CommonLimitInvariantAEPackage.NativeFiniteGeometryEvent
+                            E hfinite ω)
+                        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                          (@MeasureTheory.Measure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          ⋯ E.model.π))
+                      (And
+                        (@Eq.{1} Real
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω))
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel
+                              E.model hfinite (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@Prod.instZero.{0, 0} Int Int
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                    (@MulZeroClass.toZero.{0} Int
+                                      (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                              ω))
+                        (@Eq.{1} Real
+                          (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω)
+                              (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0}
+                                E.model SquareIce.ComponentBandBridge.OddFaceIndex
+                                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@Prod.instZero.{0, 0} Int Int
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                      (@MulZeroClass.toZero.{0} Int
+                                        (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                                ω))
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))))
+'SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.Client.coherentPlane_nativeCommonLaw_sourceTail_antipodal_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-RECTANGULAR-COMMON-COLLECT-AXIOMS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTailClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTail.Client.coherentPlane_nativeCommonLaw_sourceTail_antipodal_client|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-RECTANGULAR-COMMON-AUDIT-OK|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTailClient
+NATIVE-RECTANGULAR-COMMON-MODULE-COUNTS|SquareIce.TorusLimit.NativeRectangularCommonLawSourceTailClient|total=1|publicGenerated=1|private=0|metadataOnly=0|axiomInfoUnavailable=0
+NATIVE-RECTANGULAR-COMMON-AUDIT-COUNTS|total=4|publicGenerated=3|private=1|metadataOnly=0|axiomInfoUnavailable=0

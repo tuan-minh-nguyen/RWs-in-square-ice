@@ -1404,6 +1404,8 @@ AUDITS = [
     "MeasurableFiniteCircuitParentAudit.lean",
     "OriginalBackwardRightChannelObstructionAudit.lean",
     "FirstContactRegionDetourStabilityAudit.lean",
+    "NativeRectangularCommonLawSourceTailAudit.lean",
+    "TiledCorrectorQbrsumDivergenceExactAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
