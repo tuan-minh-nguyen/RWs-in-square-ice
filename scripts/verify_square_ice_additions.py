@@ -1429,6 +1429,7 @@ AUDITS = [
     "RaySpinkaSecondLargeDomainResamplingAudit.lean",
     "RaySpinkaUnconditionedStoppedReturnAudit.lean",
     "O2NativeCelwideTwoCircuitAudit.lean",
+    "CellChangedCutoffComparisonAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

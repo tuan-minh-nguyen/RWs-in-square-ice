@@ -2315,3 +2315,5 @@ import SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient
 import SquareIce.Probability.RaySpinkaUnconditionedStoppedReturn
 import SquareIce.Probability.RaySpinkaUnconditionedStoppedReturnClient
 import SquareIce.Analysis.O2NativeCelwideTwoCircuit
+import SquareIce.Analysis.CellChangedCutoffComparison
+import SquareIce.Analysis.CellChangedCutoffComparisonClient

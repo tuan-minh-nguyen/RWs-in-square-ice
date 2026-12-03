@@ -107,11 +107,17 @@ absorption of the exceptional rough term. Exact scopes and the targeted root
 checks are in [SMX79JSQ9_M5_M8_INTEGRATION.md](SMX79JSQ9_M5_M8_INTEGRATION.md).
 
 These are completed scalar and initial-comparison fragments, not `celnewl2`,
-`celnewgd`, `celdec` or `celshort`. Separated-cell covariance, changed-cutoff
-errors and good-event probability remain open. The fixed triadic contraction
-still needs `hAfine` and cellwise `herror`; the wide task still needs the
-fixed-ratio two-circuit logarithmic lower bound, not a reuse of the
-initial-window lower bound as though it were that estimate. All principal
+`celnewgd`, `celdec` or `celshort`. Separated-cell covariance, defect-moment
+integration and good-event probability remain open. The deterministic
+changed-cutoff comparison is now proved in
+`Analysis/CellChangedCutoffComparison`: its actual upper `celnewup`, weighted
+trace and dual/operator-norm bounds hold on contiguous fields, with a
+triadic pointwise squared-error client; see
+[SMX79JSQ9_M7_INTEGRATION.md](SMX79JSQ9_M7_INTEGRATION.md). The moment and
+probability inputs still must be supplied to the fixed triadic contraction's
+`hAfine` and cellwise `herror`. The wide task still needs the fixed-ratio
+two-circuit logarithmic lower bound, not a reuse of the initial-window lower
+bound as though it were that estimate. All principal
 coupling, full cell-recursion, QIP and main-theorem targets remain open.
 
 For `celwide.variance`, the coordinator-reviewed but deliberately unsubmitted
