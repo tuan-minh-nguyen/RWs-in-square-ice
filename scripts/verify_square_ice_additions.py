@@ -1403,6 +1403,7 @@ AUDITS = [
     "RaySpinkaNativeColoringCouplingAudit.lean",
     "MeasurableFiniteCircuitParentAudit.lean",
     "OriginalBackwardRightChannelObstructionAudit.lean",
+    "FirstContactRegionDetourStabilityAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
