@@ -33,11 +33,14 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, at
-`a05ce38d56933266541e5764453cc1275a50405d`, covers **2,238 modules and 1,376
-unique registered audits**. Only `propext`, `Classical.choice` and
-`Quot.sound` occur in audited declarations. All 1,369 reference-covered logs
-matched; the archive and all 1,376 audit hashes verify. See
+The latest completed full gate covers **2,246 modules and 1,380 unique
+registered audits** on the mathematical source of `SMX7M124R_INTEGRATION.md`.
+Only `propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
+All 1,380 recovered per-file logs are byte-identical to the references; the
+archive and all 1,380 audit hashes verify. The interrupted-and-resumed procedure
+is disclosed, not presented as one uninterrupted gate. See
+[SMX7M124R_FULL_VERIFICATION.md](SMX7M124R_FULL_VERIFICATION.md). The earlier
+full 2,238-module/1,376-audit gate is
 [SMX7HNMD8_FULL_VERIFICATION.md](SMX7HNMD8_FULL_VERIFICATION.md). The earlier
 full 2,205-module/1,359-audit and 2,217-module/1,366-audit gates are preserved
 in [SMX75C2I1_FULL_VERIFICATION.md](SMX75C2I1_FULL_VERIFICATION.md) and

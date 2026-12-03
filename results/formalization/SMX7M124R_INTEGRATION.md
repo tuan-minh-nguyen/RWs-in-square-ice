@@ -121,7 +121,13 @@ Focused audit runs:
 - `verification/run-SMX7M124R-m1-m2-targeted.log`: 2 of 1,380 audits, 2,246 sources.
 
 Each selected audit was freshly elaborated; no target reused a cached result.
-All 1,380 registry entries are unique. These are targeted increments after the
-complete 2,238-module/1,376-audit gate in `SMX7HNMD8_FULL_VERIFICATION.md`, not a
-new complete registry run, cold rebuild or hosted CI. Those gates must be run
-at the next full verification checkpoint before claiming full-repository status.
+All 1,380 registry entries are unique. These were initially targeted increments
+after the complete 2,238-module/1,376-audit gate in
+`SMX7HNMD8_FULL_VERIFICATION.md`.
+
+A subsequent complete gate now covers all **2,246 modules and 1,380 audits**;
+all 1,380 recovered per-file logs equal their references. Its interruption,
+recovery, archive and exact procedure are disclosed in
+[SMX7M124R_FULL_VERIFICATION.md](SMX7M124R_FULL_VERIFICATION.md). This is
+cache-assisted local verification, not a cold rebuild or hosted CI. The
+mathematical scope boundaries above are unchanged.
