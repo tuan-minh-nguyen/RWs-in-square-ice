@@ -65,10 +65,17 @@ weighted law bridge, is still required. `ReturnDyadicGate` is a separate
 statistical enclosure gate, not a consequence of the first-inside predicate.
 Second, `probability_sourceDomain_commonZeroObservationAgreement_uniform_lower`
 takes domination of one fixed second height against **every** surviving first
-height. The existing absolute ordered PMF guarantees domination only on its
-coupled support. The adaptive ordered joint law must be constructed, or that
-stronger statement proved separately. Corollary 4.3 supplies no whole-box
-circuit enclosure or protected final-scale mass.
+height. The reviewed `RaySpinkaAdaptiveAbsoluteOrderedKernel` package now
+constructs a support-aware alternative: one correlated absolute ordered pair,
+with both signed heights disintegrated over that pair, and a Step-1 history
+mixture whose two signed current-law mixtures are exact. Its client gives the
+common-zero splice and whole-observation agreement on ordered joint support.
+The remaining Step-1 work is to identify `low`/`high` with the actual shifted
+current laws produced by the source selector and carry them through the
+recursion. The rejected universal domination is not used, but neither the
+adaptive selection, unconditioned return law, protected whole-box event nor
+any full coupling probability follows from this kernel alone. Corollary 4.3
+supplies no whole-box circuit enclosure or protected final-scale mass.
 
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the

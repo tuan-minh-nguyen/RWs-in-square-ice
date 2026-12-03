@@ -1,0 +1,170 @@
+import SquareIce.Probability.RaySpinkaAdaptiveAbsoluteOrderedKernelClient
+
+set_option warningAsError true
+
+/-! Full signature and axiom audit for the adaptive absolute ordered kernel. -/
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.adaptiveAbsoluteOrderedPropDecidable
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.adaptiveAbsoluteOrderedPropDecidable
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF_apply
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF_apply
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.bind_uniformFiberPMF
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.bind_uniformFiberPMF
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarOrderedPropDecidable
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarOrderedPropDecidable
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftStateNonempty
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftStateNonempty
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightStateNonempty
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightStateNonempty
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftOfAbsolute
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftOfAbsolute
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightOfAbsolute
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightOfAbsolute
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_of_valid
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_of_valid
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_of_valid
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_of_valid
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_crossLeftOfAbsolute
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_crossLeftOfAbsolute
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_crossRightOfAbsolute
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_crossRightOfAbsolute
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_left_of_mem_ordered_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_left_of_mem_ordered_support
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_right_of_mem_ordered_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_right_of_mem_ordered_support
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_abs_le
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_abs_le
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_fst
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_fst
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_snd
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_snd
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_left
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_left
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_right
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_right
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossLeftLaw_weight
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossLeftLaw_weight
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossRightLaw_weight
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossRightLaw_weight
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply_fibre
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply_fibre
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply_fibre
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply_fibre
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.signedFiberNonempty
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.signedFiberNonempty
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_fst
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_fst
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_snd
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_snd
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_abs_le
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_abs_le
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_fst
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_fst
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_snd
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_snd
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_abs_le
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_abs_le
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.eq_zero_of_mem_planarSignedAbsoluteOrderedPMF_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.eq_zero_of_mem_planarSignedAbsoluteOrderedPMF_support
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.abs_le_of_mem_planarSignedLift_of_same_profiles
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.abs_le_of_mem_planarSignedLift_of_same_profiles
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_mem
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_mem
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_not_mem
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_not_mem
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_abs_le_of_mem_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_abs_le_of_mem_support
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.recertifySecondZeroHeightLoop
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.recertifySecondZeroHeightLoop
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.commonZeroHeightLoop_of_mem_planarSignedAbsoluteOrderedPMF_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.commonZeroHeightLoop_of_mem_planarSignedAbsoluteOrderedPMF_support
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedKernel
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedKernel
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_revelation
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_revelation
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentFirst
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentFirst
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentSecond
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentSecond
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_abs_le
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_abs_le
+
+#check @SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.Client.exists_commonZeroHeightPair_of_mem_support
+#print axioms SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.Client.exists_commonZeroHeightPair_of_mem_support

@@ -1,0 +1,560 @@
+SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.adaptiveAbsoluteOrderedPropDecidable : (p : Prop) → Decidable p
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.adaptiveAbsoluteOrderedPropDecidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF : {α : Type u_1} →
+  {β : Type u_2} → [Fintype α] → [Fintype β] → (f : α → β) → [∀ (b : β), Nonempty { a // f a = b }] → β → PMF α
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF_apply : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (f : α → β) [inst_2 : ∀ (b : β), Nonempty { a // f a = b }] (b : β) (a : α),
+  (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF f b) a =
+    if f a = b then (↑(Fintype.card { x // f x = b }))⁻¹ else 0
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.bind_uniformFiberPMF : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Nonempty α] (f : α → β) [inst_3 : ∀ (b : β), Nonempty { a // f a = b }] (μ : PMF β),
+  (∀ (a : α), μ (f a) = ↑(Fintype.card { x // f x = f a }) / ↑(Fintype.card α)) →
+    μ.bind (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF f) = PMF.uniformOfFintype α
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.bind_uniformFiberPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarOrderedPropDecidable : (p : Prop) → Decidable p
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarOrderedPropDecidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftStateNonempty : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'],
+  Nonempty (SquareIce.RaySpinkaPlanarFKG.crossLeftLaw C C').State
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftStateNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightStateNonempty : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'],
+  Nonempty (SquareIce.RaySpinkaPlanarFKG.crossRightLaw C C').State
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightStateNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftOfAbsolute : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C → SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftOfAbsolute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightOfAbsolute : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' → SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightOfAbsolute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+        SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C' → SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+        SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C' → SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C'
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_of_valid : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] {x : SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'}
+  (hx : SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C ↑x),
+  SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft C C' x = ⟨↑x, hx⟩
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_of_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_of_valid : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  {x : SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'} (hx : SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C' ↑x),
+  SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight C C' x = ⟨↑x, hx⟩
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_of_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_crossLeftOfAbsolute : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (x : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C),
+  SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft C C'
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossLeftOfAbsolute C C' x) =
+    x
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossLeft_crossLeftOfAbsolute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_crossRightOfAbsolute : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (x : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C'),
+  SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight C C'
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.crossRightOfAbsolute C C' x) =
+    x
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteOfCrossRight_crossRightOfAbsolute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] → PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C')
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] → PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C' →
+            PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_left_of_mem_ordered_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C' × SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'},
+  p ∈ (SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF C C' hCC').support →
+    SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C ↑p.1
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_left_of_mem_ordered_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_right_of_mem_ordered_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C' × SquareIce.RaySpinkaPlanarFKG.CrossProfiles C C'},
+  p ∈ (SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF C C' hCC').support →
+    SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C' ↑p.2
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.absoluteCondition_right_of_mem_ordered_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_abs_le : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF C C' hCC').support →
+    ∀ (v : ↑D), ↑↑p.2 v ≤ ↑↑p.1 v
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_fst : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.fst (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF C C' hCC') =
+    SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw C C'
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_snd : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.snd (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF C C' hCC') =
+    SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw C C'
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarAbsoluteProfileOrderedPMF_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_left : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (K : SquareIce.RaySpinkaPlanarFKG.PlanarProfile D → ℝ),
+  (∑ a, if SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C ↑a then K ↑a else 0) = ∑ a, K ↑a
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_right : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (K : SquareIce.RaySpinkaPlanarFKG.PlanarProfile D → ℝ),
+  (∑ a, if SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition C' ↑a then K ↑a else 0) = ∑ a, K ↑a
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossProfiles_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossLeftLaw_weight : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'],
+  ∑ x, (SquareIce.RaySpinkaPlanarFKG.crossLeftLaw C C').weight x = ∑ x, SquareIce.RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossLeftLaw_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossRightLaw_weight : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'],
+  ∑ x, (SquareIce.RaySpinkaPlanarFKG.crossRightLaw C C').weight x = ∑ x, SquareIce.RaySpinkaPlanarFKG.profileWeight C' x
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.sum_crossRightLaw_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (y : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C),
+  (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw C C') y =
+    ENNReal.ofReal
+      (SquareIce.RaySpinkaPlanarFKG.profileWeight C y / ∑ x, SquareIce.RaySpinkaPlanarFKG.profileWeight C x)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (y : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C'),
+  (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw C C') y =
+    ENNReal.ofReal
+      (SquareIce.RaySpinkaPlanarFKG.profileWeight C' y / ∑ x, SquareIce.RaySpinkaPlanarFKG.profileWeight C' x)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply_fibre : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (y : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C),
+  (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw C C') y =
+    ↑(Fintype.card { h // SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C h = y }) /
+      ↑(Fintype.card (SquareIce.RaySpinkaPlanarFKG.SignedHom C))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSecondAbsoluteLaw_apply_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply_fibre : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (y : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C'),
+  (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw C C') y =
+    ↑(Fintype.card { h // SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C' h = y }) /
+      ↑(Fintype.card (SquareIce.RaySpinkaPlanarFKG.SignedHom C'))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarFirstAbsoluteLaw_apply_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.signedFiberNonempty : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  (x : SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C),
+  Nonempty { h // SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C h = x }
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.signedFiberNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C) →
+            PMF (SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_fst : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (ρ : PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)),
+  PMF.map Prod.fst (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift C C' ρ) =
+    (PMF.map Prod.fst ρ).bind
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF
+        (SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C'))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_snd : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (ρ : PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)),
+  PMF.map Prod.snd (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift C C' ρ) =
+    (PMF.map Prod.snd ρ).bind
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.uniformFiberPMF (SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_abs_le : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (ρ : PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)),
+  (∀ x ∈ ρ.support, ∀ (v : ↑D), ↑↑x.2 v ≤ ↑↑x.1 v) →
+    ∀ {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+      p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift C C' ρ).support →
+        ∀ (v : ↑D), |↑↑p.2 v| ≤ |↑↑p.1 v|
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C' →
+            PMF (SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_fst : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.fst (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC') =
+    PMF.uniformOfFintype (SquareIce.RaySpinkaPlanarFKG.SignedHom C')
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_snd : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.snd (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC') =
+    PMF.uniformOfFintype (SquareIce.RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_abs_le : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+    ∀ (v : ↑D), |↑↑p.2 v| ≤ |↑↑p.1 v|
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.eq_zero_of_mem_planarSignedAbsoluteOrderedPMF_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+    ∀ {v : ↑D}, ↑↑p.1 v = 0 → ↑↑p.2 v = 0
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.eq_zero_of_mem_planarSignedAbsoluteOrderedPMF_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.abs_le_of_mem_planarSignedLift_of_same_profiles : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C']
+  (ρ : PMF (SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C' × SquareIce.RaySpinkaPlanarFKG.AbsoluteHom C)),
+  (∀ x ∈ ρ.support, ∀ (v : ↑D), ↑↑x.2 v ≤ ↑↑x.1 v) →
+    ∀ {p q : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+      p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedLift C C' ρ).support →
+        SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C' q.1 =
+            SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C' p.1 →
+          SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C q.2 =
+              SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom C p.2 →
+            ∀ (v : ↑D), |↑↑q.2 v| ≤ |↑↑q.1 v|
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.abs_le_of_mem_planarSignedLift_of_same_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  {C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D} →
+    SquareIce.RaySpinkaPlanarFKG.SignedHom C → SquareIce.InfiniteVolume.Lattice → ℤ
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_mem : ∀ {D : Set SquareIce.InfiniteVolume.Lattice}
+  {C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D} (h : SquareIce.RaySpinkaPlanarFKG.SignedHom C)
+  {z : SquareIce.InfiniteVolume.Lattice} (hz : z ∈ D),
+  SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight h z = ↑↑h ⟨z, hz⟩
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_not_mem : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} {C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D}
+  (h : SquareIce.RaySpinkaPlanarFKG.SignedHom C) {z : SquareIce.InfiniteVolume.Lattice},
+  z ∉ D → SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight h z = 0
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_abs_le_of_mem_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+    ∀ (z : SquareIce.InfiniteVolume.Lattice),
+      |SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2 z| ≤
+        |SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1 z|
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight_abs_le_of_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.recertifySecondZeroHeightLoop : {D :
+    Set SquareIce.InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C] →
+        [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] →
+          (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C') →
+            {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C} →
+              p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+                {v : SquareIce.InfiniteVolume.Lattice} →
+                  {γ :
+                      SquareIce.RaySpinka.CertifiedLevelLoop
+                        (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1) v 6} →
+                    (∀ z ∈ γ.circuit, SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1 z = 0) →
+                      SquareIce.RaySpinka.CertifiedLevelLoop
+                        (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2) v 6
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.recertifySecondZeroHeightLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.commonZeroHeightLoop_of_mem_planarSignedAbsoluteOrderedPMF_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+    ∀ {v : SquareIce.InfiniteVolume.Lattice} {new : SquareIce.RaySpinka.AdaptiveLoopState v}
+      (loops :
+        Finset
+          (SquareIce.RaySpinka.CertifiedLevelLoop (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+            v 6))
+      (hloops : loops.Nonempty),
+      (have γ := SquareIce.RaySpinka.outermostEnclosedLoop loops hloops;
+        new.prime = some γ.enclosed ∧ new.unprimed = γ.enclosed ∧ new.succeeded = true) →
+        (∀ z ∈ (SquareIce.RaySpinka.outermostEnclosedLoop loops hloops).circuit,
+            SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1 z = 0) →
+          SquareIce.RaySpinka.CommonZeroHeightLoop new
+            (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+            (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.commonZeroHeightLoop_of_mem_planarSignedAbsoluteOrderedPMF_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedKernel : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    {R : Type u_1} →
+      (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+        [∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)] →
+          [∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)] →
+            (∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) →
+              (r : R) →
+                PMF (SquareIce.RaySpinkaPlanarFKG.SignedHom (high r) × SquareIce.RaySpinkaPlanarFKG.SignedHom (low r))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw : {D : Set SquareIce.InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    {R : Type u_1} →
+      (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+        [∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)] →
+          [∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)] →
+            (∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) →
+              PMF R →
+                PMF
+                  ((r : R) ×
+                    SquareIce.RaySpinkaPlanarFKG.SignedHom (high r) × SquareIce.RaySpinkaPlanarFKG.SignedHom (low r))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_revelation : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D] {R : Type u_1}
+  (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)]
+  [inst_2 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)]
+  (horder : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) (θ : PMF R),
+  PMF.map Sigma.fst (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw low high horder θ) = θ
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_revelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentFirst : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D] {R : Type u_1}
+  (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)]
+  [inst_2 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)]
+  (horder : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) (θ : PMF R),
+  PMF.map (fun q => ⟨q.fst, q.snd.1⟩)
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw low high horder θ) =
+    θ.bind fun r => PMF.map (fun h => ⟨r, h⟩) (PMF.uniformOfFintype (SquareIce.RaySpinkaPlanarFKG.SignedHom (high r)))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentFirst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentSecond : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D] {R : Type u_1}
+  (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)]
+  [inst_2 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)]
+  (horder : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) (θ : PMF R),
+  PMF.map (fun q => ⟨q.fst, q.snd.2⟩)
+      (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw low high horder θ) =
+    θ.bind fun r => PMF.map (fun h => ⟨r, h⟩) (PMF.uniformOfFintype (SquareIce.RaySpinkaPlanarFKG.SignedHom (low r)))
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_map_currentSecond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_abs_le : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D] {R : Type u_1}
+  (low high : R → SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_1 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (low r)]
+  [inst_2 : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.Admissible (high r)]
+  (horder : ∀ (r : R), SquareIce.RaySpinkaPlanarFKG.BoundaryOrder (low r) (high r)) (θ : PMF R)
+  {q : (r : R) × SquareIce.RaySpinkaPlanarFKG.SignedHom (high r) × SquareIce.RaySpinkaPlanarFKG.SignedHom (low r)},
+  q ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw low high horder θ).support →
+    ∀ (v : ↑D), |↑↑q.snd.2 v| ≤ |↑↑q.snd.1 v|
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.stepOneAbsoluteOrderedLaw_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.Client.exists_commonZeroHeightPair_of_mem_support : ∀
+  {D : Set SquareIce.InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : SquareIce.RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : SquareIce.RaySpinkaPlanarFKG.Admissible C'] (hCC' : SquareIce.RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : SquareIce.RaySpinkaPlanarFKG.SignedHom C' × SquareIce.RaySpinkaPlanarFKG.SignedHom C},
+  p ∈ (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.planarSignedAbsoluteOrderedPMF C C' hCC').support →
+    ∀ {v : SquareIce.InfiniteVolume.Lattice} {new : SquareIce.RaySpinka.AdaptiveLoopState v}
+      (loops :
+        Finset
+          (SquareIce.RaySpinka.CertifiedLevelLoop (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+            v 6))
+      (hloops : loops.Nonempty),
+      (have γ := SquareIce.RaySpinka.outermostEnclosedLoop loops hloops;
+        new.prime = some γ.enclosed ∧ new.unprimed = γ.enclosed ∧ new.succeeded = true) →
+        (∀ z ∈ (SquareIce.RaySpinka.outermostEnclosedLoop loops hloops).circuit,
+            SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1 z = 0) →
+          ∀ Q ⊆ new.unprimed,
+            ∃ new',
+              Q ⊆ new'.unprimed ∧
+                SquareIce.RaySpinka.CommonZeroHeightLoop new'
+                    (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+                    (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2) ∧
+                  ∀ z ∈ Q,
+                    (SquareIce.RaySpinka.commonZeroHeightPair new'
+                              (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+                              (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2)).1
+                          z =
+                        (SquareIce.RaySpinka.commonZeroHeightPair new'
+                              (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+                              (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2)).2
+                          z ∧
+                      ↑((SquareIce.RaySpinka.commonZeroHeightPair new'
+                                (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+                                (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2)).1
+                            z) =
+                        ↑((SquareIce.RaySpinka.commonZeroHeightPair new'
+                                (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.1)
+                                (SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.ambientSignedHeight p.2)).2
+                            z)
+'SquareIce.RaySpinka.AdaptiveAbsoluteOrdered.Client.exists_commonZeroHeightPair_of_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Selected 1 of 1362 registered audits.
+Verified 1 audits and scanned 2210 local Lean source files.
+Only propext, Classical.choice and Quot.sound occur in audited declarations.
+Batched 1 safe audits into 1 bundles; 0 audits ran independently; 0 bundles replayed.
+Lean invocations including any fallback and reference replays: 1.
