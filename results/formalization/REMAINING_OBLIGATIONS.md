@@ -31,6 +31,55 @@ hypotheses in its Lean statement. Record those hypotheses in the
 verification status. Section 5 keeps the source statements and
 the checks required to apply them.
 
+### Ray–Spinka source-dependency review and current checkpoint
+
+The completed full gate at evidence commit
+`03925a5176996c69a99e064b1b7ee6c3989c8345` covers **2,205 modules and 1,359
+registered audits**, on mathematical source
+`83a5527b5eef55e0e086d33ca8c03e7d7acaba29`. Only `propext`,
+`Classical.choice` and `Quot.sound` occur in audited declarations. The full
+build/registry record is [SMX75C2I1_FULL_VERIFICATION.md](SMX75C2I1_FULL_VERIFICATION.md).
+These are current verification counts, not a claim that the older proof-scope
+checkpoints below describe the newest modules.
+
+Two independently reviewed source routes are now recorded in
+[RS_SOURCE_DEPENDENCY_ROUTE_M1.md](RS_SOURCE_DEPENDENCY_ROUTE_M1.md) and
+[RS_SOURCE_DEPENDENCY_ROUTE_M2.md](RS_SOURCE_DEPENDENCY_ROUTE_M2.md). They read
+arXiv:2004.00028v1 directly. Ray–Spinka Definition 2.1 and Theorem 3.1 give a
+per-vertex power with retained-exterior/whole-second independence, not the
+manuscript's single whole-observation-region event. Proposition 2.2 obtains a
+regional total-variation estimate only through the cardinality union bound.
+That route does not prove `celcoupl` or `celmix` without the rejected
+cardinality loss. The simultaneous construction in Section 4.2 still has its
+probability estimates (4.6)–(4.8) for a fixed target vertex. The required
+internal route is the protected stop before scale exit, one common circuit
+enclosing the observation box, and then the manuscript's separate second
+large-domain conditional resample.
+
+Two applicability gaps must not be hidden behind a citation. First,
+`survivingUniformLaw` is uniform on heights whose genuine trace survives a
+fixed depth. It is not the unconditioned current-domain law on which
+Corollary 4.3 assumes the global event `{N≥2, N'≤C log Δ}` of mass at least
+`1/2`. A source-faithful stopped-law return/sign disintegration, or an exact
+weighted law bridge, is still required. `ReturnDyadicGate` is a separate
+statistical enclosure gate, not a consequence of the first-inside predicate.
+Second, `probability_sourceDomain_commonZeroObservationAgreement_uniform_lower`
+takes domination of one fixed second height against **every** surviving first
+height. The existing absolute ordered PMF guarantees domination only on its
+coupled support. The adaptive ordered joint law must be constructed, or that
+stronger statement proved separately. Corollary 4.3 supplies no whole-box
+circuit enclosure or protected final-scale mass.
+
+On the cell side, the fair canonical normalization gives
+`normalizedMeanCellErrorBound = d/2` when `t²=s⁻¹`: the pressure error is
+`d/2`, the inverse-flux error is zero, and `d≥0`. This elementary evaluation
+and the genuine remaining phase-imbalance, covariance and good-event tasks are
+described in the second review. It does not complete `celnewl2`. The fixed
+triadic contraction still needs `hAfine` and cellwise `herror`; the wide task
+still needs the fixed-ratio two-circuit logarithmic lower bound, not a reuse of
+the initial-window lower bound as though it were that estimate. All principal
+coupling, cell-recursion, QIP and main-theorem targets remain open.
+
 ### DCKMO comparison on the finite uniform planar law
 
 `DCKMOCrossingComparison.lean` identifies the normalized interval law
