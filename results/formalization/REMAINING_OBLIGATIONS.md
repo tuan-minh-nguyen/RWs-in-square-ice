@@ -96,6 +96,16 @@ adaptive selection, unconditioned return law, protected whole-box event nor
 any full coupling probability follows from this kernel alone. Corollary 4.3
 supplies no whole-box circuit enclosure or protected final-scale mass.
 
+The bounded `RaySpinkaSourceSimpleRecursion` and
+`RaySpinkaSourceSimpleNextLaw` packages now construct the shifted source-simple
+next state on proved source-stable revealed fibres. They preserve pre-shift
+levels and shell stability and prove the exact uniform zero-boundary child
+interior marginal, with retained shifted exterior. This supplies a real
+single-source next-state mechanism, not arbitrary-depth continuation of those
+stable observations or the paired exterior/whole-second factorization. The
+raw-outermost/simple-envelope obstruction and assembly with the ordered kernel
+remain. See [SMX79JSQ9_M1_INTEGRATION.md](SMX79JSQ9_M1_INTEGRATION.md).
+
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
 actual odd contiguous-grid scalar phase-imbalance estimate in
