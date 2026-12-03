@@ -584,6 +584,234 @@ SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCentre_mem_closed_boundedRegion_iff
 SquareIce.RaySpinka.DCKMOBoundaryPushing.faceCentre_mem_closed_boundedRegion_iff._proof_1_6 depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare : ∀ {a : Int}
+  {m : Nat},
+  @Odd Nat Nat.instSemiring m →
+    ∀ {h : SquareIce.InfiniteVolume.Lattice → Int} {κ : Int}
+      (C : SquareIce.SignedAgreementCircuit h κ (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+      {u :
+        @Set.Elem SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))}
+      (p :
+        @SimpleGraph.Walk
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m))
+          u u),
+      @SimpleGraph.Walk.IsCycle
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m))
+          u p →
+        @Eq (List SquareIce.InfiniteVolume.Lattice)
+            (@List.map
+              (@Subtype SquareIce.InfiniteVolume.Lattice fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)) x)
+              SquareIce.InfiniteVolume.Lattice
+              (@Subtype.val SquareIce.InfiniteVolume.Lattice fun x =>
+                @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)) x)
+              (@SimpleGraph.Walk.support
+                (@Set.Elem SquareIce.InfiniteVolume.Lattice
+                  (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                  (@Nat.cast Int instNatCastInt m))
+                u u p))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) →
+          ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+            @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                (@SProd.sprod (Set Real) (Set Real) (Set (Prod Real Real)) (@Set.instSProd Real Real)
+                  (@Set.Ioo Real Real.instPreorder (@Int.cast Real Real.instIntCast a)
+                    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Int.cast Real Real.instIntCast a)
+                      (@Nat.cast Real Real.instNatCast m)))
+                  (@Set.Ioo Real Real.instPreorder (@Int.cast Real Real.instIntCast a)
+                    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Int.cast Real Real.instIntCast a)
+                      (@Nat.cast Real Real.instNatCast m))))
+                (Pick.toReal seed) →
+              @Membership.mem (Prod Real Real) (Set (Prod Real Real)) (@Set.instMembership (Prod Real Real))
+                (SquareIce.boundedComplementInterior
+                  (@SquareIce.agreementCircuitPolygon h κ
+                    (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) C))
+                (Pick.toReal seed)
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._proof_1_1 : ∀
+  {a : Int} {m : Nat}
+  {u :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))}
+  (p :
+    @SimpleGraph.Walk
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+      u),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@SimpleGraph.Walk.length
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+        u p) →
+    Not
+        (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          (@SimpleGraph.Walk.length
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+              (@Nat.cast Int instNatCastInt m))
+            u u p)) →
+      False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._proof_1_2 : ∀
+  {a : Int} {m : Nat}
+  {u :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))}
+  (p :
+    @SimpleGraph.Walk
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u u)
+  (k : Nat),
+  @Eq Nat m
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat (@Distrib.toAdd Nat (@instDistribOfSemiring Nat Nat.instSemiring)))
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat (@Distrib.toMul Nat (@instDistribOfSemiring Nat Nat.instSemiring)))
+          (@OfNat.ofNat Nat (nat_lit 2)
+            (@instOfNatAtLeastTwo Nat (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast Nat
+                (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                  (@NonAssocSemiring.toAddCommMonoidWithOne Nat (@Semiring.toNonAssocSemiring Nat Nat.instSemiring))))
+              Odd._proof_1))
+          k)
+        (@OfNat.ofNat Nat (nat_lit 1)
+          (@One.toOfNat1 Nat
+            (@AddMonoidWithOne.toOne Nat
+              (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                  (@Semiring.toNonAssocSemiring Nat Nat.instSemiring))))))) →
+    Not (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m) → False
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._simp_1_3 : ∀
+  {α : Type u} {β : Type v} {s : Set α} {t : Set β} {p : Prod α β},
+  @Eq Prop
+    (@Membership.mem (Prod α β) (Set (Prod α β)) (@Set.instMembership (Prod α β))
+      (@SProd.sprod (Set α) (Set β) (Set (Prod α β)) (@Set.instSProd α β) s t) p)
+    (And (@Membership.mem α (Set α) (@Set.instMembership α) s (@Prod.fst α β p))
+      (@Membership.mem β (Set β) (@Set.instMembership β) t (@Prod.snd α β p)))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._simp_1_3 depends on axioms: [propext]
+@SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._simp_1_4 : ∀
+  {α : Type u_1} [inst : Preorder α] {a b x : α},
+  @Eq Prop (@Membership.mem α (Set α) (@Set.instMembership α) (@Set.Ioo α inst a b) x)
+    (And (@LT.lt α (@Preorder.toLT α inst) a x) (@LT.lt α (@Preorder.toLT α inst) x b))
+SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare._simp_1_4 depends on axioms: [propext]
+@_private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.bridge_polygon_eq : ∀
+  {a : Int} {m : Nat} {h : SquareIce.InfiniteVolume.Lattice → Int} {κ : Int}
+  (C : SquareIce.SignedAgreementCircuit h κ (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m))
+  {u :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))}
+  (p :
+    @SimpleGraph.Walk
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+      u),
+  @SimpleGraph.Walk.IsCycle
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+      p →
+    ∀
+      (hp0 :
+        @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          (@SimpleGraph.Walk.length
+            (@Set.Elem SquareIce.InfiniteVolume.Lattice
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+              (@Nat.cast Int instNatCastInt m))
+            u u p)),
+      @Eq (List SquareIce.InfiniteVolume.Lattice)
+          (@List.map
+            (@Subtype SquareIce.InfiniteVolume.Lattice fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)) x)
+            SquareIce.InfiniteVolume.Lattice
+            (@Subtype.val SquareIce.InfiniteVolume.Lattice fun x =>
+              @Membership.mem SquareIce.InfiniteVolume.Lattice (Set SquareIce.InfiniteVolume.Lattice)
+                (@Set.instMembership SquareIce.InfiniteVolume.Lattice)
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)) x)
+            (@SimpleGraph.Walk.support
+              (@Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                (@Nat.cast Int instNatCastInt m))
+              u u p))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m) →
+        @Eq Pick.LatticePolygon
+          (@SquareIce.agreementCircuitPolygon h κ (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryWalk a m)
+            C)
+          (@SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkPolygon✝
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+              (@Nat.cast Int instNatCastInt m))
+            u p hp0)
+_private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.bridge_polygon_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.bridge_polygon_eq._proof_1_1 : ∀
+  {a : Int} {m : Nat}
+  {u :
+    @Set.Elem SquareIce.InfiniteVolume.Lattice
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m))}
+  (p :
+    @SimpleGraph.Walk
+      (@Set.Elem SquareIce.InfiniteVolume.Lattice
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+      (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+      u),
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@SimpleGraph.Walk.length
+        (@Set.Elem SquareIce.InfiniteVolume.Lattice
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+        (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m)) u
+        u p) →
+    @Eq Nat
+        (@SimpleGraph.Walk.length
+          (@Set.Elem SquareIce.InfiniteVolume.Lattice
+            (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+          (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a (@Nat.cast Int instNatCastInt m))
+          u u p)
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            m)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+      Not
+          (@Eq Nat
+            (@SimpleGraph.Walk.length
+              (@Set.Elem SquareIce.InfiniteVolume.Lattice
+                (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundary a (@Nat.cast Int instNatCastInt m)))
+              (SquareIce.RaySpinka.DCKMOBoundaryPushing.squareEvenBoundaryDiagonalGraph a
+                (@Nat.cast Int instNatCastInt m))
+              u u p)
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) m)
+                (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        False
+_private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.bridge_polygon_eq._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 @_private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.diagonalWalkPolygon : {V :
     Set SquareIce.InfiniteVolume.Lattice} →
   {G : SimpleGraph (@Set.Elem SquareIce.InfiniteVolume.Lattice V)} →
@@ -5286,4 +5514,4 @@ _private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOB
 _private.SquareIce.Probability.DKKLMSquareEnclosure.0.SquareIce.RaySpinka.DCKMOBoundaryPushing.squareOuterEvenFaces_exists_inward_odd._simp_1_1 depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Audited 141 declarations in SquareIce.Probability.DKKLMSquareEnclosure
+Audited 148 declarations in SquareIce.Probability.DKKLMSquareEnclosure
