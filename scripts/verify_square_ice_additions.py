@@ -1410,6 +1410,7 @@ AUDITS = [
     "OriginalBackwardRightAnchorBudgetAudit.lean",
     "PlanarExternalEnclosureAudit.lean",
     "NonperiodicSignedCovarianceBudgetAudit.lean",
+    "O3ScaleLadderAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
