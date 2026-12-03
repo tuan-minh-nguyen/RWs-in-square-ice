@@ -171,8 +171,17 @@ cutoff-uniform squared approximation defect and the combined
 regularization/Dirichlet upper budget for the actual explicit spectral client;
 these are no longer assumptions `hclose` or `herrors`. See
 [SMX7EUZF9_M3_INTEGRATION.md](SMX7EUZF9_M3_INTEGRATION.md). The unaveraged
-shell second moment and the final large-window inequality remain open, as does
-construction/applicability of the represented full-plane DKKLM input itself.
+shell second moment is now discharged by
+`Analysis/O2NativeCelwideFixedRatioSecondMoment`: it is literally
+`4*P.mass.toReal²`, below each full ratio-128 unaveraged squared norm. The
+paired `O2NativeCelwideFixedRatioLinearClient`/CircuitClient modules discharge
+radius normalization and the large-window step by explicit computation,
+yielding the two-sided dyadic transverse estimate
+`((4P.mass.toReal²)/(2 log 128))*L ≤ T/2 ≤ (2K/log 2)*L`.
+See [SMX7HNMD8_M1_M2_INTEGRATION.md](SMX7HNMD8_M1_M2_INTEGRATION.md). This is
+not yet arbitrary-real rounding, the complete `celwide.variance`, `celwide`,
+`celall` or `qrate`, and the represented full-plane DKKLM input itself remains
+an external cited object.
 The initial-window lower bound is not a substitute, and none of these
 packages proves `celwide.variance` or `celwide`.
 

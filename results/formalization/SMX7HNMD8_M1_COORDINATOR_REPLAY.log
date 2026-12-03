@@ -1,0 +1,126 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PIN_OK lean=4.33.1 mathlib=0df444a360eaa60ab8c11dca51a86af692955474
+FORBIDDEN_SCAN_OK files=4
+@represented_fixedRatio_unaveraged_shell_certificate : ∀ {D : StationaryModel}
+  (E : CrossingArmTails Environment InfiniteVolume.Lattice InfiniteVolume.Lattice D.π)
+  (hradius : ActualRadiusCircuitInterface D E),
+  CoherentE3Input D →
+    ∀ (H : EvenHeightRepresentation) (P : RepresentedUniformDKKLMCircuitInput H D) (n N : ℕ),
+      5 ≤ n →
+        0 < 4 * P.mass.toReal ^ 2 ∧
+          ∀ j < N, 4 * P.mass.toReal ^ 2 ≤ ‖∑ q ∈ fixedRatioBlock n j, dyadicObservable D ⋯ q‖ ^ 2
+@actual_fixedRatio_unaveraged_shell_certificate : ∀ {D : StationaryModel}
+  (E : CrossingArmTails Environment InfiniteVolume.Lattice InfiniteVolume.Lattice D.π)
+  (hradius : ActualRadiusCircuitInterface D E),
+  CoherentE3Input D →
+    ∀ (P : ActualUniformDKKLMCircuitInput D) (n N : ℕ),
+      5 ≤ n →
+        0 < 4 * P.mass.toReal ^ 2 ∧
+          ∀ j < N, 4 * P.mass.toReal ^ 2 ≤ ‖∑ q ∈ fixedRatioBlock n j, dyadicObservable D ⋯ q‖ ^ 2
+@actual_fixedRatio_pos_at_ratio128Scale : ∀ {D : StationaryModel} (P : ActualUniformDKKLMCircuitInput D)
+  (x : InfiniteVolume.Lattice) (k : ℕ), 5 ≤ k → 0 < D.π (actualFixedRatioOppositeCircuitEvent x (ratio128Scale k))
+exists_native_fixedRatio_transverse_linear_explicit_client : ∀ (D : StationaryModel)
+  (E : CrossingArmTails Environment InfiniteVolume.Lattice InfiniteVolume.Lattice D.π)
+  (hradius : ActualRadiusCircuitInterface D E),
+  ActualSameScaleCrossingInterface D E →
+    CoherentE3Input D →
+      ∀ (a n m : ℕ),
+        n ≤ m →
+          10 < E.beta →
+            (∀ k ∈ Finset.Ico n m, 1 ≤ averagingRadius a k) →
+              ∀ (c : ℝ),
+                0 < c →
+                  (∀ j < (m - n) / 7, c ≤ ‖∑ k ∈ fixedRatioBlock n j, dyadicObservable D ⋯ k‖ ^ 2) →
+                    have hfinite := ⋯;
+                    have U := ∑ k ∈ Finset.Ico n m, dyadicObservable D hfinite k;
+                    have V := regularizedCutoff D hfinite (Finset.Ico n m) (explicitSupport a) (explicitWeights a);
+                    have P :=
+                      ‖(↑(forwardGradient D)).range.topologicalClosure.starProjection (streamCurrentOne D V)‖ ^ 2 +
+                        ‖(↑(forwardGradient D)).range.topologicalClosure.starProjection (streamCurrentTwo D V)‖ ^ 2;
+                    have L := Real.log (dyadicScale m / dyadicScale n);
+                    have δ := regularizationDefectConstant E.beta;
+                    ∃ K₀,
+                      0 < K₀ ∧
+                        ∃ K,
+                          0 < K ∧
+                            ∃ ν,
+                              IsFiniteMeasure ν ∧
+                                (∀ (z : InfiniteVolume.Lattice),
+                                    ∫ (x : Torus), (character z) x ∂ν = ⟪V, (translateLp D 2 z) V⟫_ℂ) ∧
+                                  ‖U - V‖ ^ 2 ≤ δ ∧
+                                    4 * ‖V‖ ^ 2 - (∫ (x : Torus), lambda x ∂ν) / 2 ≤ P ∧
+                                      c / Real.log 128 * L - c - 2 * δ - (∫ (x : Torus), lambda x ∂ν) / 4 ≤ P / 2 ∧
+                                        P / 2 ≤ 2 * K / Real.log 2 * L ∧
+                                          2 * δ + (∫ (x : Torus), lambda x ∂ν) / 4 ≤ combinedErrorConstant E.beta K₀ a ∧
+                                            (2 * (c + combinedErrorConstant E.beta K₀ a) ≤ c / Real.log 128 * L →
+                                              c / (2 * Real.log 128) * L ≤ P / 2)
+exists_native_fixedRatio_transverse_linear_eventual_explicit_client : ∀ (D : StationaryModel)
+  (E : CrossingArmTails Environment InfiniteVolume.Lattice InfiniteVolume.Lattice D.π)
+  (hradius : ActualRadiusCircuitInterface D E),
+  ActualSameScaleCrossingInterface D E →
+    CoherentE3Input D →
+      ∀ (a N₀ n m : ℕ),
+        (∀ k ≥ N₀, 1 ≤ averagingRadius a k) →
+          N₀ ≤ n →
+            n ≤ m →
+              10 < E.beta →
+                ∀ (c : ℝ),
+                  0 < c →
+                    (∀ j < (m - n) / 7, c ≤ ‖∑ k ∈ fixedRatioBlock n j, dyadicObservable D ⋯ k‖ ^ 2) →
+                      have hfinite := ⋯;
+                      have U := ∑ k ∈ Finset.Ico n m, dyadicObservable D hfinite k;
+                      have V := regularizedCutoff D hfinite (Finset.Ico n m) (explicitSupport a) (explicitWeights a);
+                      have P :=
+                        ‖(↑(forwardGradient D)).range.topologicalClosure.starProjection (streamCurrentOne D V)‖ ^ 2 +
+                          ‖(↑(forwardGradient D)).range.topologicalClosure.starProjection (streamCurrentTwo D V)‖ ^ 2;
+                      have L := Real.log (dyadicScale m / dyadicScale n);
+                      have δ := regularizationDefectConstant E.beta;
+                      ∃ K₀,
+                        0 < K₀ ∧
+                          ∃ K,
+                            0 < K ∧
+                              ∃ ν,
+                                IsFiniteMeasure ν ∧
+                                  (∀ (z : InfiniteVolume.Lattice),
+                                      ∫ (x : Torus), (character z) x ∂ν = ⟪V, (translateLp D 2 z) V⟫_ℂ) ∧
+                                    ‖U - V‖ ^ 2 ≤ δ ∧
+                                      4 * ‖V‖ ^ 2 - (∫ (x : Torus), lambda x ∂ν) / 2 ≤ P ∧
+                                        c / Real.log 128 * L - c - 2 * δ - (∫ (x : Torus), lambda x ∂ν) / 4 ≤ P / 2 ∧
+                                          P / 2 ≤ 2 * K / Real.log 2 * L ∧
+                                            2 * δ + (∫ (x : Torus), lambda x ∂ν) / 4 ≤
+                                                combinedErrorConstant E.beta K₀ a ∧
+                                              (2 * (c + combinedErrorConstant E.beta K₀ a) ≤ c / Real.log 128 * L →
+                                                c / (2 * Real.log 128) * L ≤ P / 2)
+ELABORATION_AND_DYNAMIC_AUDIT_OK total=46 publicGenerated=46 private=0 compilerMetadata=2 axioms=permitted-only
+DISCHARGED manuscript input: literal unaveraged positive second moment on every complete native ratio-128 shell starting at n >= 5.
+CONSTANT: c = 4 * P.mass.toReal ^ 2 > 0, from the raw centre 2c square and the represented c^2 circuit-mass bound.
+DIRECT_SHELL_CLIENT SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMoment.represented_fixedRatio_unaveraged_shell_certificate
+ACTUAL_SHELL_CLIENT SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMoment.actual_fixedRatio_unaveraged_shell_certificate
+DOWNSTREAM_CLIENT SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMoment.Client.represented_fixedRatio_transverse_linear_explicit_shell_client
+RETAINED inputs: D, CrossingArmTails, ActualRadiusCircuitInterface, ActualSameScaleCrossingInterface, CoherentE3Input, represented full-plane DKKLM input, 10 < E.beta, explicit radius normalization, 5 <= n <= m, and the final large-window inequality.
+COMMANDS lean -DwarningAsError=true source; lean -DwarningAsError=true client; lean -DwarningAsError=true FullSquareIceClient.lean; lean -DwarningAsError=true audit
+REPRODUCE_OK base=08e566d977e09a5682cb50f9a4fc65c1a9dbc12f
+AUDIT_LOG /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7hnmd8/m1/verification/O2NativeCelwideFixedRatioSecondMomentAudit.log
+	Command being timed: "bash reproduce.sh"
+	User time (seconds): 11.61
+	System time (seconds): 4.67
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7533504
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1012961
+	Voluntary context switches: 7358
+	Involuntary context switches: 1622
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
