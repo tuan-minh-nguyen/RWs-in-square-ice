@@ -2263,3 +2263,5 @@ import SquareIce.Probability.DKKLMSquareLowIntermediateBridge
 import SquareIce.Probability.DKKLMSquareLowIntermediateBridgeClient
 import SquareIce.Probability.OriginalBackwardRightAnchorBudget
 import SquareIce.Probability.OriginalBackwardRightAnchorBudgetClient
+import SquareIce.TorusLimit.PlanarExternalEnclosure
+import SquareIce.TorusLimit.PlanarExternalEnclosureClient
