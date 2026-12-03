@@ -1440,6 +1440,10 @@ AUDITS = [
     "O2NativeCelwideFixedRatioSecondMomentAudit.lean",
     "O2NativeCelwideFixedRatioLinearClientAudit.lean",
     "O3WideCorrectorGluingAudit.lean",
+    "O2NativeCelwideFixedRatioRealAudit.lean",
+    "O3WideMacroBoundaryComparisonAudit.lean",
+    "RaySpinkaPairedAdaptiveRecursionAudit.lean",
+    "O3WideCorrectorInsertionMomentsAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

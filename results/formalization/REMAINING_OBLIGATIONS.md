@@ -100,11 +100,20 @@ The bounded `RaySpinkaSourceSimpleRecursion` and
 `RaySpinkaSourceSimpleNextLaw` packages now construct the shifted source-simple
 next state on proved source-stable revealed fibres. They preserve pre-shift
 levels and shell stability and prove the exact uniform zero-boundary child
-interior marginal, with retained shifted exterior. This supplies a real
-single-source next-state mechanism, not arbitrary-depth continuation of those
-stable observations or the paired exterior/whole-second factorization. The
-raw-outermost/simple-envelope obstruction and assembly with the ordered kernel
-remain. See [SMX79JSQ9_M1_INTEGRATION.md](SMX79JSQ9_M1_INTEGRATION.md).
+interior marginal, with retained shifted exterior.
+[SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md) records the new bounded
+`Probability/RaySpinkaPairedAdaptiveRecursion` package: it identifies the
+zero-boundary interior with the planar signed carrier and advances both actual
+source selectors recursively whenever they have common enclosure, common
+normalization shift and literal post-shift absolute domination. Surviving
+fuel-bounded iterates therefore identify both actual source traces and retain
+whole-region common-zero agreement. The depth-zero signed laws and the
+client's actual radius-six/radius-four exterior are identified, and the
+explicitly constructed product law separates the retained high exterior from
+the whole low output. This is not an identification of the complete revelation
+history or fresh conditional uniform laws at later depths. Positive survival
+probability, protected geometry/scale decrement and a quantitative coupling
+remain unproved inputs/work.
 
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
@@ -178,20 +187,34 @@ paired `O2NativeCelwideFixedRatioLinearClient`/CircuitClient modules discharge
 radius normalization and the large-window step by explicit computation,
 yielding the two-sided dyadic transverse estimate
 `((4P.mass.toReal²)/(2 log 128))*L ≤ T/2 ≤ (2K/log 2)*L`.
-See [SMX7HNMD8_M1_M2_INTEGRATION.md](SMX7HNMD8_M1_M2_INTEGRATION.md). This is
-not yet arbitrary-real rounding, the complete `celwide.variance`, `celwide`,
-`celall` or `qrate`, and the represented full-plane DKKLM input itself remains
-an external cited object.
+See [SMX7HNMD8_M1_M2_INTEGRATION.md](SMX7HNMD8_M1_M2_INTEGRATION.md).
+`Analysis/O2NativeCelwideFixedRatioReal` and its client now construct a global
+upper-moment constant, threshold indices and a real scale-width constant for
+the real outer endpoint. Under the literal ratio hypotheses they prove
+`(4P.mass.toReal²)/(4log128)*h ≤ T/2 ≤ (2K/log2)*h`, with
+`h=log(R'/dyadicScale n)`. The proof supplies the radius normalization,
+regularization, Dirichlet and absorption steps internally. It still does not
+identify or prove the complete `celwide.variance`, `celwide`, `celall` or
+`qrate`; the represented full-plane DKKLM input itself remains an external
+cited object. See [SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md).
 In parallel, `Analysis/O3WideCorrectorGluing` now closes the deterministic global
 weighted insertion, residual and old/new dual-energy expansion: exact edge-weight
 pairing, canonical old potential gluing, real primal/dual admissibility,
 variational comparison and the full signed defect are all proved without adding
 covariance or shell inputs. The constant-macro cumulative client is included.
-See [SMX7HNMD8_M3_INTEGRATION.md](SMX7HNMD8_M3_INTEGRATION.md). Remaining for
-`celwide.correctors` are old-cell expectation, insertion moments, macro boundary
-comparison and final spectral/expectation assembly, not this deterministic
-step. Arbitrary-real rounding, the complete `celwide.variance`, `celwide`,
-`celall`, `qrate`, QIP and main theorem remain open.
+See [SMX7HNMD8_M3_INTEGRATION.md](SMX7HNMD8_M3_INTEGRATION.md).
+`Analysis/O3WideCorrectorInsertionMoments` now proves the actual expected
+`tileMass`-weighted `insertionDefectEnergy` fourth-moment budget, including all
+macro/projection/`ν` terms and genuine finite-range integrability. Its
+coherent old-corrector fourth bound uses the native fourth-moment input.
+`Analysis/O3WideMacroBoundaryComparison` proves exact cross-term cancellation,
+`Σtile = global + s⁻¹*boundaryDefect`, and the logarithmic absorption for the
+actual cumulative client. The expectation bound and integrability of the
+complete boundary defect remain explicit inputs. The slow macro moments,
+source/center oscillation estimates, old-cell expectation and final numerical
+`sbar⁻³⁰`/spectral/probability assembly still must be proved; full
+`celwide.variance`, `celwide`, `celall`, `qrate`, QIP and the main theorem
+remain open. See [SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md).
 The initial-window lower bound is not a substitute, and none of these
 packages proves `celwide.variance` or `celwide`.
 
