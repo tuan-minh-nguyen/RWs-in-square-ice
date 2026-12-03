@@ -2336,3 +2336,5 @@ import SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMoment
 import SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMomentClient
 import SquareIce.Analysis.O2NativeCelwideFixedRatioLinearClient
 import SquareIce.Analysis.O2NativeCelwideFixedRatioLinearCircuitClient
+import SquareIce.Analysis.O3WideCorrectorGluing
+import SquareIce.Analysis.O3WideCorrectorGluingClient

@@ -182,6 +182,16 @@ See [SMX7HNMD8_M1_M2_INTEGRATION.md](SMX7HNMD8_M1_M2_INTEGRATION.md). This is
 not yet arbitrary-real rounding, the complete `celwide.variance`, `celwide`,
 `celall` or `qrate`, and the represented full-plane DKKLM input itself remains
 an external cited object.
+In parallel, `Analysis/O3WideCorrectorGluing` now closes the deterministic global
+weighted insertion, residual and old/new dual-energy expansion: exact edge-weight
+pairing, canonical old potential gluing, real primal/dual admissibility,
+variational comparison and the full signed defect are all proved without adding
+covariance or shell inputs. The constant-macro cumulative client is included.
+See [SMX7HNMD8_M3_INTEGRATION.md](SMX7HNMD8_M3_INTEGRATION.md). Remaining for
+`celwide.correctors` are old-cell expectation, insertion moments, macro boundary
+comparison and final spectral/expectation assembly, not this deterministic
+step. Arbitrary-real rounding, the complete `celwide.variance`, `celwide`,
+`celall`, `qrate`, QIP and main theorem remain open.
 The initial-window lower bound is not a substitute, and none of these
 packages proves `celwide.variance` or `celwide`.
 
