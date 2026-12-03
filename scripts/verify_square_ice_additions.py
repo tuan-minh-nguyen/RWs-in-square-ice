@@ -1415,6 +1415,7 @@ AUDITS = [
     "RaySpinkaProperLimitIdentificationAudit.lean",
     "CumulativeChangingCellFairInitialEnergyAudit.lean",
     "NativeWideCorrectorInsertionAudit.lean",
+    "RaySpinkaWholeInteriorLimitAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

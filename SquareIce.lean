@@ -2277,3 +2277,5 @@ import SquareIce.Components.CumulativeChangingCellFairInitialEnergy
 import SquareIce.Components.CumulativeChangingCellFairInitialEnergyClient
 import SquareIce.NativeWideCorrectorInsertion
 import SquareIce.NativeWideCorrectorInsertionClient
+import SquareIce.Probability.RaySpinkaWholeInteriorLimit
+import SquareIce.Probability.RaySpinkaWholeInteriorLimitClient
