@@ -153,13 +153,18 @@ fragment is scoped in [SMX79JSQ9_M6_SALVAGE.md](SMX79JSQ9_M6_SALVAGE.md).
 The additional bounded salvage
 `Analysis/O2NativeCelwideTwoCircuitLocalization` proves the exact even-face
 alternative, side-cell and exhaustive-cycle geometry, outer Fill inclusion,
-and `r≤128A`. It does not prove the nonzero centre/inner potentials, zero outer
-potential or representative memberships from the literal event. The independently accepted `Analysis/O2NativeCelwideJordanFaceConnectivity`
+and `r≤128A`. The independently accepted
+`Analysis/O2NativeCelwideTwoCircuitLocalizationClosed` now proves the full
+shell certificate: inner and centre value `2*c` with raw sign, zero outer
+potential, outer Jordan membership, `Q_{A-2}⊂dualFill`, and `A<r≤128A` from
+the literal nested event. No connectivity or probability premise is added.
+The independently accepted `Analysis/O2NativeCelwideJordanFaceConnectivity`
 package now constructs the actual ordinary-Adjacent discrete paths inside
 that Jordan carrier and from its outside to arbitrarily large boxes, retaining
 all vertices of the recursion and circuit support. This discharges the discrete
-connectivity bridge, not the full localization. See
-[SMX7BBGHI_M1_SALVAGE.md](SMX7BBGHI_M1_SALVAGE.md) and
+connectivity bridge; localization itself is completed in
+`O2NativeCelwideTwoCircuitLocalizationClosed`. See
+[SMX7EUZF9_M2_INTEGRATION.md](SMX7EUZF9_M2_INTEGRATION.md) and
 [SMX7EUZF9_M1_INTEGRATION.md](SMX7EUZF9_M1_INTEGRATION.md). The direct
 `Analysis/O2NativeCelwideRegularizationBudget` package now proves the
 cutoff-uniform squared approximation defect and the combined
