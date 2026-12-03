@@ -1,7 +1,11 @@
 # Priority coupling/cell integration — four bounded packages
 
-Parent: `0ebc5bf352c735484a3a68de929ae41283f2e7d0` (local targeted checkpoint;
-public `main` remains `44bbba44ec6f4fd20ae01342ac19e4529dedb155`).
+Parent mathematical source: `0ebc5bf352c735484a3a68de929ae41283f2e7d0`
+(local targeted checkpoint; public `main` remains
+`44bbba44ec6f4fd20ae01342ac19e4529dedb155`). The evidence note, manifest and
+wide-insertion audit log were first committed in evidence-only commit
+`a5753b848cda79fe1e98b97ef50dc2c8dd494dfc`, immediately before the
+source-and-registry integration commit described below.
 
 This integrates the coordinator-reviewed `smx6sseom/m6`, `smx6us5dx/m2`,
 `smx6us5dx/m5`, and `smx6us5dx/m8` packages byte-identically from their

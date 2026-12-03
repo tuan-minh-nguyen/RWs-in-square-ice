@@ -1411,6 +1411,10 @@ AUDITS = [
     "PlanarExternalEnclosureAudit.lean",
     "NonperiodicSignedCovarianceBudgetAudit.lean",
     "O3ScaleLadderAudit.lean",
+    "RaySpinkaBalancedColoringExteriorFloorAudit.lean",
+    "RaySpinkaProperLimitIdentificationAudit.lean",
+    "CumulativeChangingCellFairInitialEnergyAudit.lean",
+    "NativeWideCorrectorInsertionAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
