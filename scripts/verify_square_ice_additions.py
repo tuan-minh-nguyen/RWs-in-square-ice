@@ -1409,6 +1409,7 @@ AUDITS = [
     "DKKLMSquareLowIntermediateBridgeAudit.lean",
     "OriginalBackwardRightAnchorBudgetAudit.lean",
     "PlanarExternalEnclosureAudit.lean",
+    "NonperiodicSignedCovarianceBudgetAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

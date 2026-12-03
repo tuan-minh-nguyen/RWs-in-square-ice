@@ -2265,3 +2265,5 @@ import SquareIce.Probability.OriginalBackwardRightAnchorBudget
 import SquareIce.Probability.OriginalBackwardRightAnchorBudgetClient
 import SquareIce.TorusLimit.PlanarExternalEnclosure
 import SquareIce.TorusLimit.PlanarExternalEnclosureClient
+import SquareIce.Analysis.NonperiodicSignedCovarianceBudget
+import SquareIce.Analysis.NonperiodicSignedCovarianceBudgetClient
