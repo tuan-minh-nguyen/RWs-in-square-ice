@@ -128,9 +128,20 @@ zero/one-height clients retain the global event mass at least `1/2` and
 nonempty-fibre reflection geometry as explicit inputs. This is applicability,
 not the global loop-count probability, equation (4.8), enclosure, protected
 power or quantitative coupling. See
-[SMX7SCNX7_M1_INTEGRATION.md](SMX7SCNX7_M1_INTEGRATION.md). The integrated
-statement, client and umbrella cover 2,248 modules and 1,381 registered audits;
-only the new audit was run at this increment, after the full 2,246/1,380 gate.
+[SMX7SCNX7_M1_INTEGRATION.md](SMX7SCNX7_M1_INTEGRATION.md).
+`Probability/RaySpinkaAdaptiveConditionalLaw` subsequently proves the exact
+joint next-observation product: the full retained normalized exterior is a point
+mass and the fresh zero-boundary child is uniform, with the full shifted height
+given by their splice. Allowed `ShellFiber` resampling preserves the selected
+source-simple outermost circuit and exact level at an arbitrary zero-normalized
+parent. The radius-six/four client and its compatibility theorem identify the
+reference exterior used by the accepted paired recursion. This is not an
+arbitrary-depth factorization: later successors still lack the reference
+raw-outermost/finite-fibre certificates needed for induction. See
+[SMX7SCNX7_M2_INTEGRATION.md](SMX7SCNX7_M2_INTEGRATION.md). These two
+increments cover 2,250 modules and 1,383 registered audits, with only their
+focused audits freshly run after the full 2,246/1,380 gate. The global loop mass,
+full adaptive history and protected coupling remain unproved.
 
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
