@@ -71,9 +71,14 @@ Two applicability gaps must not be hidden behind a citation. First,
 `survivingUniformLaw` is uniform on heights whose genuine trace survives a
 fixed depth. It is not the unconditioned current-domain law on which
 Corollary 4.3 assumes the global event `{N≥2, N'≤C log Δ}` of mass at least
-`1/2`. A source-faithful stopped-law return/sign disintegration, or an exact
-weighted law bridge, is still required. `ReturnDyadicGate` is a separate
-statistical enclosure gate, not a consequence of the first-inside predicate.
+`1/2`. The reviewed `RaySpinkaUnconditionedStoppedReturn` package now proves
+the exact weighted law bridge and the unconditioned global-return theorem;
+its `DomainData` and `Height01` clients use the complete stopped event with
+existential per-configuration stopping fuel, not `M<b+2`. This discharges the
+A2 law/return disintegration. The literal global bounded-loop mass remains an
+input, as do per-return reflection geometry and nonemptiness.
+`ReturnDyadicGate` is still a separate unproved statistical enclosure gate,
+not a consequence of the first-inside predicate or the new return theorem.
 Second, `probability_sourceDomain_commonZeroObservationAgreement_uniform_lower`
 takes domination of one fixed second height against **every** surviving first
 height. The reviewed `RaySpinkaAdaptiveAbsoluteOrderedKernel` package now
