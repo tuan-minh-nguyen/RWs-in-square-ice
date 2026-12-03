@@ -114,6 +114,20 @@ fixed-ratio two-circuit logarithmic lower bound, not a reuse of the
 initial-window lower bound as though it were that estimate. All principal
 coupling, full cell-recursion, QIP and main-theorem targets remain open.
 
+For `celwide.variance`, the coordinator-reviewed but deliberately unsubmitted
+m6 salvage `Analysis/O2NativeCelwideTwoCircuit` proves native face-path and
+component-sum reconstruction, so unequal endpoint heights force an actual
+component with unequal endpoint potentials. It also proves the even-face
+potential alternative and the inner/outer radius bounds, the latter retaining
+its representative box and Jordan-interior requirements. This is a bounded
+geometric fragment, not a wide variance client. The missing localization at
+main.tex 2720–2724 still requires nonzero centre/inner potentials, zero outer
+potential and those representative memberships from the two opposite circuits.
+Fixed-ratio DKKLM probability, dyadic-shell assembly, Dirichlet/regularization
+errors and the final two-sided estimate remain open; the initial-window lower
+bound is not a substitute. See
+[SMX79JSQ9_M6_SALVAGE.md](SMX79JSQ9_M6_SALVAGE.md).
+
 ### DCKMO comparison on the finite uniform planar law
 
 `DCKMOCrossingComparison.lean` identifies the normalized interval law
