@@ -1421,6 +1421,8 @@ AUDITS = [
     "M3CellStatisticsSalvageAudit.lean",
     "RaySpinkaOuterBeforeInnerCommonCircuitAudit.lean",
     "Cor43GenuineProbabilityAudit.lean",
+    "RaySpinkaAdaptiveHistoryAudit.lean",
+    "RaySpinkaCor43SourceGeometryAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
