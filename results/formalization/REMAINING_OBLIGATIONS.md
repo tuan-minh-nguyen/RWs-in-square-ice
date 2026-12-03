@@ -240,11 +240,24 @@ coherent old-corrector fourth bound uses the native fourth-moment input.
 actual cumulative client. The expectation bound and integrability of the
 complete boundary defect remain explicit inputs. The slow macro moments,
 source/center oscillation estimates, old-cell expectation and final numerical
-`sbar⁻³⁰`/spectral/probability assembly still must be proved; full
-`celwide.variance`, `celwide`, `celall`, `qrate`, QIP and the main theorem
-remain open. See [SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md).
-The initial-window lower bound is not a substitute, and none of these
-packages proves `celwide.variance` or `celwide`.
+`sbar⁻³⁰`/spectral/probability assembly still must be proved, as must the
+scalar/corrector comparison and full `celwide`, `celall`, `qrate`, QIP and main
+theorem. See [SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md).
+`Analysis/O2CelwideVariance` now proves the literal `lem:celwide.variance` after
+repairing two convention errors: native band `k` is `(2^k/2,2^k]`, so manuscript
+`psi_j` is native `j+1`, while its averaging radius remains `rho_j`; and
+`2^j=dyadicScale(j+1)`. The exact `manuscriptCore` retains both radii and native
+indices. `actual_celwide_variance_real_client` obtains nonnegative finite signed
+covariance density, zero atom, projected-current trace and the two-sided real
+bound for half the transverse integral; the angular client removes the
+projection expression. The native D,E/radius/crossing/coherent/DKKLM inputs,
+`10<E.beta` and real ratio/core/width hypotheses remain, and no construction of
+`P` or uniform dependence on the manuscript's `c1,C1` is asserted.
+[SMX7SCNX7_M6_INTEGRATION.md](SMX7SCNX7_M6_INTEGRATION.md) records the accepted
+literal lemma and its focused **2,252-module/1,384-audit** integration. This
+does not prove `celwide.scalar`, `celwide.correctors`, Proposition `celwide`,
+`celall`, `qrate`, QIP or `thm:main`, and focused audits are not a new complete
+registry after the full 2,246/1,380 checkpoint.
 
 ### DCKMO comparison on the finite uniform planar law
 

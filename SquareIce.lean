@@ -2350,3 +2350,5 @@ import SquareIce.Probability.RaySpinkaUnconditionedReturnEmptyFibres
 import SquareIce.Probability.RaySpinkaUnconditionedReturnEmptyFibresClient
 import SquareIce.Probability.RaySpinkaAdaptiveConditionalLaw
 import SquareIce.Probability.RaySpinkaAdaptiveConditionalLawClient
+import SquareIce.Analysis.O2CelwideVariance
+import SquareIce.Analysis.O2CelwideVarianceClient
