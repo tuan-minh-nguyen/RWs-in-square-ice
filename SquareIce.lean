@@ -2291,3 +2291,6 @@ import SquareIce.Analysis.O2NativeCelwideSpectral
 import SquareIce.Analysis.O2NativeCelwideSpectralClient
 import SquareIce.Analysis.O2NativeCelwideVariance
 import SquareIce.Analysis.O2NativeCelwideVarianceClient
+import SquareIce.InfiniteVolume.NativeNormalizedCoarseFourth
+import SquareIce.Analysis.O3ContiguousCellCanonicalMean
+import SquareIce.Probability.RaySpinkaWholeRegionCovariance
