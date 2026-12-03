@@ -154,12 +154,14 @@ The additional bounded salvage
 `Analysis/O2NativeCelwideTwoCircuitLocalization` proves the exact even-face
 alternative, side-cell and exhaustive-cycle geometry, outer Fill inclusion,
 and `r≤128A`. It does not prove the nonzero centre/inner potentials, zero outer
-potential or representative memberships from the literal event. Its current
-obstruction is discrete nearest-neighbour face connectivity inside a Jordan
-circuit and from its unbounded exterior to infinity; continuous winding
-separation and an already supplied path do not prove that bridge. See
-[SMX7BBGHI_M1_SALVAGE.md](SMX7BBGHI_M1_SALVAGE.md). The subsequent unaveraged
-shell second moment and regularization/Dirichlet budgets remain open, as does
+potential or representative memberships from the literal event. The independently accepted `Analysis/O2NativeCelwideJordanFaceConnectivity`
+package now constructs the actual ordinary-Adjacent discrete paths inside
+that Jordan carrier and from its outside to arbitrarily large boxes, retaining
+all vertices of the recursion and circuit support. This discharges the discrete
+connectivity bridge, not the full localization. See
+[SMX7BBGHI_M1_SALVAGE.md](SMX7BBGHI_M1_SALVAGE.md) and
+[SMX7EUZF9_M1_INTEGRATION.md](SMX7EUZF9_M1_INTEGRATION.md). The unaveraged
+shell second moment and regularization/Dirichlet budget remain open, as does
 construction/applicability of the represented full-plane DKKLM input itself.
 The initial-window lower bound is not a substitute, and none of these
 packages proves `celwide.variance` or `celwide`.
