@@ -2279,3 +2279,15 @@ import SquareIce.NativeWideCorrectorInsertion
 import SquareIce.NativeWideCorrectorInsertionClient
 import SquareIce.Probability.RaySpinkaWholeInteriorLimit
 import SquareIce.Probability.RaySpinkaWholeInteriorLimitClient
+import SquareIce.Analysis.O3FlattenedNormalizedContraction
+import SquareIce.Analysis.O3ActualFineCellContraction
+import SquareIce.Analysis.O3ActualCeldecEnergy
+import SquareIce.Analysis.O3CeldecScalar
+import SquareIce.Analysis.O3ActualCeldec
+import SquareIce.Analysis.O3CeldecParameters
+import SquareIce.Analysis.O3TriadicCeldec
+import SquareIce.Analysis.O3TriadicCeldecClient
+import SquareIce.Analysis.O2NativeCelwideSpectral
+import SquareIce.Analysis.O2NativeCelwideSpectralClient
+import SquareIce.Analysis.O2NativeCelwideVariance
+import SquareIce.Analysis.O2NativeCelwideVarianceClient

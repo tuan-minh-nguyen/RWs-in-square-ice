@@ -1416,6 +1416,8 @@ AUDITS = [
     "CumulativeChangingCellFairInitialEnergyAudit.lean",
     "NativeWideCorrectorInsertionAudit.lean",
     "RaySpinkaWholeInteriorLimitAudit.lean",
+    "O3TriadicCeldecAudit.lean",
+    "O2NativeCelwideSpectralAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
