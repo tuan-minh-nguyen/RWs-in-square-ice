@@ -34,16 +34,16 @@ the checks required to apply them.
 ### Ray–Spinka source-dependency review and current checkpoint
 
 The latest completed full gate, at
-`41ae383932e1525bcaebc707f9635f40f23b0820`, covers **2,217 modules and 1,366
+`a05ce38d56933266541e5764453cc1275a50405d`, covers **2,238 modules and 1,376
 unique registered audits**. Only `propext`, `Classical.choice` and
-`Quot.sound` occur in audited declarations. All 864 reference-covered logs
-matched; the archive and all 1,366 audit hashes verify. See
-[SMX79JSQ9_FULL_VERIFICATION.md](SMX79JSQ9_FULL_VERIFICATION.md). The earlier
-full 2,205-module/1,359-audit gate is preserved in
-[SMX75C2I1_FULL_VERIFICATION.md](SMX75C2I1_FULL_VERIFICATION.md). These are
-current verification counts, not a claim that the older proof-scope
-checkpoints below describe the newest modules or that the principal theorem is
-proved.
+`Quot.sound` occur in audited declarations. All 1,369 reference-covered logs
+matched; the archive and all 1,376 audit hashes verify. See
+[SMX7HNMD8_FULL_VERIFICATION.md](SMX7HNMD8_FULL_VERIFICATION.md). The earlier
+full 2,205-module/1,359-audit and 2,217-module/1,366-audit gates are preserved
+in [SMX75C2I1_FULL_VERIFICATION.md](SMX75C2I1_FULL_VERIFICATION.md) and
+[SMX79JSQ9_FULL_VERIFICATION.md](SMX79JSQ9_FULL_VERIFICATION.md). These are
+current verification counts, not proof completion or a claim that the older
+proof-scope checkpoints below describe the newest modules.
 
 Two independently reviewed source routes are now recorded in
 [RS_SOURCE_DEPENDENCY_ROUTE_M1.md](RS_SOURCE_DEPENDENCY_ROUTE_M1.md) and
