@@ -70,15 +70,26 @@ coupled support. The adaptive ordered joint law must be constructed, or that
 stronger statement proved separately. Corollary 4.3 supplies no whole-box
 circuit enclosure or protected final-scale mass.
 
-On the cell side, the fair canonical normalization gives
-`normalizedMeanCellErrorBound = d/2` when `t²=s⁻¹`: the pressure error is
-`d/2`, the inverse-flux error is zero, and `d≥0`. This elementary evaluation
-and the genuine remaining phase-imbalance, covariance and good-event tasks are
-described in the second review. It does not complete `celnewl2`. The fixed
-triadic contraction still needs `hAfine` and cellwise `herror`; the wide task
-still needs the fixed-ratio two-circuit logarithmic lower bound, not a reuse of
-the initial-window lower bound as though it were that estimate. All principal
-coupling, cell-recursion, QIP and main-theorem targets remain open.
+On the cell side, the source review isolated the fair canonical normalization,
+and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
+actual odd contiguous-grid scalar phase-imbalance estimate in
+`Analysis/O3CanonicalMeanEvaluation`. At `t²=s⁻¹`,
+`normalizedMeanCellErrorBound = d/2`. Its final actual-field client gives
+`|gridMean−1| ≤ meanCellDefect(fairM)/2+K*s/N²`, with
+`K=√(√(648+32768*C*L^4))`; it uses fourth moments, never assumes equal phase
+means. The reviewed m8 package `Components/O3FairCelstartManuscriptScale`
+also proves the selected-band initial fair comparison
+`∫dualCellEnergy_new ≤ meanCellDefect_old/2+C(log s/(νs)+s⁻²)`, including
+absorption of the exceptional rough term. Exact scopes and the targeted root
+checks are in [SMX79JSQ9_M5_M8_INTEGRATION.md](SMX79JSQ9_M5_M8_INTEGRATION.md).
+
+These are completed scalar and initial-comparison fragments, not `celnewl2`,
+`celnewgd`, `celdec` or `celshort`. Separated-cell covariance, changed-cutoff
+errors and good-event probability remain open. The fixed triadic contraction
+still needs `hAfine` and cellwise `herror`; the wide task still needs the
+fixed-ratio two-circuit logarithmic lower bound, not a reuse of the
+initial-window lower bound as though it were that estimate. All principal
+coupling, full cell-recursion, QIP and main-theorem targets remain open.
 
 ### DCKMO comparison on the finite uniform planar law
 
