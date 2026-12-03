@@ -1435,6 +1435,7 @@ AUDITS = [
     "O2NativeCelwideTwoCircuitLocalizationAudit.lean",
     "SourceSimpleAxiomAudit.lean",
     "O2NativeCelwideJordanFaceConnectivityAudit.lean",
+    "O2NativeCelwideRegularizationBudgetAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

@@ -160,8 +160,13 @@ that Jordan carrier and from its outside to arbitrarily large boxes, retaining
 all vertices of the recursion and circuit support. This discharges the discrete
 connectivity bridge, not the full localization. See
 [SMX7BBGHI_M1_SALVAGE.md](SMX7BBGHI_M1_SALVAGE.md) and
-[SMX7EUZF9_M1_INTEGRATION.md](SMX7EUZF9_M1_INTEGRATION.md). The unaveraged
-shell second moment and regularization/Dirichlet budget remain open, as does
+[SMX7EUZF9_M1_INTEGRATION.md](SMX7EUZF9_M1_INTEGRATION.md). The direct
+`Analysis/O2NativeCelwideRegularizationBudget` package now proves the
+cutoff-uniform squared approximation defect and the combined
+regularization/Dirichlet upper budget for the actual explicit spectral client;
+these are no longer assumptions `hclose` or `herrors`. See
+[SMX7EUZF9_M3_INTEGRATION.md](SMX7EUZF9_M3_INTEGRATION.md). The unaveraged
+shell second moment and the final large-window inequality remain open, as does
 construction/applicability of the represented full-plane DKKLM input itself.
 The initial-window lower bound is not a substitute, and none of these
 packages proves `celwide.variance` or `celwide`.
