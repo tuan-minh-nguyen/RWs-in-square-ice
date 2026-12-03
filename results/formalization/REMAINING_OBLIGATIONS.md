@@ -142,6 +142,19 @@ raw-outermost/finite-fibre certificates needed for induction. See
 increments cover 2,250 modules and 1,383 registered audits, with only their
 focused audits freshly run after the full 2,246/1,380 gate. The global loop mass,
 full adaptive history and protected coupling remain unproved.
+`Probability/RaySpinkaProtectedWholeBoxGeometry`/Stop/Probability/FinitePower
+now proves the optional-domain return-gate link, all-arrow-colour enclosure,
+fixed-horizon tau<zeta/common-zero whole-box agreement, conditional
+`F_{2j}` two-attempt tail and explicit positive finite-power conversion for the
+whole native arrow-support disagreement event. The equation-(4.7) MGF engine
+is reused only under its real adapted-loss input. Still missing are the actual
+adaptive conditional process failure bounds and full histories, the
+scale-exit-to-loss threshold inclusion, exact initialization and global
+controlled-loop mass. Thus `measureReal_protectedArrowSupportDisagreement_le_power`
+is a real `C*(rObs/t)^alpha` client with no observation-cardinality loss, not
+yet the completed finite coupling or local mixing. The second resampling also
+must be fed this estimate. See
+[SMX7SCNX7_M3_M5_INTEGRATION.md](SMX7SCNX7_M3_M5_INTEGRATION.md).
 
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
@@ -165,7 +178,15 @@ trace and dual/operator-norm bounds hold on contiguous fields, with a
 triadic pointwise squared-error client; see
 [SMX79JSQ9_M7_INTEGRATION.md](SMX79JSQ9_M7_INTEGRATION.md). The moment and
 probability inputs still must be supplied to the fixed triadic contraction's
-`hAfine` and cellwise `herror`. The wide task still needs the fixed-ratio
+`hAfine` and cellwise `herror`. `Analysis/O3CelnewGoodEvent` now proves the
+whole-global-H/simultaneous-per-cell cutoff comparison on the actual mean
+matrix, its literal nested `hAfine` client, and fourth/second-Markov plus
+log-tail union absorption to `C*s⁻¹²` with no `s⁴⁶` loss discarded. Actual
+regularized height and cutoff domination, celsmall/e_V/celavp statistics,
+log-tail/measurability and thresholds remain, so `celnewgd` and `hAfine` are
+not unconditional. See [SMX7SCNX7_M3_M5_INTEGRATION.md](SMX7SCNX7_M3_M5_INTEGRATION.md).
+The combined focused m3/m5 increment has **2,263 modules and 1,387 registered
+audits**. The wide task still needs the fixed-ratio
 two-circuit logarithmic lower bound, not a reuse of the initial-window lower
 bound as though it were that estimate. All principal
 coupling, full cell-recursion, QIP and main-theorem targets remain open.

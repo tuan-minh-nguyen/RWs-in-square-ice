@@ -1,0 +1,582 @@
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._simp_1_2
+FULL_SIGNATURE_AT ∀ {α : Type u_1} {a b : α}, (b ∈ {a}) = (b = a)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_two_mul_le_pow_of_prob
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
+  {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop} {C₀ r : ℕ} {q : ℝ},
+  (∀ (j : ℕ),
+      MeasurableSet (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j))) →
+    (∀ (j : ℕ),
+        ∀ᵐ (ω :
+          Ω) ∂μ.restrict (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j)),
+          ((ProbabilityTheory.condExpKernel μ (↑ℱ (2 * j))) ω).real
+              (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * (j + 1))) ≤
+            q) →
+      0 ≤ q →
+        ∀ (j : ℕ),
+          μ.real (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j)) ≤ q ^ j
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedArrowSupportDisagreement_le_power._proof_1_1
+FULL_SIGNATURE_AT ∀ {C₀ : ℕ} {rObs t : ℕ}, 0 < rObs → rObs ≤ t → ¬0 < t → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop._proof_1_3
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω ≤ m →
+    SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤ m →
+      ¬SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤
+            SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω →
+        False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedPowerConstant
+FULL_SIGNATURE_AT ℝ → ℝ → ℝ → ℝ → ℝ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_le_pow_of_nested_condExpKernel
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} (B : ℕ → Set Ω) {q : ℝ},
+  (∀ (j : ℕ), MeasurableSet (B j)) →
+    (∀ (j : ℕ), B (j + 1) ⊆ B j) →
+      (∀ (j : ℕ),
+          ∀ᵐ (ω : Ω) ∂μ.restrict (B j), ((ProbabilityTheory.condExpKernel μ (↑ℱ (2 * j))) ω).real (B (j + 1)) ≤ q) →
+        0 ≤ q → ∀ (j : ℕ), μ.real (B j) ≤ q ^ j * μ.real (B 0)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop._proof_1_2
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω <
+        SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω →
+    ¬SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤
+          SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω →
+      False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedHorizon
+FULL_SIGNATURE_AT ℝ → ℝ → ℕ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._simp_1_4
+FULL_SIGNATURE_AT ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : α × β},
+  (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_of_lt_firstWithin._proof_1_2
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m j : ℕ} {ω : Ω} (hex : ∃ i ≤ m, p i ω),
+  j < Nat.find hex → Nat.find hex ≤ m → ¬j ≤ m → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent_antitone._proof_1_2
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} (v : ℤ × ℤ) {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {C₀ r : ℕ} ⦃n : ℕ⦄ ⦃m : ℕ⦄
+  ⦃ω : Ω⦄,
+  ∀ j ≤ m,
+    m < SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω →
+      ¬j < SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r : ℕ} {m : ℕ} {ω : Ω},
+  SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω ≤ m →
+    ∀ j ≤ SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω, ¬j ≤ m → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedStop_commonZero_observationAgreement
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {state : ℕ → Ω → SquareIce.RaySpinka.AdaptiveLoopState v} {high low : ℕ → Ω → ℤ × ℤ → ℤ},
+  (∀ (i : ℕ) (ω : Ω), (state i ω).prime = prime i ω) →
+    (∀ (i : ℕ) (ω : Ω), success i ω → SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω)) →
+      ∀ {ω : Ω},
+        ω ∈ SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent v prime success C₀ r m →
+          1 ≤ C₀ →
+            ∃ i ≤ m,
+              SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω) ∧
+                SquareIce.RaySpinka.vertexBox v r ⊆ (state i ω).unprimed ∧
+                  ∀ z ∈ SquareIce.RaySpinka.vertexBox v r,
+                    (SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).1 z =
+                        (SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).2 z ∧
+                      ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).1 z) =
+                        ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).2 z)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_4
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), v.1 - ↑r ≤ x.1 ∧ x.1 ≤ v.1 + ↑r → ¬x.1 - v.1 ≤ ↑r → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.lt_firstWithin_of_no_witness
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m : ℕ} {ω : Ω},
+  (∀ j ≤ m, ¬p j ω) → m < SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent
+FULL_SIGNATURE_AT {Ω : Type u_1} → ℤ × ℤ → (ℕ → Ω → Option (Finset (ℤ × ℤ))) → (ℕ → Ω → Prop) → ℕ → ℕ → ℕ → Set Ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_10
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), -↑r ≤ x.2 - v.2 ∧ x.2 - v.2 ≤ ↑r → ¬x.2 ≤ v.2 + ↑r → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_protectedArrowSupportDisagreement_of_protectedStop._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {success : ℕ → Ω → Prop} {C₀ : ℕ} {r : ℕ} {m : ℕ} {ω : Ω} (i q : ℕ),
+  ¬r + 1 = 1 * (r + 1) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent_antitone
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} (v : ℤ × ℤ) {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r : ℕ}, Antitone (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedStop_commonZero_enclosure._proof_1_1
+FULL_SIGNATURE_AT ∀ {C₀ : ℕ} {r : ℕ} {m : ℕ} (i q : ℕ), ¬r = 1 * r → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedStopPropDecidable
+FULL_SIGNATURE_AT (p : Prop) → Decidable p
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff._proof_1_4
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω} (i : ℕ),
+  SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω = i →
+    ¬i < SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω →
+      ¬SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤ i → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_le_pow_floor_div_two._proof_1_1
+FULL_SIGNATURE_AT ∀ (m : ℕ), ¬2 * (m / 2) ≤ m → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin_le_of_witness
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m j : ℕ} {ω : Ω},
+  j ≤ m → p j ω → SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω ≤ j
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin_spec_of_le
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m : ℕ} {ω : Ω},
+  SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω ≤ m →
+    SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω ≤ m ∧
+      p (SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω) ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_le_pow_floor_div_two
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
+  {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop} {C₀ r : ℕ} {q : ℝ},
+  (∀ (j : ℕ),
+      MeasurableSet (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j))) →
+    (∀ (j : ℕ),
+        ∀ᵐ (ω :
+          Ω) ∂μ.restrict (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j)),
+          ((ProbabilityTheory.condExpKernel μ (↑ℱ (2 * j))) ω).real
+              (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * (j + 1))) ≤
+            q) →
+      0 ≤ q →
+        ∀ (m : ℕ),
+          μ.real (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r m) ≤ q ^ (m / 2)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_two_mul_le_pow
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
+  {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop} {C₀ r : ℕ} {q : ℝ},
+  (∀ (j : ℕ),
+      MeasurableSet (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j))) →
+    (∀ (j : ℕ),
+        ∀ᵐ (ω :
+          Ω) ∂μ.restrict (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j)),
+          ((ProbabilityTheory.condExpKernel μ (↑ℱ (2 * j))) ω).real
+              (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * (j + 1))) ≤
+            q) →
+      0 ≤ q →
+        ∀ (j : ℕ),
+          μ.real (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r (2 * j)) ≤
+            q ^ j * μ.real (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r 0)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.eq_on_biUnion_arrowColorSupport_of_eq_on_colorCube_succ
+FULL_SIGNATURE_AT ∀ {c c' : SquareIce.TorusLimit.M7.ProperColoring} {z : ℤ × ℤ} {R : ℕ},
+  (∀ x ∈ SquareIce.RaySpinka.NativeCellCovariance.colorCube z (R + 1), ↑c x = ↑c' x) →
+    ∀ q ∈ SquareIce.RaySpinka.NativeCellCovariance.arrowObservationBox z R,
+      ∀ x ∈ SquareIce.RaySpinka.NativeColoringCoupling.arrowColorSupport q, ↑c x = ↑c' x
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.returnDyadicGate_of_dyadicScaleGate
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {C₀ r : ℕ} {B : Finset (ℤ × ℤ)} {j : ℕ} {hist : SquareIce.RaySpinka.EssentialHistory B},
+  SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r
+      hist.domains[SquareIce.RaySpinka.zeroHeightWalkLength j - 1]? →
+    SquareIce.RaySpinka.Cor43SourceGeometry.ReturnDyadicGate v C₀ r j hist
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent_antitone._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {success : ℕ → Ω → Prop} ⦃n : ℕ⦄ ⦃m : ℕ⦄ ⦃ω : Ω⦄,
+  ∀ j ≤ m,
+    m < SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω →
+      ¬j < SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._proof_1_8
+FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  (z.1 ≤ q.2.1 + ↑R ∧ q.2.1 ≤ z.1 + ↑R) ∧ z.2 ≤ q.2.2 + ↑R ∧ q.2.2 ≤ z.2 + ↑R →
+    ¬(z.1 - (↑R + 1) < q.2.1 ∧ q.2.1 ≤ z.1 + (↑R + 1) + 1) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate.eq_1
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (C₀ r : ℕ), SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r none = False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._simp_1_1
+FULL_SIGNATURE_AT ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : α × β},
+  (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._proof_1_7
+FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  (z.1 ≤ q.2.1 + ↑R ∧ q.2.1 ≤ z.1 + ↑R) ∧ z.2 ≤ q.2.2 + ↑R ∧ q.2.2 ≤ z.2 + ↑R →
+    ¬(z.2 - (↑R + 1) < q.2.2 ∧ q.2.2 ≤ z.2 + (↑R + 1) + 1) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_dyadicScaleGate_none._simp_1
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {C₀ r : ℕ}, SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r none = False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff._proof_1_3
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {success : ℕ → Ω → Prop} {m : ℕ} {ω : Ω},
+  ∀ i ≤ m,
+    SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω = i →
+      ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω ≤ m → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate
+FULL_SIGNATURE_AT ℤ × ℤ → ℕ → ℕ → Option (Finset (ℤ × ℤ)) → Prop
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedColoringOutput.eq_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} (success : ℕ → Ω → Prop)
+  (colors : ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring) (m : ℕ) (ω : Ω),
+  SquareIce.RaySpinka.ProtectedIteration.protectedColoringOutput success colors m ω =
+    colors (SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω) ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin_eq_of_first
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m i : ℕ} {ω : Ω},
+  i ≤ m → p i ω → (∀ j < i, ¬p j ω) → SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω = i
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.exists_protectedHorizon_epsilon
+FULL_SIGNATURE_AT ∀ {theta M : ℝ}, 0 < theta → 1 ≤ M → ∃ epsilon, 0 < epsilon ∧ epsilon * Real.log M ≤ theta / 2
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_8
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), -↑r ≤ x.1 - v.1 ∧ x.1 - v.1 ≤ ↑r → ¬x.1 ≤ v.1 + ↑r → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_le_protectedPower_of_two_tails
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {A scaleExit nonSuccess : Set Ω} {rho theta M b epsilon ell K : ℝ},
+  A ⊆ scaleExit ∪ nonSuccess →
+    μ.real scaleExit ≤
+        Real.exp (-theta * ell) * M ^ SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell →
+      μ.real nonSuccess ≤ (1 - b) ^ (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell / 2) →
+        0 < rho →
+          rho ≤ 1 →
+            0 < theta →
+              1 ≤ M →
+                0 < b →
+                  b < 1 →
+                    0 < epsilon →
+                      epsilon * Real.log M ≤ theta / 2 →
+                        0 ≤ ell →
+                          -Real.log rho / Real.log 2 ≤ ell + K →
+                            μ.real A ≤
+                              SquareIce.RaySpinka.ProtectedIteration.protectedPowerConstant theta b epsilon K *
+                                rho ^ SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha theta b epsilon
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._proof_1_6
+FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  (z.1 ≤ q.2.1 + ↑R ∧ q.2.1 ≤ z.1 + ↑R) ∧ z.2 ≤ q.2.2 + ↑R ∧ q.2.2 ≤ z.2 + ↑R →
+    ¬(z.1 ≤ q.2.1 + (↑R + 1) ∧ q.2.1 ≤ z.1 + (↑R + 1)) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._simp_1_1
+FULL_SIGNATURE_AT ∀ {α : Type u_1} [inst : DecidableEq α] {s : Finset α} {a b : α}, (a ∈ insert b s) = (a = b ∨ a ∈ s)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_protectedArrowSupportDisagreement_of_protectedStop
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {state : ℕ → Ω → SquareIce.RaySpinka.AdaptiveLoopState v} {high low : ℕ → Ω → ℤ × ℤ → ℤ}
+  {colors : ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring},
+  (∀ (i : ℕ) (ω : Ω), (state i ω).prime = prime i ω) →
+    (∀ (i : ℕ) (ω : Ω), success i ω → SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω)) →
+      (∀ (i : ℕ) (ω : Ω) (z : SquareIce.InfiniteVolume.Lattice),
+          ↑(colors i ω).1 z = ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).1 z) ∧
+            ↑(colors i ω).2 z = ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).2 z)) →
+        ∀ {ω : Ω},
+          ω ∈ SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent v prime success C₀ (r + 1) m →
+            1 ≤ C₀ → ω ∉ SquareIce.RaySpinka.ProtectedIteration.protectedArrowSupportDisagreement success colors v r m
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_dyadicScaleGate_none
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {C₀ r : ℕ}, ¬SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r none
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  ω ∈ SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent v prime success C₀ r m ↔
+    ∃ i ≤ m,
+      SquareIce.RaySpinka.ProtectedIteration.FirstSuccessAt success i ω ∧
+        SquareIce.RaySpinka.ProtectedIteration.ProtectedScalePrefix v prime C₀ r i ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop._proof_1_5
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  ¬SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤ m →
+    ¬m < SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.dyadicScaleGate_mono
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {D E : Finset (ℤ × ℤ)} {C₀ r : ℕ},
+  SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (some D) →
+    D ⊆ E → SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (some E)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedZeta
+FULL_SIGNATURE_AT {Ω : Type u_1} → ℤ × ℤ → (ℕ → Ω → Option (Finset (ℤ × ℤ))) → ℕ → ℕ → ℕ → Ω → ℕ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate.match_1
+FULL_SIGNATURE_AT (motive : Option (Finset (ℤ × ℤ)) → Sort u_1) →
+  (x : Option (Finset (ℤ × ℤ))) → (Unit → motive none) → ((D : Finset (ℤ × ℤ)) → motive (some D)) → motive x
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_scaleExit_le_exp_mul_pow_of_condMGF
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
+  {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop} {C₀ r : ℕ} {Δ : ℕ → Ω → ℕ}
+  {theta M epsilon ell : ℝ},
+  SquareIce.RaySpinka.ProtectedIteration.protectedScaleExitEvent v prime success C₀ r
+        (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell) ⊆
+      {ω | ell ≤ ∑ i ∈ Finset.range (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell), ↑(Δ i ω)} →
+    (∀ (i : ℕ), MeasureTheory.StronglyMeasurable fun ω => ↑(Δ i ω)) →
+      (∀ (i : ℕ), SquareIce.RaySpinka.Equation47M5.HasCondMGFBound (↑ℱ i) ⋯ (fun ω => ↑(Δ i ω)) theta M μ) →
+        0 < theta →
+          μ.real
+              (SquareIce.RaySpinka.ProtectedIteration.protectedScaleExitEvent v prime success C₀ r
+                (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell)) ≤
+            Real.exp (-theta * ell) * M ^ SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedStop_commonZero_enclosure
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {state : ℕ → Ω → SquareIce.RaySpinka.AdaptiveLoopState v} {high low : ℕ → Ω → ℤ × ℤ → ℤ},
+  (∀ (i : ℕ) (ω : Ω), (state i ω).prime = prime i ω) →
+    (∀ (i : ℕ) (ω : Ω), success i ω → SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω)) →
+      ∀ {ω : Ω},
+        ω ∈ SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent v prime success C₀ r m →
+          1 ≤ C₀ →
+            ∃ i ≤ m,
+              SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω) ∧
+                SquareIce.RaySpinka.vertexBox v r ⊆ (state i ω).unprimed
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.FirstSuccessAt
+FULL_SIGNATURE_AT {Ω : Type u_1} → (ℕ → Ω → Prop) → ℕ → Ω → Prop
+COLLECT_AXIOMS []
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_two_mul_le_pow._proof_1_1
+FULL_SIGNATURE_AT ∀ (j : ℕ), ¬2 * j ≤ 2 * (j + 1) → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent
+FULL_SIGNATURE_AT {Ω : Type u_1} → ℤ × ℤ → (ℕ → Ω → Option (Finset (ℤ × ℤ))) → (ℕ → Ω → Prop) → ℕ → ℕ → ℕ → Set Ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedArrowSupportDisagreement_le_power
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
+  {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop} {C₀ r : ℕ}
+  {state : ℕ → Ω → SquareIce.RaySpinka.AdaptiveLoopState v} {high low : ℕ → Ω → ℤ × ℤ → ℤ}
+  {colors : ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring} {rObs t : ℕ}
+  {theta M b epsilon ell K : ℝ},
+  (∀ (i : ℕ) (ω : Ω), (state i ω).prime = prime i ω) →
+    (∀ (i : ℕ) (ω : Ω), success i ω → SquareIce.RaySpinka.CommonZeroHeightLoop (state i ω) (high i ω) (low i ω)) →
+      (∀ (i : ℕ) (ω : Ω) (z : SquareIce.InfiniteVolume.Lattice),
+          ↑(colors i ω).1 z = ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).1 z) ∧
+            ↑(colors i ω).2 z = ↑((SquareIce.RaySpinka.commonZeroHeightPair (state i ω) (high i ω) (low i ω)).2 z)) →
+        (∀ (j : ℕ),
+            MeasurableSet
+              (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ (r + 1) (2 * j))) →
+          (∀ (j : ℕ),
+              ∀ᵐ (ω :
+                Ω) ∂μ.restrict
+                  (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ (r + 1) (2 * j)),
+                ((ProbabilityTheory.condExpKernel μ (↑ℱ (2 * j))) ω).real
+                    (SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ (r + 1)
+                      (2 * (j + 1))) ≤
+                  1 - b) →
+            μ.real
+                  (SquareIce.RaySpinka.ProtectedIteration.protectedScaleExitEvent v prime success C₀ (r + 1)
+                    (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell)) ≤
+                Real.exp (-theta * ell) * M ^ SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell →
+              1 ≤ C₀ →
+                0 < rObs →
+                  rObs ≤ t →
+                    0 < theta →
+                      1 ≤ M →
+                        0 < b →
+                          b < 1 →
+                            0 < epsilon →
+                              epsilon * Real.log M ≤ theta / 2 →
+                                0 ≤ ell →
+                                  -Real.log (↑rObs / ↑t) / Real.log 2 ≤ ell + K →
+                                    μ.real
+                                        (SquareIce.RaySpinka.ProtectedIteration.protectedArrowSupportDisagreement
+                                          success colors v r
+                                          (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell)) ≤
+                                      SquareIce.RaySpinka.ProtectedIteration.protectedPowerConstant theta b epsilon K *
+                                        (↑rObs / ↑t) ^
+                                          SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha theta b epsilon
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_inter_le_of_condExpKernel_le
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω},
+  m ≤ mΩ →
+    ∀ {A B : Set Ω},
+      MeasurableSet A →
+        MeasurableSet B →
+          ∀ {q : ℝ},
+            (∀ᵐ (ω : Ω) ∂μ.restrict B, ((ProbabilityTheory.condExpKernel μ m) ω).real A ≤ q) →
+              μ.real (A ∩ B) ≤ q * μ.real B
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._proof_1_3
+FULL_SIGNATURE_AT ∀ {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  ↑q.1 < 2 → ¬(↑q.1 = 0 ∨ ↑q.1 = 1) → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._simp_1_2
+FULL_SIGNATURE_AT ∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α},
+  (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_finiteColoringDisagreement_biUnion_of_eq_on_colorCube_succ
+FULL_SIGNATURE_AT ∀ {c c' : SquareIce.TorusLimit.M7.ProperColoring} {z : ℤ × ℤ} {R : ℕ},
+  (∀ x ∈ SquareIce.RaySpinka.NativeCellCovariance.colorCube z (R + 1), ↑c x = ↑c' x) →
+    (c, c') ∉
+      SquareIce.RaySpinka.WholeRegionCovariance.finiteColoringDisagreement
+        ((SquareIce.RaySpinka.NativeCellCovariance.arrowObservationBox z R).biUnion
+          SquareIce.RaySpinka.NativeColoringCoupling.arrowColorSupport)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin
+FULL_SIGNATURE_AT {Ω : Type u_1} → (ℕ → Ω → Prop) → ℕ → Ω → ℕ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha
+FULL_SIGNATURE_AT ℝ → ℝ → ℝ → ℝ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_3
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), v.1 - ↑r ≤ x.1 ∧ x.1 ≤ v.1 + ↑r → ¬-↑r ≤ x.1 - v.1 → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff._proof_1_2
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω <
+      SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω →
+    ∀ j ≤ SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω,
+      SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤ j → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_6
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), v.2 - ↑r ≤ x.2 ∧ x.2 ≤ v.2 + ↑r → ¬x.2 - v.2 ≤ ↑r → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ),
+  SquareIce.RaySpinka.vertexBox v r = SquareIce.RaySpinka.NativeCellCovariance.colorCube v r
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedColoringOutput
+FULL_SIGNATURE_AT {Ω : Type u_1} →
+  (ℕ → Ω → Prop) →
+    (ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring) →
+      ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_7
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), -↑r ≤ x.1 - v.1 ∧ x.1 - v.1 ≤ ↑r → ¬v.1 - ↑r ≤ x.1 → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.lt_firstWithin_of_no_witness._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m : ℕ} {ω : Ω},
+  ¬m < SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω →
+    ¬SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω ≤ m → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedTau
+FULL_SIGNATURE_AT {Ω : Type u_1} → (ℕ → Ω → Prop) → ℕ → Ω → ℕ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ
+FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  q.2 ∈ SquareIce.RaySpinka.NativeCellCovariance.colorCube z R →
+    SquareIce.RaySpinka.NativeColoringCoupling.arrowColorSupport q ⊆
+      SquareIce.RaySpinka.NativeCellCovariance.colorCube z (R + 1)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_le_protectedPower_of_two_tails._proof_1_1
+FULL_SIGNATURE_AT ∀ {epsilon ell : ℝ},
+  ¬SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell ≤
+        2 * (SquareIce.RaySpinka.ProtectedIteration.protectedHorizon epsilon ell / 2) + 1 →
+    False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω ≤ m →
+    ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω <
+          SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω →
+      ¬SquareIce.RaySpinka.ProtectedIteration.protectedZeta v prime C₀ r m ω ≤ m → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop._proof_1_4
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r : ℕ} {m : ℕ} {ω : Ω},
+  ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω ≤ m →
+    ¬m < SquareIce.RaySpinka.ProtectedIteration.protectedTau success m ω → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.ProtectedScalePrefix
+FULL_SIGNATURE_AT {Ω : Type u_1} → ℤ × ℤ → (ℕ → Ω → Option (Finset (ℤ × ℤ))) → ℕ → ℕ → ℕ → Ω → Prop
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate.eq_2
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (C₀ r : ℕ) (D : Finset (ℤ × ℤ)),
+  SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (some D) =
+    SquareIce.RaySpinka.ProtectedIteration.EnclosesDyadicAtLeast v C₀ r D
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin.eq_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} (p : ℕ → Ω → Prop) (m : ℕ) (ω : Ω),
+  SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω = if h : ∃ i ≤ m, p i ω then Nat.find h else m + 1
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha_pos
+FULL_SIGNATURE_AT ∀ {theta b epsilon : ℝ},
+  0 < theta →
+    0 < b → b < 1 → 0 < epsilon → 0 < SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha theta b epsilon
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._proof_1_9
+FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
+  (z.1 ≤ q.2.1 + ↑R ∧ q.2.1 ≤ z.1 + ↑R) ∧ z.2 ≤ q.2.2 + ↑R ∧ q.2.2 ≤ z.2 + ↑R →
+    ¬(z.2 ≤ q.2.2 + (↑R + 1) ∧ q.2.2 ≤ z.2 + (↑R + 1)) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.dyadicScaleGate_returnDyadicGate
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {C₀ r : ℕ} {B : Finset (ℤ × ℤ)} {j : ℕ} {hist : SquareIce.RaySpinka.EssentialHistory B}
+  {D : Finset (ℤ × ℤ)},
+  hist.domains[SquareIce.RaySpinka.zeroHeightWalkLength j - 1]? = some D →
+    SquareIce.RaySpinka.Cor43SourceGeometry.ReturnDyadicGate v C₀ r j hist →
+      SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r
+        hist.domains[SquareIce.RaySpinka.zeroHeightWalkLength j - 1]?
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_of_lt_firstWithin
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m j : ℕ} {ω : Ω},
+  j < SquareIce.RaySpinka.ProtectedIteration.firstWithin p m ω → ¬p j ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.dyadicScaleGate_some
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {D : Finset (ℤ × ℤ)} {C₀ r : ℕ},
+  SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (some D) ↔
+    SquareIce.RaySpinka.ProtectedIteration.EnclosesDyadicAtLeast v C₀ r D
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowObservationBox_biUnion_arrowColorSupport_subset_colorCube_succ
+FULL_SIGNATURE_AT ∀ (z : ℤ × ℤ) (R : ℕ),
+  (SquareIce.RaySpinka.NativeCellCovariance.arrowObservationBox z R).biUnion
+      SquareIce.RaySpinka.NativeColoringCoupling.arrowColorSupport ⊆
+    SquareIce.RaySpinka.NativeCellCovariance.colorCube z (R + 1)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.EnclosesDyadicAtLeast
+FULL_SIGNATURE_AT ℤ × ℤ → ℕ → ℕ → Finset (ℤ × ℤ) → Prop
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._simp_1_5
+FULL_SIGNATURE_AT ∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α},
+  (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.enclosesDyadicAtLeast_mono
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {D E : Finset (ℤ × ℤ)} {C₀ r : ℕ},
+  SquareIce.RaySpinka.ProtectedIteration.EnclosesDyadicAtLeast v C₀ r D →
+    D ⊆ E → SquareIce.RaySpinka.ProtectedIteration.EnclosesDyadicAtLeast v C₀ r E
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedPowerAlpha._proof_1
+FULL_SIGNATURE_AT (1 + 1).AtLeastTwo
+COLLECT_AXIOMS [propext]
+DECL SquareIce.RaySpinka.ProtectedIteration.mem_scaleExit_union_nonSuccess_of_not_protectedStop
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
+  {C₀ r m : ℕ} {ω : Ω},
+  ω ∉ SquareIce.RaySpinka.ProtectedIteration.protectedStopEvent v prime success C₀ r m →
+    ω ∈
+      SquareIce.RaySpinka.ProtectedIteration.protectedScaleExitEvent v prime success C₀ r m ∪
+        SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r m
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_of_lt_firstWithin._proof_1_3
+FULL_SIGNATURE_AT ∀ {m j : ℕ}, j < m + 1 → ¬j ≤ m → False
+COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_5
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), v.2 - ↑r ≤ x.2 ∧ x.2 ≤ v.2 + ↑r → ¬-↑r ≤ x.2 - v.2 → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_9
+FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), -↑r ≤ x.2 - v.2 ∧ x.2 - v.2 ≤ ↑r → ¬v.2 - ↑r ≤ x.2 → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.firstWithin_eq_of_first._proof_1_1
+FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m i : ℕ} {ω : Ω} (him : i ≤ m) (hi : p i ω),
+  ¬i ≤ Nat.find ⋯ → ¬Nat.find ⋯ < i → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.exp_neg_mul_le_exp_const_mul_rpow
+FULL_SIGNATURE_AT ∀ {rho a ell K : ℝ},
+  0 < rho →
+    0 < a → -Real.log rho / Real.log 2 ≤ ell + K → Real.exp (-a * ell) ≤ Real.exp (a * K) * rho ^ (a / Real.log 2)
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedArrowSupportDisagreement
+FULL_SIGNATURE_AT {Ω : Type u_1} →
+  (ℕ → Ω → Prop) →
+    (ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring) → ℤ × ℤ → ℕ → ℕ → Set Ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.not_finiteColoringDisagreement_biUnion_of_eq_on_colorCube_succ._simp_1_2
+FULL_SIGNATURE_AT ∀ {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α}, (x ∈ ⋃ i, s i) = ∃ i, x ∈ s i
+COLLECT_AXIOMS [propext]
+DECL SquareIce.RaySpinka.ProtectedIteration.protectedScaleExitEvent
+FULL_SIGNATURE_AT {Ω : Type u_1} → ℤ × ℤ → (ℕ → Ω → Option (Finset (ℤ × ℤ))) → (ℕ → Ω → Prop) → ℕ → ℕ → ℕ → Set Ω
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECLARATION_COUNT 97
