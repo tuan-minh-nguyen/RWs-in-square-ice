@@ -1419,6 +1419,8 @@ AUDITS = [
     "O3TriadicCeldecAudit.lean",
     "O2NativeCelwideSpectralAudit.lean",
     "M3CellStatisticsSalvageAudit.lean",
+    "RaySpinkaOuterBeforeInnerCommonCircuitAudit.lean",
+    "Cor43GenuineProbabilityAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

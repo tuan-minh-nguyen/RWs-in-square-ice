@@ -1,0 +1,825 @@
+@SquareIce.RaySpinka.Cor43GenuineProbability.survivingUniformLaw_history_mul_prefixSignCylinder : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (ha :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Set.{0} (Prod.{0, 0} Int Int))
+            (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ))
+            x)
+        a))
+  (H : Int)
+  (hH :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) H
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n m : Nat),
+  @LE.le.{0} Nat instLENat m n →
+    @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry v γ a ha H hH n →
+      ∀ [inst : Fintype.{0} (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n)]
+        [inst_1 : Nonempty.{1} (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n)]
+        (G : SquareIce.RaySpinka.EssentialHistory B → Real) (t : Fin m → Bool),
+        @Eq.{1} Real
+          (@SquareIce.RaySpinka.Coupling.expect.{0}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n) inst
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a H hH n inst inst_1) fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (G
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a H hH n
+                  (@Subtype.val.{1} (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a H)
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a H hH h)))
+                        n)
+                    h)))
+              (@ite.{1} Real
+                (∀ (i : Fin m),
+                  @Eq.{1} Bool
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt v γ a H hH n h (@Fin.val m i)) (t i))
+                (@Nat.decidableForallFin m
+                  (fun i =>
+                    @Eq.{1} Bool
+                      (@SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt v γ a H hH n h (@Fin.val m i)) (t i))
+                  fun a_1 =>
+                  instDecidableEqBool
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt v γ a H hH n h (@Fin.val m a_1))
+                    (t a_1))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@SquareIce.RaySpinka.Coupling.expect.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n) inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a H hH n inst inst_1) fun h =>
+              G
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a H hH n
+                  (@Subtype.val.{1} (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a H)
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a H hH h)))
+                        n)
+                    h)))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+              m))
+@SquareIce.RaySpinka.Cor43GenuineProbability.survivingUniformLaw_history_mul_prefixWalkReturn : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (ha :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Set.{0} (Prod.{0, 0} Int Int))
+            (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ))
+            x)
+        a))
+  (H : Int)
+  (hH :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) H
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n k : Nat),
+  @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+      n →
+    @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry v γ a ha H hH n →
+      ∀ [inst : Fintype.{0} (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n)]
+        [inst_1 : Nonempty.{1} (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n)]
+        (G : SquareIce.RaySpinka.EssentialHistory B → Real),
+        @Eq.{1} Real
+          (@SquareIce.RaySpinka.Coupling.expect.{0}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n) inst
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a H hH n inst inst_1) fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (G
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a H hH n
+                  (@Subtype.val.{1} (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a H)
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a H hH h)))
+                        n)
+                    h)))
+              (@ite.{1} Real
+                (@Eq.{1} Int
+                  (@SquareIce.RaySpinka.walkEndpoint
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                    fun i =>
+                    @SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt v γ a H hH n h
+                      (@Fin.val
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                        i))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                ((@SquareIce.RaySpinka.walkEndpoint
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                      fun i =>
+                      @SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt v γ a H hH n h
+                        (@Fin.val
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                          i)).instDecidableEq
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@SquareIce.RaySpinka.Coupling.expect.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a H hH n) inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a H hH n inst inst_1) fun h =>
+              G
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a H hH n
+                  (@Subtype.val.{1} (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a H)
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a H h) n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a H hH h)))
+                        n)
+                    h)))
+            (SquareIce.RaySpinka.walkReturnProbability k))
+@SquareIce.RaySpinka.Cor43GenuineProbability.probability_good_exactZeroFirstInside_mul_lower : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (ha :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Set.{0} (Prod.{0, 0} Int Int))
+            (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ))
+            x)
+        a))
+  (h0 :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n N' k : Nat),
+  @Eq.{1} Nat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+      (SquareIce.RaySpinka.zeroHeightWalkLength N') →
+    @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        n →
+      @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry v γ a ha
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n →
+        ∀
+          [inst :
+            Fintype.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)]
+          [inst_1 :
+            Nonempty.{1}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)],
+          @LE.le.{0} Real Real.instLE
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@SquareIce.RaySpinka.Coupling.probability.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                inst
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+                (@Set.ofPred.{0}
+                  (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                  fun h =>
+                  SquareIce.RaySpinka.Cor43GenuineProbability.GoodCor43History B N'
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                      (@Subtype.val.{1}
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                        (fun h =>
+                          @Eq.{1} Nat
+                            (@List.length.{0}
+                              (SquareIce.RaySpinka.EssentialLoopDatum
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                v)
+                              (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                n
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                            n)
+                        h))))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Nat.cast.{0} Real Real.instNatCast (SquareIce.RaySpinka.zeroHeightWalkLength N')).sqrt))
+            (@SquareIce.RaySpinka.Coupling.probability.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+              inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+              (@Set.ofPred.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                fun h =>
+                And
+                  (SquareIce.RaySpinka.Cor43GenuineProbability.GoodCor43History B N'
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                      (@Subtype.val.{1}
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                        (fun h =>
+                          @Eq.{1} Nat
+                            (@List.length.{0}
+                              (SquareIce.RaySpinka.EssentialLoopDatum
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                v)
+                              (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                n
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                            n)
+                        h)))
+                  (@SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside v B γ a h0 n h)))
+@SquareIce.RaySpinka.Cor43GenuineProbability.probability_boundedGood_exactZeroFirstInside_uniform_lower : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (ha :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Set.{0} (Prod.{0, 0} Int Int))
+            (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ))
+            x)
+        a))
+  (h0 :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n b : Nat),
+  (∀ (j : Nat),
+      @LE.le.{0} Nat instLENat j b → @LE.le.{0} Nat instLENat (SquareIce.RaySpinka.zeroHeightWalkLength j) n) →
+    @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry v γ a ha
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n →
+      ∀
+        [inst :
+          Fintype.{0}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)]
+        [inst_1 :
+          Nonempty.{1}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)],
+        @LE.le.{0} Real Real.instLE
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+            (@SquareIce.RaySpinka.Coupling.probability.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+              inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+              (@Set.ofPred.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                fun h =>
+                SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                  (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                    (@Subtype.val.{1}
+                      (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                      (fun h =>
+                        @Eq.{1} Nat
+                          (@List.length.{0}
+                            (SquareIce.RaySpinka.EssentialLoopDatum
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                              v)
+                            (@SquareIce.RaySpinka.genuineEssentialTrace v
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                              n
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                          n)
+                      h)))) →
+          @LE.le.{0} Real Real.instLE
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@Nat.cast.{0} Real Real.instNatCast b)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))).sqrt))
+            (@SquareIce.RaySpinka.Coupling.probability.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+              inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+              (@Set.ofPred.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                fun h =>
+                And
+                  (SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                      (@Subtype.val.{1}
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                        (fun h =>
+                          @Eq.{1} Nat
+                            (@List.length.{0}
+                              (SquareIce.RaySpinka.EssentialLoopDatum
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                v)
+                              (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                n
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                            n)
+                        h)))
+                  (@SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside v B γ a h0 n h)))
+@SquareIce.RaySpinka.Cor43GenuineProbability.probability_boundedGood_exactZeroFirstInside_pos : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (ha :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+      (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Set.{0} (Prod.{0, 0} Int Int))
+            (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ))
+            x)
+        a))
+  (h0 :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n b : Nat),
+  (∀ (j : Nat),
+      @LE.le.{0} Nat instLENat j b → @LE.le.{0} Nat instLENat (SquareIce.RaySpinka.zeroHeightWalkLength j) n) →
+    @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry v γ a ha
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n →
+      ∀
+        [inst :
+          Fintype.{0}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)]
+        [inst_1 :
+          Nonempty.{1}
+            (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)],
+        @LE.le.{0} Real Real.instLE
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+            (@SquareIce.RaySpinka.Coupling.probability.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+              inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+              (@Set.ofPred.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                fun h =>
+                SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                  (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                    (@Subtype.val.{1}
+                      (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                      (fun h =>
+                        @Eq.{1} Nat
+                          (@List.length.{0}
+                            (SquareIce.RaySpinka.EssentialLoopDatum
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                              v)
+                            (@SquareIce.RaySpinka.genuineEssentialTrace v
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                              n
+                              (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                          n)
+                      h)))) →
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@SquareIce.RaySpinka.Coupling.probability.{0}
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+              inst
+              (@SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw v γ a
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n inst inst_1)
+              (@Set.ofPred.{0}
+                (@SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n)
+                fun h =>
+                And
+                  (SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                    (@SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory v B γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n
+                      (@Subtype.val.{1}
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                        (fun h =>
+                          @Eq.{1} Nat
+                            (@List.length.{0}
+                              (SquareIce.RaySpinka.EssentialLoopDatum
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                v)
+                              (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                n
+                                (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                            n)
+                        h)))
+                  (@SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside v B γ a h0 n h)))
+@SquareIce.RaySpinka.Cor43GenuineProbability.exists_commonZeroHeightPair_target_of_exactZeroFirstInside : ∀
+  {v : Prod.{0, 0} Int Int} (B : Finset.{0} (Prod.{0, 0} Int Int)) (γ : SquareIce.RaySpinka.LoopGeometry v)
+  (a :
+    @Set.Elem.{0} (Prod.{0, 0} Int Int)
+      (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)))
+  (h0 :
+    @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+  (n : Nat)
+  (h :
+    @SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension v γ a
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 n),
+  @SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside v B γ a h0 n h →
+    ∀ (h' : Prod.{0, 0} Int Int → Int),
+      (∀ (z : Prod.{0, 0} Int Int),
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) v
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+              z →
+            @LE.le.{0} Int Int.instLEInt (@abs.{0} Int instLatticeInt Int.instAddGroup (h' z))
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                  (@Subtype.val.{1}
+                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                            v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                            n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                        n)
+                    h)
+                  z))) →
+        ∃ new,
+          And
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (@SquareIce.RaySpinka.AdaptiveLoopState.unprimed v new) v)
+            (And
+              (@SquareIce.RaySpinka.CommonZeroHeightLoop v new
+                (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                  (@Subtype.val.{1}
+                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (fun h =>
+                      @Eq.{1} Nat
+                        (@List.length.{0}
+                          (SquareIce.RaySpinka.EssentialLoopDatum
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                            v)
+                          (@SquareIce.RaySpinka.genuineEssentialTrace v
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                            n
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                        n)
+                    h))
+                h')
+              (And
+                (@Eq.{1} Int
+                  (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int)
+                    (@SquareIce.RaySpinka.commonZeroHeightPair v new
+                      (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                        (@Subtype.val.{1}
+                          (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                          (fun h =>
+                            @Eq.{1} Nat
+                              (@List.length.{0}
+                                (SquareIce.RaySpinka.EssentialLoopDatum
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                  v)
+                                (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                  n
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                              n)
+                          h))
+                      h')
+                    v)
+                  (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int)
+                    (@SquareIce.RaySpinka.commonZeroHeightPair v new
+                      (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                        (@Subtype.val.{1}
+                          (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                          (fun h =>
+                            @Eq.{1} Nat
+                              (@List.length.{0}
+                                (SquareIce.RaySpinka.EssentialLoopDatum
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                  v)
+                                (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                  n
+                                  (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                              n)
+                          h))
+                      h')
+                    v))
+                (@Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (@Field.toDivisionRing.{0}
+                            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                            (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                              Nat.fact_prime_three)))))
+                    (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int)
+                      (@SquareIce.RaySpinka.commonZeroHeightPair v new
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                          (@Subtype.val.{1}
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                            (fun h =>
+                              @Eq.{1} Nat
+                                (@List.length.{0}
+                                  (SquareIce.RaySpinka.EssentialLoopDatum
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                    v)
+                                  (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                    n
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                                n)
+                            h))
+                        h')
+                      v))
+                  (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (@Field.toDivisionRing.{0}
+                            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                            (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                              Nat.fact_prime_three)))))
+                    (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int)
+                      (@SquareIce.RaySpinka.commonZeroHeightPair v new
+                        (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                          (@Subtype.val.{1}
+                            (@SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension v γ a
+                              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                            (fun h =>
+                              @Eq.{1} Nat
+                                (@List.length.{0}
+                                  (SquareIce.RaySpinka.EssentialLoopDatum
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                    v)
+                                  (@SquareIce.RaySpinka.genuineEssentialTrace v
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h)
+                                    n
+                                    (@SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot v γ a
+                                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) h0 h)))
+                                n)
+                            h))
+                        h')
+                      v)))))
+SquareIce.RaySpinka.Cor43GenuineProbability.Client.tent_commonZeroSplice_native : have new :=
+  @SquareIce.RaySpinka.Cor43GenuineProbability.essentialZeroAdaptiveState
+    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    SquareIce.RaySpinka.Cor43GenuineProbability.Client.tentHeight
+    SquareIce.RaySpinka.Cor43GenuineProbability.Client.tentOriginDatum;
+have p :=
+  @SquareIce.RaySpinka.commonZeroHeightPair
+    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    new SquareIce.RaySpinka.Cor43GenuineProbability.Client.tentHeight
+    SquareIce.RaySpinka.Cor43GenuineProbability.Client.reflectedTentHeight;
+And
+  (@SquareIce.RaySpinka.CommonZeroHeightLoop
+    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    new SquareIce.RaySpinka.Cor43GenuineProbability.Client.tentHeight
+    SquareIce.RaySpinka.Cor43GenuineProbability.Client.reflectedTentHeight)
+  (And (SquareIce.IsHeight (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p))
+    (And (SquareIce.IsHeight (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p))
+      (And
+        (@Eq.{1} Int
+          (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+          (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+        (@Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@Field.toDivisionRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                      Nat.fact_prime_three)))))
+            (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+          (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@Field.toDivisionRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                      Nat.fact_prime_three)))))
+            (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int → Int) (Prod.{0, 0} Int Int → Int) p
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))))
+'cor43_assignedBaseAggregate_consumer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
