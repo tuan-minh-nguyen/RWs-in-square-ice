@@ -1453,6 +1453,7 @@ AUDITS = [
     "O3CelnewGoodEventAudit.lean",
     "O3ContiguousCellChangedMatrixClient.lean",
     "O3ContiguousCellMatrixMomentAudit.lean",
+    "O3CelwideScalarTrialAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

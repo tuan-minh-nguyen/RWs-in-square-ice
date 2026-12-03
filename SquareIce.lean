@@ -2366,3 +2366,6 @@ import SquareIce.Analysis.O3CelnewGoodEventClient
 import SquareIce.Analysis.O3ContiguousCellMatrixMoment
 import SquareIce.Analysis.O3ContiguousCellNativeCovariance
 import SquareIce.Analysis.O3ContiguousCellChangedMatrix
+import SquareIce.Analysis.O3CelwideScalarTrial
+import SquareIce.Analysis.O3CelwideScalarCutoffMoments
+import SquareIce.Analysis.O3CelwideScalarTrialClient

@@ -301,6 +301,17 @@ bound. This supplies the source `S₄` boundary input, not the macro trial
 the paper's incident-edge/slow-macro allocation. See
 [SMX7SCNX7_M7_INTEGRATION.md](SMX7SCNX7_M7_INTEGRATION.md). The focused
 integration reaches 2,256 modules and 1,385 registered audits.
+`Analysis/O3CelwideScalarTrial`/CutoffMoments and its native client now realize
+the resolvents by the actual checkerboard translation, prove literal weighted
+`potZero`/`solZero` admissibility of the scaled cutoff trials (including far
+half-weights and a two-edge-zero cutoff), and transfer spatial/cutoff-gradient
+and native p=4 moment bounds with the C_grad+C_potential/a coefficient. These
+are genuine trial-field components, not `celref`: real-input .re identification,
+smooth O(a^(-2)) differences, stationary/cutoff replacement, slow moments,
+change of stream and the final h²/sbar⁴+log(sbar)/sbar² comparison remain.
+See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
+integration reaches 2,269 modules and 1,390 registered audits after the full
+2,246/1,380 checkpoint.
 
 ### DCKMO comparison on the finite uniform planar law
 
