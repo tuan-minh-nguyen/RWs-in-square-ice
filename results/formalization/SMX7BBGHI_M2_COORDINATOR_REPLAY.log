@@ -1,0 +1,75 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+manifest mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+== fresh source elaboration ==
+
+real	0m3.811s
+user	0m3.829s
+sys	0m1.127s
+
+== fresh client elaboration ==
+@RepresentedUniformDKKLMCircuitInput.mass_sq_le_normalizedTwoOrientation : ∀ {H : EvenHeightRepresentation}
+  {D : StationaryModel} (P : RepresentedUniformDKKLMCircuitInput H D) (seed : InfiniteVolume.Lattice) (A : ℕ),
+  4 ≤ 2 * A → P.mass * P.mass ≤ D.π (actualFixedRatioTwoOrientationCircuitEvent seed A)
+@RepresentedUniformDKKLMCircuitInput.mass_sq_le_representedFixedRatio : ∀ {H : EvenHeightRepresentation}
+  {D : StationaryModel} (P : RepresentedUniformDKKLMCircuitInput H D) (seed : InfiniteVolume.Lattice) (A : ℕ),
+  4 ≤ 2 * A → P.mass * P.mass ≤ D.π (representedFixedRatioOppositeCircuitEvent H seed A)
+@ActualUniformDKKLMCircuitInput.mass_sq_le_fixedRatio : ∀ {D : StationaryModel} (P : ActualUniformDKKLMCircuitInput D)
+  (seed : InfiniteVolume.Lattice) (A : ℕ),
+  4 ≤ 2 * A → P.mass * P.mass ≤ D.π (actualFixedRatioOppositeCircuitEvent seed A)
+@ActualUniformDKKLMCircuitInput.fixedRatio_pos : ∀ {D : StationaryModel} (P : ActualUniformDKKLMCircuitInput D)
+  (seed : InfiniteVolume.Lattice) (A : ℕ), 4 ≤ 2 * A → 0 < D.π (actualFixedRatioOppositeCircuitEvent seed A)
+@exists_jordanNestedSignedCircuits_of_fixedRatio : ∀ {ω : Environment} {seed : InfiniteVolume.Lattice} {A : ℕ},
+  0 < A →
+    ω ∈ actualFixedRatioOppositeCircuitEvent seed A →
+      Nonempty (JordanNestedSignedCircuits (normalizedHeight ω) seed A (32 * A) (-1) 1)
+@fixedRatioTwoOrientationAtHeight_normalizedHeight_iff : ∀ {ω : Environment} {h : InfiniteVolume.Lattice → ℤ},
+  HeightRep ω h →
+    Even (h 0) →
+      ∀ (seed : InfiniteVolume.Lattice) (A : ℕ),
+        fixedRatioTwoOrientationAtHeight (normalizedHeight ω) seed A ↔ fixedRatioTwoOrientationAtHeight h seed A
+
+real	0m2.831s
+user	0m1.823s
+sys	0m1.082s
+
+== full source/client signature and axiom audit ==
+
+real	0m4.809s
+user	0m4.323s
+sys	0m1.113s
+8162 /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7bbghi/m2/.scratch/reproduce/audit.log
+FIXED-RATIO-COMPILER-METADATA-NO-CONSTANT-INFO|O2NativeCelwideFixedRatioProbability|PUBLIC_OR_GENERATED|SquareIce.Analysis.O2NativeCelwideFixedRatioProbability.ActualUniformDKKLMCircuitInput.toRepresented._boxed|signatureUnavailable=true
+FIXED-RATIO-COMPILER-METADATA-NO-CONSTANT-INFO|O2NativeCelwideFixedRatioProbability|PUBLIC_OR_GENERATED|SquareIce.Analysis.O2NativeCelwideFixedRatioProbability.ActualUniformDKKLMCircuitInput.toRepresented._redArg|signatureUnavailable=true
+FIXED-RATIO-COMPILER-METADATA-NO-CONSTANT-INFO|O2NativeCelwideFixedRatioProbability|PUBLIC_OR_GENERATED|SquareIce.Analysis.O2NativeCelwideFixedRatioProbability.ActualUniformDKKLMCircuitInput.toRepresented._redArg._boxed|signatureUnavailable=true
+FIXED-RATIO-COMPILER-METADATA-NO-CONSTANT-INFO|O2NativeCelwideFixedRatioProbability|PUBLIC_OR_GENERATED|SquareIce.Analysis.O2NativeCelwideFixedRatioProbability.normalizedHeightRepresentation._closed_0|signatureUnavailable=true
+FIXED-RATIO-DYNAMIC-AUDIT-OK|module=O2NativeCelwideFixedRatioProbability|total=214|publicGenerated=189|private=25|compilerMetadataWithoutConstantInfo=4
+FIXED-RATIO-CLIENT-DYNAMIC-AUDIT-OK|module=O2NativeCelwideFixedRatioProbabilityClient|total=12|publicGenerated=12|private=0|compilerMetadataWithoutConstantInfo=0
+c4743b69282463ce0f138de15b7d284d88a3e4d41760f68942f47bfb4aaa80cb  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7bbghi/m2/O2NativeCelwideFixedRatioProbability.lean
+18d5ca73d3baa396549f946166df0e118bc42d7936e22aa618db273b97a827dc  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7bbghi/m2/O2NativeCelwideFixedRatioProbabilityClient.lean
+35f525185a53a08788dde3abefea756f3bc8c6e0892e601a0765502c9420e267  /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7bbghi/m2/O2NativeCelwideFixedRatioProbabilityAudit.lean
+
+REPRODUCE_OK base=039170c3826ab0bd92f53119e2920b1aed868cdc output=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.ultramath/smx7bbghi/m2/.scratch/reproduce
+	Command being timed: "bash reproduce.sh"
+	User time (seconds): 10.00
+	System time (seconds): 3.34
+	Percent of CPU this job got: 116%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7082264
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 807659
+	Voluntary context switches: 7563
+	Involuntary context switches: 1960
+	Swaps: 0
+	File system inputs: 8008
+	File system outputs: 3024
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

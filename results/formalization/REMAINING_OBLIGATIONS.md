@@ -129,13 +129,24 @@ component-sum reconstruction, so unequal endpoint heights force an actual
 component with unequal endpoint potentials. It also proves the even-face
 potential alternative and the inner/outer radius bounds, the latter retaining
 its representative box and Jordan-interior requirements. This is a bounded
-geometric fragment, not a wide variance client. The missing localization at
-main.tex 2720–2724 still requires nonzero centre/inner potentials, zero outer
-potential and those representative memberships from the two opposite circuits.
-Fixed-ratio DKKLM probability, dyadic-shell assembly, Dirichlet/regularization
-errors and the final two-sided estimate remain open; the initial-window lower
-bound is not a substitute. See
-[SMX79JSQ9_M6_SALVAGE.md](SMX79JSQ9_M6_SALVAGE.md).
+geometric fragment, not a wide variance client. Two further packages now
+exist. `Analysis/O2NativeCelwideFixedRatioProbability` proves the `c²`
+opposite-circuit estimate and strict positivity from the explicitly represented
+DKKLM input, as well as exterior measurability, nested Jordan support and the
+reversal-safe reanchoring union. `Analysis/O2NativeCelwideLogAssembly` proves
+the ratio-128 orthogonal-block and logarithmic/spectral assembly and derives
+linear growth only after the actual error/window premises, retaining all
+regularization and Dirichlet terms. See
+[SMX7BBGHI_INTEGRATION.md](SMX7BBGHI_INTEGRATION.md). The earlier geometric
+fragment is scoped in [SMX79JSQ9_M6_SALVAGE.md](SMX79JSQ9_M6_SALVAGE.md).
+
+The remaining geometric localization at main.tex 2720–2724 still requires
+nonzero centre/inner potentials, zero outer potential and those representative
+memberships from the two opposite circuits. Its conversion into the literal
+un-averaged shell second-moment premise and the regularization/Dirichlet
+budgets remain open, as does construction/applicability of the represented
+full-plane DKKLM input itself. The initial-window lower bound is not a
+substitute, and neither package proves `celwide.variance` or `celwide`.
 
 ### DCKMO comparison on the finite uniform planar law
 
