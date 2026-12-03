@@ -140,13 +140,19 @@ regularization and Dirichlet terms. See
 [SMX7BBGHI_INTEGRATION.md](SMX7BBGHI_INTEGRATION.md). The earlier geometric
 fragment is scoped in [SMX79JSQ9_M6_SALVAGE.md](SMX79JSQ9_M6_SALVAGE.md).
 
-The remaining geometric localization at main.tex 2720–2724 still requires
-nonzero centre/inner potentials, zero outer potential and those representative
-memberships from the two opposite circuits. Its conversion into the literal
-un-averaged shell second-moment premise and the regularization/Dirichlet
-budgets remain open, as does construction/applicability of the represented
-full-plane DKKLM input itself. The initial-window lower bound is not a
-substitute, and neither package proves `celwide.variance` or `celwide`.
+The additional bounded salvage
+`Analysis/O2NativeCelwideTwoCircuitLocalization` proves the exact even-face
+alternative, side-cell and exhaustive-cycle geometry, outer Fill inclusion,
+and `r≤128A`. It does not prove the nonzero centre/inner potentials, zero outer
+potential or representative memberships from the literal event. Its current
+obstruction is discrete nearest-neighbour face connectivity inside a Jordan
+circuit and from its unbounded exterior to infinity; continuous winding
+separation and an already supplied path do not prove that bridge. See
+[SMX7BBGHI_M1_SALVAGE.md](SMX7BBGHI_M1_SALVAGE.md). The subsequent unaveraged
+shell second moment and regularization/Dirichlet budgets remain open, as does
+construction/applicability of the represented full-plane DKKLM input itself.
+The initial-window lower bound is not a substitute, and none of these
+packages proves `celwide.variance` or `celwide`.
 
 ### DCKMO comparison on the finite uniform planar law
 

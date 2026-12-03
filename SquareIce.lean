@@ -2321,3 +2321,5 @@ import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 import SquareIce.Analysis.O2NativeCelwideFixedRatioProbabilityClient
 import SquareIce.Analysis.O2NativeCelwideLogAssembly
 import SquareIce.Analysis.O2NativeCelwideLogAssemblyClient
+import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
+import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalizationClient
