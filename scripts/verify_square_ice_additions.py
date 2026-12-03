@@ -1426,6 +1426,7 @@ AUDITS = [
     "RaySpinkaAdaptiveHistoryAudit.lean",
     "RaySpinkaCor43SourceGeometryAudit.lean",
     "RaySpinkaAdaptiveAbsoluteOrderedKernelAudit.lean",
+    "RaySpinkaSecondLargeDomainResamplingAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

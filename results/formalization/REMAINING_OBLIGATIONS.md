@@ -56,6 +56,17 @@ internal route is the protected stop before scale exit, one common circuit
 enclosing the observation box, and then the manuscript's separate second
 large-domain conditional resample.
 
+The second stage itself is now proved in
+`Probability/RaySpinkaSecondLargeDomainResampling` and its client. The retained
+triple `(X,Z,Y)` samples `Z` from `Law(X|Y)` conditionally independently of the
+retained `X`; both visible marginals are the original larger-domain law, the
+retained first exterior is independent of the whole new second, and one event
+union gives failure at most `2ε`. The raw-padding client applies
+`nonempty_properInteriorExteriorCoupling` literally. This discharges A5 only:
+the original protected pair, its whole-region power, convergence and exhaustion
+inputs remain prerequisites. See
+[SMX79JSQ9_M4_INTEGRATION.md](SMX79JSQ9_M4_INTEGRATION.md).
+
 Two applicability gaps must not be hidden behind a citation. First,
 `survivingUniformLaw` is uniform on heights whose genuine trace survives a
 fixed depth. It is not the unconditioned current-domain law on which

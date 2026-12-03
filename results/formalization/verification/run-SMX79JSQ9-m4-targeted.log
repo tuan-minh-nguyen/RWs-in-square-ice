@@ -1,0 +1,1898 @@
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization|{X :
+    Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] → [Fintype.{u_2} Y] → {E : Type u_3} → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → (X → E) → Prop
+@SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2,
+    u_3} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] → [Fintype.{u_2} Y] → {E : Type u_3} → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → (X → E) → Prop
+'SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.bind.{u_2, u_1} Y X (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_2 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+@SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.bind.{u_2, u_1} Y X (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_2 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+'SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst._simp_1_2|∀
+  {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Fintype.{u_2} Y] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (y : Y),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+      (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y)
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+@SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst._simp_1_2.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Fintype.{u_2} Y]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+      (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y)
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+'SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst._simp_1_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.bind_secondMarginal_conditionalFirst._simp_1_2|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst|{X :
+    Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] → [Nonempty.{u_1 + 1} X] → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → Y → PMF.{u_1} X
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1,
+    u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] → [Nonempty.{u_1 + 1} X] → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → Y → PMF.{u_1} X
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_1|∀
+  {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  Not
+      (@Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))) →
+    @Ne.{1} ENNReal
+      (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+        (fun x =>
+          @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+        (SummationFilter.unconditional.{u_1} X))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_1.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  Not
+      (@Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))) →
+    @Ne.{1} ENNReal
+      (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+        (fun x =>
+          @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+        (SummationFilter.unconditional.{u_1} X))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_2|∀
+  {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Nonempty.{u_1 + 1} X] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (y : Y),
+  @Ne.{1} ENNReal
+    (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+      (fun x =>
+        @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+          (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+          (@Prod.mk.{u_1, u_2} X Y x y))
+      (SummationFilter.unconditional.{u_1} X))
+    (@Top.top.{0} ENNReal ENNReal.instTop)
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_2.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Ne.{1} ENNReal
+    (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+      (fun x =>
+        @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+          (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+          (@Prod.mk.{u_1, u_2} X Y x y))
+      (SummationFilter.unconditional.{u_1} X))
+    (@Top.top.{0} ENNReal ENNReal.instTop)
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst._proof_2|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.congr_simp|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    ∀ (y y_1 : Y),
+      @Eq.{u_2 + 1} Y y y_1 →
+        @Eq.{u_1 + 1} (PMF.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p_1 y_1)
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.congr_simp.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    ∀ (y y_1 : Y),
+      @Eq.{u_2 + 1} Y y y_1 →
+        @Eq.{u_1 + 1} (PMF.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p_1 y_1)
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.eq_1|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{u_1 + 1} (PMF.{u_1} X) (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y)
+    (@dite.{u_1 + 1} (PMF.{u_1} X)
+      (@Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+      (@LinearOrder.toDecidableEq.{0} ENNReal ENNReal.instLinearOrder
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+      (fun h => @PMF.uniformOfFintype.{u_1} X inst inst_1) fun h =>
+      @PMF.normalize.{u_1} X
+        (fun x =>
+          @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+        ⋯ ⋯)
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.eq_1.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{u_1 + 1} (PMF.{u_1} X) (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y)
+    (@dite.{u_1 + 1} (PMF.{u_1} X)
+      (@Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+      (@LinearOrder.toDecidableEq.{0} ENNReal ENNReal.instLinearOrder
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+      (fun h => @PMF.uniformOfFintype.{u_1} X inst inst_1) fun h =>
+      @PMF.normalize.{u_1} X
+        (fun x =>
+          @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+        ⋯ ⋯)
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst_apply_of_ne_zero|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) {y : Y},
+  @Ne.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)) →
+    ∀ (x : X),
+      @Eq.{1} ENNReal
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x)
+        (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHMul.{0} ENNReal
+            (@Distrib.toMul.{0} ENNReal
+              (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+          (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+          (@Inv.inv.{0} ENNReal ENNReal.instInv
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)))
+@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst_apply_of_ne_zero.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) {y : Y},
+  @Ne.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)) →
+    ∀ (x : X),
+      @Eq.{1} ENNReal
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x)
+        (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+          (@instHMul.{0} ENNReal
+            (@Distrib.toMul.{0} ENNReal
+              (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+          (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+            (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+            (@Prod.mk.{u_1, u_2} X Y x y))
+          (@Inv.inv.{0} ENNReal ENNReal.instInv
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)))
+'SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst_apply_of_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst_apply_of_ne_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditional_average_expect|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (g : X → Real),
+  @Eq.{1} Real
+    (∑ y,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+            (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y).toReal
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_2 p y) g))
+    (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+      (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) g)
+@SquareIce.RaySpinka.SecondLargeDomain.conditional_average_expect.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (g : X → Real),
+  @Eq.{1} Real
+    (∑ y,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+            (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y).toReal
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_2 p y) g))
+    (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+      (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) g)
+'SquareIce.RaySpinka.SecondLargeDomain.conditional_average_expect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.conditional_average_expect|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_bind_fintype|∀
+  {A : Type u_3} {B : Type u_4} [inst : Fintype.{u_3} A] [inst_1 : Fintype.{u_4} B] (q : PMF.{u_3} A)
+  (κ : A → PMF.{u_4} B) (F : B → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_4} B inst_1 (@PMF.bind.{u_3, u_4} A B q κ) F)
+    (∑ a,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_3 + 1, u_3 + 1, 1} (PMF.{u_3} A) A (fun x => ENNReal) (@PMF.instFunLike.{u_3} A) q a).toReal
+        (@SquareIce.RaySpinka.Coupling.expect.{u_4} B inst_1 (κ a) F))
+@SquareIce.RaySpinka.SecondLargeDomain.expect_bind_fintype.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] (q : PMF.{u_1} A)
+  (κ : A → PMF.{u_2} B) (F : B → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_2} B inst_1 (@PMF.bind.{u_1, u_2} A B q κ) F)
+    (∑ a,
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} A) A (fun x => ENNReal) (@PMF.instFunLike.{u_1} A) q a).toReal
+        (@SquareIce.RaySpinka.Coupling.expect.{u_2} B inst_1 (κ a) F))
+'SquareIce.RaySpinka.SecondLargeDomain.expect_bind_fintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_bind_fintype|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_eq_integral|∀
+  {A : Type u_3} [inst : Fintype.{u_3} A] [inst_1 : MeasurableSpace.{u_3} A] [@MeasurableSingletonClass.{u_3} A inst_1]
+  (q : PMF.{u_3} A) (F : A → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_3} A inst q F)
+    (@MeasureTheory.integral.{u_3, 0} A Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      inst_1 (@PMF.toMeasure.{u_3} A inst_1 q) fun a => F a)
+@SquareIce.RaySpinka.SecondLargeDomain.expect_eq_integral.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A]
+  [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1] (q : PMF.{u_1} A) (F : A → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_1} A inst q F)
+    (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      inst_1 (@PMF.toMeasure.{u_1} A inst_1 q) fun a => F a)
+'SquareIce.RaySpinka.SecondLargeDomain.expect_eq_integral' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_eq_integral|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_map_fintype|∀
+  {A : Type u_3} {B : Type u_4} [inst : Fintype.{u_3} A] [inst_1 : Fintype.{u_4} B] (q : PMF.{u_3} A) (u : A → B)
+  (F : B → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_4} B inst_1 (@PMF.map.{u_3, u_4} A B u q) F)
+    (@SquareIce.RaySpinka.Coupling.expect.{u_3} A inst q fun a => F (u a))
+@SquareIce.RaySpinka.SecondLargeDomain.expect_map_fintype.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] (q : PMF.{u_1} A)
+  (u : A → B) (F : B → Real),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.expect.{u_2} B inst_1 (@PMF.map.{u_1, u_2} A B u q) F)
+    (@SquareIce.RaySpinka.Coupling.expect.{u_1} A inst q fun a => F (u a))
+'SquareIce.RaySpinka.SecondLargeDomain.expect_map_fintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.expect_map_fintype|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.exterior_slice_of_factorization|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] {E : Type u_3}
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (y : Y),
+      @Eq.{1} Real
+        (∑ x,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y) (fun x => ENNReal)
+                (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p (@Prod.mk.{u_1, u_2} X Y x y)).toReal
+            (f (e x)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y).toReal
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) fun x => f (e x)))
+@SquareIce.RaySpinka.SecondLargeDomain.exterior_slice_of_factorization.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] {E : Type u_3}
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (y : Y),
+      @Eq.{1} Real
+        (∑ x,
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y) (fun x => ENNReal)
+                (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p (@Prod.mk.{u_1, u_2} X Y x y)).toReal
+            (f (e x)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y).toReal
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) fun x => f (e x)))
+'SquareIce.RaySpinka.SecondLargeDomain.exterior_slice_of_factorization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.exterior_slice_of_factorization|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_eq_toMeasure_real|∀
+  {A : Type u_3} [inst : Fintype.{u_3} A] [inst_1 : MeasurableSpace.{u_3} A] [@MeasurableSingletonClass.{u_3} A inst_1]
+  (q : PMF.{u_3} A) {S : Set.{u_3} A},
+  @MeasurableSet.{u_3} A inst_1 S →
+    @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.probability.{u_3} A inst q S)
+      (@MeasureTheory.Measure.real.{u_3} A inst_1 (@PMF.toMeasure.{u_3} A inst_1 q) S)
+@SquareIce.RaySpinka.SecondLargeDomain.probability_eq_toMeasure_real.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A]
+  [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1] (q : PMF.{u_1} A) {S : Set.{u_1} A},
+  @MeasurableSet.{u_1} A inst_1 S →
+    @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.probability.{u_1} A inst q S)
+      (@MeasureTheory.Measure.real.{u_1} A inst_1 (@PMF.toMeasure.{u_1} A inst_1 q) S)
+'SquareIce.RaySpinka.SecondLargeDomain.probability_eq_toMeasure_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_eq_toMeasure_real|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_map_preimage|∀
+  {A : Type u_3} {B : Type u_4} [inst : Fintype.{u_3} A] [inst_1 : Fintype.{u_4} B] (q : PMF.{u_3} A) (u : A → B)
+  (S : Set.{u_4} B),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.probability.{u_4} B inst_1 (@PMF.map.{u_3, u_4} A B u q) S)
+    (@SquareIce.RaySpinka.Coupling.probability.{u_3} A inst q (@Set.preimage.{u_3, u_4} A B u S))
+@SquareIce.RaySpinka.SecondLargeDomain.probability_map_preimage.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] (q : PMF.{u_1} A)
+  (u : A → B) (S : Set.{u_2} B),
+  @Eq.{1} Real (@SquareIce.RaySpinka.Coupling.probability.{u_2} B inst_1 (@PMF.map.{u_1, u_2} A B u q) S)
+    (@SquareIce.RaySpinka.Coupling.probability.{u_1} A inst q (@Set.preimage.{u_1, u_2} A B u S))
+'SquareIce.RaySpinka.SecondLargeDomain.probability_map_preimage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_map_preimage|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_union_le|∀
+  {A : Type u_3} [inst : Fintype.{u_3} A] (q : PMF.{u_3} A) (S T : Set.{u_3} A),
+  @LE.le.{0} Real Real.instLE
+    (@SquareIce.RaySpinka.Coupling.probability.{u_3} A inst q
+      (@Union.union.{u_3} (Set.{u_3} A) (@Set.instUnion.{u_3} A) S T))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_3} A inst q S)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_3} A inst q T))
+@SquareIce.RaySpinka.SecondLargeDomain.probability_union_le.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A]
+  (q : PMF.{u_1} A) (S T : Set.{u_1} A),
+  @LE.le.{0} Real Real.instLE
+    (@SquareIce.RaySpinka.Coupling.probability.{u_1} A inst q
+      (@Union.union.{u_1} (Set.{u_1} A) (@Set.instUnion.{u_1} A) S T))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} A inst q S)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} A inst q T))
+'SquareIce.RaySpinka.SecondLargeDomain.probability_union_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_union_le|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_union_le._simp_1_1|∀
+  {a : ENNReal},
+  @Eq.{1} Prop
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a.toReal)
+    True
+@SquareIce.RaySpinka.SecondLargeDomain.probability_union_le._simp_1_1 : ∀ {a : ENNReal},
+  @Eq.{1} Prop
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a.toReal)
+    True
+'SquareIce.RaySpinka.SecondLargeDomain.probability_union_le._simp_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.probability_union_le._simp_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass|{X :
+    Type u_1} →
+  {Y : Type u_2} → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → Y → ENNReal
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1,
+    u_2} : {X : Type u_1} → {Y : Type u_2} → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → Y → ENNReal
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.eq_1|∀
+  {X : Type u_1} {Y : Type u_2} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+      (fun x =>
+        @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+          (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+          (@Prod.mk.{u_1, u_2} X Y x y))
+      (SummationFilter.unconditional.{u_1} X))
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.eq_1.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@tsum.{0, u_1} ENNReal X ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace
+      (fun x =>
+        @DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+          (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+          (@Prod.mk.{u_1, u_2} X Y x y))
+      (SummationFilter.unconditional.{u_1} X))
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_eq_map_snd|∀
+  {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Fintype.{u_2} Y] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (y : Y),
+  @Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+      (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y)
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_eq_map_snd.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Fintype.{u_2} Y]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Eq.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (PMF.{u_2} Y) Y (fun x => ENNReal) (@PMF.instFunLike.{u_2} Y)
+      (@PMF.map.{max u_2 u_1, u_2} (Prod.{u_1, u_2} X Y) Y (@Prod.snd.{u_1, u_2} X Y) p) y)
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_eq_map_snd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_eq_map_snd|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_mul_conditionalFirst|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y) (x : X),
+  @Eq.{1} ENNReal
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x))
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+      (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+      (@Prod.mk.{u_1, u_2} X Y x y))
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_mul_conditionalFirst.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y) (x : X),
+  @Eq.{1} ENNReal
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x))
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+      (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+      (@Prod.mk.{u_1, u_2} X Y x y))
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_mul_conditionalFirst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_mul_conditionalFirst|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_ne_top|∀
+  {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Nonempty.{u_1 + 1} X] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (y : Y),
+  @Ne.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@Top.top.{0} ENNReal ENNReal.instTop)
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_ne_top.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [Fintype.{u_1} X] [Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y),
+  @Ne.{1} ENNReal (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y)
+    (@Top.top.{0} ENNReal ENNReal.instTop)
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_ne_top' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_ne_top|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_toReal_mul_conditionalFirst_toReal|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y) (x : X),
+  @Eq.{1} Real
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y).toReal
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x).toReal)
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+        (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+        (@Prod.mk.{u_1, u_2} X Y x y)).toReal
+@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_toReal_mul_conditionalFirst_toReal.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (y : Y) (x : X),
+  @Eq.{1} Real
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass.{u_1, u_2} X Y p y).toReal
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+          (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) x).toReal)
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+        (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+        (@Prod.mk.{u_1, u_2} X Y x y)).toReal
+'SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_toReal_mul_conditionalFirst_toReal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondFibreMass_toReal_mul_conditionalFirst_toReal|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling|{X :
+    Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → PMF.{u_1} (Prod.{u_1, u_1} X X)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1,
+    u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] → PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → PMF.{u_1} (Prod.{u_1, u_1} X X)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling.eq_1|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_1} X X)
+      (fun t =>
+        @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)
+          (@Prod.fst.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.eq_1.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_1} X X)
+      (fun t =>
+        @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)
+          (@Prod.fst.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple|{X :
+    Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] →
+        PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1,
+    u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] →
+        PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) → PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.congr_simp|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p_1)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.congr_simp.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p_1)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.eq_1|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.bind.{max u_1 u_2, max u_1 u_2} (Prod.{u_1, u_2} X Y) (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) p
+      fun xy =>
+      @PMF.map.{u_1, max u_1 u_2} X (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y))
+        (fun z =>
+          @Prod.mk.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) (@Prod.fst.{u_1, u_2} X Y xy)
+            (@Prod.mk.{u_1, u_2} X Y z (@Prod.snd.{u_1, u_2} X Y xy)))
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p
+          (@Prod.snd.{u_1, u_2} X Y xy)))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.eq_1.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.bind.{max u_1 u_2, max u_1 u_2} (Prod.{u_1, u_2} X Y) (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) p
+      fun xy =>
+      @PMF.map.{u_1, max u_1 u_2} X (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y))
+        (fun z =>
+          @Prod.mk.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) (@Prod.fst.{u_1, u_2} X Y xy)
+            (@Prod.mk.{u_1, u_2} X Y z (@Prod.snd.{u_1, u_2} X Y xy)))
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p
+          (@Prod.snd.{u_1, u_2} X Y xy)))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_apply|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (x z : X) (y : Y),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+      (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (fun x => ENNReal)
+      (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+      (@Prod.mk.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) x (@Prod.mk.{u_1, u_2} X Y z y)))
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+        (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+        (@Prod.mk.{u_1, u_2} X Y x y))
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) z))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_apply.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (x z : X) (y : Y),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+      (PMF.{max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (fun x => ENNReal)
+      (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p)
+      (@Prod.mk.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) x (@Prod.mk.{u_1, u_2} X Y z y)))
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+        (Prod.{u_1, u_2} X Y) (fun x => ENNReal) (@PMF.instFunLike.{max u_1 u_2} (Prod.{u_1, u_2} X Y)) p
+        (@Prod.mk.{u_1, u_2} X Y x y))
+      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} X) X (fun x => ENNReal) (@PMF.instFunLike.{u_1} X)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p y) z))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_apply|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_original|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{max (u_1 + 1) (u_2 + 1)} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+    (@PMF.map.{max u_1 u_2, max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y)
+      (fun t =>
+        @Prod.mk.{u_1, u_2} X Y (@Prod.fst.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)
+          (@Prod.snd.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p))
+    p
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_original.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{max (u_1 + 1) (u_2 + 1)} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+    (@PMF.map.{max u_1 u_2, max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y)
+      (fun t =>
+        @Prod.mk.{u_1, u_2} X Y (@Prod.fst.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)
+          (@Prod.snd.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_1 p))
+    p
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_original' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_original|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_resampled|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{max (u_1 + 1) (u_2 + 1)} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+    (@PMF.map.{max u_1 u_2, max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y)
+      (fun t =>
+        @Prod.mk.{u_1, u_2} X Y (@Prod.fst.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t))
+          (@Prod.snd.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_2 p))
+    p
+@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_resampled.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{max (u_1 + 1) (u_2 + 1)} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+    (@PMF.map.{max u_1 u_2, max u_2 u_1} (Prod.{u_1, max u_2 u_1} X (Prod.{u_1, u_2} X Y)) (Prod.{u_1, u_2} X Y)
+      (fun t =>
+        @Prod.mk.{u_1, u_2} X Y (@Prod.fst.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t))
+          (@Prod.snd.{u_1, u_2} X Y (@Prod.snd.{u_1, max u_1 u_2} X (Prod.{u_1, u_2} X Y) t)))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple.{u_1, u_2} X Y inst inst_2 p))
+    p
+'SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_resampled' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResamplingTriple_map_resampled|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_eq_bind|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.bind.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X) p fun xy =>
+      @PMF.map.{u_1, u_1} X (Prod.{u_1, u_1} X X) (fun z => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) z)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p
+          (@Prod.snd.{u_1, u_2} X Y xy)))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_eq_bind.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+    (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+    (@PMF.bind.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X) p fun xy =>
+      @PMF.map.{u_1, u_1} X (Prod.{u_1, u_1} X X) (fun z => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) z)
+        (@SquareIce.RaySpinka.SecondLargeDomain.conditionalFirst.{u_1, u_2} X Y inst inst_1 p
+          (@Prod.snd.{u_1, u_2} X Y xy)))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_eq_bind' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_eq_bind|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  {E : Type u_3} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (g : X → Real),
+      @Eq.{1} Real
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f (e (@Prod.fst.{u_1, u_1} X X xz)))
+            (g (@Prod.snd.{u_1, u_1} X X xz)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) fun x => f (e x))
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) g))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] {E : Type u_3} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (g : X → Real),
+      @Eq.{1} Real
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f (e (@Prod.fst.{u_1, u_1} X X xz)))
+            (g (@Prod.snd.{u_1, u_1} X X xz)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) fun x => f (e x))
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} X inst
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p) g))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul_output|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  {E : Type u_3} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (g : X → Real),
+      @Eq.{1} Real
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f (e (@Prod.fst.{u_1, u_1} X X xz)))
+            (g (@Prod.snd.{u_1, u_1} X X xz)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+            f (e (@Prod.fst.{u_1, u_1} X X xz)))
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+            g (@Prod.snd.{u_1, u_1} X X xz)))
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul_output.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] {E : Type u_3} (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (f : E → Real) (g : X → Real),
+      @Eq.{1} Real
+        (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f (e (@Prod.fst.{u_1, u_1} X X xz)))
+            (g (@Prod.snd.{u_1, u_1} X X xz)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+            f (e (@Prod.fst.{u_1, u_1} X X xz)))
+          (@SquareIce.RaySpinka.Coupling.expect.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+            (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) fun xz =>
+            g (@Prod.snd.{u_1, u_1} X X xz)))
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul_output' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_expect_exterior_mul_output|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_fst|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.map.{u_1, u_1} (Prod.{u_1, u_1} X X) X (@Prod.fst.{u_1, u_1} X X)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_fst.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.map.{u_1, u_1} (Prod.{u_1, u_1} X X) X (@Prod.fst.{u_1, u_1} X X)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_fst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_fst|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_snd|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.map.{u_1, u_1} (Prod.{u_1, u_1} X X) X (@Prod.snd.{u_1, u_1} X X)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_snd.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{u_1 + 1} (PMF.{u_1} X)
+    (@PMF.map.{u_1, u_1} (Prod.{u_1, u_1} X X) X (@Prod.snd.{u_1, u_1} X X)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p))
+    (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_snd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_map_snd|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_interiorDisagreement_le|∀
+  {ι : Type u_3} {A : Type u_4} [inst : Fintype.{u_3} ι] [inst_1 : DecidableEq.{u_3 + 1} ι] [inst_2 : Fintype.{u_4} A]
+  [inst_3 : Nonempty.{max (u_3 + 1) (u_4 + 1)} (ι → A)] {Y : Type u_5} [Fintype.{u_5} Y] (I : Finset.{u_3} ι)
+  (p : PMF.{max u_5 u_3 u_4} (Prod.{max u_3 u_4, u_5} (ι → A) Y)) (pad : Y → ι → A) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{max (max u_3 u_4) u_4 u_3}
+        (Prod.{max u_4 u_3, max u_3 u_4} (ι → A) (ι → A))
+        (@instFintypeProd.{max u_3 u_4, max u_3 u_4} (ι → A) (ι → A)
+          (@Pi.instFintype.{u_3, u_4} ι (fun a => A) inst_1 inst fun a => inst_2)
+          (@Pi.instFintype.{u_3, u_4} ι (fun a => A) inst_1 inst fun a => inst_2))
+        (@PMF.map.{max (max u_3 u_4) u_5, max (max u_3 u_4) u_4 u_3} (Prod.{max u_3 u_4, u_5} (ι → A) Y)
+          (Prod.{max u_4 u_3, max u_3 u_4} (ι → A) (ι → A))
+          (fun xy =>
+            @Prod.mk.{max u_4 u_3, max u_3 u_4} (ι → A) (ι → A) (@Prod.fst.{max u_3 u_4, u_5} (ι → A) Y xy)
+              (pad (@Prod.snd.{max u_3 u_4, u_5} (ι → A) Y xy)))
+          p)
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{u_3, u_4} ι A I))
+      ε →
+    @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{max u_3 u_4} (Prod.{max u_3 u_4, max u_3 u_4} (ι → A) (ι → A))
+        (@instFintypeProd.{max u_3 u_4, max u_3 u_4} (ι → A) (ι → A)
+          (@Pi.instFintype.{u_3, u_4} ι (fun a => A) inst_1 inst fun a => inst_2)
+          (@Pi.instFintype.{u_3, u_4} ι (fun a => A) inst_1 inst fun a => inst_2))
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{max u_3 u_4, u_5} (ι → A) Y
+          (@Pi.instFintype.{u_3, u_4} ι (fun a => A) inst_1 inst fun a => inst_2) inst_3 p)
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{u_3, u_4} ι A I))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_interiorDisagreement_le.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι]
+  [inst_2 : Fintype.{u_2} A] [inst_3 : Nonempty.{max (u_1 + 1) (u_2 + 1)} (ι → A)] {Y : Type u_3} [Fintype.{u_3} Y]
+  (I : Finset.{u_1} ι) (p : PMF.{max u_3 u_1 u_2} (Prod.{max u_1 u_2, u_3} (ι → A) Y)) (pad : Y → ι → A) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{max (max u_1 u_2) u_2 u_1}
+        (Prod.{max u_2 u_1, max u_1 u_2} (ι → A) (ι → A))
+        (@instFintypeProd.{max u_1 u_2, max u_1 u_2} (ι → A) (ι → A)
+          (@Pi.instFintype.{u_1, u_2} ι (fun a => A) inst_1 inst fun a => inst_2)
+          (@Pi.instFintype.{u_1, u_2} ι (fun a => A) inst_1 inst fun a => inst_2))
+        (@PMF.map.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_2 u_1} (Prod.{max u_1 u_2, u_3} (ι → A) Y)
+          (Prod.{max u_2 u_1, max u_1 u_2} (ι → A) (ι → A))
+          (fun xy =>
+            @Prod.mk.{max u_2 u_1, max u_1 u_2} (ι → A) (ι → A) (@Prod.fst.{max u_1 u_2, u_3} (ι → A) Y xy)
+              (pad (@Prod.snd.{max u_1 u_2, u_3} (ι → A) Y xy)))
+          p)
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{u_1, u_2} ι A I))
+      ε →
+    @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{max u_1 u_2} (Prod.{max u_1 u_2, max u_1 u_2} (ι → A) (ι → A))
+        (@instFintypeProd.{max u_1 u_2, max u_1 u_2} (ι → A) (ι → A)
+          (@Pi.instFintype.{u_1, u_2} ι (fun a => A) inst_1 inst fun a => inst_2)
+          (@Pi.instFintype.{u_1, u_2} ι (fun a => A) inst_1 inst fun a => inst_2))
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{max u_1 u_2, u_3} (ι → A) Y
+          (@Pi.instFintype.{u_1, u_2} ι (fun a => A) inst_1 inst fun a => inst_2) inst_3 p)
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{u_1, u_2} ι A I))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_interiorDisagreement_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_interiorDisagreement_le|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_le_two_mul|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : Y → X) (R : Set.{u_1} (Prod.{u_1, u_1} X X)) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X)
+          (fun xy => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) (pad (@Prod.snd.{u_1, u_2} X Y xy))) p)
+        R)
+      ε →
+    (∀ (x z : X) (y : Y),
+        @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X x z) →
+          Or
+            (@Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+              (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X x (pad y)))
+            (@Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+              (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X z (pad y)))) →
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X)
+          (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) R)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_le_two_mul.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : Y → X) (R : Set.{u_1} (Prod.{u_1, u_1} X X)) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X)
+          (fun xy => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) (pad (@Prod.snd.{u_1, u_2} X Y xy))) p)
+        R)
+      ε →
+    (∀ (x z : X) (y : Y),
+        @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X x z) →
+          Or
+            (@Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+              (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X x (pad y)))
+            (@Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} X X) (Set.{u_1} (Prod.{u_1, u_1} X X))
+              (@Set.instMembership.{u_1} (Prod.{u_1, u_1} X X)) R (@Prod.mk.{u_1, u_1} X X z (pad y)))) →
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X)
+          (@instFintypeProd.{u_1, u_1} X X inst inst)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p) R)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_le_two_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling_probability_le_two_mul|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-AUDIT-OK|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling
+A5-MODULE-COUNTS|SquareIce.Probability.RaySpinkaSecondLargeDomainResampling|total=39|publicGenerated=39|private=0|metadataOnly=0
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.coe_pmfProbabilityMeasure|∀
+  {X : Type u_1} [inst : MeasurableSpace.{u_1} X] (p : PMF.{u_1} X),
+  @Eq.{u_1 + 1} (@MeasureTheory.Measure.{u_1} X inst)
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst p))
+    (@PMF.toMeasure.{u_1} X inst p)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.coe_pmfProbabilityMeasure.{u_1} : ∀ {X : Type u_1}
+  [inst : MeasurableSpace.{u_1} X] (p : PMF.{u_1} X),
+  @Eq.{u_1 + 1} (@MeasureTheory.Measure.{u_1} X inst)
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst p))
+    (@PMF.toMeasure.{u_1} X inst p)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.coe_pmfProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.coe_pmfProbabilityMeasure|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.coe_rawSecondResampling|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_4} [inst_3 : MeasurableSpace.{u_4} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_4} X R inst_2 inst_3 pad),
+  @Eq.{u_4 + 1}
+    (@MeasureTheory.Measure.{u_4} (Prod.{u_4, u_4} R R) (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_3 inst_3))
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_4} (Prod.{u_4, u_4} R R)
+      (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_3 inst_3)
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_1 inst_2 R inst_3
+        p pad hpad))
+    (@MeasureTheory.Measure.map.{u_1, u_4} (Prod.{u_1, u_1} X X) (Prod.{u_4, u_4} R R)
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2) (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_3 inst_3)
+      (@Prod.map.{u_1, u_4, u_1, u_4} X R X R pad pad)
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.coe_rawSecondResampling.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_3} [inst_3 : MeasurableSpace.{u_3} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_3} X R inst_2 inst_3 pad),
+  @Eq.{u_3 + 1}
+    (@MeasureTheory.Measure.{u_3} (Prod.{u_3, u_3} R R) (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_3 inst_3))
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_3} (Prod.{u_3, u_3} R R)
+      (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_3 inst_3)
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_1 inst_2 R inst_3
+        p pad hpad))
+    (@MeasureTheory.Measure.map.{u_1, u_3} (Prod.{u_1, u_1} X X) (Prod.{u_3, u_3} R R)
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2) (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_3 inst_3)
+      (@Prod.map.{u_1, u_3, u_1, u_3} X R X R pad pad)
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.coe_rawSecondResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.coe_rawSecondResampling|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_map_prodMap|∀
+  {X : Type u_1} {E : Type u_3} [inst : MeasurableSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_3} E] {R : Type u_4}
+  {U : Type u_5} [inst_2 : MeasurableSpace.{u_4} R] [inst_3 : MeasurableSpace.{u_5} U]
+  (q : PMF.{u_1} (Prod.{u_1, u_1} X X)) {f : Prod.{u_1, u_1} X X → E} {g : Prod.{u_1, u_1} X X → U},
+  @ProbabilityTheory.IndepFun.{u_1, u_3, u_5} (Prod.{u_1, u_1} X X) E U
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst) inst_1 inst_3 f g
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst) q) →
+    ∀ (pad : X → R),
+      @Measurable.{u_1, u_4} X R inst inst_2 pad →
+        ∀ (F : Prod.{u_4, u_4} R R → E) (G : Prod.{u_4, u_4} R R → U),
+          @Measurable.{u_4, u_3} (Prod.{u_4, u_4} R R) E (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_2 inst_2) inst_1
+              F →
+            @Measurable.{u_4, u_5} (Prod.{u_4, u_4} R R) U (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_2 inst_2)
+                inst_3 G →
+              (∀ (x z : X),
+                  @Eq.{u_3 + 1} E (F (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (f (@Prod.mk.{u_1, u_1} X X x z))) →
+                (∀ (x z : X),
+                    @Eq.{u_5 + 1} U (G (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (g (@Prod.mk.{u_1, u_1} X X x z))) →
+                  @ProbabilityTheory.IndepFun.{u_4, u_3, u_5} (Prod.{u_4, u_4} R R) E U
+                    (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_2 inst_2) inst_1 inst_3 F G
+                    (@MeasureTheory.Measure.map.{u_1, u_4} (Prod.{u_1, u_1} X X) (Prod.{u_4, u_4} R R)
+                      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst)
+                      (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_2 inst_2)
+                      (@Prod.map.{u_1, u_4, u_1, u_4} X R X R pad pad)
+                      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst)
+                        q))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_map_prodMap.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_2} E]
+  {R : Type u_3} {U : Type u_4} [inst_2 : MeasurableSpace.{u_3} R] [inst_3 : MeasurableSpace.{u_4} U]
+  (q : PMF.{u_1} (Prod.{u_1, u_1} X X)) {f : Prod.{u_1, u_1} X X → E} {g : Prod.{u_1, u_1} X X → U},
+  @ProbabilityTheory.IndepFun.{u_1, u_2, u_4} (Prod.{u_1, u_1} X X) E U
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst) inst_1 inst_3 f g
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst) q) →
+    ∀ (pad : X → R),
+      @Measurable.{u_1, u_3} X R inst inst_2 pad →
+        ∀ (F : Prod.{u_3, u_3} R R → E) (G : Prod.{u_3, u_3} R R → U),
+          @Measurable.{u_3, u_2} (Prod.{u_3, u_3} R R) E (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_2 inst_2) inst_1
+              F →
+            @Measurable.{u_3, u_4} (Prod.{u_3, u_3} R R) U (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_2 inst_2)
+                inst_3 G →
+              (∀ (x z : X),
+                  @Eq.{u_2 + 1} E (F (@Prod.mk.{u_3, u_3} R R (pad x) (pad z))) (f (@Prod.mk.{u_1, u_1} X X x z))) →
+                (∀ (x z : X),
+                    @Eq.{u_4 + 1} U (G (@Prod.mk.{u_3, u_3} R R (pad x) (pad z))) (g (@Prod.mk.{u_1, u_1} X X x z))) →
+                  @ProbabilityTheory.IndepFun.{u_3, u_2, u_4} (Prod.{u_3, u_3} R R) E U
+                    (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_2 inst_2) inst_1 inst_3 F G
+                    (@MeasureTheory.Measure.map.{u_1, u_3} (Prod.{u_1, u_1} X X) (Prod.{u_3, u_3} R R)
+                      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst)
+                      (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_2 inst_2)
+                      (@Prod.map.{u_1, u_3, u_1, u_3} X R X R pad pad)
+                      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst inst)
+                        q))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_map_prodMap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_map_prodMap|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_secondResampling_of_exteriorFactorization|∀
+  {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  [inst_5 : MeasurableSpace.{u_3} E] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    @ProbabilityTheory.IndepFun.{u_1, u_3, u_1} (Prod.{u_1, u_1} X X) E X
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_3 inst_3) inst_5 inst_3 (fun xz => e (@Prod.fst.{u_1, u_1} X X xz))
+      (@Prod.snd.{u_1, u_1} X X)
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_3 inst_3)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_secondResampling_of_exteriorFactorization.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  [inst_5 : MeasurableSpace.{u_3} E] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    @ProbabilityTheory.IndepFun.{u_1, u_3, u_1} (Prod.{u_1, u_1} X X) E X
+      (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_3 inst_3) inst_5 inst_3 (fun xz => e (@Prod.fst.{u_1, u_1} X X xz))
+      (@Prod.snd.{u_1, u_1} X X)
+      (@PMF.toMeasure.{u_1} (Prod.{u_1, u_1} X X) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_3 inst_3)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_2 p))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_secondResampling_of_exteriorFactorization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.indepFun_secondResampling_of_exteriorFactorization|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.nonempty_properInteriorExteriorCoupling_of_secondResampling|∀
+  {X : Nat → Type u_5} {Y : Nat → Type u_6} [inst : (n : Nat) → Fintype.{u_5} (X n)]
+  [inst_1 : (n : Nat) → Fintype.{u_6} (Y n)] [∀ (n : Nat), Nonempty.{u_5 + 1} (X n)]
+  [inst_3 : (n : Nat) → MeasurableSpace.{u_5} (X n)] [∀ (n : Nat), @MeasurableSingletonClass.{u_5} (X n) (inst_3 n)]
+  (p : (n : Nat) → PMF.{max u_6 u_5} (Prod.{u_5, u_6} (X n) (Y n)))
+  (pad :
+    (n : Nat) →
+      X n → SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+  (hpad :
+    ∀ (n : Nat),
+      @Measurable.{u_5, 0} (X n)
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (inst_3 n)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (pad n))
+  (cmp : (n : Nat) → Y n → X n)
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+  (D : Nat → Set.{0} SquareIce.InfiniteVolume.Lattice) (C : Set.{0} SquareIce.InfiniteVolume.Lattice)
+  (I : Finset.{0} SquareIce.InfiniteVolume.Lattice) (ε : Real),
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (fun n =>
+        @MeasureTheory.ProbabilityMeasure.map.{u_5, 0} (X n)
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (inst_3 n)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_5} (X n) (inst_3 n)
+            (@PMF.map.{max u_6 u_5, u_5} (Prod.{u_5, u_6} (X n) (Y n)) (X n) (@Prod.fst.{u_5, u_6} (X n) (Y n)) (p n)))
+          (pad n) ⋯)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+            @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          ⋯)
+        (@MeasureTheory.ProbabilityMeasure.map.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          μ
+          (@Subtype.val.{1}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            fun c => SquareIce.IsProperColoring c)
+          ⋯)) →
+    (∀ (s : SquareIce.InfiniteVolume.Lattice),
+        @Filter.Eventually.{0} Nat
+          (fun n =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) (D n) s)
+          (@Filter.atTop.{0} Nat Nat.instPreorder)) →
+      (∀ (n : Nat),
+          @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_5, u_6, 0} (X n) (Y n) (inst n) (inst_1 n)
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (D n) C) →
+              ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (p n) fun x s =>
+            pad n x
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (D n) C)
+                    x)
+                s)) →
+        @Filter.Eventually.{0} Nat
+            (fun n =>
+              @LE.le.{0} Real Real.instLE
+                (@SquareIce.RaySpinka.Coupling.probability.{u_5} (Prod.{u_5, u_5} (X n) (X n))
+                  (@instFintypeProd.{u_5, u_5} (X n) (X n) (inst n) (inst n))
+                  (@PMF.map.{max u_5 u_6, u_5} (Prod.{u_5, u_6} (X n) (Y n)) (Prod.{u_5, u_5} (X n) (X n))
+                    (fun xy =>
+                      @Prod.mk.{u_5, u_5} (X n) (X n) (@Prod.fst.{u_5, u_6} (X n) (Y n) xy)
+                        (cmp n (@Prod.snd.{u_5, u_6} (X n) (Y n) xy)))
+                    (p n))
+                  (@Set.preimage.{u_5, 0} (Prod.{u_5, u_5} (X n) (X n))
+                    (Prod.{0, 0}
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                    (@Prod.map.{u_5, 0, u_5, 0} (X n)
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (X n)
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (pad n) (pad n))
+                    (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0}
+                      SquareIce.InfiniteVolume.Lattice
+                      (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I)))
+                ε)
+            (@Filter.atTop.{0} Nat Nat.instPreorder) →
+          Nonempty.{1}
+            (SquareIce.RaySpinka.WholeInteriorLimit.ProperInteriorExteriorCoupling μ
+              (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)
+                C)
+              I
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.nonempty_properInteriorExteriorCoupling_of_secondResampling.{u_1,
+    u_2} : ∀ {X : Nat → Type u_1} {Y : Nat → Type u_2} [inst : (n : Nat) → Fintype.{u_1} (X n)]
+  [inst_1 : (n : Nat) → Fintype.{u_2} (Y n)] [∀ (n : Nat), Nonempty.{u_1 + 1} (X n)]
+  [inst_3 : (n : Nat) → MeasurableSpace.{u_1} (X n)] [∀ (n : Nat), @MeasurableSingletonClass.{u_1} (X n) (inst_3 n)]
+  (p : (n : Nat) → PMF.{max u_2 u_1} (Prod.{u_1, u_2} (X n) (Y n)))
+  (pad :
+    (n : Nat) →
+      X n → SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+  (hpad :
+    ∀ (n : Nat),
+      @Measurable.{u_1, 0} (X n)
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (inst_3 n)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (pad n))
+  (cmp : (n : Nat) → Y n → X n)
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+  (D : Nat → Set.{0} SquareIce.InfiniteVolume.Lattice) (C : Set.{0} SquareIce.InfiniteVolume.Lattice)
+  (I : Finset.{0} SquareIce.InfiniteVolume.Lattice) (ε : Real),
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (fun n =>
+        @MeasureTheory.ProbabilityMeasure.map.{u_1, 0} (X n)
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (inst_3 n)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} (X n) (inst_3 n)
+            (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} (X n) (Y n)) (X n) (@Prod.fst.{u_1, u_2} (X n) (Y n)) (p n)))
+          (pad n) ⋯)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+            @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          ⋯)
+        (@MeasureTheory.ProbabilityMeasure.map.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          μ
+          (@Subtype.val.{1}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            fun c => SquareIce.IsProperColoring c)
+          ⋯)) →
+    (∀ (s : SquareIce.InfiniteVolume.Lattice),
+        @Filter.Eventually.{0} Nat
+          (fun n =>
+            @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) (D n) s)
+          (@Filter.atTop.{0} Nat Nat.instPreorder)) →
+      (∀ (n : Nat),
+          @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, 0} (X n) (Y n) (inst n) (inst_1 n)
+            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (D n) C) →
+              ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (p n) fun x s =>
+            pad n x
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                (fun x =>
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                      (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (D n) C)
+                    x)
+                s)) →
+        @Filter.Eventually.{0} Nat
+            (fun n =>
+              @LE.le.{0} Real Real.instLE
+                (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} (X n) (X n))
+                  (@instFintypeProd.{u_1, u_1} (X n) (X n) (inst n) (inst n))
+                  (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, u_2} (X n) (Y n)) (Prod.{u_1, u_1} (X n) (X n))
+                    (fun xy =>
+                      @Prod.mk.{u_1, u_1} (X n) (X n) (@Prod.fst.{u_1, u_2} (X n) (Y n) xy)
+                        (cmp n (@Prod.snd.{u_1, u_2} (X n) (Y n) xy)))
+                    (p n))
+                  (@Set.preimage.{u_1, 0} (Prod.{u_1, u_1} (X n) (X n))
+                    (Prod.{0, 0}
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                    (@Prod.map.{u_1, 0, u_1, 0} (X n)
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (X n)
+                      (SquareIce.InfiniteVolume.Lattice →
+                        ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (pad n) (pad n))
+                    (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0}
+                      SquareIce.InfiniteVolume.Lattice
+                      (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I)))
+                ε)
+            (@Filter.atTop.{0} Nat Nat.instPreorder) →
+          Nonempty.{1}
+            (SquareIce.RaySpinka.WholeInteriorLimit.ProperInteriorExteriorCoupling μ
+              (@SDiff.sdiff.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                (@Set.instSDiff.{0} SquareIce.InfiniteVolume.Lattice) (@Set.univ.{0} SquareIce.InfiniteVolume.Lattice)
+                C)
+              I
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.nonempty_properInteriorExteriorCoupling_of_secondResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.nonempty_properInteriorExteriorCoupling_of_secondResampling|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure|{X :
+    Type u_1} →
+  [inst : MeasurableSpace.{u_1} X] → PMF.{u_1} X → @MeasureTheory.ProbabilityMeasure.{u_1} X inst
+@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace.{u_1} X] → PMF.{u_1} X → @MeasureTheory.ProbabilityMeasure.{u_1} X inst
+'SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure._proof_1|∀
+  {X : Type u_1} [inst : MeasurableSpace.{u_1} X] (p : PMF.{u_1} X),
+  @MeasureTheory.IsProbabilityMeasure.{u_1} X inst (@PMF.toMeasure.{u_1} X inst p)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure._proof_1.{u_1} : ∀ {X : Type u_1}
+  [inst : MeasurableSpace.{u_1} X] (p : PMF.{u_1} X),
+  @MeasureTheory.IsProbabilityMeasure.{u_1} X inst (@PMF.toMeasure.{u_1} X inst p)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure._proof_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure._proof_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure_map|∀
+  {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_2} Y] (p : PMF.{u_1} X)
+  (u : X → Y) (hu : @Measurable.{u_1, u_2} X Y inst inst_1 u),
+  @Eq.{u_2 + 1} (@MeasureTheory.ProbabilityMeasure.{u_2} Y inst_1)
+    (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_2} Y inst_1 (@PMF.map.{u_1, u_2} X Y u p))
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_2} X Y inst inst_1
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst p) u ⋯)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure_map.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_2} Y]
+  (p : PMF.{u_1} X) (u : X → Y) (hu : @Measurable.{u_1, u_2} X Y inst inst_1 u),
+  @Eq.{u_2 + 1} (@MeasureTheory.ProbabilityMeasure.{u_2} Y inst_1)
+    (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_2} Y inst_1 (@PMF.map.{u_1, u_2} X Y u p))
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_2} X Y inst inst_1
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst p) u ⋯)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure_map|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling|{X :
+    Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] →
+        [inst : MeasurableSpace.{u_1} X] →
+          {R : Type u_4} →
+            [inst_1 : MeasurableSpace.{u_4} R] →
+              PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) →
+                (pad : X → R) →
+                  @Measurable.{u_1, u_4} X R inst inst_1 pad →
+                    @MeasureTheory.ProbabilityMeasure.{u_4} (Prod.{u_4, u_4} R R)
+                      (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_1 inst_1)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2,
+    u_3} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} X] →
+      [Nonempty.{u_1 + 1} X] →
+        [inst : MeasurableSpace.{u_1} X] →
+          {R : Type u_3} →
+            [inst_1 : MeasurableSpace.{u_3} R] →
+              PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y) →
+                (pad : X → R) →
+                  @Measurable.{u_1, u_3} X R inst inst_1 pad →
+                    @MeasureTheory.ProbabilityMeasure.{u_3} (Prod.{u_3, u_3} R R)
+                      (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_1 inst_1)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling._proof_1|∀
+  {X : Type u_1} {Y : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_2} [inst_3 : MeasurableSpace.{u_2} R]
+  (p : PMF.{max u_3 u_1} (Prod.{u_1, u_3} X Y)) (pad : X → R),
+  @Measurable.{u_1, u_2} X R inst_2 inst_3 pad →
+    @AEMeasurable.{u_1, u_2} (Prod.{u_1, u_1} X X) (Prod.{u_2, u_2} R R)
+      (@Prod.instMeasurableSpace.{u_2, u_2} R R inst_3 inst_3) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+      (@Prod.map.{u_1, u_2, u_1, u_2} X R X R pad pad)
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} (Prod.{u_1, u_1} X X)
+        (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} (Prod.{u_1, u_1} X X)
+          (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_3} X Y inst inst_1 p)))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling._proof_1.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_2} [inst_3 : MeasurableSpace.{u_2} R]
+  (p : PMF.{max u_3 u_1} (Prod.{u_1, u_3} X Y)) (pad : X → R),
+  @Measurable.{u_1, u_2} X R inst_2 inst_3 pad →
+    @AEMeasurable.{u_1, u_2} (Prod.{u_1, u_1} X X) (Prod.{u_2, u_2} R R)
+      (@Prod.instMeasurableSpace.{u_2, u_2} R R inst_3 inst_3) (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+      (@Prod.map.{u_1, u_2, u_1, u_2} X R X R pad pad)
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} (Prod.{u_1, u_1} X X)
+        (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} (Prod.{u_1, u_1} X X)
+          (@Prod.instMeasurableSpace.{u_1, u_1} X X inst_2 inst_2)
+          (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_3} X Y inst inst_1 p)))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling._proof_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling._proof_1|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.congr_simp|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_4} [inst_3 : MeasurableSpace.{u_4} R]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    ∀ (pad pad_1 : X → R) (e_pad : @Eq.{max (u_1 + 1) (u_4 + 1)} (X → R) pad pad_1)
+      (hpad : @Measurable.{u_1, u_4} X R inst_2 inst_3 pad),
+      @Eq.{u_4 + 1}
+        (@MeasureTheory.ProbabilityMeasure.{u_4} (Prod.{u_4, u_4} R R)
+          (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_3 inst_3))
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_1 inst_2 R
+          inst_3 p pad hpad)
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_1 inst_2 R
+          inst_3 p_1 pad_1 ⋯)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.congr_simp.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_3} [inst_3 : MeasurableSpace.{u_3} R]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    ∀ (pad pad_1 : X → R) (e_pad : @Eq.{max (u_1 + 1) (u_3 + 1)} (X → R) pad pad_1)
+      (hpad : @Measurable.{u_1, u_3} X R inst_2 inst_3 pad),
+      @Eq.{u_3 + 1}
+        (@MeasureTheory.ProbabilityMeasure.{u_3} (Prod.{u_3, u_3} R R)
+          (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_3 inst_3))
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_1 inst_2 R
+          inst_3 p pad hpad)
+        (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_1 inst_2 R
+          inst_3 p_1 pad_1 ⋯)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_indepFun|∀
+  {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  [inst_5 : MeasurableSpace.{u_3} E] {R : Type u_4} [inst_6 : MeasurableSpace.{u_4} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (pad : X → R) (hpad : @Measurable.{u_1, u_4} X R inst_3 inst_6 pad) (F : Prod.{u_4, u_4} R R → E)
+      (G : Prod.{u_4, u_4} R R → R),
+      @Measurable.{u_4, u_3} (Prod.{u_4, u_4} R R) E (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_5 F →
+        @Measurable.{u_4, u_4} (Prod.{u_4, u_4} R R) R (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_6
+            G →
+          (∀ (x z : X), @Eq.{u_3 + 1} E (F (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (e x)) →
+            (∀ (x z : X), @Eq.{u_4 + 1} R (G (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (pad z)) →
+              @ProbabilityTheory.IndepFun.{u_4, u_3, u_4} (Prod.{u_4, u_4} R R) E R
+                (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_5 inst_6 F G
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_4} (Prod.{u_4, u_4} R R)
+                  (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6)
+                  (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_2
+                    inst_3 R inst_6 p pad hpad))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_indepFun.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y]
+  [inst_2 : Nonempty.{u_1 + 1} X] [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  [inst_5 : MeasurableSpace.{u_3} E] {R : Type u_4} [inst_6 : MeasurableSpace.{u_4} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (e : X → E),
+  @SquareIce.RaySpinka.SecondLargeDomain.ExteriorFactorization.{u_1, u_2, u_3} X Y inst inst_1 E p e →
+    ∀ (pad : X → R) (hpad : @Measurable.{u_1, u_4} X R inst_3 inst_6 pad) (F : Prod.{u_4, u_4} R R → E)
+      (G : Prod.{u_4, u_4} R R → R),
+      @Measurable.{u_4, u_3} (Prod.{u_4, u_4} R R) E (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_5 F →
+        @Measurable.{u_4, u_4} (Prod.{u_4, u_4} R R) R (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_6
+            G →
+          (∀ (x z : X), @Eq.{u_3 + 1} E (F (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (e x)) →
+            (∀ (x z : X), @Eq.{u_4 + 1} R (G (@Prod.mk.{u_4, u_4} R R (pad x) (pad z))) (pad z)) →
+              @ProbabilityTheory.IndepFun.{u_4, u_3, u_4} (Prod.{u_4, u_4} R R) E R
+                (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6) inst_5 inst_6 F G
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_4} (Prod.{u_4, u_4} R R)
+                  (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_6 inst_6)
+                  (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_2
+                    inst_3 R inst_6 p pad hpad))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_indepFun' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_indepFun|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_fst|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_4} [inst_3 : MeasurableSpace.{u_4} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_4} X R inst_2 inst_3 pad),
+  @Eq.{u_4 + 1} (@MeasureTheory.ProbabilityMeasure.{u_4} R inst_3)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_4, u_4} (Prod.{u_4, u_4} R R) R
+      (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_3 inst_3) inst_3
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_1 inst_2 R inst_3
+        p pad hpad)
+      (@Prod.fst.{u_4, u_4} R R) ⋯)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_4} X R inst_2 inst_3
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst_2
+        (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p))
+      pad ⋯)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_fst.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] {R : Type u_3} [inst_3 : MeasurableSpace.{u_3} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_3} X R inst_2 inst_3 pad),
+  @Eq.{u_3 + 1} (@MeasureTheory.ProbabilityMeasure.{u_3} R inst_3)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_3, u_3} (Prod.{u_3, u_3} R R) R
+      (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_3 inst_3) inst_3
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_1 inst_2 R inst_3
+        p pad hpad)
+      (@Prod.fst.{u_3, u_3} R R) ⋯)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_3} X R inst_2 inst_3
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst_2
+        (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p))
+      pad ⋯)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_fst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_fst|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_snd|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  [inst_3 : MeasurableSpace.{u_1} X] {R : Type u_4} [inst_4 : MeasurableSpace.{u_4} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_4} X R inst_3 inst_4 pad),
+  @Eq.{u_4 + 1} (@MeasureTheory.ProbabilityMeasure.{u_4} R inst_4)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_4, u_4} (Prod.{u_4, u_4} R R) R
+      (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_4 inst_4) inst_4
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_2 inst_3 R inst_4
+        p pad hpad)
+      (@Prod.snd.{u_4, u_4} R R) ⋯)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_4} X R inst_3 inst_4
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst_3
+        (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p))
+      pad ⋯)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_snd.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  [inst_3 : MeasurableSpace.{u_1} X] {R : Type u_3} [inst_4 : MeasurableSpace.{u_3} R]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R) (hpad : @Measurable.{u_1, u_3} X R inst_3 inst_4 pad),
+  @Eq.{u_3 + 1} (@MeasureTheory.ProbabilityMeasure.{u_3} R inst_4)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_3, u_3} (Prod.{u_3, u_3} R R) R
+      (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_4 inst_4) inst_4
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_2 inst_3 R inst_4
+        p pad hpad)
+      (@Prod.snd.{u_3, u_3} R R) ⋯)
+    (@MeasureTheory.ProbabilityMeasure.map.{u_1, u_3} X R inst_3 inst_4
+      (@SquareIce.RaySpinka.SecondLargeDomain.Client.pmfProbabilityMeasure.{u_1} X inst_3
+        (@PMF.map.{max u_2 u_1, u_1} (Prod.{u_1, u_2} X Y) X (@Prod.fst.{u_1, u_2} X Y) p))
+      pad ⋯)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_snd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_map_snd|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_event|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_2] {R : Type u_4}
+  [inst_4 : MeasurableSpace.{u_4} R] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R)
+  (hpad : @Measurable.{u_1, u_4} X R inst_2 inst_4 pad) (T : Set.{u_4} (Prod.{u_4, u_4} R R)),
+  @MeasurableSet.{u_4} (Prod.{u_4, u_4} R R) (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_4 inst_4) T →
+    @Eq.{1} Real
+      (@MeasureTheory.Measure.real.{u_4} (Prod.{u_4, u_4} R R) (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_4 inst_4)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_4} (Prod.{u_4, u_4} R R)
+          (@Prod.instMeasurableSpace.{u_4, u_4} R R inst_4 inst_4)
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_4} X Y inst inst_1 inst_2 R
+            inst_4 p pad hpad))
+        T)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+        (@Set.preimage.{u_1, u_4} (Prod.{u_1, u_1} X X) (Prod.{u_4, u_4} R R)
+          (@Prod.map.{u_1, u_4, u_1, u_4} X R X R pad pad) T))
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_event.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  [inst_2 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_2] {R : Type u_3}
+  [inst_4 : MeasurableSpace.{u_3} R] (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) (pad : X → R)
+  (hpad : @Measurable.{u_1, u_3} X R inst_2 inst_4 pad) (T : Set.{u_3} (Prod.{u_3, u_3} R R)),
+  @MeasurableSet.{u_3} (Prod.{u_3, u_3} R R) (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_4 inst_4) T →
+    @Eq.{1} Real
+      (@MeasureTheory.Measure.real.{u_3} (Prod.{u_3, u_3} R R) (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_4 inst_4)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_3} (Prod.{u_3, u_3} R R)
+          (@Prod.instMeasurableSpace.{u_3, u_3} R R inst_4 inst_4)
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, u_3} X Y inst inst_1 inst_2 R
+            inst_4 p pad hpad))
+        T)
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+        (@Set.preimage.{u_1, u_3} (Prod.{u_1, u_1} X X) (Prod.{u_3, u_3} R R)
+          (@Prod.map.{u_1, u_3, u_1, u_3} X R X R pad pad) T))
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_event' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_event|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_interiorDisagreement_le|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (pad : X → SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+  (hpad :
+    @Measurable.{u_1, 0} X
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst_3
+      (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+        ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      pad)
+  (cmp : Y → X) (I : Finset.{0} SquareIce.InfiniteVolume.Lattice) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X)
+          (fun xy => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) (cmp (@Prod.snd.{u_1, u_2} X Y xy))) p)
+        (@Set.preimage.{u_1, 0} (Prod.{u_1, u_1} X X)
+          (Prod.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.map.{u_1, 0, u_1, 0} X
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) X
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) pad
+            pad)
+          (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I)))
+      ε →
+    @LE.le.{0} Real Real.instLE
+      (@MeasureTheory.Measure.real.{0}
+        (Prod.{0, 0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+          (Prod.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, 0} X Y inst inst_2 inst_3
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            p pad hpad))
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_interiorDisagreement_le.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [Fintype.{u_2} Y] [inst_2 : Nonempty.{u_1 + 1} X]
+  [inst_3 : MeasurableSpace.{u_1} X] [@MeasurableSingletonClass.{u_1} X inst_3]
+  (p : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (pad : X → SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+  (hpad :
+    @Measurable.{u_1, 0} X
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst_3
+      (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+        ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      pad)
+  (cmp : Y → X) (I : Finset.{0} SquareIce.InfiniteVolume.Lattice) {ε : Real},
+  @LE.le.{0} Real Real.instLE
+      (@SquareIce.RaySpinka.Coupling.probability.{u_1} (Prod.{u_1, u_1} X X) (@instFintypeProd.{u_1, u_1} X X inst inst)
+        (@PMF.map.{max u_1 u_2, u_1} (Prod.{u_1, u_2} X Y) (Prod.{u_1, u_1} X X)
+          (fun xy => @Prod.mk.{u_1, u_1} X X (@Prod.fst.{u_1, u_2} X Y xy) (cmp (@Prod.snd.{u_1, u_2} X Y xy))) p)
+        (@Set.preimage.{u_1, 0} (Prod.{u_1, u_1} X X)
+          (Prod.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.map.{u_1, 0, u_1, 0} X
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) X
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) pad
+            pad)
+          (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I)))
+      ε →
+    @LE.le.{0} Real Real.instLE
+      (@MeasureTheory.Measure.real.{0}
+        (Prod.{0, 0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+          (Prod.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling.{u_1, u_2, 0} X Y inst inst_2 inst_3
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            p pad hpad))
+        (@SquareIce.RaySpinka.WholeInteriorLimit.interiorDisagreement.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) I))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) ε)
+'SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_interiorDisagreement_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.Client.rawSecondResampling_real_interiorDisagreement_le|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-SIGNATURE|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling.congr_simp|∀
+  {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p_1)
+@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.congr_simp.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Nonempty.{u_1 + 1} X]
+  (p p_1 : PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+  @Eq.{(max u_2 u_1) + 1} (PMF.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) p p_1 →
+    @Eq.{u_1 + 1} (PMF.{u_1} (Prod.{u_1, u_1} X X))
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p)
+      (@SquareIce.RaySpinka.SecondLargeDomain.secondResampling.{u_1, u_2} X Y inst inst_1 p_1)
+'SquareIce.RaySpinka.SecondLargeDomain.secondResampling.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+A5-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.SecondLargeDomain.secondResampling.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+A5-AUDIT-OK|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient
+A5-MODULE-COUNTS|SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient|total=17|publicGenerated=17|private=0|metadataOnly=0
+A5-AUDIT-OK|source+client
+A5-AUDIT-COUNTS|total=56|publicGenerated=56|private=0|metadataOnly=0
+Selected 1 of 1363 registered audits.
+Verified 1 audits and scanned 2212 local Lean source files.
+Only propext, Classical.choice and Quot.sound occur in audited declarations.
+Batched 0 safe audits into 0 bundles; 1 audits ran independently; 0 bundles replayed.
+Lean invocations including any fallback and reference replays: 1.
