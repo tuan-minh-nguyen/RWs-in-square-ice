@@ -118,6 +118,20 @@ history or fresh conditional uniform laws at later depths. Positive survival
 probability, protected geometry/scale decrement and a quantitative coupling
 remain unproved inputs/work.
 
+`Probability/RaySpinkaUnconditionedReturnEmptyFibres` now removes the former
+universal surviving-fibre nonemptiness assumption: an empty corrected return
+fibre has zero projected history mass, and only nonempty fibres require
+reflection geometry. Its complete stopped `{N≥2,N'≤b}` event is proved
+equivalent to the accepted bounded-good history using
+`outsideCount = firstInsideIndex`. The DomainData and initial uniform
+zero/one-height clients retain the global event mass at least `1/2` and
+nonempty-fibre reflection geometry as explicit inputs. This is applicability,
+not the global loop-count probability, equation (4.8), enclosure, protected
+power or quantitative coupling. See
+[SMX7SCNX7_M1_INTEGRATION.md](SMX7SCNX7_M1_INTEGRATION.md). The integrated
+statement, client and umbrella cover 2,248 modules and 1,381 registered audits;
+only the new audit was run at this increment, after the full 2,246/1,380 gate.
+
 On the cell side, the source review isolated the fair canonical normalization,
 and `SMX79JSQ9`'s reviewed m5 package has now proved its evaluation and the
 actual odd contiguous-grid scalar phase-imbalance estimate in

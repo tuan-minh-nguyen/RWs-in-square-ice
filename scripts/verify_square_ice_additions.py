@@ -1444,6 +1444,7 @@ AUDITS = [
     "O3WideMacroBoundaryComparisonAudit.lean",
     "RaySpinkaPairedAdaptiveRecursionAudit.lean",
     "O3WideCorrectorInsertionMomentsAudit.lean",
+    "RaySpinkaUnconditionedReturnEmptyFibresAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
