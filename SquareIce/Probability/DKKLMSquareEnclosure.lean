@@ -1,4 +1,5 @@
 import SquareIce.Probability.DKKLMSquareRegion
+import SquareIce.TorusLimit.SourceJordanArm
 import PicksTheorem.Jordan
 
 set_option warningAsError true
@@ -510,6 +511,75 @@ theorem exists_dkklmSquare_cycle_enclosing_domain (n : ℕ) :
   have hw' := squareEvenBoundary_subset_squareEvenDomainFaces a (m : ℤ) hw
   rw [hmcast] at hw'
   exact dkklmSquare_faceCentres_in_ball n w hw'
+
+
+private lemma bridge_polygon_eq {a : ℤ} {m : ℕ} {h : Lattice → ℤ} {κ : ℤ}
+    (C : SignedAgreementCircuit h κ (squareEvenBoundaryWalk a m))
+    {u : squareEvenBoundary a (m : ℤ)}
+    (p : (squareEvenBoundaryDiagonalGraph a (m : ℤ)).Walk u u)
+    (_hp : p.IsCycle) (hp0 : 0 < p.length)
+    (hsupport : p.support.map Subtype.val = squareEvenBoundaryWalk a m) :
+    agreementCircuitPolygon C = diagonalWalkPolygon p hp0 := by
+  let _ : NeZero p.length := ⟨hp0.ne'⟩
+  obtain ⟨hlen, hvert⟩ := squareEvenBoundary_getVert p hsupport
+  have hlength : p.length = (squareEvenBoundaryWalk a m).dropLast.length := by
+    simp only [List.length_dropLast, squareEvenBoundaryWalk, List.length_map,
+      List.length_range]
+    omega
+  unfold agreementCircuitPolygon closedListPolygon diagonalWalkPolygon
+  congr
+  · exact hlength.symm
+  · exact proof_irrel_heq _ _
+  · apply Function.hfunext (congrArg ZMod hlength.symm)
+    intro i j hij
+    apply heq_of_eq
+    have hval : i.val = j.val := by
+      let hsig : (⟨(squareEvenBoundaryWalk a m).dropLast.length, i⟩ : Σ k, ZMod k) =
+          ⟨p.length, j⟩ := Sigma.ext hlength.symm hij
+      exact congrArg (fun q : Σ k, ZMod k => q.2.val) hsig
+    rw [hvert j.val (Nat.le_of_lt j.val_lt)]
+    simp only [List.get_eq_getElem, List.getElem_dropLast, squareEvenBoundaryWalk,
+      List.getElem_map, List.getElem_range]
+    exact congrArg (fun n : ℕ => squareEvenBoundaryVertex a (m : ℤ) (n : ℤ)) hval
+
+/-- A signed circuit on the canonical square boundary has the literal Jordan
+interior required by the intermediate-level interface at every integer seed
+strictly inside the original open square.  This is the same polygon as the
+established face-centre enclosure; no different enclosure notion is used. -/
+theorem squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare
+    {a : ℤ} {m : ℕ} (hm : Odd m) {h : Lattice → ℤ} {κ : ℤ}
+    (C : SignedAgreementCircuit h κ (squareEvenBoundaryWalk a m))
+    {u : squareEvenBoundary a (m : ℤ)}
+    (p : (squareEvenBoundaryDiagonalGraph a (m : ℤ)).Walk u u)
+    (hp : p.IsCycle) (hsupport : p.support.map Subtype.val = squareEvenBoundaryWalk a m)
+    {seed : Lattice}
+    (hseed : Pick.toReal seed ∈
+      Set.Ioo (a : ℝ) (a + (m : ℝ)) ×ˢ Set.Ioo (a : ℝ) (a + (m : ℝ))) :
+    Pick.toReal seed ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  have hp0 : 0 < p.length := by have h := hp.three_le_length; omega
+  have heq : agreementCircuitPolygon C = diagonalWalkPolygon p hp0 :=
+    bridge_polygon_eq C p hp hp0 hsupport
+  have hmposNat : 0 < m := by obtain ⟨k, hk⟩ := hm; omega
+  have hmone : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hmposNat
+  let q : ℝ × ℝ := ((a : ℝ) + 1 / 2, (a : ℝ) + 1 / 2)
+  have hq : q ∈ Set.Ioo (a : ℝ) (a + (m : ℝ)) ×ˢ
+      Set.Ioo (a : ℝ) (a + (m : ℝ)) := by
+    simp only [q, Set.mem_prod, Set.mem_Ioo]
+    constructor <;> constructor <;> linarith
+  have hw : (diagonalWalkPolygon p hp0).winding q = 1 :=
+    squareEvenBoundaryPolygon_winding hm p hp0 hsupport
+  have hsub := squareEvenBoundaryPolygon_openSquare_subset_compl hm p hp0 hsupport
+  have hpre : IsPreconnected
+      (Set.Ioo (a : ℝ) (a + (m : ℝ)) ×ˢ Set.Ioo (a : ℝ) (a + (m : ℝ))) :=
+    ((convex_Ioo _ _).prod (convex_Ioo _ _)).isPreconnected
+  have hconst := Pick.winding_const_of_isPreconnected
+    (diagonalWalkPolygon p hp0) hsub hpre hq hseed
+  apply (mem_boundedComplementInterior_iff_winding (agreementCircuitPolygon C)
+    (agreementCircuitPolygon_isSimple C) (Pick.toReal seed)).mpr
+  rw [heq]
+  refine ⟨hsub hseed, ?_⟩
+  rw [← hconst, hw]
+  norm_num
 
 end
 

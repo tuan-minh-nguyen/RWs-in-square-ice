@@ -1406,6 +1406,7 @@ AUDITS = [
     "FirstContactRegionDetourStabilityAudit.lean",
     "NativeRectangularCommonLawSourceTailAudit.lean",
     "TiledCorrectorQbrsumDivergenceExactAudit.lean",
+    "DKKLMSquareLowIntermediateBridgeAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
