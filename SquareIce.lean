@@ -2363,3 +2363,6 @@ import SquareIce.Probability.RaySpinkaProtectedFinitePower
 import SquareIce.Probability.RaySpinkaProtectedFinitePowerClient
 import SquareIce.Analysis.O3CelnewGoodEvent
 import SquareIce.Analysis.O3CelnewGoodEventClient
+import SquareIce.Analysis.O3ContiguousCellMatrixMoment
+import SquareIce.Analysis.O3ContiguousCellNativeCovariance
+import SquareIce.Analysis.O3ContiguousCellChangedMatrix

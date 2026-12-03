@@ -185,7 +185,15 @@ log-tail union absorption to `C*s⁻¹²` with no `s⁴⁶` loss discarded. Actu
 regularized height and cutoff domination, celsmall/e_V/celavp statistics,
 log-tail/measurability and thresholds remain, so `celnewgd` and `hAfine` are
 not unconditional. See [SMX7SCNX7_M3_M5_INTEGRATION.md](SMX7SCNX7_M3_M5_INTEGRATION.md).
-The combined focused m3/m5 increment has **2,263 modules and 1,387 registered
+`Analysis/O3ContiguousCellMatrixMoment`/NativeCovariance/ChangedMatrix now
+proves the old-average `S_V` fragment with the actual per-cell checkerboard
+centres, finite matrix polarization, coherent local moments and native
+whole-support covariance at q=4. `tileMass=N⁻²` and the changed-cell matrix
+identifications are exact, as is the finite-range square-moment integrability.
+Still required are the real `hsep`/whole-support `hrate`, integration over the
+two phases, H/e_V residual moments and exact scale absorption to
+`C[d+(log s)²/s]`; hence this does not complete `celnewl2` or `herror`.
+See [SMX7SCNX7_M4_INTEGRATION.md](SMX7SCNX7_M4_INTEGRATION.md). The combined focused m3/m5 increment has **2,263 modules and 1,387 registered
 audits**. The wide task still needs the fixed-ratio
 two-circuit logarithmic lower bound, not a reuse of the initial-window lower
 bound as though it were that estimate. All principal
