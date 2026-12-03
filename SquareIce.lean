@@ -2352,3 +2352,7 @@ import SquareIce.Probability.RaySpinkaAdaptiveConditionalLaw
 import SquareIce.Probability.RaySpinkaAdaptiveConditionalLawClient
 import SquareIce.Analysis.O2CelwideVariance
 import SquareIce.Analysis.O2CelwideVarianceClient
+import SquareIce.Analysis.O3WideCorrectorBoundarySupport
+import SquareIce.Analysis.O3WideCorrectorBoundaryStatistics
+import SquareIce.Analysis.O3WideCorrectorBoundaryStatisticsClient
+import SquareIce.Analysis.O3WideCorrectorSourceMoments

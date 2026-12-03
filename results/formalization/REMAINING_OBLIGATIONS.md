@@ -238,8 +238,9 @@ coherent old-corrector fourth bound uses the native fourth-moment input.
 `Analysis/O3WideMacroBoundaryComparison` proves exact cross-term cancellation,
 `Σtile = global + s⁻¹*boundaryDefect`, and the logarithmic absorption for the
 actual cumulative client. The expectation bound and integrability of the
-complete boundary defect remain explicit inputs. The slow macro moments,
-source/center oscillation estimates, old-cell expectation and final numerical
+complete boundary defect remains an explicit statistical input; finite-range
+integrability itself is now discharged in the native client below. The slow
+macro moments, source/center oscillation estimates, old-cell expectation and final numerical
 `sbar⁻³⁰`/spectral/probability assembly still must be proved, as must the
 scalar/corrector comparison and full `celwide`, `celall`, `qrate`, QIP and main
 theorem. See [SMX7M124R_INTEGRATION.md](SMX7M124R_INTEGRATION.md).
@@ -258,6 +259,19 @@ literal lemma and its focused **2,252-module/1,384-audit** integration. This
 does not prove `celwide.scalar`, `celwide.correctors`, Proposition `celwide`,
 `celall`, `qrate`, QIP or `thm:main`, and focused audits are not a new complete
 registry after the full 2,246/1,380 checkpoint.
+The bounded `Analysis/O3WideCorrectorBoundarySupport`/Statistics package further
+proves exact vanishing on transverse interior edges, boundary mass `2*r`, the
+complete `128*r⁻¹*H²*A²` cap and joint fourth-moment expectation bound without
+an independence hypothesis. Its native exact/logarithmic client proves the
+previous energy/defect integrability obligations from finite range. The fixed
+phase `(M,K]` face maximum is identified with the original arbitrary-radius
+field on the exact translated face image, with an explicit maximum-moment
+bound. This supplies the source `S₄` boundary input, not the macro trial
+`A₄`/`hscale`, old-cell mixing/pairing, regularized δQ/slow moments, final
+`sbar⁻³⁰` or complete corrector comparison. Its envelope can be lossier than
+the paper's incident-edge/slow-macro allocation. See
+[SMX7SCNX7_M7_INTEGRATION.md](SMX7SCNX7_M7_INTEGRATION.md). The focused
+integration reaches 2,256 modules and 1,385 registered audits.
 
 ### DCKMO comparison on the finite uniform planar law
 

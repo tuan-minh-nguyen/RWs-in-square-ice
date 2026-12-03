@@ -1448,6 +1448,7 @@ AUDITS = [
     "RaySpinkaAdaptiveConditionalLawAudit.lean",
     "RaySpinkaAdaptiveConditionalLawDownstreamClient.lean",
     "O2CelwideVarianceAudit.lean",
+    "O3WideCorrectorBoundaryStatisticsAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
