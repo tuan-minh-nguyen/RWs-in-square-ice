@@ -33,17 +33,22 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, for the SMX83RGLC integration on base
-`cc5f9e2b330d2ec8f7bd4eab393a02a875023ad9`, covers **2,286 modules and
-1,398 unique registered audits**. Only `propext`, `Classical.choice` and
-`Quot.sound` occur in audited declarations. All 1,391 reference-covered logs
-are byte-identical; the seven new audits were freshly elaborated, and five
-reference mismatches were repaired by independent replay. Every one of the
-1,398 registered audit hashes verifies. The build/registry measurements and
-bounded mathematical scope are in
-[SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md); the complete compressed
-transcript is `verification/run-SMX83RGLC-full.log.xz`.
-The immediately preceding full gate, at
+The latest completed full gate, for the SMX8DNPET integration on base
+`f6711346a601c16f025a342c5e0341edf6bba53d`, covers **2,306 modules and
+1,406 unique registered audits**. All 2,306 local sources were scanned, and
+only `propext`, `Classical.choice` and `Quot.sound` occur in audited
+declarations. All 1,398 reference-covered logs are byte-identical; the eight
+new audits were freshly elaborated, and five reference mismatches were repaired
+by independent replay. All 1,406 registered audit hashes verify. The measured
+scope and verification archive are in
+[SMX8DNPET_INTEGRATION.md](SMX8DNPET_INTEGRATION.md) and
+`verification/run-SMX8DNPET-full-summary.log`.
+The immediately preceding full gate is SMX83RGLC, on base
+`cc5f9e2b330d2ec8f7bd4eab393a02a875023ad9`, covering **2,286 modules and
+1,398 unique registered audits**. Its scope and archive are in
+[SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md) and
+`verification/run-SMX83RGLC-full.log.xz`.
+The earlier full gate, at
 `7430355c2766aadcb424203dbe0f0bd0b637051a`, covers **2,266 modules and
 1,389 unique registered audits**. Its interrupted-and-resumed procedure is described in
 [SMX7SCNX7_FULL_VERIFICATION.md](SMX7SCNX7_FULL_VERIFICATION.md). The later
@@ -333,6 +338,44 @@ change of stream and the final h²/sbar⁴+log(sbar)/sbar² comparison remain.
 See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
 integration reaches 2,269 modules and 1,390 registered audits after the full
 2,246/1,380 checkpoint.
+
+### SMX8DNPET: checked native advances and remaining obligations
+
+All eight SMX8DNPET packages were independently reproduced and integrated.
+The complete build has **2,306 modules**, and the complete registry has
+**1,406 unique registered audits**. Every source is scanned and all registered
+audit hashes verify; only `propext`, `Classical.choice` and `Quot.sound` occur.
+The output archive and command summary are in
+[SMX8DNPET_INTEGRATION.md](SMX8DNPET_INTEGRATION.md) and
+`verification/run-SMX8DNPET-full-summary.log`.
+The earlier SMX83RGLC full 2,286-module / 1,398-audit checkpoint is preserved.
+
+The new raw-reference and source-law applicability fragments do not finish the
+intended adaptive process. The missing deeper raw/simplicity/reference data,
+`OutsideCountLeAnnulusIntersection`, source statistical RS inputs and actual
+per-return probabilities remain obligations. The real optional-prefix
+adaptation and exact-return proper common-zero outputs do not discharge the
+genuine `StoppedStepSpec`, protected Tau/Zeta or history-restricted two-attempt
+statistics. The centred full-plane family proves its translation and exact
+floor-radius/tolerance comparison only under the original finite-process,
+padding, exhaustion and probability inputs.
+
+`O3ContiguousCellChangedL2Moments` now proves the exact conditional joint moment
+and numerical absorptions on both phases. The nested centres, fair-phase moment
+transport and literal good-complement formula have their actual base geometry.
+The residual caps and nested scale package nevertheless still require real
+`celavp`, `celsmall`, old-average/cutoff-height/nested-residual statistics and
+simultaneous `hgood`/`celnewgd`. Full `celnewl2` is not complete.
+
+`O3CelwideSmoothCutoff` proves genuine second-order pure/mixed cutoff estimates
+and exact primal product budgets but not stationary/stationary-cell replacement,
+change of stream, conditional orthogonality or the complete `celref` trial.
+`O3WideCorrectorNativeBoundaryTransport` removes the old finite-range boundary
+obstacle and transports the exact native trial macro A4 to the full defect and
+logarithmic client, but sharp `hscale` remains an explicit implication.
+Incident-edge/slow allocation, old-cell/pair stats, C*sbar⁻³⁰ and final energy
+comparison remain open, as do `celshort`/`celwide`/`celall` and the full common
+E1 model and general singular nonperiodic multiplier transference.
 
 ### SMX83RGLC: accepted bounded advances and remaining actual inputs
 
