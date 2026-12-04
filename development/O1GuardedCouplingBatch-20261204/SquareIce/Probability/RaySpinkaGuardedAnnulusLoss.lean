@@ -23,7 +23,7 @@ theorem not_DyadicSixLoop_same_radius
   | cons z zs =>
       have hz : z ∈ γ.circuit := by simp [hc]
       have hzann := hann z hz
-      simpa [vertexAnnulus] using hzann
+      simp [vertexAnnulus] at hzann
 
 /-- For sufficiently large u, the unguarded second-annulus failure is
 certain whenever the exponent is bounded above by u. -/
@@ -32,7 +32,7 @@ theorem secondAnnulusFailure_eq_univ_of_scale_le
     (hs : ∀ ω, s ω ≤ u) :
     {ω | ¬ DyadicSixLoop (h' ω) v (s ω - 2 * u) (s ω - u)} = Set.univ := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   have h₁ : s ω - 2 * u = 0 := Nat.sub_eq_zero_of_le (by have := hs ω; omega)
   have h₂ : s ω - u = 0 := Nat.sub_eq_zero_of_le (hs ω)
   rw [h₁, h₂]

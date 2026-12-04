@@ -2454,3 +2454,4 @@ import SquareIce.Probability.RaySpinkaMultiscaleTerminatedTraceClient
 import SquareIce.Analysis.O2CurlProjectionLp
 import SquareIce.Analysis.O2CurlProjectionLpClient
 import SquareIce.Components.ContinuousSquareAnnulus
+import SquareIce.Components.ContinuousAlternatingArms

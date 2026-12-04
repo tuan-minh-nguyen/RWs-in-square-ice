@@ -1,6 +1,8 @@
 # O1: repair the conditional annulus premises and use the actual final pair
 
-Base: 794ab0bea6308d82205088de0ff05c3f456fcbb3. All five Lean files are unelaborated candidates. No change to the manuscript, the verified source tree, its imports, the audit registry or O4. Preserve the preceding physical-component batch.
+Base: 794ab0bea6308d82205088de0ff05c3f456fcbb3. The five Lean files are development candidates. No change to the manuscript, the verified source tree, its imports, the audit registry or O4. Preserve the preceding physical-component batch.
+
+Using Lean 4.33.1 and the pinned Mathlib revision, we checked the five declarations in `RaySpinkaGuardedAnnulusLoss` with the source of its transitive imports in a single Lean file. The recursive axiom check reported only `propext`, `Classical.choice` and `Quot.sound`. The standalone module check and its dependent development modules are pending.
 
 ## 1. The precise obstruction
 
