@@ -33,12 +33,19 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, at
+The latest completed full gate, for the SMX83RGLC integration on base
+`cc5f9e2b330d2ec8f7bd4eab393a02a875023ad9`, covers **2,286 modules and
+1,398 unique registered audits**. Only `propext`, `Classical.choice` and
+`Quot.sound` occur in audited declarations. All 1,391 reference-covered logs
+are byte-identical; the seven new audits were freshly elaborated, and five
+reference mismatches were repaired by independent replay. Every one of the
+1,398 registered audit hashes verifies. The build/registry measurements and
+bounded mathematical scope are in
+[SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md); the complete compressed
+transcript is `verification/run-SMX83RGLC-full.log.xz`.
+The immediately preceding full gate, at
 `7430355c2766aadcb424203dbe0f0bd0b637051a`, covers **2,266 modules and
-1,389 unique registered audits**. Only `propext`, `Classical.choice` and
-`Quot.sound` occur in audited declarations. All 1,389 recovered per-file logs
-are byte-identical to the references; the archive and all 1,389 audit hashes
-verify. Its explicit interrupted-and-resumed procedure is described in
+1,389 unique registered audits**. Its interrupted-and-resumed procedure is described in
 [SMX7SCNX7_FULL_VERIFICATION.md](SMX7SCNX7_FULL_VERIFICATION.md). The later
 focused scalar-trial increment covers 2,269 modules and 1,390 registered
 audits but is not a new complete registry. The previous full gate is
@@ -326,6 +333,50 @@ change of stream and the final h²/sbar⁴+log(sbar)/sbar² comparison remain.
 See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
 integration reaches 2,269 modules and 1,390 registered audits after the full
 2,246/1,380 checkpoint.
+
+### SMX83RGLC: accepted bounded advances and remaining actual inputs
+
+All eight members of `smx83rglc` were accepted only after independent source,
+client and axiom review. Their checked reproduction scripts pass. They are
+bounded mathematical fragments, not a completed proof of QIP or `thm:main`.
+Full declarations and nonclaims are recorded in
+[SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md).
+
+`RaySpinkaEquation48GlobalMass` reduces the literal stopped global-count mass
+to explicit native Ray–Spinka Proposition-4.1 input.
+`RaySpinkaAdaptiveDeepHistory` builds an arbitrary-depth stable-fibre induction
+for every supplied complete reference raw-outermost history and supplies the
+paired stopped source views. `RaySpinkaWholeInteriorPower` feeds the protected
+power through genuine proper padding, the second resampler and the full-plane
+limit, keeping the exact `1-2/q` covariance exponent. It also proves the
+contiguous far-cell separation arithmetic. None of these constructs the actual
+native adaptive process/reference certificates, all compatible initial inputs,
+or the centred full-plane coupling family with matching tolerances/scales.
+
+`O3ContiguousCellChangedL2` integrates the native old-average estimate over
+both genuine phases and assembles the operator-valued `herror` bound with exact
+factor 768. Area-weighted residual and aligned-tile sums have no cardinality
+loss. This does not discharge native `hsep`/whole-support `hrate`, the higher
+joint gauge moments, the per-tile `celsmall`/`e_V` cap, or the numerical
+`C[d+(log s)^2/s]` absorption. `O3CelnewRegularizedMaximum` supplies native
+regularized maxima and exponential log-squared tails, but the final good-event
+geometry, scale, simultaneous `hgood` and literal `C*sbar^-12` `celnewgd` remain
+open.
+
+`O3CelwideScalarRealInput` proves exact real-input and massive-resolvent
+identification for the native/manuscript fields and reindexes the projection
+residual to the actual `manuscriptCore`. Smooth cutoffs and their `O(a^-2)`
+differences, stationary/cutoff replacement, slow moments, stream replacement,
+conditional orthogonality and the `(1±t)` `celref` energy comparison remain
+open. `O3WideCorrectorMacroMoments` gives the genuine native macro trial its
+`A4` estimate, but sharp `hscale`, finite-range/fourth-moment boundary transport,
+old-cell and slow/primal/dual statistics, incident-edge allocation,
+`C*sbar^-30`, and final corrector energy comparison remain open.
+
+The next work must construct these missing native inputs and complete the
+remaining calculations, not weaken or relabel any of them as solved. The staged
+integration and its final gate status are recorded separately; this ledger entry
+does not substitute a closed board or a targeted audit for the complete registry.
 
 ### DCKMO comparison on the finite uniform planar law
 
