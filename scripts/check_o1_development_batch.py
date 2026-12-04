@@ -26,9 +26,10 @@ BATCHES = (
     "O1FirstDefectAndVerification-20261205",
     "O1OrderedCrossingWinding-20261205",
     "O1ActualNestedCrossingAssembly-20261205",
+    "O1ContinuousArmBatch-20261205",
 )
 SUPERSEDED = {"O1UnpinnedOrderedCrossingTransfer.lean"}
-EXPECTED = 29
+EXPECTED = 33
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.']+)\s*$", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom)\b")
 
