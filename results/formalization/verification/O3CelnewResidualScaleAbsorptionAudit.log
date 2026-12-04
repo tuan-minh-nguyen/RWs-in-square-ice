@@ -1,0 +1,1512 @@
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198|∀
+  {ν s C8 C16 CH CB ID8 ID16 IH16 IB4 : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) s →
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C16 →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+              @LE.le.{0} Real Real.instLE
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (Real.log s) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+                @LE.le.{0} Real Real.instLE ID8.sqrt.sqrt
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (@Inv.inv.{0} Real Real.instInv s)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))))) →
+                  @LE.le.{0} Real Real.instLE ID16.sqrt.sqrt
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Inv.inv.{0} Real Real.instInv s)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))))) →
+                    @LE.le.{0} Real Real.instLE IH16.sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log s) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))) →
+                      @LE.le.{0} Real Real.instLE IB4.sqrt CB →
+                        @LE.le.{0} Real Real.instLE
+                          (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+                            ID8 ID16 IH16 IB4)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304) Real.instNatCast ⋯))
+                                  CB)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) CH))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Inv.inv.{0} Real Real.instInv s)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))))
+@SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198 : ∀
+  {ν s C8 C16 CH CB ID8 ID16 IH16 IB4 : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) s →
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C16 →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+              @LE.le.{0} Real Real.instLE
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (Real.log s) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+                @LE.le.{0} Real Real.instLE ID8.sqrt.sqrt
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (@Inv.inv.{0} Real Real.instInv s)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))))) →
+                  @LE.le.{0} Real Real.instLE ID16.sqrt.sqrt
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Inv.inv.{0} Real Real.instInv s)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))))) →
+                    @LE.le.{0} Real Real.instLE IH16.sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log s) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))) →
+                      @LE.le.{0} Real Real.instLE IB4.sqrt CB →
+                        @LE.le.{0} Real Real.instLE
+                          (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+                            ID8 ID16 IH16 IB4)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304) Real.instNatCast ⋯))
+                                  CB)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) CH))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Inv.inv.{0} Real Real.instInv s)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))))
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198|[propext,
+ Classical.choice,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198._proof_1_1|Not
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))) →
+  False
+SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198._proof_1_1 : Not
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))) →
+  False
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.changedCellTileMomentBound_le_const_inv_pow_198._proof_1_1|[propext,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_actualNestedAnchoredChangedCell_residualError_sq_le_const_inv_pow_198|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset.{0} Nat) (s : Nat → Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (oldCut newCut N M a r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hM : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) M)
+  (ha : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) a)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))) {ν sbar C8 C16 CH CB : Real}
+  (hν : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) sbar →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C16 →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+            @LE.le.{0} Real Real.instLE
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) sbar
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+              ∀ (t : Real),
+                (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                            Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r ha hr
+                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                q)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))).sqrt.sqrt
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Inv.inv.{0} Real Real.instInv sbar)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                  (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                      @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                              Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r ha hr
+                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                  q)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Inv.inv.{0} Real Real.instInv sbar)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                    @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                              Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight a r ha hr
+                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))) →
+                      (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                          @LE.le.{0} Real Real.instLE
+                            (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                Real.normedAddCommGroup
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                  (@instHPow.{0, 0} Real Nat
+                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                        Real.instRCLike
+                                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                        (instDecidableEqFin
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix a r ha hr
+                                      (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                        D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                      ν ⋯ t q))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))).sqrt
+                            CB) →
+                        @LE.le.{0} Real Real.instLE
+                          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                            Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.residualError a r ha hr
+                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                ν ⋯ sbar t)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304) Real.instNatCast ⋯))
+                                  CB)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) CH))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Inv.inv.{0} Real Real.instInv sbar)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))))
+SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_actualNestedAnchoredChangedCell_residualError_sq_le_const_inv_pow_198 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset.{0} Nat) (s : Nat → Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (oldCut newCut N M a r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hM : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) M)
+  (ha : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) a)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))) {ν sbar C8 C16 CH CB : Real}
+  (hν : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) sbar →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C16 →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+            @LE.le.{0} Real Real.instLE
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) sbar
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+              ∀ (t : Real),
+                (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                            Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r ha hr
+                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                q)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))).sqrt.sqrt
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Inv.inv.{0} Real Real.instInv sbar)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                  (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                      @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                              Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r ha hr
+                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                  q)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@Inv.inv.{0} Real Real.instInv sbar)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                    @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                              Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight a r ha hr
+                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))) →
+                      (∀ (q : Prod.{0, 0} (Fin a) (Fin a)),
+                          @LE.le.{0} Real Real.instLE
+                            (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                Real.normedAddCommGroup
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                  (@instHPow.{0, 0} Real Nat
+                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                        Real.instRCLike
+                                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                        (instDecidableEqFin
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix a r ha hr
+                                      (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                        D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                      ν ⋯ t q))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))).sqrt
+                            CB) →
+                        @LE.le.{0} Real Real.instLE
+                          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                            Real.normedAddCommGroup
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.residualError a r ha hr
+                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                ν ⋯ sbar t)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304) Real.instNatCast ⋯))
+                                  CB)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) CH))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Inv.inv.{0} Real Real.instInv sbar)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 198) (instOfNatNat (nat_lit 198)))))
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_actualNestedAnchoredChangedCell_residualError_sq_le_const_inv_pow_198' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_actualNestedAnchoredChangedCell_residualError_sq_le_const_inv_pow_198|[propext,
+ Classical.choice,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_residualError_sq_le_of_tileMomentBound|∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] {N r : Nat}
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (Z : α → SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr),
+  (∀ (Φ : SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr → Real),
+      @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst (fun a => Φ (Z a)) μ) →
+    ∀ {ν s : Real}
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        ∀ (t K : Real),
+          (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+              @LE.le.{0} Real Real.instLE
+                (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                        (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                          (@Matrix.instL2OpNormedRing.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                        (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                K) →
+            @LE.le.{0} Real Real.instLE
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.residualError N r hN hr (Z a) ν hν s t)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              K
+@SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_residualError_sq_le_of_tileMomentBound.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] {N r : Nat}
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (Z : α → SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr),
+  (∀ (Φ : SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr → Real),
+      @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst (fun a => Φ (Z a)) μ) →
+    ∀ {ν s : Real}
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        ∀ (t K : Real),
+          (∀ (q : Prod.{0, 0} (Fin N) (Fin N)),
+              @LE.le.{0} Real Real.instLE
+                (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+                  (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun a =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                        (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                          (@Matrix.instL2OpNormedRing.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                        (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                K) →
+            @LE.le.{0} Real Real.instLE
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.residualError N r hN hr (Z a) ν hν s t)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              K
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_residualError_sq_le_of_tileMomentBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_residualError_sq_le_of_tileMomentBound|[propext,
+ Classical.choice,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_tileResidual_sq_le_moments|∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] {N r : Nat}
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (Z : α → SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr),
+  (∀ (Φ : SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr → Real),
+      @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst (fun a => Φ (Z a)) μ) →
+    ∀ {ν s : Real}
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        ∀ (t : Real) (q : Prod.{0, 0} (Fin N) (Fin N)),
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              inst μ fun a =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 24)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 24) Real.instNatCast ⋯))
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q) ν)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            ν (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+@SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_tileResidual_sq_le_moments.{u_1} : ∀
+  {α : Type u_1} [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] {N r : Nat}
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)
+  (Z : α → SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr),
+  (∀ (Φ : SquareIce.FiniteCell.ShortInterval.ChangedCellTileData N r hN hr → Real),
+      @MeasureTheory.Integrable.{0, u_1} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        α inst (fun a => Φ (Z a)) μ) →
+    ∀ {ν s : Real}
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+        ∀ (t : Real) (q : Prod.{0, 0} (Fin N) (Fin N)),
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              inst μ fun a =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 24)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 24) Real.instNatCast ⋯))
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q) ν)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            ν (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) s
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (SquareIce.ComponentBandBridge.O3ContiguousCellChangedL2Moments.changedCellTileMomentBound ν s
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation N r hN hr (Z a) q)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight N r hN hr (Z a))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16))))
+              (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real.instRCLike
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix N r hN hr (Z a) ν hν t q))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_tileResidual_sq_le_moments' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.integral_changedCell_tileResidual_sq_le_moments|[propext,
+ Classical.choice,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-MODULE-OK|SquareIce.Analysis.O3CelnewResidualScaleAbsorption
+RESIDUAL-SCALE-ABSORPTION-MODULE-COUNTS|SquareIce.Analysis.O3CelnewResidualScaleAbsorption|total=5|publicGenerated=5|private=0|compilerMetadataWithoutConstantInfo=0
+RESIDUAL-SCALE-ABSORPTION-SIGNATURE|SquareIce.Analysis.O3CelnewResidualScaleAbsorptionClient|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.Client.actualNestedAnchored_good_compl_le_const_inv_pow_twelve_of_residual_caps|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset.{0} Nat) (s : Nat → Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (oldCut newCut N M a r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hM : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) M)
+  (ha : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) a)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r) {ν sbar : Real}
+  (hν : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) sbar →
+    ∀ (t d : Real) {Hcap c CH CA K C8 C16 CHt CB : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CA →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C16 →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    CHt →
+                  @LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+                    @LE.le.{0} Real Real.instLE
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N M))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            sbar (@OfNat.ofNat.{0} Nat (nat_lit 46) (instOfNatNat (nat_lit 46))))) →
+                      @LE.le.{0} Real Real.instLE
+                          (@OfNat.ofNat.{0} Real (nat_lit 58)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 58) Real.instNatCast ⋯))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Real.log sbar)) →
+                        @LE.le.{0} Real Real.instLE
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              sbar (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+                          @LE.le.{0} Real Real.instLE
+                              (@MeasureTheory.Measure.real.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                (@Set.ofPred.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω fun aω =>
+                                  @LT.lt.{0} Real Real.instLT Hcap
+                                    (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.anchoredPhaseRegularizedHeight
+                                      D hfinite I s η N M a r hN hM ha hr aω)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                                (Real.exp
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@Neg.neg.{0} Real Real.instNeg c)
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (Real.log sbar)
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))) →
+                            (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                @MeasureTheory.Integrable.{0, 0} Real
+                                  (@UniformSpace.toTopologicalSpace.{0} Real
+                                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                                  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                  (fun aω =>
+                                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                        (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                            Real.instRCLike
+                                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                            (instDecidableEqFin
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                        (@HSub.hSub.{0, 0, 0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          SquareIce.FiniteCell.ShortInterval.Mat SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@instHSub.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@Matrix.sub.{0, 0, 0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real
+                                              Real.instSub))
+                                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldAverage a r ha hr
+                                            (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                              D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                            ν ⋯ t)
+                                          (SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent.celnewMeanMatrix d)))
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)) →
+                              (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                  @LE.le.{0} Real Real.instLE
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                      Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                      (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              Real.instRCLike
+                                              (Fin.fintype
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              (instDecidableEqFin
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                          (@HSub.hSub.{0, 0, 0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            SquareIce.FiniteCell.ShortInterval.Mat
+                                            SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@instHSub.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                              (@Matrix.sub.{0, 0, 0}
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real
+                                                Real.instSub))
+                                            (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldAverage a r ha
+                                              hr
+                                              (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                              ν ⋯ t)
+                                            (SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent.celnewMeanMatrix d)))
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CA
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (@Inv.inv.{0} Real Real.instInv sbar)
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 400) (instOfNatNat (nat_lit 400)))))) →
+                                (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                    (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                    @LE.le.{0} Real Real.instLE
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r
+                                                ha hr
+                                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                q)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))).sqrt.sqrt
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                          (@instHPow.{0, 0} Real Nat
+                                            (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                          (@Inv.inv.{0} Real Real.instInv sbar)
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                                  (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                      (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                      @LE.le.{0} Real Real.instLE
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                              Real.normedAddCommGroup
+                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                  Real.normedAddCommGroup)
+                                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                (@instHPow.{0, 0} Real Nat
+                                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r
+                                                  ha hr
+                                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                  q)
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 16)
+                                                  (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                            (@instHPow.{0, 0} Real Nat
+                                              (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                            (@Inv.inv.{0} Real Real.instInv sbar)
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                                    (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                        @LE.le.{0} Real Real.instLE
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                                Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight
+                                                    a r ha hr
+                                                    (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                      D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω))
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 16)
+                                                    (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CHt
+                                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (Real.log sbar)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))) →
+                                      (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                          (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                          @LE.le.{0} Real Real.instLE
+                                            (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                                Real Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                        Real.instRCLike
+                                                        (Fin.fintype
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                        (instDecidableEqFin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4)
+                                                            (instOfNatNat (nat_lit 4))))))
+                                                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix a
+                                                      r ha hr
+                                                      (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                        D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                      ν ⋯ t q))
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))).sqrt
+                                            CB) →
+                                        @LE.le.{0} Real Real.instLE
+                                          (@MeasureTheory.Measure.real.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@Compl.compl.{0} (Set.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω)
+                                              (@Set.instCompl.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω)
+                                              (@SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredCelnewGoodEvent
+                                                D hfinite I s η oldCut newCut N M a r hN hM ha hr sbar ν ⋯ t d Hcap)))
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) CH
+                                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 256)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 256) Real.instNatCast ⋯))
+                                                    CA)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 16)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                        (@instHMul.{0} Real Real.instMul)
+                                                        (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304)
+                                                              Real.instNatCast ⋯))
+                                                          CB)
+                                                        (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                          (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                        (@instHAdd.{0} Real Real.instAdd)
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                          (@One.toOfNat1.{0} Real Real.instOne))
+                                                        CHt))))))
+                                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (@Inv.inv.{0} Real Real.instInv sbar)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))
+SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.Client.actualNestedAnchored_good_compl_le_const_inv_pow_twelve_of_residual_caps : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (I : Finset.{0} Nat) (s : Nat → Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (η : Nat → SquareIce.InfiniteVolume.Lattice → Real) (oldCut newCut N M a r : Nat)
+  (hN : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+  (hM : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) M)
+  (ha : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) a)
+  (hr : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r) {ν sbar : Real}
+  (hν : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ν),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) sbar →
+    ∀ (t d : Real) {Hcap c CH CA K C8 C16 CHt CB : Real},
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CH →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CA →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) K →
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C8 →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C16 →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    CHt →
+                  @LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) CB →
+                    @LE.le.{0} Real Real.instLE
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) N M))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            sbar (@OfNat.ofNat.{0} Nat (nat_lit 46) (instOfNatNat (nat_lit 46))))) →
+                      @LE.le.{0} Real Real.instLE
+                          (@OfNat.ofNat.{0} Real (nat_lit 58)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 58) Real.instNatCast ⋯))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Real.log sbar)) →
+                        @LE.le.{0} Real Real.instLE
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (Real.log sbar) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              sbar (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+                          @LE.le.{0} Real Real.instLE
+                              (@MeasureTheory.Measure.real.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                (@Set.ofPred.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω fun aω =>
+                                  @LT.lt.{0} Real Real.instLT Hcap
+                                    (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.anchoredPhaseRegularizedHeight
+                                      D hfinite I s η N M a r hN hM ha hr aω)))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CH
+                                (Real.exp
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@Neg.neg.{0} Real Real.instNeg c)
+                                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (Real.log sbar)
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))) →
+                            (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                @MeasureTheory.Integrable.{0, 0} Real
+                                  (@UniformSpace.toTopologicalSpace.{0} Real
+                                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                                  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                                  SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                    SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                  (fun aω =>
+                                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                                      (@instHPow.{0, 0} Real Nat
+                                        (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                      (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                        (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                            Real.instRCLike
+                                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                            (instDecidableEqFin
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                        (@HSub.hSub.{0, 0, 0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          SquareIce.FiniteCell.ShortInterval.Mat SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@instHSub.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@Matrix.sub.{0, 0, 0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real
+                                              Real.instSub))
+                                          (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldAverage a r ha hr
+                                            (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                              D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                            ν ⋯ t)
+                                          (SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent.celnewMeanMatrix d)))
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)) →
+                              (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                  @LE.le.{0} Real Real.instLE
+                                    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                      Real.normedAddCommGroup
+                                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                      (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                          (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              Real.instRCLike
+                                              (Fin.fintype
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                              (instDecidableEqFin
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                          (@HSub.hSub.{0, 0, 0} SquareIce.FiniteCell.ShortInterval.Mat
+                                            SquareIce.FiniteCell.ShortInterval.Mat
+                                            SquareIce.FiniteCell.ShortInterval.Mat
+                                            (@instHSub.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                              (@Matrix.sub.{0, 0, 0}
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) Real
+                                                Real.instSub))
+                                            (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldAverage a r ha
+                                              hr
+                                              (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                              ν ⋯ t)
+                                            (SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent.celnewMeanMatrix d)))
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CA
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (@Inv.inv.{0} Real Real.instInv sbar)
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 400) (instOfNatNat (nat_lit 400)))))) →
+                                (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                    (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                    @LE.le.{0} Real Real.instLE
+                                      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                            Real.normedAddCommGroup
+                                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                Real.normedAddCommGroup)
+                                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                            @HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r
+                                                ha hr
+                                                (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                  D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                q)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))).sqrt.sqrt
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C8
+                                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                          (@instHPow.{0, 0} Real Nat
+                                            (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                          (@Inv.inv.{0} Real Real.instInv sbar)
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                                  (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                      (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                      @LE.le.{0} Real Real.instLE
+                                        (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                              Real.normedAddCommGroup
+                                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                  Real.normedAddCommGroup)
+                                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                              (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                              @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                (@instHPow.{0, 0} Real Nat
+                                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oscillation a r
+                                                  ha hr
+                                                  (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                    D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                  q)
+                                                (@OfNat.ofNat.{0} Nat (nat_lit 16)
+                                                  (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C16
+                                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                            (@instHPow.{0, 0} Real Nat
+                                              (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                            (@Inv.inv.{0} Real Real.instInv sbar)
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200)))))) →
+                                    (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M))),
+                                        @LE.le.{0} Real Real.instLE
+                                          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Real
+                                                Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.cutoffHeight
+                                                    a r ha hr
+                                                    (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                      D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω))
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 16)
+                                                    (instOfNatNat (nat_lit 16)))).sqrt.sqrt
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) CHt
+                                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (Real.log sbar)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))) →
+                                      (∀ (qj : Prod.{0, 0} (Prod.{0, 0} (Fin N) (Fin N)) (Prod.{0, 0} (Fin M) (Fin M)))
+                                          (q : Prod.{0, 0} (Fin a) (Fin a)),
+                                          @LE.le.{0} Real Real.instLE
+                                            (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                                Real Real.normedAddCommGroup
+                                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real
+                                                    Real.normedAddCommGroup)
+                                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                                                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                                (SquareIce.InfiniteVolume.PhaseAugmented.law D) fun aω =>
+                                                @HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@Norm.norm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                                    (@NormedRing.toNorm.{0} SquareIce.FiniteCell.ShortInterval.Mat
+                                                      (@Matrix.instL2OpNormedRing.{0, 0} Real
+                                                        (Fin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                        Real.instRCLike
+                                                        (Fin.fintype
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                                        (instDecidableEqFin
+                                                          (@OfNat.ofNat.{0} Nat (nat_lit 4)
+                                                            (instOfNatNat (nat_lit 4))))))
+                                                    (@SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.oldMatrix a
+                                                      r ha hr
+                                                      (SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredChangedCellFamily
+                                                        D hfinite I s η oldCut newCut N M a r hN hM ha hr qj aω)
+                                                      ν ⋯ t q))
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))).sqrt
+                                            CB) →
+                                        @LE.le.{0} Real Real.instLE
+                                          (@MeasureTheory.Measure.real.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+                                            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                                            (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                                            (@Compl.compl.{0} (Set.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω)
+                                              (@Set.instCompl.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω)
+                                              (@SquareIce.ComponentBandBridge.O3CelnewCentreGoodEventClient.actualNestedAnchoredCelnewGoodEvent
+                                                D hfinite I s η oldCut newCut N M a r hN hM ha hr sbar ν ⋯ t d Hcap)))
+                                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) CH
+                                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) K
+                                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 256)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 256) Real.instNatCast ⋯))
+                                                    CA)
+                                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                    (@OfNat.ofNat.{0} Real (nat_lit 16)
+                                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯))
+                                                    (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                      (@instHMul.{0} Real Real.instMul)
+                                                      (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                        (@instHMul.{0} Real Real.instMul)
+                                                        (@HMul.hMul.{0, 0, 0} Real Real Real
+                                                          (@instHMul.{0} Real Real.instMul)
+                                                          (@OfNat.ofNat.{0} Real (nat_lit 2304)
+                                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2304)
+                                                              Real.instNatCast ⋯))
+                                                          CB)
+                                                        (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                          (@instHAdd.{0} Real Real.instAdd) C8 C16))
+                                                      (@HAdd.hAdd.{0, 0, 0} Real Real Real
+                                                        (@instHAdd.{0} Real Real.instAdd)
+                                                        (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                          (@One.toOfNat1.{0} Real Real.instOne))
+                                                        CHt))))))
+                                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                              (@instHPow.{0, 0} Real Nat
+                                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                              (@Inv.inv.{0} Real Real.instInv sbar)
+                                              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))
+'SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.Client.actualNestedAnchored_good_compl_le_const_inv_pow_twelve_of_residual_caps' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RESIDUAL-SCALE-ABSORPTION-COLLECT-AXIOMS|SquareIce.Analysis.O3CelnewResidualScaleAbsorptionClient|PUBLIC_OR_GENERATED|SquareIce.ComponentBandBridge.O3CelnewResidualScaleAbsorption.Client.actualNestedAnchored_good_compl_le_const_inv_pow_twelve_of_residual_caps|[propext,
+ Classical.choice,
+ Quot.sound]
+RESIDUAL-SCALE-ABSORPTION-MODULE-OK|SquareIce.Analysis.O3CelnewResidualScaleAbsorptionClient
+RESIDUAL-SCALE-ABSORPTION-MODULE-COUNTS|SquareIce.Analysis.O3CelnewResidualScaleAbsorptionClient|total=1|publicGenerated=1|private=0|compilerMetadataWithoutConstantInfo=0
+RESIDUAL-SCALE-ABSORPTION-AUDIT-OK|two modules
+RESIDUAL-SCALE-ABSORPTION-AUDIT-COUNTS|total=6|publicGenerated=6|private=0|compilerMetadataWithoutConstantInfo=0

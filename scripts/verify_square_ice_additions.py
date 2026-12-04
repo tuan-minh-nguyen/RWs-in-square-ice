@@ -1477,7 +1477,14 @@ AUDITS = [
     "RaySpinkaProtectedNativeReturnAudit.lean",
     "O3CelnewNestedNativeMomentsAudit.lean",
     "O3CelwideEnergyReplacementAudit.lean",
-    "O3WideCorrectorNativeCellPairingAudit.lean",
+    "O3WideCorrectorNativeCellPairingAudit.lean",    "CommonLawCanonicalE135Audit.lean",
+    "RaySpinkaProposition41NativeAnnulusAudit.lean",
+    "O3CelnewNestedNativeHeightTailAudit.lean",
+    "O3CelnewResidualScaleAbsorptionAudit.lean",
+    "O3WideCorrectorCelisoCellPairingAudit.lean",
+    "O3CelwideEnergyReplacementMomentsAudit.lean",
+    "O3FiniteSetRealMomentsAudit.lean",
+    "O2AbelSingularSheetAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

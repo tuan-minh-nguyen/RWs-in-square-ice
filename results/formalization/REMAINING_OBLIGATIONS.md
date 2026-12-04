@@ -33,17 +33,22 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, for the SMX8IU94K integration on base
-`b5f5230e506a617cf957d51be85ea87cee6cd50e`, covers **2,322 modules and
-1,414 unique registered audits**. All 2,322 local sources were scanned, and
+The latest completed full gate, for the SMX8MCK5S integration on base
+`b2e12429353902792772cf7e92e9ff6f77793c05`, covers **2,338 modules and
+1,422 unique registered audits**. All 2,338 local sources were scanned, and
 only `propext`, `Classical.choice` and `Quot.sound` occur in audited
-declarations. All 1,406 reference-covered logs are byte-identical; the eight
+declarations. All 1,414 reference-covered logs are byte-identical; the eight
 new audits were freshly elaborated, and five reference mismatches were repaired
-by independent replay. All 1,414 registered audit hashes verify. The scope,
-protected-namespace correction and verified archive are in
-[SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and
+by independent replay. All 1,422 registered audit hashes verify. The scope,
+bounded Abel-transference result and verified archive are in
+[SMX8MCK5S_INTEGRATION.md](SMX8MCK5S_INTEGRATION.md) and
+`verification/run-SMX8MCK5S-full-summary.log`.
+The immediately preceding full gate is SMX8IU94K, on base
+`b5f5230e506a617cf957d51be85ea87cee6cd50e`, covering **2,322 modules and
+1,414 unique registered audits**. Its scope, protected-namespace correction
+and archive are in [SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and
 `verification/run-SMX8IU94K-full-summary.log`.
-The immediately preceding full gate is SMX8DNPET, on base
+The preceding full gate is SMX8DNPET, on base
 `f6711346a601c16f025a342c5e0341edf6bba53d`, covering **2,306 modules and
 1,406 unique registered audits**. Its scope and evidence are in
 [SMX8DNPET_INTEGRATION.md](SMX8DNPET_INTEGRATION.md) and
@@ -344,7 +349,73 @@ See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
 integration reaches 2,269 modules and 1,390 registered audits after the full
 2,246/1,380 checkpoint.
 
-### SMX8IU94K: checked bounded advances and negated assumptions
+### SMX8MCK5S: eight checked bounded advances
+
+All eight directions were independently reproduced before integration. The
+complete gate has **2,338 modules** and **1,422 unique registered audits**, with
+all sources scanned and all audit hashes checked. The 34:02.54 final registry compared
+1,414 reference-covered logs and ran eight new audits, with five repairs by
+independent replay. [SMX8MCK5S_INTEGRATION.md](SMX8MCK5S_INTEGRATION.md)
+contains the exact scope and evidence. A solved bounded board is not completion
+of the geometric/statistical inputs required by the full paper.
+
+`CommonLawCanonicalE135` joins the corrected coherent-sign source-energy
+identity, canonical exterior realization, uniform source moments and cumulative
+logarithmic bound on one limit and one finiteness field. Its rectangular-limit,
+maximal-entropy, canonical DKKLM, crossing and positive-circuit premises remain
+explicit. This does not produce a global parent/measurable-cycle construction
+or an unconditional common model.
+
+`RaySpinkaProposition41NativeAnnulus` proves the complete diamond-boundary
+vertex set by Jordan separation, the exact diagonal no-jump buffer, and the
+valid ratio-three comparison on the actual selected trace with both counts one.
+It does not revive the refuted all-scale predicate: its accepted ratio-one
+counterexample remains a genuine obstruction. Arbitrary crossing geometry,
+box routing, longer stopped traces and source statistical laws remain open.
+
+`O2AbelSingularSheet` is a genuine nonperiodic Abel-regularized singular-sheet
+transfer in physical strong complex $L^2$. Its logarithmic symbol is purely
+imaginary and bounded by $2\pi$; the completed operator is independent of the
+admissible Abel sequence, has that same norm cap and commutes with augmented
+translation. The native phase-series/lattice convolution dictionary is proved,
+and the balanced-plane client's original observable remains explicit. This is
+not raw operator-norm convergence, untruncated summability or general finite-$p$
+transfer, and it does not complete the other multiplier channels or O2.
+
+`O3CelnewNestedNativeHeightTail` supplies the optimized logarithmic-exponential
+height bound on each actual nested cutoff height and removes only the height
+tail/integrability premises from the simultaneous good-event client.
+`O3CelnewResidualScaleAbsorption` proves a finite-range joint-Hölder residual
+bound and its exact $CE*sbar^{-198}$ absorption from actual fourth-root
+oscillation, H16 logarithmic and old-matrix caps. The old-average
+`CA*sbar^{-400}` input, the actual oscillation/decay statistics and a fully
+simultaneous good event are still not supplied. Moment caps and these two
+conditional clients must not be presented as an unconditional `celnewgd` or
+`celnewl2` proof.
+
+`O3WideCorrectorCelisoCellPairing` computes the exact adjacent matrix
+$L^2$-norm error and its expectation bound for actual horizontal tiles, with
+odd-cell phase increments and tile mass preserved. It leaves arbitrary datum
+functions rather than identifying the full $Z_Q$, and proves neither adjacent
+smallness nor global old/corrector energy comparison. Its genuine finite
+symmetric law is not the intended infinite-volume statistical law.
+`O3CelwideEnergyReplacementMoments` discharges integrability on the common
+phase-augmented law for all energy/defect/cross-term terms and their expected
+cosine/sqrt bounds, but proves no orthogonality, stationarity identification,
+defect smallness or `celref` scale comparison.
+
+`O3FiniteSetRealMoments` gives arbitrary real $p\ge2$ finite-set-maximum
+interpolation on the actual interval band, using the next even exponent and
+its original `bandJ`/finite-cardinality factors. The original legacy
+`E3PhysicalComponentSignInput`, hradius and hcross premises are retained; it is
+not a common coherent-model, changing-cutoff, tail or good-event result.
+
+The next work must construct the actual global parents and measurability,
+protected-loop/coupling statistics, old-average and oscillation rates, and
+stationary/conditional-orthogonality inputs, then complete the changing-scale
+assembly. The bounded sheet transfer does not replace them.
+
+### SMX8IU94K: checked native-input advances and negated assumptions
 
 All eight SMX8IU94K packages were independently reproduced before integration.
 The complete build has **2,322 modules**, and the complete registry has

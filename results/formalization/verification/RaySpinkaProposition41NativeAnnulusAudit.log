@@ -1,0 +1,2265 @@
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le|∀
+  {a b : Prod.{0, 0} Int Int},
+  SquareIce.DiagonalAdjacent a b →
+    And
+      (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le : ∀ {a b : Prod.{0, 0} Int Int},
+  SquareIce.DiagonalAdjacent a b →
+    And
+      (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_1|∀
+  {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int b)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int a)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_1 : ∀ {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int b)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int a)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_2|∀
+  {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.snd.{0, 0} Int Int b)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int a)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_2 : ∀ {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.snd.{0, 0} Int Int b)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int a)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_2|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_3|∀
+  {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int b)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int a)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_3 : ∀ {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.fst.{0, 0} Int Int b)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.fst.{0, 0} Int Int a)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.fst.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_3|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_4|∀
+  {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.snd.{0, 0} Int Int b)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int a)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_4 : ∀ {a b : Prod.{0, 0} Int Int},
+  @Eq.{1} Int (@Prod.snd.{0, 0} Int Int b)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int a)
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int (@Prod.snd.{0, 0} Int Int a)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Prod.snd.{0, 0} Int Int b)
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_4' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.diagonalAdjacent_natAbs_le._proof_1_4|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_repeatedCircuit|∀
+  (n : Nat),
+  @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+    (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n)
+    (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_repeatedCircuit : ∀ (n : Nat),
+  @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+    (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n)
+    (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_repeatedCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_repeatedCircuit|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero|∀
+  {n r : Nat},
+  @LE.le.{0} Nat instLENat n r →
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r)
+      (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero : ∀ {n r : Nat},
+  @LE.le.{0} Nat instLENat n r →
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r)
+      (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero._proof_1_1|∀
+  {n r : Nat},
+  @LE.le.{0} Nat instLENat n r →
+    Not
+        (And (@LE.le.{0} Nat instLENat n r)
+          (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero._proof_1_1 : ∀ {n r : Nat},
+  @LE.le.{0} Nat instLENat n r →
+    Not
+        (And (@LE.le.{0} Nat instLENat n r)
+          (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r)) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_mem_vertexBox_zero._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero|∀
+  {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    @Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) ∉
+      SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        k
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero : ∀ {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    @Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt n)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) ∉
+      SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        k
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero._proof_1_1|∀
+  {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    And (@LE.le.{0} Nat instLENat n k)
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero._proof_1_1 : ∀ {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    And (@LE.le.{0} Nat instLENat n k)
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.east_not_mem_vertexBox_zero._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_iff_mem_repeatedCircuit_of_enclosed_eq_diamond|∀
+  {n : Nat}
+  {γ :
+    SquareIce.RaySpinka.LoopGeometry
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))},
+  @Eq.{1} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (SquareIce.RaySpinka.diamond n) →
+    (∀ (z : Prod.{0, 0} Int Int),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z) →
+      ∀ {z : Prod.{0, 0} Int Int},
+        Iff
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z)
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z)
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_iff_mem_repeatedCircuit_of_enclosed_eq_diamond : ∀ {n : Nat}
+  {γ :
+    SquareIce.RaySpinka.LoopGeometry
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))},
+  @Eq.{1} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (SquareIce.RaySpinka.diamond n) →
+    (∀ (z : Prod.{0, 0} Int Int),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z) →
+      ∀ {z : Prod.{0, 0} Int Int},
+        Iff
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z)
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z)
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_iff_mem_repeatedCircuit_of_enclosed_eq_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_iff_mem_repeatedCircuit_of_enclosed_eq_diamond|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond|∀
+  {n : Nat}
+  {γ :
+    SquareIce.RaySpinka.LoopGeometry
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))},
+  @Eq.{1} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (SquareIce.RaySpinka.diamond n) →
+    (∀ (z : Prod.{0, 0} Int Int),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z) →
+      ∀ {z : Prod.{0, 0} Int Int},
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond : ∀ {n : Nat}
+  {γ :
+    SquareIce.RaySpinka.LoopGeometry
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))},
+  @Eq.{1} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+        (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+      (SquareIce.RaySpinka.diamond n) →
+    (∀ (z : Prod.{0, 0} Int Int),
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z) →
+      ∀ {z : Prod.{0, 0} Int Int},
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) (SquareIce.RaySpinka.repeatedCircuit n) z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.circuit
+              (fun x => @OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) γ)
+            z
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs|∀
+  {z : Prod.{0, 0} Int Int} {r : Nat},
+  Iff
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r)
+      z)
+    (And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs : ∀ {z : Prod.{0, 0} Int Int} {r : Nat},
+  Iff
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.RaySpinka.vertexBox
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        r)
+      z)
+    (And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_3|∀
+  {z : Prod.{0, 0} Int Int} {r : Nat},
+  And
+      (And
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+            (@Nat.cast.{0} Int instNatCastInt r))
+          (@Prod.fst.{0, 0} Int Int z))
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Prod.fst.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))
+      (And
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+            (@Nat.cast.{0} Int instNatCastInt r))
+          (@Prod.snd.{0, 0} Int Int z))
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Prod.snd.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r))) →
+    Not
+        (And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+          (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r)) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_3 : ∀ {z : Prod.{0, 0} Int Int}
+  {r : Nat},
+  And
+      (And
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+            (@Nat.cast.{0} Int instNatCastInt r))
+          (@Prod.fst.{0, 0} Int Int z))
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Prod.fst.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))
+      (And
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+            (@Nat.cast.{0} Int instNatCastInt r))
+          (@Prod.snd.{0, 0} Int Int z))
+        (@LE.le.{0} Int
+          (@Preorder.toLE.{0} Int
+            (@PartialOrder.toPreorder.{0} Int
+              (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))))
+          (@Prod.snd.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r))) →
+    Not
+        (And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+          (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r)) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_3|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_4|∀
+  {z : Prod.{0, 0} Int Int} {r : Nat},
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r) →
+    Not
+        (And
+          (And
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+                (@Nat.cast.{0} Int instNatCastInt r))
+              (@Prod.fst.{0, 0} Int Int z))
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Prod.fst.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))
+          (And
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+                (@Nat.cast.{0} Int instNatCastInt r))
+              (@Prod.snd.{0, 0} Int Int z))
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Prod.snd.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))) →
+      False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_4 : ∀ {z : Prod.{0, 0} Int Int}
+  {r : Nat},
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int z).natAbs r)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int z).natAbs r) →
+    Not
+        (And
+          (And
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+                (@Nat.cast.{0} Int instNatCastInt r))
+              (@Prod.fst.{0, 0} Int Int z))
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Prod.fst.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))
+          (And
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Neg.neg.{0} Int (@SubNegMonoid.toNeg.{0} Int (@AddGroup.toSubNegMonoid.{0} Int Int.instAddGroup))
+                (@Nat.cast.{0} Int instNatCastInt r))
+              (@Prod.snd.{0, 0} Int Int z))
+            (@LE.le.{0} Int
+              (@Preorder.toLE.{0} Int
+                (@PartialOrder.toPreorder.{0} Int
+                  (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))))
+              (@Prod.snd.{0, 0} Int Int z) (@Nat.cast.{0} Int instNatCastInt r)))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._proof_1_4|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_1|∀
+  {α : Type u_1} {β : Type u_2} {s : Finset.{u_1} α} {t : Finset.{u_2} β} {p : Prod.{u_1, u_2} α β},
+  @Eq.{1} Prop
+    (@Membership.mem.{max u_1 u_2, max u_1 u_2} (Prod.{u_1, u_2} α β) (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β))
+      (@SetLike.instMembership.{max u_1 u_2, max u_1 u_2} (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β))
+        (Prod.{u_1, u_2} α β) (@Finset.instSetLike.{max u_1 u_2} (Prod.{u_1, u_2} α β)))
+      (@SProd.sprod.{u_1, u_2, max u_1 u_2} (Finset.{u_1} α) (Finset.{u_2} β)
+        (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β)) (@Finset.instSProd.{u_1, u_2} α β) s t)
+      p)
+    (And
+      (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) s
+        (@Prod.fst.{u_1, u_2} α β p))
+      (@Membership.mem.{u_2, u_2} β (Finset.{u_2} β)
+        (@SetLike.instMembership.{u_2, u_2} (Finset.{u_2} β) β (@Finset.instSetLike.{u_2} β)) t
+        (@Prod.snd.{u_1, u_2} α β p)))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_1.{u_1,
+    u_2} : ∀ {α : Type u_1} {β : Type u_2} {s : Finset.{u_1} α} {t : Finset.{u_2} β} {p : Prod.{u_1, u_2} α β},
+  @Eq.{1} Prop
+    (@Membership.mem.{max u_1 u_2, max u_1 u_2} (Prod.{u_1, u_2} α β) (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β))
+      (@SetLike.instMembership.{max u_1 u_2, max u_1 u_2} (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β))
+        (Prod.{u_1, u_2} α β) (@Finset.instSetLike.{max u_1 u_2} (Prod.{u_1, u_2} α β)))
+      (@SProd.sprod.{u_1, u_2, max u_1 u_2} (Finset.{u_1} α) (Finset.{u_2} β)
+        (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β)) (@Finset.instSProd.{u_1, u_2} α β) s t)
+      p)
+    (And
+      (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) s
+        (@Prod.fst.{u_1, u_2} α β p))
+      (@Membership.mem.{u_2, u_2} β (Finset.{u_2} β)
+        (@SetLike.instMembership.{u_2, u_2} (Finset.{u_2} β) β (@Finset.instSetLike.{u_2} β)) t
+        (@Prod.snd.{u_1, u_2} α β p)))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_2|∀
+  {α : Type u_1} [inst : Preorder.{u_1} α] [inst_1 : @LocallyFiniteOrder.{u_1} α inst] {a b x : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α))
+      (@Finset.Icc.{u_1} α inst inst_1 a b) x)
+    (And (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) a x) (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) x b))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_2.{u_1} : ∀ {α : Type u_1}
+  [inst : Preorder.{u_1} α] [inst_1 : @LocallyFiniteOrder.{u_1} α inst] {a b x : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α))
+      (@Finset.Icc.{u_1} α inst inst_1 a b) x)
+    (And (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) a x) (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) x b))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.mem_vertexBox_zero_iff_natAbs._simp_1_2|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_add_one_le_succ|∀
+  (x : Int),
+  @LE.le.{0} Nat instLENat
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) x
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))).natAbs
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) x.natAbs
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_add_one_le_succ : ∀ (x : Int),
+  @LE.le.{0} Nat instLENat
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) x
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))).natAbs
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) x.natAbs
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_add_one_le_succ' depends on axioms: [propext,
+ Classical.choice.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_add_one_le_succ|[propext,
+ Classical.choice]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_sub_one_le_succ|∀
+  (x : Int),
+  @LE.le.{0} Nat instLENat
+    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) x
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))).natAbs
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) x.natAbs
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_sub_one_le_succ : ∀ (x : Int),
+  @LE.le.{0} Nat instLENat
+    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) x
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))).natAbs
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) x.natAbs
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_sub_one_le_succ' depends on axioms: [propext,
+ Classical.choice.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.natAbs_sub_one_le_succ|[propext,
+ Classical.choice]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.nativeAnnulusPropDecidable|(p :
+    Prop) →
+  Decidable p
+SquareIce.RaySpinka.Proposition41NativeAnnulus.nativeAnnulusPropDecidable : (p : Prop) → Decidable p
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.nativeAnnulusPropDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.nativeAnnulusPropDecidable|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero|∀
+  {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      SquareIce.DiagonalAdjacent a b →
+        a ∉
+            SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              outer →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                inner)
+              b →
+            False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero : ∀ {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      SquareIce.DiagonalAdjacent a b →
+        a ∉
+            SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              outer →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                inner)
+              b →
+            False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_1|∀
+  {inner : Nat} {outer : Nat} (a b : Prod.{0, 0} Int Int),
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int b).natAbs inner)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int b).natAbs inner) →
+    And
+        (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Not
+          (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_1 : ∀
+  {inner : Nat} {outer : Nat} (a b : Prod.{0, 0} Int Int),
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int b).natAbs inner)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int b).natAbs inner) →
+    And
+        (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Not
+          (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_2|∀
+  {inner : Nat} {outer : Nat} (a b : Prod.{0, 0} Int Int),
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int b).natAbs inner)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int b).natAbs inner) →
+    And
+        (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Not
+          (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_2 : ∀
+  {inner : Nat} {outer : Nat} (a b : Prod.{0, 0} Int Int),
+  And (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int b).natAbs inner)
+      (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int b).natAbs inner) →
+    And
+        (@LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.fst.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Prod.snd.{0, 0} Int Int b).natAbs
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      Not
+          (@LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_2|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_3|∀
+  {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      @LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LT.lt.{0} Nat instLTNat outer (@Prod.fst.{0, 0} Int Int a).natAbs → False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_3 : ∀
+  {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      @LE.le.{0} Nat instLENat (@Prod.fst.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LT.lt.{0} Nat instLTNat outer (@Prod.fst.{0, 0} Int Int a).natAbs → False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_3|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_4|∀
+  {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      @LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LT.lt.{0} Nat instLTNat outer (@Prod.snd.{0, 0} Int Int a).natAbs → False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_4 : ∀
+  {inner outer : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      outer →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      @LE.le.{0} Nat instLENat (@Prod.snd.{0, 0} Int Int a).natAbs
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) inner
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @LT.lt.{0} Nat instLTNat outer (@Prod.snd.{0, 0} Int Int a).natAbs → False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_4' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.no_outer_to_inner_jump_diagonal_vertexBox_zero._proof_1_4|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_diamond_subset_vertexBox_zero|∀
+  {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.diamond n)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.not_diamond_subset_vertexBox_zero : ∀ {n k : Nat},
+  @LT.lt.{0} Nat instLTNat k n →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.diamond n)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.not_diamond_subset_vertexBox_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_diamond_subset_vertexBox_zero|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond|∀
+  {n r : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r) →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          r)
+        (SquareIce.RaySpinka.diamond n))
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond : ∀ {n r : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r) →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          r)
+        (SquareIce.RaySpinka.diamond n))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond._proof_1_1|∀
+  {n r : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r) →
+    @LE.le.{0} Nat instLENat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) r r) n → False
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond._proof_1_1 : ∀ {n r : Nat},
+  @LT.lt.{0} Nat instLTNat n
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r) →
+    @LE.le.{0} Nat instLENat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) r r) n → False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.not_vertexBox_zero_subset_diamond._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∃ γ,
+      ∃ (hElig :
+        @SquareIce.RaySpinka.EssentialChildGeometry
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)),
+        And
+          (@Eq.{1}
+            (List.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+            (@SquareIce.RaySpinka.genuineEssentialTrace
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))
+            (@List.cons.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+              (@List.nil.{0}
+                (SquareIce.RaySpinka.EssentialLoopDatum
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+          (@SquareIce.RaySpinka.Proposition41StoppedApplicability.LoopIntersectsAnnulus
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              k)
+            (SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                k))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∃ γ,
+      ∃ (hElig :
+        @SquareIce.RaySpinka.EssentialChildGeometry
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)),
+        And
+          (@Eq.{1}
+            (List.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+            (@SquareIce.RaySpinka.genuineEssentialTrace
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))
+            (@List.cons.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+              (@List.nil.{0}
+                (SquareIce.RaySpinka.EssentialLoopDatum
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+          (@SquareIce.RaySpinka.Proposition41StoppedApplicability.LoopIntersectsAnnulus
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              k)
+            (SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                k))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_1|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_1 : ∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_2|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat k
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_2 : ∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat k
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_annulusIntersection_a_three._proof_1_2|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∃ γ,
+      ∃ (hElig :
+        @SquareIce.RaySpinka.EssentialChildGeometry
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)),
+        And
+          (@Eq.{1}
+            (List.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+            (@SquareIce.RaySpinka.genuineEssentialTrace
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))
+            (@List.cons.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+              (@List.nil.{0}
+                (SquareIce.RaySpinka.EssentialLoopDatum
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+          (And
+            (@Eq.{1} Nat
+              (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (@SquareIce.RaySpinka.essentialDomains
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@List.cons.{0}
+                    (SquareIce.RaySpinka.EssentialLoopDatum
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+                    (@List.nil.{0}
+                      (SquareIce.RaySpinka.EssentialLoopDatum
+                        (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int
+                                (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Eq.{1} Nat
+              (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    k))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@List.cons.{0}
+                  (SquareIce.RaySpinka.EssentialLoopDatum
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+                  (@List.nil.{0}
+                    (SquareIce.RaySpinka.EssentialLoopDatum
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∃ γ,
+      ∃ (hElig :
+        @SquareIce.RaySpinka.EssentialChildGeometry
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)),
+        And
+          (@Eq.{1}
+            (List.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+            (@SquareIce.RaySpinka.genuineEssentialTrace
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))
+            (@List.cons.{0}
+              (SquareIce.RaySpinka.EssentialLoopDatum
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+              (@List.nil.{0}
+                (SquareIce.RaySpinka.EssentialLoopDatum
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+          (And
+            (@Eq.{1} Nat
+              (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (@SquareIce.RaySpinka.essentialDomains
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@List.cons.{0}
+                    (SquareIce.RaySpinka.EssentialLoopDatum
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                    (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+                    (@List.nil.{0}
+                      (SquareIce.RaySpinka.EssentialLoopDatum
+                        (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int
+                                (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Eq.{1} Nat
+              (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    k))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@List.cons.{0}
+                  (SquareIce.RaySpinka.EssentialLoopDatum
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+                  (@SquareIce.RaySpinka.EssentialLoopDatum.ofGeometry
+                    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k) γ
+                    (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k) hElig)
+                  (@List.nil.{0}
+                    (SquareIce.RaySpinka.EssentialLoopDatum
+                      (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_1|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat k
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_1 : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat k
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_2|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_2 : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_counts_eq_one_a_three._proof_1_2|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three|∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    @LE.le.{0} Nat instLENat
+      (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k)
+        (@SquareIce.RaySpinka.genuineDomainTrace
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+      (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            k))
+        (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+        (@SquareIce.RaySpinka.genuineEssentialTrace
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three : ∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    @LE.le.{0} Nat instLENat
+      (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k)
+        (@SquareIce.RaySpinka.genuineDomainTrace
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+      (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          k)
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            k))
+        (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+        (@SquareIce.RaySpinka.genuineEssentialTrace
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._proof_1_1|∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    Not (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k) → False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._proof_1_1 : ∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    Not (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k) → False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._simp_1_2|∀
+  {α : Type u_1} {a b : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@List.cons.{u_1} α b (@List.nil.{u_1} α)) a)
+    (@Eq.{u_1 + 1} α a b)
+@SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._simp_1_2.{u_1} : ∀
+  {α : Type u_1} {a b : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (List.{u_1} α) (@List.instMembership.{u_1} α)
+      (@List.cons.{u_1} α b (@List.nil.{u_1} α)) a)
+    (@Eq.{u_1 + 1} α a b)
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._simp_1_2' depends on axioms: [propext]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three._simp_1_2|[propext]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            k))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+      (@LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            k))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three._proof_1_1|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k))) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three._proof_1_1 : ∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k))) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.sourceScaleObstruction_root_not_contains_a_three._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-MODULE-OK|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus
+NATIVE-ANNULUS-MODULE-COUNTS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulus|total=39|publicGenerated=39|private=0|compilerMetadataWithoutConstantInfo=0
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.nativeAnnulusClientPropDecidable|(p :
+    Prop) →
+  Decidable p
+SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.nativeAnnulusClientPropDecidable : (p : Prop) → Decidable p
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.nativeAnnulusClientPropDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.nativeAnnulusClientPropDecidable|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.probability_unit_sourceScaleObstruction_tail_le_a_three|∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    ∀ (n : Nat),
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.Coupling.probability.{0} Unit PUnit.fintype.{0} (@PMF.pure.{0} Unit Unit.unit)
+          (@Set.ofPred.{0} Unit fun _x =>
+            @LE.le.{0} Nat instLENat n
+              (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (@SquareIce.RaySpinka.genuineDomainTrace
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))))
+        (@SquareIce.RaySpinka.Coupling.probability.{0} Unit PUnit.fintype.{0} (@PMF.pure.{0} Unit Unit.unit)
+          (@Set.ofPred.{0} Unit fun _x =>
+            @LE.le.{0} Nat instLENat n
+              (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    k))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@SquareIce.RaySpinka.genuineEssentialTrace
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.probability_unit_sourceScaleObstruction_tail_le_a_three : ∀
+  (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 200) (instOfNatNat (nat_lit 200))) k →
+    ∀ (n : Nat),
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.Coupling.probability.{0} Unit PUnit.fintype.{0} (@PMF.pure.{0} Unit Unit.unit)
+          (@Set.ofPred.{0} Unit fun _x =>
+            @LE.le.{0} Nat instLENat n
+              (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (@SquareIce.RaySpinka.genuineDomainTrace
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))))
+        (@SquareIce.RaySpinka.Coupling.probability.{0} Unit PUnit.fintype.{0} (@PMF.pure.{0} Unit Unit.unit)
+          (@Set.ofPred.{0} Unit fun _x =>
+            @LE.le.{0} Nat instLENat n
+              (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  k)
+                (SquareIce.RaySpinka.vertexBox
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    k))
+                (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                (@SquareIce.RaySpinka.genuineEssentialTrace
+                  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.probability_unit_sourceScaleObstruction_tail_le_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.probability_unit_sourceScaleObstruction_tail_le_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_native_counts_eq_one|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    And
+      (@Eq.{1} Nat
+        (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            k)
+          (@SquareIce.RaySpinka.genuineDomainTrace
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@Eq.{1} Nat
+        (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            k)
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              k))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@SquareIce.RaySpinka.genuineEssentialTrace
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_native_counts_eq_one : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    And
+      (@Eq.{1} Nat
+        (@SquareIce.RaySpinka.outsideCount.{0} (Prod.{0, 0} Int Int)
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            k)
+          (@SquareIce.RaySpinka.genuineDomainTrace
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@Eq.{1} Nat
+        (@SquareIce.RaySpinka.Proposition41StoppedApplicability.annulusIntersectionCount
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            k)
+          (SquareIce.RaySpinka.vertexBox
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              k))
+          (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+          (@SquareIce.RaySpinka.genuineEssentialTrace
+            (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+              (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionHeight k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client.sourceScaleObstructionRoot k)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_native_counts_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_native_counts_eq_one|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      SquareIce.DiagonalAdjacent a b →
+        a ∉
+            SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                k) →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                k)
+              b →
+            False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    ∀ (a b : Prod.{0, 0} Int Int),
+      SquareIce.DiagonalAdjacent a b →
+        a ∉
+            SquareIce.RaySpinka.vertexBox
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                k) →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                k)
+              b →
+            False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three|[propext,
+ Classical.choice,
+ Quot.sound]
+NATIVE-ANNULUS-SIGNATURE|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three._proof_1_1|∀
+  (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three._proof_1_1 : ∀ (k : Nat),
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) k)) →
+      False
+'SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+NATIVE-ANNULUS-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.Proposition41NativeAnnulus.Client.sourceScaleObstruction_noJump_a_three._proof_1_1|[propext,
+ Quot.sound]
+NATIVE-ANNULUS-MODULE-OK|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient
+NATIVE-ANNULUS-MODULE-COUNTS|SquareIce.Probability.RaySpinkaProposition41NativeAnnulusClient|total=5|publicGenerated=5|private=0|compilerMetadataWithoutConstantInfo=0
+NATIVE-ANNULUS-AUDIT-OK|two native annulus modules
+NATIVE-ANNULUS-AUDIT-COUNTS|total=44|publicGenerated=44|private=0|compilerMetadataWithoutConstantInfo=0
