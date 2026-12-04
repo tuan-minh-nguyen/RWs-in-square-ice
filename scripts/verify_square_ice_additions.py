@@ -1493,6 +1493,7 @@ AUDITS = [
     "O3CelnewNestedNativeResidualAudit.lean",
     "RaySpinkaMultiscaleTerminatedTraceAudit.lean",
     "O2CurlProjectionLpAudit.lean",
+    "ContinuousSquareAnnulusAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
