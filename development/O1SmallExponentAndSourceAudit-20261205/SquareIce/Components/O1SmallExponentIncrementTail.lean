@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2CoherentBandMoments
+import SquareIce.Components.O1AEPhysicalCountMoments
 import SquareIce.Components.NativeNormalizedOmittedL4Tail
 import SquareIce.Components.EnclosingCircuitProbability
 import SquareIce.TorusLimit.ActualComponentPotentialValues
@@ -31,12 +31,12 @@ theorem exists_uniform_dyadicIncrement_evenMoment_of_physical_count
     (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hradius : ActualRadiusCircuitInterface D E)
-    (hcross : ActualSameScaleCrossingInterface D E)
+    (hcross : SquareIce.TorusLimit.O1AECount.AEInterface D E)
     (S : CoherentE3Input D) (p : ℕ) :
     ∃ M : ℝ, 0 < M ∧ ∀ j x,
       (∫ ω, dyadicIncrement D (actualOddFiniteField D E hradius) j x ω ^
         (2*(p+1)) ∂D.π) ≤ M := by
-  obtain ⟨C, hC, hc⟩ := coherent_exists_uniform_originalEvenMoment_allLevels_bound
+  obtain ⟨C, hC, hc⟩ := coherent_exists_uniform_originalEvenMoment_allLevels_bound_ae
     D E hradius hcross S (p+1)
   let k : ℕ := 2*(p+1)
   have hk : 0 < k := by dsimp [k]; omega
@@ -226,7 +226,7 @@ theorem summable_integral_dyadicIncrement_sq_of_small_arm_exponent
     (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hradius : ActualRadiusCircuitInterface D E)
-    (hcross : ActualSameScaleCrossingInterface D E)
+    (hcross : SquareIce.TorusLimit.O1AECount.AEInterface D E)
     (S : CoherentE3Input D) (x : Lattice) {β : ℝ} (hβ : 0 < β)
     (hfirst : ∀ (a : Lattice) (r R : ℝ), 4 ≤ r → r ≤ R/2 →
       D.π (actualTwoOrientationNestedCircuitEvent a (⌊r⌋₊+1) ⌊R⌋₊)ᶜ ≤
@@ -261,7 +261,7 @@ theorem summable_norm_dyadicIncrementLp4_of_small_arm_exponent
     (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hradius : ActualRadiusCircuitInterface D E)
-    (hcross : ActualSameScaleCrossingInterface D E)
+    (hcross : SquareIce.TorusLimit.O1AECount.AEInterface D E)
     (S : CoherentE3Input D) (x : Lattice) {β : ℝ} (hβ : 0 < β)
     (hfirst : ∀ (a : Lattice) (r R : ℝ), 4 ≤ r → r ≤ R/2 →
       D.π (actualTwoOrientationNestedCircuitEvent a (⌊r⌋₊+1) ⌊R⌋₊)ᶜ ≤

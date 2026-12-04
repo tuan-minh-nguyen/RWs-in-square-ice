@@ -136,6 +136,25 @@ jobs:
             --logs "$RUNNER_TEMP/square-ice-audits" \
             --work-dir "$RUNNER_TEMP/square-ice-audit-bundles" 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/audits.log"
 
+      # This is a separate diagnostic, not a production verification gate.
+      # Keep failed drafts outside the canonical source and audit registry.
+      - name: Diagnose O1 development batch
+        id: o1-development
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          lake env python3 scripts/check_o1_development_batch.py \
+            --logs "$RUNNER_TEMP/square-ice-ci/o1-development" 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/o1-development.log"
+
+      - name: Report separate O1 development status
+        if: always()
+        run: |
+          echo "### O1 development diagnostic (not production verification)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Outcome: ${{ steps.o1-development.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/square-ice-ci/o1-development/summary.json" ]; then
+            python3 -c 'import json,sys,collections; s=json.load(open(sys.argv[1])); print(s["source_commit"]); print(dict(collections.Counter(m["status"] for m in s["modules"].values())))' "$RUNNER_TEMP/square-ice-ci/o1-development/summary.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Preserve verification diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
