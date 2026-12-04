@@ -33,17 +33,22 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, for the SMX8DNPET integration on base
-`f6711346a601c16f025a342c5e0341edf6bba53d`, covers **2,306 modules and
-1,406 unique registered audits**. All 2,306 local sources were scanned, and
+The latest completed full gate, for the SMX8IU94K integration on base
+`b5f5230e506a617cf957d51be85ea87cee6cd50e`, covers **2,322 modules and
+1,414 unique registered audits**. All 2,322 local sources were scanned, and
 only `propext`, `Classical.choice` and `Quot.sound` occur in audited
-declarations. All 1,398 reference-covered logs are byte-identical; the eight
+declarations. All 1,406 reference-covered logs are byte-identical; the eight
 new audits were freshly elaborated, and five reference mismatches were repaired
-by independent replay. All 1,406 registered audit hashes verify. The measured
-scope and verification archive are in
+by independent replay. All 1,414 registered audit hashes verify. The scope,
+protected-namespace correction and verified archive are in
+[SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and
+`verification/run-SMX8IU94K-full-summary.log`.
+The immediately preceding full gate is SMX8DNPET, on base
+`f6711346a601c16f025a342c5e0341edf6bba53d`, covering **2,306 modules and
+1,406 unique registered audits**. Its scope and evidence are in
 [SMX8DNPET_INTEGRATION.md](SMX8DNPET_INTEGRATION.md) and
 `verification/run-SMX8DNPET-full-summary.log`.
-The immediately preceding full gate is SMX83RGLC, on base
+The preceding full gate is SMX83RGLC, on base
 `cc5f9e2b330d2ec8f7bd4eab393a02a875023ad9`, covering **2,286 modules and
 1,398 unique registered audits**. Its scope and archive are in
 [SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md) and
@@ -339,6 +344,64 @@ See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
 integration reaches 2,269 modules and 1,390 registered audits after the full
 2,246/1,380 checkpoint.
 
+### SMX8IU94K: checked bounded advances and negated assumptions
+
+All eight SMX8IU94K packages were independently reproduced before integration.
+The complete build has **2,322 modules**, and the complete registry has
+**1,414 unique registered audits**, with all sources scanned, every registered
+audit hash verified and only `propext`, `Classical.choice` and `Quot.sound`.
+The complete 35:29.35 registry compared 1,406 reference-covered logs and ran
+the eight new audits freshly. See
+[SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and its archive/hash
+records for the exact scope.
+
+`CanonicalActualExternalBoundaries` constructs genuine signed exterior circuits,
+component/Jordan containment and countable-AE certificates, plus bounded
+finite-parent and common-model clients. Strict same-sign nesting,
+consecutive-parent alternation, global parent ordering and measurable selection
+of a whole circuit are still separate obligations. This is not a complete
+E1/E3/E4/E5 realization.
+
+`O2SecondScalar2MassMatchedSaturation` proves raw operator norm exactly one for
+every $0<\mu\le4$ and rejects norm-to-zero convergence of positive raw mass
+sequences tending to zero. It does not supply approximation or transference;
+its raw topology is not the accepted physical fixed-vector strong topology.
+
+`RaySpinkaProposition41AnnulusGeometry` supplies a genuine selected-trace
+counterexample: for every $k\ge200$, a one-point carrier with stop one and
+$a=1$ violates the literal all-scale `OutsideCountLeAnnulusIntersection`.
+The outside count is one and the annulus count zero, although the loop domain
+contains the chosen outer box. **Do not reintroduce the unrestricted
+comparison.** This is not a counterexample to the source Ray–Spinka
+proposition; subsequent work must prove and use the applicable
+root-non-enclosure/crossing geometry, not treat its no-jump routing hypotheses
+as automatic.
+
+`RaySpinkaTwoStepDeepHistory` supplies exactly two actual successors with
+terminal `diamond 2`, not a third or arbitrary depth.
+`RaySpinkaProtectedNativeReturn` proves the raw exact-zero `protectedTau≤n`
+equivalence, observation-box common-zero enclosure and explicit return bounds
+using complete `interiorUniformLaw` and the accepted empty-fibre result. These
+do not prove strict `tau<zeta`, scale-exit bounds, conditional two-attempt
+statistics, the complete loop-count probability or the global coupling.
+
+`O3CelnewNestedNativeMoments` gives actual finite-range/integrability and
+even-height bounds on nested cells; the native residual client still has
+oscillation, $H^{16}$ and old-matrix quantitative caps rather than proving
+their decay. In particular this does not supply `sbar^(-198)`,
+`sbar^(-400)`, a sharp logarithmic height tail, simultaneous `celnewgd` or
+`celnewl2`. `O3CelwideEnergyReplacement` is an exact replacement decomposition
+with both cross terms retained, not conditional orthogonality, stationary
+covariance, the intended pair of streams or `celref`.
+`O3WideCorrectorNativeCellPairing` proves the true paired half-difference
+and matrix norm formula, but no oscillation/adjacent-difference rate,
+incident-edge allocation, sharp `hscale`, `sbar^(-30)` or final corrector
+comparison.
+
+The next O1/O2/O3 campaign must therefore construct the actual common-law and
+statistical inputs and complete the scaling/assembly, not weaken these open
+requirements into finite-moment caps or completed-board labels.
+
 ### SMX8DNPET: checked native advances and remaining obligations
 
 All eight SMX8DNPET packages were independently reproduced and integrated.
@@ -352,6 +415,7 @@ The earlier SMX83RGLC full 2,286-module / 1,398-audit checkpoint is preserved.
 
 The new raw-reference and source-law applicability fragments do not finish the
 intended adaptive process. The missing deeper raw/simplicity/reference data,
+a valid root/crossing geometry to replace the later-refuted unrestricted
 `OutsideCountLeAnnulusIntersection`, source statistical RS inputs and actual
 per-return probabilities remain obligations. The real optional-prefix
 adaptation and exact-return proper common-zero outputs do not discharge the
@@ -1184,6 +1248,15 @@ comparison or exact counterexample is an acceptable intermediate result, not a
 replacement for the transfer.
 
 ### O3 — Finite cells, source equations and changing-cell Moser control
+
+**Compilation status of the historical entries below.** Their original
+"submitted, not certified" wording records the historical drafts. Those local
+modules and their registered audits, where they remained in the tree unchanged,
+are now covered by the complete 2,322-module/1,414-audit SMX8IU94K gate above;
+this does not certify the historical exact-rational test narratives or promote
+their remaining mathematical premises. The subsequent list also identifies
+accepted finite identities that should be reused rather than proved again.
+The changing-cell statistics and full O3 completion remain open.
 
 **Submitted, not yet certified:** the finite deterministic proof of
 `lem:cell.maximum` now reaches the original two potentials under the
