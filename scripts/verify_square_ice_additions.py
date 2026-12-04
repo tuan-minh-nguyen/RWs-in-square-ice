@@ -1486,6 +1486,13 @@ AUDITS = [
     "O3CelwideEnergyReplacementMomentsAudit.lean",
     "O3FiniteSetRealMomentsAudit.lean",
     "O2AbelSingularSheetAudit.lean",
+    "O2FirstFamilyB2A1SpectralStrongAudit.lean",
+    "MeasurableGlobalCircuitParentAudit.lean",
+    "O3CelwideConditionalProjectionOrthogonalityAudit.lean",
+    "MeasurableWholeExteriorCycleAudit.lean",
+    "O3CelnewNestedNativeResidualAudit.lean",
+    "RaySpinkaMultiscaleTerminatedTraceAudit.lean",
+    "O2CurlProjectionLpAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

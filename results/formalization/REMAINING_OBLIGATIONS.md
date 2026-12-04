@@ -33,17 +33,21 @@ the checks required to apply them.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 
-The latest completed full gate, for the SMX8MCK5S integration on base
-`b2e12429353902792772cf7e92e9ff6f77793c05`, covers **2,338 modules and
-1,422 unique registered audits**. All 2,338 local sources were scanned, and
-only `propext`, `Classical.choice` and `Quot.sound` occur in audited
-declarations. All 1,414 reference-covered logs are byte-identical; the eight
-new audits were freshly elaborated, and five reference mismatches were repaired
-by independent replay. All 1,422 registered audit hashes verify. The scope,
-bounded Abel-transference result and verified archive are in
-[SMX8MCK5S_INTEGRATION.md](SMX8MCK5S_INTEGRATION.md) and
-`verification/run-SMX8MCK5S-full-summary.log`.
-The immediately preceding full gate is SMX8IU94K, on base
+The latest completed full gate, for the SMX8QPAWY integration on base
+`bc0dfbf1d2df29e819774c4d5fb53a78b61bf43d`, covers **2,353 modules and
+1,429 unique registered audits**. All 2,353 local sources were scanned, and only
+`propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
+All 1,422 reference-covered logs are byte-identical; the seven new audits were
+freshly elaborated, and five mismatches were repaired by independent replay.
+All 1,429 registered audit hashes verify. The scope, excluded m6 attempt and
+verified archive are in [SMX8QPAWY_INTEGRATION.md](SMX8QPAWY_INTEGRATION.md)
+and `verification/run-SMX8QPAWY-full-summary.log`.
+The immediately preceding full gate is SMX8MCK5S, on base
+`b2e12429353902792772cf7e92e9ff6f77793c05`, covering **2,338 modules and
+1,422 unique registered audits**. Its scope, bounded Abel-sheet result and
+archive are in [SMX8MCK5S_INTEGRATION.md](SMX8MCK5S_INTEGRATION.md) and
+`verification/run-SMX8MCK5S-full-summary.log`. The preceding full gate is
+SMX8IU94K, on base
 `b5f5230e506a617cf957d51be85ea87cee6cd50e`, covering **2,322 modules and
 1,414 unique registered audits**. Its scope, protected-namespace correction
 and archive are in [SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and
@@ -348,6 +352,79 @@ change of stream and the final h²/sbar⁴+log(sbar)/sbar² comparison remain.
 See [SMX7SCNX7_M8_INTEGRATION.md](SMX7SCNX7_M8_INTEGRATION.md). Its focused
 integration reaches 2,269 modules and 1,390 registered audits after the full
 2,246/1,380 checkpoint.
+
+### SMX8QPAWY: seven bounded advances, with old average still open
+
+All seven accepted packages were independently reproduced before integration.
+The complete gate has **2,353 modules** and **1,429 unique registered audits**,
+with all sources scanned and every audit hash checked. The **36:39.23** registry
+compared 1,422 reference-covered logs and elaborated seven new audits, repairing
+five discrepancies by independent replay. See
+[SMX8QPAWY_INTEGRATION.md](SMX8QPAWY_INTEGRATION.md) for exact declarations,
+replays and archive measurements. This is a bounded checkpoint, not completion
+of the common-law random model, full-cell asymptotics or QIP.
+
+`O2FirstFamilyB2A1SpectralStrong` proves the literal B2A1 pointwise mass limit,
+reflected raw/physical dictionaries and native spectral strong physical $L^2$
+limits of rows one and three, with the existing $2*faceScale$ bound and the
+checked nonzero mass-zero symbol at $(0,\pi/2)$. It identifies the limits with
+`massZeroFirstCorrectorMatrix` on the balanced-plane nonzero observable. It does
+not prove summability of a mass-zero kernel, raw norm convergence, B1A1 rows,
+finite-$p$ transference, the other stream matrices or full O2.
+
+`MeasurableGlobalCircuitParent` gives an actual least-coded immediate parent on
+a nonempty countable signed-circuit record, with measurable parent existence
+and total parent-or-self map. It uses strict Jordan/no-intermediate nesting and
+native potential/fill identities. Uniqueness and sign reversal retain the exact
+alternation input. It does not prove cross-record whole-cycle measurability or
+same-sign nesting. `MeasurableWholeExteriorCycle` then genuinely selects the
+complete cycle by least code, proving actual simple dual-interface support,
+signed native circuit validity and exact external-edge identity. Both the
+circuit and sign fields are measurable on the full environment. Its dyadic
+common-law clients retain H, U, A/hK, the new geometry’s `_hX`, hcross and P;
+the older classical choice is not identified with this new selector, and parent
+ordering/common AE realization is not thereby finished.
+
+`O3CelwideConditionalProjectionOrthogonality` proves orthogonality of disjoint
+regularized dyadic shells after translations, massive resolvents, both scalar
+correctors, both forward-gradient correctors and the zero-mass forward-gradient
+projection. It uses the corrected coherent sign law, not invented independence.
+Its actual defect client retains the first-shell geometric hypotheses and exact
+linear-$\mu$ budget, rather than `celref` or full `celstationary` cancellation.
+
+`O3CelnewNestedNativeH16` supplies the literal $CH(\log\bar s)^8$ cutoff-height
+cap, and `O3CelnewNestedNativeOldMatrix` its rough matrix fourth moment,
+including the explicit $CB\bar s^2$ square-root factor. These do not prove the
+actual oscillation rate or a uniform $CE\bar s^{-198}$: treating the displayed
+constants as scale-independent leaves only $\bar s^{-196}$. The independent
+old-average $CA\bar s^{-400}$ and simultaneous good event remain open.
+
+`RaySpinkaMultiscaleTerminatedTrace` shows that every radius-$2N$ cone admits a
+genuine positive prefix, one selected zero-diamond child, and then no eligible
+continuation, proving stopped trace $N+1$, exact domain/count/loss lists and
+finite-law stability. This does not solve general non-simple histories,
+protected tau<zeta, global source tails or positive loop/coupling statistics.
+
+`O2CurlProjectionLp` gives mass-independent finite-$p$ estimates for the actual
+backward-curl projected vector via uniform positive-mass bounds and Fatou,
+with common hf2/hfp sources and the true augmented lattice action. It does not
+assert a mass-zero kernel, operator-norm convergence, complementary projection,
+or the corresponding small residual needed on a changing cell.
+
+**m6 was not accepted.** Its conditional fair-centred second-moment bound helped
+clarify that a naïve reuse of the identity-centred bound would incorrectly retain
+`meanCellDefect/2`, but that is only intermediate work. It did not obtain the
+required nested fourth-moment $CA\bar s^{-400}$ estimate. The latest draft has a
+parse error in nested transport at line 1038 and a deterministic elaboration
+timeout at line 1095, so no finished audit or accepted proof of the required
+old-average rate exists. The intermediate draft is not imported here and is not
+called a full solution or a counterexample to the paper.
+
+These seven verified packages are the entire accepted wave. An earlier
+construction of E3/E4/exterior geometry, stationary cubic cancellation,
+old-average and true oscillation decay, simultaneous changing-cell statistics,
+`celref`/`celwide`/`celall`, protected loop statistics and QIP all remain open.
+No subsequent wave or missing assumption is promoted by this checkpoint.
 
 ### SMX8MCK5S: eight checked bounded advances
 
