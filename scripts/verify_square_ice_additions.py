@@ -1496,6 +1496,7 @@ AUDITS = [
     "ContinuousSquareAnnulusAudit.lean",
     "ContinuousAlternatingArmsAudit.lean",
     "ContinuousArmLocalSupportAudit.lean",
+    "ContinuousSquareAnnulusPolygonAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

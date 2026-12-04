@@ -2456,3 +2456,4 @@ import SquareIce.Analysis.O2CurlProjectionLpClient
 import SquareIce.Components.ContinuousSquareAnnulus
 import SquareIce.Components.ContinuousAlternatingArms
 import SquareIce.Components.ContinuousArmLocalSupport
+import SquareIce.Components.ContinuousSquareAnnulusPolygon
