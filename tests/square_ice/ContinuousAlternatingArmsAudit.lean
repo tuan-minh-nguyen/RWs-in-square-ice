@@ -21,7 +21,10 @@ run_cmd do
     `SquareIce.squareBoundaryArclength,
     `SquareIce.HasContinuousAlternatingArms,
     `SquareIce.hasContinuousAlternatingArms_swap,
-    `SquareIce.hasContinuousAlternatingArms_congr_outerSquare]
+    `SquareIce.hasContinuousAlternatingArms_congr_outerSquare,
+    `SquareIce.HasContinuousAlternatingArms.length_le_four_mul_card,
+    `SquareIce.HasContinuousAlternatingArms.of_le,
+    `SquareIce.exists_greatest_continuousArmPairCount]
   for name in required do
     unless names.contains name do
       throwError "Missing expected declaration {name}"

@@ -1,3 +1,5 @@
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Nat.Find
 import Mathlib.Topology.Path
 import SquareIce.Components.ContinuousSquareAnnulus
 
@@ -79,5 +81,116 @@ theorem hasContinuousAlternatingArms_congr_outerSquare
     · exact hB z houter hside
   exact ⟨transfer (fun z hz => (hp z hz).mp) (fun z hz => (hm z hz).mp),
     transfer (fun z hz => (hp z hz).mpr) (fun z hz => (hm z hz).mpr)⟩
+
+/-- In a finite embedded graph whose edges are transverse to each side
+of the inner square, each edge meets its boundary in at most four points.
+The number of arms is bounded by the number of possible distinct starts. -/
+theorem HasContinuousAlternatingArms.length_le_four_mul_card
+    {E : Type*} [Fintype E] {Splus Sminus : Set (ℝ × ℝ)}
+    {x : ℝ × ℝ} {r R : ℝ} {m : ℕ} (u v : E → ℝ × ℝ)
+    (h₁ : ∀ e, (v e).1 ≠ (u e).1) (h₂ : ∀ e, (v e).2 ≠ (u e).2)
+    (hsupport : Splus ∪ Sminus ⊆ ⋃ e, segment ℝ (u e) (v e))
+    (H : HasContinuousAlternatingArms Splus Sminus x r R m) :
+    2 * m ≤ 4 * Fintype.card E := by
+  classical
+  let proj : Bool → (ℝ × ℝ) → ℝ := fun b z => if b then z.1 else z.2
+  let signedRadius : Bool → ℝ := fun b => if b then r else -r
+  let point : E × Bool × Bool → ℝ × ℝ := fun q =>
+    AffineMap.lineMap (u q.1) (v q.1)
+      ((signedRadius q.2.2 + proj q.2.1 x - proj q.2.1 (u q.1)) /
+        (proj q.2.1 (v q.1) - proj q.2.1 (u q.1)))
+  have hlinear (e : E) (b : Bool) (t : ℝ) :
+      proj b (AffineMap.lineMap (u e) (v e) t) =
+        t * (proj b (v e) - proj b (u e)) + proj b (u e) := by
+    rw [AffineMap.lineMap_apply_module']
+    cases b <;> rfl
+  have hnonzero (e : E) (b : Bool) :
+      proj b (v e) - proj b (u e) ≠ 0 := by
+    cases b
+    · exact sub_ne_zero.mpr (h₂ e)
+    · exact sub_ne_zero.mpr (h₁ e)
+  have hside (z : ℝ × ℝ) (hz : squareDistance x z = r) :
+      ∃ b c : Bool, proj b z - proj b x = signedRadius c := by
+    have hexact : ∃ b : Bool, |proj b z - proj b x| = r := by
+      rcases max_choice |z.1 - x.1| |z.2 - x.2| with h | h
+      · exact ⟨true, h.symm.trans hz⟩
+      · exact ⟨false, h.symm.trans hz⟩
+    obtain ⟨b, hb⟩ := hexact
+    rcases abs_choice (proj b z - proj b x) with h | h
+    · exact ⟨b, true, h.symm.trans hb⟩
+    · refine ⟨b, false, ?_⟩
+      change proj b z - proj b x = -r
+      linarith
+  obtain ⟨s, e, γ, first, horder, _, hγ⟩ := H
+  have hpoints (i : Fin (2 * m)) : ∃ q, point q = s i := by
+    obtain ⟨hs, _, _, hγsign⟩ := hγ i
+    have hstart : s i ∈ Set.range (γ i) := ⟨0, (γ i).source⟩
+    have hsign := hγsign hstart
+    have hunion : s i ∈ Splus ∪ Sminus := by
+      split_ifs at hsign with h
+      · exact Or.inl hsign
+      · exact Or.inr hsign
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp (hsupport hunion)
+    rw [segment_eq_image_lineMap] at hj
+    obtain ⟨t, _, ht⟩ := hj
+    obtain ⟨b, c, h⟩ := hside (s i) hs
+    rw [← ht, hlinear] at h
+    have hparameter :
+        t = (signedRadius c + proj b x - proj b (u j)) /
+          (proj b (v j) - proj b (u j)) := by
+      apply (eq_div_iff (hnonzero j b)).2
+      linarith
+    refine ⟨(j, b, c), ?_⟩
+    change AffineMap.lineMap (u j) (v j) _ = s i
+    rwa [← hparameter]
+  choose select hselect using hpoints
+  have hselect_injective : Function.Injective select := by
+    intro i j hij
+    apply horder.injective
+    change squareBoundaryArclength x r (s i) = squareBoundaryArclength x r (s j)
+    rw [← hselect i, ← hselect j, hij]
+  simpa [Fintype.card_prod, mul_assoc, mul_left_comm, mul_comm] using
+    Fintype.card_le_of_injective select hselect_injective
+
+
+
+/-- An initial even subfamily preserves the order, the disjoint paths and
+the alternation of signs. -/
+theorem HasContinuousAlternatingArms.of_le
+    {Splus Sminus : Set (ℝ × ℝ)} {x : ℝ × ℝ} {r R : ℝ} {m n : ℕ}
+    (H : HasContinuousAlternatingArms Splus Sminus x r R m) (hnm : n ≤ m) :
+    HasContinuousAlternatingArms Splus Sminus x r R n := by
+  obtain ⟨s, e, γ, first, horder, hdisjoint, hγ⟩ := H
+  let f : Fin (2 * n) → Fin (2 * m) := fun i =>
+    ⟨i.val, i.isLt.trans_le (Nat.mul_le_mul_left 2 hnm)⟩
+  have hf : StrictMono f := fun _ _ h => h
+  exact ⟨s ∘ f, e ∘ f, fun i => γ (f i), first, horder.comp hf,
+    fun _ _ h => hdisjoint (hf.injective.ne h), fun i => hγ (f i)⟩
+
+/-- The number of pairs of continuous alternating arms has a maximum when
+the signed traces are contained in a finite union of transverse edges. -/
+theorem exists_greatest_continuousArmPairCount
+    {E : Type*} [Fintype E] {Splus Sminus : Set (ℝ × ℝ)}
+    {x : ℝ × ℝ} {r R : ℝ} (u v : E → ℝ × ℝ)
+    (h₁ : ∀ e, (v e).1 ≠ (u e).1) (h₂ : ∀ e, (v e).2 ≠ (u e).2)
+    (hsupport : Splus ∪ Sminus ⊆ ⋃ e, segment ℝ (u e) (v e)) :
+    ∃ n, ∀ m, HasContinuousAlternatingArms Splus Sminus x r R m ↔ m ≤ n := by
+  classical
+  have hzero : HasContinuousAlternatingArms Splus Sminus x r R 0 := by
+    refine ⟨Fin.elim0, Fin.elim0, fun i => Fin.elim0 i, true, ?_, ?_, ?_⟩
+    · intro i j _
+      exact Fin.elim0 i
+    · intro i j _
+      exact Fin.elim0 i
+    · intro i
+      exact Fin.elim0 i
+  let n := Nat.findGreatest (HasContinuousAlternatingArms Splus Sminus x r R)
+    (2 * Fintype.card E)
+  have hgreatest : HasContinuousAlternatingArms Splus Sminus x r R n :=
+    Nat.findGreatest_spec (Nat.zero_le _) hzero
+  refine ⟨n, fun m => ⟨?_, hgreatest.of_le⟩⟩
+  intro hm
+  have hlength := hm.length_le_four_mul_card u v h₁ h₂ hsupport
+  exact Nat.le_findGreatest (by omega) hm
 
 end SquareIce
