@@ -19,6 +19,68 @@ noncomputable def squareBoundaryArclength (x : ℝ × ℝ) (r : ℝ) (z : ℝ ×
   else if z.2 - x.2 = r then 5 * r - (z.1 - x.1)
   else 7 * r - (z.2 - x.2)
 
+private theorem squareBoundaryArclength_cases {x z : ℝ × ℝ} {r : ℝ}
+    (hz : squareDistance x z = r) :
+    let a := squareBoundaryArclength x r z
+    (z.2 - x.2 = -r ∧ a = z.1 - x.1 + r ∧ 0 ≤ a ∧ a ≤ 2 * r) ∨
+    (z.1 - x.1 = r ∧ a = z.2 - x.2 + 3 * r ∧ 2 * r < a ∧ a ≤ 4 * r) ∨
+    (z.2 - x.2 = r ∧ a = 5 * r - (z.1 - x.1) ∧ 4 * r < a ∧ a ≤ 6 * r) ∨
+    (z.1 - x.1 = -r ∧ a = 7 * r - (z.2 - x.2) ∧ 6 * r < a ∧ a < 8 * r) := by
+  have hx : |z.1 - x.1| ≤ r := (le_max_left _ _).trans_eq hz
+  have hy : |z.2 - x.2| ≤ r := (le_max_right _ _).trans_eq hz
+  obtain ⟨hxl, hxu⟩ := abs_le.mp hx
+  obtain ⟨hyl, hyu⟩ := abs_le.mp hy
+  simp only [squareBoundaryArclength]
+  split_ifs with hb hr ht
+  · exact Or.inl ⟨hb, rfl, by linarith, by linarith⟩
+  · exact Or.inr (Or.inl ⟨hr, rfl, by
+      have h := lt_of_le_of_ne hyl (Ne.symm hb)
+      linarith, by linarith⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨ht, rfl, by
+      have h := lt_of_le_of_ne hxu hr
+      linarith, by linarith⟩))
+  · have hside : |z.1 - x.1| = r ∨ |z.2 - x.2| = r := by
+      rcases max_choice |z.1-x.1| |z.2-x.2| with h | h
+      · exact Or.inl (h.symm.trans hz)
+      · exact Or.inr (h.symm.trans hz)
+    have hleft : z.1 - x.1 = -r := by
+      rcases hside with h | h
+      · rcases abs_choice (z.1 - x.1) with he | he
+        · exact False.elim (hr (he.symm.trans h))
+        · linarith
+      · rcases abs_choice (z.2 - x.2) with he | he
+        · exact False.elim (ht (he.symm.trans h))
+        · exact False.elim (hb (by linarith))
+    have hlt := lt_of_le_of_ne hyu ht
+    have hgt := lt_of_le_of_ne hyl (Ne.symm hb)
+    exact Or.inr (Or.inr (Or.inr ⟨hleft, rfl, by linarith, by linarith⟩))
+
+/-- The arclength takes values from zero up to the perimeter, excluding
+the second occurrence of the lower left corner. -/
+theorem squareBoundaryArclength_mem_Ico {x z : ℝ × ℝ} {r : ℝ}
+    (hr : 0 < r) (hz : squareDistance x z = r) :
+    squareBoundaryArclength x r z ∈ Set.Ico 0 (8 * r) := by
+  rcases squareBoundaryArclength_cases hz with
+    ⟨_, _, hlo, hup⟩ | ⟨_, _, hlo, hup⟩ | ⟨_, _, hlo, hup⟩ | ⟨_, _, hlo, hup⟩ <;>
+    exact ⟨by linarith, by linarith⟩
+
+/-- Distinct points on the boundary have distinct counterclockwise arclength. -/
+theorem squareBoundaryArclength_injOn (x : ℝ × ℝ) {r : ℝ} :
+    Set.InjOn (squareBoundaryArclength x r) {z | squareDistance x z = r} := by
+  intro z hz w hw h
+  change squareDistance x z = r at hz
+  change squareDistance x w = r at hw
+  rcases squareBoundaryArclength_cases hz with
+    ⟨zside, zpos, zl, zu⟩ | ⟨zside, zpos, zl, zu⟩ |
+    ⟨zside, zpos, zl, zu⟩ | ⟨zside, zpos, zl, zu⟩ <;>
+    rcases squareBoundaryArclength_cases hw with
+    ⟨wside, wpos, wl, wu⟩ | ⟨wside, wpos, wl, wu⟩ |
+    ⟨wside, wpos, wl, wu⟩ | ⟨wside, wpos, wl, wu⟩
+  all_goals first
+    | exfalso
+      linarith
+    | apply Prod.ext <;> linarith
+
 /-- Alternating arms in the sense of Duminil-Copin--Kozlowski--Lammers--Manolescu,
 Definition 16.3, arXiv:2603.06268v1. The paths have disjoint images, start in
 cyclic order on the inner boundary and end on the outer boundary. Either sign

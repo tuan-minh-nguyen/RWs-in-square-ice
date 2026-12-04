@@ -19,6 +19,8 @@ run_cmd do
   let required := #[
     `SquareIce.squareDistance,
     `SquareIce.squareBoundaryArclength,
+    `SquareIce.squareBoundaryArclength_mem_Ico,
+    `SquareIce.squareBoundaryArclength_injOn,
     `SquareIce.HasContinuousAlternatingArms,
     `SquareIce.hasContinuousAlternatingArms_swap,
     `SquareIce.hasContinuousAlternatingArms_congr_outerSquare,
