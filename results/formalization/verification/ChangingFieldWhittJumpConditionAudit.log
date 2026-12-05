@@ -1,4 +1,3 @@
-LEAN_LOCK_ACQUIRED=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/o123-heavy-slots/b
 SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.CorrectedRealPathJumpCondition : (ℕ →
     SquareIce.Environment → WithLp 2 (ℝ × ℝ)) →
   (ℕ → ℝ → WithLp 2 (ℝ × ℝ)) → (ℕ → ℝ) → (ℕ → ℝ) → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → Prop
@@ -63,7 +62,7 @@ SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJu
                                   (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath
                                     (U n) (H n) (T n) (a n) ω start z i)
                                   s)
-                              Filter.atTop (nhds 0) ∧
+                              Filter.atTop (𝓝 0) ∧
                             Filter.Tendsto
                               (fun n =>
                                 SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.realPathMaxJump
@@ -71,7 +70,7 @@ SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJu
                                       (U n) (H n) (T n) (a n) ω start z i)
                                     s ^
                                   2)
-                              Filter.atTop (nhds 0)
+                              Filter.atTop (𝓝 0)
 'SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJump_all_horizons_of_annealed' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -141,7 +140,7 @@ SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJu
                 (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath
                   (fun x => 0) (fun x => 0) (2 ^ n) (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) ω start z i)
                 s)
-            Filter.atTop (nhds 0) ∧
+            Filter.atTop (𝓝 0) ∧
           Filter.Tendsto
             (fun n =>
               SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.realPathMaxJump
@@ -150,7 +149,7 @@ SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJu
                     i)
                   s ^
                 2)
-            Filter.atTop (nhds 0)
+            Filter.atTop (𝓝 0)
 'SquareIce.FullPlaneWalk.ChangingFieldWhittJumpCondition.ae_quenchedRealPathMaxJump_zero_corrector_arbitrary_horizon_dyadicScale' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

@@ -1513,6 +1513,14 @@ AUDITS = [
     "AdaptiveChargedHistoryAudit.lean",
     "O1CrossingRectificationAudit.lean",
     "O1CleanOuterCrossingClientAudit.lean",
+    "RaySpinkaProtectedGuardedAudit.lean",
+    "RaySpinkaProtectedHistoryLimitAudit.lean",
+    "RaySpinkaExactProposition41GlobalMassAudit.lean",
+    "CommonLawMeasurableGeometryTransportAudit.lean",
+    "O1SaturatedPhysicalBandAudit.lean",
+    "RetainedHistorySecondOutsideInAudit.lean",
+    "PositiveMaximalHistoryAudit.lean",
+    "O1ExactCrossingSourceTransferAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

@@ -80,9 +80,13 @@ INTEGRATED_FROM_DEVELOPMENT = {
     "RaySpinkaSearchExteriorPosterior.lean",
     "RaySpinkaSignedExteriorSplice.lean",
     "RaySpinkaSourceScaleChoice.lean",
+    "RaySpinkaGuardedAnnulusLoss.lean",
+    "RaySpinkaProtectedGuardedScaleExit.lean",
+    "RaySpinkaProtectedGuardedProcessClient.lean",
+    "O1ExactCrossingSourceTransfer.lean",
 }
 
-EXPECTED = 22
+EXPECTED = 18
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.']+)\s*$", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom)\b")
 
