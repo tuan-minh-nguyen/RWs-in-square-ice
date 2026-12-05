@@ -1,0 +1,503 @@
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.actualRadiusCircuitInterface_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D
+    (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S)
+@SquareIce.UnpinnedDKKLM.actualRadiusCircuitInterface_of_source.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D
+    (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S)
+'SquareIce.UnpinnedDKKLM.actualRadiusCircuitInterface_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.actualRadiusCircuitInterface_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.circuitInAnnulus_floor_add_one_floor_of_polygon_boundary_subset|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀ {sign : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} (C : SquareIce.SignedAgreementCircuit h sign γ),
+        @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+            (@SquareIce.agreementCircuitPolygon h sign γ C).boundary
+            (SquareIce.realSquareAnnulus (Pick.toReal seed) r R) →
+          SquareIce.CircuitInAnnulus seed
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+            γ
+@SquareIce.UnpinnedDKKLM.circuitInAnnulus_floor_add_one_floor_of_polygon_boundary_subset : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀ {sign : Int} {γ : List.{0} SquareIce.InfiniteVolume.Lattice} (C : SquareIce.SignedAgreementCircuit h sign γ),
+        @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+            (@SquareIce.agreementCircuitPolygon h sign γ C).boundary
+            (SquareIce.realSquareAnnulus (Pick.toReal seed) r R) →
+          SquareIce.CircuitInAnnulus seed
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+            γ
+'SquareIce.UnpinnedDKKLM.circuitInAnnulus_floor_add_one_floor_of_polygon_boundary_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.circuitInAnnulus_floor_add_one_floor_of_polygon_boundary_subset|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.componentRadiusTop_tail_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (seed : SquareIce.InfiniteVolume.Lattice)
+  {L : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+    @LE.le.{0} ENNReal ENNReal.instLE
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        D.π
+        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+          @LT.lt.{0} ENNReal
+            (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+            (ENNReal.ofReal L) (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+      (ENNReal.ofReal
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+              (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S)))
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) L
+            (@Neg.neg.{0} Real Real.instNeg
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S)))))
+@SquareIce.UnpinnedDKKLM.componentRadiusTop_tail_of_source.{u_1} : ∀ {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω]
+  {D : SquareIce.InfiniteVolume.StationaryModel} {μ : @MeasureTheory.Measure.{u_1} Ω inst}
+  {arrows : Ω → SquareIce.Environment} {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (seed : SquareIce.InfiniteVolume.Lattice)
+  {L : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+    @LE.le.{0} ENNReal ENNReal.instLE
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        D.π
+        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+          @LT.lt.{0} ENNReal
+            (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+            (ENNReal.ofReal L) (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+      (ENNReal.ofReal
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+              (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S)))
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) L
+            (@Neg.neg.{0} Real Real.instNeg
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S)))))
+'SquareIce.UnpinnedDKKLM.componentRadiusTop_tail_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.componentRadiusTop_tail_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.measure_twoOrientationNestedCircuit_compl_le_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (seed : SquareIce.InfiniteVolume.Lattice)
+  {r R : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+    @LE.le.{0} Real Real.instLE r
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+      @LE.le.{0} ENNReal ENNReal.instLE
+        (@DFunLike.coe.{1, 1, 1}
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          D.π
+          (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+            (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+        (ENNReal.ofReal
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S))))
+@SquareIce.UnpinnedDKKLM.measure_twoOrientationNestedCircuit_compl_le_of_source.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (seed : SquareIce.InfiniteVolume.Lattice)
+  {r R : Real},
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+    @LE.le.{0} Real Real.instLE r
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+      @LE.le.{0} ENNReal ENNReal.instLE
+        (@DFunLike.coe.{1, 1, 1}
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          D.π
+          (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+            (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+        (ENNReal.ofReal
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+              (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S))))
+'SquareIce.UnpinnedDKKLM.measure_twoOrientationNestedCircuit_compl_le_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.measure_twoOrientationNestedCircuit_compl_le_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.nonempty_jordanNestedSignedCircuits_of_continuousNestedCircuit|∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀ {outerSign innerSign : Int},
+        SquareIce.continuousNestedCircuit h (Pick.toReal seed) r R outerSign innerSign →
+          Nonempty.{1}
+            (SquareIce.JordanNestedSignedCircuits h seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+              outerSign innerSign)
+@SquareIce.UnpinnedDKKLM.nonempty_jordanNestedSignedCircuits_of_continuousNestedCircuit : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int} {seed : SquareIce.InfiniteVolume.Lattice} {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀ {outerSign innerSign : Int},
+        SquareIce.continuousNestedCircuit h (Pick.toReal seed) r R outerSign innerSign →
+          Nonempty.{1}
+            (SquareIce.JordanNestedSignedCircuits h seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)
+              outerSign innerSign)
+'SquareIce.UnpinnedDKKLM.nonempty_jordanNestedSignedCircuits_of_continuousNestedCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.nonempty_jordanNestedSignedCircuits_of_continuousNestedCircuit|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK|∀
+  (seed : SquareIce.InfiniteVolume.Lattice) {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀
+        (hshift :
+          @LE.le.{0} Real Real.instLE
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+        @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+          (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+            (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+          (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+            @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift))
+SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  {r R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R →
+      ∀
+        (hshift :
+          @LE.le.{0} Real Real.instLE
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+        @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+          (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+            (SquareIce.actualTwoOrientationNestedCircuitEvent seed
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R)))
+          (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+            @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift))
+'SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK._proof_1_1|∀
+  (seed : SquareIce.InfiniteVolume.Lattice) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  ⦃ω : SquareIce.Environment⦄,
+  Not
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift)) →
+    Not
+        (@Eq.{1} Nat (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift)
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      False
+SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK._proof_1_1 : ∀ (seed : SquareIce.InfiniteVolume.Lattice)
+  {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  ⦃ω : SquareIce.Environment⦄,
+  Not
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift)) →
+    Not
+        (@Eq.{1} Nat (SquareIce.actualContinuousK ω (Pick.toReal seed) r R hshift)
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      False
+'SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK._proof_1_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNesting|SquareIce.UnpinnedDKKLM.twoOrientation_compl_subset_continuousK._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+G-DYNAMIC-AUDIT-OK|module=SquareIce.Components.O1UnpinnedContinuousNesting|total=7|signatures=7|publicGenerated=7|private=0|compilerMetadataWithoutConstantInfo=0|expected=6
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.exists_geometric_dyadicProtection_tail_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (x : SquareIce.InfiniteVolume.Lattice),
+  ∃ J C,
+    And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+      (∀ (n : Nat),
+        @LE.le.{0} Real Real.instLE
+          (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            D.π
+            (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt.{0} D
+                  SquareIce.ComponentBandBridge.OddFaceIndex
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J))
+                  x ω)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                (@Inv.inv.{0} Real Real.instInv
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S))
+              n)))
+@SquareIce.UnpinnedDKKLM.exists_geometric_dyadicProtection_tail_of_source.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height) (x : SquareIce.InfiniteVolume.Lattice),
+  ∃ J C,
+    And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+      (∀ (n : Nat),
+        @LE.le.{0} Real Real.instLE
+          (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            D.π
+            (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt.{0} D
+                  SquareIce.ComponentBandBridge.OddFaceIndex
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J))
+                  x ω)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                (@Inv.inv.{0} Real Real.instInv
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                (@SquareIce.UnpinnedDKKLM.SourceInput.beta.{u_1} Ω inst D μ arrows height S))
+              n)))
+'SquareIce.UnpinnedDKKLM.exists_geometric_dyadicProtection_tail_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.exists_geometric_dyadicProtection_tail_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.summable_integral_dyadicIncrement_sq_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.O1AECount.AEInterface D
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (fun j =>
+            @MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D ⋯ j x ω)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (SummationFilter.unconditional.{0} Nat)
+@SquareIce.UnpinnedDKKLM.summable_integral_dyadicIncrement_sq_of_source.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.O1AECount.AEInterface D
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (fun j =>
+            @MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D ⋯ j x ω)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (SummationFilter.unconditional.{0} Nat)
+'SquareIce.UnpinnedDKKLM.summable_integral_dyadicIncrement_sq_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.summable_integral_dyadicIncrement_sq_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-SIGNATURE|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.summable_norm_dyadicIncrementLp4_of_source|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.O1AECount.AEInterface D
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (fun j =>
+            @Norm.norm.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Real
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Real.normedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Real
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π Real.normedAddCommGroup)
+              (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementLp4 D ⋯ j
+                x))
+          (SummationFilter.unconditional.{0} Nat)
+@SquareIce.UnpinnedDKKLM.summable_norm_dyadicIncrementLp4_of_source.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  SquareIce.TorusLimit.O1AECount.AEInterface D
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (fun j =>
+            @Norm.norm.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Real
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Real.normedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Real
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π Real.normedAddCommGroup)
+              (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.NativeOmittedL4.dyadicIncrementLp4 D ⋯ j
+                x))
+          (SummationFilter.unconditional.{0} Nat)
+'SquareIce.UnpinnedDKKLM.summable_norm_dyadicIncrementLp4_of_source' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+G-AXIOMS|SquareIce.Components.O1UnpinnedContinuousNestingClient|SquareIce.UnpinnedDKKLM.summable_norm_dyadicIncrementLp4_of_source|[propext,
+ Classical.choice,
+ Quot.sound]
+G-DYNAMIC-AUDIT-OK|module=SquareIce.Components.O1UnpinnedContinuousNestingClient|total=3|signatures=3|publicGenerated=3|private=0|compilerMetadataWithoutConstantInfo=0|expected=3
