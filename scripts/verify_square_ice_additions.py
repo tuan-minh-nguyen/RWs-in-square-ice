@@ -1544,6 +1544,14 @@ AUDITS = [
     "RaySpinkaRawEnvelopeObstructionAudit.lean",
     "RaySpinkaSuccessfulCapInteriorAudit.lean",
     "RaySpinkaAlternatingBoundaryDensityAudit.lean",
+    "O1PhysicalCoherentCommonPlaneAudit.lean",
+    "RaySpinkaProposition41ContemporaryRadiiAudit.lean",
+    "O1FlatOrbitSourceObstructionAudit.lean",
+    "RaySpinkaRawEnvelopeSimpleParentObstructionAudit.lean",
+    "SeedIndexedPhysicalRepairNonvacuityAudit.lean",
+    "RaySpinkaSourceSimpleRecursiveReflectionAudit.lean",
+    "RaySpinkaFiniteInteriorArrowDLRAudit.lean",
+    "RaySpinkaQuadReflectedAlternatingAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
