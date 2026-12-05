@@ -1,0 +1,292 @@
+LEAN_LOCK_ACQUIRED=/workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/o123-heavy-slots/a
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.alternatingStep_sum._proof_1_3
+kind: theorem
+signature:
+∀ (n : ℕ), n % 2 = 1 → ¬(n + 1) % 2 = 0 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.inv_two_mul_le_inv_two_sqrt._proof_1_1
+kind: theorem
+signature:
+∀ (b : ℕ), ¬1 ≤ b + 2 → False
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaAnnularControlledReturn; name=SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath._boxed; no kernel ConstantInfo
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaAnnularControlledReturn; name=SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath._redArg._boxed; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.firstInsideZeroHeightProbability_ge_two_pow_neg._proof_1_1
+kind: theorem
+signature:
+∀ {j B : ℕ},
+  j ≤ B →
+    SquareIce.RaySpinka.zeroHeightWalkLength j ≤ j + 2 → ¬SquareIce.RaySpinka.zeroHeightWalkLength j ≤ B + 2 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.walkEndpoint_alternatingPath
+kind: theorem
+signature:
+∀ (n : ℕ),
+  SquareIce.RaySpinka.walkEndpoint (SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath n) =
+    if n % 2 = 0 then 0 else 1
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.inv_two_mul_le_inv_two_sqrt
+kind: theorem
+signature:
+∀ (b : ℕ), 1 / (2 * (↑b + 2)) ≤ 1 / (2 * √(↑b + 2))
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.half_pow_succ_le_inv_four_sqrt._proof_1_1
+kind: theorem
+signature:
+∀ (b : ℕ), ¬b + 3 = b + 2 + 1 → False
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.uniformWalkLaw_alternatingPath_singleton_toReal
+kind: theorem
+signature:
+∀ (n : ℕ),
+  ((SquareIce.RaySpinka.uniformWalkLaw n).toOuterMeasure
+        {SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath n}).toReal =
+    (1 / 2) ^ n
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.firstInsideZeroHeightProbability_ge_two_pow_neg
+kind: theorem
+signature:
+∀ {j B : ℕ}, j ≤ B → (1 / 2) ^ (B + 2) ≤ SquareIce.RaySpinka.firstInsideZeroHeightProbability j
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath
+kind: definition
+signature:
+(n : ℕ) → Fin n → Bool
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.add_two_le_two_pow_succ._proof_1_2
+kind: theorem
+signature:
+∀ (b : ℕ), b + 2 ≤ 2 ^ (b + 1) → ¬b + 1 + 2 ≤ 2 ^ (b + 1) * 2 → False
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.half_pow_succ_le_inv_four_sqrt
+kind: theorem
+signature:
+∀ (b : ℕ), (1 / 2) ^ (b + 3) ≤ 1 / (4 * √(↑b + 2))
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath_mem_firstInsideZeroHeightEvent
+kind: theorem
+signature:
+∀ (j : ℕ),
+  SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath (SquareIce.RaySpinka.zeroHeightWalkLength j) ∈
+    SquareIce.RaySpinka.FirstInsideZeroHeightEvent j
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.firstInsideZeroHeightProbability_ge_two_pow_neg._proof_1_2
+kind: theorem
+signature:
+∀ {j B : ℕ}, ¬2 > 0 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.uniformWalkLaw_firstInside_ne_top
+kind: theorem
+signature:
+∀ (j : ℕ),
+  (SquareIce.RaySpinka.uniformWalkLaw (SquareIce.RaySpinka.zeroHeightWalkLength j)).toOuterMeasure
+      (SquareIce.RaySpinka.FirstInsideZeroHeightEvent j) ≠
+    ⊤
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.firstInsideZeroHeightProbability_ge_zpow_neg
+kind: theorem
+signature:
+∀ {j B : ℕ}, j ≤ B → 2 ^ (-↑(B + 2)) ≤ SquareIce.RaySpinka.firstInsideZeroHeightProbability j
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.alternatingStep_sum
+kind: theorem
+signature:
+∀ (n : ℕ),
+  ∑ i ∈ Finset.range n, SquareIce.RaySpinka.walkStep (Decidable.decide (i % 2 = 0)) = if n % 2 = 0 then 0 else 1
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.half_pow_le_inv_two_sqrt
+kind: theorem
+signature:
+∀ (b : ℕ), (1 / 2) ^ (b + 2) ≤ 1 / (2 * √(↑b + 2))
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.add_two_le_two_pow_succ
+kind: theorem
+signature:
+∀ (b : ℕ), b + 2 ≤ 2 ^ (b + 1)
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.walkEndpoint_alternatingPath_two_mul
+kind: theorem
+signature:
+∀ (k : ℕ), SquareIce.RaySpinka.walkEndpoint (SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath (2 * k)) = 0
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.firstInsideZeroHeightProbability_ge_alternatingPath
+kind: theorem
+signature:
+∀ (j : ℕ), (1 / 2) ^ SquareIce.RaySpinka.zeroHeightWalkLength j ≤ SquareIce.RaySpinka.firstInsideZeroHeightProbability j
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaAnnularControlledReturn; name=SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath._redArg; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.alternatingStep_sum._proof_1_1
+kind: theorem
+signature:
+∀ (n : ℕ), n % 2 = 0 → (n + 1) % 2 = 0 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.probability_sourceDomain_returnDepth_exactZeroFirstInside_pow_lower
+kind: theorem
+signature:
+∀ {v : ℤ × ℤ} {K a s : ℕ} (G : SquareIce.RaySpinka.Cor43SourceGeometry.DomainData v K a s) (C : ℕ)
+  (a0 : ↑↑G.current.enclosed) (ha : ↑a0 ∈ G.current.circuit) (h0 : 0 % 2 = 0),
+  SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry G.current a0 ha 0 h0
+      (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) →
+    ∀
+      [inst :
+        Fintype
+          (SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension G.current a0 0 h0
+            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C))]
+      [inst_1 :
+        Nonempty
+          (SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension G.current a0 0 h0
+            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C))],
+      1 / 2 ≤
+          SquareIce.RaySpinka.Coupling.probability
+            (SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw G.current a0 0 h0
+              (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C))
+            {h |
+              SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History
+                (SquareIce.RaySpinka.Cor43SourceGeometry.testBox G)
+                (SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C)
+                (SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.testBox G) G.current a0 0 h0
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) ↑h)} →
+        (1 / 2) ^ (SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C + 3) ≤
+          SquareIce.RaySpinka.Coupling.probability
+            (SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw G.current a0 0 h0
+              (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C))
+            {h |
+              SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.testBox G)
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C)
+                  (SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory
+                    (SquareIce.RaySpinka.Cor43SourceGeometry.testBox G) G.current a0 0 h0
+                    (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) ↑h) ∧
+                SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.testBox G) G.current a0 h0
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) h}
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.alternatingStep_sum._proof_1_2
+kind: theorem
+signature:
+∀ (n : ℕ), ¬n % 2 = 0 → ¬n % 2 = 1 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.probability_boundedGood_exactZeroFirstInside_pow_lower
+kind: theorem
+signature:
+∀ {v : ℤ × ℤ} (B : Finset (ℤ × ℤ)) (γ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : ↑a ∈ γ.circuit)
+  (h0 : 0 % 2 = 0) (n b : ℕ),
+  (∀ j ≤ b, SquareIce.RaySpinka.zeroHeightWalkLength j ≤ n) →
+    SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry γ a ha 0 h0 n →
+      ∀ [inst : Fintype (SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension γ a 0 h0 n)]
+        [inst_1 : Nonempty (SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension γ a 0 h0 n)],
+        1 / 2 ≤
+            SquareIce.RaySpinka.Coupling.probability
+              (SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw γ a 0 h0 n)
+              {h |
+                SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                  (SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory B γ a 0 h0 n ↑h)} →
+          (1 / 2) ^ (b + 3) ≤
+            SquareIce.RaySpinka.Coupling.probability
+              (SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw γ a 0 h0 n)
+              {h |
+                SquareIce.RaySpinka.Cor43GenuineProbability.BoundedGoodCor43History B b
+                    (SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory B γ a 0 h0 n ↑h) ∧
+                  SquareIce.RaySpinka.Cor43GenuineProbability.HasExactZeroFirstInside B γ a h0 n h}
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.add_two_le_two_pow_succ._proof_1_1
+kind: theorem
+signature:
+∀ (b : ℕ), ¬0 < 2 → False
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: _private.SquareIce.Probability.RaySpinkaAnnularControlledReturn.0.SquareIce.RaySpinka.AnnularControlledReturn.half_pow_le_inv_two_mul
+kind: theorem
+signature:
+∀ (b : ℕ), (1 / 2) ^ (b + 2) ≤ 1 / (2 * (↑b + 2))
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaAnnularControlledReturn
+name: SquareIce.RaySpinka.AnnularControlledReturn.uniformWalkLaw_alternatingPath_singleton
+kind: theorem
+signature:
+∀ (n : ℕ),
+  (SquareIce.RaySpinka.uniformWalkLaw n).toOuterMeasure
+      {SquareIce.RaySpinka.AnnularControlledReturn.alternatingPath n} =
+    1 / ↑(2 ^ n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_SUMMARY declarations=27; implementation_artifacts=3; recursive closures restricted to propext, Classical.choice, Quot.sound

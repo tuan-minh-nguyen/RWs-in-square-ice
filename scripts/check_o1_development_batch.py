@@ -62,9 +62,27 @@ INTEGRATED_FROM_DEVELOPMENT = {
     "RaySpinkaMaximalEvenDomain.lean",
     "RaySpinkaObservationQuantile.lean",
     "RaySpinkaOrderedMaximalSearch.lean",
+    "RaySpinkaSourceProcessScale.lean",
+    "RaySpinkaSourceProcessPower.lean",
+    "RaySpinkaSourceProcessFinalLaw.lean",
+    "RaySpinkaActualFiniteHistoryLaw.lean",
+    "RaySpinkaFiniteHistorySecondResamplingClient.lean",
+    "RaySpinkaAdaptiveChargedHistoryClient.lean",
+    "O1CleanOuterCrossingClient.lean",
+    "O1CrossingRectification.lean",
+    "O1PhysicalOrderedFamily.lean",
+    "RaySpinkaActualInitialDomains.lean",
+    "RaySpinkaActualInitialMarginalClient.lean",
+    "RaySpinkaAnnularControlledReturn.lean",
+    "RaySpinkaIndependentFiniteHistory.lean",
+    "RaySpinkaMaximalDomainCommonInteriorClient.lean",
+    "RaySpinkaMaximalDomainSelectionFibre.lean",
+    "RaySpinkaSearchExteriorPosterior.lean",
+    "RaySpinkaSignedExteriorSplice.lean",
+    "RaySpinkaSourceScaleChoice.lean",
 }
 
-EXPECTED = 32
+EXPECTED = 22
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.']+)\s*$", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom)\b")
 

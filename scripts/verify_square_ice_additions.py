@@ -1505,6 +1505,14 @@ AUDITS = [
     "O1SignedReturnPrefixAudit.lean",
     "O1SmallExponentAudit.lean",
     "ContinuousArmHighThresholdTransferAudit.lean",
+    "RaySpinkaFiniteHistorySecondResamplingAudit.lean",
+    "ActualInitialMarginalAudit.lean",
+    "AnnularControlledReturnAudit.lean",
+    "O1PhysicalOrderedFamilyAudit.lean",
+    "RaySpinkaMaximalDomainCommonInteriorAudit.lean",
+    "AdaptiveChargedHistoryAudit.lean",
+    "O1CrossingRectificationAudit.lean",
+    "O1CleanOuterCrossingClientAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
