@@ -33,7 +33,38 @@ BATCHES = (
     "O1AdaptiveSearchBatch-20261205",
 )
 SUPERSEDED = {"O1UnpinnedOrderedCrossingTransfer.lean"}
-EXPECTED = 57
+
+# Only these already canonicalized O1 drafts are omitted from the draft
+# inventory. This does not certify any remaining development module.
+INTEGRATED_FROM_DEVELOPMENT = {
+    "ActualContinuousArmStatistics.lean",
+    "ActualContinuousCircuitDefect.lean",
+    "ContinuousArmSignTransfer.lean",
+    "ContinuousArmSourceProbability.lean",
+    "O1AEPhysicalCountMoments.lean",
+    "O1CommonRectangle.lean",
+    "O1CrossingReturnArc.lean",
+    "O1CrossingWinding.lean",
+    "O1PhysicalBandAssembly.lean",
+    "O1PhysicalNesting.lean",
+    "O1PhysicalNestingAlternation.lean",
+    "O1PhysicalNestingJordan.lean",
+    "O1SmallExponentIncrementTail.lean",
+    "RaySpinkaAbsoluteBoundaryLawBridge.lean",
+    "RaySpinkaActualOrderedInitialState.lean",
+    "RaySpinkaCertifiedEvenDomain.lean",
+    "RaySpinkaCommonDomainObservation.lean",
+    "RaySpinkaEvenDomainPadding.lean",
+    "RaySpinkaExactAbsoluteObservation.lean",
+    "RaySpinkaExactObservationRecursion.lean",
+    "RaySpinkaExactOrderedObservation.lean",
+    "RaySpinkaMaximalDomainSearch.lean",
+    "RaySpinkaMaximalEvenDomain.lean",
+    "RaySpinkaObservationQuantile.lean",
+    "RaySpinkaOrderedMaximalSearch.lean",
+}
+
+EXPECTED = 32
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.']+)\s*$", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom)\b")
 
@@ -44,7 +75,7 @@ def inventory(root):
         if not folder.is_dir():
             raise RuntimeError(f"Missing batch: {folder}")
         for path in sorted(folder.rglob("*.lean")):
-            if path.name in SUPERSEDED:
+            if path.name in SUPERSEDED or path.name in INTEGRATED_FROM_DEVELOPMENT:
                 continue
             rel = Path("SquareIce") / path.relative_to(folder)
             module = ".".join(rel.with_suffix("").parts)

@@ -1,0 +1,76 @@
+O1_COMPILER_METADATA Int.cast._at_.Int.cast._at_.Int.cast._at_._private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint.spec_0.spec_0.spec_1
+O1_COMPILER_METADATA Int.cast._at_.Int.cast._at_._private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint.spec_0.spec_0
+O1_COMPILER_METADATA Int.cast._at_._private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint.spec_0
+O1_SIGNATURE SquareIce.exists_lattice_continuousArmPairCount : ∀
+  {A B : Set.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int))} (x : Prod.{0, 0} Real Real) {r R : Real},
+  @LE.le.{0} Real Real.instLE r R →
+    (∀ (e : Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)),
+        @Membership.mem.{0, 0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int))
+            (Set.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)))
+            (@Set.instMembership.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)))
+            (@Union.union.{0} (Set.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)))
+              (@Set.instUnion.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int))) A B)
+            e →
+          And
+            (@Eq.{1} Int
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (@Prod.fst.{0, 0} Int Int (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) e))
+                  (@Prod.fst.{0, 0} Int Int (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) e))))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@Eq.{1} Int
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (@Prod.snd.{0, 0} Int Int (@Prod.snd.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) e))
+                  (@Prod.snd.{0, 0} Int Int (@Prod.fst.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) e))))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      ∃ n,
+        ∀ (m : Nat),
+          Iff
+            (SquareIce.HasContinuousAlternatingArms (SquareIce.latticeEdgeTrace A) (SquareIce.latticeEdgeTrace B) x r R
+              m)
+            (@LE.le.{0} Nat instLENat m n)
+O1_AXIOMS SquareIce.exists_lattice_continuousArmPairCount: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.latticeEdgeTrace : Set.{0} (Prod.{0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)) →
+  Set.{0} (Prod.{0, 0} Real Real)
+O1_AXIOMS SquareIce.latticeEdgeTrace: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.segment_endpoints_mem_enlarged_square : ∀ {x u v z : Prod.{0, 0} Real Real} {R : Real},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+      (@segment.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+        (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+        (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+          (@instSMulOfMul.{0} Real Real.instMul))
+        u v)
+      z →
+    @LE.le.{0} Real Real.instLE (SquareIce.squareDistance x z) R →
+      @LE.le.{0} Real Real.instLE (SquareIce.squareDistance u v)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+        And
+          (@LE.le.{0} Real Real.instLE (SquareIce.squareDistance x u)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) R
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@LE.le.{0} Real Real.instLE (SquareIce.squareDistance x v)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) R
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+O1_AXIOMS SquareIce.segment_endpoints_mem_enlarged_square: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.squareDistance_eq_dist : ∀ (x z : Prod.{0, 0} Real Real),
+  @Eq.{1} Real (SquareIce.squareDistance x z)
+    (@Dist.dist.{0} (Prod.{0, 0} Real Real)
+      (@PseudoMetricSpace.toDist.{0} (Prod.{0, 0} Real Real)
+        (@Prod.pseudoMetricSpaceMax.{0, 0} Real Real Real.pseudoMetricSpace Real.pseudoMetricSpace))
+      z x)
+O1_AXIOMS SquareIce.squareDistance_eq_dist: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE _private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint : Prod.{0, 0} Int Int →
+  Prod.{0, 0} Real Real
+O1_AXIOMS _private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint: [propext,
+ Classical.choice,
+ Quot.sound]
+O1_SIGNATURE _private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint.eq_1 : ∀
+  (z : Prod.{0, 0} Int Int),
+  @Eq.{1} (Prod.{0, 0} Real Real) (_private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint z)
+    (@Prod.mk.{0, 0} Real Real (@Int.cast.{0} Real Real.instIntCast (@Prod.fst.{0, 0} Int Int z))
+      (@Int.cast.{0} Real Real.instIntCast (@Prod.snd.{0, 0} Int Int z)))
+O1_AXIOMS _private.SquareIce.Components.ContinuousArmLocalSupport.0.SquareIce.latticePoint.eq_1: [propext,
+ Classical.choice,
+ Quot.sound]

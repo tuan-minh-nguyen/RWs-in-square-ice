@@ -1,0 +1,388 @@
+O1_SIGNATURE SquareIce.diagonalAnnulusMinParameter : Prod.{0, 0} Real Real →
+  Prod.{0, 0} Real Real → Prod.{0, 0} Real Real → Real
+O1_AXIOMS SquareIce.diagonalAnnulusMinParameter: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.diagonalAnnulusMinParameter._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+O1_AXIOMS SquareIce.diagonalAnnulusMinParameter._proof_1: [propext]
+O1_SIGNATURE SquareIce.diagonal_interpolation_mem_annulus_iff : ∀ (b₁ b₂ d₁ d₂ : Int),
+  Or (@Eq.{1} Int d₁ (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@Eq.{1} Int d₁ (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    Or (@Eq.{1} Int d₂ (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        (@Eq.{1} Int d₂ (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      ∀ (r R : Real),
+        have ρ := fun t =>
+          @Max.max.{0} Real Real.instMax
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast b₁)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) t
+                  (@Int.cast.{0} Real Real.instIntCast d₁))))
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast b₂)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) t
+                  (@Int.cast.{0} Real Real.instIntCast d₂))));
+        Iff
+          (∀ (t : Real),
+            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                t →
+              And (@LT.lt.{0} Real Real.instLT r (ρ t)) (@LE.le.{0} Real Real.instLE (ρ t) R))
+          (And
+            (And
+              (@LT.lt.{0} Real Real.instLT r
+                (ρ (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+              (@LE.le.{0} Real Real.instLE
+                (ρ (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) R))
+            (And
+              (And
+                (@LT.lt.{0} Real Real.instLT r
+                  (ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                (@LE.le.{0} Real Real.instLE
+                  (ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) R))
+              (@LT.lt.{0} Real Real.instLT r
+                (ρ
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))))
+O1_AXIOMS SquareIce.diagonal_interpolation_mem_annulus_iff: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.diagonal_interpolation_mem_annulus_iff._proof_1_4 : ∀ (b₁ b₂ d₁ d₂ : Int),
+  @LE.le.{0} Int Int.instLEInt
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (@Max.max.{0} Int Int.instMax (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁)
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@Max.max.{0} Int Int.instMax
+        (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁))
+        (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))) →
+    Not
+        (@LE.le.{0} Int Int.instLEInt
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@Max.max.{0} Int Int.instMax (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@Max.max.{0} Int Int.instMax
+              (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁))
+              (@Neg.neg.{0} Int Int.instNegInt
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂)))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+      False
+O1_AXIOMS SquareIce.diagonal_interpolation_mem_annulus_iff._proof_1_4: [propext, Quot.sound]
+O1_SIGNATURE SquareIce.diagonal_interpolation_mem_annulus_iff._proof_1_5 : ∀ (b₁ b₂ d₁ d₂ : Int),
+  Not
+      (@LE.le.{0} Int Int.instLEInt
+        (@Max.max.{0} Int Int.instMax
+          (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁))
+          (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂)))
+        (@Max.max.{0} Int Int.instMax (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁)
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))) →
+    Not
+        (@LE.le.{0} Int Int.instLEInt
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@Max.max.{0} Int Int.instMax (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@Max.max.{0} Int Int.instMax
+            (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁))
+            (@Neg.neg.{0} Int Int.instNegInt
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂)))) →
+      Not
+          (@Eq.{1} Int
+            (@Max.max.{0} Int Int.instMax
+              (@Neg.neg.{0} Int Int.instNegInt (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁))
+              (@Neg.neg.{0} Int Int.instNegInt
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂)))
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@Max.max.{0} Int Int.instMax (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₁ b₁)
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d₂ b₂))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+        False
+O1_AXIOMS SquareIce.diagonal_interpolation_mem_annulus_iff._proof_1_5: [propext, Quot.sound]
+O1_SIGNATURE SquareIce.diagonal_interpolation_mem_annulus_iff._simp_1_1 : ∀ {G : Type u_1} [inst : SubNegMonoid.{u_1} G]
+  (a b : G),
+  @Eq.{u_1 + 1} G
+    (@HAdd.hAdd.{u_1, u_1, u_1} G G G
+      (@instHAdd.{u_1} G
+        (@AddZero.toAdd.{u_1} G
+          (@AddZeroClass.toAddZero.{u_1} G
+            (@AddMonoid.toAddZeroClass.{u_1} G (@SubNegMonoid.toAddMonoid.{u_1} G inst)))))
+      a (@Neg.neg.{u_1} G (@SubNegMonoid.toNeg.{u_1} G inst) b))
+    (@HSub.hSub.{u_1, u_1, u_1} G G G (@instHSub.{u_1} G (@SubNegMonoid.toSub.{u_1} G inst)) a b)
+O1_AXIOMS SquareIce.diagonal_interpolation_mem_annulus_iff._simp_1_1: []
+O1_SIGNATURE SquareIce.diagonal_interpolation_mem_annulus_iff.match_1_2 : ∀ (r R : Real) (a b : Int)
+  (motive :
+    And
+        (And
+          (@LT.lt.{0} Real Real.instLT r
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))))
+          (@LE.le.{0} Real Real.instLE
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+            R))
+        (And
+          (And
+            (@LT.lt.{0} Real Real.instLT r
+              (@Max.max.{0} Real Real.instMax
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Int.cast.{0} Real Real.instIntCast a)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@Int.cast.{0} Real Real.instIntCast b)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+            (@LE.le.{0} Real Real.instLE
+              (@Max.max.{0} Real Real.instMax
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Int.cast.{0} Real Real.instIntCast a)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@Int.cast.{0} Real Real.instIntCast b)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              R))
+          (@LT.lt.{0} Real Real.instLT r
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))))) →
+      Prop)
+  (h :
+    And
+      (And
+        (@LT.lt.{0} Real Real.instLT r
+          (@Max.max.{0} Real Real.instMax
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Int.cast.{0} Real Real.instIntCast b)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))))
+        (@LE.le.{0} Real Real.instLE
+          (@Max.max.{0} Real Real.instMax
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Int.cast.{0} Real Real.instIntCast b)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+          R))
+      (And
+        (And
+          (@LT.lt.{0} Real Real.instLT r
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+          (@LE.le.{0} Real Real.instLE
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            R))
+        (@LT.lt.{0} Real Real.instLT r
+          (@Max.max.{0} Real Real.instMax
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Int.cast.{0} Real Real.instIntCast b)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))))),
+  (∀
+      (h₀ :
+        And
+          (@LT.lt.{0} Real Real.instLT r
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))))
+          (@LE.le.{0} Real Real.instLE
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+            R))
+      (h₁ :
+        And
+          (@LT.lt.{0} Real Real.instLT r
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+          (@LE.le.{0} Real Real.instLE
+            (@Max.max.{0} Real Real.instMax
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Int.cast.{0} Real Real.instIntCast a)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@Int.cast.{0} Real Real.instIntCast b)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            R))
+      (hm :
+        @LT.lt.{0} Real Real.instLT r
+          (@Max.max.{0} Real Real.instMax
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Int.cast.{0} Real Real.instIntCast a)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@Int.cast.{0} Real Real.instIntCast b)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))),
+      motive ⋯) →
+    motive h
+O1_AXIOMS SquareIce.diagonal_interpolation_mem_annulus_iff.match_1_2: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.diagonal_segment_subset_realSquareAnnulus_iff : ∀ (x u v : Prod.{0, 0} Real Real) (r R : Real),
+  Or
+      (@Eq.{1} Real
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.fst.{0, 0} Real Real v)
+          (@Prod.fst.{0, 0} Real Real u))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@Eq.{1} Real
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.fst.{0, 0} Real Real v)
+          (@Prod.fst.{0, 0} Real Real u))
+        (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+    Or
+        (@Eq.{1} Real
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.snd.{0, 0} Real Real v)
+            (@Prod.snd.{0, 0} Real Real u))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@Eq.{1} Real
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (@Prod.snd.{0, 0} Real Real v)
+            (@Prod.snd.{0, 0} Real Real u))
+          (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+      Iff
+        (@LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+          (@segment.{0, 0} Real (Prod.{0, 0} Real Real) Real.semiring Real.partialOrder
+            (@Prod.instAddCommMonoid.{0, 0} Real Real Real.instAddCommMonoid Real.instAddCommMonoid)
+            (@Prod.instSMul.{0, 0, 0} Real Real Real (@instSMulOfMul.{0} Real Real.instMul)
+              (@instSMulOfMul.{0} Real Real.instMul))
+            u v)
+          (SquareIce.realSquareAnnulus x r R))
+        (And
+          (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.realSquareAnnulus x r R) u)
+          (And
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.realSquareAnnulus x r R) v)
+            (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.realSquareAnnulus x r R)
+              (@DFunLike.coe.{1, 1, 1}
+                (@AffineMap.{0, 0, 0, 0, 0} Real Real Real (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) Real.instRing
+                  (@Ring.toAddCommGroup.{0} Real Real.instRing)
+                  (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@AddGroup.instAddTorsor.{0} Real
+                    (@AddGroupWithOne.toAddGroup.{0} Real (@Ring.toAddGroupWithOne.{0} Real Real.instRing)))
+                  (@Prod.instAddCommGroup.{0, 0} Real Real Real.instAddCommGroup Real.instAddCommGroup)
+                  (@Prod.instModule.{0, 0, 0} Real Real Real (@Ring.toSemiring.{0} Real Real.instRing)
+                    Real.instAddCommMonoid Real.instAddCommMonoid
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing)))
+                  (@Prod.instAddTorsor.{0, 0, 0, 0} Real Real Real Real Real.instAddGroup Real.instAddGroup
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup)
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup)))
+                Real (fun x => Prod.{0, 0} Real Real)
+                (@AffineMap.instFunLike.{0, 0, 0, 0, 0} Real Real Real (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+                  Real.instRing (@Ring.toAddCommGroup.{0} Real Real.instRing)
+                  (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@AddGroup.instAddTorsor.{0} Real
+                    (@AddGroupWithOne.toAddGroup.{0} Real (@Ring.toAddGroupWithOne.{0} Real Real.instRing)))
+                  (@Prod.instAddCommGroup.{0, 0} Real Real Real.instAddCommGroup Real.instAddCommGroup)
+                  (@Prod.instModule.{0, 0, 0} Real Real Real (@Ring.toSemiring.{0} Real Real.instRing)
+                    Real.instAddCommMonoid Real.instAddCommMonoid
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing)))
+                  (@Prod.instAddTorsor.{0, 0, 0, 0} Real Real Real Real Real.instAddGroup Real.instAddGroup
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup)
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup)))
+                (@AffineMap.lineMap.{0, 0, 0} Real (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) Real.instRing
+                  (@Prod.instAddCommGroup.{0, 0} Real Real Real.instAddCommGroup Real.instAddCommGroup)
+                  (@Prod.instModule.{0, 0, 0} Real Real Real (@Ring.toSemiring.{0} Real Real.instRing)
+                    Real.instAddCommMonoid Real.instAddCommMonoid
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                    (@Semiring.toModule.{0} Real (@Ring.toSemiring.{0} Real Real.instRing)))
+                  (@Prod.instAddTorsor.{0, 0, 0, 0} Real Real Real Real Real.instAddGroup Real.instAddGroup
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup)
+                    (@AddGroup.instAddTorsor.{0} Real Real.instAddGroup))
+                  u v)
+                (SquareIce.diagonalAnnulusMinParameter x u v)))))
+O1_AXIOMS SquareIce.diagonal_segment_subset_realSquareAnnulus_iff: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE SquareIce.diagonal_segment_subset_realSquareAnnulus_iff._simp_1_1 : ∀ {G : Type u_1}
+  [inst : SubNegMonoid.{u_1} G] (a b : G),
+  @Eq.{u_1 + 1} G
+    (@HAdd.hAdd.{u_1, u_1, u_1} G G G
+      (@instHAdd.{u_1} G
+        (@AddZero.toAdd.{u_1} G
+          (@AddZeroClass.toAddZero.{u_1} G
+            (@AddMonoid.toAddZeroClass.{u_1} G (@SubNegMonoid.toAddMonoid.{u_1} G inst)))))
+      a (@Neg.neg.{u_1} G (@SubNegMonoid.toNeg.{u_1} G inst) b))
+    (@HSub.hSub.{u_1, u_1, u_1} G G G (@instHSub.{u_1} G (@SubNegMonoid.toSub.{u_1} G inst)) a b)
+O1_AXIOMS SquareIce.diagonal_segment_subset_realSquareAnnulus_iff._simp_1_1: []
+O1_SIGNATURE SquareIce.realSquareAnnulus : Prod.{0, 0} Real Real → Real → Real → Set.{0} (Prod.{0, 0} Real Real)
+O1_AXIOMS SquareIce.realSquareAnnulus: [propext, Classical.choice, Quot.sound]
+O1_SIGNATURE _private.SquareIce.Components.ContinuousSquareAnnulus.0.SquareIce.abs_add_signedStep : ∀ (b d : Int),
+  Or (@Eq.{1} Int d (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@Eq.{1} Int d (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    ∀ (t : Real),
+      @Eq.{1} Real
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Int.cast.{0} Real Real.instIntCast b)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) t
+              (@Int.cast.{0} Real Real.instIntCast d))))
+        (@abs.{0} Real Real.lattice Real.instAddGroup
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@Int.cast.{0} Real Real.instIntCast (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) d b))
+            t))
+O1_AXIOMS _private.SquareIce.Components.ContinuousSquareAnnulus.0.SquareIce.abs_add_signedStep: [propext,
+ Classical.choice,
+ Quot.sound]

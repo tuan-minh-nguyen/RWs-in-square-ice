@@ -1,0 +1,526 @@
+SIGNATURE @SquareIce.RaySpinka.AdaptiveTerminalClient.explore_stopped_of_card : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  {M : Nat}
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData D M)]
+  {F : Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hFD :
+    ∀ (v : SquareIce.RaySpinka.MaximalEvenDomain.V),
+      @Membership.mem.{0, 0} SquareIce.RaySpinka.MaximalEvenDomain.V
+          (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+            SquareIce.RaySpinka.MaximalEvenDomain.V (@Finset.instSetLike.{0} SquareIce.RaySpinka.MaximalEvenDomain.V))
+          F v →
+        @Membership.mem.{0, 0} SquareIce.RaySpinka.MaximalEvenDomain.V (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice) D v)
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F)
+  (a root : SquareIce.RaySpinka.MaximalEvenDomain.V) (ha : a ∉ F) (P : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (p : Int → Prop) (s : @SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1)
+  {t : @SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1},
+  @Membership.mem.{0, 0} (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1)
+      (Set.{0} (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1))
+      (@Set.instMembership.{0} (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1))
+      (@PMF.support.{0} (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1)
+        (@SquareIce.RaySpinka.OrderedMaximalSearch.explore D inst M inst_1
+          (@SquareIce.RaySpinka.OrderedMaximalSearch.nextSite D inst M inst_1 F hFD hF a root ha P p)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@Finset.card.{0} SquareIce.RaySpinka.MaximalEvenDomain.V F)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          s))
+      t →
+    @Eq.{1} (Option.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D))
+      (@SquareIce.RaySpinka.OrderedMaximalSearch.nextSite D inst M inst_1 F hFD hF a root ha P p t)
+      (@Option.none.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D))
+AXIOMS @SquareIce.RaySpinka.AdaptiveTerminalClient.explore_stopped_of_card : [propext, Classical.choice, Quot.sound]
+SIGNATURE @SquareIce.RaySpinka.AdaptiveTerminalClient.explore_stopped_of_card._proof_1_1 : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  {M : Nat}
+  [inst_1 :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible D (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData D M)]
+  {F : Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (s : @SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState D inst M inst_1),
+  @LE.le.{0} Nat instLENat
+      (@Finset.card.{0} SquareIce.RaySpinka.MaximalEvenDomain.V
+        (@SDiff.sdiff.{0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+          (@Finset.instSDiff.{0} SquareIce.RaySpinka.MaximalEvenDomain.V fun a b =>
+            @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+          F (@SquareIce.RaySpinka.OrderedMaximalSearch.observedIn D inst M inst_1 F s)))
+      (@Finset.card.{0} SquareIce.RaySpinka.MaximalEvenDomain.V F) →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@Finset.card.{0} SquareIce.RaySpinka.MaximalEvenDomain.V
+            (@SDiff.sdiff.{0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+              (@Finset.instSDiff.{0} SquareIce.RaySpinka.MaximalEvenDomain.V fun a b =>
+                @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+              F (@SquareIce.RaySpinka.OrderedMaximalSearch.observedIn D inst M inst_1 F s)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@Finset.card.{0} SquareIce.RaySpinka.MaximalEvenDomain.V F)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+AXIOMS @SquareIce.RaySpinka.AdaptiveTerminalClient.explore_stopped_of_card._proof_1_1 : [propext,
+ Classical.choice,
+ Quot.sound]
+SIGNATURE @SquareIce.RaySpinka.AdaptiveTerminalClient.firstSearch_common_zero_boundary : ∀
+  {D E : Finset.{0} SquareIce.InfiniteVolume.Lattice} {M : Nat}
+  (hM :
+    ∀ (h : SquareIce.RaySpinka.FiniteHeight.Height01 D) (v : ↥D),
+      @LE.le.{0} Int Int.instLEInt
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@Subtype.val.{1} (↥D → Int)
+            (fun h =>
+              And
+                (∀ (v w : ↥D),
+                  SquareIce.ColoringAdjacent
+                      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                            D x)
+                        v)
+                      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                            D x)
+                        w) →
+                    @Eq.{1} Int
+                      (@abs.{0} Int instLatticeInt Int.instAddGroup
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (∀ (v : ↥D),
+                  @Membership.mem.{0, 0} (↥D) (Finset.{0} ↥D)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ↥D) (↥D) (@Finset.instSetLike.{0} ↥D))
+                      (SquareIce.RaySpinka.internalBoundary D) v →
+                    @Eq.{1} Int (h v)
+                      (SquareIce.RaySpinka.FiniteHeight.height01
+                        (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                          (fun x =>
+                            @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                              D x)
+                          v))))
+            h v))
+        (@Nat.cast.{0} Int instNatCastInt M))
+  [inst :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible
+      (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+        (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+      (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData
+        (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+          (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+        M)]
+  (hED :
+    @LE.le.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Preorder.toLE.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+        (@PartialOrder.toPreorder.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Finset.instPartialOrder.{0} SquareIce.InfiniteVolume.Lattice)))
+      E D)
+  (hD : SquareIce.RaySpinka.EvenDomainPadding.EvenBoundary D)
+  (hE : SquareIce.RaySpinka.EvenDomainPadding.EvenBoundary E)
+  [inst_1 : Fintype.{0} (SquareIce.RaySpinka.FiniteHeight.Height01 D)]
+  [inst_2 : Nonempty.{1} (SquareIce.RaySpinka.FiniteHeight.Height01 D)]
+  (k : SquareIce.RaySpinka.FiniteHeight.Height01 E) (F : Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (hFD :
+    @LE.le.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Preorder.toLE.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+        (@PartialOrder.toPreorder.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Finset.instPartialOrder.{0} SquareIce.InfiniteVolume.Lattice)))
+      F D)
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (a root : SquareIce.InfiniteVolume.Lattice)
+  (ha : a ∉ F) (P : SquareIce.InfiniteVolume.Lattice → Prop)
+  {t :
+    @SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+      (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+        (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+      (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst},
+  @Membership.mem.{0, 0}
+      (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+        (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+          (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+        (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst)
+      (Set.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst))
+      (@Set.instMembership.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst))
+      (@PMF.support.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst)
+        (@SquareIce.RaySpinka.ActualOrderedInitialState.firstSearch D E M hM inst hED hD hE inst_1 inst_2 k F hFD hF a
+          root ha P fun z => @Eq.{1} Int z (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+      t →
+    ∀ {G : Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V},
+      @Eq.{1} (Option.{0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V))
+          (@SquareIce.RaySpinka.OrderedMaximalSearch.possible
+            (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+              (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+            (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst F hF a root ha P
+            (fun z => @Eq.{1} Int z (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))) t)
+          (@Option.some.{0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V) G) →
+        ∀
+          {x y :
+            @SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+              (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+              M},
+          @Membership.mem.{0, 0}
+              (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                  (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                M)
+              (Set.{0}
+                (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                  M))
+              (@Set.instMembership.{0}
+                (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                  M))
+              (@PMF.support.{0}
+                (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                  M)
+                (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState.lowLaw
+                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                  (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst t))
+              x →
+            @Membership.mem.{0, 0}
+                (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                  M)
+                (Set.{0}
+                  (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                    M))
+                (@Set.instMembership.{0}
+                  (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                    M))
+                (@PMF.support.{0}
+                  (@SquareIce.RaySpinka.ExactAbsoluteObservation.AmbientSigned
+                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                    M)
+                  (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState.highLaw
+                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                    (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst t))
+                y →
+              ∀
+                (v :
+                  @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)),
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.RaySpinka.MaximalEvenDomain.V)
+                      SquareIce.RaySpinka.MaximalEvenDomain.V
+                      (@Finset.instSetLike.{0} SquareIce.RaySpinka.MaximalEvenDomain.V))
+                    (SquareIce.RaySpinka.MaximalEvenDomain.bd G)
+                    (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice
+                      (fun x =>
+                        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice
+                          (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                            SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice)
+                            D)
+                          x)
+                      v) →
+                  And
+                    (@Eq.{1} Int
+                      (@Subtype.val.{1}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                              SquareIce.InfiniteVolume.Lattice
+                              (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                          Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                  SquareIce.InfiniteVolume.Lattice
+                                  (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                              Int)
+                            (@Sublattice.{0}
+                              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                Int)
+                              (@Pi.instLattice.{0, 0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                (fun a => Int) fun i => instLatticeInt))
+                            (@SetLike.instMembership.{0, 0}
+                              (@Sublattice.{0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                  Int)
+                                (@Pi.instLattice.{0, 0}
+                                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                  (fun a => Int) fun i => instLatticeInt))
+                              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                Int)
+                              (@Sublattice.instSetLike.{0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                  Int)
+                                (@Pi.instLattice.{0, 0}
+                                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                  (fun a => Int) fun i => instLatticeInt)))
+                            (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                              (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice
+                                (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                            x)
+                        (@Subtype.val.{1}
+                          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                            (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                              SquareIce.InfiniteVolume.Lattice
+                              (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                          (fun h =>
+                            @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                              (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice
+                                (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                              (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData
+                                (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                  SquareIce.InfiniteVolume.Lattice
+                                  (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                                M)
+                              h)
+                          x)
+                        v)
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                    (@Eq.{1} Int
+                      (@Subtype.val.{1}
+                        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                            (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                              SquareIce.InfiniteVolume.Lattice
+                              (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                          Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0}
+                            (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                  SquareIce.InfiniteVolume.Lattice
+                                  (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                              Int)
+                            (@Sublattice.{0}
+                              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                Int)
+                              (@Pi.instLattice.{0, 0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                (fun a => Int) fun i => instLatticeInt))
+                            (@SetLike.instMembership.{0, 0}
+                              (@Sublattice.{0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                  Int)
+                                (@Pi.instLattice.{0, 0}
+                                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                  (fun a => Int) fun i => instLatticeInt))
+                              (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                  (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                    SquareIce.InfiniteVolume.Lattice
+                                    (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                Int)
+                              (@Sublattice.instSetLike.{0}
+                                (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D) →
+                                  Int)
+                                (@Pi.instLattice.{0, 0}
+                                  (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+                                    (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                      SquareIce.InfiniteVolume.Lattice
+                                      (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                                  (fun a => Int) fun i => instLatticeInt)))
+                            (SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice
+                              (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice
+                                (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                            x)
+                        (@Subtype.val.{1}
+                          (SquareIce.RaySpinkaPlanarFKG.PlanarHeight
+                            (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                              SquareIce.InfiniteVolume.Lattice
+                              (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D))
+                          (fun h =>
+                            @SquareIce.RaySpinkaPlanarFKG.SignedCondition
+                              (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                SquareIce.InfiniteVolume.Lattice
+                                (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                              (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData
+                                (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                                  SquareIce.InfiniteVolume.Lattice
+                                  (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+                                M)
+                              h)
+                          y)
+                        v)
+                      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+AXIOMS @SquareIce.RaySpinka.AdaptiveTerminalClient.firstSearch_common_zero_boundary : [propext,
+ Classical.choice,
+ Quot.sound]
+SIGNATURE @SquareIce.RaySpinka.AdaptiveTerminalClient.firstSearch_stopped : ∀
+  {D E : Finset.{0} SquareIce.InfiniteVolume.Lattice} {M : Nat}
+  (hM :
+    ∀ (h : SquareIce.RaySpinka.FiniteHeight.Height01 D) (v : ↥D),
+      @LE.le.{0} Int Int.instLEInt
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@Subtype.val.{1} (↥D → Int)
+            (fun h =>
+              And
+                (∀ (v w : ↥D),
+                  SquareIce.ColoringAdjacent
+                      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                            D x)
+                        v)
+                      (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                        (fun x =>
+                          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                              (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                            D x)
+                        w) →
+                    @Eq.{1} Int
+                      (@abs.{0} Int instLatticeInt Int.instAddGroup
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (∀ (v : ↥D),
+                  @Membership.mem.{0, 0} (↥D) (Finset.{0} ↥D)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ↥D) (↥D) (@Finset.instSetLike.{0} ↥D))
+                      (SquareIce.RaySpinka.internalBoundary D) v →
+                    @Eq.{1} Int (h v)
+                      (SquareIce.RaySpinka.FiniteHeight.height01
+                        (@Subtype.val.{1} (Prod.{0, 0} Int Int)
+                          (fun x =>
+                            @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+                              D x)
+                          v))))
+            h v))
+        (@Nat.cast.{0} Int instNatCastInt M))
+  [inst :
+    @SquareIce.RaySpinkaPlanarFKG.Admissible
+      (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+        (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+      (@SquareIce.RaySpinka.ExactAbsoluteObservation.boundedSignedData
+        (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+          (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+        M)]
+  (hED :
+    @LE.le.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Preorder.toLE.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+        (@PartialOrder.toPreorder.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Finset.instPartialOrder.{0} SquareIce.InfiniteVolume.Lattice)))
+      E D)
+  (hD : SquareIce.RaySpinka.EvenDomainPadding.EvenBoundary D)
+  (hE : SquareIce.RaySpinka.EvenDomainPadding.EvenBoundary E)
+  [inst_1 : Fintype.{0} (SquareIce.RaySpinka.FiniteHeight.Height01 D)]
+  [inst_2 : Nonempty.{1} (SquareIce.RaySpinka.FiniteHeight.Height01 D)]
+  (k : SquareIce.RaySpinka.FiniteHeight.Height01 E) (F : Finset.{0} SquareIce.InfiniteVolume.Lattice)
+  (hFD :
+    @LE.le.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Preorder.toLE.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+        (@PartialOrder.toPreorder.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Finset.instPartialOrder.{0} SquareIce.InfiniteVolume.Lattice)))
+      F D)
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (a root : SquareIce.InfiniteVolume.Lattice)
+  (ha : a ∉ F) (P : SquareIce.InfiniteVolume.Lattice → Prop) (p : Int → Prop)
+  {t :
+    @SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+      (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+        (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+      (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst},
+  @Membership.mem.{0, 0}
+      (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+        (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+          (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+        (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst)
+      (Set.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst))
+      (@Set.instMembership.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst))
+      (@PMF.support.{0}
+        (@SquareIce.RaySpinka.ExactAbsoluteObservation.OrderedObservationState
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+          (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst)
+        (@SquareIce.RaySpinka.ActualOrderedInitialState.firstSearch D E M hM inst hED hD hE inst_1 inst_2 k F hFD hF a
+          root ha P p))
+      t →
+    @Eq.{1}
+      (Option.{0}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)))
+      (@SquareIce.RaySpinka.OrderedMaximalSearch.nextSite
+        (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+          (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)
+        (@FinsetCoe.fintype.{0} SquareIce.InfiniteVolume.Lattice D) M inst F ⋯ hF a root ha P p t)
+      (@Option.none.{0}
+        (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice
+          (@SetLike.coe.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.InfiniteVolume.Lattice
+            (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice) D)))
+AXIOMS @SquareIce.RaySpinka.AdaptiveTerminalClient.firstSearch_stopped : [propext, Classical.choice, Quot.sound]
+SIGNATURE @SquareIce.RaySpinka.AdaptiveTerminalClient.instDecidable_squareIce : (p : Prop) → Decidable p
+AXIOMS @SquareIce.RaySpinka.AdaptiveTerminalClient.instDecidable_squareIce : [propext, Classical.choice, Quot.sound]
+AUDITED_MODULE @SquareIce.Probability.RaySpinkaAdaptiveTerminalClient DECLARATIONS=5

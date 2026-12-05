@@ -1,14 +1,15 @@
-@arrivalTime : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
+@ArrivalCount.arrivalTime : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
 @arrivalNCard : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℝ → Ω → ℕ
 @arrivalNCardNN : {Ω : Type u_1} → (ℕ → Ω → ℝ) → NNReal → Ω → ℕ
 @GoodPath : {Ω : Type u_1} → (ℕ → Ω → ℝ) → Ω → Prop
 @goodPath_of_pos_tendsto : ∀ {Ω : Type u_1} {T : ℕ → Ω → ℝ} {ω : Ω},
-  (∀ (i : ℕ), 0 < T i ω) → Filter.Tendsto (fun n => arrivalTime T n ω) Filter.atTop Filter.atTop → GoodPath T ω
+  (∀ (i : ℕ), 0 < T i ω) →
+    Filter.Tendsto (fun n => ArrivalCount.arrivalTime T n ω) Filter.atTop Filter.atTop → GoodPath T ω
 @jumpClock : {Ω : Type u_1} → (T : ℕ → Ω → ℝ) → (ω : Ω) → GoodPath T ω → JumpClock
 @arrival_set_eq_Iio : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω) (h : GoodPath T ω) (t : ℝ),
-  {n | arrivalTime T (n + 1) ω ≤ t} = Set.Iio ((jumpClock T ω h).count t)
+  {n | ArrivalCount.arrivalTime T (n + 1) ω ≤ t} = Set.Iio ((jumpClock T ω h).count t)
 @finite_arrival_set : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
-  GoodPath T ω → ∀ (t : ℝ), {n | arrivalTime T (n + 1) ω ≤ t}.Finite
+  GoodPath T ω → ∀ (t : ℝ), {n | ArrivalCount.arrivalTime T (n + 1) ω ≤ t}.Finite
 @arrivalNCard_eq_jumpClock_count : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω) (h : GoodPath T ω) (t : ℝ),
   arrivalNCard T t ω = (jumpClock T ω h).count t
 @arrivalNCardNN_eq_jumpClock_count : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω) (h : GoodPath T ω) (t : NNReal),
@@ -16,19 +17,21 @@
 @arrivalNCard_eq_natFind : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω) (h : GoodPath T ω) (t : ℝ),
   arrivalNCard T t ω = Nat.find ⋯
 @arrivalNCard_eq_zero_iff : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
-  GoodPath T ω → ∀ (t : ℝ), arrivalNCard T t ω = 0 ↔ t < arrivalTime T 1 ω
+  GoodPath T ω → ∀ (t : ℝ), arrivalNCard T t ω = 0 ↔ t < ArrivalCount.arrivalTime T 1 ω
 @arrivalNCard_eq_succ_iff : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
   GoodPath T ω →
-    ∀ (t : ℝ) (n : ℕ), arrivalNCard T t ω = n + 1 ↔ arrivalTime T (n + 1) ω ≤ t ∧ t < arrivalTime T (n + 2) ω
+    ∀ (t : ℝ) (n : ℕ),
+      arrivalNCard T t ω = n + 1 ↔ ArrivalCount.arrivalTime T (n + 1) ω ≤ t ∧ t < ArrivalCount.arrivalTime T (n + 2) ω
 @arrivalNCard_arrivalTime : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
-  GoodPath T ω → ∀ (n : ℕ), arrivalNCard T (arrivalTime T (n + 1) ω) ω = n + 1
+  GoodPath T ω → ∀ (n : ℕ), arrivalNCard T (ArrivalCount.arrivalTime T (n + 1) ω) ω = n + 1
 @arrivalNCard_eq_zero_of_neg : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
   GoodPath T ω → ∀ {t : ℝ}, t < 0 → arrivalNCard T t ω = 0
 @arrivalNCard_zero : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω), GoodPath T ω → arrivalNCard T 0 ω = 0
 @arrivalNCardNN_zero : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω), GoodPath T ω → arrivalNCardNN T 0 ω = 0
 @arrivalNCardNN_of_gap : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
   GoodPath T ω →
-    ∀ (t : NNReal) (k : ℕ), arrivalTime T k ω ≤ ↑t ∧ ↑t < arrivalTime T (k + 1) ω → arrivalNCardNN T t ω = k
+    ∀ (t : NNReal) (k : ℕ),
+      ArrivalCount.arrivalTime T k ω ≤ ↑t ∧ ↑t < ArrivalCount.arrivalTime T (k + 1) ω → arrivalNCardNN T t ω = k
 @monotone_arrivalNCard : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω), GoodPath T ω → Monotone fun t => arrivalNCard T t ω
 @measurable_arrivalNCard : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
   GoodPath T ω → Measurable fun t => arrivalNCard T t ω

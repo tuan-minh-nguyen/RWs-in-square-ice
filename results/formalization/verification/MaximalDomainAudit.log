@@ -1,0 +1,1248 @@
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_initial_disagreement_query._simp_1_2
+kind: theorem
+signature:
+∀ {n : ℕ} {z : ℤ × ℤ},
+  (z ∈ SquareIce.RaySpinka.diamond n) = ((-↑n ≤ z.1 ∧ z.1 ≤ ↑n ∧ -↑n ≤ z.2 ∧ z.2 ≤ ↑n) ∧ z.1.natAbs + z.2.natAbs ≤ n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search_spec._proof_1_5
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} (n : ℕ) (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  (F \ S).card < n + 1 →
+    ∀ (E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+      (h : (SquareIce.RaySpinka.MaximalEvenDomain.bd E \ S).Nonempty),
+      (F \ Insert.insert (Classical.choose h) S).card < (F \ S).card →
+        ¬(F \ Insert.insert (Classical.choose h) S).card < n → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.admissible_filled_union
+kind: theorem
+signature:
+∀ {F E G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop},
+  SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+    a ∉ F →
+      SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P E →
+        SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P G →
+          SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P
+              (SquareIce.RaySpinka.MaximalEvenDomain.fill F (E ∪ G) a) ∧
+            E ⊆ SquareIce.RaySpinka.MaximalEvenDomain.fill F (E ∪ G) a ∧
+              G ⊆ SquareIce.RaySpinka.MaximalEvenDomain.fill F (E ∪ G) a
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.congr_simp
+kind: theorem
+signature:
+∀ {F F_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} (e_F : F = F_1)
+  {a a_1 : SquareIce.RaySpinka.MaximalEvenDomain.V} (e_a : a = a_1)
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root root_1 : SquareIce.RaySpinka.MaximalEvenDomain.V),
+  root = root_1 →
+    ∀ (P P_1 : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop),
+      P = P_1 →
+        ∀ (good good_1 : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop),
+          good = good_1 →
+            ∀ (a_2 a_3 : ℕ),
+              a_2 = a_3 →
+                ∀ (a_4 a_5 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+                  a_4 = a_5 →
+                    SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good a_2 a_4 =
+                      SquareIce.RaySpinka.MaximalEvenDomain.search (e_F ▸ hF) (e_F ▸ e_a ▸ ha) root_1 P_1 good_1 a_3 a_5
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_boundary_properties._simp_1_3
+kind: theorem
+signature:
+∀ {m n : ℤ}, Even (m + n) = (Even m ↔ Even n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.bd_subset
+kind: theorem
+signature:
+∀ (D : Finset SquareIce.RaySpinka.MaximalEvenDomain.V), SquareIce.RaySpinka.MaximalEvenDomain.bd D ⊆ D
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore_connected
+kind: theorem
+signature:
+SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.good
+kind: definition
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible_correct
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} {S E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S = Option.some E →
+    SquareIce.RaySpinka.MaximalEvenDomain.bd E ⊆ S →
+      SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) E ∧
+        ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+          SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) G → G ⊆ E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearchClient; name=SquareIce.RaySpinka.MaximalEvenDomain.Client.target._closed_1; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target_mem_protectedCore._simp_1_3
+kind: theorem
+signature:
+∀ {n : ℕ} {z : ℤ × ℤ},
+  (z ∈ SquareIce.RaySpinka.diamond n) = ((-↑n ≤ z.1 ∧ z.1 ≤ ↑n ∧ -↑n ≤ z.2 ∧ z.2 ≤ ↑n) ∧ z.1.natAbs + z.2.natAbs ≤ n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.good_nontrivial
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.good SquareIce.RaySpinka.MaximalEvenDomain.Client.target ∧
+  ¬SquareIce.RaySpinka.MaximalEvenDomain.Client.good (1, 0)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.unobserved_card_decrease
+kind: theorem
+signature:
+∀ {F S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  v ∈ F → v ∉ S → (F \ Insert.insert v S).card < (F \ S).card
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+            (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+              ℕ →
+                Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+                  Finset SquareIce.RaySpinka.MaximalEvenDomain.V ×
+                    Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.bd_union_subset
+kind: theorem
+signature:
+∀ (E G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.bd (E ∪ G) ⊆
+    SquareIce.RaySpinka.MaximalEvenDomain.bd E ∪ SquareIce.RaySpinka.MaximalEvenDomain.bd G
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_and_core_card
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.cap.card = 13 ∧
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore.card = 5
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.reach_symm
+kind: theorem
+signature:
+∀ {S : Set SquareIce.RaySpinka.MaximalEvenDomain.V} {v w : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.Reach S v w → SquareIce.RaySpinka.MaximalEvenDomain.Reach S w v
+recursive_axioms: []
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearchClient; name=SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor._closed_1; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_boundary_properties._simp_1_1
+kind: theorem
+signature:
+∀ {m n : ℕ}, Even (m + n) = (Even m ↔ Even n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.mem_bd_iff
+kind: theorem
+signature:
+∀ {D : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd D ↔ v ∈ D ∧ ∃ w ∉ D, SquareIce.ColoringAdjacent v w
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearch; name=_private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.splitter._boxed; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible.congr_simp
+kind: theorem
+signature:
+∀ {F F_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} (e_F : F = F_1)
+  {a a_1 : SquareIce.RaySpinka.MaximalEvenDomain.V} (e_a : a = a_1)
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root root_1 : SquareIce.RaySpinka.MaximalEvenDomain.V),
+  root = root_1 →
+    ∀ (P P_1 : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop),
+      P = P_1 →
+        ∀ (good good_1 : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop),
+          good = good_1 →
+            ∀ (S S_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+              S = S_1 →
+                SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S =
+                  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible (e_F ▸ hF) (e_F ▸ e_a ▸ ha) root_1 P_1 good_1
+                    S_1
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.mem_bd_of_subset
+kind: theorem
+signature:
+∀ {E D : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  E ⊆ D →
+    ∀ {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+      v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd D → v ∈ E → v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.exists_largest._simp_1_2
+kind: theorem
+signature:
+∀ {α : Type u_1} {s t : Finset α}, (s ∈ t.powerset) = (s ⊆ t)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.exists_largest._simp_1_1
+kind: theorem
+signature:
+∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.reach_fill_to_root
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F →
+    SquareIce.RaySpinka.FiniteAlternating.VertexConnected (↑F)ᶜ →
+      SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑U →
+        ∀ {a root v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+          a ∉ F →
+            root ∈ U →
+              SquareIce.RaySpinka.MaximalEvenDomain.Reach (↑F) v root →
+                v ∈ SquareIce.RaySpinka.MaximalEvenDomain.fill F U a →
+                  SquareIce.RaySpinka.MaximalEvenDomain.Reach (↑(SquareIce.RaySpinka.MaximalEvenDomain.fill F U a)) v
+                    root
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearch; name=_private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.splitter._redArg._boxed; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search_spec._proof_1_1
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  (F \ S).card < 0 → False
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.exists_largest
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop},
+  SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+    a ∉ F →
+      (∃ E, SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P E) →
+        ∃ E,
+          SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P E ∧
+            ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+              SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P G → G ⊆ E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.query_preserves_interior
+kind: theorem
+signature:
+∀ {E G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  G ⊆ E →
+    ∀ {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+      v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd E → v ∉ G ∨ v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd G
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.run
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V × Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search._f
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+            (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+              (x : ℕ) →
+                Nat.below (motive := fun x =>
+                    Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+                      Finset SquareIce.RaySpinka.MaximalEvenDomain.V ×
+                        Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V))
+                    x →
+                  Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+                    Finset SquareIce.RaySpinka.MaximalEvenDomain.V ×
+                      Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_boundary_properties._simp_1_2
+kind: theorem
+signature:
+∀ {n : ℤ}, Even n.natAbs = Even n
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.match_1
+kind: definition
+signature:
+(motive : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → Sort u_1) →
+  (x : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)) →
+    (Unit → motive Option.none) →
+      ((E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive (Option.some E)) → motive x
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_1.eq_2
+kind: theorem
+signature:
+∀ (motive : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → Sort u_1)
+  (E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) (h_1 : Unit → motive Option.none)
+  (h_2 : (E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive (Option.some E)),
+  (match Option.some E with
+    | Option.none => h_1 ()
+    | Option.some E => h_2 E) =
+    h_2 E
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor.eq_1
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor = (3, 3)
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target_mem_cap._simp_1_3
+kind: theorem
+signature:
+∀ {n : ℕ} {z : ℤ × ℤ},
+  (z ∈ SquareIce.RaySpinka.diamond n) = ((-↑n ≤ z.1 ∧ z.1 ≤ ↑n ∧ -↑n ≤ z.2 ∧ z.2 ≤ ↑n) ∧ z.1.natAbs + z.2.natAbs ≤ n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.Step
+kind: definition
+signature:
+Set SquareIce.RaySpinka.MaximalEvenDomain.V →
+  SquareIce.RaySpinka.MaximalEvenDomain.V → SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+            (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+              Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target_mem_cap
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.target ∈ SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.largestWith.eq_1
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (Q : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop),
+  SquareIce.RaySpinka.MaximalEvenDomain.largestWith✝ hF ha root Q =
+    if h : ∃ E, SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root Q E then
+      Option.some (Classical.choose (SquareIce.RaySpinka.MaximalEvenDomain.exists_largest hF ha h))
+    else Option.none
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.fill_subset
+kind: theorem
+signature:
+∀ (F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) (a : SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.fill F U a ⊆ F
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.run_spec
+kind: theorem
+signature:
+Disjoint SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore SquareIce.RaySpinka.MaximalEvenDomain.Client.run.1 ∧
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.run.2 = Option.some SquareIce.RaySpinka.MaximalEvenDomain.Client.cap ∧
+    SquareIce.RaySpinka.MaximalEvenDomain.bd SquareIce.RaySpinka.MaximalEvenDomain.Client.cap ⊆
+        SquareIce.RaySpinka.MaximalEvenDomain.Client.run.1 ∧
+      SquareIce.RaySpinka.MaximalEvenDomain.Admissible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+          SquareIce.RaySpinka.MaximalEvenDomain.Client.target
+          SquareIce.RaySpinka.MaximalEvenDomain.Client.actualPredicate
+          SquareIce.RaySpinka.MaximalEvenDomain.Client.cap ∧
+        ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+          SquareIce.RaySpinka.MaximalEvenDomain.Admissible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+              SquareIce.RaySpinka.MaximalEvenDomain.Client.target
+              SquareIce.RaySpinka.MaximalEvenDomain.Client.actualPredicate G →
+            G ⊆ SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor_not_mem
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor ∉ SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search_observations_disjoint
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) (n : ℕ)
+  (S I : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  (F \ S).card < n →
+    (∀ (v : SquareIce.RaySpinka.MaximalEvenDomain.V), P v → v ∉ I) →
+      Disjoint I S → Disjoint I (SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good n S).1
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.eq_2
+kind: theorem
+signature:
+∀ (motive : ℕ → Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Sort u_1) (n : ℕ)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+  (h_1 : (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive 0 S)
+  (h_2 : (n : ℕ) → (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive n.succ S),
+  (match n.succ, S with
+    | 0, S => h_1 S
+    | n.succ, S => h_2 n S) =
+    h_2 n S
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore.eq_1
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore = SquareIce.RaySpinka.diamond 1
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.actual_of_boundary_observed
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} {S E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S)
+      E →
+    SquareIce.RaySpinka.MaximalEvenDomain.bd E ⊆ S →
+      SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_simplyConnected
+kind: theorem
+signature:
+SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.eq_1
+kind: theorem
+signature:
+∀ (motive : ℕ → Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Sort u_1)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+  (h_1 : (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive 0 S)
+  (h_2 : (n : ℕ) → (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive n.succ S),
+  (match 0, S with
+    | 0, S => h_1 S
+    | n.succ, S => h_2 n S) =
+    h_1 S
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_boundary_properties
+kind: theorem
+signature:
+∀ {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd SquareIce.RaySpinka.MaximalEvenDomain.Client.cap →
+    SquareIce.RaySpinka.EvenVertex v ∧
+      SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted v ∧ SquareIce.RaySpinka.MaximalEvenDomain.Client.good v
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_initial_disagreement_query
+kind: theorem
+signature:
+(SquareIce.RaySpinka.MaximalEvenDomain.bd SquareIce.RaySpinka.MaximalEvenDomain.Client.cap \ ∅).Nonempty
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target_mem_protectedCore
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.target ∈ SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.Reach
+kind: definition
+signature:
+Set SquareIce.RaySpinka.MaximalEvenDomain.V →
+  SquareIce.RaySpinka.MaximalEvenDomain.V → SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.connected_union
+kind: theorem
+signature:
+∀ {E G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  root ∈ E →
+    root ∈ G →
+      SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑E →
+        SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑G →
+          SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑(E ∪ G)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted
+kind: definition
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.V
+kind: definition
+signature:
+Type
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible_congr
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good good' : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  (∀ v ∈ S, good v ↔ good' v) →
+    SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S =
+      SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good' S
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.Admissible
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+  SquareIce.RaySpinka.MaximalEvenDomain.V →
+    (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) → Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearch; name=_private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.splitter._redArg; no kernel ConstantInfo
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearchClient; name=SquareIce.RaySpinka.MaximalEvenDomain.Client.target._closed_0; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.run_spec.match_1_1
+kind: definition
+signature:
+(motive : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → Sort u_1) →
+  (x : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)) →
+    (Unit → motive Option.none) →
+      ((E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive (Option.some E)) → motive x
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible_none_iff
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S = Option.none ↔
+    ¬∃ E,
+        SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root
+          (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S) E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted_excludes_core
+kind: theorem
+signature:
+∀ (v : SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted v →
+    v ∉ SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.good.eq_1
+kind: theorem
+signature:
+∀ (v : SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.good v = (SquareIce.RaySpinka.FiniteAlternating.parityHeight v = 0)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_3.splitter
+kind: definition
+signature:
+(motive : ℕ → Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Sort u_1) →
+  (x : ℕ) →
+    (x_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) →
+      ((S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive 0 S) →
+        ((n : ℕ) → (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive n.succ S) → motive x x_1
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.instDecidable_squareIce
+kind: definition
+signature:
+(p : Prop) → Decidable p
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target.eq_1
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.target = (0, 0)
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.bd_fill_subset
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F →
+    SquareIce.RaySpinka.FiniteAlternating.VertexConnected (↑F)ᶜ →
+      ∀ {a : SquareIce.RaySpinka.MaximalEvenDomain.V},
+        a ∉ F →
+          SquareIce.RaySpinka.MaximalEvenDomain.bd (SquareIce.RaySpinka.MaximalEvenDomain.fill F U a) ⊆
+            SquareIce.RaySpinka.MaximalEvenDomain.bd U
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearchClient; name=SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor._closed_0; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.bd
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Finset SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search._sunfold
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+            (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+              ℕ →
+                Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+                  Finset SquareIce.RaySpinka.MaximalEvenDomain.V ×
+                    Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_1.eq_1
+kind: theorem
+signature:
+∀ (motive : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → Sort u_1) (h_1 : Unit → motive Option.none)
+  (h_2 : (E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive (Option.some E)),
+  (match Option.none with
+    | Option.none => h_1 ()
+    | Option.some E => h_2 E) =
+    h_1 ()
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.fill
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+  Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+    SquareIce.RaySpinka.MaximalEvenDomain.V → Finset SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.adj_symm
+kind: theorem
+signature:
+∀ {v w : SquareIce.RaySpinka.MaximalEvenDomain.V}, SquareIce.ColoringAdjacent v w → SquareIce.ColoringAdjacent w v
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.outside_step
+kind: theorem
+signature:
+∀ {U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a v w : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  v ∉ U →
+    SquareIce.ColoringAdjacent v w →
+      SquareIce.RaySpinka.MaximalEvenDomain.Outside U a w → SquareIce.RaySpinka.MaximalEvenDomain.Outside U a v
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_admissible_compatible
+kind: theorem
+signature:
+∀ (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.Admissible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.target
+    (SquareIce.RaySpinka.MaximalEvenDomain.Compatible SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted
+      SquareIce.RaySpinka.MaximalEvenDomain.Client.good S)
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_IMPLEMENTATION_ARTIFACT module=SquareIce.Probability.RaySpinkaMaximalDomainSearch; name=_private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_1.splitter._redArg; no kernel ConstantInfo
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.match_3
+kind: definition
+signature:
+(motive : ℕ → Finset SquareIce.RaySpinka.MaximalEvenDomain.V → Sort u_1) →
+  (x : ℕ) →
+    (x_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) →
+      ((S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive 0 S) →
+        ((n : ℕ) → (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive n.succ S) → motive x x_1
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.protected_subset_of_admissible
+kind: theorem
+signature:
+∀ {F I E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop},
+  SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑I →
+    root ∈ I →
+      (∀ (v : SquareIce.RaySpinka.MaximalEvenDomain.V), P v → v ∉ I) →
+        SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root P E →
+          I ⊆ E ∧ Disjoint I (SquareIce.RaySpinka.MaximalEvenDomain.bd E)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search_spec
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) (n : ℕ)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  (F \ S).card < n →
+    have out := SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good n S;
+    S ⊆ out.1 ∧
+      (∀ v ∈ out.1,
+          v ∉ S →
+            P v ∧
+              ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+                SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun w => P w ∧ good w) G →
+                  v ∉ G ∨ v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd G) ∧
+        match out.2 with
+        | Option.none => ¬∃ E, SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) E
+        | Option.some E =>
+          SquareIce.RaySpinka.MaximalEvenDomain.bd E ⊆ out.1 ∧
+            SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) E ∧
+              ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+                SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) G → G ⊆ E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.target
+kind: definition
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_initial_largestPossible
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.largestPossible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_simplyConnected
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor_not_mem
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.target SquareIce.RaySpinka.MaximalEvenDomain.Client.permitted
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.good ∅ =
+  Option.some SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.eq_1
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (x : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good 0 x = (x, Option.none)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.reach_mono
+kind: theorem
+signature:
+∀ {S T : Set SquareIce.RaySpinka.MaximalEvenDomain.V},
+  S ⊆ T →
+    ∀ {v w : SquareIce.RaySpinka.MaximalEvenDomain.V},
+      SquareIce.RaySpinka.MaximalEvenDomain.Reach S v w → SquareIce.RaySpinka.MaximalEvenDomain.Reach T v w
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.outside_of_reach
+kind: theorem
+signature:
+∀ {U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a v w : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.Outside U a v →
+    SquareIce.RaySpinka.MaximalEvenDomain.Reach (↑U)ᶜ v w → SquareIce.RaySpinka.MaximalEvenDomain.Outside U a w
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: _private.SquareIce.Probability.RaySpinkaMaximalEvenDomain.0.SquareIce.RaySpinka.MaximalEvenDomain.reach_fill_complement
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F →
+    SquareIce.RaySpinka.FiniteAlternating.VertexConnected (↑F)ᶜ →
+      ∀ {a v w : SquareIce.RaySpinka.MaximalEvenDomain.V},
+        a ∉ F →
+          SquareIce.RaySpinka.MaximalEvenDomain.Outside U a v →
+            SquareIce.RaySpinka.MaximalEvenDomain.Reach (↑U)ᶜ v w →
+              SquareIce.RaySpinka.MaximalEvenDomain.Reach (↑(SquareIce.RaySpinka.MaximalEvenDomain.fill F U a))ᶜ v w
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.boundary_height_constant
+kind: theorem
+signature:
+∀ {E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected E →
+    ∀ (h : ↥E → ℤ),
+      (∀ (u v : ↥E), SquareIce.ColoringAdjacent ↑u ↑v → |h u - h v| = 1) →
+        (∀ v ∈ SquareIce.RaySpinka.internalBoundary E, SquareIce.RaySpinka.EvenVertex ↑v ∧ ↑(h v) = 0) →
+          ∀ a ∈ SquareIce.RaySpinka.internalBoundary E, ∀ v ∈ SquareIce.RaySpinka.internalBoundary E, h v = h a
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.Compatible
+kind: definition
+signature:
+(SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+  (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+    Finset SquareIce.RaySpinka.MaximalEvenDomain.V → SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor
+kind: definition
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: []
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.exteriorAnchor_not_mem._simp_1_3
+kind: theorem
+signature:
+∀ {n : ℕ} {z : ℤ × ℤ},
+  (z ∈ SquareIce.RaySpinka.diamond n) = ((-↑n ≤ z.1 ∧ z.1 ≤ ↑n ∧ -↑n ≤ z.2 ∧ z.2 ≤ ↑n) ∧ z.1.natAbs + z.2.natAbs ≤ n)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.search.match_1.splitter
+kind: definition
+signature:
+(motive : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → Sort u_1) →
+  (x : Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)) →
+    (Unit → motive Option.none) →
+      ((E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) → motive (Option.some E)) → motive x
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search._unsafe_rec
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+            (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) →
+              ℕ →
+                Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+                  Finset SquareIce.RaySpinka.MaximalEvenDomain.V ×
+                    Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.compatible_antitone
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} {S T : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  S ⊆ T →
+    ∀ {E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+      SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root
+          (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good T) E →
+        SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root
+          (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S) E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.eq_2
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (x : Finset SquareIce.RaySpinka.MaximalEvenDomain.V) (n : ℕ),
+  SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good n.succ x =
+    match SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good x with
+    | Option.none => (x, Option.none)
+    | Option.some E =>
+      if h : (SquareIce.RaySpinka.MaximalEvenDomain.bd E \ x).Nonempty then
+        SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good n (Insert.insert (Classical.choose h) x)
+      else (x, Option.some E)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.search.eq_def
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) (x : ℕ)
+  (x_1 : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good x x_1 =
+    match x, x_1 with
+    | 0, S => (S, Option.none)
+    | n.succ, S =>
+      match SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S with
+      | Option.none => (S, Option.none)
+      | Option.some E =>
+        if h : (SquareIce.RaySpinka.MaximalEvenDomain.bd E \ S).Nonempty then
+          SquareIce.RaySpinka.MaximalEvenDomain.search hF ha root P good n (Insert.insert (Classical.choose h) S)
+        else (S, Option.some E)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.simplyConnected_fill
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑U →
+        ∀ {a : SquareIce.RaySpinka.MaximalEvenDomain.V},
+          a ∉ F →
+            SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected
+              (SquareIce.RaySpinka.MaximalEvenDomain.fill F U a)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.instDecidable_squareIce
+kind: definition
+signature:
+(p : Prop) → Decidable p
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_admissible_actual
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Admissible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.target SquareIce.RaySpinka.MaximalEvenDomain.Client.actualPredicate
+  SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.Outside
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V →
+  SquareIce.RaySpinka.MaximalEvenDomain.V → SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.query_spec
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} {S E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S = Option.some E →
+    ∀ {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+      v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd E →
+        v ∈ F ∧
+          P v ∧
+            ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+              SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun w => P w ∧ good w) G →
+                v ∉ G ∨ v ∈ SquareIce.RaySpinka.MaximalEvenDomain.bd G
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap.eq_1
+kind: theorem
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.Client.cap = SquareIce.RaySpinka.diamond 2
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible.eq_1
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  (root : SquareIce.RaySpinka.MaximalEvenDomain.V) (P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop)
+  (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S =
+    SquareIce.RaySpinka.MaximalEvenDomain.largestWith✝ hF ha root
+      (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: _private.SquareIce.Probability.RaySpinkaMaximalDomainSearch.0.SquareIce.RaySpinka.MaximalEvenDomain.largestWith
+kind: definition
+signature:
+{F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} →
+  {a : SquareIce.RaySpinka.MaximalEvenDomain.V} →
+    SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F →
+      a ∉ F →
+        SquareIce.RaySpinka.MaximalEvenDomain.V →
+          (SquareIce.RaySpinka.MaximalEvenDomain.V → Prop) → Option (Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.notMem_fill_iff
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F →
+    SquareIce.RaySpinka.FiniteAlternating.VertexConnected (↑F)ᶜ →
+      ∀ {a v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+        a ∉ F →
+          (v ∉ SquareIce.RaySpinka.MaximalEvenDomain.fill F U a ↔ SquareIce.RaySpinka.MaximalEvenDomain.Outside U a v)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap_boundary_properties._proof_1_5
+kind: theorem
+signature:
+∀ {v : SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.latticeRadius v = 2 → SquareIce.RaySpinka.latticeRadius v ≤ 1 → False
+recursive_axioms: [propext, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.largestPossible_some
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root a : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  (hF : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} {S E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.largestPossible hF ha root P good S = Option.some E →
+    SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S)
+        E ∧
+      ∀ (G : Finset SquareIce.RaySpinka.MaximalEvenDomain.V),
+        SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root
+            (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S) G →
+          G ⊆ E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+kind: definition
+signature:
+Finset SquareIce.RaySpinka.MaximalEvenDomain.V
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.instDecidable_squareIce_1
+kind: definition
+signature:
+(p : Prop) → Decidable p
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.actualPredicate
+kind: definition
+signature:
+SquareIce.RaySpinka.MaximalEvenDomain.V → Prop
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearchClient
+name: SquareIce.RaySpinka.MaximalEvenDomain.Client.actual_domain_protects_core
+kind: theorem
+signature:
+∀ {E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.Admissible SquareIce.RaySpinka.MaximalEvenDomain.Client.cap
+      SquareIce.RaySpinka.MaximalEvenDomain.Client.target SquareIce.RaySpinka.MaximalEvenDomain.Client.actualPredicate
+      E →
+    SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore ⊆ E ∧
+      Disjoint SquareIce.RaySpinka.MaximalEvenDomain.Client.protectedCore (SquareIce.RaySpinka.MaximalEvenDomain.bd E)
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalEvenDomain
+name: SquareIce.RaySpinka.MaximalEvenDomain.subset_fill
+kind: theorem
+signature:
+∀ {F U : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  U ⊆ F → ∀ (a : SquareIce.RaySpinka.MaximalEvenDomain.V), U ⊆ SquareIce.RaySpinka.MaximalEvenDomain.fill F U a
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_BEGIN
+module: SquareIce.Probability.RaySpinkaMaximalDomainSearch
+name: SquareIce.RaySpinka.MaximalEvenDomain.actual_compatible
+kind: theorem
+signature:
+∀ {F : Finset SquareIce.RaySpinka.MaximalEvenDomain.V} {root : SquareIce.RaySpinka.MaximalEvenDomain.V}
+  {P good : SquareIce.RaySpinka.MaximalEvenDomain.V → Prop} (S : Finset SquareIce.RaySpinka.MaximalEvenDomain.V)
+  {E : Finset SquareIce.RaySpinka.MaximalEvenDomain.V},
+  SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (fun v => P v ∧ good v) E →
+    SquareIce.RaySpinka.MaximalEvenDomain.Admissible F root (SquareIce.RaySpinka.MaximalEvenDomain.Compatible P good S)
+      E
+recursive_axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_END
+AUDIT_SUMMARY declarations=106; implementation_artifacts=8; recursive closures restricted to propext, Classical.choice, Quot.sound

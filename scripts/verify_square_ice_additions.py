@@ -1497,6 +1497,14 @@ AUDITS = [
     "ContinuousAlternatingArmsAudit.lean",
     "ContinuousArmLocalSupportAudit.lean",
     "ContinuousSquareAnnulusPolygonAudit.lean",
+    "RaySpinkaCertifiedEvenDomainClientAudit.lean",
+    "MaximalDomainAudit.lean",
+    "AdaptiveTerminalAudit.lean",
+    "ExactAbsoluteMarginalAudit.lean",
+    "O1CommonRectangleAudit.lean",
+    "O1SignedReturnPrefixAudit.lean",
+    "O1SmallExponentAudit.lean",
+    "ContinuousArmHighThresholdTransferAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
