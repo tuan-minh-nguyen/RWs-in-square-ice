@@ -1,4 +1,8 @@
-import SquareIce.Probability.RaySpinkaPlanarFKG
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Data.Finset.Sort
+import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import Mathlib.Tactic.Linarith
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
@@ -24,7 +28,7 @@ private lemma pre_le_cum {α : Type*} [Fintype α] [LinearOrder α]
   apply Finset.sum_le_sum
   intro k _
   by_cases hk : k < i
-  · simp [hk, hk.le, hp k]
+  · simp [hk, hk.le]
   · simp only [hk, ↓reduceIte]
     split
     · exact hp k
@@ -212,7 +216,7 @@ private def valueCdf {α : Type*} [Fintype α] (a : α → ℤ) (p : α → ℝ)
 private lemma ordered_w_of_cdf {α β : Type*} [Fintype α] [LinearOrder α]
     [Fintype β] [LinearOrder β] (a : α → ℤ) (b : β → ℤ)
     (ha : StrictMono a) (hb : StrictMono b) {p : α → ℝ} {q : β → ℝ}
-    (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp : 0 ≤ p)
     (hcdf : ∀ z, valueCdf b q z ≤ valueCdf a p z)
     (i : α) (j : β) (hij : w p q i j ≠ 0) : a i ≤ b j := by
   by_contra hn
@@ -224,7 +228,7 @@ private lemma ordered_w_of_cdf {α β : Type*} [Fintype α] [LinearOrder α]
       intro k _
       by_cases hk : a k ≤ b j
       · have hki : k < i := ha.lt_iff_lt.mp (lt_of_le_of_lt hk hba)
-        simp [hk, hki, hp k]
+        simp [hk, hki]
       · simp only [hk, ↓reduceIte]
         split
         · exact hp k
@@ -266,7 +270,7 @@ private theorem exists_integer_quantile_coupling {α β : Type*}
     exact sum_w_row hp hq hpsum hqsum i
   · intro j
     exact sum_w_col hp hq hpsum hqsum j
-  · exact ordered_w_of_cdf a b ha hb hp hq hcdf
+  · exact ordered_w_of_cdf a b ha hb hp hcdf
 
 
 
@@ -280,10 +284,9 @@ theorem exists_ordered_observationPMF {A : Type*} [Fintype A] [LinearOrder A]
     ∃ p : PMF (A × A), p.map Prod.fst = μ ∧ p.map Prod.snd = ν ∧
       ∀ z ∈ p.support, val z.1 ≤ val z.2 := by
   have total (q : PMF A) : ∑ i, (q i).toReal = 1 := by
-    rw [← ENNReal.toReal_sum]
-    · rw [← tsum_fintype, q.tsum_coe, ENNReal.toReal_one]
-    · intro i _
-      exact q.apply_ne_top i
+    have hq : ∑ i, q i = 1 := by
+      simpa only [tsum_fintype] using q.tsum_coe
+    rw [← ENNReal.toReal_sum (fun i _ => q.apply_ne_top i), hq, ENNReal.toReal_one]
   obtain ⟨c, hc0, hc1, hrow, hcol, horder⟩ := exists_integer_quantile_coupling
     val val hv hv (fun i => (μ i).toReal) (fun i => (ν i).toReal)
     (fun _ => ENNReal.toReal_nonneg) (fun _ => ENNReal.toReal_nonneg)

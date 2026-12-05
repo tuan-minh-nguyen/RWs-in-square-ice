@@ -1,5 +1,4 @@
-import SquareIce.Probability.RaySpinkaWalkHittingClient
-import SquareIce.Probability.RaySpinkaCor43ReturnGeometry
+import SquareIce.Probability.RaySpinkaAdaptiveLoop
 
 set_option warningAsError true
 
