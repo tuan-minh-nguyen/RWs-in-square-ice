@@ -11,7 +11,7 @@ open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory
 namespace SquareIce.RaySpinka.ExactAbsoluteObservation
 noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
+private local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 private def cum {α : Type*} [Fintype α] [LinearOrder α] (p : α → ℝ) (i : α) : ℝ :=
   ∑ k, if k ≤ i then p k else 0
@@ -179,7 +179,7 @@ private lemma sum_w_row {α β : Type*} [Fintype α] [LinearOrder α]
 
 
 noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
+private local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 private lemma w_comm {α β : Type*} [Fintype α] [LinearOrder α]
     [Fintype β] [LinearOrder β] (p : α → ℝ) (q : β → ℝ) (i : α) (j : β) :

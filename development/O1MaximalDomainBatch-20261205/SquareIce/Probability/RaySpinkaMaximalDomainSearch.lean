@@ -37,20 +37,24 @@ lemma compatible_antitone {P good : V → Prop} {S T : Finset V}
   have hp := h.2.2.2 v hv
   exact ⟨hp.1,hp.2.1,fun hs => hp.2.2 (hST hs)⟩
 
+private def largestWith (hF : FiniteSimplyConnected F) (ha : a ∉ F)
+    (root : V) (Q : V → Prop) : Option (Finset V) :=
+  if h : ∃ E, Admissible F root Q E then
+    some (Classical.choose (exists_largest hF ha h))
+  else none
+
 /-- No query if no compatible domain exists; otherwise the unique inclusion
 maximum. -/
 def largestPossible (hF : FiniteSimplyConnected F) (ha : a ∉ F)
     (root : V) (P good : V → Prop) (S : Finset V) : Option (Finset V) :=
-  if h : ∃ E, Admissible F root (Compatible P good S) E then
-    some (Classical.choose (exists_largest hF ha h))
-  else none
+  largestWith hF ha root (Compatible P good S)
 
 lemma largestPossible_none_iff (hF : FiniteSimplyConnected F) (ha : a ∉ F)
     (root : V) (P good : V → Prop) (S : Finset V) :
     largestPossible hF ha root P good S = none ↔
       ¬ ∃ E, Admissible F root (Compatible P good S) E := by
   by_cases h : ∃ E, Admissible F root (Compatible P good S) E <;>
-    simp [largestPossible,h]
+    simp [largestPossible,largestWith,h]
 
 lemma largestPossible_some (hF : FiniteSimplyConnected F) (ha : a ∉ F)
     {P good : V → Prop} {S E : Finset V}
@@ -59,10 +63,10 @@ lemma largestPossible_some (hF : FiniteSimplyConnected F) (ha : a ∉ F)
       ∀ G, Admissible F root (Compatible P good S) G → G ⊆ E := by
   by_cases hn : ∃ G, Admissible F root (Compatible P good S) G
   · have hchoose : Classical.choose (exists_largest hF ha hn) = E := by
-      simpa [largestPossible,hn] using h
+      simpa [largestPossible,largestWith,hn] using h
     rw [← hchoose]
     exact Classical.choose_spec (exists_largest hF ha hn)
-  · simp [largestPossible,hn] at h
+  · simp [largestPossible,largestWith,hn] at h
 
 /-- The selector depends on the actually observed values, not on unobserved
 heights. -/
@@ -76,8 +80,7 @@ theorem largestPossible_congr (hF : FiniteSimplyConnected F) (ha : a ∉ F)
     constructor <;> rintro ⟨hp,hg⟩ <;> refine ⟨hp,?_⟩
     · exact fun hv => (h v hv).mp (hg hv)
     · exact fun hv => (h v hv).mpr (hg hv)
-  unfold largestPossible
-  rw [heq]
+  exact congrArg (largestWith hF ha root) heq
 
 /-- Every boundary point of a compatible domain which is already observed
 satisfies the desired condition. -/
@@ -169,6 +172,7 @@ theorem search_spec (hF : FiniteSimplyConnected F) (ha : a ∉ F)
         have hv := Finset.mem_sdiff.mp (Classical.choose_spec h)
         obtain ⟨hvF,hP,hout⟩ := query_spec hF ha hsel hv.1
         have hdecr := unobserved_card_decrease hvF hv.2
+        change (F \ insert v S).card < (F \ S).card at hdecr
         have hnext : (F \ insert v S).card < n := by omega
         have hi := ih (insert v S) hnext
         simp only [search,hsel,dif_pos h]

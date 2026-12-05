@@ -1,6 +1,6 @@
 import SquareIce.RaySpinka.FiniteAlternating
 import SquareIce.Probability.RaySpinkaFiniteHeight
-import SquareIce.Probability.RaySpinkaPairedAdaptiveRecursionClient
+import SquareIce.Probability.RaySpinkaGeneralHeight
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
@@ -136,7 +136,7 @@ private lemma reach_fill_to_root {F U : Finset V} (hUF : U ⊆ F)
     (hv : v ∈ fill F U a) : Reach (fill F U a : Set V) v root := by
   induction h using Relation.ReflTransGen.head_induction_on with
   | refl => exact .refl
-  | @head x y z he hp ih =>
+  | @head x y he hp ih =>
     by_cases hxU : x ∈ U
     · exact reach_mono (subset_fill hUF a) (hU.2 x hxU root hroot)
     · have hy : y ∈ fill F U a := by
@@ -269,6 +269,7 @@ theorem boundary_height_constant {E : Finset V} (hE : FiniteSimplyConnected E)
       apply cast_ne_zero_of_abs_one (hstep u v huv)
       simp [Int.cast_sub,heq]
     · intro v hv
+      change (h v : ZMod 3) = alternatingColor 0 1 v.1
       rw [(hb v hv).2]
       simp [alternatingColor,(hb v hv).1]⟩
   let g := colorToHeight E hE c
@@ -280,7 +281,12 @@ theorem boundary_height_constant {E : Finset V} (hE : FiniteSimplyConnected E)
     simp [parityHeight,(hb v hv).1]
   have ha0 : (h a : ZMod 3) = 0 := (hb a ha).2
   let g' : E → ℤ := fun v => g.1 v + h a
-  have hconn := PairedAdaptiveRecursion.Client.preconnected_of_vertexConnected hE.domain
+  have hconn : (RaySpinkaGeneralHeight.latticeGraph.induce (E : Set V)).Preconnected := by
+    rintro ⟨u, hu⟩ ⟨v, hv⟩
+    rw [SimpleGraph.reachable_iff_reflTransGen]
+    induction hE.domain.2 u hu v hv with
+    | refl => exact .refl
+    | tail _ huv ih => exact (ih huv.2.1).tail huv.1
   have hh : RaySpinkaGeneralHeight.IsHeightOn (E : Set V) h := fun {u v} huv => hstep u v huv
   have hg' : RaySpinkaGeneralHeight.IsHeightOn (E : Set V) g' := by
     intro u v huv
@@ -291,7 +297,7 @@ theorem boundary_height_constant {E : Finset V} (hE : FiniteSimplyConnected E)
     (RaySpinkaGeneralHeight.heightOn_isProperColoringOn hh) hh hg'
     (fun _ => rfl) (fun v => by
       change ((g.1 v + h a : ℤ) : ZMod 3) = (h v : ZMod 3)
-      simpa only [Int.cast_add,hgc v,ha0,add_zero,c])
+      simp only [Int.cast_add,hgc v,ha0,add_zero,c])
     a (by simp [g',hg0 a ha])
   intro v hv
   have hh' := congrFun heq v

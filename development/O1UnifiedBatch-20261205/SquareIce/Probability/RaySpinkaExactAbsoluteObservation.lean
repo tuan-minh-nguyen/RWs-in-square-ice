@@ -1,4 +1,5 @@
 import SquareIce.Probability.RaySpinkaPlanarFKG
+import SquareIce.TorusLimit.AdaptedAbsoluteBoundary
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
@@ -15,7 +16,7 @@ namespace SquareIce.RaySpinka.ExactAbsoluteObservation
 open SquareIce.RaySpinkaPlanarFKG
 
 noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
+private local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 variable {D : Set Lattice} [Fintype D]
 
@@ -33,12 +34,13 @@ def boundedSignedData (M : ℕ) : PlanarBoundaryData D where
     simpa only [IntegerInterval, TorusLimit.boundaryInterval] using
       (TorusLimit.boundaryInterval_neg_finite (M : ℤ))
 
+omit [Fintype D] in
 lemma boundedSignedCondition_iff (M : ℕ) (h : PlanarHeight D) :
     SignedCondition (boundedSignedData M) h ↔ ∀ v, |h.1 v| ≤ (M : ℤ) := by
   constructor
   · intro hh v
     have hv := hh v (Or.inr (Set.mem_univ v))
-    change ((-(M : ℤ)) : EInt) ≤ (h.1 v : EInt) ∧
+    change ((-(M : ℤ) : ℤ) : EInt) ≤ (h.1 v : EInt) ∧
       (h.1 v : EInt) ≤ ((M : ℤ) : EInt) at hv
     exact abs_le.mpr ⟨WithBotTop.coe_le_coe.mp hv.1,
       WithBotTop.coe_le_coe.mp hv.2⟩
@@ -65,8 +67,8 @@ theorem boundedSigned_finite (M : ℕ) : Finite (SignedHom (boundedSignedData (D
   omega
 
 /-- A charged exact fibre supplies nonemptiness of the ambient carrier. -/
-def boundedSigned_admissible (M : ℕ) (h : PlanarHeight D)
-    (hh : ∀ v, |h.1 v| ≤ (M : ℤ)) : Admissible (boundedSignedData M) :=
+theorem boundedSigned_admissible (M : ℕ) (h : PlanarHeight D)
+    (hh : ∀ v, |h.1 v| ≤ (M : ℤ)) : Admissible (boundedSignedData (D := D) M) :=
   ⟨boundedSigned_finite M, ⟨⟨h, (boundedSignedCondition_iff M h).mpr hh⟩⟩⟩
 
 variable (C : PlanarBoundaryData D) [Admissible C]
@@ -82,6 +84,7 @@ abbrev ExactSignedFibre (S : Set D) (a : D → ℤ) :=
 def exactWeight (S : Set D) (a : D → ℤ) (x : AbsoluteHom C) : ℝ :=
   if exactObserved S a x.1 then profileWeight C x else 0
 
+omit [Admissible C] in
 lemma exactWeight_nonneg (S : Set D) (a : D → ℤ) :
     0 ≤ exactWeight C S a := by
   intro x
@@ -90,6 +93,7 @@ lemma exactWeight_nonneg (S : Set D) (a : D → ℤ) :
   · exact (profileWeight_pos C x).le
   · exact le_rfl
 
+omit [Fintype D] in
 /-- The exact two observation constraints are preserved by min and max in
 that order.  This is the source of the conditional comparison. -/
 lemma exactObserved_inf_sup {S : Set D} {a b : D → ℤ}
@@ -104,6 +108,7 @@ lemma exactObserved_inf_sup {S : Set D} {a b : D → ℤ}
     change max (x.1 v) (y.1 v) = b v
     rw [ha v hv, hb v hv, max_eq_right (hab v hv)]
 
+omit [Admissible C] in
 /-- Holley comparison for exact absolute observations in the common ambient
 law.  This uses the already verified component weight inequality. -/
 theorem exactWeight_cross_holley (S : Set D) (a b : D → ℤ)
@@ -163,9 +168,11 @@ theorem exactSignedFibre_cbc (S : Set D) (a b : D → ℤ)
       (Fintype.card (ExactSignedFibre C S b) : ℝ) := by
   let Z (c : D → ℤ) : ℝ := ∑ x : AbsoluteHom C, exactWeight C S c x
   have hZa : 0 < Z a := by
+    dsimp only [Z]
     rw [← card_exactSignedFibre_cast C S a]
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (ExactSignedFibre C S a))
   have hZb : 0 < Z b := by
+    dsimp only [Z]
     rw [← card_exactSignedFibre_cast C S b]
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (ExactSignedFibre C S b))
   let p (x : AbsoluteHom C) := exactWeight C S a x / Z a

@@ -82,7 +82,7 @@ theorem exists_admissible_of_certifiedLoop {F I : Finset V} {root a : V}
     refine mem_rootComponent.mpr ⟨hin hv, ?_⟩
     induction p with
     | refl => exact .refl
-    | tail _ he ih => exact ih.tail ⟨he.1, hin he.2.1, hin he.2.2⟩
+    | tail _ he ih => exact (ih he.2.1).tail ⟨he.1, hin he.2.1, hin he.2.2⟩
   let E := fill F U a
   have hUE := subset_fill hu a
   have hbd : ∀ v ∈ bd E, v ∈ γ.circuit := by

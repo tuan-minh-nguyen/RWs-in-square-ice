@@ -1,6 +1,6 @@
 import SquareIce.Probability.RaySpinkaExactAbsoluteObservation
 import SquareIce.Probability.RaySpinkaObservationQuantile
-import SquareIce.Probability.RaySpinkaSecondLargeDomainResampling
+import SquareIce.Probability.RaySpinkaCovariance
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
@@ -13,9 +13,8 @@ open scoped BigOperators ENNReal
 open SquareIce InfiniteVolume ProbabilityTheory MeasureTheory
 namespace SquareIce.RaySpinka.ExactAbsoluteObservation
 open SquareIce.RaySpinkaPlanarFKG
-open SquareIce.RaySpinka.SecondLargeDomain
 noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
+private local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 variable {D : Set Lattice} [Fintype D]
 
@@ -72,10 +71,12 @@ theorem nextValue_upperTail_le (S : Set D) (a b : D → ℤ)
         unfold Coupling.expect
         apply Finset.sum_congr rfl
         intro i _
-        split_ifs <;> simp
+        by_cases hi : k < i.1
+        · simp only [if_pos hi, mul_one]
+        · simp only [if_neg hi, mul_zero]
       _ = _ := by
         unfold nextValueLaw
-        rw [expect_map_fintype, uniform_expect]
+        rw [← Coupling.expect_comp_of_map _ _ _ rfl, uniform_expect]
         rfl
   rwa [hsum a, hsum b]
 
@@ -91,9 +92,9 @@ lemma cdf_add_upperTail {A : Type*} [Fintype A] (q : PMF A) (val : A → ℤ) (k
       · simp [h, not_lt.mpr h]
       · simp [h, lt_of_not_ge h]
     _ = 1 := by
-      rw [← ENNReal.toReal_sum]
-      · rw [← tsum_fintype, q.tsum_coe, ENNReal.toReal_one]
-      · intro i _; exact q.apply_ne_top i
+      have hq : ∑ i, q i = 1 := by
+        simpa only [tsum_fintype] using q.tsum_coe
+      rw [← ENNReal.toReal_sum (fun i _ => q.apply_ne_top i), hq, ENNReal.toReal_one]
 
 /-- A genuine ordered law for the next observed vertex, for arbitrary
 charged ordered absolute observation histories on the same finite domain.
