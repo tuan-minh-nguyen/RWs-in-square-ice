@@ -1,0 +1,875 @@
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_mono_of_stoppedStep : ∀
+  {h h' : SquareIce.InfiniteVolume.Lattice → Int} {v : SquareIce.InfiniteVolume.Lattice}
+  {old new newPrime : Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)},
+  SquareIce.RaySpinka.Equation47M5.StoppedStepSpec h h' v old new newPrime →
+    @LE.le.{0} Nat instLENat (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v newPrime)
+      (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v old)
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceLoss_eq_stoppedDyadicLoss_of_stoppedStep.{u_1} : ∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {prime unprimed : Nat → Ω → Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)}
+  {h h' : Nat → Ω → SquareIce.InfiniteVolume.Lattice → Int} {i : Nat} {ω : Ω},
+  SquareIce.RaySpinka.Equation47M5.StoppedStepSpec (h i ω) (h' i ω) v (prime i ω) (unprimed i ω)
+      (prime
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ω) →
+    (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+        @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+            (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+          @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+            (SquareIce.RaySpinka.vertexBox v
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            D) →
+      (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice))
+              (prime
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ω)
+              (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+            @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+              (SquareIce.RaySpinka.vertexBox v
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+              D) →
+        @Eq.{1} Nat (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v prime i ω)
+          (@SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss v (prime i ω)
+            (prime
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω))
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.condExpKernel_sourceLoss_le_of_guarded_annulus.{u_1} : ∀
+  {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} [inst : @StandardBorelSpace.{u_1} Ω mΩ]
+  {μ : @MeasureTheory.Measure.{u_1} Ω mΩ} [inst_1 : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω mΩ μ]
+  {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder mΩ} {v : SquareIce.InfiniteVolume.Lattice}
+  {prime unprimed : Nat → Ω → Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)}
+  {h h' : Nat → Ω → SquareIce.InfiniteVolume.Lattice → Int} {s : Nat → Ω → Nat} {C c : Real},
+  (∀ (i : Nat) (ω : Ω),
+      SquareIce.RaySpinka.Equation47M5.StoppedStepSpec (h i ω) (h' i ω) v (prime i ω) (unprimed i ω)
+        (prime
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          ω)) →
+    (∀ (i : Nat) (ω : Ω) (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+        @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+            (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+          @Eq.{1} Nat (SquareIce.RaySpinka.enclosedDyadicExponent D v) (s i ω)) →
+      (∀ (i : Nat) (ω : Ω) (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+              (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+            @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+              (SquareIce.RaySpinka.vertexBox v
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (s i ω)))
+              D) →
+        (∀ (i t : Nat),
+            @Filter.Eventually.{u_1} Ω
+              (fun ω =>
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                      (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                      Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                      (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                      (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                      ω)
+                    (@Set.ofPred.{u_1} Ω fun ω' =>
+                      And
+                        (@Ne.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω')
+                          (@Option.none.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)))
+                        (And
+                          (@LE.le.{0} Nat instLENat
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+                            (s i ω'))
+                          (Not
+                            (SquareIce.RaySpinka.Equation47M5.DyadicSixLoop (h i ω') v
+                              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω') t) (s i ω'))))))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (Real.exp
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast t)))))
+              (@MeasureTheory.ae.{u_1, u_1} Ω
+                (@MeasureTheory.Measure.{u_1} Ω (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                  (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                ⋯
+                (@MeasureTheory.Measure.trim.{u_1} Ω
+                  (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))) →
+          (∀ (i t : Nat),
+              @Filter.Eventually.{u_1} Ω
+                (fun ω =>
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                      (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                        (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                        Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                        (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                        (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                        ω)
+                      (@Set.ofPred.{u_1} Ω fun ω' =>
+                        And
+                          (@Ne.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω')
+                            (@Option.none.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)))
+                          (And
+                            (@LE.le.{0} Nat instLENat
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+                              (s i ω'))
+                            (Not
+                              (SquareIce.RaySpinka.Equation47M5.DyadicSixLoop (h' i ω') v
+                                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω')
+                                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))
+                                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω') t))))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.exp
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast t)))))
+                (@MeasureTheory.ae.{u_1, u_1} Ω
+                  (@MeasureTheory.Measure.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  ⋯
+                  (@MeasureTheory.Measure.trim.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))) →
+            ∀ (i : Nat),
+              @Filter.Eventually.{u_1} Ω
+                (fun ω =>
+                  ∀ (u : Nat),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                        (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                          (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                          Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                          (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                          (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                          ω)
+                        (@Set.ofPred.{u_1} Ω fun ω' =>
+                          @LE.le.{0} Nat instLENat
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) u)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v prime i ω')))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                          C)
+                        (Real.exp
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast u)))))
+                (@MeasureTheory.ae.{u_1, u_1} Ω
+                  (@MeasureTheory.Measure.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  ⋯
+                  (@MeasureTheory.Measure.trim.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceScale_mono.{u_1} : ∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  (start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) (i : Nat) (ω : Ω),
+  @LE.le.{0} Nat instLENat
+    (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ω))
+    (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω))
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceLoss_eq_stoppedDyadicLoss.{u_1} : ∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v} {i : Nat} {ω : Ω},
+  (∀ (D : Finset.{0} (Prod.{0, 0} Int Int)),
+      @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+        @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+          (SquareIce.RaySpinka.vertexBox v
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          D) →
+    (∀ (D : Finset.{0} (Prod.{0, 0} Int Int)),
+        @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+            (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+          @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+            (SquareIce.RaySpinka.vertexBox v
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            D) →
+      @Eq.{1} Nat
+        (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start) i ω)
+        (@SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss v
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ω))
+@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.stronglyAdapted_pairedProtectedSourceLoss_on_prefix.{u_1} : ∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  (start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v),
+  (∀ (i : Nat) (ω : Ω) (D : Finset.{0} (Prod.{0, 0} Int Int)),
+      @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+        @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+          (SquareIce.RaySpinka.vertexBox v
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          D) →
+    ∀ (i : Nat),
+      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder
+          (@Top.top.{u_1} (MeasurableSpace.{u_1} Ω)
+            (@OrderTop.toTop.{u_1} (MeasurableSpace.{u_1} Ω)
+              (@Preorder.toLE.{u_1} (MeasurableSpace.{u_1} Ω)
+                (@PartialOrder.toPreorder.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@SemilatticeSup.toPartialOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                    (@Lattice.toSemilatticeSup.{u_1} (MeasurableSpace.{u_1} Ω)
+                      (@CompleteLattice.toLattice.{u_1} (MeasurableSpace.{u_1} Ω)
+                        (@MeasurableSpace.instCompleteLattice.{u_1} Ω))))))
+              (@BoundedOrder.toOrderTop.{u_1} (MeasurableSpace.{u_1} Ω)
+                (@Preorder.toLE.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@PartialOrder.toPreorder.{u_1} (MeasurableSpace.{u_1} Ω)
+                    (@SemilatticeSup.toPartialOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                      (@Lattice.toSemilatticeSup.{u_1} (MeasurableSpace.{u_1} Ω)
+                        (@CompleteLattice.toLattice.{u_1} (MeasurableSpace.{u_1} Ω)
+                          (@MeasurableSpace.instCompleteLattice.{u_1} Ω))))))
+                (@CompleteLattice.toBoundedOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@MeasurableSpace.instCompleteLattice.{u_1} Ω)))))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.Client.pairedHistoryFiltration.{u_1} Ω v start)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        fun ω =>
+        @Nat.cast.{0} Real Real.instNatCast
+          (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v
+            (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start) i ω)
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.condExpKernel_sourceLoss_le_of_guarded_annulus|∀
+  {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} [inst : @StandardBorelSpace.{u_1} Ω mΩ]
+  {μ : @MeasureTheory.Measure.{u_1} Ω mΩ} [inst_1 : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω mΩ μ]
+  {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder mΩ} {v : SquareIce.InfiniteVolume.Lattice}
+  {prime unprimed : Nat → Ω → Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)}
+  {h h' : Nat → Ω → SquareIce.InfiniteVolume.Lattice → Int} {s : Nat → Ω → Nat} {C c : Real},
+  (∀ (i : Nat) (ω : Ω),
+      SquareIce.RaySpinka.Equation47M5.StoppedStepSpec (h i ω) (h' i ω) v (prime i ω) (unprimed i ω)
+        (prime
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          ω)) →
+    (∀ (i : Nat) (ω : Ω) (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+        @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+            (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+          @Eq.{1} Nat (SquareIce.RaySpinka.enclosedDyadicExponent D v) (s i ω)) →
+      (∀ (i : Nat) (ω : Ω) (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+              (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+            @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+              (SquareIce.RaySpinka.vertexBox v
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (s i ω)))
+              D) →
+        (∀ (i t : Nat),
+            @Filter.Eventually.{u_1} Ω
+              (fun ω =>
+                @LE.le.{0} Real Real.instLE
+                  (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                      (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                      Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                      (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                      (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                      ω)
+                    (@Set.ofPred.{u_1} Ω fun ω' =>
+                      And
+                        (@Ne.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω')
+                          (@Option.none.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)))
+                        (And
+                          (@LE.le.{0} Nat instLENat
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+                            (s i ω'))
+                          (Not
+                            (SquareIce.RaySpinka.Equation47M5.DyadicSixLoop (h i ω') v
+                              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω') t) (s i ω'))))))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (Real.exp
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast t)))))
+              (@MeasureTheory.ae.{u_1, u_1} Ω
+                (@MeasureTheory.Measure.{u_1} Ω (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                  (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                ⋯
+                (@MeasureTheory.Measure.trim.{u_1} Ω
+                  (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))) →
+          (∀ (i t : Nat),
+              @Filter.Eventually.{u_1} Ω
+                (fun ω =>
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                      (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                        (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                        Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                        (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                        (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                          (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                        ω)
+                      (@Set.ofPred.{u_1} Ω fun ω' =>
+                        And
+                          (@Ne.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω')
+                            (@Option.none.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)))
+                          (And
+                            (@LE.le.{0} Nat instLENat
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+                              (s i ω'))
+                            (Not
+                              (SquareIce.RaySpinka.Equation47M5.DyadicSixLoop (h' i ω') v
+                                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω')
+                                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))
+                                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (s i ω') t))))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.exp
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast t)))))
+                (@MeasureTheory.ae.{u_1, u_1} Ω
+                  (@MeasureTheory.Measure.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  ⋯
+                  (@MeasureTheory.Measure.trim.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))) →
+            ∀ (i : Nat),
+              @Filter.Eventually.{u_1} Ω
+                (fun ω =>
+                  ∀ (u : Nat),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.Measure.real.{u_1} Ω mΩ
+                        (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                          (@ProbabilityTheory.Kernel.{u_1, u_1} Ω Ω
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                          Ω (fun x => @MeasureTheory.Measure.{u_1} Ω mΩ)
+                          (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} Ω Ω
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ)
+                          (@ProbabilityTheory.condExpKernel.{u_1} Ω mΩ inst μ ⋯
+                            (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                          ω)
+                        (@Set.ofPred.{u_1} Ω fun ω' =>
+                          @LE.le.{0} Nat instLENat
+                            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) u)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v prime i ω')))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                          C)
+                        (Real.exp
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Neg.neg.{0} Real Real.instNeg c) (@Nat.cast.{0} Real Real.instNatCast u)))))
+                (@MeasureTheory.ae.{u_1, u_1} Ω
+                  (@MeasureTheory.Measure.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  (@MeasureTheory.Measure.instFunLike.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i))
+                  ⋯
+                  (@MeasureTheory.Measure.trim.{u_1} Ω
+                    (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ i) mΩ μ ⋯))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.condExpKernel_sourceLoss_le_of_guarded_annulus|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedIterate_succ|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  (start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) (i : Nat) (ω : Ω),
+  @Eq.{1} (Option.{0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v))
+    (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedIterate.{u_1} Ω v start
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      ω)
+    (@Option.bind.{0, 0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v)
+      (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v)
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedIterate.{u_1} Ω v start i ω)
+      (@SquareIce.RaySpinka.PairedAdaptiveRecursion.pairedSourceSimpleNext? v))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedIterate_succ|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceLoss_eq_stoppedDyadicLoss|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v} {i : Nat} {ω : Ω},
+  (∀ (D : Finset.{0} (Prod.{0, 0} Int Int)),
+      @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+        @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+          (SquareIce.RaySpinka.vertexBox v
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          D) →
+    (∀ (D : Finset.{0} (Prod.{0, 0} Int Int)),
+        @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+            (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω)
+            (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+          @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+            (SquareIce.RaySpinka.vertexBox v
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            D) →
+      @Eq.{1} Nat
+        (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start) i ω)
+        (@SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss v
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ω))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceLoss_eq_stoppedDyadicLoss|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceLoss_eq_stoppedDyadicLoss._proof_1_1|∀
+  {v : SquareIce.InfiniteVolume.Lattice} (p q : SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v),
+  Not
+      (@Eq.{1} Nat
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.RaySpinka.enclosedDyadicExponent
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+                v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+                  (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                    (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+                  v
+                  (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+                    (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))))
+              v)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.RaySpinka.enclosedDyadicExponent
+              (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+                v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+                  (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                    (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+                  v
+                  (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+                    (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))))
+              v)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (SquareIce.RaySpinka.enclosedDyadicExponent
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+              (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+              v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+                v
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))))
+            v)
+          (SquareIce.RaySpinka.enclosedDyadicExponent
+            (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+              (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+              v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+                v
+                (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+                  (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))))
+            v))) →
+    False
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceLoss_eq_stoppedDyadicLoss._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceScale_eq|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v} {i : Nat} {ω : Ω}
+  {D : Finset.{0} SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+      (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+    @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox v
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        D →
+      @Eq.{1} Nat
+        (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedScale.{u_1} Ω v start i ω)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceScale_eq|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceScale_mono|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  (start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) (i : Nat) (ω : Ω),
+  @LE.le.{0} Nat instLENat
+    (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ω))
+    (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtectedSourceScale_mono|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtected_domain_subset_of_survivors|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v} {i : Nat} {ω : Ω}
+  {p q : SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v},
+  @Eq.{1} (Option.{0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v))
+      (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedIterate.{u_1} Ω v start i ω)
+      (@Option.some.{0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) p) →
+    @Eq.{1} (Option.{0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v))
+        (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedIterate.{u_1} Ω v start
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          ω)
+        (@Option.some.{0} (SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) q) →
+      @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+            (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+          v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+            (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+              (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))
+            v
+            (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+              (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v q))))
+        (@SquareIce.RaySpinka.CertifiedLevelLoop.enclosed
+          (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+            (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+          v (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.RaySpinka.EssentialLoopDatum.certificate
+            (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.currentHeight v
+              (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))
+            v
+            (@SquareIce.RaySpinka.SourceSimpleRecursion.ShiftedCurrent.root v
+              (@SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair.high v p))))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.pairedProtected_domain_subset_of_survivors|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceLoss_eq_stoppedDyadicLoss_of_stoppedStep|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  {prime unprimed : Nat → Ω → Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)}
+  {h h' : Nat → Ω → SquareIce.InfiniteVolume.Lattice → Int} {i : Nat} {ω : Ω},
+  SquareIce.RaySpinka.Equation47M5.StoppedStepSpec (h i ω) (h' i ω) v (prime i ω) (unprimed i ω)
+      (prime
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ω) →
+    (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+        @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) (prime i ω)
+            (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+          @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+            (SquareIce.RaySpinka.vertexBox v
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            D) →
+      (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice))
+              (prime
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ω)
+              (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+            @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+              (SquareIce.RaySpinka.vertexBox v
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+              D) →
+        @Eq.{1} Nat (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v prime i ω)
+          (@SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss v (prime i ω)
+            (prime
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ω))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceLoss_eq_stoppedDyadicLoss_of_stoppedStep|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_mono_of_stoppedStep|∀
+  {h h' : SquareIce.InfiniteVolume.Lattice → Int} {v : SquareIce.InfiniteVolume.Lattice}
+  {old new newPrime : Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)},
+  SquareIce.RaySpinka.Equation47M5.StoppedStepSpec h h' v old new newPrime →
+    @LE.le.{0} Nat instLENat (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v newPrime)
+      (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v old)
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_mono_of_stoppedStep|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_some_eq_add_one_of_scaleBox|∀
+  {v : SquareIce.InfiniteVolume.Lattice} {D : Finset.{0} SquareIce.InfiniteVolume.Lattice} {s : Nat},
+  @Eq.{1} Nat (SquareIce.RaySpinka.enclosedDyadicExponent D v) s →
+    @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+        (SquareIce.RaySpinka.vertexBox v
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s))
+        D →
+      @Eq.{1} Nat
+        (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+          (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) s
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_some_eq_add_one_of_scaleBox|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_some_of_unit|∀
+  {v : SquareIce.InfiniteVolume.Lattice} {D : Finset.{0} SquareIce.InfiniteVolume.Lattice},
+  @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+      (SquareIce.RaySpinka.vertexBox v
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      D →
+    @Eq.{1} Nat
+      (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v
+        (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (SquareIce.RaySpinka.enclosedDyadicExponent D v)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_some_of_unit|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_sub_eq_stoppedDyadicLoss_of_stoppedStep|∀
+  {h h' : SquareIce.InfiniteVolume.Lattice → Int} {v : SquareIce.InfiniteVolume.Lattice}
+  {old new newPrime : Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)},
+  SquareIce.RaySpinka.Equation47M5.StoppedStepSpec h h' v old new newPrime →
+    (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+        @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) old
+            (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+          @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+            (SquareIce.RaySpinka.vertexBox v
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            D) →
+      (∀ (D : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} (Option.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)) newPrime
+              (@Option.some.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice) D) →
+            @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+                  (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+              (SquareIce.RaySpinka.vertexBox v
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+              D) →
+        @Eq.{1} Nat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v old)
+            (SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale v newPrime))
+          (@SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss v old newPrime)
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_sub_eq_stoppedDyadicLoss_of_stoppedStep|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_sub_eq_stoppedDyadicLoss_of_stoppedStep._proof_1_1|∀
+  {v : SquareIce.InfiniteVolume.Lattice} (D D' : Finset.{0} (Prod.{0, 0} Int Int)),
+  Not
+      (@Eq.{1} Nat
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.RaySpinka.enclosedDyadicExponent D v)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (SquareIce.RaySpinka.enclosedDyadicExponent D' v)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (SquareIce.RaySpinka.enclosedDyadicExponent D v) (SquareIce.RaySpinka.enclosedDyadicExponent D' v))) →
+    False
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.sourceScale_sub_eq_stoppedDyadicLoss_of_stoppedStep._proof_1_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.stronglyAdapted_pairedProtectedSourceLoss_on_prefix|∀
+  {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
+  (start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v),
+  (∀ (i : Nat) (ω : Ω) (D : Finset.{0} (Prod.{0, 0} Int Int)),
+      @Eq.{1} (Option.{0} (Finset.{0} (Prod.{0, 0} Int Int)))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start i ω)
+          (@Option.some.{0} (Finset.{0} (Prod.{0, 0} Int Int)) D) →
+        @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+              (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+          (SquareIce.RaySpinka.vertexBox v
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          D) →
+    ∀ (i : Nat),
+      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder
+          (@Top.top.{u_1} (MeasurableSpace.{u_1} Ω)
+            (@OrderTop.toTop.{u_1} (MeasurableSpace.{u_1} Ω)
+              (@Preorder.toLE.{u_1} (MeasurableSpace.{u_1} Ω)
+                (@PartialOrder.toPreorder.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@SemilatticeSup.toPartialOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                    (@Lattice.toSemilatticeSup.{u_1} (MeasurableSpace.{u_1} Ω)
+                      (@CompleteLattice.toLattice.{u_1} (MeasurableSpace.{u_1} Ω)
+                        (@MeasurableSpace.instCompleteLattice.{u_1} Ω))))))
+              (@BoundedOrder.toOrderTop.{u_1} (MeasurableSpace.{u_1} Ω)
+                (@Preorder.toLE.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@PartialOrder.toPreorder.{u_1} (MeasurableSpace.{u_1} Ω)
+                    (@SemilatticeSup.toPartialOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                      (@Lattice.toSemilatticeSup.{u_1} (MeasurableSpace.{u_1} Ω)
+                        (@CompleteLattice.toLattice.{u_1} (MeasurableSpace.{u_1} Ω)
+                          (@MeasurableSpace.instCompleteLattice.{u_1} Ω))))))
+                (@CompleteLattice.toBoundedOrder.{u_1} (MeasurableSpace.{u_1} Ω)
+                  (@MeasurableSpace.instCompleteLattice.{u_1} Ω)))))
+          (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.Client.pairedHistoryFiltration.{u_1} Ω v start)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        fun ω =>
+        @Nat.cast.{0} Real Real.instNatCast
+          (@SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceLoss.{u_1} Ω v
+            (@SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime.{u_1} Ω v start) i ω)
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.stronglyAdapted_pairedProtectedSourceLoss_on_prefix|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.unitBox_of_scaleBox|∀
+  {v : SquareIce.InfiniteVolume.Lattice} {D : Finset.{0} SquareIce.InfiniteVolume.Lattice} {s : Nat},
+  @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+      (SquareIce.RaySpinka.vertexBox v
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s))
+      D →
+    @LE.le.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+      (@Preorder.toLE.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+        (@PartialOrder.toPreorder.{0} (Finset.{0} (Prod.{0, 0} Int Int))
+          (@Finset.instPartialOrder.{0} (Prod.{0, 0} Int Int))))
+      (SquareIce.RaySpinka.vertexBox v
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+      D
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.unitBox_of_scaleBox|[propext,
+ Classical.choice,
+ Quot.sound]
+SCALE-BRIDGE-SIGNATURE|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.unitBox_of_scaleBox._proof_1_1|Not
+    (@GT.gt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+  False
+SCALE-BRIDGE-COLLECT-AXIOMS|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedIteration.SourceProcess.ScaleBridge.unitBox_of_scaleBox._proof_1_1|[propext,
+ Quot.sound]
+SCALE-BRIDGE-AUDIT-OK|module=SquareIce.Probability.RaySpinkaProtectedSourceScaleBridge|total=16|private=0|metadataOnly=0|allowed=propext,Classical.choice,Quot.sound

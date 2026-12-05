@@ -1,0 +1,251 @@
+PIN-CHECK|W=b4a5436b0114ba8a437429d15f6523a679477a42
+PIN-CHECK|mathlib-manifest=0df444a360eaa60ab8c11dca51a86af692955474
+CANONICAL-BEFORE|2ed0493323a25ae174937cc6161c825c7e3054ce8eedc77075f623ec24dfc307
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FORBIDDEN-SYNTAX-CHECK-OK|files=2|comments-and-strings-stripped
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface|∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {D : SquareIce.InfiniteVolume.StationaryModel}
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S : @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    SquareIce.TorusLimit.O1AECount.AEInterface D
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst D μ arrows height S)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface|[propext,
+ Classical.choice,
+ Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.commonLimit_aeInterface|∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S :
+    @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model μ arrows height),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π)) →
+    SquareIce.TorusLimit.O1AECount.AEInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model
+      (@SquareIce.UnpinnedDKKLM.toCrossingArmTails.{u_1} Ω inst
+        (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model μ arrows height S)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.commonLimit_aeInterface|[propext,
+ Classical.choice,
+ Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.commonLimit_momentBound|∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  {μ : @MeasureTheory.Measure.{u_1} Ω inst} {arrows : Ω → SquareIce.Environment}
+  {height : Ω → SquareIce.InfiniteVolume.Lattice → Int}
+  (S :
+    @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model μ arrows height),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π)) →
+    ∀ (p : Nat),
+      ∃ Cp,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cp)
+          (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) t →
+              @LE.le.{0} Real Real.instLE
+                (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π
+                  fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@Nat.cast.{0} Real Real.instNatCast
+                      (SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t))
+                    p)
+                Cp)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.commonLimit_momentBound|[propext,
+ Classical.choice,
+ Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.aeInterface_of_Z_eq|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        @Filter.Eventually.{0} SquareIce.Environment
+          (fun ω =>
+            SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+          (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            ⋯ D.π)) →
+      SquareIce.TorusLimit.O1AECount.AEInterface D A
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.aeInterface_of_Z_eq|[propext, Classical.choice, Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_exact_orderedCrossingFamily|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real),
+          @LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+            ∃ d sign,
+              And
+                (Or (@Eq.{1} Int sign (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                  (@Eq.{1} Int sign
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x
+                  (SquareIce.crossingN t) d sign
+                  (SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ D.π)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_exact_orderedCrossingFamily|[propext,
+ Classical.choice,
+ Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_sourceSameScaleCount_le_sum_actualOrderedCrossingZ|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real),
+          @LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+            @LE.le.{0} Nat instLENat (SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (∑ d, SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ D.π)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_sourceSameScaleCount_le_sum_actualOrderedCrossingZ|[propext,
+ Classical.choice,
+ Quot.sound]
+H-SIGNATURE|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_sourceSameScaleCount_le_sum_of_Z_eq|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+      @Eq.{1} Nat
+        (@SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A ω x t d)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)) →
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+        @Filter.Eventually.{0} SquareIce.Environment
+          (fun ω =>
+            SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+          (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            ⋯ D.π)) →
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real),
+            @LE.le.{0} Real Real.instLE
+                (@OfNat.ofNat.{0} Real (nat_lit 32) (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯)) t →
+              @LE.le.{0} Nat instLENat (SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (∑ d,
+                    @SquareIce.CrossingArmTails.Z.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A ω x
+                      t d)))
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)
+H-AXIOMS|SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_sourceSameScaleCount_le_sum_of_Z_eq|[propext,
+ Classical.choice,
+ Quot.sound]
+H-DYNAMIC-AUDIT-OK|module=O1CommonPlanePhysicalInterface|total=7|signatures=7|publicGenerated=7|private=0|compilerMetadataWithoutConstantInfo=0
+CANONICAL-AFTER|2ed0493323a25ae174937cc6161c825c7e3054ce8eedc77075f623ec24dfc307
+070bd0e93da15999a25f4a62a2fa86934ca2027dec8034b0edb7c49e1d36de25  O1CommonPlanePhysicalInterface.lean
+07b0485e12bfa037cdf1597b274c51b61e9196f07bf008cf4cc2e83eda5587db  O1CommonPlanePhysicalInterfaceAudit.lean
+ada7ff1fbf3d7b1f9b663a3036bf3bdafdeb1f4021089bef7857fb88ff9433e6  artifacts/O1CommonPlanePhysicalInterface.olean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  logs/reproduce-elaboration.log
+31794da21c44c7afe6a273d9e6a67073e2bd1edede36fe85d3705673572d718e  logs/reproduce-audit.log
+1f19d896abf942b307fa409840dafbf2b0ab9f8a0810813f09bdd49983758812  lean-env.sh
+630f6b5b697d1b5a1926c96ece61e47447380327ca45d030429f8f80a0ec320d  lean-slot.sh
+2ebf55a32b03b3efbe5670c5532ca73cd5671e32792bd0dbba8accbe80110591  check_sources.py
+bff923800948699f10213e94aa1adb4483b5cc52ceb24c2405c0be5fbd4e7b61  reproduce.sh
+REPRODUCE-OK|fresh private elaboration and complete seven-declaration recursive axiom audit|canonical unchanged
+	Command being timed: "bash /workspace/nucleus/work/projects/p-75825f69504145ae8d13eff25c5d2a07/repo/.scratch/review-smxag5j8r-m4/package/reproduce.sh"
+	User time (seconds): 4.19
+	System time (seconds): 1.86
+	Percent of CPU this job got: 72%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7278388
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 19
+	Minor (reclaiming a frame) page faults: 373732
+	Voluntary context switches: 3650
+	Involuntary context switches: 1631
+	Swaps: 0
+	File system inputs: 11056
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
