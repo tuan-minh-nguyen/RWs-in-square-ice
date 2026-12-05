@@ -1529,6 +1529,13 @@ AUDITS = [
     "PositiveRetainedTwoSearchAudit.lean",
     "RaySpinkaProtectedInitialTwoAttemptAudit.lean",
     "RaySpinkaProtectedHistoryTranslationAudit.lean",
+    "O1CoherentCommonPlaneStatisticsAudit.lean",
+    "RaySpinkaUnconditionedSignGroupAudit.lean",
+    "RaySpinkaAlternatingColorEntropyAudit.lean",
+    "RaySpinkaCoherentProtectedObstructionAudit.lean",
+    "RaySpinkaProtectedHistoryPhaseAudit.lean",
+    "RaySpinkaProtectedLaterRecursionAudit.lean",
+    "RaySpinkaRawStoppedGeometryAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
