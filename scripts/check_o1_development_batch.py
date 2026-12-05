@@ -163,11 +163,35 @@ def main():
     with tempfile.TemporaryDirectory(prefix="square-ice-o1-drafts-") as tmp:
         work = Path(tmp)
         out = work / "olean"
-        out.mkdir()
+        # Lean resolves imports by package root. A sparse leading SquareIce
+        # directory shadows the same package in the canonical LEAN_PATH,
+        # even for files absent from the sparse directory. Mirror the entire
+        # canonical artifact tree with read-only-by-convention file symlinks;
+        # directories are independent and only new draft paths are written.
+        shutil.copytree(canonical, out, copy_function=os.symlink)
         env = os.environ.copy()
         # The paths in lake env may be relative to the repository root.
         paths = [str((ROOT / p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
         env["LEAN_PATH"] = os.pathsep.join([str(out), str(canonical), *paths])
+        # Check all canonical direct imports before invoking any draft.
+        # This distinguishes an infrastructure failure from an elaboration
+        # failure and checks the same overlay used by the subsequent audit.
+        imports = sorted({m for p, _ in sources.values()
+                          for m in IMPORT.findall(code_only(p.read_text()))
+                          if m not in sources and m.split(".")[0] in
+                          {"SquareIce", "Carleson", "PicksTheorem"}})
+        for m in imports:
+            obj = out.joinpath(*m.split(".")).with_suffix(".olean")
+            if not obj.is_file():
+                raise RuntimeError(f"Canonical import unavailable in overlay: {m}")
+        probe = work / "OverlayProbe.lean"
+        probe.write_text("import SquareIce.Probability.RaySpinkaPlanarFKG\n")
+        rc = run_logged(["lean", "-DwarningAsError=true",
+                         "--root=" + str(work), str(probe)],
+                        env, work, logs / "overlay-probe.log", args.timeout)
+        if rc:
+            raise RuntimeError(f"Canonical overlay import probe failed: {rc}")
+        print("CANONICAL_OVERLAY_OK", flush=True)
         for module in order:
             src, rel = sources[module]
             log = logs / (module + ".build.log")
@@ -187,6 +211,8 @@ def main():
             shutil.copyfile(src, staged)
             olean = out / rel.with_suffix(".olean")
             olean.parent.mkdir(parents=True, exist_ok=True)
+            if olean.exists() or olean.is_symlink():
+                raise RuntimeError(f"Refusing to overwrite canonical artifact: {module}")
             rc = run_logged(["lean", "-DwarningAsError=true",
                              "--root=" + str(work), "-o", str(olean), str(staged)],
                             env, work, log, args.timeout)
