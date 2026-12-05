@@ -29,9 +29,10 @@ BATCHES = (
     "O1ContinuousArmBatch-20261205",
     "O1ActualFiniteSourceCoupling-20261205",
     "O1UnifiedBatch-20261205",
+    "O1MaximalDomainBatch-20261205",
 )
 SUPERSEDED = {"O1UnpinnedOrderedCrossingTransfer.lean"}
-EXPECTED = 49
+EXPECTED = 53
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.']+)\s*$", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom)\b")
 
