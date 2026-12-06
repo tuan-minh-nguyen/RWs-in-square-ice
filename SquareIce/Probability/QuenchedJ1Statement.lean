@@ -429,11 +429,11 @@ theorem normalizedIdentityCovariance_of_axis_and_diagonalSum
     D start (fun T : ℝ≥0 => paperSpatialScale sbar T) (fun T => (T : ℝ))
     h0 h1 hdiag i j
 
-/-- **Faithful statement of the paper's `qip`.**  This is a definition of the
-remaining theorem, not a proof.  `sbar r` is the paper's `bar{s}_r`; in
+/-- **QIP path and covariance statement.** This is a definition, not a proof.
+`sbar r` is the paper's `bar{s}_r`; in
 particular `sbar r ^ 2` is `V(h_{≤r})`, so `paperSpatialScale` is exactly
-`sqrt T * V(h_{≤sqrt T})^(1/4)`.  The root does not yet identify that physical
-cutoff-energy function, and no surrogate is supplied here. -/
+`sqrt T * V(h_{≤sqrt T})^(1/4)`.  The separate `qtime` scale bound is not included.
+The physical cutoff-energy function remains unproved, and no surrogate is supplied. -/
 def qip (D : StationaryModel) (sbar : ℝ → ℝ) : Prop :=
   ∃ M : StandardPlanarBrownianModel,
     (∀ᵐ ω ∂D.π, QuenchedLocalJ1Convergence D sbar M ω 0) ∧

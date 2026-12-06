@@ -1,8 +1,8 @@
 """Coordinator-owned, dependency-aware job execution with atomic outputs.
 
 This module is a synthetic-build prototype.  It never invokes Lean.  A runner
-writes only the supplied temporary output; the coordinator alone publishes
-final outputs, records state, and releases dependents.
+writes the supplied temporary output and any declared companions; the
+coordinator atomically publishes final outputs, records state, and releases dependents.
 """
 from __future__ import annotations
 
@@ -79,6 +79,7 @@ class BuildError(RuntimeError):
 
 Runner = Callable[[Job, Path], str]
 StateSink = Callable[[str], None]
+ArtifactPairs = Callable[[Job, Path], tuple[tuple[Path, Path], ...]]
 
 
 class Executor:
@@ -102,6 +103,7 @@ class Executor:
         cancel_event: threading.Event | None = None,
         run_id: str | None = None,
         admission_key: Callable[[str], tuple] | None = None,
+        artifacts: ArtifactPairs | None = None,
     ):
         if workers < 1:
             raise ValueError("workers must be positive")
@@ -120,6 +122,7 @@ class Executor:
         self.cancel_event = cancel_event or threading.Event()
         self.run_id = run_id or uuid.uuid4().hex
         self.admission_key = admission_key or (lambda name: (name,))
+        self.artifacts = artifacts or (lambda _job, _temporary: ())
         self.plan_order = self._validate()
         self.rank = {name: index for index, name in enumerate(self.plan_order)}
         self._temporary: dict[str, Path] = {}
@@ -137,7 +140,15 @@ class Executor:
             output = Path(os.path.abspath(job.output))
             if output in owners:
                 raise ValueError(f"output owned by both {owners[output]} and {name}: {output}")
-            owners[output] = name
+            identity = self._owner_identity(output)
+            if identity in owners:
+                raise ValueError(f"output owned by both {owners[identity]} and {name}: {output}")
+            owners[identity] = name
+            for _source, target in self.artifacts(job, output):
+                target = self._owner_identity(target)
+                if target in owners:
+                    raise ValueError(f"artifact owned by both {owners[target]} and {name}: {target}")
+                owners[target] = name
             if job.memory_mib is not None and not 0 < job.memory_mib <= self.memory_budget_mib:
                 raise ValueError(f"{name}: memory reservation outside budget")
 
@@ -172,6 +183,12 @@ class Executor:
         return output.with_name(
             f".{output.stem}.{self.run_id}-{self.rank[name]}.tmp{output.suffix}"
         )
+
+    @staticmethod
+    def _owner_identity(path: Path) -> Path:
+        """Canonicalize a target's parent, not a replaceable final symlink."""
+        path = Path(os.path.abspath(path))
+        return path.parent.resolve() / path.name
 
     @staticmethod
     def _discard(path: Path) -> None:
@@ -245,6 +262,9 @@ class Executor:
                                 # This node was deemed dirty.  Never leave its
                                 # stale final artifact behind after a failure.
                                 output.unlink(missing_ok=True)
+                                for source, target in self.artifacts(job, temporary):
+                                    target.unlink(missing_ok=True)
+                                    self._discard(source)
                                 self._discard(temporary)
                                 future = pool.submit(self._invoke, job, temporary)
                             except Exception:
@@ -290,8 +310,18 @@ class Executor:
                         error = attempt.error
                         if error is None:
                             try:
-                                if not temporary.is_file() or temporary.stat().st_size == 0:
-                                    raise RuntimeError("runner produced no nonempty output")
+                                if (not temporary.is_file() or temporary.is_symlink()
+                                        or temporary.stat().st_size == 0):
+                                    raise RuntimeError("runner produced no nonempty output or a linked primary")
+                                companions = self.artifacts(job, temporary)
+                                for source, _target in companions:
+                                    if (not source.is_file() or source.is_symlink()
+                                            or source.stat().st_size == 0):
+                                        raise RuntimeError(f"runner produced no nonempty companion or companion symlink: {source}")
+                                # Publish every companion before the primary artifact.
+                                # Dependents are released only after the whole set is present.
+                                for source, target in companions:
+                                    os.replace(source, target)
                                 os.replace(temporary, output)
                                 self.state_sink(name)
                             except Exception:
@@ -304,6 +334,8 @@ class Executor:
                             # failed state commit.  Dependents were not released.
                             self._discard(temporary)
                             self._discard(output)
+                            for _source, target in self.artifacts(job, temporary):
+                                self._discard(target)
                             failed[name] = error
                             stop_admission = True
                     # If another running job is still active, loop only to drain;
@@ -316,8 +348,10 @@ class Executor:
         finally:
             # On coordinator interruption, ThreadPoolExecutor has drained before
             # this cleanup.  No private temporary becomes a final artifact.
-            for temporary in self._temporary.values():
+            for name, temporary in self._temporary.items():
                 self._discard(temporary)
+                for source, _target in self.artifacts(self.jobs[name], temporary):
+                    self._discard(source)
 
 
 class JsonState:

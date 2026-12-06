@@ -22,6 +22,12 @@ import os
 import re
 import subprocess
 from types import SimpleNamespace
+import json
+
+from square_ice_module_artifacts import (
+    artifact_paths, complete_artifacts, generate_module_setup, is_module_source,
+)
+from square_ice_build_executor import BuildLock
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "scripts" / "verify_square_ice_additions.py"
@@ -263,6 +269,112 @@ def main():
             raise SystemExit(f"legacy development did not emit a regular olean: {artifact}")
         env["LEAN_PATH"] = str(legacy_lib) + ":" + env["LEAN_PATH"]
         print(f"Prepared private legacy development overlay for DevelopmentO1O3Audit: {legacy_lib}")
+
+    # Some registered audits import a local test-client library directly.
+    # These sources are intentionally outside the production umbrella and are
+    # therefore not built by build_square_ice_parallel.py.  Recreate every such
+    # required client afresh, with the same modular-artifact discipline, rather
+    # than trusting a deleted or stale legacy cache.  The separate legacy
+    # development overlay above retains its own explicit private root policy.
+    local_import = re.compile(r'^\s*(?:public\s+)?import\s+(\S+)\s*$')
+    production_sources = [
+        *ROOT.glob('SquareIce/**/*.lean'), *ROOT.glob('Carleson/**/*.lean'),
+        *ROOT.glob('PicksTheorem/**/*.lean'), ROOT / 'SquareIce.lean']
+    production = {'.'.join(path.relative_to(ROOT).with_suffix('').parts): path
+                  for path in production_sources}
+    required_clients: dict[str, Path] = {}
+    ordered_clients: list[str] = []
+
+    def require_client(module: str) -> None:
+        if module in production or module in required_clients:
+            return
+        # The legacy development overlay is handled above.  Ordinary external
+        # imports are resolved by LEAN_PATH, not mapped into project sources.
+        if not module.startswith('tests.square_ice.'):
+            return
+        source = ROOT.joinpath(*module.split('.')).with_suffix('.lean')
+        if not source.is_file() or source.is_symlink():
+            raise SystemExit(f'unresolved local audit-library module: {module}; expected {source}')
+        required_clients[module] = source
+        text = source.read_text()
+        for line in code_only(text).splitlines():
+            match = local_import.fullmatch(line)
+            if match:
+                require_client(match.group(1))
+        ordered_clients.append(module)
+
+    for name in audits:
+        for line in import_lists[name]:
+            match = local_import.fullmatch(line)
+            if match:
+                require_client(match.group(1))
+
+    client_receipts = []
+    with BuildLock(ROOT / '.lake/build/lib/lean/audit-library-build.lock'):
+        for module in ordered_clients:
+            source = required_clients[module]
+            modular = is_module_source(source.read_text())
+            relative = source.relative_to(ROOT).with_suffix('.olean')
+            final = ROOT / '.lake/build/lib/lean' / relative
+            private = work / 'audit-library-artifacts' / relative
+            private.parent.mkdir(parents=True, exist_ok=True)
+            final.parent.mkdir(parents=True, exist_ok=True)
+            assert final.parent.resolve().is_relative_to(ROOT)
+            for path in artifact_paths(final, modular):
+                if path.exists() or path.is_symlink():
+                    path.unlink()
+            for path in artifact_paths(private, modular):
+                path.unlink(missing_ok=True)
+            setup = generate_module_setup(module, modular, work / 'module-setups')
+            command = ['lean', f'--root={ROOT}', '-DwarningAsError=true',
+                       '-o', str(private), str(source)]
+            if setup is not None:
+                command.extend(['--setup', str(setup), '--json'])
+            try:
+                proc = subprocess.run(command, cwd=ROOT, env=env, text=True,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            finally:
+                if setup is not None:
+                    setup.unlink(missing_ok=True)
+            log_path = work / f'audit-library-{module}.log'
+            log_path.write_text(proc.stdout)
+            client_receipts.append({
+                'module': module, 'source': str(source.relative_to(ROOT)),
+                'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                'command': command, 'returncode': proc.returncode,
+                'log': str(log_path.relative_to(ROOT)),
+            })
+            if proc.returncode:
+                raise SystemExit(
+                    f'fresh audit-library build failed for {module} ({proc.returncode}); '
+                    f'see {log_path}\n{proc.stdout[-12000:]}')
+            if not complete_artifacts(private, modular):
+                raise SystemExit(f'audit-library build did not produce its required regular artifacts: {module}')
+            # Companions precede the primary so importers never see a new primary
+            # with old or absent companion files.  Failures leave no new primary.
+            try:
+                for temporary, target in zip(artifact_paths(private, modular),
+                                             artifact_paths(final, modular)):
+                    if temporary != private:
+                        os.replace(temporary, target)
+                os.replace(private, final)
+            except BaseException:
+                for target in artifact_paths(final, modular):
+                    target.unlink(missing_ok=True)
+                for temporary in artifact_paths(private, modular):
+                    temporary.unlink(missing_ok=True)
+                raise
+            assert complete_artifacts(final, modular)
+            client_receipts[-1]['artifactSha256'] = {
+                str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in artifact_paths(final, modular)}
+    if ordered_clients:
+        (work / 'fresh-audit-libraries.json').write_text(
+            json.dumps({'fresh': True, 'clients': client_receipts,
+                        'excludedFromAuditInvocationCount': len(ordered_clients)},
+                       indent=2) + '\n')
+        print(f'Freshly built {len(ordered_clients)} local audit-library modules: '
+              f'{ordered_clients}. These build invocations are excluded from the audit count.')
 
     # Bundle source includes no original elaborator declarations: the strict
     # white-list above excludes them. Only #check/#print commands are shared.

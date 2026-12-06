@@ -18,6 +18,9 @@ import sys
 import time
 
 from square_ice_build_executor import Executor, Job, RunnerError, BuildError, BuildLock, JsonState
+from square_ice_module_artifacts import (
+    complete_artifacts, companion_paths, generate_module_setup, is_module_source,
+)
 
 STATE_VERSION = 1
 IMPORT = re.compile(
@@ -110,14 +113,15 @@ def main():
         previous = dict(saved['modules'])
     except (OSError, ValueError, KeyError, TypeError, AssertionError):
         previous = {}
+    modular = {module: is_module_source(texts[module]) for module in ordered}
     fresh = []
     for module in ordered:
         out = out_root / by_module[module].relative_to(root).with_suffix('.olean')
         if args.dry_run is False:
-            print(('cached' if module not in fresh and out.is_file() and out.stat().st_size > 0
+            print(('cached' if module not in fresh and complete_artifacts(out, modular[module])
                    and previous.get(module) == hashes[module] else 'lean'),
                   by_module[module].relative_to(root), flush=True)
-        if (not out.is_file() or out.stat().st_size == 0 or
+        if (not complete_artifacts(out, modular[module]) or
                 previous.get(module) != hashes[module]):
             fresh.append(module)
     fresh_set = set(fresh)
@@ -164,8 +168,17 @@ def main():
         source = by_module[job.name]
         start = time.monotonic()
         print(f'START {job.name}', flush=True)
-        proc = subprocess.run(['lean', '-o', str(temporary), str(source)], cwd=root, env=lean_env,
-                              text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        setup = generate_module_setup(job.name, modular[job.name],
+                                      out_root / ".module-setups")
+        command = ['lean', '-o', str(temporary), str(source)]
+        if setup is not None:
+            command.extend(['--setup', str(setup), '--json'])
+        try:
+            proc = subprocess.run(command, cwd=root, env=lean_env,
+                                  text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        finally:
+            if setup is not None:
+                setup.unlink(missing_ok=True)
         log = proc.stdout
         if proc.returncode:
             raise RunnerError(f'{job.name}: Lean exited {proc.returncode}', log)
@@ -173,8 +186,13 @@ def main():
         return log
     with BuildLock(out_root / 'square-ice-parallel-build.lock'):
         try:
+            def artifact_pairs(job, temporary):
+                return tuple(zip(companion_paths(temporary, modular[job.name]),
+                                 companion_paths(job.output, modular[job.name])))
+
             summary = Executor(jobs, runner, memory_budget_mib=args.memory_mib,
                                workers=args.jobs, admission_key=admission_key,
+                               artifacts=artifact_pairs,
                                state_sink=lambda m: state.set_value('modules', m, hashes[m])).run()
         except BuildError as error:
             for name, log in error.summary.ordered_logs():

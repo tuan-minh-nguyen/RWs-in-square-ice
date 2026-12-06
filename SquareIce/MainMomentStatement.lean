@@ -25,9 +25,9 @@ def TimeLogBoundsFrom (N : ℝ → ℝ) (C T : ℝ) : Prop :=
     C⁻¹ * (t * Real.sqrt (Real.log t)) ≤ N t ∧
       N t ≤ C * (t * Real.sqrt (Real.log t))
 
-/-- Exact moment-only content of the paper's `thm:main`.  Instantiating `N` with
-`fun t ↦ E |X_t|²` gives the requested target; no regular-variation or exact
-logarithmic asymptotic is inserted. -/
+/-- Two-sided logarithmic moment and Laplace control. Instantiating `N` with
+`fun t ↦ E |X_t|²` gives the moment order; the normalized covariance corollary
+and the full `qip`/`thm:main` remain separate obligations. -/
 def MainMomentStatement (N : ℝ → ℝ) : Prop :=
   ∃ C lam0 : ℝ, 1 < C ∧ 0 < lam0 ∧ lam0 ≤ (1 / 2 : ℝ) ∧
     LaplaceLogBounds N C lam0 ∧

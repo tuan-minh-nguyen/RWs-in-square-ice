@@ -1,0 +1,1884 @@
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceSubtype.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+            @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+    (fun k =>
+      SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+        ⋯)
+      E.law)
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    (fun k =>
+      SquareIce.TorusLimit.M7.disintegratedColoringLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace
+          (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+        SquareIce.TorusLimit.M7.uniformShiftProbability))
+SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceSubtype.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+              @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)))
+    (And
+      (SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (fun k =>
+            SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+              (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.disintegratedColoringLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.EnvironmentCompact.environmentTopologicalSpace
+                  (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                ⋯)
+              (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+                SquareIce.TorusLimit.M7.uniformShiftProbability)))
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.originColorLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+              SquareIce.TorusLimit.M7.uniformShiftProbability)))))
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centeredColoring
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centeredColoring|@Continuous.{0,
+      0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.TorusLimit.M7.ProperColoring
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.TorusLimit.M7.centeredColoring
+SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centeredColoring : @Continuous.{0, 0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.TorusLimit.M7.ProperColoring
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.TorusLimit.M7.centeredColoring
+'SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centeredColoring' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centeredColoring|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_coloringIceMeasurableEquiv_symm
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_coloringIceMeasurableEquiv_symm|@Continuous.{0,
+      0}
+  SquareIce.TorusLimit.M7.ProperColoring
+  (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.TorusLimit.M7.ProperColoring
+    (fun x => Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@EquivLike.toFunLike.{1, 1, 1}
+      (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasurableEquiv.instEquivLike.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))
+    (@MeasurableEquiv.symm.{0, 0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv))
+SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_coloringIceMeasurableEquiv_symm : @Continuous.{0, 0}
+  SquareIce.TorusLimit.M7.ProperColoring
+  (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.TorusLimit.M7.ProperColoring
+    (fun x => Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@EquivLike.toFunLike.{1, 1, 1}
+      (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasurableEquiv.instEquivLike.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))
+    (@MeasurableEquiv.symm.{0, 0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_coloringIceMeasurableEquiv_symm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_coloringIceMeasurableEquiv_symm|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_disintegratedHeight_apply
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_disintegratedHeight_apply|∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c => SquareIce.normalizedHeight (SquareIce.TorusLimit.M7.environmentOfColoring c) v
+SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_disintegratedHeight_apply : ∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c => SquareIce.normalizedHeight (SquareIce.TorusLimit.M7.environmentOfColoring c) v
+'SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_disintegratedHeight_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_disintegratedHeight_apply|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_environmentOfColoring
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_environmentOfColoring|@Continuous.{0,
+      0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.Environment
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.EnvironmentCompact.environmentTopologicalSpace SquareIce.TorusLimit.M7.environmentOfColoring
+SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_environmentOfColoring : @Continuous.{0, 0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.Environment
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.EnvironmentCompact.environmentTopologicalSpace SquareIce.TorusLimit.M7.environmentOfColoring
+'SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_environmentOfColoring' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_environmentOfColoring|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_toEnvironment
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_toEnvironment|∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α] {f : α → SquareIce.Environment},
+  (∀ (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun a => SquareIce.InfiniteVolume.arrow i (f a) x) →
+    @Continuous.{u_1, 0} α SquareIce.Environment inst SquareIce.EnvironmentCompact.environmentTopologicalSpace f
+@SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_toEnvironment.{u_1} : ∀ {α : Type u_1}
+  [inst : TopologicalSpace.{u_1} α] {f : α → SquareIce.Environment},
+  (∀ (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun a => SquareIce.InfiniteVolume.arrow i (f a) x) →
+    @Continuous.{u_1, 0} α SquareIce.Environment inst SquareIce.EnvironmentCompact.environmentTopologicalSpace f
+'SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_toEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_toEnvironment|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.isMaxEntropyColoringLaw_shifted_balancedLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.isMaxEntropyColoringLaw_shifted_balancedLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+    (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+SquareIce.RaySpinka.QuadTargetLawIdentification.isMaxEntropyColoringLaw_shifted_balancedLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+    (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+'SquareIce.RaySpinka.QuadTargetLawIdentification.isMaxEntropyColoringLaw_shifted_balancedLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.isMaxEntropyColoringLaw_shifted_balancedLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceSubtype.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+              @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)))
+    (And
+      (SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (fun k =>
+            SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+              (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.disintegratedColoringLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.EnvironmentCompact.environmentTopologicalSpace
+                  (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                ⋯)
+              (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+                SquareIce.TorusLimit.M7.uniformShiftProbability)))
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.originColorLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+              SquareIce.TorusLimit.M7.uniformShiftProbability)))))
+SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceSubtype.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+              @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)))
+    (And
+      (SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (fun k =>
+            SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+              (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.disintegratedColoringLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.EnvironmentCompact.environmentTopologicalSpace
+                  (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                ⋯)
+              (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+                SquareIce.TorusLimit.M7.uniformShiftProbability)))
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.originColorLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+              SquareIce.TorusLimit.M7.uniformShiftProbability)))))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_balancedTargetLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_cluster_eq_shifted_balancedLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_cluster_eq_shifted_balancedLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))}
+  {φ : Nat → Nat},
+  @StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@instTopologicalSpaceSubtype.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            ⋯)
+          μ) →
+      @Eq.{1}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        μ (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_cluster_eq_shifted_balancedLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))}
+  {φ : Nat → Nat},
+  @StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@instTopologicalSpaceSubtype.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            ⋯)
+          μ) →
+      @Eq.{1}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        μ (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+'SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_cluster_eq_shifted_balancedLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.quadEntropyApproximant_cluster_eq_shifted_balancedLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+    (fun k =>
+      SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+        ⋯)
+      E.law)
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+    (fun k =>
+      SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+        ⋯)
+      E.law)
+'SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_anchoredEnvironmentLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    (fun k =>
+      SquareIce.TorusLimit.M7.disintegratedColoringLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace
+          (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+        SquareIce.TorusLimit.M7.uniformShiftProbability))
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    (fun k =>
+      SquareIce.TorusLimit.M7.disintegratedColoringLaw
+        (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace
+          (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+        SquareIce.TorusLimit.M7.uniformShiftProbability))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_disintegratedColoringLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_originColorLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_originColorLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (fun k =>
+      SquareIce.TorusLimit.M7.originColorLaw (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+      SquareIce.TorusLimit.M7.uniformShiftProbability)
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_originColorLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (fun k =>
+      SquareIce.TorusLimit.M7.originColorLaw (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+      SquareIce.TorusLimit.M7.uniformShiftProbability)
+'SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_originColorLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_originColorLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceSubtype.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+            @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0}
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@instTopologicalSpaceSubtype.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+            @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        ⋯)
+      (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.tendsto_quadEntropyApproximant_shifted_balancedLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eastStep
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eastStep|∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c =>
+    SquareIce.eastStep
+      (@Subtype.val.{1}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c))
+      v
+_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eastStep : ∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c =>
+    SquareIce.eastStep
+      (@Subtype.val.{1}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c))
+      v
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eastStep' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eastStep|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eval
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eval|∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun c =>
+    @Subtype.val.{1}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c) v
+_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eval : ∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun c =>
+    @Subtype.val.{1}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c) v
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eval' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_eval|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_northStep
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_northStep|∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c =>
+    SquareIce.northStep
+      (@Subtype.val.{1}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c))
+      v
+_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_northStep : ∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Continuous.{0, 0} SquareIce.TorusLimit.M7.ProperColoring Int
+    (@instTopologicalSpaceSubtype.{0}
+      (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (fun c => SquareIce.IsProperColoring c)
+      (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+        (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+        @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    instTopologicalSpaceInt fun c =>
+    SquareIce.northStep
+      (@Subtype.val.{1}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c) (SquareIce.TorusLimit.M7.centeredColoring c))
+      v
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_northStep' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_centered_northStep|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_colorIncrement_comp
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_colorIncrement_comp|∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α]
+  {a b : α → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))},
+  @Continuous.{u_1, 0} α (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst
+      (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a →
+    @Continuous.{u_1, 0} α (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst
+        (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) b →
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.colorIncrement (a x) (b x)
+@_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_colorIncrement_comp.{u_1} : ∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α]
+  {a b : α → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))},
+  @Continuous.{u_1, 0} α (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst
+      (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a →
+    @Continuous.{u_1, 0} α (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) inst
+        (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) b →
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.colorIncrement (a x) (b x)
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_colorIncrement_comp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_colorIncrement_comp|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_natLineSum_family
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_natLineSum_family|∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α] (a : Int → α → Int),
+  (∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt (a z)) →
+    ∀ (n : Nat),
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.natLineSum (fun z => a z x) n
+@_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_natLineSum_family.{u_1} : ∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α] (a : Int → α → Int),
+  (∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt (a z)) →
+    ∀ (n : Nat),
+      @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.natLineSum (fun z => a z x) n
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_natLineSum_family' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_natLineSum_family|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_primitive_family
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_primitive_family|∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α] (a : Int → α → Int),
+  (∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt (a z)) →
+    ∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.primitive (fun k => a k x) z
+@_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_primitive_family.{u_1} : ∀
+  {α : Type u_1} [inst : TopologicalSpace.{u_1} α] (a : Int → α → Int),
+  (∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt (a z)) →
+    ∀ (z : Int), @Continuous.{u_1, 0} α Int inst instTopologicalSpaceInt fun x => SquareIce.primitive (fun k => a k x) z
+'_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_primitive_family' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|PRIVATE|_private.SquareIce.Probability.RaySpinkaQuadTargetLawIdentification.0.SquareIce.RaySpinka.QuadTargetLawIdentification.continuous_primitive_family|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECLARATION-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|18
+QTL-PRIVATE-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|6
+QTL-METADATA-ONLY-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|0
+QTL-AUDIT-OK|module=SquareIce.Probability.RaySpinkaQuadTargetLawIdentification|total=18|private=6|metadataOnly=0|allowed=propext,Classical.choice,Quot.sound
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_balancedTargetLaw
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_balancedTargetLaw|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceSubtype.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+              @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)))
+    (And
+      (SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (fun k =>
+            SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+              (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.disintegratedColoringLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.EnvironmentCompact.environmentTopologicalSpace
+                  (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                ⋯)
+              (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+                SquareIce.TorusLimit.M7.uniformShiftProbability)))
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.originColorLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+              SquareIce.TorusLimit.M7.uniformShiftProbability)))))
+SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_balancedTargetLaw : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceSubtype.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+              @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)))
+    (And
+      (SquareIce.TorusLimit.M7.IsMaxEntropyColoringLaw SquareIce.TorusLimit.Entropy.boxTopologicalEntropy
+        (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (fun k =>
+            SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+              (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+            E.law))
+        (And
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.disintegratedColoringLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+                  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  SquareIce.EnvironmentCompact.environmentTopologicalSpace
+                  (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                ⋯)
+              (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+                SquareIce.TorusLimit.M7.uniformShiftProbability)))
+          (@Filter.Tendsto.{0, 0} Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun k =>
+              SquareIce.TorusLimit.M7.originColorLaw
+                (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0}
+              (@MeasureTheory.ProbabilityMeasure.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+                (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) ⋯)
+              SquareIce.TorusLimit.M7.uniformShiftProbability)))))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_balancedTargetLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_balancedTargetLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_clusterIdentification
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_clusterIdentification|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))}
+  {φ : Nat → Nat},
+  @StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@instTopologicalSpaceSubtype.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            ⋯)
+          μ) →
+      @Eq.{1}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        μ (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_clusterIdentification : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))}
+  {φ : Nat → Nat},
+  @StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.TorusLimit.M7.ProperColoring
+            (@Subtype.instMeasurableSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@instTopologicalSpaceSubtype.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (fun c => SquareIce.IsProperColoring c)
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            ⋯)
+          μ) →
+      @Eq.{1}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        μ (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+'SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_clusterIdentification' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_clusterIdentification|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_disintegration
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_disintegration|@Continuous.{0,
+      0}
+  SquareIce.TorusLimit.M7.ProperColoring
+  (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.TorusLimit.M7.ProperColoring
+    (fun x => Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@EquivLike.toFunLike.{1, 1, 1}
+      (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasurableEquiv.instEquivLike.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))
+    (@MeasurableEquiv.symm.{0, 0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv))
+SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_disintegration : @Continuous.{0, 0}
+  SquareIce.TorusLimit.M7.ProperColoring
+  (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+    (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    SquareIce.TorusLimit.M7.ProperColoring
+    (fun x => Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+    (@EquivLike.toFunLike.{1, 1, 1}
+      (@MeasurableEquiv.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@MeasurableEquiv.instEquivLike.{0, 0} SquareIce.TorusLimit.M7.ProperColoring
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Subtype.instMeasurableSpace.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c)
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))
+    (@MeasurableEquiv.symm.{0, 0}
+      (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.ProperColoring
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      (@Subtype.instMeasurableSpace.{0}
+        (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c => SquareIce.IsProperColoring c)
+        (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+          (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+          ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+      SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_disintegration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_disintegration|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_environmentOfColoring
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_environmentOfColoring|@Continuous.{0,
+      0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.Environment
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.EnvironmentCompact.environmentTopologicalSpace SquareIce.TorusLimit.M7.environmentOfColoring
+SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_environmentOfColoring : @Continuous.{0, 0}
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.Environment
+  (@instTopologicalSpaceSubtype.{0}
+    (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (fun c => SquareIce.IsProperColoring c)
+    (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+      @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+  SquareIce.EnvironmentCompact.environmentTopologicalSpace SquareIce.TorusLimit.M7.environmentOfColoring
+'SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_environmentOfColoring' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_continuous_environmentOfColoring|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECL|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_nativeTargetConvergence
+QTL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_nativeTargetConvergence|∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (fun k =>
+        SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+          (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law))
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (fun k =>
+        SquareIce.TorusLimit.M7.disintegratedColoringLaw
+          (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0}
+          (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+          (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace
+            (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+          SquareIce.TorusLimit.M7.uniformShiftProbability)))
+SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_nativeTargetConvergence : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  And
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (fun k =>
+        SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+          (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        E.law))
+    (@Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0}
+        (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      (fun k =>
+        SquareIce.TorusLimit.M7.disintegratedColoringLaw
+          (SquareIce.RaySpinka.QuadReflectedAlternating.quadEntropyApproximant k))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0}
+          (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+          (Prod.{0, 0} SquareIce.Environment (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@instTopologicalSpaceProd.{0, 0} SquareIce.Environment
+            (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace
+            (@ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          ⋯)
+        (@MeasureTheory.ProbabilityMeasure.prod.{0, 0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) E.law
+          SquareIce.TorusLimit.M7.uniformShiftProbability)))
+'SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_nativeTargetConvergence' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+QTL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.QuadTargetLawIdentification.Client.client_nativeTargetConvergence|[propext,
+ Classical.choice,
+ Quot.sound]
+QTL-DECLARATION-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|5
+QTL-PRIVATE-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|0
+QTL-METADATA-ONLY-COUNT|SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|0
+QTL-AUDIT-OK|module=SquareIce.Probability.RaySpinkaQuadTargetLawIdentificationClient|total=5|private=0|metadataOnly=0|allowed=propext,Classical.choice,Quot.sound
