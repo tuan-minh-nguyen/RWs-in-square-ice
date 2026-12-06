@@ -1,0 +1,19 @@
+import SquareIce.Components.O1DKKLMLogLinearWholeSpace
+
+set_option warningAsError true
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.UnpinnedDKKLM.logLinearQ
+#check @SquareIce.UnpinnedDKKLM.logLinearQ_pos
+#check @SquareIce.UnpinnedDKKLM.logLinearQ_lt_one
+#check @SquareIce.UnpinnedDKKLM.logLinearQ_nonneg
+#check @SquareIce.UnpinnedDKKLM.one_sub_rpow_le_logLinearQ
+#check @SquareIce.UnpinnedDKKLM.one_sub_rpow_pow_le_logLinearQ_pow
+#check @SquareIce.UnpinnedDKKLM.four_le_crossingN
+#check @SquareIce.UnpinnedDKKLM.one_le_crossingN_real
+#check @SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_le_logLinearQ_of_aspectRatio
+#check @SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_le_logLinearQ_of_wholeSpace
+#check @SquareIce.UnpinnedDKKLM.rectangle_plus_minus_of_wholeSpace_loglin
+#check @SquareIce.UnpinnedDKKLM.measure_continuousSignedK_le_quadratic_of_wholeSpace

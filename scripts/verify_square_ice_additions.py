@@ -1564,6 +1564,11 @@ AUDITS = [
     "RaySpinkaProposition41SelectedRadiiAudit.lean",
     "RaySpinkaProposition41SelectedRadiiClientAudit.lean",
     "O1SpinFlipSourceInputAudit.lean",
+    "SourceStrictTerminalBridgeAudit.lean",
+    "O1DKKLMLogLinearWholeSpaceAudit.lean",
+    "O1DKKLMLogLinearWholeSpaceClient.lean",
+    "RaySpinkaTranslationErgodicityAudit.lean",
+    "CumulativeAllEndpointPhaseTailAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)
