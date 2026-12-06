@@ -2601,3 +2601,5 @@ import SquareIce.Components.O1DKKLMLogLinearWholeSpace
 import SquareIce.Probability.RaySpinkaTranslationErgodicity
 import SquareIce.Probability.RaySpinkaTranslationErgodicityClient
 import SquareIce.Analysis.CumulativeAllEndpointPhaseTail
+import SquareIce.Components.O1FullPlaneConditionalDKKLM
+import SquareIce.Probability.RaySpinkaProposition41ClosePairGeometry
