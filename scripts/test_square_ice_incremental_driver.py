@@ -21,6 +21,9 @@ class Fixture:
         (root / 'SquareIce/C.lean').write_text('theorem base : True := by trivial\n')
         (root / 'SquareIce/Independent.lean').write_text('theorem independent : True := by trivial\n')
         (root / 'tests/square_ice/Client.lean').write_text('import SquareIce.C\n')
+        (root / 'scripts').mkdir()
+        (root / 'scripts/verify_square_ice_additions.py').write_text(
+            'AUDITS = ["One.lean", "Two.lean", "Three.lean"]\n')
         for name, dep in [('One', 'A'), ('Two', 'B'), ('Three', 'Independent')]:
             (root / f'tests/square_ice/{name}.lean').write_text(
                 f'import SquareIce.{dep}\n#print axioms SquareIce.base\n')
@@ -180,6 +183,15 @@ class CacheTests(unittest.TestCase):
         (self.cache / 'receipt.json').write_text('not json')
         reused, _ = inc.cache_plan(self.cache, self.fixture.state(), self.fixture.groups(), False)
         self.assertEqual(reused, {})
+
+    def test_registry_list_edit_preserves_policy_but_logic_edit_invalidates(self):
+        path = self.fixture.root / 'scripts/verify_square_ice_additions.py'
+        original = path.read_text()
+        digest = inc.registry_append_only_policy_hash(path)
+        path.write_text(original.replace('Three.lean', 'Three.lean", "Four.lean'))
+        self.assertEqual(inc.registry_append_only_policy_hash(path), digest)
+        path.write_text(path.read_text() + '\nassert True\n')
+        self.assertNotEqual(inc.registry_append_only_policy_hash(path), digest)
 
     def test_saved_receipt_explicitly_distinguishes_reuse(self):
         state = self.fixture.state()

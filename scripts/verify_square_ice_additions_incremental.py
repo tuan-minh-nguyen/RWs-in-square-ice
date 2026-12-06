@@ -43,7 +43,7 @@ from square_ice_module_artifacts import (
 from square_ice_build_executor import BuildLock
 
 REGISTRY = ROOT / "scripts" / "verify_square_ice_additions.py"
-CACHE_FORMAT = 1
+CACHE_FORMAT = 2
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 VOLATILE_ENV = {
     "_", "PWD", "OLDPWD", "SHLVL", "NUCLEUS_COMMAND", "TMPDIR", "TMP", "TEMP",
@@ -60,6 +60,39 @@ def audit_names():
             assert len(names) == len(set(names))
             return names
     raise RuntimeError(f"No AUDITS registry in {REGISTRY.relative_to(ROOT)}")
+
+
+def registry_append_only_policy_hash(path):
+    """Hash verification logic, excluding only the literal AUDITS assignment.
+
+    Registry membership and ordered group membership are already part of every
+    execution-group key. The rest of this file is part of the environment, so
+    parser, error handling, axiom policy, output handling and source-scan edits
+    still invalidate every group. A nonliteral AUDITS assignment is refused.
+    """
+    tree = ast.parse(regular_bytes(path).decode())
+    body = []
+    found = False
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "AUDITS"
+                for target in node.targets):
+            if found:
+                raise ValueError("multiple AUDITS assignments")
+            found = True
+            names = ast.literal_eval(node.value)
+            if (not isinstance(names, list)
+                    or any(not isinstance(name, str) or not name.endswith(".lean")
+                           or "/" in name or ".." in name for name in names)):
+                raise ValueError("nonliteral or unsafe AUDITS assignment")
+            if len(names) != len(set(names)):
+                raise ValueError("duplicate AUDITS entry")
+            continue
+        body.append(node)
+    if not found:
+        raise ValueError("missing literal AUDITS assignment")
+    module = ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))
+    return sha_bytes(ast.unparse(module).encode())
 
 
 def code_only(source: str) -> str:
@@ -220,7 +253,6 @@ def current_environment(root, env, args, work):
         "scripts/build_square_ice.py", "scripts/build_square_ice_parallel.py",
         "scripts/square_ice_build_executor.py", "scripts/square_ice_module_artifacts.py",
         "scripts/test_square_ice_build_executor.py", "scripts/test_square_ice_module_artifacts.py",
-        "scripts/verify_square_ice_additions.py",
         "scripts/verify_square_ice_additions_batched.py",
         "scripts/verify_square_ice_additions_incremental.py",
         "scripts/test_square_ice_incremental_driver.py",
@@ -238,6 +270,8 @@ def current_environment(root, env, args, work):
         "lean_executable": str(executable), "lean_executable_sha256": sha_file(executable),
         "python_version": sys.version,
         "driver_sha256": sha_file(Path(__file__).resolve()),
+        "registry_append_only_policy_sha256":
+            registry_append_only_policy_hash(REGISTRY),
         "tool_hashes": {name: sha_file(root / name) for name in tools},
         "package_revisions": packages,
         "lean_environment": {key: value for key, value in sorted(env.items())
@@ -576,7 +610,7 @@ def main():
                         default=ROOT / ".lake" / "build" / "square-ice-audit-bundles",
                         help="private generated bundle sources and complete bundle logs")
     parser.add_argument("--cache-dir", type=Path,
-                        default=ROOT / ".lake/build/square-ice-audit-cache-v1",
+                        default=ROOT / ".lake/build/square-ice-audit-cache-v2",
                         help="validated execution-group cache and immutable audit-log blobs")
     parser.add_argument("--no-reuse", action="store_true",
                         help="freshly elaborate every audit, then replace the complete cache baseline")

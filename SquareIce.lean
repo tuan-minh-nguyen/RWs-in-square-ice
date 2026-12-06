@@ -1331,6 +1331,10 @@ import SquareIce.TorusLimit.BalancedPlaneHighProbabilityClient
 
 import SquareIce.Components.CoherentE3
 
+import SquareIce.Analysis.CoherentIncrementOrthogonality
+
+import SquareIce.Components.CoherentPhysicalSignObservables
+
 import SquareIce.Components.CoherentE3NestedClient
 
 import SquareIce.TorusLimit.RectangularTorus

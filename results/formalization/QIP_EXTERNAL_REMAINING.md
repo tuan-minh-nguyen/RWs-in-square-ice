@@ -3,8 +3,8 @@
 > The current full-QIP work order is [QIP_STRATEGY.md](QIP_STRATEGY.md).
 > The 1,076/744 checkpoint below is a historical snapshot, not the current
 > build count. Current and pending bounded O1 integrations are tracked in
-> [O1_RETURN.md](O1_RETURN.md); older wave clauses are retained without being
-> promoted into completed external inputs.
+> [O1_EXECUTION.md](O1_EXECUTION.md); older wave clauses are retained without
+> being promoted into completed external inputs.
 
 This list covers external mathematical results actually invoked in the square
 ice argument, not bibliographic citations used only for background. The

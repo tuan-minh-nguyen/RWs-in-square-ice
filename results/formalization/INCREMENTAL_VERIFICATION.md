@@ -3,82 +3,91 @@
 ## Scope
 
 `verify_square_ice_additions_incremental.py` is an opt-in alternative to the
-unchanged fresh-release verifier. It does not prove the paper's main theorem or
-alter any Lean source, audit, statement, axiom policy, or batching whitelist.
-Generated verification evidence is local under `.lake` or `.scratch`, not Git
-content; this file records only the small reproducible summary.
+unchanged fresh-release verifier, `verify_square_ice_additions_batched.py`.
+It does not prove the paper's main theorem or alter a theorem statement, axiom
+policy, or audit-batching whitelist. Generated evidence stays under `.lake`
+or `.scratch`, not in Git.
 
-## Measured A/B result
+## Measured v2 result
 
-On the 2,503-module, 1,507-audit integration at `6e799668...`, using the pinned
-Lean 4.33.1/Mathlib toolchain, two existing Lean slots, and identical sources:
+On the 2,505-source, 1,508-audit integration with the two new coherent modules,
+using pinned Lean 4.33.1/Mathlib and two existing Lean slots:
 
 | Run | Fresh audits | Reused audits | Audit Lean invocations | Wall time |
 |---|---:|---:|---:|---:|
-| Fresh baseline (`--no-reuse`) | 1,507 | 0 | 510 | 39:48.25 |
-| Incremental revalidation | 0 | 1,507 | 0 | 35.51 s |
+| Fresh format-v2 baseline | 1,508 | 0 | 510 | 44:14.81 |
+| Exact unchanged revalidation | 0 | 1,508 | 0 | 44.37 s |
 
-Both runs used 1,030 statically whitelisted audits in 33 bundles and 477
-independent audits, with no bundle replay. Every run scans all 2,503 sources
-and every output; only `propext`, `Classical.choice`, and `Quot.sound` occur.
-The receipt records 510 execution groups and explicitly marks cached results
-as not freshly elaborated. Two test-client builds and one legacy-development
-build still run freshly on every invocation and are not hidden in the audit
-process count. The unchanged full-release gate remains available separately.
+Both runs covered 1,031 statically whitelisted audits in 33 bundles and 477
+independent audits, with no fallback replay. All 1,508 per-audit outputs were
+byte-identical between the two runs: 316,033,410 bytes in total. The full
+source/output scan permitted only `propext`, `Classical.choice`, and
+`Quot.sound`.
 
-There was no concurrency increase, dynamic-meta-command batch expansion,
-heartbeat change, diagnostic suppression, or compacted-away declaration
-coverage. Targeted A/B checks also covered a bundle, a dynamic pair, the
-legacy overlay, and a test-client dependency, with byte-identical outputs to
-the accepted preceding registry.
+Required test-client and legacy-development libraries still build afresh on
+each invocation and are reported separately from the audit invocation count.
+The revalidation is not a second fresh elaboration, nor evidence that changed
+proofs can be checked without running Lean. No extra concurrency, dynamic-meta
+batch widening, heartbeat change or diagnostic suppression was used.
 
-## Reuse invariant
+## Format-v2 reuse invariant
 
-An execution group is reused only when its ordered audits, source bytes,
-transitive local import closure (including test clients and development),
+An execution group is reused only with exact ordered membership, source bytes,
+transitive local imports (including test clients and development modules),
 regular nonempty artifact hashes (including modular companions), compiler,
-packages, tools, work paths and effective environment match a complete prior
-receipt. Accepted immutable Git heads must form an ancestry chain when they
-differ. Missing or corrupted previous evidence disables reuse globally;
-changed groups and any group needing independent fallback are freshly run.
-The final hash snapshot rejects changes made during execution.
+packages, tools, work paths and effective environment matching a complete
+prior receipt. Immutable Git heads must be ancestor-related. Previous receipts
+and every cached log blob are revalidated; missing/corrupt evidence disables
+reuse. Changed groups and independent fallback run fresh. A final snapshot
+rejects changes made during execution.
 
-The historical release manifest did not include artifact hashes, so the first
-run had to establish a fresh baseline. It was not retroactively presented as
-an incremental hit. Reuse the existing integration workspace rather than
-creating a new path for every wave: absolute work and environment paths are
-part of the cache identity.
+In format 2, only the literal `AUDITS` assignment is excluded from
+`registry_append_only_policy_hash`. Registry membership and ordered group
+membership remain part of each group key. Parser mechanics, source/output and
+axiom scans, error handling, environment logic and execution code remain
+hashed. Thus adding one audit does not by itself invalidate unrelated old
+execution groups, but a new or changed group is freshly elaborated.
+
+Cache is stored under `.lake/build/square-ice-audit-cache-v2`. Neither v1 nor
+v2 receipts were assumed compatible across a format change: the v2 baseline
+above was a fresh run. Earlier v1 timings remain measurements of their own
+1,507-audit registry, not substitutes for this checkpoint.
 
 ## Commands
 
-From the project outer root, where `W` names the persistent integration
-workspace:
+From the outer project root, with `W` the persistent integration worktree:
 
 ```bash
 W=.scratch/o1-dkklm-close-pair-integration
 cd "$W"
-python3 scripts/build_square_ice_parallel.py --root "$PWD" --jobs 2 --memory-mib 14336
+python3 scripts/build_square_ice.py --incremental
 python3 ../coordinator_dual_lean_slots.py \
-  python3 scripts/verify_square_ice_additions_incremental.py --jobs 2 --batch-size 32
+  python3 scripts/verify_square_ice_additions_incremental.py \
+  --jobs 2 --batch-size 32
 ```
 
 For a deliberate new full-fresh baseline, append `--no-reuse`. Targeted audit
-selection uses repeated `--audit NAME` flags. Regression tests run without
-Lean:
+selection uses repeated `--audit NAME` flags. Reuse the same worktree: paths
+and environment are part of the cache identity.
+
+Regression tests run without Lean:
 
 ```bash
 python3 scripts/test_square_ice_incremental_driver.py
 ```
 
-Seventeen counterexample tests cover artifact mutation/deletion, empty or
-symlinked modular companions, transitive and private-name changes, test-client
-dependencies, corrupted logs and receipts, forbidden axioms, new/changed
-execution groups, fallback, environment changes, Git provenance, and explicit
-fresh/reused accounting.
+All 18 tests pass. They cover artifact mutation/deletion, empty/symlinked
+companions, transitive/private dependencies, test-client changes, corrupt logs
+or receipts, forbidden axioms, new/changed groups, fallback, environment/Git
+identity, and append-only registry policy versus logic edits.
+
+Local reproduction evidence for this exact v2 measurement is under
+`.scratch/o1-integration-resumed/`: full and cached logs, both receipts, and
+per-audit SHA-256 records. These are not Git release sources.
 
 ## Publication policy
 
-`.lake`, `.scratch`, `.ultramath`, raw audit logs, XZ transcripts, generated
-verification manifests and archive JSON are not release sources. Keep compact
-statements/reports in Git; reproduce or preserve large evidence locally and in
-time-limited CI artifacts instead of committing it.
+`.lake`, `.scratch`, `.ultramath`, raw audit logs, XZ transcripts and generated
+verification manifests are not release sources. Commit compact reproducible
+reports and checked source files, preserving large evidence locally for
+independent reproduction.

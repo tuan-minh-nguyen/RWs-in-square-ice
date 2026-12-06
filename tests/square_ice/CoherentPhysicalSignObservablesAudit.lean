@@ -1,0 +1,27 @@
+import SquareIce.Components.CoherentPhysicalSignObservables
+import SquareIce.TorusLimit.RawNativeWitnessAssembly
+import SquareIce.Analysis.CoherentIncrementOrthogonality
+
+open scoped BigOperators ENNReal ProbabilityTheory
+open MeasureTheory ProbabilityTheory
+open SquareIce.Components SquareIce.InfiniteVolume
+open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
+
+namespace SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3
+
+variable {s : Finset OddFaceIndex}
+
+#check @selectedFieldCoherent_componentSign s
+#check @linearComponentSignObservable s
+#check @singleComponentSignObservable s
+#check @componentSignProductObservable s
+#check @CoherentConsumer.integral_normalizedIncrementBetween_dyadic_mul_of_ne
+
+#print axioms selectedFieldCoherent_componentSign
+#print axioms linearComponentSignObservable
+#print axioms singleComponentSignObservable
+#print axioms componentSignProductObservable
+#print axioms TorusLimit.RawNativeWitnessAssembly.commonLimit_coherentE3Input_raw
+#print axioms CoherentConsumer.integral_normalizedIncrementBetween_dyadic_mul_of_ne
+
+end SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3
