@@ -103,6 +103,13 @@ axiom review. In `google-deepmind/formal-papers`, `megatheorem` declarations and
 anything depending on their private axioms are excluded. A probability or D-space
 API is not a realization of square-ice statistics.
 
+The accepted `ExternalFiniteCoordinateClopen` fragment contains one verbatim
+finite-coordinate clopen proof from formal-papers commit `91adefe6…`. Its local
+client transfers an eventual real-mass bound on that box through an existing
+probability-measure limit; the convergence and bound remain explicit premises.
+Provenance is recorded in `SquareIce/THIRD_PARTY_NOTICES.md`. This supplies
+weak-limit infrastructure only, not a full-plane realization or DKKLM tails.
+
 The fresh-release verifier remains
 `scripts/verify_square_ice_additions_batched.py`. The opt-in incremental driver
 is `scripts/verify_square_ice_additions_incremental.py`; its v2 receipts may be

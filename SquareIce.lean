@@ -1209,6 +1209,9 @@ import SquareIce.Probability.RaySpinkaWalkHitting
 import SquareIce.Probability.RaySpinkaWalkHittingClient
 import SquareIce.Probability.RaySpinkaLimitCoupling
 import SquareIce.Probability.RaySpinkaLimitCouplingClient
+
+import SquareIce.Probability.ExternalFiniteCoordinateClopen
+import SquareIce.Probability.ExternalFiniteCoordinateClopenClient
 import SquareIce.Probability.RaySpinkaGeneralHeight
 import SquareIce.Probability.RaySpinkaGeneralHeightClient
 import SquareIce.Probability.RaySpinkaLocalMixingLimitM7

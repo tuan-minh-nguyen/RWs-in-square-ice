@@ -1,0 +1,4 @@
+import SquareIce.Probability.ExternalFiniteCoordinateClopenClient
+
+#print axioms ProbabilityTheory.isClopen_finset_pi_of_discrete
+#print axioms SquareIce.ExternalFiniteCoordinateClopen.measureReal_finiteCoordinateBox_le_of_tendsto_probabilityMeasure

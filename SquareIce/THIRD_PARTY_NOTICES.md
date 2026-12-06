@@ -229,6 +229,30 @@ Mathlib, not foreign compiled artifacts or an imported general Sobolev/Moser
 theorem. The abandoned weighted-energy extension is not included in this
 source family or advertised as proved.
 
+## google-deepmind/formal-papers — finite-coordinate clopen
+
+- Repository: <https://github.com/google-deepmind/formal-papers>.
+- Exact upstream commit: `91adefe6461210c45db016e24d90cbff62062886`.
+- Source: `PaperLib/Probability/StatisticalMechanics/GibbsExistence.lean`,
+  lines 73–81, declaration
+  `ProbabilityTheory.isClopen_finset_pi_of_discrete`.
+- Adapted into `Probability/ExternalFiniteCoordinateClopen.lean` with the
+  declaration statement and proof verbatim; only the standalone namespace,
+  section and reduced current-Mathlib import were reconstructed.
+  `ExternalFiniteCoordinateClopenClient.lean` is a new local weak-limit
+  client, not an upstream theorem.
+- Upstream toolchain: Lean 4.36.0, Mathlib
+  `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The adaptation was compiled
+  under this project's Lean 4.33.1 and pinned Mathlib; no upstream OLEans
+  or `PaperLib` declarations were imported, so no upstream private-axiom or
+  `megatheorem` dependency enters this fragment.
+- License: Apache-2.0; the full upstream license text (SHA-256
+  `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`)
+  is preserved by the consolidated Apache-license records in this file. The
+  original source fragment contains no separate copyright notice, and the
+  upstream repository has no top-level NOTICE file. The upstream license
+  was independently compared byte-for-byte against `git show HEAD:LICENSE`.
+
 # Licence texts consolidated
 
 ## LICENSE-APACHE

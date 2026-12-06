@@ -85,6 +85,16 @@ Local reproduction evidence for this exact v2 measurement is under
 `.scratch/o1-integration-resumed/`: full and cached logs, both receipts, and
 per-audit SHA-256 records. These are not Git release sources.
 
+## Measured registry-append case
+
+Integrating the accepted finite-coordinate clopen modules appended one audit
+and expanded the umbrella import. The resulting 2,507-source / 1,509-audit run
+freshly elaborated 369 audits (the new one plus 368 affected old aggregate
+audits), reused 1,140 unchanged audits, and made 21 audit invocations in
+1:45.69. All 1,508 prior per-audit logs remained byte-identical. This is a
+dependency-closure measurement, not a claim that registry appends always
+require only one fresh audit.
+
 ## Publication policy
 
 `.lake`, `.scratch`, `.ultramath`, raw audit logs, XZ transcripts and generated
