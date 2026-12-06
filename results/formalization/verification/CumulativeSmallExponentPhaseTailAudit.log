@@ -1,0 +1,2236 @@
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_geometric_phaseTailEnergy_of_firstDefect|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ C,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C)
+                (∀ (level : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ρ)))
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_geometric_phaseTailEnergy_of_firstDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ C,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C)
+                (∀ (level : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ρ)))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_geometric_phaseTailEnergy_of_firstDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_geometric_phaseTailEnergy_of_firstDefect|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+        @LE.le.{0} Real Real.instLE
+            (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+          @LE.le.{0} Real Real.instLE r
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{1, 1, 1}
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                D.π
+                (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                  (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                      (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+              (ENNReal.ofReal
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                    β)))) →
+      ∃ q K C,
+        And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q)
+          (And
+            (@Eq.{1} Nat K
+              (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))
+            (And
+              (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                C)
+              (And
+                (@LE.le.{0} Real Real.instLE C
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                      (@Inv.inv.{0} Real Real.instInv
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                      β)))
+                (And
+                  (@LE.le.{0} Nat instLENat
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q))
+                  (∀ (n : Nat),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                          (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                            @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt.{0} D
+                              SquareIce.ComponentBandBridge.OddFaceIndex
+                              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                              x ω)))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                            (@Inv.inv.{0} Real Real.instInv
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                            β)
+                          n)))))))
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+        @LE.le.{0} Real Real.instLE
+            (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+          @LE.le.{0} Real Real.instLE r
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{1, 1, 1}
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                D.π
+                (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                  (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                      (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                        (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                      (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) R))))
+              (ENNReal.ofReal
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                    β)))) →
+      ∃ q K C,
+        And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q)
+          (And
+            (@Eq.{1} Nat K
+              (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))
+            (And
+              (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                C)
+              (And
+                (@LE.le.{0} Real Real.instLE C
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                      (@Inv.inv.{0} Real Real.instInv
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                      β)))
+                (And
+                  (@LE.le.{0} Nat instLENat
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q))
+                  (∀ (n : Nat),
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                          (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                            @SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt.{0} D
+                              SquareIce.ComponentBandBridge.OddFaceIndex
+                              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                              x ω)))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                            (@Inv.inv.{0} Real Real.instInv
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                            β)
+                          n)))))))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_1|∀
+  (q : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)) →
+      False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_1 : ∀
+  (q : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q →
+    Not
+        (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)) →
+      False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_1|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_2|∀
+  (q : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q)) →
+    False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_2 : ∀
+  (q : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) q)) →
+    False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_2|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_3|∀
+  (q n : Nat),
+  Not
+      (@LE.le.{0} Nat instLENat
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_3 : ∀
+  (q n : Nat),
+  Not
+      (@LE.le.{0} Nat instLENat
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_3|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_4|∀
+  (q n : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+      Not
+          (@LE.le.{0} Nat instLENat q
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))) →
+        False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_4 : ∀
+  (q n : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+      Not
+          (@LE.le.{0} Nat instLENat q
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))) →
+        False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_4' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_4|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_5|∀
+  (q n : Nat),
+  @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    ∀ (w : SquareIce.InfiniteVolume.Lattice),
+      And
+          (And
+            (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt q))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                (@Prod.fst.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+            (@LE.le.{0} Int Int.instLEInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                (@Prod.fst.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+              (@Nat.cast.{0} Int instNatCastInt q)))
+          (And
+            (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt q))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                (@Prod.snd.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+            (@LE.le.{0} Int Int.instLEInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                (@Prod.snd.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+              (@Nat.cast.{0} Int instNatCastInt q))) →
+        Not
+            (And
+              (And
+                (@LE.le.{0} Int Int.instLEInt
+                  (@Neg.neg.{0} Int Int.instNegInt
+                    (@Nat.cast.{0} Int instNatCastInt
+                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))))))
+              (And
+                (@LE.le.{0} Int Int.instLEInt
+                  (@Neg.neg.{0} Int Int.instNegInt
+                    (@Nat.cast.{0} Int instNatCastInt
+                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))))))) →
+          False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_5 : ∀
+  (q n : Nat),
+  @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))) →
+    ∀ (w : SquareIce.InfiniteVolume.Lattice),
+      And
+          (And
+            (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt q))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                (@Prod.fst.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+            (@LE.le.{0} Int Int.instLEInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                (@Prod.fst.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+              (@Nat.cast.{0} Int instNatCastInt q)))
+          (And
+            (@LE.le.{0} Int Int.instLEInt (@Neg.neg.{0} Int Int.instNegInt (@Nat.cast.{0} Int instNatCastInt q))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                (@Prod.snd.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+            (@LE.le.{0} Int Int.instLEInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                (@Prod.snd.{0, 0} Int Int
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+              (@Nat.cast.{0} Int instNatCastInt q))) →
+        Not
+            (And
+              (And
+                (@LE.le.{0} Int Int.instLEInt
+                  (@Neg.neg.{0} Int Int.instNegInt
+                    (@Nat.cast.{0} Int instNatCastInt
+                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int w)
+                    (@Prod.fst.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))))))
+              (And
+                (@LE.le.{0} Int Int.instLEInt
+                  (@Neg.neg.{0} Int Int.instNegInt
+                    (@Nat.cast.{0} Int instNatCastInt
+                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))))))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                (@LE.le.{0} Int Int.instLEInt
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int w)
+                    (@Prod.snd.{0, 0} Int Int
+                      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))))
+                  (@Nat.cast.{0} Int instNatCastInt
+                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))))))) →
+          False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_5' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_5|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_6|∀
+  (q n : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) →
+    False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_6 : ∀
+  (q n : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) →
+    False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_6' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._proof_1_6|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._simp_1_7|∀
+  {α : Type u_1} [inst : Preorder.{u_1} α] (a : α), @Eq.{1} Prop (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) a a) True
+@SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._simp_1_7.{u_1} : ∀
+  {α : Type u_1} [inst : Preorder.{u_1} α] (a : α), @Eq.{1} Prop (@LE.le.{u_1} α (@Preorder.toLE.{u_1} α inst) a a) True
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._simp_1_7' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_log_dyadicProtection_tail_of_firstDefect._simp_1_7|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_dyadicIncrement_sq_of_firstDefect|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            ∃ J C,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D ⋯
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J) x ω)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β) n)))
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_dyadicIncrement_sq_of_firstDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            ∃ J C,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  C)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D ⋯
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J) x ω)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β) n)))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_dyadicIncrement_sq_of_firstDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_dyadicIncrement_sq_of_firstDefect|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseShellEnergy_of_firstDefect|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ K A,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K) x)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        n)))
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseShellEnergy_of_firstDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ K A,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K) x)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        n)))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseShellEnergy_of_firstDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseShellEnergy_of_firstDefect|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ K A,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (level : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K level) x)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ρ)))
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.O1AECount.AEInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice) {β : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+          (∀ (a : SquareIce.InfiniteVolume.Lattice) (r R : Real),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                  @LE.le.{0} ENNReal ENNReal.instLE
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@MeasureTheory.Measure.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                      (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                      D.π
+                      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                        (SquareIce.actualTwoOrientationNestedCircuitEvent a
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing) r)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                            (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)
+                            R))))
+                    (ENNReal.ofReal
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R)
+                          β)))) →
+            have hfinite := ⋯;
+            have ρ := SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β;
+            ∃ K A,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (level : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K level) x)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) ρ)))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect._proof_1_1|∀
+  (K level j : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K level)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          j)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            j)
+          K)) →
+    False
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect._proof_1_1 : ∀
+  (K level j : Nat),
+  Not
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K level)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          j)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            j)
+          K)) →
+    False
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.exists_shifted_geometric_phaseTailEnergy_of_firstDefect._proof_1_1|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.inputs_exists_geometric_phaseTailEnergy|∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (A : SquareIce.O1FirstDefect.Inputs D),
+  SquareIce.TorusLimit.O1AECount.AEInterface D (@SquareIce.O1FirstDefect.Inputs.toAuxiliaryTails D A) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        ∃ C,
+          And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+            (∀ (level : Nat),
+              @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D ⋯ level x)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate
+                        (@SquareIce.O1FirstDefect.Inputs.beta D A))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate
+                      (@SquareIce.O1FirstDefect.Inputs.beta D A)))))
+@SquareIce.Analysis.CumulativeSmallExponentPhaseTail.inputs_exists_geometric_phaseTailEnergy : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} (A : SquareIce.O1FirstDefect.Inputs D),
+  SquareIce.TorusLimit.O1AECount.AEInterface D (@SquareIce.O1FirstDefect.Inputs.toAuxiliaryTails D A) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        ∃ C,
+          And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+            (∀ (level : Nat),
+              @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D ⋯ level x)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate
+                        (@SquareIce.O1FirstDefect.Inputs.beta D A))
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) level
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate
+                      (@SquareIce.O1FirstDefect.Inputs.beta D A)))))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.inputs_exists_geometric_phaseTailEnergy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.inputs_exists_geometric_phaseTailEnergy|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate|Real →
+  Real
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate : Real → Real
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1|(@HAdd.hAdd.{0,
+        0, 0}
+    Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate.eq_1|∀
+  (β : Real),
+  @Eq.{1} Real (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+    (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+        (@Inv.inv.{0} Real Real.instInv
+          (@OfNat.ofNat.{0} Real (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+              SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1)))
+        β).sqrt
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate.eq_1 : ∀ (β : Real),
+  @Eq.{1} Real (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+    (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+        (@Inv.inv.{0} Real Real.instInv
+          (@OfNat.ofNat.{0} Real (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+              SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate._proof_1)))
+        β).sqrt
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_le_one|∀
+  {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_le_one : ∀ {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_le_one|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_lt_one|∀
+  {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    @LT.lt.{0} Real Real.instLT (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_lt_one : ∀ {β : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) β →
+    @LT.lt.{0} Real Real.instLT (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_lt_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_lt_one|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_nonneg|∀
+  (β : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_nonneg : ∀ (β : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_nonneg|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_pos|∀
+  (β : Real),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_pos : ∀ (β : Real),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate β)
+'SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|SquareIce.Analysis.CumulativeSmallExponentPhaseTail.smallExponentSecondRate_pos|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.fixedPhaseShellEnergy_shifted_geometric|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (ρ : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+    @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      ∀ (J : SquareIce.InfiniteVolume.Lattice → Nat) (C : SquareIce.InfiniteVolume.Lattice → Real),
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (C z)) →
+          (∀ (z : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+              @LE.le.{0} Real Real.instLE
+                (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (J z)) z ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (C z)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                    n))) →
+            ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+              have K :=
+                @Max.max.{0} Nat Nat.instMax
+                  (J
+                    (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                      x (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+                  (J
+                    (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      (SquareIce.ComponentBandBridge.phaseAnchor σ)));
+              have A :=
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (C
+                      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        SquareIce.InfiniteVolume.Lattice
+                        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                        x (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+                    (C
+                      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        SquareIce.InfiniteVolume.Lattice
+                        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                        (SquareIce.ComponentBandBridge.phaseAnchor σ))));
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy D hfinite σ
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K) x)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        n)))
+_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.fixedPhaseShellEnergy_shifted_geometric : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (ρ : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+    @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      ∀ (J : SquareIce.InfiniteVolume.Lattice → Nat) (C : SquareIce.InfiniteVolume.Lattice → Real),
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (C z)) →
+          (∀ (z : SquareIce.InfiniteVolume.Lattice) (n : Nat),
+              @LE.le.{0} Real Real.instLE
+                (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (J z)) z ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (C z)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                    n))) →
+            ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+              have K :=
+                @Max.max.{0} Nat Nat.instMax
+                  (J
+                    (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                      x (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+                  (J
+                    (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                      SquareIce.InfiniteVolume.Lattice
+                      (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      (SquareIce.ComponentBandBridge.phaseAnchor σ)));
+              have A :=
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (C
+                      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        SquareIce.InfiniteVolume.Lattice
+                        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                        x (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+                    (C
+                      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                        SquareIce.InfiniteVolume.Lattice
+                        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                            (@Prod.instZero.{0, 0} Int Int
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                        (SquareIce.ComponentBandBridge.phaseAnchor σ))));
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  A)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy D hfinite σ
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K) x)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        n)))
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.fixedPhaseShellEnergy_shifted_geometric' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.fixedPhaseShellEnergy_shifted_geometric|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift|∀
+  {f : Nat → Real} {ρ U A : Real} {K : Nat},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) U →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+        @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          (∀ (j : Nat), @LE.le.{0} Real Real.instLE (f j) U) →
+            (∀ (n : Nat),
+                @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                      n))) →
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) U A)
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                      K)))
+                (∀ (j : Nat),
+                  @LE.le.{0} Real Real.instLE (f j)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) U A)
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          K))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        j)))
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift : ∀
+  {f : Nat → Real} {ρ U A : Real} {K : Nat},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) U →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+        @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          (∀ (j : Nat), @LE.le.{0} Real Real.instLE (f j) U) →
+            (∀ (n : Nat),
+                @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                      n))) →
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) U A)
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                      K)))
+                (∀ (j : Nat),
+                  @LE.le.{0} Real Real.instLE (f j)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) U A)
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                          K))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                        j)))
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._proof_1_8|∀
+  {K : Nat} (j : Nat),
+  Not (@LT.lt.{0} Nat instLTNat j K) →
+    Not
+        (@Eq.{1} Nat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) j K) K)) →
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._proof_1_8 : ∀
+  {K : Nat} (j : Nat),
+  Not (@LT.lt.{0} Nat instLTNat j K) →
+    Not
+        (@Eq.{1} Nat j
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) j K) K)) →
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._proof_1_8' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._proof_1_8|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_1|∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_1.{u_1} : ∀
+  {α : Type u_1} [inst : Zero.{u_1} α]
+  [inst_1 : OfNat.{u_1} α (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))]
+  [@NeZero.{u_1} α inst (@OfNat.ofNat.{u_1} α (nat_lit 2) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} α (@OfNat.ofNat.{u_1} α (nat_lit 2) inst_1)
+      (@OfNat.ofNat.{u_1} α (nat_lit 0) (@Zero.toOfNat0.{u_1} α inst)))
+    False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_1' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_1|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_2|∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_2.{u_1} : ∀
+  {α : Type u_1} [inst : Zero.{u_1} α]
+  [inst_1 : OfNat.{u_1} α (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))]
+  [@NeZero.{u_1} α inst (@OfNat.ofNat.{u_1} α (nat_lit 3) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} α (@OfNat.ofNat.{u_1} α (nat_lit 3) inst_1)
+      (@OfNat.ofNat.{u_1} α (nat_lit 0) (@Zero.toOfNat0.{u_1} α inst)))
+    False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_2' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_2|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_3|∀
+  {α : Type u_2} [inst : Zero.{u_2} α]
+  [inst_1 : OfNat.{u_2} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_2} α inst (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_2 + 1} α (@OfNat.ofNat.{u_2} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_2} α (nat_lit 0) (@Zero.toOfNat0.{u_2} α inst)))
+    False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_3.{u_1} : ∀
+  {α : Type u_1} [inst : Zero.{u_1} α]
+  [inst_1 : OfNat.{u_1} α (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))]
+  [@NeZero.{u_1} α inst (@OfNat.ofNat.{u_1} α (nat_lit 4) inst_1)],
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} α (@OfNat.ofNat.{u_1} α (nat_lit 4) inst_1)
+      (@OfNat.ofNat.{u_1} α (nat_lit 0) (@Zero.toOfNat0.{u_1} α inst)))
+    False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_3' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_3|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_4|∀
+  {M₀ : Type u_1} [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_4.{u_1} : ∀
+  {M₀ : Type u_1} [inst : Mul.{u_1} M₀] [inst_1 : Zero.{u_1} M₀] [@NoZeroDivisors.{u_1} M₀ inst inst_1] {a b : M₀},
+  @Ne.{u_1 + 1} M₀ a (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+    @Ne.{u_1 + 1} M₀ b (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)) →
+      @Eq.{1} Prop
+        (@Eq.{u_1 + 1} M₀ (@HMul.hMul.{u_1, u_1, u_1} M₀ M₀ M₀ (@instHMul.{u_1} M₀ inst) a b)
+          (@OfNat.ofNat.{u_1} M₀ (nat_lit 0) (@Zero.toOfNat0.{u_1} M₀ inst_1)))
+        False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_4' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_4|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_5|∀
+  {M₀ : Type u_1} [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_5.{u_1} : ∀
+  {M₀ : Type u_1} [inst : MonoidWithZero.{u_1} M₀] {a : M₀}
+  [@IsReduced.{u_1} M₀
+      (@MulZeroClass.toZero.{u_1} M₀
+        (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst)))
+      (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst)))]
+  (n : Nat),
+  @Ne.{u_1 + 1} M₀ a
+      (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} M₀
+          (@MulZeroClass.toZero.{u_1} M₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} M₀
+        (@HPow.hPow.{u_1, 0, u_1} M₀ Nat M₀
+          (@instHPow.{u_1, 0} M₀ Nat
+            (@NPow.toPow.{u_1} M₀ (@Monoid.toNPow.{u_1} M₀ (@MonoidWithZero.toMonoid.{u_1} M₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} M₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} M₀
+            (@MulZeroClass.toZero.{u_1} M₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))))))
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_5' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_5|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_6|∀
+  {G₀ : Type u_3} [inst : GroupWithZero.{u_3} G₀] {a : G₀} (n : Int),
+  @Ne.{u_3 + 1} G₀ a
+      (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_3} G₀
+          (@MulZeroClass.toZero.{u_3} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_3 + 1} G₀
+        (@HPow.hPow.{u_3, 0, u_3} G₀ Int G₀
+          (@instHPow.{u_3, 0} G₀ Int
+            (@ZPow.toPow.{u_3} G₀ (@DivInvMonoid.toZPow.{u_3} G₀ (@GroupWithZero.toDivInvMonoid.{u_3} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_3} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_3} G₀
+            (@MulZeroClass.toZero.{u_3} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_3} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_3} G₀ (@GroupWithZero.toMonoidWithZero.{u_3} G₀ inst)))))))
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_6.{u_1} : ∀
+  {G₀ : Type u_1} [inst : GroupWithZero.{u_1} G₀] {a : G₀} (n : Int),
+  @Ne.{u_1 + 1} G₀ a
+      (@OfNat.ofNat.{u_1} G₀ (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} G₀
+          (@MulZeroClass.toZero.{u_1} G₀
+            (@MulZeroOneClass.toMulZeroClass.{u_1} G₀
+              (@MonoidWithZero.toMulZeroOneClass.{u_1} G₀ (@GroupWithZero.toMonoidWithZero.{u_1} G₀ inst)))))) →
+    @Eq.{1} Prop
+      (@Eq.{u_1 + 1} G₀
+        (@HPow.hPow.{u_1, 0, u_1} G₀ Int G₀
+          (@instHPow.{u_1, 0} G₀ Int
+            (@ZPow.toPow.{u_1} G₀ (@DivInvMonoid.toZPow.{u_1} G₀ (@GroupWithZero.toDivInvMonoid.{u_1} G₀ inst))))
+          a n)
+        (@OfNat.ofNat.{u_1} G₀ (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} G₀
+            (@MulZeroClass.toZero.{u_1} G₀
+              (@MulZeroOneClass.toMulZeroClass.{u_1} G₀
+                (@MonoidWithZero.toMulZeroOneClass.{u_1} G₀ (@GroupWithZero.toMonoidWithZero.{u_1} G₀ inst)))))))
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_6' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_6|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_7|∀
+  {R : Type u_1} [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_7.{u_1} : ∀
+  {R : Type u_1} [inst : AddMonoidWithOne.{u_1} R] [@CharZero.{u_1} R inst] (n : Nat),
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} R
+      (@HAdd.hAdd.{u_1, u_1, u_1} R R R
+        (@instHAdd.{u_1} R
+          (@AddSemigroup.toAdd.{u_1} R
+            (@AddMonoid.toAddSemigroup.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst))))
+        (@Nat.cast.{u_1} R (@AddMonoidWithOne.toNatCast.{u_1} R inst) n)
+        (@OfNat.ofNat.{u_1} R (nat_lit 1) (@One.toOfNat1.{u_1} R (@AddMonoidWithOne.toOne.{u_1} R inst))))
+      (@OfNat.ofNat.{u_1} R (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} R
+          (@AddZero.toZero.{u_1} R
+            (@AddZeroClass.toAddZero.{u_1} R
+              (@AddMonoid.toAddZeroClass.{u_1} R (@AddMonoidWithOne.toAddMonoid.{u_1} R inst)))))))
+    False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_7' depends on axioms: [propext]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.geometric_of_cap_and_shift._simp_1_7|[propext]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integrable_normalizedIncrement_sq|∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (x : SquareIce.InfiniteVolume.Lattice),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    (fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B x ω)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    D.π
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integrable_normalizedIncrement_sq.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (x : SquareIce.InfiniteVolume.Lattice),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    (fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B x ω)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    D.π
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integrable_normalizedIncrement_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integrable_normalizedIncrement_sq|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integral_normalizedIncrementBetween_sq_le_two|∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (x y : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween.{u_1} D ι B x y ω)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B x ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B y ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integral_normalizedIncrementBetween_sq_le_two.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (x y : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween.{u_1} D ι B x y ω)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B x ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement.{u_1} D ι B y ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integral_normalizedIncrementBetween_sq_le_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.integral_normalizedIncrementBetween_sq_le_two|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift|∀
+  {f : Nat → Real} {ρ C : Real} {J K : Nat},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+      @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+        @LE.le.{0} Nat instLENat J K →
+          (∀ (n : Nat),
+              @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                    n))) →
+            ∀ (n : Nat),
+              @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ n))
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift : ∀
+  {f : Nat → Real} {ρ C : Real} {J K : Nat},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →
+      @LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+        @LE.le.{0} Nat instLENat J K →
+          (∀ (n : Nat),
+              @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n J))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ
+                    n))) →
+            ∀ (n : Nat),
+              @LE.le.{0} Real Real.instLE (f (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ρ n))
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift._proof_1_1|∀
+  {J K : Nat},
+  @LE.le.{0} Nat instLENat J K →
+    ∀ (n : Nat),
+      Not
+          (@Eq.{1} Nat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) K J))
+              J)) →
+        False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift._proof_1_1 : ∀
+  {J K : Nat},
+  @LE.le.{0} Nat instLENat J K →
+    ∀ (n : Nat),
+      Not
+          (@Eq.{1} Nat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n K)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) K J))
+              J)) →
+        False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.le_of_shifted_geometric_of_le_shift._proof_1_1|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.phaseShellEnergy_le_of_uniform_secondMoment|∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (M : Real),
+  (∀ (j : Nat) (z : SquareIce.InfiniteVolume.Lattice),
+      @LE.le.{0} Real Real.instLE
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        M) →
+    ∀ (j : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+      @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) M)
+_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.phaseShellEnergy_le_of_uniform_secondMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  (M : Real),
+  (∀ (j : Nat) (z : SquareIce.InfiniteVolume.Lattice),
+      @LE.le.{0} Real Real.instLE
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        M) →
+    ∀ (j : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+      @LE.le.{0} Real Real.instLE (SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)) M)
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.phaseShellEnergy_le_of_uniform_secondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.phaseShellEnergy_le_of_uniform_secondMoment|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.sqrt_nat_pow|∀
+  {r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    ∀ (n : Nat),
+      @Eq.{1} Real
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r n).sqrt
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r.sqrt n)
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.sqrt_nat_pow : ∀
+  {r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    ∀ (n : Nat),
+      @Eq.{1} Real
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r n).sqrt
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r.sqrt n)
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.sqrt_nat_pow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.sqrt_nat_pow|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul|∀
+  {a : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) a →
+    @LE.le.{0} Nat instLENat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul : ∀
+  {a : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) a →
+    @LE.le.{0} Nat instLENat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul|[propext,
+ Classical.choice,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_1|∀
+  {a : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) a →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@OfNat.ofNat.{0} Nat (nat_lit 1)
+            (@One.toOfNat1.{0} Nat
+              (@MulOne.toOne.{0} Nat (@MulOneClass.toMulOne.{0} Nat (@Monoid.toMulOneClass.{0} Nat Nat.instMonoid)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_1 : ∀
+  {a : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) a →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@OfNat.ofNat.{0} Nat (nat_lit 1)
+            (@One.toOfNat1.{0} Nat
+              (@MulOne.toOne.{0} Nat (@MulOneClass.toMulOne.{0} Nat (@Monoid.toMulOneClass.{0} Nat Nat.instMonoid)))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_1|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_2|∀
+  {a : Nat},
+  Not
+      (@Eq.{1} Nat (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_2 : ∀
+  {a : Nat},
+  Not
+      (@Eq.{1} Nat (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+    Not
+        (@LT.lt.{0} Nat instLTNat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_2' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_2|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_3|∀
+  {a : Nat},
+  @LT.lt.{0} Nat instLTNat
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a) →
+    Not
+        (@Eq.{1} Nat (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_3 : ∀
+  {a : Nat},
+  @LT.lt.{0} Nat instLTNat
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+        (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a) →
+    Not
+        (@Eq.{1} Nat (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_3' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_3|[propext,
+ Quot.sound]
+SPT-SIGNATURE|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_4|∀
+  {a : Nat},
+  @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      a →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat
+            (@instHMul.{0} Nat
+              (@MulOne.toMul.{0} Nat (@MulOneClass.toMulOne.{0} Nat (@Monoid.toMulOneClass.{0} Nat Nat.instMonoid))))
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+@_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_4 : ∀
+  {a : Nat},
+  @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      a →
+    Not
+        (@LE.le.{0} Nat instLENat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat
+            (@instHMul.{0} Nat
+              (@MulOne.toMul.{0} Nat (@MulOneClass.toMulOne.{0} Nat (@Monoid.toMulOneClass.{0} Nat Nat.instMonoid))))
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (Nat.clog (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) a)) →
+      False
+'_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_4' depends on axioms: [propext,
+ Quot.sound.{u}]
+SPT-AXIOMS|SquareIce.Analysis.CumulativeSmallExponentPhaseTail|_private.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.0.SquareIce.Analysis.CumulativeSmallExponentPhaseTail.two_pow_clog_le_two_mul._proof_1_4|[propext,
+ Quot.sound]
+SPT-AUDIT-OK|module=SquareIce.Analysis.CumulativeSmallExponentPhaseTail|total=42|signatures=42|publicGenerated=21|private=21|compilerMetadataWithoutConstantInfo=0|expected=11

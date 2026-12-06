@@ -2585,3 +2585,4 @@ import SquareIce.Analysis.CumulativeNonperiodicQhcompClient
 import SquareIce.Components.O1FirstDefect
 import SquareIce.Components.O1UnpinnedFirstDefectClient
 import SquareIce.Components.O1UnpinnedConditionalFirstDefect
+import SquareIce.Analysis.CumulativeSmallExponentPhaseTail
