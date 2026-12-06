@@ -1,0 +1,1592 @@
+@SquareIce.UnpinnedDKKLM.heightRep_add_const : ∀ {ω : SquareIce.Environment}
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.HeightRep ω h →
+    ∀ (c : Int), SquareIce.HeightRep ω fun z => @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z) c
+@SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Eq.{1} Int (SquareIce.evenSpin g z) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))) →
+    ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+      (hshift :
+        @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (s t : Int),
+      @Eq.{1} Nat (SquareIce.continuousSignedK g x r R hshift s t)
+        (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s)
+          (@Neg.neg.{0} Int Int.instNegInt t))
+SquareIce.UnpinnedDKKLM.continuousSignedK_add_two : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (s t : Int),
+  @Eq.{1} Nat
+    (SquareIce.continuousSignedK
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x r R hshift s t)
+    (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s) (@Neg.neg.{0} Int Int.instNegInt t))
+@SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+            (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+@SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+            (hshift :
+              @LE.le.{0} Real Real.instLE
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+@SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ω] →
+    (D : SquareIce.InfiniteVolume.StationaryModel) →
+      (μ : @MeasureTheory.Measure.{u_1} Ω inst) →
+        (arrows : Ω → SquareIce.Environment) →
+          (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) →
+            @AEMeasurable.{u_1, 0} Ω SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment inst
+                arrows μ →
+              @Eq.{1}
+                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.map.{u_1, 0} Ω SquareIce.Environment inst
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows μ)
+                  D.π →
+                @Filter.Eventually.{u_1} Ω
+                    (fun s =>
+                      And (SquareIce.HeightRep (arrows s) (height s))
+                        (@Even.{0} Int Int.instAdd
+                          (height s
+                            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                (@Prod.instZero.{0, 0} Int Int
+                                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                  (@MulZeroClass.toZero.{0} Int
+                                    (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                    (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+                      (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ) →
+                  (beta : Real) →
+                    @LT.lt.{0} Real Real.instLT
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) beta →
+                      (q : Real) →
+                        @LT.lt.{0} Real Real.instLT
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →
+                          @LT.lt.{0} Real Real.instLT q
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                            (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+                                (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+                                @LE.le.{0} Real Real.instLE
+                                    (@OfNat.ofNat.{0} Real (nat_lit 32)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                                    t →
+                                  @LE.le.{0} ENNReal ENNReal.instLE
+                                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                      (Set.{u_1} Ω) (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst)
+                                      μ
+                                      (@Set.ofPred.{u_1} Ω fun s =>
+                                        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x
+                                          (SquareIce.crossingN t) d
+                                          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                                    (ENNReal.ofReal
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        q m))) →
+                              (∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+                                  @LE.le.{0} Real Real.instLE
+                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                      r →
+                                    @LE.le.{0} Real Real.instLE r
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                                      ∀
+                                        (hshift :
+                                          @LE.le.{0} Real Real.instLE
+                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                (@One.toOfNat1.{0} Real Real.instOne)))),
+                                        @LE.le.{0} ENNReal ENNReal.instLE
+                                          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                            (Set.{u_1} Ω) (fun x => ENNReal)
+                                            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                                            (@Set.ofPred.{u_1} Ω fun s =>
+                                              @LE.le.{0} Nat instLENat m
+                                                (SquareIce.continuousSignedK (height s) x r R hshift
+                                                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                                  (@Neg.neg.{0} Int Int.instNegInt
+                                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+                                          (ENNReal.ofReal
+                                            ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                  (@instHDiv.{0} Real
+                                                    (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                  r R).rpow
+                                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                beta
+                                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@Nat.cast.{0} Real Real.instNatCast m)
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))) →
+                                (f : Ω → Ω) →
+                                  @Function.Involutive.{u_1 + 1} Ω f →
+                                    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+                                      (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+                                          @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                                            (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+                                        @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height
+@SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a))
+      x)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x))
+SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @MeasureTheory.MeasurePreserving.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst) (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+    (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip|{Ω :
+    Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ω] →
+    (D : SquareIce.InfiniteVolume.StationaryModel) →
+      (μ : @MeasureTheory.Measure.{u_1} Ω inst) →
+        (arrows : Ω → SquareIce.Environment) →
+          (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) →
+            @AEMeasurable.{u_1, 0} Ω SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment inst
+                arrows μ →
+              @Eq.{1}
+                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.map.{u_1, 0} Ω SquareIce.Environment inst
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows μ)
+                  D.π →
+                @Filter.Eventually.{u_1} Ω
+                    (fun s =>
+                      And (SquareIce.HeightRep (arrows s) (height s))
+                        (@Even.{0} Int Int.instAdd
+                          (height s
+                            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                (@Prod.instZero.{0, 0} Int Int
+                                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                  (@MulZeroClass.toZero.{0} Int
+                                    (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                    (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+                      (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ) →
+                  (beta : Real) →
+                    @LT.lt.{0} Real Real.instLT
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) beta →
+                      (q : Real) →
+                        @LT.lt.{0} Real Real.instLT
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →
+                          @LT.lt.{0} Real Real.instLT q
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                            (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+                                (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+                                @LE.le.{0} Real Real.instLE
+                                    (@OfNat.ofNat.{0} Real (nat_lit 32)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                                    t →
+                                  @LE.le.{0} ENNReal ENNReal.instLE
+                                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                      (Set.{u_1} Ω) (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst)
+                                      μ
+                                      (@Set.ofPred.{u_1} Ω fun s =>
+                                        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x
+                                          (SquareIce.crossingN t) d
+                                          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                                    (ENNReal.ofReal
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        q m))) →
+                              (∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+                                  @LE.le.{0} Real Real.instLE
+                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                      r →
+                                    @LE.le.{0} Real Real.instLE r
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                                      ∀
+                                        (hshift :
+                                          @LE.le.{0} Real Real.instLE
+                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                (@One.toOfNat1.{0} Real Real.instOne)))),
+                                        @LE.le.{0} ENNReal ENNReal.instLE
+                                          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                            (Set.{u_1} Ω) (fun x => ENNReal)
+                                            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                                            (@Set.ofPred.{u_1} Ω fun s =>
+                                              @LE.le.{0} Nat instLENat m
+                                                (SquareIce.continuousSignedK (height s) x r R hshift
+                                                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                                  (@Neg.neg.{0} Int Int.instNegInt
+                                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+                                          (ENNReal.ofReal
+                                            ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                  (@instHDiv.{0} Real
+                                                    (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                  r R).rpow
+                                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                beta
+                                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@Nat.cast.{0} Real Real.instNatCast m)
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))) →
+                                (f : Ω → Ω) →
+                                  @Function.Involutive.{u_1 + 1} Ω f →
+                                    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+                                      (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+                                          @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                                            (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+                                        @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height
+@SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ω] →
+    (D : SquareIce.InfiniteVolume.StationaryModel) →
+      (μ : @MeasureTheory.Measure.{u_1} Ω inst) →
+        (arrows : Ω → SquareIce.Environment) →
+          (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) →
+            @AEMeasurable.{u_1, 0} Ω SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment inst
+                arrows μ →
+              @Eq.{1}
+                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.map.{u_1, 0} Ω SquareIce.Environment inst
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment arrows μ)
+                  D.π →
+                @Filter.Eventually.{u_1} Ω
+                    (fun s =>
+                      And (SquareIce.HeightRep (arrows s) (height s))
+                        (@Even.{0} Int Int.instAdd
+                          (height s
+                            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                                (@Prod.instZero.{0, 0} Int Int
+                                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                                  (@MulZeroClass.toZero.{0} Int
+                                    (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))))
+                    (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+                      (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ μ) →
+                  (beta : Real) →
+                    @LT.lt.{0} Real Real.instLT
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) beta →
+                      (q : Real) →
+                        @LT.lt.{0} Real Real.instLT
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →
+                          @LT.lt.{0} Real Real.instLT q
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                            (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+                                (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+                                @LE.le.{0} Real Real.instLE
+                                    (@OfNat.ofNat.{0} Real (nat_lit 32)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                                    t →
+                                  @LE.le.{0} ENNReal ENNReal.instLE
+                                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                      (Set.{u_1} Ω) (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst)
+                                      μ
+                                      (@Set.ofPred.{u_1} Ω fun s =>
+                                        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x
+                                          (SquareIce.crossingN t) d
+                                          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                                    (ENNReal.ofReal
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        q m))) →
+                              (∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+                                  @LE.le.{0} Real Real.instLE
+                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                      r →
+                                    @LE.le.{0} Real Real.instLE r
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+                                      ∀
+                                        (hshift :
+                                          @LE.le.{0} Real Real.instLE
+                                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                                              (@OfNat.ofNat.{0} Real (nat_lit 1)
+                                                (@One.toOfNat1.{0} Real Real.instOne)))),
+                                        @LE.le.{0} ENNReal ENNReal.instLE
+                                          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst)
+                                            (Set.{u_1} Ω) (fun x => ENNReal)
+                                            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                                            (@Set.ofPred.{u_1} Ω fun s =>
+                                              @LE.le.{0} Nat instLENat m
+                                                (SquareIce.continuousSignedK (height s) x r R hshift
+                                                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                                  (@Neg.neg.{0} Int Int.instNegInt
+                                                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+                                          (ENNReal.ofReal
+                                            ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                                  (@instHDiv.{0} Real
+                                                    (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                                  r R).rpow
+                                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                                beta
+                                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                                  (@instHPow.{0, 0} Real Nat
+                                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                                  (@Nat.cast.{0} Real Real.instNatCast m)
+                                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))) →
+                                (f : Ω → Ω) →
+                                  @Function.Involutive.{u_1 + 1} Ω f →
+                                    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+                                      (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+                                          @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                                            (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+                                        @SquareIce.UnpinnedDKKLM.SourceInput.{u_1} Ω inst D μ arrows height
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1|(@HAdd.hAdd.{0,
+        0, 0}
+    Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1' depends on axioms: [propext]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1|[propext]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2|(@HAdd.hAdd.{0,
+        0, 0}
+    Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2' depends on axioms: [propext]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2|[propext]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3|(@HAdd.hAdd.{0,
+        0, 0}
+    Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3' depends on axioms: [propext]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3|[propext]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_4
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_4|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] (μ : @MeasureTheory.Measure.{u_1} Ω inst)
+  (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) (q : Real),
+  (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 32)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast
+              SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1))
+          t →
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+            (@Set.ofPred.{u_1} Ω fun s =>
+              SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x (SquareIce.crossingN t) d
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+          (ENNReal.ofReal
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q m))) →
+    ∀ (f : Ω → Ω),
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+          (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+              @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+            ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+              (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 32)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast
+                      SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1))
+                  t →
+                @LE.le.{0} ENNReal ENNReal.instLE
+                  (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                    (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                    (@Set.ofPred.{u_1} Ω fun s =>
+                      SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x (SquareIce.crossingN t) d
+                        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                  (ENNReal.ofReal
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q m))
+@SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_4.{u_1} : ∀ {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω]
+  (μ : @MeasureTheory.Measure.{u_1} Ω inst) (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) (q : Real),
+  (∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 32)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast
+              SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1))
+          t →
+        @LE.le.{0} ENNReal ENNReal.instLE
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+            (@Set.ofPred.{u_1} Ω fun s =>
+              SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x (SquareIce.crossingN t) d
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+          (ENNReal.ofReal
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q m))) →
+    ∀ (f : Ω → Ω),
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+          (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+              @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+            ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+              (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 32)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast
+                      SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_1))
+                  t →
+                @LE.le.{0} ENNReal ENNReal.instLE
+                  (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                    (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                    (@Set.ofPred.{u_1} Ω fun s =>
+                      SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x (SquareIce.crossingN t) d
+                        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                  (ENNReal.ofReal
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q m))
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_4|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_5
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_5|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] (μ : @MeasureTheory.Measure.{u_1} Ω inst)
+  (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) (beta : Real),
+  (∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+              SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2))
+          r →
+        @LE.le.{0} Real Real.instLE r
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                  SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3))) →
+          ∀
+            (hshift :
+              @LE.le.{0} Real Real.instLE
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+              (ENNReal.ofReal
+                ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R).rpow
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) beta
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Nat.cast.{0} Real Real.instNatCast m)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))) →
+    ∀ (f : Ω → Ω),
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+          (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+              @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+            ∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                      SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2))
+                  r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                          SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3))) →
+                  ∀
+                    (hshift :
+                      @LE.le.{0} Real Real.instLE
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+                    @LE.le.{0} ENNReal ENNReal.instLE
+                      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                        (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                        (@Set.ofPred.{u_1} Ω fun s =>
+                          @LE.le.{0} Nat instLENat m
+                            (SquareIce.continuousSignedK (height s) x r R hshift
+                              (@Neg.neg.{0} Int Int.instNegInt
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                      (ENNReal.ofReal
+                        ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R).rpow
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) beta
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast m)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+@SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_5.{u_1} : ∀ {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω]
+  (μ : @MeasureTheory.Measure.{u_1} Ω inst) (height : Ω → SquareIce.InfiniteVolume.Lattice → Int) (beta : Real),
+  (∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+              SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2))
+          r →
+        @LE.le.{0} Real Real.instLE r
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                  SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3))) →
+          ∀
+            (hshift :
+              @LE.le.{0} Real Real.instLE
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+              (ENNReal.ofReal
+                ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R).rpow
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) beta
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (@Nat.cast.{0} Real Real.instNatCast m)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))) →
+    ∀ (f : Ω → Ω),
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+          (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+              @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+                (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+            ∀ (x : Prod.{0, 0} Real Real) (R r : Real) (m : Nat),
+              @LE.le.{0} Real Real.instLE
+                  (@OfNat.ofNat.{0} Real (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                      SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_2))
+                  r →
+                @LE.le.{0} Real Real.instLE r
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) R
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                          SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_3))) →
+                  ∀
+                    (hshift :
+                      @LE.le.{0} Real Real.instLE
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+                    @LE.le.{0} ENNReal ENNReal.instLE
+                      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                        (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                        (@Set.ofPred.{u_1} Ω fun s =>
+                          @LE.le.{0} Nat instLENat m
+                            (SquareIce.continuousSignedK (height s) x r R hshift
+                              (@Neg.neg.{0} Int Int.instNegInt
+                                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+                      (ENNReal.ofReal
+                        ((@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r R).rpow
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) beta
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast m)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+'SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_5' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.SourceInput.ofSpinFlip._proof_5|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_add_two
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_add_two|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (s t : Int),
+  @Eq.{1} Nat
+    (SquareIce.continuousSignedK
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x r R hshift s t)
+    (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s) (@Neg.neg.{0} Int Int.instNegInt t))
+SquareIce.UnpinnedDKKLM.continuousSignedK_add_two : ∀ (h : SquareIce.InfiniteVolume.Lattice → Int)
+  (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (s t : Int),
+  @Eq.{1} Nat
+    (SquareIce.continuousSignedK
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x r R hshift s t)
+    (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s) (@Neg.neg.{0} Int Int.instNegInt t))
+'SquareIce.UnpinnedDKKLM.continuousSignedK_add_two' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_add_two|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Eq.{1} Int (SquareIce.evenSpin g z) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))) →
+    ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+      (hshift :
+        @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (s t : Int),
+      @Eq.{1} Nat (SquareIce.continuousSignedK g x r R hshift s t)
+        (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s)
+          (@Neg.neg.{0} Int Int.instNegInt t))
+@SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg : ∀ {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Eq.{1} Int (SquareIce.evenSpin g z) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))) →
+    ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+      (hshift :
+        @LE.le.{0} Real Real.instLE
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (s t : Int),
+      @Eq.{1} Nat (SquareIce.continuousSignedK g x r R hshift s t)
+        (SquareIce.continuousSignedK h x r R hshift (@Neg.neg.{0} Int Int.instNegInt s)
+          (@Neg.neg.{0} Int Int.instNegInt t))
+'SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.continuousSignedK_of_evenSpin_neg|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const|∀
+  {ω : SquareIce.Environment} {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.HeightRep ω h →
+    ∀ (c : Int), SquareIce.HeightRep ω fun z => @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z) c
+@SquareIce.UnpinnedDKKLM.heightRep_add_const : ∀ {ω : SquareIce.Environment}
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.HeightRep ω h →
+    ∀ (c : Int), SquareIce.HeightRep ω fun z => @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z) c
+'SquareIce.UnpinnedDKKLM.heightRep_add_const' depends on axioms: [propext, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const|[propext,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_1
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_1|∀
+  {ω : SquareIce.Environment} {h : SquareIce.InfiniteVolume.Lattice → Int} (c : Int) (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int (ω.omega1 x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h x)
+        (h
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+            (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))) →
+    Not
+        (@Eq.{1} Int (ω.omega1 x)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h x) c)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (h
+                (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+                  (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              c))) →
+      False
+@SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_1 : ∀ {ω : SquareIce.Environment}
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (c : Int) (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int (ω.omega1 x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h x)
+        (h
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+            (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))) →
+    Not
+        (@Eq.{1} Int (ω.omega1 x)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h x) c)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (h
+                (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+                  (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              c))) →
+      False
+'SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_1' depends on axioms: [propext, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_1|[propext,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_2
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_2|∀
+  {ω : SquareIce.Environment} {h : SquareIce.InfiniteVolume.Lattice → Int} (c : Int) (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int (ω.omega2 x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (h
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+            (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+        (h x)) →
+    Not
+        (@Eq.{1} Int (ω.omega2 x)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (h
+                (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+                  (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+              c)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h x) c))) →
+      False
+@SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_2 : ∀ {ω : SquareIce.Environment}
+  {h : SquareIce.InfiniteVolume.Lattice → Int} (c : Int) (x : Prod.{0, 0} Int Int),
+  @Eq.{1} Int (ω.omega2 x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (h
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+            (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+        (h x)) →
+    Not
+        (@Eq.{1} Int (ω.omega2 x)
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (h
+                (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+                  (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+              c)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h x) c))) →
+      False
+'SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_2' depends on axioms: [propext, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.heightRep_add_const._proof_1_2|[propext,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+            (hshift :
+              @LE.le.{0} Real Real.instLE
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+@SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : Prod.{0, 0} Real Real) {r R : Real}
+            (hshift :
+              @LE.le.{0} Real Real.instLE
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  @LE.le.{0} Nat instLENat m
+                    (SquareIce.continuousSignedK (height s) x r R hshift
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+'SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_continuousSignedK_swap_of_spinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+            (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+@SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (height : Ω → SquareIce.InfiniteVolume.Lattice → Int),
+        (∀ (s : Ω) (z : Prod.{0, 0} Int Int),
+            @Eq.{1} Int (SquareIce.evenSpin (height (f s)) z)
+              (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (height s) z))) →
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+            (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+            @Eq.{1} ENNReal
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω)
+                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ
+                (@Set.ofPred.{u_1} Ω fun s =>
+                  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (height s) x n d
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+'SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.UnpinnedDKKLM.measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousAgreementArmPairCount.congr_simp
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousAgreementArmPairCount.congr_simp|∀
+  (h h_1 : Prod.{0, 0} Int Int → Int),
+  @Eq.{1} (Prod.{0, 0} Int Int → Int) h h_1 →
+    ∀ (x x_1 : Prod.{0, 0} Real Real),
+      @Eq.{1} (Prod.{0, 0} Real Real) x x_1 →
+        ∀ (r r_1 : Real) (e_r : @Eq.{1} Real r r_1) (R R_1 : Real) (e_R : @Eq.{1} Real R R_1)
+          (hrR : @LE.le.{0} Real Real.instLE r R),
+          @Eq.{1} Nat (SquareIce.continuousAgreementArmPairCount h x r R hrR)
+            (SquareIce.continuousAgreementArmPairCount h_1 x_1 r_1 R_1 ⋯)
+SquareIce.continuousAgreementArmPairCount.congr_simp : ∀ (h h_1 : Prod.{0, 0} Int Int → Int),
+  @Eq.{1} (Prod.{0, 0} Int Int → Int) h h_1 →
+    ∀ (x x_1 : Prod.{0, 0} Real Real),
+      @Eq.{1} (Prod.{0, 0} Real Real) x x_1 →
+        ∀ (r r_1 : Real) (e_r : @Eq.{1} Real r r_1) (R R_1 : Real) (e_R : @Eq.{1} Real R R_1)
+          (hrR : @LE.le.{0} Real Real.instLE r R),
+          @Eq.{1} Nat (SquareIce.continuousAgreementArmPairCount h x r R hrR)
+            (SquareIce.continuousAgreementArmPairCount h_1 x_1 r_1 R_1 ⋯)
+'SquareIce.continuousAgreementArmPairCount.congr_simp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousAgreementArmPairCount.congr_simp|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousSignedK.eq_1
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousSignedK.eq_1|∀
+  (h : Prod.{0, 0} Int Int → Int) (x : Prod.{0, 0} Real Real) (r R : Real)
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (s t : Int),
+  @Eq.{1} Nat (SquareIce.continuousSignedK h x r R hshift s t)
+    (@Max.max.{0} Nat Nat.instMax
+      (@ite.{1} Nat (SquareIce.continuousNestedCircuit h x r R s t)
+        (Classical.propDecidable (SquareIce.continuousNestedCircuit h x r R s t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (SquareIce.continuousAgreementArmPairCount h x
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          hshift)))
+SquareIce.continuousSignedK.eq_1 : ∀ (h : Prod.{0, 0} Int Int → Int) (x : Prod.{0, 0} Real Real) (r R : Real)
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (s t : Int),
+  @Eq.{1} Nat (SquareIce.continuousSignedK h x r R hshift s t)
+    (@Max.max.{0} Nat Nat.instMax
+      (@ite.{1} Nat (SquareIce.continuousNestedCircuit h x r R s t)
+        (Classical.propDecidable (SquareIce.continuousNestedCircuit h x r R s t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (SquareIce.continuousAgreementArmPairCount h x
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          hshift)))
+'SquareIce.continuousSignedK.eq_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PUBLIC_OR_GENERATED|SquareIce.continuousSignedK.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin
+      (fun v =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h v)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      z)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))
+_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin
+      (fun v =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h v)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      z)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two._proof_1_1
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two._proof_1_1|∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (z : SquareIce.InfiniteVolume.Lattice),
+  Not
+      (@Eq.{1} Int
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) (h z)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    False
+_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two._proof_1_1 : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (z : SquareIce.InfiniteVolume.Lattice),
+  Not
+      (@Eq.{1} Int
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) (h z)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    False
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two._proof_1_1' depends on axioms: [propext,
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.evenSpin_add_two._proof_1_1|[propext,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg|∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Eq.{1} Int (SquareIce.evenSpin g z) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings g x n d sign m)
+        (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d (@Neg.neg.{0} Int Int.instNegInt sign) m)
+@_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg : ∀
+  {h g : SquareIce.InfiniteVolume.Lattice → Int},
+  (∀ (z : Prod.{0, 0} Int Int),
+      @Eq.{1} Int (SquareIce.evenSpin g z) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (n : Nat)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+      Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings g x n d sign m)
+        (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d (@Neg.neg.{0} Int Int.instNegInt sign) m)
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_1
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_1|∀
+  {G : Type u_3} [inst : InvolutiveNeg.{u_3} G] {a b : G},
+  @Eq.{1} Prop
+    (@Eq.{u_3 + 1} G (@Neg.neg.{u_3} G (@InvolutiveNeg.toNeg.{u_3} G inst) a)
+      (@Neg.neg.{u_3} G (@InvolutiveNeg.toNeg.{u_3} G inst) b))
+    (@Eq.{u_3 + 1} G a b)
+@_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_1.{u_1} : ∀
+  {G : Type u_1} [inst : InvolutiveNeg.{u_1} G] {a b : G},
+  @Eq.{1} Prop
+    (@Eq.{u_1 + 1} G (@Neg.neg.{u_1} G (@InvolutiveNeg.toNeg.{u_1} G inst) a)
+      (@Neg.neg.{u_1} G (@InvolutiveNeg.toNeg.{u_1} G inst) b))
+    (@Eq.{u_1 + 1} G a b)
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_1' depends on axioms: [propext]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_1|[propext]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_2
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_2|∀
+  {G : Type u_3} [inst : InvolutiveNeg.{u_3} G] {a b : G},
+  @Eq.{1} Prop (@Eq.{u_3 + 1} G (@Neg.neg.{u_3} G (@InvolutiveNeg.toNeg.{u_3} G inst) a) b)
+    (@Eq.{u_3 + 1} G a (@Neg.neg.{u_3} G (@InvolutiveNeg.toNeg.{u_3} G inst) b))
+@_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_2.{u_1} : ∀
+  {G : Type u_1} [inst : InvolutiveNeg.{u_1} G] {a b : G},
+  @Eq.{1} Prop (@Eq.{u_1 + 1} G (@Neg.neg.{u_1} G (@InvolutiveNeg.toNeg.{u_1} G inst) a) b)
+    (@Eq.{u_1 + 1} G a (@Neg.neg.{u_1} G (@InvolutiveNeg.toNeg.{u_1} G inst) b))
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_2' depends on axioms: [propext]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.hasOrderedCrossings_of_evenSpin_neg._simp_1_2|[propext]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.measure_preimage_spinFlip
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.measure_preimage_spinFlip|∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (A : Set.{u_1} Ω),
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ (@Set.preimage.{u_1, u_1} Ω Ω f A))
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ A)
+@_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.measure_preimage_spinFlip.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst} {f : Ω → Ω},
+  @Function.Involutive.{u_1 + 1} Ω f →
+    @MeasureTheory.MeasurePreserving.{u_1, u_1} Ω Ω inst inst f μ μ →
+      ∀ (A : Set.{u_1} Ω),
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ (@Set.preimage.{u_1, u_1} Ω Ω f A))
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω inst) (Set.{u_1} Ω) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) μ A)
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.measure_preimage_spinFlip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.measure_preimage_spinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv
+SF-FULL-SIGNATURE|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv|{Ω :
+    Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ω] →
+    (f : Ω → Ω) →
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @Measurable.{u_1, u_1} Ω Ω inst inst f → @MeasurableEquiv.{u_1, u_1} Ω Ω inst inst
+@_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ω] →
+    (f : Ω → Ω) →
+      @Function.Involutive.{u_1 + 1} Ω f →
+        @Measurable.{u_1, u_1} Ω Ω inst inst f → @MeasurableEquiv.{u_1, u_1} Ω Ω inst inst
+'_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv' depends on axioms: [Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv|[Quot.sound]
+SF-DECL|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv._redArg
+SF-METADATA-ONLY|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv._redArg|signatureUnavailable=true
+SF-COLLECT-AXIOMS|SquareIce.Components.O1SpinFlipSourceInput|PRIVATE|_private.SquareIce.Components.O1SpinFlipSourceInput.0.SquareIce.UnpinnedDKKLM.spinFlipEquiv._redArg|[]
+SF-DECLARATION-COUNT|SquareIce.Components.O1SpinFlipSourceInput|23
+SF-PRIVATE-COUNT|SquareIce.Components.O1SpinFlipSourceInput|8
+SF-METADATA-ONLY-COUNT|SquareIce.Components.O1SpinFlipSourceInput|1
+SF-AUDIT-OK|module=SquareIce.Components.O1SpinFlipSourceInput|total=23|private=8|metadataOnly=1|allowed=propext,Classical.choice,Quot.sound
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a))
+      x)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x))
+@SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a))
+      x)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x))
+'SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.evenSpin_twoGaugeSpinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip|∀
+  (n : Nat) [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @MeasureTheory.MeasurePreserving.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst) (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+    (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)],
+  @MeasureTheory.MeasurePreserving.{0, 0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst) (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+    (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+'SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.measurePreserving_twoGaugeSpinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.periodicLift_twoGaugeSpinFlip
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.periodicLift_twoGaugeSpinFlip|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} SquareIce.Environment
+    (@SquareIce.TorusLimit.periodicLift n
+      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+        (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a))))
+    (@SquareIce.TorusLimit.periodicLift n
+      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+        (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)))
+@SquareIce.TorusLimit.periodicLift_twoGaugeSpinFlip : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} SquareIce.Environment
+    (@SquareIce.TorusLimit.periodicLift n
+      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+        (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a))))
+    (@SquareIce.TorusLimit.periodicLift n
+      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω)
+        (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)))
+'SquareIce.TorusLimit.periodicLift_twoGaugeSpinFlip' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.periodicLift_twoGaugeSpinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap|∀
+  (n : Nat) [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : Prod.{0, 0} Real Real) {r R : Real}
+  (hshift :
+    @LE.le.{0} Real Real.instLE
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) R
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        @LE.le.{0} Nat instLENat m
+          (SquareIce.continuousSignedK (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x r R hshift
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+'SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_continuousSignedK_swap|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one|∀
+  (n : Nat) [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] (x : SquareIce.InfiniteVolume.Lattice)
+  (w : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (m : Nat),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) m))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (Set.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+        (@Prod.instMeasurableSpace.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace n inst) Bool.instMeasurableSpace))
+      (@SquareIce.TorusLimit.twoGaugeMeasure n inst inst_1)
+      (@Set.ofPred.{0} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool) fun a =>
+        SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (@SquareIce.TorusLimit.twoGaugeHeight n inst a) x w d
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) m))
+'SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeMeasure_hasOrderedCrossings_neg_one_eq_one|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip|{n :
+    Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool →
+      Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+@SquareIce.TorusLimit.twoGaugeSpinFlip : {n : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool →
+      Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+'SquareIce.TorusLimit.twoGaugeSpinFlip' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._boxed
+SF-METADATA-ONLY|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._boxed|signatureUnavailable=true
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._boxed|[]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._redArg
+SF-METADATA-ONLY|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._redArg|signatureUnavailable=true
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip._redArg|[]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip.eq_1
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip.eq_1|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a)
+    (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)
+      (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a).not)
+@SquareIce.TorusLimit.twoGaugeSpinFlip.eq_1 : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool),
+  @Eq.{1} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst a)
+    (@Prod.mk.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool
+      (@Prod.fst.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a)
+      (@Prod.snd.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool a).not)
+'SquareIce.TorusLimit.twoGaugeSpinFlip.eq_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECL|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip_involutive
+SF-FULL-SIGNATURE|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip_involutive|∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n],
+  @Function.Involutive.{1} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst)
+@SquareIce.TorusLimit.twoGaugeSpinFlip_involutive : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n],
+  @Function.Involutive.{1} (Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst) Bool)
+    (@SquareIce.TorusLimit.twoGaugeSpinFlip n inst)
+'SquareIce.TorusLimit.twoGaugeSpinFlip_involutive' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SF-COLLECT-AXIOMS|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|PUBLIC_OR_GENERATED|SquareIce.TorusLimit.twoGaugeSpinFlip_involutive|[propext,
+ Classical.choice,
+ Quot.sound]
+SF-DECLARATION-COUNT|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|10
+SF-PRIVATE-COUNT|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|0
+SF-METADATA-ONLY-COUNT|SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|2
+SF-AUDIT-OK|module=SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient|total=10|private=0|metadataOnly=2|allowed=propext,Classical.choice,Quot.sound

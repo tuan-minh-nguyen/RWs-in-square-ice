@@ -4,6 +4,14 @@ COLLECT_AXIOMS [propext, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale_log_ratio._proof_1_2
 FULL_SIGNATURE_AT ∀ {C₀ r : ℕ} {t : ℕ} {L : ℕ}, 1 ≤ t → ¬0 < t → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime.eq_1
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (i : ℕ) (h : H.fibre),
+  SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime H i h =
+    Option.map (fun s => s.root.certificate.enclosed)
+      (SquareIce.RaySpinka.PairedAdaptiveRecursion.sourceSimpleStoppedIterate i
+        (SquareIce.RaySpinka.AdaptiveDeepHistory.History.startCurrent h))
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale_add_sum_loss._proof_1_2
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : SquareIce.InfiniteVolume.Lattice}
   {prime : ℕ → Ω → Option (Finset SquareIce.InfiniteVolume.Lattice)} (ω : Ω) (m : ℕ),
@@ -31,9 +39,37 @@ FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ}
       SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime start 0 ω = some D ∧
         SquareIce.RaySpinka.vertexBox v (2 ^ (q₀ + L)) ⊆ D
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime
+FULL_SIGNATURE_AT {v : ℤ × ℤ} →
+  {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v} →
+    (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) → ℕ → H.fibre → Option (Finset (ℤ × ℤ))
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterRecursion.twoAttemptStop_inter_nonSuccess_two_eq_empty._simp_1_2
 FULL_SIGNATURE_AT ∀ {α : Type u} (x : α), (x ∈ ∅) = False
 COLLECT_AXIOMS [propext]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure_mem_protectedNonSuccessEvent
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s) (r : ℕ),
+  SquareIce.RaySpinka.Cor43SourceGeometry.observationConstant
+          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.coincidentDomainData H.terminalCurrent K a s
+            newPrime loss oldExponent largeTest one_le_a a_le_s) *
+        r ≤
+      2 ^ s →
+    ∀ (h : H.fibre),
+      h ∈
+        SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v
+          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime H)
+          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+          (SquareIce.RaySpinka.Cor43SourceGeometry.observationConstant
+            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.coincidentDomainData H.terminalCurrent K a s
+              newPrime loss oldExponent largeTest one_le_a a_le_s))
+          r H.length
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.NativeReturn.exists_nativeExactZeroReturnAt_of_hasExactZeroFirstInsideOnInterior._proof_1_1
 FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {γ : SquareIce.RaySpinka.LoopGeometry v} {a : ↑↑γ.enclosed} {h0 : 0 % 2 = 0} {n : ℕ}
   {h : SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0} (i : ℕ)
@@ -240,6 +276,9 @@ FULL_SIGNATURE_AT ∀ {r n : ℕ},
   2 * r < n →
     ∀ (z : ℤ × ℤ), SquareIce.RaySpinka.latticeRadius z ≤ n - 1 → SquareIce.RaySpinka.latticeRadius z = n → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.sourceTerminalPropDecidable
+FULL_SIGNATURE_AT (p : Prop) → Decidable p
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.measureReal_protectedNonSuccess_two_mul_le_pow_of_prob
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} [inst : StandardBorelSpace Ω] {μ : MeasureTheory.Measure Ω}
   [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {v : ℤ × ℤ}
@@ -386,6 +425,19 @@ FULL_SIGNATURE_AT ℝ → ℝ → ℝ → ℝ
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.protectedPowerConstant
 FULL_SIGNATURE_AT ℝ → ℝ → ℝ → ℝ → ℝ
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSource_laterDomainBridge
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s) (oldSuccess : ℕ → H.fibre → Prop) (C₀ r : ℕ),
+  SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterDomainBridge
+    (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.coincidentDomainData H.terminalCurrent K a s newPrime
+      loss oldExponent largeTest one_le_a a_le_s)
+    (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime H) oldSuccess C₀ r H.length
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterKernel.retainedFiltration._proof_1
 FULL_SIGNATURE_AT ∀ {H : Type u_1} {Ω : Type u_2} [inst : MeasurableSpace H] (n i j : ℕ),
@@ -824,6 +876,9 @@ COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.mem_sourceDiamondCircuit_iff._proof_1_9
 FULL_SIGNATURE_AT ∀ {n : ℕ} (x y : ℤ), ¬0 < y → ¬y ≤ 0 → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.exists_actualSourceCoincidentContinuation._simp_1_1
+FULL_SIGNATURE_AT ∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+COLLECT_AXIOMS [propext]
 DECL SquareIce.RaySpinka.ProtectedIteration.InitialTwoAttempt.twoAttemptPrime
 FULL_SIGNATURE_AT {v : ℤ × ℤ} →
   {K a s : ℕ} →
@@ -902,9 +957,21 @@ DECL SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedPrime
 FULL_SIGNATURE_AT {Ω : Type u_1} →
   {v : ℤ × ℤ} → (Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v) → ℕ → Ω → Option (Finset (ℤ × ℤ))
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.coincidentDomainData
+FULL_SIGNATURE_AT {v : ℤ × ℤ} →
+  (c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v) →
+    (K a s : ℕ) →
+      (newPrime : SquareIce.RaySpinka.LoopGeometry v) →
+        SquareIce.RaySpinka.BoundedLossGeometry v a s c.γ.enclosed newPrime.enclosed c.γ.enclosed →
+          SquareIce.RaySpinka.enclosedDyadicExponent c.γ.enclosed v = s →
+            K ≤ 2 ^ (s - a) → 1 ≤ a → a ≤ s → SquareIce.RaySpinka.Cor43SourceGeometry.DomainData v K a s
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterKernel.retainedIndependentLaw_map_snd
 FULL_SIGNATURE_AT ∀ {H : Type u_1} {Ω : Type u_2} (ρ : PMF H) (ν : PMF Ω),
   PMF.map Prod.snd (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.retainedIndependentLaw ρ ν) = ν
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.sourceTerminalDiscreteMeasurableSingletonClass
+FULL_SIGNATURE_AT ∀ (α : Type u_1), MeasurableSingletonClass α
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff._proof_1_4
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))} {success : ℕ → Ω → Prop}
@@ -1266,6 +1333,19 @@ FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {ℱ : MeasureT
       MeasureTheory.StronglyMeasurable fun ω =>
         ↑(SquareIce.RaySpinka.Equation47M5.stoppedDyadicLoss (prime i ω) (prime (i + 1) ω))
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime_terminal
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s) (h : H.fibre),
+  SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime H H.length h =
+    some
+      (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.coincidentDomainData H.terminalCurrent K a s newPrime
+            loss oldExponent largeTest one_le_a a_le_s).oldPrime.enclosed
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.NativeInputs.pairedProtectedScale_box
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ}
   {start : Ω → SquareIce.RaySpinka.PairedAdaptiveRecursion.OrderedCurrentPair v} {i : ℕ} {ω : Ω} {D : Finset (ℤ × ℤ)},
@@ -1327,6 +1407,9 @@ DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_s
 FULL_SIGNATURE_AT ∀ {z : ℤ × ℤ} {R : ℕ} {q : SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice},
   (z.1 ≤ q.2.1 + ↑R ∧ q.2.1 ≤ z.1 + ↑R) ∧ z.2 ≤ q.2.2 + ↑R ∧ q.2.2 ≤ z.2 + ↑R →
     ¬(z.1 - (↑R + 1) < q.2.1 ∧ q.2.1 ≤ z.1 + (↑R + 1) + 1) → False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.sourceTerminalDiscreteMeasurableSpace
+FULL_SIGNATURE_AT (α : Type u_1) → MeasurableSpace α
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess.congr_simp
 FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} (G : SquareIce.RaySpinka.Cor43SourceGeometry.DomainData v K a s)
@@ -1501,6 +1584,9 @@ COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.mem_sourceDiamondCircuit_iff._proof_1_1
 FULL_SIGNATURE_AT ∀ {n : ℕ} (x y : ℤ), x + y = ↑n → 0 < x → 0 ≤ y → ¬y.natAbs < n → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.exists_actualSourceCoincidentContinuation._simp_1_2
+FULL_SIGNATURE_AT ∀ {α : Type u} (x : α), (x ∈ Set.univ) = True
+COLLECT_AXIOMS [propext]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterRecursion.protectedTau_add_le_iff_shifted_of_nonSuccess._proof_1_3
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {success : ℕ → Ω → Prop} {n m : ℕ} {ω : Ω},
   n < SquareIce.RaySpinka.ProtectedIteration.protectedTau success (n + m) ω →
@@ -2301,6 +2387,49 @@ COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.ProcessInputs.measurableSet_protectedNonSuccessEvent._simp_1_3
 FULL_SIGNATURE_AT ∀ {α : Type u} (s : Set α) (x : α), (x ∈ sᶜ) = (x ∉ s)
 COLLECT_AXIOMS [propext]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.exists_actualSourceCoincidentContinuation._proof_1_3
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s) (h0 : 0 % 2 = 0) {aInner kInner : ℕ}
+  (beforeHeight middleHeight low : ℤ × ℤ → ℤ) (r C : ℕ)
+  (q :
+    H.fibre ×
+      SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+        (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+            oldExponent largeTest one_le_a a_le_s).current
+        H.terminalCurrent.a 0),
+  ¬H.length <
+        SquareIce.RaySpinka.ProtectedIteration.protectedTau
+          (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+              oldExponent largeTest one_le_a a_le_s)
+            H.terminalCurrent.a h0 (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+            beforeHeight middleHeight low
+            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+              (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                oldExponent largeTest one_le_a a_le_s)
+              C)
+            H.length)
+          (H.length + 2) q →
+    ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau
+            (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+              (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                oldExponent largeTest one_le_a a_le_s)
+              H.terminalCurrent.a h0 (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+              beforeHeight middleHeight low
+              (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+                (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                  oldExponent largeTest one_le_a a_le_s)
+                C)
+              H.length)
+            (H.length + 2) q ≤
+          H.length →
+      False
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.arrowColorSupport_subset_colorCube_succ._simp_1_1
 FULL_SIGNATURE_AT ∀ {α : Type u_1} [inst : DecidableEq α] {s : Finset α} {a b : α}, (a ∈ insert b s) = (a = b ∨ a ∈ s)
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
@@ -3285,6 +3414,12 @@ FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {v : ℤ × ℤ} {prime : ℕ → Ω → O
   ω ∈ SquareIce.RaySpinka.ProtectedIteration.protectedNonSuccessEvent v prime success C₀ r n ↔
     (∀ j ≤ n, ¬success j ω) ∧ ∀ j ≤ n, SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (prime j ω)
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalInterior_law_eq_coincident_fresh
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c),
+  PMF.map SquareIce.RaySpinka.AdaptiveDeepHistory.History.terminalInterior H.law =
+    SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw H.terminalCurrent.γ H.terminalCurrent.a 0
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceSmallDiamond_admissible._proof_1_2
 FULL_SIGNATURE_AT ∀ (t : ℕ), 16 ≤ t → ¬0 < 2 * (t / 8) → False
 COLLECT_AXIOMS [propext, Quot.sound]
@@ -3312,6 +3447,135 @@ COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.two_pow_clog_le_two_mul._proof_1_2
 FULL_SIGNATURE_AT ∀ {a : ℕ}, ¬Nat.clog 2 a = 0 → ¬Nat.clog 2 a - 1 < Nat.clog 2 a → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.exists_actualSourceCoincidentContinuation
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s)
+  [inst :
+    Fintype (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension H.terminalCurrent.γ H.terminalCurrent.a 0)]
+  [inst_1 :
+    Nonempty (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension H.terminalCurrent.γ H.terminalCurrent.a 0)]
+  (ha : ↑H.terminalCurrent.a ∈ H.terminalCurrent.γ.circuit) (h0 : 0 % 2 = 0)
+  (stop :
+    SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+        (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+            oldExponent largeTest one_le_a a_le_s).current
+        H.terminalCurrent.a 0 →
+      ℕ)
+  (P :
+    SquareIce.RaySpinka.ExactProposition41GlobalMass.InteriorExactProposition41Input
+      (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss oldExponent
+          largeTest one_le_a a_le_s).current
+      H.terminalCurrent.a h0 stop),
+  SquareIce.RaySpinka.Proposition41StoppedApplicability.DomainDataOutsideCountLeAnnulusIntersection
+      (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss oldExponent
+        largeTest one_le_a a_le_s)
+      H.terminalCurrent.a h0 stop →
+    ∀ {aInner kInner : ℕ},
+      200 ≤ K →
+        1 ≤ aInner →
+          200 ≤ kInner →
+            2 ^ (s - a) = 2 ^ aInner * kInner →
+              max 1 (Real.log (4 * P.insideC)) ≤ P.insidec * ↑aInner →
+                (∀ (C j : ℕ),
+                    j ≤
+                        SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound
+                          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                            newPrime loss oldExponent largeTest one_le_a a_le_s)
+                          C →
+                      Nonempty
+                          (SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension
+                            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                                newPrime loss oldExponent largeTest one_le_a a_le_s).current
+                            H.terminalCurrent.a 0 h0 (2 * SquareIce.RaySpinka.zeroHeightReturnIndex j)) →
+                        SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry
+                          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                              newPrime loss oldExponent largeTest one_le_a a_le_s).current
+                          H.terminalCurrent.a ha 0 h0 (2 * SquareIce.RaySpinka.zeroHeightReturnIndex j)) →
+                  ∀ (beforeHeight middleHeight low : ℤ × ℤ → ℤ),
+                    (∀
+                        (h :
+                          SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+                            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                                newPrime loss oldExponent largeTest one_le_a a_le_s).current
+                            H.terminalCurrent.a 0),
+                        ∀ z ∈ H.terminalCurrent.γ.enclosed,
+                          |low z| ≤
+                            |SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+                                (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                                    newPrime loss oldExponent largeTest one_le_a a_le_s).current
+                                h z|) →
+                      ∀ (r : ℕ),
+                        SquareIce.RaySpinka.Cor43SourceGeometry.observationConstant
+                                (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                                  newPrime loss oldExponent largeTest one_le_a a_le_s) *
+                              r ≤
+                            2 ^ s →
+                          ∃ C,
+                            let G :=
+                              SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s
+                                newPrime loss oldExponent largeTest one_le_a a_le_s;
+                            0 < 1 / (4 * √(↑(SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C) + 2)) ∧
+                              1 / (4 * √(↑(SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C) + 2)) < 1 ∧
+                                (∀
+                                    (q :
+                                      H.fibre ×
+                                        SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension G.current
+                                          H.terminalCurrent.a 0),
+                                    SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterPrime G H.terminalCurrent.a
+                                          h0
+                                          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime
+                                            H)
+                                          (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) H.length H.length
+                                          q =
+                                        some G.oldPrime.enclosed ∧
+                                      SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterPrime G
+                                            H.terminalCurrent.a h0
+                                            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime
+                                              H)
+                                            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) H.length
+                                            (H.length + 1) q =
+                                          some G.newPrime.enclosed ∧
+                                        G.newPrime.enclosed ⊆ G.current.enclosed ∧
+                                          G.current.enclosed ⊆ G.oldPrime.enclosed) ∧
+                                  have ν :=
+                                    SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw G.current
+                                      H.terminalCurrent.a 0;
+                                  have μ :=
+                                    (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.retainedIndependentLaw H.law
+                                        ν).toMeasure;
+                                  have A :=
+                                    {q |
+                                      SquareIce.RaySpinka.ProtectedIteration.protectedTau
+                                          (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess G
+                                            H.terminalCurrent.a h0
+                                            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure
+                                              H)
+                                            beforeHeight middleHeight low
+                                            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) H.length)
+                                          (H.length + 2) q ≤
+                                        H.length + 2};
+                                  PMF.map SquareIce.RaySpinka.AdaptiveDeepHistory.History.terminalInterior H.law = ν ∧
+                                    1 / (4 * √(↑(SquareIce.RaySpinka.Cor43SourceGeometry.loopCountBound G C) + 2)) ≤
+                                        μ.real A ∧
+                                      ∀ q ∈ A,
+                                        ∃ δ,
+                                          SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterPrime G
+                                                H.terminalCurrent.a h0
+                                                (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.stoppedSourcePrime
+                                                  H)
+                                                (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth G C) H.length
+                                                (H.length + 2) q =
+                                              some δ.certificate.enclosed ∧
+                                            SquareIce.RaySpinka.CommonZeroHeightLoop
+                                              (SquareIce.RaySpinka.Cor43GenuineProbability.essentialZeroAdaptiveState δ)
+                                              (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight G.current q.2)
+                                              low
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceDiamondGeometry._proof_2
 FULL_SIGNATURE_AT ∀ (n : ℕ),
   ∀ z ∈ SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceDiamondCircuit n,
@@ -3488,6 +3752,11 @@ FULL_SIGNATURE_AT {Ω : Type u_1} →
     (ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring) →
       ℕ → Ω → SquareIce.TorusLimit.M7.ProperColoring × SquareIce.TorusLimit.M7.ProperColoring
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure
+FULL_SIGNATURE_AT {v : ℤ × ℤ} →
+  {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v} →
+    (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) → ℕ → H.fibre → Prop
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.vertexBox_eq_colorCube._proof_1_7
 FULL_SIGNATURE_AT ∀ (v : ℤ × ℤ) (r : ℕ) (x : ℤ × ℤ), -↑r ≤ x.1 - v.1 ∧ x.1 - v.1 ≤ ↑r → ¬v.1 - ↑r ≤ x.1 → False
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
@@ -3646,6 +3915,76 @@ FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {p : ℕ → Ω → Prop} {m : ℕ} {ω : 
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceDiamondGeometry
 FULL_SIGNATURE_AT ℕ → SquareIce.RaySpinka.LoopGeometry 0
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.exists_actualSourceCoincidentContinuation._proof_1_4
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {K a s : ℕ} {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v}
+  (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) (newPrime : SquareIce.RaySpinka.LoopGeometry v)
+  (loss :
+    SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+      H.terminalCurrent.γ.enclosed)
+  (oldExponent : SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s)
+  (largeTest : K ≤ 2 ^ (s - a)) (one_le_a : 1 ≤ a) (a_le_s : a ≤ s) (h0 : 0 % 2 = 0) {aInner kInner : ℕ}
+  (beforeHeight middleHeight low : ℤ × ℤ → ℤ) (r C : ℕ)
+  (q :
+    H.fibre ×
+      SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+        (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+            oldExponent largeTest one_le_a a_le_s).current
+        H.terminalCurrent.a 0),
+  SquareIce.RaySpinka.ProtectedIteration.protectedTau
+        (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+          (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+            oldExponent largeTest one_le_a a_le_s)
+          H.terminalCurrent.a h0 (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+          beforeHeight middleHeight low
+          (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+              oldExponent largeTest one_le_a a_le_s)
+            C)
+          H.length)
+        (H.length + 2) q ≤
+      H.length + 2 →
+    H.length <
+        SquareIce.RaySpinka.ProtectedIteration.protectedTau
+          (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+            (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+              oldExponent largeTest one_le_a a_le_s)
+            H.terminalCurrent.a h0 (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+            beforeHeight middleHeight low
+            (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+              (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                oldExponent largeTest one_le_a a_le_s)
+              C)
+            H.length)
+          (H.length + 2) q →
+      SquareIce.RaySpinka.ProtectedIteration.protectedTau
+            (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+              (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                oldExponent largeTest one_le_a a_le_s)
+              H.terminalCurrent.a h0 (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H)
+              beforeHeight middleHeight low
+              (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+                (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                  oldExponent largeTest one_le_a a_le_s)
+                C)
+              H.length)
+            (H.length + 2) q ≠
+          H.length + 1 →
+        ¬SquareIce.RaySpinka.ProtectedIteration.protectedTau
+                (SquareIce.RaySpinka.ProtectedIteration.LaterKernel.laterSuccess
+                  (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime loss
+                    oldExponent largeTest one_le_a a_le_s)
+                  H.terminalCurrent.a h0
+                  (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.explorationFailure H) beforeHeight
+                  middleHeight low
+                  (SquareIce.RaySpinka.Cor43SourceGeometry.returnDepth
+                    (SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData H K a s newPrime
+                      loss oldExponent largeTest one_le_a a_le_s)
+                    C)
+                  H.length)
+                (H.length + 2) q =
+              H.length + 2 →
+          False
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.LaterRecursion.protectedTau_add_le_iff_shifted_of_nonSuccess._proof_1_4
 FULL_SIGNATURE_AT ∀ {Ω : Type u_1} {success : ℕ → Ω → Prop} {n m : ℕ} {ω : Ω},
@@ -3931,6 +4270,17 @@ COLLECT_AXIOMS [propext, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceScale_le_of_gate._proof_1_1
 FULL_SIGNATURE_AT ¬2 > 0 → False
 COLLECT_AXIOMS [propext, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.terminalDomainData
+FULL_SIGNATURE_AT {v : ℤ × ℤ} →
+  {c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v} →
+    (H : SquareIce.RaySpinka.AdaptiveDeepHistory.History c) →
+      (K a s : ℕ) →
+        (newPrime : SquareIce.RaySpinka.LoopGeometry v) →
+          SquareIce.RaySpinka.BoundedLossGeometry v a s H.terminalCurrent.γ.enclosed newPrime.enclosed
+              H.terminalCurrent.γ.enclosed →
+            SquareIce.RaySpinka.enclosedDyadicExponent H.terminalCurrent.γ.enclosed v = s →
+              K ≤ 2 ^ (s - a) → 1 ≤ a → a ≤ s → SquareIce.RaySpinka.Cor43SourceGeometry.DomainData v K a s
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.dyadicScaleGate_some
 FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} {D : Finset (ℤ × ℤ)} {C₀ r : ℕ},
   SquareIce.RaySpinka.ProtectedIteration.DyadicScaleGate v C₀ r (some D) ↔
@@ -3973,6 +4323,13 @@ COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.one_le_small_sourceScale_power
 FULL_SIGNATURE_AT ∀ {C₀ r t : ℕ} {α : ℝ},
   1 ≤ r → 1 ≤ t → 0 ≤ α → t ≤ 128 * (C₀ * r) → 1 ≤ (128 * ↑C₀) ^ α * (↑r / ↑t) ^ α
+COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
+DECL SquareIce.RaySpinka.ProtectedIteration.SourceTerminalBridge.uniformInterior_eq_interiorUniformLaw
+FULL_SIGNATURE_AT ∀ {v : ℤ × ℤ} (c : SquareIce.RaySpinka.AdaptiveDeepHistory.InteriorCurrent v)
+  [inst : Fintype (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension c.γ c.a 0)]
+  [inst_1 : Nonempty (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension c.γ c.a 0)],
+  SquareIce.RaySpinka.AdaptiveDeepHistory.History.uniformInterior c =
+    SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw c.γ c.a 0
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
 DECL SquareIce.RaySpinka.ProtectedIteration.NativeInputs.Client.pairedHistoryPrefix
 FULL_SIGNATURE_AT {Ω : Type u_1} →
@@ -4615,4 +4972,4 @@ DECL SquareIce.RaySpinka.ProtectedIteration.SourceProcess.sourceDiamondGeometry.
 FULL_SIGNATURE_AT ∀ (n : ℕ),
   (SquareIce.RaySpinka.repeatedGeometry n).exterior ∉ (SquareIce.RaySpinka.repeatedGeometry n).enclosed
 COLLECT_AXIOMS [propext, Classical.choice, Quot.sound]
-DECLARATION_COUNT 498
+DECLARATION_COUNT 516

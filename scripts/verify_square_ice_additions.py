@@ -1557,6 +1557,13 @@ AUDITS = [
     "CumulativeNonperiodicQhcompAudit.lean",
     "O1FirstDefectAudit.lean",
     "CumulativeSmallExponentPhaseTailAudit.lean",
+    "SourceTerminalBridgeAudit.lean",
+    "CumulativeSelectedCutoffPhaseTailAudit.lean",
+    "RaySpinkaTentaclesConditionalDecayAudit.lean",
+    "RaySpinkaTailTrivialityAudit.lean",
+    "RaySpinkaProposition41SelectedRadiiAudit.lean",
+    "RaySpinkaProposition41SelectedRadiiClientAudit.lean",
+    "O1SpinFlipSourceInputAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

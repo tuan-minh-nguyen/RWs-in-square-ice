@@ -1,0 +1,618 @@
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleAnnulus|SquareIce.InfiniteVolume.Lattice →
+  Nat → Nat → Set.{0} SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleAnnulus : SquareIce.InfiniteVolume.Lattice →
+  Nat → Nat → Set.{0} SquareIce.InfiniteVolume.Lattice
+'SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleAnnulus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleAnnulus|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleDiagonalAdjacent|{D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice} →
+  @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → Prop
+@SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleDiagonalAdjacent : {D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice} →
+  @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → Prop
+'SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleDiagonalAdjacent' does not depend on any axioms
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleDiagonalAdjacent|[]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleInternalBoundary|SquareIce.InfiniteVolume.Lattice →
+  Nat → Set.{0} SquareIce.InfiniteVolume.Lattice
+SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleInternalBoundary : SquareIce.InfiniteVolume.Lattice →
+  Nat → Set.{0} SquareIce.InfiniteVolume.Lattice
+'SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleInternalBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.TentacleInternalBoundary|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw|{D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice} →
+  [Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)] →
+    (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [@SquareIce.RaySpinkaPlanarFKG.Admissible D C] →
+        @MeasureTheory.Measure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw : {D : Set.{0} SquareIce.InfiniteVolume.Lattice} →
+  [Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)] →
+    (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [@SquareIce.RaySpinkaPlanarFKG.Admissible D C] →
+        @MeasureTheory.Measure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw.eq_1|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C],
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D))
+    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+    (@MeasureTheory.Measure.map.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+      (fun h =>
+        @Subtype.val.{1} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) h)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw.eq_1 : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C],
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D))
+    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+    (@MeasureTheory.Measure.map.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+      (fun h =>
+        @Subtype.val.{1} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) h)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_isProbability|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C],
+  @MeasureTheory.IsProbabilityMeasure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_isProbability : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C],
+  @MeasureTheory.IsProbabilityMeasure.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_isProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_isProbability|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_real|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (E : Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)),
+  @Eq.{1} Real
+    (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+      (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1) E)
+    (@MeasureTheory.Measure.real.{0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1)
+      (@Set.preimage.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C) (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+        (fun h =>
+          @Subtype.val.{1} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) h)
+        E))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_real : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (E : Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)),
+  @Eq.{1} Real
+    (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+      (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1) E)
+    (@MeasureTheory.Measure.real.{0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1)
+      (@Set.preimage.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C) (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+        (fun h =>
+          @Subtype.val.{1} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+            (fun h => @SquareIce.RaySpinkaPlanarFKG.SignedCondition D C h) h)
+        E))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw_real|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.closePair_le_exp_of_tentacle_inclusion|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) (k r : Nat) {ε : Real},
+  @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    ∀ (B : Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)),
+      @LE.le.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+          (@Set.instLE.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)) B
+          (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+            (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range r) fun i =>
+            SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        (∀ (j : Nat),
+            @LT.lt.{0} Nat instLTNat j r →
+              @LE.le.{0} Real Real.instLE ε
+                (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                  (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+              (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1) B)
+            (Real.exp
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Neg.neg.{0} Real Real.instNeg ε)
+                (@Nat.cast.{0} Real Real.instNatCast r)))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.closePair_le_exp_of_tentacle_inclusion : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) (k r : Nat) {ε : Real},
+  @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    ∀ (B : Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)),
+      @LE.le.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+          (@Set.instLE.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)) B
+          (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+            (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range r) fun i =>
+            SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        (∀ (j : Nat),
+            @LT.lt.{0} Nat instLTNat j r →
+              @LE.le.{0} Real Real.instLE ε
+                (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                  (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+              (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1) B)
+            (Real.exp
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Neg.neg.{0} Real Real.instNeg ε)
+                (@Nat.cast.{0} Real Real.instNatCast r)))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.closePair_le_exp_of_tentacle_inclusion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.closePair_le_exp_of_tentacle_inclusion|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.exists_tentacle_decay_of_uniform_conditional_blocking|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) {k : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 100) (instOfNatNat (nat_lit 100))) k →
+    ∀ {ε : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε →
+        @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          (∀ (j : Nat),
+              @LE.le.{0} Real Real.instLE ε
+                (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                  (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+            ∃ d,
+              And
+                (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  d)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                      (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                      (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range n) fun i =>
+                        SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                    (Real.exp
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@Neg.neg.{0} Real Real.instNeg d) (@Nat.cast.{0} Real Real.instNatCast n))))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.exists_tentacle_decay_of_uniform_conditional_blocking : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) {k : Nat},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 100) (instOfNatNat (nat_lit 100))) k →
+    ∀ {ε : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε →
+        @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          (∀ (j : Nat),
+              @LE.le.{0} Real Real.instLE ε
+                (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                  (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                    (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+                  (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+            ∃ d,
+              And
+                (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  d)
+                (∀ (n : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                      (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                      (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+                        (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range n) fun i =>
+                        SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                    (Real.exp
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@Neg.neg.{0} Real Real.instNeg d) (@Nat.cast.{0} Real Real.instNatCast n))))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.exists_tentacle_decay_of_uniform_conditional_blocking' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.exists_tentacle_decay_of_uniform_conditional_blocking|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsolute_noncrossing_probability_antimono|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  [inst_2 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C'],
+  @SquareIce.RaySpinkaPlanarFKG.BoundaryOrder D C C' →
+    ∀ (S A B : Set.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D))
+      (r : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → Prop)
+      (m : Int),
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C' inst_2
+          (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C'))
+            (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C'))
+            (@SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent D inst C' inst_2 S A B r m)))
+        (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1
+          (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+            (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+            (@SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent D inst C inst_1 S A B r m)))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsolute_noncrossing_probability_antimono : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C C' : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  [inst_2 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C'],
+  @SquareIce.RaySpinkaPlanarFKG.BoundaryOrder D C C' →
+    ∀ (S A B : Set.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D))
+      (r : @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → @Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D → Prop)
+      (m : Int),
+      @LE.le.{0} Real Real.instLE
+        (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C' inst_2
+          (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C'))
+            (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C'))
+            (@SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent D inst C' inst_2 S A B r m)))
+        (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1
+          (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+            (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+            (@SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent D inst C inst_1 S A B r m)))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsolute_noncrossing_probability_antimono' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsolute_noncrossing_probability_antimono|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent|(D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent : (D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossing_subset_enclosing|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (inner outer : Nat),
+  @LE.le.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (@Set.instLE.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent D v inner outer)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent D v inner outer)
+@SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossing_subset_enclosing : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (inner outer : Nat),
+  @LE.le.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (@Set.instLE.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossingEvent D v inner outer)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent D v inner outer)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossing_subset_enclosing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleAnnulusCrossing_subset_enclosing|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent|(D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent : (D : Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent.eq_1|∀
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice) (v : SquareIce.InfiniteVolume.Lattice) (k i : Nat),
+  @Eq.{1} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k i)
+    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent.eq_1 : ∀
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice) (v : SquareIce.InfiniteVolume.Lattice) (k i : Nat),
+  @Eq.{1} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k i)
+    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent.eq_1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent.eq_1|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent|(D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent : (D : Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossing_le_exp_of_conditional_blocking|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) (k n : Nat) {ε : Real},
+  @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    (∀ (j : Nat),
+        @LT.lt.{0} Nat instLTNat j n →
+          @LE.le.{0} Real Real.instLE ε
+            (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+              (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                  (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                  (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                    (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+      @LE.le.{0} Real Real.instLE
+        (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+          (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+          (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+            (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range n) fun i =>
+            SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (Real.exp
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Neg.neg.{0} Real Real.instNeg ε)
+            (@Nat.cast.{0} Real Real.instNatCast n)))
+@SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossing_le_exp_of_conditional_blocking : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (v : SquareIce.InfiniteVolume.Lattice) (k n : Nat) {ε : Real},
+  @LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    (∀ (j : Nat),
+        @LT.lt.{0} Nat instLTNat j n →
+          @LE.le.{0} Real Real.instLE ε
+            (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+              (@ProbabilityTheory.cond.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+                (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+                (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                  (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+                  (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0}
+                    (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+                    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) j)))
+              (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k j))) →
+      @LE.le.{0} Real Real.instLE
+        (@MeasureTheory.Measure.real.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+          (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+          (@SquareIce.RaySpinka.TentaclesConditionalDecay.ambientPlanarHeightLaw D inst C inst_1)
+          (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat
+            (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D) (Finset.range n) fun i =>
+            SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (Real.exp
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Neg.neg.{0} Real Real.instNeg ε)
+            (@Nat.cast.{0} Real Real.instNatCast n)))
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossing_le_exp_of_conditional_blocking' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossing_le_exp_of_conditional_blocking|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent|(D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent : (D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  SquareIce.InfiniteVolume.Lattice → Nat → Nat → Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleEnclosingCrossingEvent|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSingletonClass|∀
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice),
+  @MeasurableSingletonClass.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSingletonClass : ∀
+  (D : Set.{0} SquareIce.InfiniteVolume.Lattice),
+  @MeasurableSingletonClass.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSingletonClass|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace|(D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  MeasurableSpace.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace : (D :
+    Set.{0} SquareIce.InfiniteVolume.Lattice) →
+  MeasurableSpace.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_compl|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (A : Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)),
+  @Eq.{1} Real
+    (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1
+      (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+        (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)) A))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1 A))
+@_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_compl : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (A : Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)),
+  @Eq.{1} Real
+    (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1
+      (@Compl.compl.{0} (Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C))
+        (@Set.instCompl.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)) A))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1 A))
+'_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_compl' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_compl|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_eq_uniform_real|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (A : Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)),
+  @Eq.{1} Real (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1 A)
+    (@MeasureTheory.Measure.real.{0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1)
+      (@Set.preimage.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C) (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D C) A))
+@_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_eq_uniform_real : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} [inst : Fintype.{0} (@Set.Elem.{0} SquareIce.InfiniteVolume.Lattice D)]
+  (C : SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : @SquareIce.RaySpinkaPlanarFKG.Admissible D C]
+  (A : Set.{0} (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C)),
+  @Eq.{1} Real (@SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability D inst C inst_1 A)
+    (@MeasureTheory.Measure.real.{0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace D C)
+      (@SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure D inst C inst_1)
+      (@Set.preimage.{0, 0} (@SquareIce.RaySpinkaPlanarFKG.SignedHom D C)
+        (@SquareIce.RaySpinkaPlanarFKG.AbsoluteHom D C) (@SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom D C) A))
+'_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_eq_uniform_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.signedAbsoluteProbability_eq_uniform_real|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.sliceUnion_tentacleBlocking_compl|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (k n : Nat),
+  @Eq.{1} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) n))
+    (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (Finset.range n) fun i =>
+      SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+@_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.sliceUnion_tentacleBlocking_compl : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (k n : Nat),
+  @Eq.{1} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+    (@Compl.compl.{0} (Set.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@Set.instCompl.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D))
+      (@SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+        (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k) n))
+    (@SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter.{0, 0} Nat (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+      (Finset.range n) fun i =>
+      SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleCrossingEvent D v k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.sliceUnion_tentacleBlocking_compl' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.sliceUnion_tentacleBlocking_compl|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-SIGNATURE|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlocking_measurable|∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (k i : Nat),
+  @MeasurableSet.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k i)
+@_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlocking_measurable : ∀
+  {D : Set.{0} SquareIce.InfiniteVolume.Lattice} (v : SquareIce.InfiniteVolume.Lattice) (k i : Nat),
+  @MeasurableSet.{0} (SquareIce.RaySpinkaPlanarFKG.PlanarHeight D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentaclePlanarHeightMeasurableSpace D)
+    (SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlockingEvent D v k i)
+'_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlocking_measurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TCD-AXIOMS|SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|_private.SquareIce.Probability.RaySpinkaTentaclesConditionalDecay.0.SquareIce.RaySpinka.TentaclesConditionalDecay.tentacleBlocking_measurable|[propext,
+ Classical.choice,
+ Quot.sound]
+TCD-AUDIT-OK|module=SquareIce.Probability.RaySpinkaTentaclesConditionalDecay|total=23|signatures=23|publicGenerated=19|private=4|compilerMetadataWithoutConstantInfo=0|expected=17

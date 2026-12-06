@@ -111,19 +111,19 @@ lemma preHeight_oneLipschitz (d : FourData) (hd : Valid d) :
   · left
     subst y
     rw [vertexMod_add]
-    congr 2 <;> norm_num [vertexMod]
+    congr 2
   · right; left
     subst x
     rw [vertexMod_add]
-    congr 2 <;> norm_num [vertexMod]
+    congr 2
   · right; right; left
     subst y
     rw [vertexMod_add]
-    congr 2 <;> norm_num [vertexMod]
+    congr 2
   · right; right; right
     subst x
     rw [vertexMod_add]
-    congr 2 <;> norm_num [vertexMod]
+    congr 2
 
 /-- The actual square-ice height represented by valid finite data. -/
 def height (d : FourData) (hd : Valid d) : TorusHeight 4 where
@@ -133,11 +133,13 @@ def height (d : FourData) (hd : Valid d) : TorusHeight 4 where
     · change d.value (vertexMod 4 (x + (((4 : ℕ) : ℤ), 0))) = d.value (vertexMod 4 x)
       rw [vertexMod_add]
       apply congrArg d.value
-      apply Prod.ext <;> simp [vertexMod] <;> decide
+      apply Prod.ext <;> simp [vertexMod]
+      all_goals decide
     · change d.value (vertexMod 4 (x + (0, (((4 : ℕ) : ℤ))))) = d.value (vertexMod 4 x)
       rw [vertexMod_add]
       apply congrArg d.value
-      apply Prod.ext <;> simp [vertexMod] <;> decide
+      apply Prod.ext <;> simp [vertexMod]
+      all_goals decide
 
 @[simp] lemma height_apply (d : FourData) (hd : Valid d) (x : Lattice) :
     (height d hd).1.1 x = d.value (vertexMod 4 x) := rfl
@@ -171,8 +173,7 @@ def dataOf (h : TorusHeight 4) : FourData where
 
 lemma value_dataOf (h : TorusHeight 4) (v : Vertex 4) :
     (dataOf h).value v = h.1.1 (planeRepresentative v) := by
-  fin_cases v <;> simp +decide [value, dataOf, planeRepresentative,
-    ZMod.val_zero, ZMod.val_one, ZMod.val_ofNat] <;>
+  fin_cases v <;> simp +decide [value, dataOf, planeRepresentative] <;>
     apply congrArg h.1.1 (by apply Prod.ext <;> decide)
 
 lemma value_dataOf_eq_of_vertexMod (h : TorusHeight 4) (v : Vertex 4) (x : Lattice)
@@ -185,7 +186,7 @@ lemma dataOf_right (h : TorusHeight 4) (v : Vertex 4) :
   rw [value_dataOf]
   apply torusHeight_apply_of_vertexMod_eq 4
   rw [vertexMod_add, vertexMod_planeRepresentative, vertexMod_planeRepresentative]
-  congr 1 <;> norm_num [vertexMod]
+  congr 1
 
 lemma dataOf_left (h : TorusHeight 4) (w : Vertex 4) :
     (dataOf h).value (w + (1, 0)) = h.1.1 (planeRepresentative w + (1, 0)) :=
@@ -196,7 +197,7 @@ lemma dataOf_up (h : TorusHeight 4) (v : Vertex 4) :
   rw [value_dataOf]
   apply torusHeight_apply_of_vertexMod_eq 4
   rw [vertexMod_add, vertexMod_planeRepresentative, vertexMod_planeRepresentative]
-  congr 1 <;> norm_num [vertexMod]
+  congr 1
 
 lemma dataOf_down (h : TorusHeight 4) (w : Vertex 4) :
     (dataOf h).value (w + (0, 1)) = h.1.1 (planeRepresentative w + (0, 1)) :=
@@ -210,7 +211,7 @@ lemma valid_dataOf (h : TorusHeight 4) : Valid (dataOf h) := by
   rcases hvw with rfl | rfl | rfl | rfl
   · rw [value_dataOf, dataOf_right]
     apply h.1.2.2 (planeRepresentative v) (planeRepresentative v + (1, 0))
-    simp only [Adjacent, true_or, or_true]
+    simp only [Adjacent, true_or]
   · rw [dataOf_left, value_dataOf]
     apply h.1.2.2 (planeRepresentative w + (1, 0)) (planeRepresentative w)
     simp only [Adjacent, true_or, or_true]
@@ -219,7 +220,7 @@ lemma valid_dataOf (h : TorusHeight 4) : Valid (dataOf h) := by
     simp only [Adjacent, true_or, or_true]
   · rw [dataOf_down, value_dataOf]
     apply h.1.2.2 (planeRepresentative w + (0, 1)) (planeRepresentative w)
-    simp only [Adjacent, true_or, or_true]
+    simp only [Adjacent, or_true]
 
 /-- The actual representation theorem: valid data recovers the input height. -/
 theorem height_dataOf (h : TorusHeight 4) :
@@ -231,7 +232,7 @@ theorem height_dataOf (h : TorusHeight 4) :
   exact torusHeight_apply_of_vertexMod_eq 4 (vertexMod_planeRepresentative _)
 
 lemma dataOf_height (d : FourData) (hd : Valid d) : dataOf (height d hd) = d := by
-  ext <;> simp +decide [dataOf, height_apply, value, vertexMod, planeRepresentative]
+  ext <;> simp +decide [dataOf, height_apply, value]
 
 lemma height_injective (d e : FourData) (hd : Valid d) (he : Valid e)
     (hde : height d hd = height e he) : d = e := by
@@ -313,7 +314,6 @@ def mkData (o e : List ℤ) : FourData :=
 def allData : List FourData :=
   oddRows.flatMap (fun o => (evenRows o).map (mkData o))
 
-#eval allData.length
 
 end FourData
 end SquareIce.CrossingFirstMoment.OrbitFiniteEnergy
@@ -333,6 +333,7 @@ lemma evenDomains_length {o : List ℤ} (ho : o.length = 8) :
 
 lemma evenRow_spec {o e : List ℤ} (ho : o.length = 8) (he : e ∈ evenRows o) :
     List.Forall₂ (fun b a => b ∈ a) e (evenDomains o) := by
+  have _ : o.length = 8 := ho
   exact (mem_cartesian _ _).mp (by simpa [evenRows] using he)
 
 lemma allCenters_of_mem_allData {d : FourData} (hd : d ∈ allData) :
@@ -655,7 +656,7 @@ def evenList (h : TorusHeight 4) : List ℤ :=
 
 lemma oddList_mem (h : TorusHeight 4) : oddList h ∈ oddRows := by
   apply (mem_cartesian _ _).mpr
-  simp only [oddRows, oddList, List.replicate_succ, List.replicate_zero,
+  simp only [oddList, List.replicate_succ, List.replicate_zero,
     List.forall₂_cons]
   exact ⟨odd_o10 h, odd_o30 h, odd_o01 h, odd_o21 h, odd_o03 h, odd_o23 h,
     odd_o12 h, odd_o32 h, by simp⟩

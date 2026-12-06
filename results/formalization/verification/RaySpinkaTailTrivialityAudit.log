@@ -1,0 +1,1092 @@
+@SquareIce.RaySpinka.TailTriviality.exteriorRestriction.{u_1,
+    u_2} : {V : Type u_1} →
+  {X : Type u_2} →
+    (C : Set.{u_1} V) →
+      (V → X) → @Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C) → X
+@SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1,
+    u_2} : {V : Type u_1} →
+  {X : Type u_2} → [MeasurableSpace.{u_2} X] → (Nat → Finset.{u_1} V) → Set.{max u_1 u_2} (V → X) → Prop
+@SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              ∀ (I : Finset.{u_1} V) {E : Set.{max u_1 u_2} (↥I → X)},
+                @MeasurableSet.{max u_1 u_2} (↥I → X) (@MeasurableSpace.pi.{u_1, u_2} (↥I) (fun a => X) fun a => inst)
+                    E →
+                  @Eq.{1} Real
+                    (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                      (@Inter.inter.{max u_1 u_2} (Set.{max u_1 u_2} (V → X)) (@Set.instInter.{max u_1 u_2} (V → X)) T
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        T)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+@SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              Or
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne)))
+@SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail : ∀ {ρ : Nat → Real},
+  SquareIce.RaySpinka.ProtectedHistoryTranslation.FiniteLocalMixingSourceInput ρ →
+    ∀ (a₀ : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+      @Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun n =>
+            @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a₀
+              (SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamondField n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              ⋯)
+            π) →
+        ∀
+          {T :
+            Set.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{0, 0} (Prod.{0, 0} Int Int)
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              T →
+            Or
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail|∀
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.ProtectedHistoryTranslation.FiniteLocalMixingSourceInput ρ →
+    ∀ (a₀ : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+      @Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun n =>
+            @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a₀
+              (SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamondField n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              ⋯)
+            π) →
+        ∀
+          {T :
+            Set.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{0, 0} (Prod.{0, 0} Int Int)
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              T →
+            Or
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail : ∀ {ρ : Nat → Real},
+  SquareIce.RaySpinka.ProtectedHistoryTranslation.FiniteLocalMixingSourceInput ρ →
+    ∀ (a₀ : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+      @Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun n =>
+            @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a₀
+              (SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamondField n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              ⋯)
+            π) →
+        ∀
+          {T :
+            Set.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{0, 0} (Prod.{0, 0} Int Int)
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              T →
+            Or
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail._simp_1_1
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail._simp_1_1|∀
+  {α : Type u_1} {a b : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α)
+      (@Singleton.singleton.{u_1, u_1} α (Set.{u_1} α) (@Set.instSingletonSet.{u_1} α) b) a)
+    (@Eq.{u_1 + 1} α a b)
+@SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail._simp_1_1.{u_1} : ∀
+  {α : Type u_1} {a b : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α)
+      (@Singleton.singleton.{u_1, u_1} α (Set.{u_1} α) (@Set.instSingletonSet.{u_1} α) b) a)
+    (@Eq.{u_1 + 1} α a b)
+'SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail._simp_1_1' depends on axioms: [propext]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamond_measureReal_eq_zero_or_one_tail._simp_1_1|[propext]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross|{V :
+    Type u_1} →
+  {X : Type u_2} → [MeasurableSpace.{u_2} X] → (Nat → Finset.{u_1} V) → Set.{max u_1 u_2} (V → X) → Prop
+@SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1,
+    u_2} : {V : Type u_1} →
+  {X : Type u_2} → [MeasurableSpace.{u_2} X] → (Nat → Finset.{u_1} V) → Set.{max u_1 u_2} (V → X) → Prop
+'SquareIce.RaySpinka.TailTriviality.TailAcross' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross.measurable
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross.measurable|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] {box : Nat → Finset.{u_1} V}
+  {T : Set.{max u_1 u_2} (V → X)},
+  @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+    @MeasurableSet.{max u_1 u_2} (V → X) (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) T
+@SquareIce.RaySpinka.TailTriviality.TailAcross.measurable.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] {box : Nat → Finset.{u_1} V}
+  {T : Set.{max u_1 u_2} (V → X)},
+  @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+    @MeasurableSet.{max u_1 u_2} (V → X) (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) T
+'SquareIce.RaySpinka.TailTriviality.TailAcross.measurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.TailAcross.measurable|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction|{V :
+    Type u_1} →
+  {X : Type u_2} →
+    (C : Set.{u_1} V) →
+      (V → X) → @Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C) → X
+@SquareIce.RaySpinka.TailTriviality.exteriorRestriction.{u_1,
+    u_2} : {V : Type u_1} →
+  {X : Type u_2} →
+    (C : Set.{u_1} V) →
+      (V → X) → @Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C) → X
+'SquareIce.RaySpinka.TailTriviality.exteriorRestriction' does not depend on any axioms
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction|[]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction._redArg
+TAIL-METADATA-ONLY|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction._redArg|signatureUnavailable=true
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.exteriorRestriction._redArg|[]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measurable_exteriorRestriction
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measurable_exteriorRestriction|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] (C : Set.{u_1} V),
+  @Measurable.{max u_1 u_2, max u_1 u_2} (V → X)
+    (@Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C) → X)
+    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+    (@MeasurableSpace.pi.{u_1, u_2}
+      (@Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C)) (fun a => X)
+      fun a => inst)
+    (@SquareIce.RaySpinka.TailTriviality.exteriorRestriction.{u_1, u_2} V X C)
+@SquareIce.RaySpinka.TailTriviality.measurable_exteriorRestriction.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] (C : Set.{u_1} V),
+  @Measurable.{max u_1 u_2, max u_1 u_2} (V → X)
+    (@Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C) → X)
+    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+    (@MeasurableSpace.pi.{u_1, u_2}
+      (@Set.Elem.{u_1} V (@SDiff.sdiff.{u_1} (Set.{u_1} V) (@Set.instSDiff.{u_1} V) (@Set.univ.{u_1} V) C)) (fun a => X)
+      fun a => inst)
+    (@SquareIce.RaySpinka.TailTriviality.exteriorRestriction.{u_1, u_2} V X C)
+'SquareIce.RaySpinka.TailTriviality.measurable_exteriorRestriction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measurable_exteriorRestriction|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_eq_zero_or_one_tail
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_eq_zero_or_one_tail|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              Or
+                (@Eq.{1} Real
+                  (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (@Eq.{1} Real
+                  (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@SquareIce.RaySpinka.TailTriviality.measureReal_eq_zero_or_one_tail.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              Or
+                (@Eq.{1} Real
+                  (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (@Eq.{1} Real
+                  (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                    (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.RaySpinka.TailTriviality.measureReal_eq_zero_or_one_tail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_eq_zero_or_one_tail|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              ∀ (I : Finset.{u_1} V) {E : Set.{max u_1 u_2} (↥I → X)},
+                @MeasurableSet.{max u_1 u_2} (↥I → X) (@MeasurableSpace.pi.{u_1, u_2} (↥I) (fun a => X) fun a => inst)
+                    E →
+                  @Eq.{1} Real
+                    (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                      (@Inter.inter.{max u_1 u_2} (Set.{max u_1 u_2} (V → X)) (@Set.instInter.{max u_1 u_2} (V → X)) T
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        T)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+@SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              ∀ (I : Finset.{u_1} V) {E : Set.{max u_1 u_2} (↥I → X)},
+                @MeasurableSet.{max u_1 u_2} (↥I → X) (@MeasurableSpace.pi.{u_1, u_2} (↥I) (fun a => X) fun a => inst)
+                    E →
+                  @Eq.{1} Real
+                    (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                      (@Inter.inter.{max u_1 u_2} (Set.{max u_1 u_2} (V → X)) (@Set.instInter.{max u_1 u_2} (V → X)) T
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        T)
+                      (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                        (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                        (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+'SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measureReal_tail_inter_cylinder|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              Or
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne)))
+@SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀
+        {π :
+          @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+            (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+        @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+            (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+              (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+              (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+            ρ →
+          ∀ {T : Set.{max u_1 u_2} (V → X)},
+            @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+              Or
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))
+                (@Eq.{1} ENNReal
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1}
+                    (@MeasureTheory.Measure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (Set.{max u_1 u_2} (V → X)) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst))
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                      (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                    T)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne)))
+'SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.measure_eq_zero_or_one_tail|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_measureReal_le_of_agree_off
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_measureReal_le_of_agree_off|∀
+  {Ω : Type u_3} [inst : MeasurableSpace.{u_3} Ω] (μ : @MeasureTheory.Measure.{u_3} Ω inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_3} Ω inst μ] (s t u : Set.{u_3} Ω),
+  @LE.le.{u_3} (Set.{u_3} Ω) (@Set.instLE.{u_3} Ω) s (@Union.union.{u_3} (Set.{u_3} Ω) (@Set.instUnion.{u_3} Ω) t u) →
+    @LE.le.{u_3} (Set.{u_3} Ω) (@Set.instLE.{u_3} Ω) t (@Union.union.{u_3} (Set.{u_3} Ω) (@Set.instUnion.{u_3} Ω) s u) →
+      @LE.le.{0} Real Real.instLE
+        (@Dist.dist.{0} Real (@PseudoMetricSpace.toDist.{0} Real Real.pseudoMetricSpace)
+          (@MeasureTheory.Measure.real.{u_3} Ω inst μ s) (@MeasureTheory.Measure.real.{u_3} Ω inst μ t))
+        (@MeasureTheory.Measure.real.{u_3} Ω inst μ u)
+@_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_measureReal_le_of_agree_off.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] (μ : @MeasureTheory.Measure.{u_1} Ω inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] (s t u : Set.{u_1} Ω),
+  @LE.le.{u_1} (Set.{u_1} Ω) (@Set.instLE.{u_1} Ω) s (@Union.union.{u_1} (Set.{u_1} Ω) (@Set.instUnion.{u_1} Ω) t u) →
+    @LE.le.{u_1} (Set.{u_1} Ω) (@Set.instLE.{u_1} Ω) t (@Union.union.{u_1} (Set.{u_1} Ω) (@Set.instUnion.{u_1} Ω) s u) →
+      @LE.le.{0} Real Real.instLE
+        (@Dist.dist.{0} Real (@PseudoMetricSpace.toDist.{0} Real Real.pseudoMetricSpace)
+          (@MeasureTheory.Measure.real.{u_1} Ω inst μ s) (@MeasureTheory.Measure.real.{u_1} Ω inst μ t))
+        (@MeasureTheory.Measure.real.{u_1} Ω inst μ u)
+'_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_measureReal_le_of_agree_off' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_measureReal_le_of_agree_off|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_tail_cylinder_le
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_tail_cylinder_le|∀
+  {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    ∀
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+      @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+          (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+            (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+            (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+            (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+          ρ →
+        ∀ {T : Set.{max u_1 u_2} (V → X)},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+            ∀ {I : Finset.{u_1} V} {E : Set.{max u_1 u_2} (↥I → X)},
+              @MeasurableSet.{max u_1 u_2} (↥I → X) (@MeasurableSpace.pi.{u_1, u_2} (↥I) (fun a => X) fun a => inst) E →
+                ∀ {k n : Nat},
+                  @LE.le.{u_1} (Finset.{u_1} V)
+                      (@Preorder.toLE.{u_1} (Finset.{u_1} V)
+                        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)))
+                      I (box k) →
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n →
+                      @LE.le.{0} Nat instLENat k n →
+                        @LE.le.{0} Real Real.instLE
+                          (@Dist.dist.{0} Real (@PseudoMetricSpace.toDist.{0} Real Real.pseudoMetricSpace)
+                            (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                              (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                              (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                              (@Inter.inter.{max u_1 u_2} (Set.{max u_1 u_2} (V → X))
+                                (@Set.instInter.{max u_1 u_2} (V → X)) T
+                                (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                                (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                  (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                                T)
+                              (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                                (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                  (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                                (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} V I))
+                            (ρ (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n k)))
+@_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_tail_cylinder_le.{u_1,
+    u_2} : ∀ {V : Type u_1} {X : Type u_2} [inst : MeasurableSpace.{u_2} X] [Countable.{u_1 + 1} V] [Finite.{u_2 + 1} X]
+  [Nonempty.{u_2 + 1} X] [inst_4 : TopologicalSpace.{u_2} X] [@DiscreteTopology.{u_2} X inst_4]
+  [@BorelSpace.{u_2} X inst_4 inst] {box : Nat → Finset.{u_1} V}
+  {hbox :
+    @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box}
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    ∀
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{max u_1 u_2} (V → X)
+          (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)},
+      @SquareIce.RaySpinka.M7.LocallyMixing.{u_1, u_2} V X inst box hbox
+          (@Singleton.singleton.{max u_2 u_1, max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst)
+            (Set.{max u_2 u_1} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+            (@Set.instSingletonSet.{max u_1 u_2} (@SquareIce.RaySpinka.M7.FieldLaw.{u_1, u_2} V X inst))
+            (@SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} V X inst π))
+          ρ →
+        ∀ {T : Set.{max u_1 u_2} (V → X)},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{u_1, u_2} V X inst box T →
+            ∀ {I : Finset.{u_1} V} {E : Set.{max u_1 u_2} (↥I → X)},
+              @MeasurableSet.{max u_1 u_2} (↥I → X) (@MeasurableSpace.pi.{u_1, u_2} (↥I) (fun a => X) fun a => inst) E →
+                ∀ {k n : Nat},
+                  @LE.le.{u_1} (Finset.{u_1} V)
+                      (@Preorder.toLE.{u_1} (Finset.{u_1} V)
+                        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)))
+                      I (box k) →
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n →
+                      @LE.le.{0} Nat instLENat k n →
+                        @LE.le.{0} Real Real.instLE
+                          (@Dist.dist.{0} Real (@PseudoMetricSpace.toDist.{0} Real Real.pseudoMetricSpace)
+                            (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                              (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                              (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                              (@Inter.inter.{max u_1 u_2} (Set.{max u_1 u_2} (V → X))
+                                (@Set.instInter.{max u_1 u_2} (V → X)) T
+                                (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                                (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                  (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                                T)
+                              (@MeasureTheory.Measure.real.{max u_1 u_2} (V → X)
+                                (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst)
+                                (@MeasureTheory.ProbabilityMeasure.toMeasure.{max u_1 u_2} (V → X)
+                                  (@MeasurableSpace.pi.{u_1, u_2} V (fun a => X) fun a => inst) π)
+                                (@MeasureTheory.cylinder.{u_1, u_2} V (fun a => X) I E))))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} V I))
+                            (ρ (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n k)))
+'_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_tail_cylinder_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.dist_tail_cylinder_le|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.exists_box_cover_finset
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.exists_box_cover_finset|∀
+  {V : Type u_1} {box : Nat → Finset.{u_1} V},
+  @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀ (I : Finset.{u_1} V),
+        ∃ k,
+          @LE.le.{u_1} (Finset.{u_1} V)
+            (@Preorder.toLE.{u_1} (Finset.{u_1} V)
+              (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)))
+            I (box k)
+@_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.exists_box_cover_finset.{u_1} : ∀
+  {V : Type u_1} {box : Nat → Finset.{u_1} V},
+  @Monotone.{0, u_1} Nat (Finset.{u_1} V) Nat.instPreorder
+      (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)) box →
+    (∀ (v : V),
+        ∃ k,
+          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) (box k) v) →
+      ∀ (I : Finset.{u_1} V),
+        ∃ k,
+          @LE.le.{u_1} (Finset.{u_1} V)
+            (@Preorder.toLE.{u_1} (Finset.{u_1} V)
+              (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} V) (@Finset.instPartialOrder.{u_1} V)))
+            I (box k)
+'_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.exists_box_cover_finset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTriviality|PRIVATE|_private.SquareIce.Probability.RaySpinkaTailTriviality.0.SquareIce.RaySpinka.TailTriviality.exists_box_cover_finset|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECLARATION-COUNT|SquareIce.Probability.RaySpinkaTailTriviality|13
+TAIL-PRIVATE-COUNT|SquareIce.Probability.RaySpinkaTailTriviality|3
+TAIL-METADATA-ONLY-COUNT|SquareIce.Probability.RaySpinkaTailTriviality|1
+TAIL-AUDIT-OK|module=SquareIce.Probability.RaySpinkaTailTriviality|total=13|private=3|metadataOnly=1|allowed=propext,Classical.choice,Quot.sound
+TAIL-DECL|SquareIce.Probability.RaySpinkaTailTrivialityClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.Client.largeDiamond_tail_zero_one_client
+TAIL-FULL-SIGNATURE|SquareIce.Probability.RaySpinkaTailTrivialityClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.Client.largeDiamond_tail_zero_one_client|∀
+  {ρ : Nat → Real},
+  SquareIce.RaySpinka.ProtectedHistoryTranslation.FiniteLocalMixingSourceInput ρ →
+    ∀ (a₀ : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+      @Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun n =>
+            @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a₀
+              (SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamondField n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              ⋯)
+            π) →
+        ∀
+          {T :
+            Set.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{0, 0} (Prod.{0, 0} Int Int)
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              T →
+            Or
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@SquareIce.RaySpinka.TailTriviality.Client.largeDiamond_tail_zero_one_client : ∀ {ρ : Nat → Real},
+  SquareIce.RaySpinka.ProtectedHistoryTranslation.FiniteLocalMixingSourceInput ρ →
+    ∀ (a₀ : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      {π :
+        @MeasureTheory.ProbabilityMeasure.{0}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+            (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+            ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+      @Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun n =>
+            @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a₀
+              (SquareIce.RaySpinka.ProtectedHistoryTranslation.largeDiamondField n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0}
+            (@MeasureTheory.ProbabilityMeasure.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@Pi.topologicalSpace.{0, 0} SquareIce.InfiniteVolume.Lattice
+                (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun i =>
+                @ZMod.instTopologicalSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              ⋯)
+            π) →
+        ∀
+          {T :
+            Set.{0}
+              (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))},
+          @SquareIce.RaySpinka.TailTriviality.TailAcross.{0, 0} (Prod.{0, 0} Int Int)
+              (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (SquareIce.RaySpinka.vertexBox
+                (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                  (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              T →
+            Or
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (@Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0}
+                  (SquareIce.InfiniteVolume.Lattice →
+                    ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                    (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                    ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                    (SquareIce.InfiniteVolume.Lattice →
+                      ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+                      (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+                      ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    π)
+                  T)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.RaySpinka.TailTriviality.Client.largeDiamond_tail_zero_one_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TAIL-COLLECT-AXIOMS|SquareIce.Probability.RaySpinkaTailTrivialityClient|PUBLIC_OR_GENERATED|SquareIce.RaySpinka.TailTriviality.Client.largeDiamond_tail_zero_one_client|[propext,
+ Classical.choice,
+ Quot.sound]
+TAIL-DECLARATION-COUNT|SquareIce.Probability.RaySpinkaTailTrivialityClient|1
+TAIL-PRIVATE-COUNT|SquareIce.Probability.RaySpinkaTailTrivialityClient|0
+TAIL-METADATA-ONLY-COUNT|SquareIce.Probability.RaySpinkaTailTrivialityClient|0
+TAIL-AUDIT-OK|module=SquareIce.Probability.RaySpinkaTailTrivialityClient|total=1|private=0|metadataOnly=0|allowed=propext,Classical.choice,Quot.sound

@@ -145,9 +145,11 @@ def main():
     for m in fresh:
         deps = tuple(d for d in local[m] if d in fresh_set)
         output = out_root / by_module[m].relative_to(root).with_suffix('.olean')
-        # A measured heavy tail runs alone. Unmeasured nodes use a conservative
-        # soft reservation; this is a memory policy, not a claimed RSS max.
-        memory = None if m in measured and measured[m] >= args.heavy_seconds else 7168
+        # Unknown cost reserves the whole budget and runs alone, as required
+        # by Executor. Two heavyweight unmeasured certificates must not share
+        # a nominal two-worker reservation. Small measured tail cannot overlap
+        # a certified-heavy job. This is a scheduling policy, not an RSS claim.
+        memory = None if m not in measured or measured[m] >= args.heavy_seconds else 7168
         jobs[m] = Job(m, output, deps, memory_mib=memory)
     ready = sorted((m for m in fresh if not any(d in fresh_set for d in local[m])),
                    key=admission_key)
@@ -196,8 +198,10 @@ def main():
                                state_sink=lambda m: state.set_value('modules', m, hashes[m])).run()
         except BuildError as error:
             for name, log in error.summary.ordered_logs():
-                if name in error.summary.failed and log:
-                    print(f'--- {name} ---\n{log}', end='' if log.endswith('\n') else '\n')
+                if name in error.summary.failed:
+                    if log:
+                        print(f'--- {name} ---\n{log}', end='' if log.endswith('\n') else '\n')
+                    print(f'--- failure detail {name} ---\n{error.summary.failed[name]}', file=sys.stderr)
             print(f'Parallel build failed ({len(error.summary.failed)} direct failures; '
                   f'{len(error.summary.skipped)} jobs not admitted; '
                   f'{len(error.summary.committed)} fresh commits).', file=sys.stderr)
