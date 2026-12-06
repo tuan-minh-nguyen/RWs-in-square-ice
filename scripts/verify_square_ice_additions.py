@@ -1573,6 +1573,11 @@ AUDITS = [
     "RaySpinkaProposition41ClosePairGeometryAudit.lean",
     "CoherentPhysicalSignObservablesAudit.lean",
     "ExternalFiniteCoordinateClopenAudit.lean",
+    "CommonLawSourceRealizationAudit.lean",
+    "O1LawSourceAdaptersAudit.lean",
+    "CumulativeChangingCellFirstDefectAudit.lean",
+    "CoherentCumulativeParsevalAudit.lean",
+    "ConditionalOrderedFirstPairAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
 parser = argparse.ArgumentParser(description=__doc__)

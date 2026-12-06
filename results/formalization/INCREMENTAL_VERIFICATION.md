@@ -95,6 +95,14 @@ audits), reused 1,140 unchanged audits, and made 21 audit invocations in
 dependency-closure measurement, not a claim that registry appends always
 require only one fresh audit.
 
+Further integration reached 2,521 sources and 1,514 audits. That full gate
+reused 1,140 audits, freshly elaborated 374, used 21 invocations and took
+1:46.50. All 1,513 preceding logs remained byte-identical. The first audit
+attempt correctly failed because an extracted source-statistics audit used
+unqualified member-local names; the accepted repaired audit fully qualifies
+all 26 declarations and was independently replayed. No failure is hidden in
+these counts.
+
 ## Publication policy
 
 `.lake`, `.scratch`, `.ultramath`, raw audit logs, XZ transcripts and generated
