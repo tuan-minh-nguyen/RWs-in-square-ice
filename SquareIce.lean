@@ -645,6 +645,8 @@ import SquareIce.Probability.BoundedFreedmanExponential
 import SquareIce.Analysis.JoukowskiTwoConstants
 import SquareIce.Components.ComponentNormalizedSaturatedBand
 import SquareIce.Components.RealRadiusCutoff
+import SquareIce.Components.RealRadiusCutoffCovariance
+import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Analysis.RegularMikhlinPhaseL2
 import SquareIce.Probability.PhysicalSecondMomentEnvelope
 import SquareIce.TorusLimit.FlatStarRemoteIndependence
@@ -1101,6 +1103,7 @@ import SquareIce.Probability.PhysicalCorrectedTerminalRealMomentClient
 
 -- Wave 99 coordinator-reviewed late artifact A; not a board acceptance.
 import SquareIce.Analysis.CumulativeNonperiodicSpectral
+import SquareIce.Analysis.RealRadiusCumulativeBridge
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
 -- Wave 100 accepted bounded directions D, H, F and E.
@@ -2191,6 +2194,7 @@ import SquareIce.Analysis.O3ChangingCellFairInitialClient
 import SquareIce.TorusLimit.BacktrackingVerticalTerminalObstruction
 import SquareIce.TorusLimit.BacktrackingVerticalTerminalObstructionClient
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
+import SquareIce.TorusLimit.PlanarDualRadius
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentificationClient
 import SquareIce.InfiniteVolume.CoherentNativeCellMoments
 import SquareIce.TorusLimit.CommonLawDyadicCellMoments
