@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaProtectedHistoryLimit
+import SquareIce.Probability.RaySpinkaSourceScale
 import SquareIce.Probability.RaySpinkaProtectedNativeInputsClient
 import SquareIce.Probability.RaySpinkaGuardedAnnulusLoss
 

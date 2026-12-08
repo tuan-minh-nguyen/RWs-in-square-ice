@@ -170,6 +170,7 @@ import SquareIce.InfiniteVolume.QuantitativeResolventRate
 import SquareIce.InfiniteVolume.PhaseStreamDictionary
 import SquareIce.InfiniteVolume.PhaseSectorBridge
 import SquareIce.Stream
+import SquareIce.FinitePlaquetteStream
 import SquareIce.Analysis.CellMassiveResidual
 import SquareIce.Analysis.SecondFamilyMultiplierL2Verified
 import SquareIce.Analysis.MassiveSecondFamilyB2A1Transference

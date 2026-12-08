@@ -78,6 +78,89 @@ theorem retainedIndependentLaw_toMeasure
     PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
     retainedIndependentLaw_apply]
 
+private theorem ae_historySecondStepLaw_fst_ne_zero
+    {H Ω : Type*} [Fintype H] [Fintype Ω]
+    [MeasurableSpace H] [MeasurableSingletonClass H]
+    [MeasurableSpace Ω] [MeasurableSingletonClass Ω]
+    (ρ : PMF H) (ν : H → PMF Ω) :
+    ∀ᵐ q ∂(historySecondStepLaw ρ ν).toMeasure, ρ q.1 ≠ 0 := by
+  rw [ae_iff_of_countable]
+  rintro ⟨h, x⟩ hq hzero
+  apply hq
+  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
+    historySecondStepLaw_apply, hzero, zero_mul]
+
+/-- The conditional law of the second step, with its distribution allowed
+to depend on the retained history. -/
+theorem ae_condExpKernel_historySecondStepLaw
+    {H Ω : Type*} [Fintype H] [Fintype Ω] [Nonempty H] [Nonempty Ω]
+    [MeasurableSpace H] [MeasurableSingletonClass H] [StandardBorelSpace H]
+    [MeasurableSpace Ω] [MeasurableSingletonClass Ω] [StandardBorelSpace Ω]
+    (ρ : PMF H) (ν : H → PMF Ω) (A : Set (H × Ω)) :
+    ∀ᵐ q ∂(historySecondStepLaw ρ ν).toMeasure,
+      (condExpKernel (historySecondStepLaw ρ ν).toMeasure
+        (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q).real A =
+        (ν q.1).toMeasure.real (Prod.mk q.1 ⁻¹' A) := by
+  classical
+  let μ := (historySecondStepLaw ρ ν).toMeasure
+  have hmapfst : Measure.map Prod.fst μ = ρ.toMeasure := by
+    rw [show μ = (historySecondStepLaw ρ ν).toMeasure from rfl,
+      PMF.toMeasure_map Prod.fst _ measurable_fst, historySecondStepLaw_map_fst]
+  have hcond := condDistrib_apply_ae_eq_condExpKernel_map
+    (μ := μ) (X := id) (Y := Prod.fst)
+    measurable_id measurable_fst (MeasurableSet.of_discrete (s := A))
+  filter_upwards [hcond, ae_historySecondStepLaw_fst_ne_zero ρ ν] with q hq hρ
+  have hmapne : Measure.map Prod.fst μ {q.1} ≠ 0 := by
+    rw [hmapfst, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+    exact hρ
+  have hd := condDistrib_apply_of_ne_zero
+    (μ := μ) (X := Prod.fst) (Y := id) measurable_id q.1 hmapne A
+  let f : H × Ω → H × (H × Ω) := fun p => (p.1, p)
+  let B := f ⁻¹' ({q.1} ×ˢ A)
+  have hsection (h : H) :
+      Prod.mk h ⁻¹' B = if h = q.1 then Prod.mk h ⁻¹' A else ∅ := by
+    ext x
+    by_cases he : h = q.1 <;> simp [B, f, he]
+  have hmass : μ.map f ({q.1} ×ˢ A) =
+      ρ q.1 * (ν q.1).toMeasure (Prod.mk q.1 ⁻¹' A) := by
+    rw [Measure.map_apply (show Measurable f from measurable_fst.prodMk measurable_id)
+      MeasurableSet.of_discrete]
+    change (ρ.bind fun h => (ν h).map (Prod.mk h)).toMeasure B = _
+    rw [PMF.toMeasure_bind_apply _ _ _ MeasurableSet.of_discrete]
+    simp_rw [PMF.toMeasure_map_apply _ _ _ (measurable_of_finite _)
+      (MeasurableSet.of_discrete (s := B)), hsection]
+    rw [tsum_eq_single q.1]
+    · simp
+    · intro h hh
+      simp [hh]
+  have hvalue : (condDistrib id Prod.fst μ q.1) A =
+      (ν q.1).toMeasure (Prod.mk q.1 ⁻¹' A) := by
+    rw [hd]
+    change (Measure.map Prod.fst μ {q.1})⁻¹ * μ.map f ({q.1} ×ˢ A) = _
+    rw [hmass, hmapfst,
+      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+    exact ENNReal.inv_mul_cancel_left hρ (PMF.apply_lt_top ρ q.1).ne
+  rw [ProbabilityTheory.Kernel.map_id] at hq
+  exact congrArg ENNReal.toReal (hq.symm.trans hvalue)
+
+/-- A common lower bound on continuation probabilities holds conditionally
+on the failed retained histories of positive mass. -/
+theorem condExpKernel_historySecondStepLaw_ge_on
+    {H Ω : Type*} [Fintype H] [Fintype Ω] [Nonempty H] [Nonempty Ω]
+    [MeasurableSpace H] [MeasurableSingletonClass H] [StandardBorelSpace H]
+    [MeasurableSpace Ω] [MeasurableSingletonClass Ω] [StandardBorelSpace Ω]
+    (ρ : PMF H) (ν : H → PMF Ω) (failed : Set H) (A : Set (H × Ω)) {b : ℝ}
+    (hν : ∀ h ∈ failed, ρ h ≠ 0 → b ≤ (ν h).toMeasure.real (Prod.mk h ⁻¹' A)) :
+    ∀ᵐ q ∂((historySecondStepLaw ρ ν).toMeasure.restrict (Prod.fst ⁻¹' failed)),
+      b ≤ (condExpKernel (historySecondStepLaw ρ ν).toMeasure
+        (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q).real A := by
+  filter_upwards [ae_restrict_of_ae (ae_condExpKernel_historySecondStepLaw ρ ν A),
+    ae_restrict_of_ae (ae_historySecondStepLaw_fst_ne_zero ρ ν),
+    ae_restrict_mem (μ := (historySecondStepLaw ρ ν).toMeasure)
+      (MeasurableSet.of_discrete (s := Prod.fst ⁻¹' failed))] with q hq hρ hf
+  rw [hq]
+  exact hν q.1 hf hρ
+
 /-- Conditional distribution of a retained-history/independent-fresh product.
 On a positively charged history `h`, conditioning on that history gives the
 fresh law on every section `A_h`.  Histories outside the support do not enter
@@ -91,69 +174,7 @@ theorem ae_condExpKernel_retainedIndependentLaw
       (condExpKernel (retainedIndependentLaw ρ ν).toMeasure
         (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q).real A =
         ν.toMeasure.real (Prod.mk q.1 ⁻¹' A) := by
-  let μ := (retainedIndependentLaw ρ ν).toMeasure
-  have hμ : μ = ρ.toMeasure.prod ν.toMeasure :=
-    retainedIndependentLaw_toMeasure ρ ν
-  have hmapfst : Measure.map Prod.fst μ = ρ.toMeasure := by
-    rw [show μ = (retainedIndependentLaw ρ ν).toMeasure from rfl,
-      PMF.toMeasure_map Prod.fst _ measurable_fst,
-      retainedIndependentLaw_map_fst]
-  have hsupport : ∀ᵐ q ∂μ, ρ q.1 ≠ 0 := by
-    rw [ae_iff_of_countable]
-    intro q hq hzero
-    apply hq
-    rw [show μ = (retainedIndependentLaw ρ ν).toMeasure from rfl,
-      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    rcases q with ⟨h, x⟩
-    simp only [retainedIndependentLaw_apply]
-    simp [hzero]
-  have hcond := condDistrib_apply_ae_eq_condExpKernel_map
-    (μ := μ) (X := id) (Y := Prod.fst)
-    measurable_id measurable_fst (MeasurableSet.of_discrete (s := A))
-  filter_upwards [hcond, hsupport] with q hq hρ
-  have hmapne : Measure.map Prod.fst μ {q.1} ≠ 0 := by
-    rw [hmapfst, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    exact hρ
-  have hd := condDistrib_apply_of_ne_zero
-    (μ := μ) (X := Prod.fst) (Y := id) measurable_id q.1 hmapne A
-  have hprod : μ.map (fun q : H × Ω => (q.1, q)) ({q.1} ×ˢ A) =
-      ρ.toMeasure {q.1} * ν.toMeasure (Prod.mk q.1 ⁻¹' A) := by
-    have hmap := Measure.map_apply (μ := μ) (measurable_fst.prodMk measurable_id)
-      (MeasurableSet.of_discrete (s := {q.1} ×ˢ A))
-    change μ.map (fun q : H × Ω => (q.1, q)) ({q.1} ×ˢ A) = _
-    rw [show μ.map (fun q : H × Ω => (q.1, q)) ({q.1} ×ˢ A) =
-      μ ((fun q : H × Ω => (q.1, q)) ⁻¹' ({q.1} ×ˢ A)) from hmap]
-    have hpre : (fun q : H × Ω => (q.1, q)) ⁻¹' ({q.1} ×ˢ A) =
-        {q.1} ×ˢ (Prod.mk q.1 ⁻¹' A) := by
-      ext ⟨h, x⟩
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
-      constructor
-      · rintro ⟨rfl, hx⟩
-        exact ⟨rfl, hx⟩
-      · rintro ⟨rfl, hx⟩
-        exact ⟨rfl, hx⟩
-    rw [hpre, hμ, Measure.prod_prod]
-  have hcancel : (Measure.map Prod.fst μ {q.1})⁻¹ *
-      μ.map (fun q : H × Ω => (q.1, q)) ({q.1} ×ˢ A) =
-        ν.toMeasure (Prod.mk q.1 ⁻¹' A) := by
-    rw [hprod, hmapfst,
-      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    exact ENNReal.inv_mul_cancel_left hρ (PMF.apply_lt_top ρ q.1).ne
-  have hvalue : (condDistrib id Prod.fst μ q.1) A =
-      ν.toMeasure (Prod.mk q.1 ⁻¹' A) := hd.trans hcancel
-  change (condExpKernel μ
-    (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q).real A = _
-  change (condExpKernel μ
-    (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q A).toReal =
-      (ν.toMeasure (Prod.mk q.1 ⁻¹' A)).toReal
-  rw [← hvalue]
-  have hq' : (condDistrib id Prod.fst μ q.1) A =
-      condExpKernel μ
-        (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace H)) q A := by
-    rw [ProbabilityTheory.Kernel.map_id] at hq
-    exact hq
-  exact congrArg ENNReal.toReal hq'.symm
-
+  exact ae_condExpKernel_historySecondStepLaw ρ (fun _ => ν) A
 
 /-- A two-attempt predicate whose first two states are unsuccessful stops by
 stage two exactly when its second-attempt state is successful. -/
@@ -490,33 +511,26 @@ theorem exists_later_hstop_of_exactSource
           (returnDepth G C)) 2 x ≤ 2} := by
     rw [← SecondLargeDomain.probability_eq_toMeasure_real _ MeasurableSet.of_discrete]
     exact hbound
-  have hcond := ae_condExpKernel_retainedIndependentLaw ρ ν A
-  change ∀ᵐ q ∂(μ.restrict B), _
-  filter_upwards [ae_restrict_of_ae hcond,
-    ae_restrict_mem (μ := μ) MeasurableSet.of_discrete] with q hq hB
-  have hold : q.1 ∈ protectedNonSuccessEvent v oldPrime oldSuccess C₀ r n := by
-    change q ∈ B at hB
-    change q ∈ protectedNonSuccessEvent v
-      (laterPrime G a0 h0 oldPrime (returnDepth G C) n)
+  let failed := protectedNonSuccessEvent v oldPrime oldSuccess C₀ r n
+  have hB : B = Prod.fst ⁻¹' failed := by
+    change protectedNonSuccessEvent v (laterPrime G a0 h0 oldPrime (returnDepth G C) n)
       (laterSuccess G a0 h0 oldSuccess beforeHeight middleHeight low (returnDepth G C) n)
-      C₀ r n at hB
-    rw [laterNonSuccessEvent] at hB
-    exact hB.1
-  have hsec := laterStop_section_of_old G a0 h0
+      C₀ r n = _
+    rw [laterNonSuccessEvent]
+    ext q
+    simp [failed]
+  change ∀ᵐ q ∂(μ.restrict B),
+    1 / (4 * Real.sqrt (loopCountBound G C + 2)) ≤
+      (condExpKernel μ (retainedFiltration n n) q).real A
+  rw [hB, retainedFiltration_at]
+  refine condExpKernel_historySecondStepLaw_ge_on ρ (fun _ => ν) failed A ?_
+  intro h hh _
+  have hsection := laterStop_section_of_old G a0 h0
     (oldPrime := oldPrime) (oldSuccess := oldSuccess)
     (beforeHeight := beforeHeight) (middleHeight := middleHeight) (low := low)
-    (beforeDepth := returnDepth G C) (C₀ := C₀) (r := r) (n := n) hold
-  change 1 / (4 * Real.sqrt (loopCountBound G C + 2)) ≤
-    (condExpKernel μ (retainedFiltration n n) q).real A
-  rw [retainedFiltration_at]
-  rw [show (condExpKernel μ
-      (MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace Hist)) q).real A =
-      ν.toMeasure.real (Prod.mk q.1 ⁻¹' A) from hq]
-  change 1 / (4 * Real.sqrt (loopCountBound G C + 2)) ≤
-    ν.toMeasure.real (Prod.mk q.1 ⁻¹' {q : Hist × InteriorExtension G.current a0 0 |
-      protectedTau (laterSuccess G a0 h0 oldSuccess beforeHeight middleHeight low
-        (returnDepth G C) n) (n + 2) q ≤ n + 2})
-  rw [hsec]
+    (beforeDepth := returnDepth G C) (C₀ := C₀) (r := r) (n := n) hh
+  change Prod.mk h ⁻¹' A = _ at hsection
+  rw [hsection]
   exact hfresh
 
 /-- Literal protected-process `twoAttempt` quantifier shape at `n = 2*j`.

@@ -199,6 +199,77 @@ theorem initialTwoAttemptRate_lt_one (b : ℕ) :
   apply (div_lt_one (by positivity)).mpr
   nlinarith
 
+/-- A single outside-count coefficient gives the two-attempt lower bound
+on every current domain with the stated tail constants and geometry. The
+rate depends on that coefficient and the fixed annulus width `a`. -/
+theorem twoAttempt_probability_lower_of_exactSource_at_cap
+    (G : DomainData v K a s)
+    (a0 : (G.current.enclosed : Set (ℤ × ℤ))) (ha : a0.1 ∈ G.current.circuit)
+    (h0 : (0 : ℤ) % 2 = 0)
+    [Fintype (InteriorExtension G.current a0 0)]
+    [Nonempty (InteriorExtension G.current a0 0)]
+    (stop : InteriorExtension G.current a0 0 → ℕ)
+    (P : InteriorExactProposition41Input G.current a0 h0 stop)
+    (H : DomainDataOutsideCountLeAnnulusIntersection G a0 h0 stop)
+    {aInner kInner B : ℕ} (hk : 200 ≤ K) (haInner : 1 ≤ aInner)
+    (hkInner : 200 ≤ kInner)
+    (hscale : 2 ^ (s - a) = 2 ^ aInner * kInner)
+    (hlarge : max 1 (Real.log (4 * P.insideC)) ≤ P.insidec * aInner)
+    (hB : 2 ≤ B) (hBC : P.outsideC ≤ B)
+    (hlog : Real.log 4 ≤ P.outsidec * B * Real.log 2)
+    (hgeom : ∀ j, j ≤ loopCountBound G B →
+      Nonempty (SurvivingExtension G.current a0 0 h0
+        (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry G.current a0 ha 0 h0 (2 * zeroHeightReturnIndex j))
+    (beforeHeight middleHeight low : ℤ × ℤ → ℤ)
+    (hdom : ∀ h : InteriorExtension G.current a0 0,
+      ∀ z ∈ G.current.enclosed, |low z| ≤ |extendedHeight G.current h z|) :
+    1 / (4 * Real.sqrt (loopCountBound G B + 2)) ≤
+        Coupling.probability (interiorUniformLaw G.current a0 0)
+          {h | protectedTau (twoAttemptSuccess G a0 h0 beforeHeight middleHeight low
+            (returnDepth G B)) 2 h ≤ 2} := by
+  have hbound := sourceDomain_returnDepth_exactZero_of_exactSource_at_cap
+    G a0 ha h0 stop P H hk haInner hkInner hscale hlarge hB hBC hlog hgeom
+  refine hbound.trans (Coupling.probability_mono ?_)
+  intro h hh
+  exact twoAttempt_protectedTau_le_two_of_exactZero
+    G a0 h0 beforeHeight middleHeight low (returnDepth G B) hh (hdom h)
+
+/-- The same lower bound for every test scale above the threshold set by the
+inner annulus. The outside-count coefficient and inner annulus width can be
+chosen before the current domain is revealed. -/
+theorem twoAttempt_probability_lower_of_exactSource_of_largeTest
+    (G : DomainData v K a s)
+    (a0 : (G.current.enclosed : Set (ℤ × ℤ))) (ha : a0.1 ∈ G.current.circuit)
+    (h0 : (0 : ℤ) % 2 = 0)
+    [Fintype (InteriorExtension G.current a0 0)]
+    [Nonempty (InteriorExtension G.current a0 0)]
+    (stop : InteriorExtension G.current a0 0 → ℕ)
+    (P : InteriorExactProposition41Input G.current a0 h0 stop)
+    (H : DomainDataOutsideCountLeAnnulusIntersection G a0 h0 stop)
+    {d B : ℕ} (hd : 1 ≤ d) (hK : 2 ^ (d + 8) ≤ K)
+    (hlarge : max 1 (Real.log (4 * P.insideC)) ≤ P.insidec * d)
+    (hB : 2 ≤ B) (hBC : P.outsideC ≤ B)
+    (hlog : Real.log 4 ≤ P.outsidec * B * Real.log 2)
+    (hgeom : ∀ j, j ≤ loopCountBound G B →
+      Nonempty (SurvivingExtension G.current a0 0 h0
+        (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry G.current a0 ha 0 h0 (2 * zeroHeightReturnIndex j))
+    (beforeHeight middleHeight low : ℤ × ℤ → ℤ)
+    (hdom : ∀ h : InteriorExtension G.current a0 0,
+      ∀ z ∈ G.current.enclosed, |low z| ≤ |extendedHeight G.current h z|) :
+    1 / (4 * Real.sqrt (((B * (a + 1) : ℕ) : ℝ) + 2)) ≤
+      Coupling.probability (interiorUniformLaw G.current a0 0)
+        {h | protectedTau (twoAttemptSuccess G a0 h0 beforeHeight middleHeight low
+          (returnDepth G B)) 2 h ≤ 2} := by
+  have hpow : (2 : ℕ) ^ 8 ≤ 2 ^ (d + 8) :=
+    Nat.pow_le_pow_right (by decide) (by omega)
+  have hk : 200 ≤ K := (by decide : 200 ≤ 2 ^ 8).trans (hpow.trans hK)
+  obtain ⟨_, hkInner, hscale⟩ := exists_sourceInnerScale (hK.trans G.largeTest)
+  simpa only [loopCountBound] using twoAttempt_probability_lower_of_exactSource_at_cap
+    G a0 ha h0 stop P H hk hd hkInner hscale hlarge hB hBC hlog hgeom
+    beforeHeight middleHeight low hdom
+
 /-- Literal exact-Proposition-4.1 input gives a positive second-attempt stop
 bound on one actual retained source history. -/
 theorem exists_twoAttempt_probability_lower_of_exactSource
@@ -227,15 +298,11 @@ theorem exists_twoAttempt_probability_lower_of_exactSource
         Coupling.probability (interiorUniformLaw G.current a0 0)
           {h | protectedTau (twoAttemptSuccess G a0 h0 beforeHeight middleHeight low
             (returnDepth G C)) 2 h ≤ 2} := by
-  obtain ⟨C, hbound⟩ := exists_sourceDomain_returnDepth_exactZero_of_exactSource
-    G a0 ha h0 stop P H hk haInner hkInner hscale hlarge hgeom
-  refine ⟨C, by positivity, initialTwoAttemptRate_lt_one _, hbound.trans ?_⟩
-  apply Coupling.probability_mono
-  intro h hh
-  change protectedTau (twoAttemptSuccess G a0 h0 beforeHeight middleHeight low
-    (returnDepth G C)) 2 h ≤ 2
-  exact twoAttempt_protectedTau_le_two_of_exactZero
-    G a0 h0 beforeHeight middleHeight low (returnDepth G C) hh (hdom h)
+  obtain ⟨B, hB, hBC, hlog⟩ := exists_sourceOutsideCountCap _ _ P.outsidec_pos
+  exact ⟨B, by positivity, initialTwoAttemptRate_lt_one _,
+    twoAttempt_probability_lower_of_exactSource_at_cap
+      G a0 ha h0 stop P H hk haInner hkInner hscale hlarge hB hBC hlog
+      (hgeom B) beforeHeight middleHeight low hdom⟩
 
 /-- The filtration for one initial block: no random information at time zero,
 and the complete finite second-attempt output at every positive time. -/
