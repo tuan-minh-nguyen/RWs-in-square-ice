@@ -1,5 +1,7 @@
 import SquareIce.Analysis.O3ProtectedCellEvent
 import SquareIce.Analysis.CumulativeQaddUpper
+import SquareIce.Analysis.RealRadiusCumulativeBridge
+import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Components.O1UnpinnedContinuousNesting
 
@@ -264,6 +266,139 @@ theorem exists_one_quarter_le_measureReal_cumulativeOuterConstantCapEvent_at_sca
     apply (div_le_iff₀ (Real.rpow_pos_of_pos hJ _)).2
     linarith
   exact hprob hMN U hr hrR hmr hnr hscale hgeom
+
+/-- We choose a cell-to-cutoff ratio and a cap for any positive tolerance.
+The second-moment constant is uniform in the tolerance and both cutoffs. -/
+theorem exists_measureReal_cumulativeOuterConstantCapEvent_compl_le_tolerance_of_source
+    {Ωs : Type*} [MeasurableSpace Ωs] {D : StationaryModel} {μ : Measure Ωs}
+    {arrows : Ωs → Environment} {height : Ωs → Lattice → ℤ}
+    (A : SourceInput D μ arrows height) (S : CoherentE3Input D) :
+    let hfinite := actualOddFiniteField D (toCrossingArmTails A)
+      (actualRadiusCircuitInterface_of_source A)
+    ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧
+      ∀ (M N : ℕ) (U : Rect),
+        max 4 (max (U.m : ℝ) (U.n : ℝ)) ≤ c * dyadicScale (M + 1) →
+        (law D).real (cumulativeOuterConstantCapEvent D hfinite M N U
+          (Real.sqrt (2 * K * (((N - M : ℕ) : ℝ) + 1) / ε)))ᶜ ≤ ε := by
+  obtain ⟨K, hK, hprob⟩ :=
+    exists_measureReal_cumulativeOuterConstantCapEvent_compl_le_at_scale_of_source A S
+  refine ⟨K, hK, fun ε hε => ?_⟩
+  let J : ℝ := max 2 ((4 / ε) ^ A.beta⁻¹)
+  have hJ₂ : 2 ≤ J := le_max_left _ _
+  have hJ : 0 < J := by linarith
+  have hpow : 4 / ε ≤ J ^ A.beta := by
+    calc
+      _ = ((4 / ε) ^ A.beta⁻¹) ^ A.beta :=
+        (Real.rpow_inv_rpow (by positivity) A.beta_pos.ne').symm
+      _ ≤ J ^ A.beta := Real.rpow_le_rpow (by positivity) (le_max_right _ _) A.beta_pos.le
+  let c : ℝ := 1 / (8 * J)
+  refine ⟨c, by positivity, fun M N U hsize => ?_⟩
+  let r := max 4 (max (U.m : ℝ) (U.n : ℝ))
+  let R := dyadicScale (M + 1) / 8
+  have hR : 0 < R := div_pos (dyadicScale_pos _) (by norm_num)
+  have hr₀ : 0 ≤ r := le_trans (by norm_num : (0 : ℝ) ≤ 4) (le_max_left _ _)
+  have hrJ : r ≤ R / J := by
+    calc
+      _ ≤ c * dyadicScale (M + 1) := hsize
+      _ = _ := by
+        dsimp only [c, R]
+        field_simp [hJ.ne']
+  have hrR : r ≤ R / 2 := hrJ.trans (div_le_div_of_nonneg_left hR.le (by norm_num) hJ₂)
+  have hratio : r / R ≤ J⁻¹ := (div_le_iff₀ hR).2
+    (by simpa only [div_eq_mul_inv, mul_comm] using hrJ)
+  have hgeom : 2 * (r / R) ^ A.beta ≤ ε / 2 := by
+    calc
+      _ ≤ 2 * J⁻¹ ^ A.beta := mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow (div_nonneg hr₀ hR.le) hratio A.beta_pos.le) (by norm_num)
+      _ = 2 / (J ^ A.beta) := by rw [Real.inv_rpow hJ.le, div_eq_mul_inv]
+      _ ≤ ε / 2 := (div_le_iff₀ (Real.rpow_pos_of_pos hJ _)).2 (by
+        calc
+          (2 : ℝ) = ε / 2 * (4 / ε) := by
+            field_simp [hε.ne']
+            norm_num
+          _ ≤ ε / 2 * J ^ A.beta := mul_le_mul_of_nonneg_left hpow (by positivity))
+  let n : ℝ := ((N - M : ℕ) : ℝ)
+  let κ := Real.sqrt (2 * K * (n + 1) / ε)
+  have hn : 0 ≤ n := by positivity
+  have hκ₂ : 0 < 2 * K * (n + 1) / ε := by positivity
+  have hκ : 0 < κ := Real.sqrt_pos.2 hκ₂
+  have hcap : n * K / κ ^ 2 ≤ ε / 2 := by
+    apply (div_le_iff₀ (sq_pos_of_pos hκ)).2
+    rw [show κ ^ 2 = 2 * K * (n + 1) / ε from Real.sq_sqrt hκ₂.le]
+    calc
+      _ ≤ K * (n + 1) := by nlinarith
+      _ = _ := by field_simp [hε.ne']
+  refine (hprob M N U hrR hκ).trans ?_
+  change 2 * (r / R) ^ A.beta + n * K / κ ^ 2 ≤ ε
+  linarith only [hgeom, hcap]
+
+/-- The planar interval between the two shifted dyadic endpoints has exactly
+the added value used by the changing-cell condition. -/
+theorem planarIntervalPhaseField_eq_cumulativeIntervalPhaseValue
+    (D : StationaryModel)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {M N B : ℕ} (hMN : M ≤ N) (hbox : (2 : ℝ) ^ N ≤ (B : ℝ) + 1)
+    (σ : Phase) (ω : Environment) (x : Lattice) :
+    let I := Ioc ((2 : ℝ) ^ M + 2) ((2 : ℝ) ^ N + 2)
+    let hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((B : ℝ) + 1) := by
+      dsimp only [I]
+      rw [RealPlanarRadiusCutoff.preimage_add_two_Ioc]
+      simp only [add_sub_cancel_right]
+      exact fun _ h => h.2.trans hbox
+    (RealPlanarRadiusCutoff.phaseField I B hI).toFun σ ω x =
+      cumulativeIntervalPhaseValue D hfinite M N σ x ω := by
+  dsimp only
+  rw [RealPlanarRadiusCutoff.phaseField_apply_eq_cylinder,
+    RealPlanarRadiusCutoff.cylinder_Ioc_eq_dual]
+  simp only [add_sub_cancel_right]
+  let y := x - phaseAnchor σ
+  let ω' := SquareIce.translate (phaseAnchor σ) ω
+  have hcut : (2 : ℝ) ^ M ≤ (2 : ℝ) ^ N := pow_le_pow_right₀ (by norm_num) hMN
+  have hsplit : RealRadiusCutoff.value (Iic ((2 : ℝ) ^ N)) B y ω' =
+      RealRadiusCutoff.value (Iic ((2 : ℝ) ^ M)) B y ω' +
+        RealRadiusCutoff.value (Ioc ((2 : ℝ) ^ M) ((2 : ℝ) ^ N)) B y ω' :=
+    RealRadiusCutoff.cylinder_Iic_union_Ioc hcut (RealRadiusCutoff.candidates B y) y ω'
+  rw [SquareIce.Analysis.RealRadiusCumulativeBridge.value_Iic_two_pow_eq_sum D hfinite hbox,
+    SquareIce.Analysis.RealRadiusCumulativeBridge.value_Iic_two_pow_eq_sum D hfinite
+      (hcut.trans hbox)] at hsplit
+  change RealRadiusCutoff.value (Ioc ((2 : ℝ) ^ M) ((2 : ℝ) ^ N)) B y ω' =
+    ∑ n ∈ Finset.Ico (M + 1) (N + 1),
+      AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite n) y ω'
+  rw [Finset.sum_Ico_eq_sub _ (Nat.succ_le_succ hMN)]
+  linarith only [hsplit]
+
+/-- We transfer any protected-event failure bound to the event that the
+literal planar interval field is constant on the cell and satisfies the cap. -/
+theorem measureReal_planarIntervalConstantCapEvent_compl_le
+    (D : StationaryModel)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {M N B : ℕ} (hMN : M ≤ N) (hbox : (2 : ℝ) ^ N ≤ (B : ℝ) + 1)
+    (U : Rect) (κ : ℝ) :
+    let I := Ioc ((2 : ℝ) ^ M + 2) ((2 : ℝ) ^ N + 2)
+    let hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((B : ℝ) + 1) := by
+      dsimp only [I]
+      rw [RealPlanarRadiusCutoff.preimage_add_two_Ioc]
+      simp only [add_sub_cancel_right]
+      exact fun _ h => h.2.trans hbox
+    let F := RealPlanarRadiusCutoff.phaseField I B hI
+    (law D).real {a : Ω | (∀ f : Rect.Face U,
+      F.toFun a.2 a.1 (cellAnchor U 0 0 + ((f.1.val : ℤ), (f.2.val : ℤ))) =
+        F.toFun a.2 a.1 (cellAnchor U 0 0)) ∧ |F.toFun a.2 a.1 (cellAnchor U 0 0)| ≤ κ}ᶜ ≤
+      (law D).real (cumulativeOuterConstantCapEvent D hfinite M N U κ)ᶜ := by
+  dsimp only
+  refine measureReal_mono ?_ (measure_ne_top _ _)
+  apply Set.compl_subset_compl.mpr
+  intro a ha
+  have hfield := planarIntervalPhaseField_eq_cumulativeIntervalPhaseValue D hfinite hMN hbox a.2 a.1
+  constructor
+  · intro f
+    simp_rw [hfield]
+    unfold cumulativeIntervalPhaseValue
+    apply Finset.sum_congr rfl
+    intro n hn
+    exact normalizedPhaseValue_eq_of_phaseShellConstantBetween _ (ha.1 n hn f)
+  · rw [hfield]
+    exact ha.2
 
 end
 end SquareIce.ComponentBandBridge.O3NativeProtectedProbability
