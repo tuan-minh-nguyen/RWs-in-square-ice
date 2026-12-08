@@ -833,6 +833,7 @@ AUDITS = [
     "CumulativeQaddUpperAudit.lean",
     "PinnedFlatStarE3Audit.lean",
     "ActualNormalizedArbitraryBandMomentsAudit.lean",
+    "DualRadiusIntegralAudit.lean",
     "RaySpinkaReturnWindowAudit.lean",
     "FiniteAlternatingAudit.lean",
     "RaySpinkaCor43ReturnGeometryAudit.lean",

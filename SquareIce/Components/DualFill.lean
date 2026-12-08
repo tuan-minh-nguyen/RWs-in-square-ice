@@ -103,6 +103,43 @@ lemma one_le_dualRadius (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
   unfold dualRadius
   linarith [Metric.diam_nonneg (s := planeFill h seed hC)]
 
+/-- The diameter of the embedded dual fill is an integer in the supremum metric. -/
+lemma planeFill_diam_eq_natFloor (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
+    (hC : (complementComponent h seed).Finite) :
+    Metric.diam (planeFill h seed hC) = (⌊Metric.diam (planeFill h seed hC)⌋₊ : ℝ) := by
+  let d := Metric.diam (planeFill h seed hC)
+  have hd : 0 ≤ d := Metric.diam_nonneg
+  refine le_antisymm (Metric.diam_le_of_forall_dist_le (Nat.cast_nonneg _) ?_)
+    (Nat.floor_le hd)
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  let n := max (x.1 - y.1).natAbs (x.2 - y.2).natAbs
+  have hn : dist (integerToPlane x) (integerToPlane y) = (n : ℝ) := by
+    rw [dist_integerToPlane]
+    simp only [n, lInfinityDist, Nat.cast_max, Nat.cast_natAbs, Int.cast_abs]
+  have hxy : (n : ℝ) ≤ d := by
+    rw [← hn]
+    exact Metric.dist_le_diam_of_mem
+      (planeFill_bounded h seed hC) ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+  rw [hn, Nat.cast_le]
+  exact (Nat.le_floor_iff hd).2 hxy
+
+/-- The real-valued radius of an actual finite component is a natural number. -/
+theorem dualRadius_eq_natFloor (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
+    (hC : (complementComponent h seed).Finite) :
+    dualRadius h seed hC = (⌊dualRadius h seed hC⌋₊ : ℝ) := by
+  have hr : dualRadius h seed hC = ((1 + ⌊Metric.diam (planeFill h seed hC)⌋₊ : ℕ) : ℝ) := by
+    rw [Nat.cast_add, Nat.cast_one, dualRadius, ← planeFill_diam_eq_natFloor]
+  rw [hr, Nat.floor_natCast]
+
+/-- Rounding a nonnegative cutoff down preserves membership in the exact
+finite-component radius cutoff. -/
+theorem dualRadius_le_iff_le_natFloor {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ}
+    (hC : (complementComponent h seed).Finite) {L : ℝ} (hL : 0 ≤ L) :
+    dualRadius h seed hC ≤ L ↔ dualRadius h seed hC ≤ (⌊L⌋₊ : ℝ) := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, dualRadius h seed hC = (n : ℝ) :=
+    ⟨_, dualRadius_eq_natFloor h seed hC⟩
+  rw [hn, Nat.cast_le, Nat.le_floor_iff hL]
+
 lemma dualRadius_sub_one (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
     (hC : (complementComponent h seed).Finite) :
     dualRadius h seed hC - 1 = Metric.diam (planeFill h seed hC) := by
