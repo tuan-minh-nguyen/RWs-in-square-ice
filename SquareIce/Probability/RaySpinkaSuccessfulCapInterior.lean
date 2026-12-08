@@ -56,86 +56,39 @@ def sharedInteriorKernel
     (PMF.uniformOfFintype (ObservedHeight T c)).bind fun h' =>
       commonInteriorSplice hED hED hE h.1 h'.1 0 0 (level h) (level' h')
 
-/-- Mixing the exact maximal-selection posteriors reconstructs the input
-absolute-observation fibre. -/
-private theorem bind_selection_posterior
-    {F : Finset Lattice} {root a : Lattice}
-    (hF : FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
-    (P : Lattice → Prop) (p : ℤ → Prop) :
-    (PMF.uniformOfFintype (ObservedHeight S b)).bind (fun h =>
-      (uniformPosterior (reveal hF ha root P p S b)
-        (reveal hF ha root P p S b h)).map Subtype.val) =
-      (PMF.uniformOfFintype (ObservedHeight S b)).map Subtype.val := by
-  have hmix := congrArg (PMF.map (fun h : ObservedHeight S b => h.1))
-    (selectionReveal_bind_posterior (root := root) hF ha P p S b)
-  rw [PMF.map_bind, PMF.bind_map] at hmix
-  simpa only [Function.comp_def] using hmix
-
-/-- The first output marginal is the original first absolute-observation
-fibre, not merely its selected-domain sublaw. -/
+/-- The shared interior preserves the first marginal whenever its observations
+are retained. -/
 theorem sharedInteriorKernel_fst
     {F : Finset Lattice} {root a : Lattice}
-    (hF : FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+    (_hF : FiniteAlternating.FiniteSimplyConnected F) (_ha : a ∉ F)
     (P : Lattice → Prop) (p : ℤ → Prop)
     (level : ∀ h : ObservedHeight S b, LevelOnBoundary hED h.1 0)
     (level' : ∀ h : ObservedHeight T c, LevelOnBoundary hED h.1 0)
-    (selected : ∀ h : ObservedHeight S b,
-      largestActual hF ha root P (heightGood p h.1) = some E)
+    (_selected : ∀ h : ObservedHeight S b,
+      largestActual _hF _ha root P (heightGood p h.1) = some E)
     (retained : ∀ v ∈ S, Retained (E := E) v) :
     (sharedInteriorKernel hED hE level level').map Prod.fst =
       (PMF.uniformOfFintype (ObservedHeight S b)).map Subtype.val := by
-  simp only [sharedInteriorKernel, PMF.map_bind]
-  have hmap (h : ObservedHeight S b) (h' : ObservedHeight T c) :
-      (commonInteriorSplice hED hED hE h.1 h'.1 0 0
-        (level h) (level' h')).map Prod.fst =
-        (uniformPosterior (reveal hF ha root P p S b)
-          (reveal hF ha root P p S b h)).map Subtype.val := by
-    exact commonInteriorSplice_selection_fst hF ha P p S b h hED hED hE
-      0 0 (level h) (selected h) retained h'.1 (level' h')
-  simp_rw [hmap]
-  have hconst (h : ObservedHeight S b) :
-      (PMF.uniformOfFintype (ObservedHeight T c)).bind (fun _ =>
-        (uniformPosterior (reveal hF ha root P p S b)
-          (reveal hF ha root P p S b h)).map Subtype.val) =
-        (uniformPosterior (reveal hF ha root P p S b)
-          (reveal hF ha root P p S b h)).map Subtype.val :=
-    PMF.bind_const _ _
-  simp_rw [hconst]
-  exact bind_selection_posterior hF ha P p
+  simp only [sharedInteriorKernel, commonInteriorSplice, PMF.map_bind, PMF.map_comp,
+    Function.comp_def, PMF.bind_const]
+  exact uniformObserved_bind_splice hED hE S b (fun _ => 0) level retained
 
-/-- The second output marginal is the original second absolute-observation
-fibre. -/
+/-- The shared interior preserves the second marginal whenever its
+observations are retained. -/
 theorem sharedInteriorKernel_snd
     {F : Finset Lattice} {root a : Lattice}
-    (hF : FiniteAlternating.FiniteSimplyConnected F) (ha : a ∉ F)
+    (_hF : FiniteAlternating.FiniteSimplyConnected F) (_ha : a ∉ F)
     (P : Lattice → Prop) (p : ℤ → Prop)
     (level : ∀ h : ObservedHeight S b, LevelOnBoundary hED h.1 0)
     (level' : ∀ h : ObservedHeight T c, LevelOnBoundary hED h.1 0)
-    (selected' : ∀ h : ObservedHeight T c,
-      largestActual hF ha root P (heightGood p h.1) = some E)
+    (_selected' : ∀ h : ObservedHeight T c,
+      largestActual _hF _ha root P (heightGood p h.1) = some E)
     (retained' : ∀ v ∈ T, Retained (E := E) v) :
     (sharedInteriorKernel hED hE level level').map Prod.snd =
       (PMF.uniformOfFintype (ObservedHeight T c)).map Subtype.val := by
-  simp only [sharedInteriorKernel, PMF.map_bind]
-  have hmap (h : ObservedHeight S b) (h' : ObservedHeight T c) :
-      (commonInteriorSplice hED hED hE h.1 h'.1 0 0
-        (level h) (level' h')).map Prod.snd =
-        (uniformPosterior (reveal hF ha root P p T c)
-          (reveal hF ha root P p T c h')).map Subtype.val := by
-    exact commonInteriorSplice_selection_snd hF ha P p T c h' hED hED hE
-      0 0 (level' h') (selected' h') retained' h.1 (level h)
-  simp_rw [hmap]
-  have hconst :
-      (PMF.uniformOfFintype (ObservedHeight S b)).bind (fun _ =>
-        (PMF.uniformOfFintype (ObservedHeight T c)).bind (fun h' =>
-          (uniformPosterior (reveal hF ha root P p T c)
-            (reveal hF ha root P p T c h')).map Subtype.val)) =
-        (PMF.uniformOfFintype (ObservedHeight T c)).bind (fun h' =>
-          (uniformPosterior (reveal hF ha root P p T c)
-            (reveal hF ha root P p T c h')).map Subtype.val) :=
-    PMF.bind_const _ _
-  rw [hconst]
-  exact bind_selection_posterior hF ha P p
+  simp only [sharedInteriorKernel, commonInteriorSplice, PMF.map_bind, PMF.map_comp,
+    Function.comp_def, PMF.bind_const]
+  exact uniformObserved_bind_splice hED hE T c (fun _ => 0) level' retained'
 
 /-- Every output has literally the same normalized height and raw colour
 throughout the common cap. -/

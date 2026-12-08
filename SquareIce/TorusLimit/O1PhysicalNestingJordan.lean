@@ -1,10 +1,13 @@
 import SquareIce.TorusLimit.O1PhysicalNesting
 import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
+import SquareIce.TorusLimit.PlanarComponentPotentials
 
 /-!
-Source draft elaboration repaired and checked at fffeaee8.  The existing NativeExteriorEnclosure record is
-reused. No premise concerning the signs of two distinct components is needed.
-The exact discrete fill and Jordan interior orders are compared at active faces.
+# Jordan nesting of the exterior circuits
+
+At a face where two component potentials are nonzero, the two exterior
+circuits are disjoint and strictly nested. We prove strict nesting of both
+the planar fill and the lattice dual fill.
 -/
 
 open Set Classical
@@ -104,8 +107,7 @@ instance nativeExteriorEnclosure_neZero {C : Comp h} (E : NativeExteriorEnclosur
   have := E.signedCircuit.2.2.2
   omega⟩
 
-/-- A vertex of the very polygon of a component, not an arbitrary point
-on a different boundary. -/
+/-- The first vertex of the component's exterior polygon. -/
 def polygonVertex {C : Comp h} (E : NativeExteriorEnclosure C) : Lattice :=
   (agreementCircuitPolygon E.signedCircuit).vert 0
 
@@ -140,7 +142,49 @@ lemma cross_ne_of_interior_ssubset {C D : Comp h} (hCD : C ≠ D)
   · exact hn
   · exact (hs.2 (interior_ssubset_of_cross_ne hCD.symm F E hxD hxC hn).1).elim
 
-/-- Corrected physical geometry. A circuit is chosen for each component itself. -/
+/-- The literal planar fill of the inner component is strictly inside the
+filled region of the outer component. -/
+theorem filledPlanarRegion_ssubset_of_interior_ssubset {C D : Comp h} (hCD : C ≠ D)
+    (E : NativeExteriorEnclosure C) (F : NativeExteriorEnclosure D)
+    {x : Lattice} (hxC : C.potential x ≠ 0) (hxD : D.potential x ≠ 0)
+    (hnest : interior E ⊂ interior F) :
+    filledPlanarRegion (boundedOddPlanarComponent C) ⊂
+      filledPlanarRegion (boundedOddPlanarComponent D) := by
+  let P := agreementCircuitPolygon E.signedCircuit
+  let Q := agreementCircuitPolygon F.signedCircuit
+  have hfillC : filledPlanarRegion (boundedOddPlanarComponent C) = interior E ∪ P.boundary :=
+    filledPlanarRegion_eq_interior_union_boundary C E.isCycle E.externalEdges E.signedCircuit
+  have hfillD : filledPlanarRegion (boundedOddPlanarComponent D) = interior F ∪ Q.boundary :=
+    filledPlanarRegion_eq_interior_union_boundary D F.isCycle F.externalEdges F.signedCircuit
+  have hva : D.potential (polygonVertex E) ≠ 0 := by
+    rw [cross_const_exterior hCD.symm E (polygonVertex_mem_support E)]
+    exact cross_ne_of_interior_ssubset hCD.symm F E hxD hxC hnest
+  have hvi := F.mem_interior_of_potential_ne_zero hva
+  have htraceE := PartialCircuitBlocking.agreementCircuitPolygon_boundary_subset_pathTrace
+    E.signedCircuit
+  have htraceF := PartialCircuitBlocking.agreementCircuitPolygon_boundary_subset_pathTrace
+    F.signedCircuit
+  have hdis := Set.disjoint_left.mp (traces_disjoint_of_active hCD E F hxC hxD)
+  have htrace : RaySpinka.PlanarDuality.PathTrace E.walk.support ⊆ Q.boundaryᶜ :=
+    fun _ hz hq => hdis hz (htraceF hq)
+  have hvE : Pick.toReal (polygonVertex E) ∈ P.boundary :=
+    toReal_mem_agreementCircuitPolygon_boundary_of_mem E.signedCircuit (polygonVertex_mem_support E)
+  have hpre := RaySpinka.PlanarDuality.isPreconnected_pathTrace E.walk.support
+  have hinside : P.boundary ⊆ interior F := by
+    intro z hz
+    have hz' := hpre.subset_connectedComponentIn (htraceE hvE) htrace (htraceE hz)
+    refine ⟨connectedComponentIn_subset _ _ hz', ?_⟩
+    change Bornology.IsBounded (connectedComponentIn Q.boundaryᶜ z)
+    rw [← connectedComponentIn_eq hz']
+    exact hvi.2
+  have hinner : interior E ∪ P.boundary ⊆ interior F := union_subset hnest.1 hinside
+  rw [hfillC, hfillD]
+  refine ⟨hinner.trans subset_union_left, fun hreverse => ?_⟩
+  have hvF : Pick.toReal (polygonVertex F) ∈ Q.boundary :=
+    toReal_mem_agreementCircuitPolygon_boundary_of_mem F.signedCircuit (polygonVertex_mem_support F)
+  exact polygonVertex_not_mem_interior F (hinner (hreverse (Or.inr hvF)))
+
+/-- Component geometry with the lattice dual fill. -/
 def physicalGeometry (E : ∀ C : Comp h, NativeExteriorEnclosure C) :
     Geometry (Comp h) (ℝ × ℝ) Lattice where
   toAmbient := integerToPlane

@@ -207,6 +207,56 @@ theorem toCrossingArmTails_Z
     (x : Lattice) (t : ℝ) (d : Fin 4) :
     (toCrossingArmTails S).Z ω x t d = actualOrderedCrossingZ ω x t d := rfl
 
+/-- The rectangle tail transfers to arbitrary real positions and aspect
+ratios at most 48. For widths below four, the number of starting vertices
+is uniformly bounded. -/
+theorem exists_realRectangle_crossing_tail_of_source
+    (S : SourceInput D μ arrows height) :
+    ∃ q : ℝ, 0 < q ∧ q < 1 ∧ ∀ (d : Fin 4) (a b w ℓ : ℝ), 1 ≤ w → ℓ ≤ 48 * w →
+      ∀ m : ℕ, D.π {ω | 2 * m ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ} ≤
+        ENNReal.ofReal (2 * q ^ m) := by
+  let q := max S.q (255 / 256 : ℝ)
+  have hq : 0 < q := S.q_pos.trans_le (le_max_left _ _)
+  have hq' : q < 1 := max_lt S.q_lt_one (by norm_num)
+  refine ⟨q, hq, hq', fun d a b w ℓ hw hℓ m => ?_⟩
+  let n := ⌊w⌋₊
+  have hw₀ : 0 ≤ w := by linarith
+  by_cases hn : 4 ≤ n
+  · let x := rectangleComparisonCenter d a b w
+    let t : ℝ := 8 * n
+    have ht : 32 ≤ t := by dsimp [t]; exact_mod_cast (show 32 ≤ 8 * n by omega)
+    have htN : crossingN t = n := by simp [crossingN, t]
+    have htail := (toCrossingArmTails S).rectangle_crossing_tail x t d m ht
+    change D.π {ω | 2 * m ≤ actualOrderedCrossingZ ω x t d} ≤
+      ENNReal.ofReal (2 * S.q ^ m) at htail
+    refine ((measure_mono ?_).trans htail).trans (ENNReal.ofReal_le_ofReal ?_)
+    · intro ω hω
+      apply (le_actualOrderedCrossingZ_iff ω x t d m).mpr
+      rw [htN]
+      exact hasOrderedCrossings_of_realRectangle hw₀ hℓ
+        ((le_realOrderedCrossingCount_iff _ _ hw₀ hℓ m).mp hω)
+    · exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ S.q_pos.le (le_max_left _ _) _) (by norm_num)
+  · by_cases hm : m ≤ 72
+    · have hsmall : (1 : ℝ) ≤ 2 * (255 / 256 : ℝ) ^ 72 := by norm_num
+      have hbase : (255 / 256 : ℝ) ^ 72 ≤ q ^ 72 :=
+        pow_le_pow_left₀ (by norm_num) (le_max_right _ _) _
+      have hbound : (1 : ℝ) ≤ 2 * q ^ m := hsmall.trans
+        (mul_le_mul_of_nonneg_left (hbase.trans (pow_le_pow_of_le_one hq.le hq'.le hm)) (by norm_num))
+      calc
+        _ ≤ D.π Set.univ := measure_mono (subset_univ _)
+        _ = 1 := measure_univ
+        _ ≤ _ := by simpa using ENNReal.ofReal_le_ofReal hbound
+    · have hempty : {ω : Environment |
+          2 * m ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ} = ∅ := by
+        apply Set.eq_empty_iff_forall_notMem.mpr
+        intro ω hω
+        have hp := (le_realOrderedCrossingCount_iff _ _ hw₀ hℓ m).mp hω
+        have hlength := (hasOrderedCrossings_of_realRectangle hw₀ hℓ hp).length_le
+        change 2 * m ≤ 48 * n + 1 at hlength
+        omega
+      rw [hempty, measure_empty]
+      exact zero_le
+
 /-- The exact pair-count tail record used by the existing ordered-statistics
 interface, now constructed directly from the common source. -/
 noncomputable def orderedCrossingPairTail

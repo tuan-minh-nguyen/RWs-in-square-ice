@@ -55,6 +55,19 @@ theorem measurable_actualOrderedCrossingZ_native (x : Lattice) (t : ℝ) (d : Fi
   intro j _hj
   exact measurableSet_orderedCrossingEvent_native x t d 1 (2 * j)
 
+/-- The crossing count in an arbitrary real rectangle is Borel measurable. -/
+theorem measurable_realOrderedCrossingCount (d : Fin 4) (a b w ℓ : ℝ) :
+    Measurable (fun ω : Environment => realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ) := by
+  classical
+  unfold realOrderedCrossingCount
+  apply Measurable.const_mul
+  apply measurable_findGreatest
+  intro j _hj
+  apply ComponentBandBridge.measurableSet_of_heightLocallyPersistent
+  intro ω hω
+  obtain ⟨s, hs⟩ := hω.exists_finite_witness
+  exact ⟨s, fun η heq => hs (normalizedHeight η) (fun v hv => (heq v hv).symm)⟩
+
 /-- The maximal odd-or-even alternating prefix length is Borel measurable. -/
 theorem measurable_maximalOrderedPrefixLength_native
     (x : Lattice) (n : ℕ) (d : Fin 4) (sign : ℤ) :

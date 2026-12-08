@@ -5,15 +5,11 @@ set_option warningAsError true
 
 /-! # The second outside-in search on a retained history
 
-This module runs a maximal-domain search using the low absolute observations of
-an actual retained ordered history. Every observation is still charged by the
-original one-site ordered kernel. Thus the construction is not a replacement
-by an independent product law, and it does not condition an already sampled
-ordered pair. The second search has an explicit unsuccessful branch and an
-explicit successful largest-domain branch. The signed posteriors remain in the
-sample, so both original conditional interior laws can be used after the
-search. No positive success probability or later disagreement estimate is
-asserted here.
+The second outside-in search chooses each query from the low absolute
+observations. The paired version records both absolute values at each
+queried vertex. The fallback search starts with two copies of the low
+observations and keeps the original high signed law fixed. Its low history
+and the original high signed field have a product law for each input state.
 -/
 
 open scoped BigOperators ENNReal
@@ -41,9 +37,7 @@ section GenericSecondSearch
 variable {D : Set Lattice} [Fintype D] {M : ℕ}
 variable [SquareIce.RaySpinkaPlanarFKG.Admissible (boundedSignedData (D := D) M)]
 
-/-- A read-only view in which the high-search interface reads the retained low
-absolute observations. It is used only by the deterministic selector. The
-random transitions are always taken on the original history, not on this view. -/
+/-- Copy the retained low absolute observations into both coordinates. -/
 private def lowSelectionView (s : OrderedObservationState D M) :
     OrderedObservationState D M where
   observed := s.observed
@@ -403,6 +397,102 @@ theorem secondOutsideInSearch_supported_outcome {F : Finset V}
   exact secondSearch_stopped_outcome hFD hF a root ha P p t
     (secondOutsideInSearch_terminal hFD hF a root ha P p n s hn ht) hx
 
+/-- Start the second search with two copies of the low observations. The
+original high observations are kept in the input state. -/
+def lowOnlySecondSearch {F : Finset V} (hFD : ∀ v ∈ F, v ∈ D)
+    (hF : FiniteSimplyConnected F) (a root : V) (ha : a ∉ F)
+    (P : V → Prop) (p : ℤ → Prop) (n : ℕ)
+    (s : OrderedObservationState D M) : PMF (OrderedObservationState D M) :=
+  secondOutsideInSearch hFD hF a root ha P p n (lowSelectionView s)
+
+/-- Averaging over the low search recovers the input low signed law. -/
+theorem lowOnlySecondSearch_bind_low {F : Finset V}
+    (hFD : ∀ v ∈ F, v ∈ D) (hF : FiniteSimplyConnected F)
+    (a root : V) (ha : a ∉ F) (P : V → Prop) (p : ℤ → Prop)
+    (n : ℕ) (s : OrderedObservationState D M) :
+    (lowOnlySecondSearch hFD hF a root ha P p n s).bind
+        OrderedObservationState.lowLaw = s.lowLaw :=
+  (secondOutsideInSearch_marginals hFD hF a root ha P p n (lowSelectionView s)).1
+
+/-- Cap-cardinality fuel suffices for the low-only search. -/
+theorem lowOnlySecondSearch_terminal {F : Finset V}
+    (hFD : ∀ v ∈ F, v ∈ D) (hF : FiniteSimplyConnected F)
+    (a root : V) (ha : a ∉ F) (P : V → Prop) (p : ℤ → Prop)
+    (n : ℕ) (s : OrderedObservationState D M)
+    (hn : (F \ observedIn F s).card < n)
+    {t : OrderedObservationState D M}
+    (ht : t ∈ (lowOnlySecondSearch hFD hF a root ha P p n s).support) :
+    secondNextSite hFD hF a root ha P p t = none :=
+  secondOutsideInSearch_terminal hFD hF a root ha P p n (lowSelectionView s) hn ht
+
+/-- Retain the new low history and draw the original high signed field
+independently of that history and of the low signed field. -/
+def lowOnlySecondHistory {F : Finset V} (hFD : ∀ v ∈ F, v ∈ D)
+    (hF : FiniteSimplyConnected F) (a root : V) (ha : a ∉ F)
+    (P : V → Prop) (p : ℤ → Prop) (n : ℕ)
+    (s : OrderedObservationState D M) :
+    PMF (OrderedObservationState D M ×
+      AmbientSigned (D := D) (M := M) × AmbientSigned (D := D) (M := M)) :=
+  (lowOnlySecondSearch hFD hF a root ha P p n s).bind fun t =>
+    t.lowLaw.bind fun x =>
+      s.highLaw.map fun y => (t, x, y)
+
+/-- The signed records of the new low history and of the original high
+field have a product law for each fixed input state. -/
+theorem lowOnlySecondHistory_map_records {F : Finset V} {α β : Type*}
+    (hFD : ∀ v ∈ F, v ∈ D) (hF : FiniteSimplyConnected F)
+    (a root : V) (ha : a ∉ F) (P : V → Prop) (p : ℤ → Prop)
+    (n : ℕ) (s : OrderedObservationState D M)
+    (lowRecord : OrderedObservationState D M → AmbientSigned (D := D) (M := M) → α)
+    (highRecord : AmbientSigned (D := D) (M := M) → β) :
+    (lowOnlySecondHistory hFD hF a root ha P p n s).map
+        (fun z => (lowRecord z.1 z.2.1, highRecord z.2.2)) =
+      ((lowOnlySecondSearch hFD hF a root ha P p n s).bind
+        fun t => t.lowLaw.map (lowRecord t)).bind
+          fun x => (s.highLaw.map highRecord).map fun y => (x, y) := by
+  simp only [lowOnlySecondHistory, PMF.map_bind, PMF.map_comp, PMF.bind_bind,
+    PMF.bind_map, Function.comp_def]
+
+/-- Forgetting the new low history recovers the entire signed pair law at
+the input state. -/
+theorem lowOnlySecondHistory_map_pair {F : Finset V}
+    (hFD : ∀ v ∈ F, v ∈ D) (hF : FiniteSimplyConnected F)
+    (a root : V) (ha : a ∉ F) (P : V → Prop) (p : ℤ → Prop)
+    (n : ℕ) (s : OrderedObservationState D M) :
+    (lowOnlySecondHistory hFD hF a root ha P p n s).map Prod.snd = posteriorPair s := by
+  have h := lowOnlySecondHistory_map_records hFD hF a root ha P p n s (fun _ => id) id
+  change (lowOnlySecondHistory hFD hF a root ha P p n s).map Prod.snd =
+    ((lowOnlySecondSearch hFD hF a root ha P p n s).bind fun t => t.lowLaw.map id).bind
+      (fun x => (s.highLaw.map id).map fun y => (x, y)) at h
+  simpa only [PMF.map_id, lowOnlySecondSearch_bind_low, posteriorPair] using h
+
+theorem lowOnlySecondHistory_support {F : Finset V}
+    (hFD : ∀ v ∈ F, v ∈ D) (hF : FiniteSimplyConnected F)
+    (a root : V) (ha : a ∉ F) (P : V → Prop) (p : ℤ → Prop)
+    (n : ℕ) (s : OrderedObservationState D M)
+    {t : OrderedObservationState D M}
+    {x y : AmbientSigned (D := D) (M := M)} :
+    (t, x, y) ∈ (lowOnlySecondHistory hFD hF a root ha P p n s).support ↔
+      t ∈ (lowOnlySecondSearch hFD hF a root ha P p n s).support ∧
+      x ∈ t.lowLaw.support ∧ y ∈ s.highLaw.support := by
+  unfold lowOnlySecondHistory
+  constructor
+  · intro h
+    obtain ⟨u, hu, h⟩ := (PMF.mem_support_bind_iff _ _ _).mp h
+    obtain ⟨x', hx', h⟩ := (PMF.mem_support_bind_iff _ _ _).mp h
+    obtain ⟨y', hy', he⟩ := (PMF.mem_support_map_iff _ _ _).mp h
+    have ht : u = t := congrArg Prod.fst he
+    have hx : x' = x := congrArg (fun z => z.2.1) he
+    have hy : y' = y := congrArg (fun z => z.2.2) he
+    subst u
+    subst x'
+    subst y'
+    exact ⟨hu, hx', hy'⟩
+  · rintro ⟨ht, hx, hy⟩
+    exact (PMF.mem_support_bind_iff _ _ _).mpr
+      ⟨t, ht, (PMF.mem_support_bind_iff _ _ _).mpr
+        ⟨x, hx, (PMF.mem_support_map_iff _ _ _).mpr ⟨y, hy, rfl⟩⟩⟩
+
 end GenericSecondSearch
 
 section FiniteExteriorAndFreshInterior
@@ -449,6 +539,36 @@ theorem secondOutsideInSearch_terminal_retained {F G : Finset Lattice}
     have hprotect := secondOutsideInSearch_protects_low_posterior hFD hF a root ha P p
       n s ht hx v.1 hvnew hnot
     exact retained_of_not_strictInterior (E := G) (hprotect.2 G hGa)
+
+/-- If the input observations are retained on the cap's signed exterior,
+all low-only observations are retained on the selected domain's exterior. -/
+theorem lowOnlySecondSearch_terminal_retained {F G : Finset Lattice}
+    (hFD : ∀ v ∈ F, v ∈ (D : Set Lattice))
+    (hF : FiniteSimplyConnected F) (a root : V) (ha : a ∉ F)
+    (P : V → Prop) (p : ℤ → Prop) (n : ℕ)
+    (s : OrderedObservationState (D : Set Lattice) M)
+    (hn : (F \ observedIn F s).card < n)
+    {t : OrderedObservationState (D : Set Lattice) M}
+    {x y : AmbientSigned (D := (D : Set Lattice)) (M := M)}
+    (h : (t, x, y) ∈ (lowOnlySecondHistory hFD hF a root ha P p n s).support)
+    (hG : secondPossible hFD hF a root ha P p t = some G)
+    (hinit : ∀ v : ↥(D : Set Lattice), v ∈ s.observed →
+      Retained (D := D) (E := F) ⟨v.1, v.2⟩) :
+    ∀ v : ↥(D : Set Lattice), v ∈ t.observed →
+      Retained (D := D) (E := G) ⟨v.1, v.2⟩ := by
+  obtain ⟨ht, hx, _⟩ := (lowOnlySecondHistory_support hFD hF a root ha P p n s).mp h
+  have hs := secondOutsideInSearch_supported_outcome hFD hF a root ha P p n
+    (lowSelectionView s) hn ht hx
+  rw [hG] at hs
+  have hGF : G ⊆ F := hs.2.1.1
+  refine secondOutsideInSearch_terminal_retained hFD hF a root ha P p n
+    (lowSelectionView s) hn ht hx hG ?_
+  intro v hv
+  by_cases hg : v.1 ∈ G
+  · rcases hinit v hv with hf | ⟨hf, hb⟩
+    · exact (hf (hGF hg)).elim
+    · exact Or.inr ⟨hg, boundary_restrict hGF ⟨v.1, hf⟩ hb hg⟩
+  · exact Or.inl hg
 
 /-- On a successful stopped branch the selected domain supports the same
 fresh normalized interior used by `selectionPosterior_eq_splice`. The separate

@@ -162,5 +162,54 @@ theorem commonInteriorSplice_colors
   obtain ⟨k, _hk, rfl⟩ := hq
   exact splice_color_agreement hED hED' h h' k m n v
 
+section ObservedCommonInterior
+
+variable {D D' E : Finset (ℤ × ℤ)} {S : Set D} {T : Set D'} {b : D → ℤ} {c : D' → ℤ}
+variable (hED : E ⊆ D) (hED' : E ⊆ D') (hE : EvenBoundary E)
+variable [Fintype (ObservedHeight S b)] [Nonempty (ObservedHeight S b)]
+variable [Fintype (ObservedHeight T c)] [Nonempty (ObservedHeight T c)]
+variable [Fintype (Height01 E)] [Nonempty (Height01 E)]
+variable (m : ObservedHeight S b → ℤ) (n : ObservedHeight T c → ℤ)
+variable (hm : ∀ h, LevelOnBoundary hED h.1 (6 * m h))
+variable (hn : ∀ h, LevelOnBoundary hED' h.1 (6 * n h))
+
+/-- Draw the two signed exteriors at a fixed common domain and fill both
+interiors with the same normalized height. -/
+def observedCommonInterior : PMF (Height01 D × Height01 D') :=
+  (PMF.uniformOfFintype (ObservedHeight S b)).bind fun h =>
+    (PMF.uniformOfFintype (ObservedHeight T c)).bind fun h' =>
+      commonInteriorSplice hED hED' hE h.1 h'.1 (m h) (n h') (hm h) (hn h')
+
+/-- The original absolute observations outside the strict common interior
+determine the two output marginals. -/
+theorem observedCommonInterior_marginals
+    (hS : ∀ v ∈ S, Retained (E := E) v) (hT : ∀ v ∈ T, Retained (E := E) v) :
+    (observedCommonInterior hED hED' hE m n hm hn).map Prod.fst =
+        (PMF.uniformOfFintype (ObservedHeight S b)).map Subtype.val ∧
+      (observedCommonInterior hED hED' hE m n hm hn).map Prod.snd =
+        (PMF.uniformOfFintype (ObservedHeight T c)).map Subtype.val := by
+  constructor
+  · simp only [observedCommonInterior, commonInteriorSplice, PMF.map_bind, PMF.map_comp,
+      Function.comp_def, PMF.bind_const]
+    exact uniformObserved_bind_splice hED hE S b (fun h => 6 * m h) hm hS
+  · simp only [observedCommonInterior, commonInteriorSplice, PMF.map_bind, PMF.map_comp,
+      Function.comp_def, PMF.bind_const]
+    exact uniformObserved_bind_splice hED' hE T c (fun h => 6 * n h) hn hT
+
+/-- The two heights have the same colour at every vertex of the common
+domain. -/
+theorem observedCommonInterior_colors
+    {q : Height01 D × Height01 D'}
+    (hq : q ∈ (observedCommonInterior hED hED' hE m n hm hn).support)
+    (v : E) :
+    (q.1.1 ⟨v.1, hED v.2⟩ : ZMod 3) = (q.2.1 ⟨v.1, hED' v.2⟩ : ZMod 3) := by
+  unfold observedCommonInterior at hq
+  obtain ⟨h, _, hq⟩ := (PMF.mem_support_bind_iff _ _ _).mp hq
+  obtain ⟨h', _, hq⟩ := (PMF.mem_support_bind_iff _ _ _).mp hq
+  exact commonInteriorSplice_colors hED hED' hE h.1 h'.1
+    (m h) (n h') (hm h) (hn h') hq v
+
+end ObservedCommonInterior
+
 end
 end SquareIce.RaySpinka.MaximalDomainCommonInteriorClient

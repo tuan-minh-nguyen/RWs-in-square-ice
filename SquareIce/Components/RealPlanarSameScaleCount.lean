@@ -1,30 +1,35 @@
 import SquareIce.Components.O1AEPhysicalCountMoments
+import SquareIce.Components.O1PhysicalOrderedFamily
 import SquareIce.TorusLimit.PlanarDualRadius
 
 /-!
 # Uniform counts at the radius of the filled planar region
 
-We use the same component classes at the planar and lattice radii.
-For a planar radius band `(t, 2t]` at large scales, two lattice bands
-suffice. A finite box bounds the count at the remaining scales.
+The exact planar-radius band uses the same component classes as a
+shifted lattice radius band. Using the native exterior circuits,
+we compare its count with ordered crossings of the four rectangles.
 -/
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open MeasureTheory Set
-open scoped ENNReal Classical
+open scoped ENNReal Classical BigOperators
+open SquareIce.OrderedRectangleCrossings
+open SquareIce.Analysis.O2NativeCelwideTwoCircuit
 
 namespace SquareIce.TorusLimit
 
-open InfiniteVolume Components
+open InfiniteVolume Components O1PhysicalNesting
 
 noncomputable section
 
+private def activeOddSeeds (h : Lattice → ℤ) (x : Lattice) (r R : ℝ) : Finset Lattice :=
+  (rootedSeedCandidates x R).filter (fun a => RootedActive h a x r R)
+
 private def activeComponentSets (h : Lattice → ℤ) (x : Lattice) (r R : ℝ) :
     Finset (Set Lattice) :=
-  ((rootedSeedCandidates x R).filter (fun a => RootedActive h a x r R)).image
-    (complementComponent h)
+  (activeOddSeeds h x r R).image (complementComponent h)
 
 private theorem card_activeComponentSets (h : Lattice → ℤ) (x : Lattice) (r R : ℝ) :
     (activeComponentSets h x r R).card = rootedShellCount h (rootedSeedCandidates x R) x r R := by
@@ -92,6 +97,126 @@ theorem measurable_planarSameScaleCount (x : Lattice) (t : ℝ) :
     Measurable (fun ω : Environment => planarSameScaleCount (normalizedHeight ω) x t) := by
   apply measurable_rootedShellCount
   exact fun a ha => (mem_rootedSeedCandidates.mp ha).2
+
+private def boundedOddComponentOfActiveSeed {h : Lattice → ℤ} {x : Lattice} {r R : ℝ}
+    (a : ↥(activeOddSeeds h x r R)) : Comp h := by
+  have ha : a.1 ∈ (rootedSeedCandidates x R).filter (fun v => RootedActive h v x r R) :=
+    a.2
+  exact BoundedOddComponent.ofSeed a.1
+    (mem_rootedSeedCandidates.mp (Finset.mem_filter.mp ha).1).2
+    (Classical.choose (rootedActive_iff.mp (Finset.mem_filter.mp ha).2))
+
+private def physicalComponentBand (h : Lattice → ℤ) (x : Lattice) (r R : ℝ) :
+    Finset (Comp h) :=
+  (activeOddSeeds h x r R).attach.image boundedOddComponentOfActiveSeed
+
+private theorem physicalComponentBand_card (h : Lattice → ℤ) (x : Lattice) (r R : ℝ) :
+    (physicalComponentBand h x r R).card =
+      rootedShellCount h (rootedSeedCandidates x R) x r R := by
+  have himage : (physicalComponentBand h x r R).image (fun C => C.1) =
+      activeComponentSets h x r R := by
+    unfold physicalComponentBand
+    rw [Finset.image_image]
+    change (activeOddSeeds h x r R).attach.image
+        ((complementComponent h) ∘
+          (Subtype.val : ↥(activeOddSeeds h x r R) → Lattice)) =
+      (activeOddSeeds h x r R).image (complementComponent h)
+    rw [← Finset.image_image, Finset.attach_image_val]
+  rw [← card_activeComponentSets h x r R, ← himage]
+  exact (Finset.card_image_of_injective _
+    (show Function.Injective (fun C : Comp h => C.1) from Subtype.val_injective)).symm
+
+private theorem physicalComponentBand_mem_iff {h : Lattice → ℤ}
+    (E : ∀ C : Comp h, NativeExteriorEnclosure C)
+    (x : Lattice) (r R : ℝ) (C : Comp h) :
+    C ∈ physicalComponentBand h x r R ↔
+      (physicalGeometry E).Active C x ∧
+        r < (physicalGeometry E).radius C ∧ (physicalGeometry E).radius C ≤ R := by
+  unfold physicalComponentBand
+  constructor
+  · intro hC
+    obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hC
+    have ha : a.1 ∈ (rootedSeedCandidates x R).filter (fun v => RootedActive h v x r R) :=
+      a.2
+    have hoa := (mem_rootedSeedCandidates.mp (Finset.mem_filter.mp ha).1).2
+    obtain ⟨hf, hp, hlo, hup⟩ := rootedActive_iff.mp (Finset.mem_filter.mp ha).2
+    let C := BoundedOddComponent.ofSeed a.1 hoa hf
+    change C.potential x ≠ 0 ∧ r < (physicalGeometry E).radius C ∧
+      (physicalGeometry E).radius C ≤ R
+    have hrad : (physicalGeometry E).radius C = dualRadius h a.1 hf := by
+      change 1 + Metric.diam (integerToPlane '' C.fill) =
+        1 + Metric.diam (integerToPlane '' dualFill h a.1 hf)
+      exact congrArg (fun S : Set Lattice => 1 + Metric.diam (integerToPlane '' S))
+        (BoundedOddComponent.fill_ofSeed a.1 hoa hf)
+    have hpot := BoundedOddComponent.potential_ofSeed a.1 hoa hf x
+    change C.potential x = _ at hpot
+    rw [hpot, hrad]
+    exact ⟨hp, hlo, hup⟩
+  · rintro ⟨hp, hlo, hup⟩
+    have hoa : OddFace C.representative := C.2.2.choose_spec.1
+    have hR : dualRadius h C.representative C.finite_complementComponent_representative ≤ R :=
+      hup
+    have hact : RootedActive h C.representative x r R :=
+      rootedActive_iff.mpr ⟨C.finite_complementComponent_representative, hp, hlo, hR⟩
+    have hbox : C.representative ∈ centeredFaceBox x ⌈R - 1⌉₊ :=
+      seed_mem_centeredFaceBox_of_active_of_dualRadius_le hoa
+        C.finite_complementComponent_representative hp
+        (by linarith [Nat.le_ceil (R - 1)])
+    let a : ↥(activeOddSeeds h x r R) := ⟨C.representative,
+      Finset.mem_filter.mpr ⟨mem_rootedSeedCandidates.mpr ⟨hbox, hoa⟩, hact⟩⟩
+    refine Finset.mem_image.mpr ⟨a, Finset.mem_attach _ _, ?_⟩
+    apply Subtype.ext
+    exact C.complementComponent_representative
+
+/-- Every active component at the real planar radius supplies one crossing
+in a common manuscript rectangle. -/
+theorem planarSameScaleCount_orderedCrossingFamily
+    {ω : Environment}
+    (E : ∀ C : Comp (normalizedHeight ω), NativeExteriorEnclosure C)
+    (N : DKKLMInput (physicalGeometry E)) (x : Lattice) {t : ℝ} (ht : 32 ≤ t) :
+    ∃ (d : Fin 4) (sign : ℤ), (sign = 1 ∨ sign = -1) ∧
+      HasOrderedCrossings (normalizedHeight ω) x (crossingN t) d sign
+        (planarSameScaleCount (normalizedHeight ω) x t) := by
+  let G := physicalGeometry E
+  let s := physicalComponentBand (normalizedHeight ω) x (t - 2) (2 * t - 2)
+  have hcard : s.card = planarSameScaleCount (normalizedHeight ω) x t :=
+    physicalComponentBand_card _ _ _ _
+  have hmem (C : Comp (normalizedHeight ω)) :
+      C ∈ s ↔ G.Active C x ∧ t - 2 < G.radius C ∧ G.radius C ≤ 2 * t - 2 :=
+    physicalComponentBand_mem_iff E x _ _ C
+  by_cases hne : s.Nonempty
+  · have hs : G.FiniteActiveAt s x := fun C => ((hmem C.1).mp C.2).1
+    have hinterval : G.IntervalClosedAt s x := by
+      intro C D F hC hD hCa hDa hFa hCF hFD
+      exact (hmem F).mpr ⟨hFa,
+        (((hmem C).mp hC).2.1).trans_le (G.radius_le_of_prec N hCa hFa hCF),
+        (G.radius_le_of_prec N hFa hDa hFD).trans ((hmem D).mp hD).2.2⟩
+    have hscale (C : Comp (normalizedHeight ω)) (hC : C ∈ s) :
+        t - 2 < G.radius C ∧ G.radius C ≤ 2 * t := by
+      obtain ⟨_, hlo, hup⟩ := (hmem C).mp hC
+      exact ⟨hlo, hup.trans (show 2 * t - 2 ≤ 2 * t by linarith)⟩
+    rw [← hcard]
+    exact physical_nonempty_orderedCrossingFamily_of_radius_bounds E N x ht s hne hs
+      hinterval hscale
+  · have hzero : s.card = 0 := by
+      rw [Finset.not_nonempty_iff_eq_empty.mp hne, Finset.card_empty]
+    rw [← hcard, hzero]
+    exact ⟨0, 1, Or.inl rfl, Fin.elim0, fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩
+
+/-- The real planar-radius count is bounded by the actual ordered crossing
+counts of the four manuscript rectangles. -/
+theorem planarSameScaleCount_le_two_add_actualOrderedCrossingZ
+    (ω : Environment) (x : Lattice) {t : ℝ} (ht : 32 ≤ t) :
+    ∃ d : Fin 4, planarSameScaleCount (normalizedHeight ω) x t ≤
+      2 + actualOrderedCrossingZ ω x t d ∧
+      2 + actualOrderedCrossingZ ω x t d ≤ 2 + ∑ d', actualOrderedCrossingZ ω x t d' := by
+  let E := fun C : Comp (normalizedHeight ω) => Classical.choice (nonempty_nativeExteriorEnclosure C)
+  have N := physicalGeometry_dkklm_of_enclosures (normalizedHeight_zero ω)
+    (normalizedHeight_oneLipschitz ω) E
+  obtain ⟨d, sign, hsign, hpaths⟩ := planarSameScaleCount_orderedCrossingFamily E N x ht
+  refine ⟨d, ?_, Nat.add_le_add_left (Finset.single_le_sum (fun _ _ => Nat.zero_le _)
+    (Finset.mem_univ d)) 2⟩
+  exact le_two_add_orderedCrossingCount hsign hpaths
 
 private theorem planarSameScaleCount_le_add_sourceCounts
     (h : Lattice → ℤ) (x : Lattice) {t : ℝ} (ht : 4 ≤ t) :

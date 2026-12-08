@@ -104,5 +104,25 @@ theorem revealExterior_bind_posterior (E : Finset (ℤ × ℤ))
       (uniformPosterior (revealExterior E S b)) = PMF.uniformOfFintype (ObservedHeight S b) :=
   bind_uniformPosterior (revealExterior E S b)
 
+/-- Retain the signed exterior of each height and replace the normalized
+interior by a fresh uniform height. The output law is the original law
+conditioned on the absolute observations. -/
+theorem uniformObserved_bind_splice (hED : E ⊆ D) (hE : EvenBoundary E)
+    (S : Set D) (b : D → ℤ) [Fintype (ObservedHeight S b)] [Nonempty (ObservedHeight S b)]
+    [Fintype (Height01 E)] [Nonempty (Height01 E)]
+    (H : ObservedHeight S b → ℤ)
+    (hH : ∀ h, LevelOnBoundary hED h.1 (H h))
+    (hS : ∀ v ∈ S, Retained (E := E) v) :
+    (PMF.uniformOfFintype (ObservedHeight S b)).bind
+      (fun h => (PMF.uniformOfFintype (Height01 E)).map
+        (fun k => (splice hED hE h.1 (H h) (hH h) k).1)) =
+      (PMF.uniformOfFintype (ObservedHeight S b)).map Subtype.val := by
+  have hsplice (h : ObservedHeight S b) :=
+    uniformPosterior_map_eq_splice hED hE S b h (H h) (hH h) hS
+  simp_rw [← hsplice]
+  have hmix := congrArg (PMF.map (fun h : ObservedHeight S b => h.1))
+    (revealExterior_bind_posterior E S b)
+  simpa only [PMF.map_bind, PMF.bind_map, Function.comp_def] using hmix
+
 end
 end SquareIce.RaySpinka.SearchExteriorPosterior

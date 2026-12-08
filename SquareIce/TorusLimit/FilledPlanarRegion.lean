@@ -103,6 +103,24 @@ theorem filledPlanarRegion_subset_closedBall {C : Set (ℝ × ℝ)} {c : ℝ × 
   exact not_isBounded_connectedComponentIn_of_outside
     (closure_minimal hC isClosed_closedBall) h hp
 
+/-- Filling the bounded complementary components preserves the diameter. -/
+theorem diam_filledPlanarRegion (C : Set (ℝ × ℝ)) (hC : Bornology.IsBounded C) :
+    diam (filledPlanarRegion C) = diam C := by
+  let d := diam C
+  have hd : 0 ≤ d := diam_nonneg
+  obtain ⟨R, hR⟩ := (isBounded_iff_subset_closedBall (0 : ℝ × ℝ)).mp hC
+  apply le_antisymm
+  · apply diam_le_of_forall_dist_le hd
+    intro p hp q hq
+    have hball : C ⊆ closedBall q d := by
+      intro x hx
+      rw [mem_closedBall, dist_comm]
+      exact filledPlanarRegion_subset_closedBall
+        (fun y hy => mem_closedBall.mpr (dist_le_diam_of_mem hC hy hx)) hq
+    exact filledPlanarRegion_subset_closedBall hball hp
+  · exact diam_mono (subset_filledPlanarRegion C)
+      (isBounded_closedBall.subset (filledPlanarRegion_subset_closedBall hR))
+
 /-- For a bounded planar region, the fill is the complement of its unbounded
 exterior component. Any point outside an enclosing box locates that component. -/
 theorem filledPlanarRegion_eq_compl_exterior {C : Set (ℝ × ℝ)} {c p : ℝ × ℝ} {r : ℝ}

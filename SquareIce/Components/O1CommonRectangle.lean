@@ -4,10 +4,10 @@ import SquareIce.TorusLimit.PolarGeometry
 
 set_option warningAsError true
 
-/-! Bounded candidate elaborated at fffeaee8: obtain the common rectangle
-directly from the actual dual fill and the innermost physical component.
-No rectangle contacts, uniform transverse bounds, or diameter identity are
-assumed. -/
+/-! # A common rectangle for nested component crossings
+
+Using the innermost component and the lattice dual fills, we find one
+rectangle crossed by the exterior circuits of all components in the band. -/
 
 open scoped BigOperators ENNReal
 open Set Classical MeasureTheory Filter
@@ -48,11 +48,11 @@ theorem physical_radius_le_of_component_subset_box {ω : Environment}
   exact dualRadius_le_one_add_two_mul_of_dualFill_subset_centeredFaceBox i
     C.finite_complementComponent_representative (physical_fill_subset_box C x R hsub)
 
-/-- The innermost actual component has a vertex outside the box of
-radius 2n; otherwise its radius is at most 1+4n<t. -/
-theorem physical_exists_far_vertex {ω : Environment}
+/-- The innermost component has a vertex outside the box of radius `2n`
+when its dual radius exceeds `t - 2`. -/
+theorem physical_exists_far_vertex_of_radius_bound {ω : Environment}
     (C : Comp (normalizedHeight ω)) (x : Lattice) {t : ℝ} (ht : 32≤t)
-    (hr : t < dualRadius (normalizedHeight ω) C.representative
+    (hr : t - 2 < dualRadius (normalizedHeight ω) C.representative
         C.finite_complementComponent_representative) :
     ∃ v∈C.1, v∉centeredFaceBox x (2*crossingN t) := by
   classical
@@ -65,6 +65,13 @@ theorem physical_exists_far_vertex {ω : Environment}
   push_cast at hbound
   have hn := cast_crossingN_le (show 0≤t by linarith)
   linarith
+
+theorem physical_exists_far_vertex {ω : Environment}
+    (C : Comp (normalizedHeight ω)) (x : Lattice) {t : ℝ} (ht : 32≤t)
+    (hr : t < dualRadius (normalizedHeight ω) C.representative
+        C.finite_complementComponent_representative) :
+    ∃ v∈C.1, v∉centeredFaceBox x (2*crossingN t) :=
+  physical_exists_far_vertex_of_radius_bound C x ht (by linarith)
 
 /-- Every vertex of the actual exterior circuit is adjacent to a face
 of its component. Since both the observation face and that component
@@ -260,12 +267,12 @@ theorem physical_bracket_vertices
 /-- One common direction for a finite nonempty same-scale physical family,
 obtained from its actual innermost component. Every circuit has the
 necessary extreme vertices and full transverse containment. -/
-theorem physical_common_rectangle
+theorem physical_common_rectangle_of_radius_bounds
     {ω : Environment} (E : ∀ C : Comp (normalizedHeight ω),NativeExteriorEnclosure C)
     (N : DKKLMInput (physicalGeometry E)) (x : Lattice) {t : ℝ} (ht : 32≤t)
     (s : Finset (Comp (normalizedHeight ω))) (hne : s.Nonempty)
     (hs : (physicalGeometry E).FiniteActiveAt s x)
-    (hscale : ∀ C∈s,t<(physicalGeometry E).radius C ∧
+    (hscale : ∀ C∈s,t - 2<(physicalGeometry E).radius C ∧
       (physicalGeometry E).radius C≤2*t) :
     ∃ d : Fin 4, ∀ C∈s,
       (∃ a∈(E C).walk.support,crossingProgress d (a-x)≤crossingStart (crossingN t) d) ∧
@@ -287,7 +294,8 @@ theorem physical_common_rectangle
       apply (G.intervalEnumeration N x s hs).monotone
       exact Nat.zero_le _
     exact hle
-  obtain ⟨z,hz,hfar⟩ := physical_exists_far_vertex i.1 x ht (hscale i.1 i.2).1
+  obtain ⟨z,hz,hfar⟩ :=
+    physical_exists_far_vertex_of_radius_bound i.1 x ht (hscale i.1 i.2).1
   obtain ⟨d,hd⟩ := exists_bracket_direction hfar
   have hzin : Pick.toReal z∈G.interior i.1 :=
     (E i.1).mem_interior_of_mem_component hz
@@ -299,6 +307,26 @@ theorem physical_common_rectangle
     ((E C).mem_interior_of_potential_ne_zero hx) hz' hd
   exact ⟨ha,hb,fun a ha => physical_exterior_order_bound (E C) ht hx
     (hscale C hC).2 ha d⟩
+
+/-- One common rectangle for the dual-radius band `(t, 2 * t]`. -/
+theorem physical_common_rectangle
+    {ω : Environment} (E : ∀ C : Comp (normalizedHeight ω), NativeExteriorEnclosure C)
+    (N : DKKLMInput (physicalGeometry E)) (x : Lattice) {t : ℝ} (ht : 32 ≤ t)
+    (s : Finset (Comp (normalizedHeight ω))) (hne : s.Nonempty)
+    (hs : (physicalGeometry E).FiniteActiveAt s x)
+    (hscale : ∀ C ∈ s, t < (physicalGeometry E).radius C ∧
+      (physicalGeometry E).radius C ≤ 2 * t) :
+    ∃ d : Fin 4, ∀ C ∈ s,
+      (∃ a ∈ (E C).walk.support, crossingProgress d (a - x) ≤ crossingStart (crossingN t) d) ∧
+      (∃ a ∈ (E C).walk.support, crossingStart (crossingN t) d + (crossingN t : ℤ) ≤
+        crossingProgress d (a - x)) ∧
+      (∀ a ∈ (E C).walk.support,
+        -(24 * (crossingN t : ℤ)) ≤ crossingOrder d (a - x) ∧
+          crossingOrder d (a - x) ≤ 24 * (crossingN t : ℤ)) := by
+  apply physical_common_rectangle_of_radius_bounds E N x ht s hne hs
+  intro C hC
+  obtain ⟨hlo, hup⟩ := hscale C hC
+  exact ⟨by linarith, hup⟩
 
 end
 end SquareIce.TorusLimit.O1PhysicalNesting

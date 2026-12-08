@@ -67,23 +67,6 @@ theorem diam_planeFill_eq_diam_oddFaces {h : Lattice → ℤ} {seed : Lattice}
   · apply diam_mono _ (planeFill_bounded h seed hC)
     exact image_mono (complementComponent_subset_dualFill hs hC)
 
-private lemma diam_filledPlanarRegion (C : Set (ℝ × ℝ)) (hC : Bornology.IsBounded C) :
-    diam (filledPlanarRegion C) = diam C := by
-  let d := diam C
-  have hd : 0 ≤ d := diam_nonneg
-  obtain ⟨R, hR⟩ := (isBounded_iff_subset_closedBall (0 : ℝ × ℝ)).mp hC
-  apply le_antisymm
-  · apply diam_le_of_forall_dist_le hd
-    intro p hp q hq
-    have hball : C ⊆ closedBall q d := by
-      intro x hx
-      rw [mem_closedBall, dist_comm]
-      exact filledPlanarRegion_subset_closedBall
-        (fun y hy => mem_closedBall.mpr (dist_le_diam_of_mem hC hy hx)) hq
-    exact filledPlanarRegion_subset_closedBall hball hp
-  · exact diam_mono (subset_filledPlanarRegion C)
-      (isBounded_closedBall.subset (filledPlanarRegion_subset_closedBall hR))
-
 private lemma fst_sub_add_two_le_diam_diamondCover {h : Lattice → ℤ}
     {seed a b : Lattice} (hC : (complementComponent h seed).Finite)
     (ha : a ∈ complementComponent h seed) (hb : b ∈ complementComponent h seed) :

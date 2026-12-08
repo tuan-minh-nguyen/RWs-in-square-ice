@@ -171,6 +171,119 @@ theorem le_actualOrderedCrossingZ_iff (ω : Environment) (x : (ℤ × ℤ)) (t :
       HasOrderedCrossings (normalizedHeight ω) x (crossingN t) d 1 (2 * j) :=
   le_orderedCrossingCount_iff _ _ _ _ _
 
+/-- Ordered crossings in a real rectangle of width `w` in the crossing
+direction and length `ℓ` along the starting side. The starting side is at
+progress `a` and starts are read in increasing order from `b`. -/
+def HasOrderedCrossingsInRectangle (h : (ℤ × ℤ) → ℤ) (d : Fin 4)
+    (a b w ℓ : ℝ) (sign : ℤ) (m : ℕ) : Prop :=
+  ∃ z : Fin m → ℤ × ℤ, StrictMono (fun i => crossingOrder d (z i)) ∧
+    ∀ i, ∃ (path : List (ℤ × ℤ)) (v : ℤ × ℤ),
+      path.head? = some (z i) ∧ path.getLast? = some v ∧
+      (crossingProgress d (z i) : ℝ) = a ∧ (crossingProgress d v : ℝ) = a + w ∧
+      (∀ u ∈ path, (crossingProgress d u : ℝ) ∈ Set.Icc a (a + w) ∧
+        (crossingOrder d u : ℝ) ∈ Set.Icc b (b + ℓ)) ∧
+      SignedAgreementPath h (if (i : ℕ) % 2 = 0 then sign else -sign) path
+
+/-- Centre of an aspect-48 rectangle containing all the lattice paths of
+the real rectangle of width `w` and aspect ratio at most 48. -/
+noncomputable def rectangleComparisonCenter (d : Fin 4) (a b w : ℝ) : ℤ × ℤ :=
+  let p := ⌊a⌋ - crossingStart ⌊w⌋₊ d
+  let q := ⌈b⌉ + 24 * (⌊w⌋₊ : ℤ)
+  if d = 0 ∨ d = 2 then (p, -q) else (q, -p)
+
+/-- A nonempty crossing family forces the progress endpoints to be integral.
+Rounding the transverse lower endpoint up retains all lattice vertices, so
+the same family crosses one of the aspect-48 rectangles. -/
+theorem hasOrderedCrossings_of_realRectangle {h : (ℤ × ℤ) → ℤ} {d : Fin 4}
+    {a b w ℓ : ℝ} (hw : 0 ≤ w) (hℓ : ℓ ≤ 48 * w) {sign : ℤ} {m : ℕ}
+    (hm : HasOrderedCrossingsInRectangle h d a b w ℓ sign m) :
+    HasOrderedCrossings h (rectangleComparisonCenter d a b w) ⌊w⌋₊ d sign m := by
+  by_cases hm0 : m = 0
+  · subst m
+    exact ⟨Fin.elim0, fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩
+  obtain ⟨z, hz, hpaths⟩ := hm
+  let i₀ : Fin m := ⟨0, Nat.pos_of_ne_zero hm0⟩
+  obtain ⟨_, v, _, _, hza, hvw, _, _⟩ := hpaths i₀
+  let Δ := crossingProgress d v - crossingProgress d (z i₀)
+  have hΔ : (Δ : ℝ) = w := by
+    simp only [Δ, Int.cast_sub, hza, hvw, add_sub_cancel_left]
+  have hΔ0 : 0 ≤ Δ := by exact_mod_cast (hΔ.symm ▸ hw)
+  have hΔcast : (Δ.toNat : ℝ) = (Δ : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hΔ0
+  let n := ⌊w⌋₊
+  have hn : (n : ℝ) = w := by
+    change (⌊w⌋₊ : ℝ) = w
+    rw [← hΔ, ← hΔcast, Nat.floor_natCast]
+  have ha : (⌊a⌋ : ℝ) = a := by rw [← hza, Int.floor_intCast]
+  let x := rectangleComparisonCenter d a b w
+  have haxes : crossingProgress d x = ⌊a⌋ - crossingStart n d ∧
+      crossingOrder d x = ⌈b⌉ + 24 * (n : ℤ) := by
+    by_cases hd : d = 0 ∨ d = 2 <;>
+      simp [x, n, rectangleComparisonCenter, crossingProgress, crossingOrder, hd]
+  have hprogress (u : ℤ × ℤ) :
+      crossingProgress d (u - x) = crossingProgress d u - crossingProgress d x := by
+    by_cases hd : d = 0 ∨ d = 2
+    · simp [crossingProgress, hd]
+    · simp [crossingProgress, hd]
+      omega
+  have horder (u : ℤ × ℤ) :
+      crossingOrder d (u - x) = crossingOrder d u - crossingOrder d x := by
+    by_cases hd : d = 0 ∨ d = 2
+    · simp [crossingOrder, hd]
+      omega
+    · simp [crossingOrder, hd]
+  change HasOrderedCrossings h x n d sign m
+  refine ⟨z, fun i j hij => ?_, fun i => ?_⟩
+  · change crossingOrder d (z i - x) < crossingOrder d (z j - x)
+    simpa only [horder, sub_lt_sub_iff_right] using hz hij
+  · obtain ⟨path, e, hhead, hlast, hstart, hend, hsupp, hp⟩ := hpaths i
+    have hstart' : crossingProgress d (z i) = ⌊a⌋ := by exact_mod_cast hstart.trans ha.symm
+    have hendCast : (crossingProgress d e : ℝ) = (⌊a⌋ : ℝ) + (n : ℝ) := by rwa [ha, hn]
+    have hend' : crossingProgress d e = ⌊a⌋ + (n : ℤ) := by exact_mod_cast hendCast
+    refine ⟨path, e, hhead, hlast, ?_, ?_, ?_, hp⟩
+    · rw [hprogress, hstart', haxes.1]
+      omega
+    · rw [hprogress, hend', haxes.1]
+      omega
+    · intro u hu
+      obtain ⟨⟨hup, huq⟩, ⟨hul, hur⟩⟩ := hsupp u hu
+      have ha' : ⌊a⌋ ≤ crossingProgress d u := by exact_mod_cast (ha.trans_le hup)
+      have hb' : crossingProgress d u ≤ ⌊a⌋ + (n : ℤ) := by
+        exact_mod_cast (show (crossingProgress d u : ℝ) ≤ (⌊a⌋ : ℝ) + (n : ℝ) by rwa [ha, hn])
+      have hl' : ⌈b⌉ ≤ crossingOrder d u := Int.ceil_le.mpr hul
+      have hr' : crossingOrder d u ≤ ⌈b⌉ + 48 * (n : ℤ) := by
+        exact_mod_cast (show (crossingOrder d u : ℝ) ≤ (⌈b⌉ : ℝ) + 48 * (n : ℝ) by
+          rw [hn]
+          linarith [Int.le_ceil b])
+      rw [mem_crossingRectangle_iff d, hprogress, horder, haxes.1, haxes.2]
+      omega
+
+/-- Maximum even length of a positive-first crossing family in the real
+rectangle. -/
+noncomputable def realOrderedCrossingCount (h : (ℤ × ℤ) → ℤ) (d : Fin 4)
+    (a b w ℓ : ℝ) : ℕ := by
+  classical
+  exact 2 * Nat.findGreatest (fun m => HasOrderedCrossingsInRectangle h d a b w ℓ 1 (2 * m))
+    (24 * ⌊w⌋₊)
+
+theorem le_realOrderedCrossingCount_iff (h : (ℤ × ℤ) → ℤ) (d : Fin 4)
+    {a b w ℓ : ℝ} (hw : 0 ≤ w) (hℓ : ℓ ≤ 48 * w) (m : ℕ) :
+    2 * m ≤ realOrderedCrossingCount h d a b w ℓ ↔
+      HasOrderedCrossingsInRectangle h d a b w ℓ 1 (2 * m) := by
+  classical
+  let p := fun j => HasOrderedCrossingsInRectangle h d a b w ℓ 1 (2 * j)
+  have h0 : p 0 := ⟨Fin.elim0, fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩
+  have hp : p (Nat.findGreatest p (24 * ⌊w⌋₊)) := Nat.findGreatest_spec (Nat.zero_le _) h0
+  constructor
+  · intro hm
+    obtain ⟨z, hz, hpaths⟩ := hp
+    change 2 * m ≤ 2 * Nat.findGreatest p (24 * ⌊w⌋₊) at hm
+    refine ⟨z ∘ Fin.castLE hm, hz.comp (Fin.strictMono_castLE hm), fun i => ?_⟩
+    exact hpaths (Fin.castLE hm i)
+  · intro hm
+    have hlength := (hasOrderedCrossings_of_realRectangle hw hℓ hm).length_le
+    have hbound : m ≤ 24 * ⌊w⌋₊ := by omega
+    exact Nat.mul_le_mul_left 2 (Nat.le_findGreatest hbound hm)
+
 /-- Every vertex of any of the four rectangles is in this finite box. -/
 lemma mem_centeredFaceBox_of_mem_crossingRectangle {x z : (ℤ × ℤ)} {n : ℕ}
     {d : Fin 4} (hz : integerToPlane z ∈ crossingRectangle x n d) :
@@ -192,6 +305,22 @@ private lemma signedAgreementPath_congr {h g : (ℤ × ℤ) → ℤ} {sign : ℤ
   · apply List.IsChain.imp_of_mem_imp _ hp.2
     intro u v hu hv hadj
     simpa only [AgreementDiagonal, evenSpin, heq u hu, heq v hv] using hadj
+
+/-- The vertices of one witnessing family determine that its ordered
+crossings persist under changes elsewhere. -/
+theorem HasOrderedCrossingsInRectangle.exists_finite_witness
+    {h : (ℤ × ℤ) → ℤ} {d : Fin 4} {a b w ℓ : ℝ} {sign : ℤ} {m : ℕ}
+    (hm : HasOrderedCrossingsInRectangle h d a b w ℓ sign m) :
+    ∃ s : Finset (ℤ × ℤ), ∀ g : (ℤ × ℤ) → ℤ, (∀ v ∈ s, h v = g v) →
+      HasOrderedCrossingsInRectangle g d a b w ℓ sign m := by
+  classical
+  obtain ⟨z, hz, hpaths⟩ := hm
+  choose path endpt hhead hlast hstart hend hsupp hsign using hpaths
+  refine ⟨Finset.univ.biUnion (fun i => (path i).toFinset), fun g hg => ⟨z, hz, fun i => ?_⟩⟩
+  refine ⟨path i, endpt i, hhead i, hlast i, hstart i, hend i, hsupp i, ?_⟩
+  apply signedAgreementPath_congr _ (hsign i)
+  intro v hv
+  exact hg v (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, List.mem_toFinset.mpr hv⟩)
 
 /-- The ordered events depend only on the heights in the rectangle. -/
 theorem hasOrderedCrossings_congr {h g : (ℤ × ℤ) → ℤ} {x : (ℤ × ℤ)} {n m : ℕ}

@@ -250,23 +250,21 @@ lemma sign_eq_initial_parity_of_alternating {k : ℕ} (s : Fin (k+1) → ℤ)
   intro i
   exact H i.val i.isLt
 
-/-- On every nonempty finite interval of active physical components in the
-radius band `(t,2t]`, all `s.card` components contribute an actual ordered
-crossing family in one common manuscript rectangle.  The paths occur on the
-respective original exterior circuits and have the physical alternating signs;
-this is a finite, pointwise construction, not an all-environment band theorem. -/
-theorem physical_nonempty_orderedCrossingFamily
+/-- For a nonempty finite interval of active components with dual radii in
+`(t - 2, 2 * t]`, the exterior circuits supply one ordered alternating
+crossing per component in a common rectangle. -/
+theorem physical_nonempty_orderedCrossingFamily_of_radius_bounds
     {ω : Environment} (E : ∀ C : Comp (normalizedHeight ω), NativeExteriorEnclosure C)
     (N : DKKLMInput (physicalGeometry E)) (x : Lattice) {t : ℝ} (ht : 32 ≤ t)
     (s : Finset (Comp (normalizedHeight ω))) (hne : s.Nonempty)
     (hs : (physicalGeometry E).FiniteActiveAt s x)
     (hinterval : (physicalGeometry E).IntervalClosedAt s x)
-    (hscale : ∀ C ∈ s, t < (physicalGeometry E).radius C ∧
+    (hscale : ∀ C ∈ s, t - 2 < (physicalGeometry E).radius C ∧
       (physicalGeometry E).radius C ≤ 2*t) :
     ∃ d : Fin 4, ∃ sign : ℤ, (sign = 1 ∨ sign = -1) ∧
       HasOrderedCrossings (normalizedHeight ω) x (crossingN t) d sign s.card := by
   classical
-  obtain ⟨d,hrect⟩ := physical_common_rectangle E N x ht s hne hs hscale
+  obtain ⟨d,hrect⟩ := physical_common_rectangle_of_radius_bounds E N x ht s hne hs hscale
   have hn : 0 < crossingN t := by
     have hf := Nat.lt_floor_add_one (t/8)
     change t/8 < (crossingN t : ℝ)+1 at hf
@@ -346,6 +344,22 @@ theorem physical_nonempty_orderedCrossingFamily
   have hkcard : s.card = k+1 := by
     simpa only [Fintype.card_coe] using hk
   exact ⟨d,sign 0,G.boundarySign_values (e 0).1,by simpa only [hkcard] using hcross⟩
+
+/-- Ordered crossings for the dual-radius band `(t, 2 * t]`. -/
+theorem physical_nonempty_orderedCrossingFamily
+    {ω : Environment} (E : ∀ C : Comp (normalizedHeight ω), NativeExteriorEnclosure C)
+    (N : DKKLMInput (physicalGeometry E)) (x : Lattice) {t : ℝ} (ht : 32 ≤ t)
+    (s : Finset (Comp (normalizedHeight ω))) (hne : s.Nonempty)
+    (hs : (physicalGeometry E).FiniteActiveAt s x)
+    (hinterval : (physicalGeometry E).IntervalClosedAt s x)
+    (hscale : ∀ C ∈ s, t < (physicalGeometry E).radius C ∧
+      (physicalGeometry E).radius C ≤ 2 * t) :
+    ∃ d : Fin 4, ∃ sign : ℤ, (sign = 1 ∨ sign = -1) ∧
+      HasOrderedCrossings (normalizedHeight ω) x (crossingN t) d sign s.card := by
+  apply physical_nonempty_orderedCrossingFamily_of_radius_bounds E N x ht s hne hs hinterval
+  intro C hC
+  obtain ⟨hlo, hup⟩ := hscale C hC
+  exact ⟨by linarith, hup⟩
 
 /-- Nontrivial exact-count client: after deleting at most the first negative
 crossing and an odd tail, a `2*j+2` physical component lower bound gives at

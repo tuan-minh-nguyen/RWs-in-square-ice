@@ -1,6 +1,7 @@
 import SquareIce.Components.O1ExactCrossingSourceTransfer
 import SquareIce.Components.ActualStrictAnnulusInterface
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
+import SquareIce.TorusLimit.PlanarComponentRadius
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -106,6 +107,44 @@ theorem measure_twoOrientationNestedCircuit_compl_le_of_source
         (S.arm_plus (Pick.toReal seed) R r 1 hr hrR hshift)
         (S.arm_minus (Pick.toReal seed) R r 1 hr hrR hshift)
     _ = ENNReal.ofReal (2 * (r / R) ^ S.beta) := by norm_num
+
+/-- The planar-radius event in Lemma 3.5 is contained in the first-defect
+event for the real annulus with radii `4` and `L / 8`. -/
+theorem planarComponentRadiusGt_subset_firstDefect (seed : Lattice)
+    {L : ℝ} (hL : 64 ≤ L) (hshift : (4 : ℝ) + 1 ≤ L / 8 - 1) :
+    {ω : Environment | PlanarComponentRadiusGt (normalizedHeight ω) seed L} ⊆
+      {ω : Environment | 1 ≤ actualContinuousK ω (Pick.toReal seed) 4 (L / 8) hshift} := by
+  intro ω hbad
+  change 1 ≤ actualContinuousK ω (Pick.toReal seed) 4 (L / 8) hshift
+  by_contra! hno
+  have hzero : actualContinuousK ω (Pick.toReal seed) 4 (L / 8) hshift = 0 := by omega
+  have hc := (actualContinuousK_eq_zero_iff ω (Pick.toReal seed) hshift).mp hzero
+  obtain ⟨A⟩ := nonempty_jordanNestedSignedCircuits_of_continuousNestedCircuit
+    (by norm_num : (0 : ℝ) ≤ 4) (by linarith : (0 : ℝ) ≤ L / 8) hc.1
+  have hfill := filledPlanarComponent_subset_closedBall_of_surroundingAgreementCircuit
+    A.inner_signed A.inner_ann A.inner_inside
+  have hbounded := Metric.isBounded_closedBall.subset ((subset_filledPlanarRegion _).trans hfill)
+  have hdiam := Metric.diam_le_of_subset_closedBall (Nat.cast_nonneg _) hfill
+  have hfloor : (⌊L / 8⌋₊ : ℝ) ≤ L / 8 := Nat.floor_le (by linarith)
+  exact hbad.elim (fun h => h hbounded) (fun h => by linarith)
+
+/-- Lemma 3.5 from the first-defect bound of Proposition 3.4, with the radius
+of the actual planar fill and the prefactor `2 * 32 ^ β`. -/
+theorem measure_planarComponentRadiusGt_le_of_source
+    {Ω : Type*} [MeasurableSpace Ω] {D : StationaryModel} {μ : Measure Ω}
+    {arrows : Ω → Environment} {height : Ω → Lattice → ℤ}
+    (S : SourceInput D μ arrows height) (seed : Lattice) {L : ℝ} (hL : 64 ≤ L) :
+    D.π {ω | PlanarComponentRadiusGt (normalizedHeight ω) seed L} ≤
+      ENNReal.ofReal (2 * (32 / L) ^ S.beta) := by
+  have hshift : (4 : ℝ) + 1 ≤ L / 8 - 1 := by linarith
+  have htail := (toCrossingArmTails S).quadratic_arm_tail seed (L / 8) 4 1
+    (by norm_num) (by linarith)
+  simp only [toCrossingArmTails_K_valid S _ seed hshift, Nat.cast_one, one_pow, mul_one] at htail
+  calc
+    _ ≤ D.π {ω | 1 ≤ actualContinuousK ω (Pick.toReal seed) 4 (L / 8) hshift} :=
+      measure_mono (planarComponentRadiusGt_subset_firstDefect seed hL hshift)
+    _ ≤ ENNReal.ofReal (2 * (4 / (L / 8)) ^ S.beta) := htail
+    _ = _ := by rw [div_div_eq_mul_div]; norm_num
 
 /-- Zero of the packaged continuous counter traps the actual component at the
 prescribed real scale. -/

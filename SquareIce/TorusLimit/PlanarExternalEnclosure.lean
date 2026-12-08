@@ -3,6 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.TorusLimit.PlanarExternalNoncrossing
+import SquareIce.TorusLimit.PlaneAgreementComponents
 import SquareIce.TorusLimit.DKKLMIntermediateLevelNesting
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 import SquareIce.Components.EnclosingCircuitProbability
@@ -13,11 +14,8 @@ import SquareIce.Components.EnclosingCircuitProbability
 An ordered cycle identified with the literal planar external boundary really
 surrounds its bounded odd component. More generally, every face where the
 native component potential is nonzero lies in the bounded Jordan side of that
-circuit. The extension uses zero-form paths and exact potentials at
-circuit vertices, not an arbitrary continuum-fill identification.
-
-This is deterministic enclosure geometry, not parent order, sign
-alternation, or probability.
+circuit. We identify the filled region and its diameter using the external
+boundary.
 -/
 
 set_option warningAsError true
@@ -244,6 +242,89 @@ theorem mem_interior_of_mem_component
     toReal_mem_planarComponent_of_mem_complementComponent C.2.2.choose_spec.1 hvC
   exact (connectedComponentIn_subset _ _ hvPlanar) (hpAgreement hb)
 
+/-- The filled planar component is the union of its literal external
+boundary and the bounded side of that boundary. -/
+theorem filledPlanarRegion_eq_interior_union_boundary
+    {h : Lattice → ℤ} (C : BoundedOddComponent h) {r : Lattice}
+    {p : (dualBoundaryGraph C.1).Walk r r} (hp : p.IsCycle)
+    (hexternal : ∀ {u z : Lattice}, s(u, z) ∈ p.edges ↔
+      (u, z) ∈ planarExternalBoundaryEdges h
+        (connectedComponentIn (embeddedAgreementEdges h)ᶜ
+          (Pick.toReal C.representative)))
+    (cc : SignedAgreementCircuit h (C.potential C.representative) p.support) :
+    filledPlanarRegion (connectedComponentIn (embeddedAgreementEdges h)ᶜ
+      (Pick.toReal C.representative)) =
+      boundedComplementInterior (agreementCircuitPolygon cc) ∪
+        (agreementCircuitPolygon cc).boundary := by
+  let Cplane := connectedComponentIn (embeddedAgreementEdges h)ᶜ
+    (Pick.toReal C.representative)
+  let P := agreementCircuitPolygon cc
+  have hboundary : P.boundary ⊆ closure Cplane := by
+    intro x hx
+    obtain ⟨u, z, _, he, hxseg⟩ := exists_external_segment_of_mem_circuitBoundary
+      C p cc hexternal hx
+    exact (he.2 hxseg).1
+  have hrep : C.representative ∈ C.1 := by
+    rw [← C.complementComponent_representative]
+    exact seed_mem_complementComponent h _
+  have hi := mem_interior_of_mem_component C hp hexternal cc hrep
+  have hinside : Cplane ⊆ boundedComplementInterior P := by
+    intro x hx
+    have hx' := planarComponent_subset_of_surroundingAgreementCircuit cc hx
+    refine ⟨connectedComponentIn_subset _ _ hx', ?_⟩
+    change Bornology.IsBounded (connectedComponentIn (agreementCircuitPolygon cc).boundaryᶜ x)
+    rw [← connectedComponentIn_eq hx']
+    exact hi.2
+  change filledPlanarRegion Cplane = boundedComplementInterior P ∪ P.boundary
+  apply Subset.antisymm
+  · intro x hx
+    by_contra hout
+    have hxB : x ∈ P.boundaryᶜ := fun h => hout (Or.inr h)
+    let U := connectedComponentIn P.boundaryᶜ x
+    have hUnbounded : ¬ Bornology.IsBounded U := fun h => hout (Or.inl ⟨hxB, h⟩)
+    have hUopen : IsOpen U := (Pick.boundary_isClosed P).isOpen_compl.connectedComponentIn
+    have hdis : Cplane ⊆ Uᶜ := by
+      intro y hy hyU
+      have hbound := (hinside hy).2
+      rw [← connectedComponentIn_eq hyU] at hbound
+      exact hUnbounded hbound
+    have hUsub : U ⊆ (closure Cplane)ᶜ := by
+      intro y hy hcl
+      exact (closure_minimal hdis hUopen.isClosed_compl hcl) hy
+    change Bornology.IsBounded (connectedComponentIn (closure Cplane)ᶜ x) at hx
+    exact hUnbounded (hx.subset (isPreconnected_connectedComponentIn.subset_connectedComponentIn
+      (mem_connectedComponentIn hxB) hUsub))
+  · intro x hx
+    rcases hx with hi | hb
+    · exact hi.2.subset (connectedComponentIn_mono x (compl_subset_compl.mpr hboundary))
+    · change Bornology.IsBounded (connectedComponentIn (closure Cplane)ᶜ x)
+      rw [connectedComponentIn_eq_empty (by simpa using hboundary hb)]
+      exact Bornology.isBounded_empty
+
+/-- An exhaustive external circuit has the same supremum diameter as the
+filled planar region of its component. -/
+theorem diam_filledPlanarRegion_eq_diam_circuitBoundary
+    {h : Lattice → ℤ} (C : BoundedOddComponent h) {r : Lattice}
+    {p : (dualBoundaryGraph C.1).Walk r r} (hp : p.IsCycle)
+    (hexternal : ∀ {u z : Lattice}, s(u, z) ∈ p.edges ↔
+      (u, z) ∈ planarExternalBoundaryEdges h
+        (connectedComponentIn (embeddedAgreementEdges h)ᶜ
+          (Pick.toReal C.representative)))
+    (cc : SignedAgreementCircuit h (C.potential C.representative) p.support) :
+    diam (filledPlanarRegion (connectedComponentIn (embeddedAgreementEdges h)ᶜ
+      (Pick.toReal C.representative))) = diam (agreementCircuitPolygon cc).boundary := by
+  let P := agreementCircuitPolygon cc
+  have hfill : boundedComplementInterior P ∪ P.boundary = filledPlanarRegion P.boundary := by
+    ext x
+    change (x ∉ P.boundary ∧ Bornology.IsBounded (connectedComponentIn P.boundaryᶜ x)) ∨
+      x ∈ P.boundary ↔ Bornology.IsBounded (connectedComponentIn (closure P.boundary)ᶜ x)
+    rw [(Pick.boundary_isClosed P).closure_eq]
+    by_cases hx : x ∈ P.boundary
+    · rw [connectedComponentIn_eq_empty (by simpa using hx)]
+      simp [hx, Bornology.isBounded_empty]
+    · simp [hx]
+  rw [filledPlanarRegion_eq_interior_union_boundary C hp hexternal cc, hfill]
+  exact diam_filledPlanarRegion _ (Pick.boundary_isCompact P).isBounded
 
 private lemma adjacent_sides_of_dualBoundaryAdj {F : Set Lattice} {u z : Lattice}
     (hd : dualBoundaryAdj F u z) :
