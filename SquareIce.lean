@@ -1113,6 +1113,7 @@ import SquareIce.Analysis.RealRadiusQaddActual
 import SquareIce.Analysis.RealRadiusQheight
 import SquareIce.Analysis.RealPlanarTransverseScale
 import SquareIce.Analysis.RealRadiusQheightActual
+import SquareIce.Analysis.RealPlanarSourceNormalization
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
 -- Wave 100 accepted bounded directions D, H, F and E.
@@ -2544,6 +2545,7 @@ import SquareIce.Probability.PositiveCommonInteriorClient
 import SquareIce.Components.O1ExactCrossingSourceTransfer
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.Probability.RaySpinkaStoppedProposition41
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Components.O1CommonPlanePhysicalInterface
 import SquareIce.Probability.RaySpinkaProtectedSourceScaleBridge
 import SquareIce.Probability.RaySpinkaSurvivingReturnFibres

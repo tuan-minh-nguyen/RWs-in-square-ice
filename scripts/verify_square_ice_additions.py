@@ -844,6 +844,7 @@ AUDITS = [
     "RealRadiusQheightAudit.lean",
     "RealPlanarTransverseScaleAudit.lean",
     "RealRadiusQheightActualAudit.lean",
+    "RealPlanarSourceNormalizationAudit.lean",
     "RaySpinkaReturnWindowAudit.lean",
     "FiniteAlternatingAudit.lean",
     "RaySpinkaCor43ReturnGeometryAudit.lean",
