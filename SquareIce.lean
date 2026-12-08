@@ -1429,6 +1429,8 @@ import SquareIce.Components.NativeNormalizedOmittedL4Tail
 import SquareIce.Components.NativeNormalizedOmittedL4TailClient
 
 import SquareIce.Components.FullPlaneCoherentSignLaw
+import SquareIce.Components.SelectedSpinMeasurability
+import SquareIce.Components.FullPlaneConditionalSigns
 import SquareIce.Components.PositiveConditionalSignLaw
 
 import SquareIce.Components.FullPlaneCoherentSignLawClient
