@@ -1,6 +1,6 @@
-import SquareIce.Probability.RaySpinkaFiniteHistorySecondResamplingClient
+import SquareIce.Probability.RaySpinkaActualInitialDomains
 import SquareIce.Probability.RaySpinkaProperLimitIdentification
-import SquareIce.Probability.RaySpinkaActualInitialMarginalClient
+import SquareIce.Probability.RaySpinkaSourceProcessEstimate
 
 set_option warningAsError true
 set_option autoImplicit false
@@ -285,8 +285,7 @@ private theorem exists_properLargeLawLimit_of_historyComparisons
     (fun n => extendedColoringProbability (D n)) (by simpa only [rawLargeLaw] using hraw)
   exact ⟨μ, hμ⟩
 
-/-- Literal adapted source inputs on one retained finite history.  There is
-no whole-observation probability, limit, exhaustion or coupling field. -/
+/-- The geometry and conditional estimates for one retained exploration. -/
 structure ProtectedHistoryInput
     {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
     (μ : @Measure Ω (inferInstance : MeasurableSpace Ω)) [IsProbabilityMeasure μ]
@@ -294,15 +293,14 @@ structure ProtectedHistoryInput
     {v : Lattice} (prime : ℕ → Ω → Option (Finset Lattice))
     (success : ℕ → Ω → Prop)
     (colors : Ω → (Lattice → ZMod 3) × (Lattice → ZMod 3))
-    (C₀ r q L rObs t : ℕ) (C c theta b epsilon ell K : ℝ) : Prop where
-  commonAgreement : ∀ i ω D, success i ω → prime i ω = some D →
+    (C₀ r q L : ℕ) (C c b : ℝ) : Prop where
+  commonAgreement : ∀ᵐ ω ∂μ, ∀ i D, success i ω → prime i ω = some D →
     ∀ z ∈ D, (colors ω).1 z = (colors ω).2 z
   scaleMonotone : ∀ i ω,
     sourceScale v (prime (i + 1) ω) ≤ sourceScale v (prime i ω)
   initialEnclosure : ∀ ω, ∃ D, prime 0 ω = some D ∧
     vertexBox v (2 ^ (q + L)) ⊆ D
   initialThreshold : C₀ * r ≤ 2 ^ q
-  initialLoss : ell ≤ (L : ℝ)
   lossMeasurable : ∀ i, StronglyMeasurable[ℱ (i + 1)]
     (fun ω => (sourceLoss v prime i ω : ℝ))
   conditionalDecrement : ∀ i, ∀ᵐ ω ∂(μ.trim (ℱ.le i)), ∀ u : ℕ,
@@ -315,7 +313,6 @@ structure ProtectedHistoryInput
       (protectedNonSuccessEvent v prime success C₀ r (2 * j))),
     b ≤ (condExpKernel (mΩ := inferInstance) μ (ℱ (2 * j)) ω).real
       {ω' | protectedTau success (2 * (j + 1)) ω' ≤ 2 * (j + 1)}
-  logarithmicScale : -Real.log ((rObs : ℝ) / t) / Real.log 2 ≤ ell + K
 
 /-- The canonical protected proof turns the literal history inputs into the
 whole-observation estimate.  This is a theorem, not a field of the input. -/
@@ -327,23 +324,33 @@ private theorem disagreement_le_of_protectedHistoryInput
     {success : ℕ → Ω → Prop}
     {colors : Ω → (Lattice → ZMod 3) × (Lattice → ZMod 3)}
     {I : Finset Lattice} {C₀ r q L rObs t : ℕ}
-    {C c theta b epsilon ell K : ℝ}
-    (H : ProtectedHistoryInput (v := v) μ ℱ prime success colors C₀ r q L rObs t
-      C c theta b epsilon ell K)
+    {C c theta b epsilon K : ℝ}
+    (H : ProtectedHistoryInput (v := v) μ ℱ prime success colors C₀ r q L C c b)
     (hI : I ⊆ vertexBox v r)
     (hC₀ : 1 ≤ C₀) (hrObs : 0 < rObs) (hrt : rObs ≤ t)
     (hC : 1 ≤ C) (hc : 0 < c) (hθ : 0 < theta) (hθc : theta < c / 4)
     (hb0 : 0 < b) (hb1 : b < 1) (hepsilon : 0 < epsilon)
     (hepsM : epsilon * Real.log (1 + (2 * C * Real.exp c) * theta /
-      (c / 4 - theta)) ≤ theta / 2) (hell : 0 ≤ ell) :
+      (c / 4 - theta)) ≤ theta / 2)
+    (hscale : -Real.log ((rObs : ℝ) / t) / Real.log 2 ≤ (L : ℝ) + K) :
     μ.real {ω | colors ω ∈ interiorDisagreement I} ≤
       protectedPowerConstant theta b epsilon K *
         ((rObs : ℝ) / t) ^ protectedPowerAlpha theta b epsilon := by
-  exact measureReal_finalDisagreement_le_power_of_cited_source
-    hI H.commonAgreement H.scaleMonotone H.initialEnclosure H.initialThreshold
-    H.initialLoss H.lossMeasurable hC hc hθ hθc H.conditionalDecrement
-    H.successMeasurable H.gateMeasurable H.twoAttempt hC₀ hrObs hrt hb0 hb1
-    hepsilon hepsM hell H.logarithmicScale
+  have h := measureReal_finalDisagreement_le_power_after_initial_steps_of_ae_agreement
+    (initialSteps := 0) (ell := (L : ℝ)) hI H.commonAgreement H.scaleMonotone
+    H.initialEnclosure H.initialThreshold le_rfl H.lossMeasurable hC hc hθ hθc
+    H.conditionalDecrement H.successMeasurable H.gateMeasurable
+    (by
+      intro j
+      let bound (i n : ℕ) : Prop :=
+        ∀ᵐ ω ∂(μ.restrict (protectedNonSuccessEvent v prime success C₀ r i)),
+          b ≤ (condExpKernel (mΩ := inferInstance) μ (ℱ i) ω).real
+            {ω' | protectedTau success n ω' ≤ n}
+      change bound (0 + 2 * j) (0 + 2 * (j + 1))
+      rw [Nat.zero_add, Nat.zero_add]
+      exact H.twoAttempt j) hC₀ hrObs hrt hb0 hb1
+    hepsilon hepsM (Nat.cast_nonneg _) hscale
+  simpa only [pow_zero, one_mul, protectedPowerConstant] using h
 
 /-- Reindex one finite history after a finite prefix.  Eventual strict
 inclusion, exterior factorization and protected estimates therefore suffice;
@@ -395,14 +402,10 @@ private theorem nonempty_coupling_of_eventualActualHistory
     exact (hN (n + N) (by omega)).2.1
   · exact Filter.Eventually.of_forall fun n => (hN (n + N) (by omega)).2.2
 
-/-- **Actual protected histories construct one full-plane law and all
-whole-observation second-resampling couplings.**
-
-The only probabilistic inputs are the original history marginals, retained
-exterior factorization and `ProtectedHistoryInput` fields.  In particular there
-is no convergence, exhaustion, finite whole-box bound, existing limiting law,
-or vanishing-probability premise.  The actual diamonds supply large-domain
-exhaustion and eventual strict inclusion. -/
+/-- From the finite history laws at separated scales we construct a proper
+full-plane limit and the whole-region couplings. The loss budget uses the
+initial width at each pair of scales. At bounded ratios we use the independent
+product of the limiting law. -/
 theorem exists_properLimit_and_protectedHistoryCouplings
     {Ω : ℕ → ℕ → ℕ → Type*}
     [∀ ρ k n, Fintype (Ω ρ k n)] [∀ ρ k n, MeasurableSpace (Ω ρ k n)]
@@ -430,9 +433,9 @@ theorem exists_properLimit_and_protectedHistoryCouplings
     (ℱ : ∀ ρ k n, Filtration ℕ (inferInstance : MeasurableSpace (Ω ρ k n)))
     (prime : ∀ ρ k n, ℕ → Ω ρ k n → Option (Finset Lattice))
     (success : ∀ ρ k n, ℕ → Ω ρ k n → Prop)
-    (S : ℕ → Set Lattice) (q L : ℕ → ℕ → ℕ) (v : Lattice)
-    {C₀ : ℕ} {C c theta b epsilon ell K : ℝ}
-    (hind : ∀ ρ k, 0 < ρ → ρ ≤ k → ∀ᶠ n in atTop,
+    (S : ℕ → Set Lattice) (v : Lattice)
+    {C₀ : ℕ} {C c theta b epsilon : ℝ}
+    (hind : ∀ ρ k, 0 < ρ → 128 * (C₀ * ρ) ≤ k → ∀ᶠ n in atTop,
       ∀ (u : (↥(((sourceLargeDiamond 0 n).enclosed : Set Lattice) \ S k) → ZMod 3) → ℝ)
         (w : Coloring (squareLatticeModel (sourceSmallDiamond (8 * k)).enclosed 0 1) → ℝ),
       Coupling.expect (law ρ k n) (fun ω =>
@@ -441,76 +444,119 @@ theorem exists_properLimit_and_protectedHistoryCouplings
       Coupling.expect (law ρ k n) (fun ω =>
         u (fun z => extendColor (sourceLargeDiamond 0 n).enclosed (f ρ k n ω) z.1)) *
       Coupling.expect (law ρ k n) (fun ω => w (g ρ k n ω)))
-    (hdata : ∀ ρ k, 0 < ρ → ρ ≤ k → ∀ᶠ n in atTop,
-      ProtectedHistoryInput (v := v) (law ρ k n).toMeasure (ℱ ρ k n)
-        (prime ρ k n) (success ρ k n)
-        (fun ω => (extendColor (sourceLargeDiamond 0 n).enclosed (f ρ k n ω),
-          extendColor (sourceSmallDiamond (8 * k)).enclosed (g ρ k n ω)))
-        C₀ ρ (q ρ k) (L ρ k) ρ k C c theta b epsilon ell K)
+    (hdata : ∀ ρ k, 0 < ρ → 128 * (C₀ * ρ) ≤ k →
+      let q := Nat.clog 2 (C₀ * (ρ + 1))
+      let L := Nat.log 2 (k / 16) - q
+      ∀ᶠ n in atTop,
+        ProtectedHistoryInput (v := v) (law ρ k n).toMeasure (ℱ ρ k n)
+          (prime ρ k n) (success ρ k n)
+          (fun ω => (extendColor (sourceLargeDiamond 0 n).enclosed (f ρ k n ω),
+            extendColor (sourceSmallDiamond (8 * k)).enclosed (g ρ k n ω)))
+          C₀ ρ q L C c b)
     (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hθ : 0 < theta) (hθc : theta < c / 4)
     (hb0 : 0 < b) (hb1 : b < 1) (hepsilon : 0 < epsilon)
     (hepsM : epsilon * Real.log (1 + (2 * C * Real.exp c) * theta /
-      (c / 4 - theta)) ≤ theta / 2) (hell : 0 ≤ ell) :
+      (c / 4 - theta)) ≤ theta / 2) :
+    let α := protectedPowerAlpha theta b epsilon
+    let K := Real.log (128 * (C₀ : ℝ)) / Real.log 2
+    let A := max (2 * protectedPowerConstant theta b epsilon K) ((128 * (C₀ : ℝ)) ^ α)
     ∃ μ : ProbabilityMeasure ProperColoring,
       Tendsto (fun n => extendedColoringProbability
         (sourceLargeDiamond 0 n).enclosed) atTop (𝓝 μ) ∧
+      0 < α ∧ 0 < A ∧
       ∀ ρ, 0 < ρ →
-        (∀ I : Finset Lattice, (I : Set Lattice) ⊆ vertexBox v ρ → ∀ᶠ k in atTop,
+        (∀ k : ℕ, ρ ≤ k → ∀ I : Finset Lattice, (I : Set Lattice) ⊆ vertexBox v ρ →
           Nonempty (ProperInteriorExteriorCoupling μ (Set.univ \ S k) I
-            (2 * (protectedPowerConstant theta b epsilon K *
-              ((ρ : ℝ) / k) ^ protectedPowerAlpha theta b epsilon)))) ∧
-        Tendsto (fun k : ℕ => 2 * (protectedPowerConstant theta b epsilon K *
-          ((ρ : ℝ) / k) ^ protectedPowerAlpha theta b epsilon)) atTop (𝓝 0) := by
+            (A * ((ρ : ℝ) / k) ^ α))) ∧
+        Tendsto (fun k : ℕ => A * ((ρ : ℝ) / k) ^ α) atTop (𝓝 0) := by
   classical
+  dsimp only
+  let α := protectedPowerAlpha theta b epsilon
+  let K := Real.log (128 * (C₀ : ℝ)) / Real.log 2
+  let P := protectedPowerConstant theta b epsilon K
+  let A := max (2 * P) ((128 * (C₀ : ℝ)) ^ α)
   let D : ℕ → Finset Lattice := fun n => (sourceLargeDiamond 0 n).enclosed
   let E : ℕ → Finset Lattice := fun k => (sourceSmallDiamond (8 * k)).enclosed
-  let δ : ℕ → ℕ → ℝ := fun ρ k => protectedPowerConstant theta b epsilon K *
-    ((ρ : ℝ) / k) ^ protectedPowerAlpha theta b epsilon
-  have hα : 0 < protectedPowerAlpha theta b epsilon :=
-    protectedPowerAlpha_pos hθ hb0 hb1 hepsilon
-  have hP : 0 ≤ protectedPowerConstant theta b epsilon K := by
-    unfold protectedPowerConstant
+  let δ : ℕ → ℕ → ℝ := fun ρ k => P * ((ρ : ℝ) / k) ^ α
+  have hα : 0 < α := protectedPowerAlpha_pos hθ hb0 hb1 hepsilon
+  have hP : 0 ≤ P := by
+    dsimp only [P, protectedPowerConstant]
     positivity
+  have hC₀pos : 0 < (C₀ : ℝ) := by exact_mod_cast (show 0 < C₀ by omega)
+  have hA : 0 < A :=
+    (Real.rpow_pos_of_pos (mul_pos (by norm_num) hC₀pos) α).trans_le (le_max_right _ _)
   have hδ : ∀ ρ, 0 < ρ → Tendsto (δ ρ) atTop (𝓝 0) := by
     intro ρ _hρ
-    exact tendsto_protectedRate (P := protectedPowerConstant theta b epsilon K) hα ρ
+    exact tendsto_protectedRate (P := P) hα ρ
   have hδ0 : ∀ ρ, 0 < ρ → ∀ᶠ k in atTop, 0 ≤ δ ρ k := by
     intro ρ _hρ
     apply Filter.Eventually.of_forall
     intro k
     exact mul_nonneg hP (Real.rpow_nonneg
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) _)
-  have hfailure (I : Finset Lattice) {ρ k : ℕ} (hρ : 0 < ρ) (hk : ρ ≤ k)
+  have hfailure (I : Finset Lattice) {ρ k : ℕ} (hρ : 0 < ρ)
+      (hlarge : 128 * (C₀ * ρ) ≤ k)
       (hI : (I : Set Lattice) ⊆ vertexBox v ρ) : ∀ᶠ n in atTop,
         (law ρ k n).toMeasure.real {ω |
           (extendColor (D n) (f ρ k n ω), extendColor (E k) (g ρ k n ω)) ∈
             interiorDisagreement I} ≤ δ ρ k := by
-    filter_upwards [hdata ρ k hρ hk] with n H
+    have hCρ : ρ ≤ C₀ * ρ := by simpa using Nat.mul_le_mul_right ρ hC₀
+    have hk : ρ ≤ k := by omega
+    let q := Nat.clog 2 (C₀ * (ρ + 1))
+    let L := Nat.log 2 (k / 16) - q
+    have hgeometry : k ≤ 128 * (C₀ * ρ) * 2 ^ L :=
+      (sourceScaleParameters C₀ ρ k hC₀ hρ hlarge).2.2
+    have hlog : -Real.log ((ρ : ℝ) / k) / Real.log 2 ≤ (L : ℝ) + K :=
+      sourceScale_log_ratio hC₀ hρ (hρ.trans_le hk) hgeometry
+    filter_upwards [hdata ρ k hρ hlarge] with n H
     exact disagreement_le_of_protectedHistoryInput (law ρ k n).toMeasure (ℱ ρ k n)
-      H hI hC₀ hρ hk hC hc hθ hθc hb0 hb1 hepsilon hepsM hell
+      H hI hC₀ hρ hk hC hc hθ hθc hb0 hb1 hepsilon hepsM hlog
   have hbound : ∀ (I : Finset Lattice) {ρ : ℕ}, 0 < ρ →
       (I : Set Lattice) ⊆ vertexBox v ρ → ∀ᶠ k in atTop, ∀ᶠ n in atTop,
         (law ρ k n).toMeasure.real {ω |
           (extendColor (D n) (f ρ k n ω), extendColor (E k) (g ρ k n ω)) ∈
             interiorDisagreement I} ≤ δ ρ k := by
     intro I ρ hρ hI
-    apply eventually_atTop.mpr
-    exact ⟨ρ, fun k hk => hfailure I hρ hk hI⟩
+    exact eventually_atTop.mpr ⟨128 * (C₀ * ρ), fun k hk => hfailure I hρ hk hI⟩
   obtain ⟨μ, hμ⟩ := exists_properLargeLawLimit_of_historyComparisons
     D E law f g hf hg v δ hδ hδ0 hbound
-  refine ⟨μ, hμ, ?_⟩
+  refine ⟨μ, hμ, hα, hA, ?_⟩
   intro ρ hρ
   constructor
-  · intro I hI
-    apply eventually_atTop.mpr
-    refine ⟨ρ, fun k hk => ?_⟩
-    apply nonempty_coupling_of_eventualActualHistory
-      D (E k) (law ρ k) (f ρ k) (g ρ k) (hf ρ k) (eventually_strict_small_large k)
-      μ (S k) I (δ ρ k) hμ (sourceLargeDiamond_exhausts 0) (hind ρ k hρ hk)
-    exact hfailure I hρ hk hI
-  · have ht := (tendsto_protectedRate (P := protectedPowerConstant theta b epsilon K) hα ρ).const_mul (2 : ℝ)
-    simpa only [mul_zero, δ] using ht
+  · intro k hk I hI
+    have hp : 0 ≤ ((ρ : ℝ) / k) ^ α :=
+      Real.rpow_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) _
+    by_cases hlarge : 128 * (C₀ * ρ) ≤ k
+    · obtain ⟨Q⟩ := nonempty_coupling_of_eventualActualHistory
+        D (E k) (law ρ k) (f ρ k) (g ρ k) (hf ρ k) (eventually_strict_small_large k)
+        μ (S k) I (δ ρ k) hμ (sourceLargeDiamond_exhausts 0)
+        (hind ρ k hρ hlarge) (hfailure I hρ hlarge hI)
+      have hle : 2 * δ ρ k ≤ A * ((ρ : ℝ) / k) ^ α := by
+        rw [show 2 * δ ρ k = (2 * P) * ((ρ : ℝ) / k) ^ α by simp only [δ, mul_assoc]]
+        exact mul_le_mul_of_nonneg_right (le_max_left _ _) hp
+      exact ⟨⟨Q.law, Q.map_fst, Q.map_snd, Q.independent, Q.disagreement_le.trans hle⟩⟩
+    · have hsmall := one_le_small_sourceScale_power (C₀ := C₀) hρ (hρ.trans_le hk)
+        hα.le (le_of_lt (Nat.lt_of_not_ge hlarge))
+      have hle : 1 ≤ A * ((ρ : ℝ) / k) ^ α :=
+        hsmall.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hp)
+      have hone : ((μ.prod μ : ProbabilityMeasure _) : Measure _).real
+          (properInteriorDisagreement I) ≤ 1 := measureReal_le_one
+      refine ⟨{ law := μ.prod μ
+                map_fst := by
+                  simp only [ProbabilityMeasure.toMeasure_prod, Measure.map_fst_prod,
+                    measure_univ, one_smul]
+                map_snd := by
+                  simp only [ProbabilityMeasure.toMeasure_prod, Measure.map_snd_prod,
+                    measure_univ, one_smul]
+                independent := ?_
+                disagreement_le := hone.trans hle }⟩
+      exact ProbabilityTheory.indepFun_prod
+        (μ := (μ : Measure ProperColoring)) (ν := (μ : Measure ProperColoring))
+        (X := fun (ω : ProperColoring) (z : ↥(Set.univ \ S k)) => ω.1 z.1) (Y := id)
+        (measurable_pi_lambda _ fun z => (measurable_pi_apply z.1).comp measurable_subtype_coe)
+        measurable_id
+  · exact tendsto_protectedRate (P := A) hα ρ
 
 end
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess.HistoryLimit

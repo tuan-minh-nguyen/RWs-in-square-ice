@@ -1,5 +1,4 @@
 import SquareIce.Probability.RaySpinkaCoherentProtectedObstruction
-import SquareIce.Probability.PositiveRetainedTwoSearchClient
 import SquareIce.Probability.RaySpinkaProtectedHistoryLimit
 
 set_option warningAsError true
@@ -171,13 +170,21 @@ theorem negativeFlatSample_actualSource_mass_and_disagreement
       (coherentSourceLarge_evenBoundary t j) (coherentSourceSmall_evenBoundary t)
       (coherentOddPoint_mem_small t ht) coherentOddPoint_not_even⟩
 
-/-- No filtration or choice of numerical protected parameters can make the
-raw charged pair and literal two-search common-cap success into a
-`ProtectedHistoryInput`.  This uses only `commonAgreement`; hence every other
-field could be supplied and the proposed instantiation would still fail. -/
+private theorem property_at_positive_mass {Ω : Type*} [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] {p : PMF Ω} {P : Ω → Prop}
+    (hP : ∀ᵐ ω ∂p.toMeasure, P ω) {ω : Ω} (hω : p ω ≠ 0) : P ω := by
+  by_contra hn
+  have hnull : p.toMeasure {u | ¬ P u} = 0 := ae_iff.mp hP
+  have hle : p.toMeasure {ω} ≤ p.toMeasure {u | ¬ P u} :=
+    measure_mono (Set.singleton_subset_iff.mpr hn)
+  rw [PMF.toMeasure_apply_singleton p ω (MeasurableSet.singleton ω), hnull] at hle
+  exact hω (nonpos_iff_eq_zero.mp hle)
+
+/-- The raw charged pair violates the almost-sure common-agreement condition
+on a positive-mass successful observation. -/
 theorem no_twoSearchCommonCap_protectedHistoryInput_actualSource
     (t j n : ℕ) (ht : 16 ≤ t)
-    {C₀ r q L rObs outer : ℕ} {C c theta b epsilon ell K : ℝ}
+    {C₀ r q L : ℕ} {C c b : ℝ}
     (ℱ : Filtration ℕ (inferInstance : MeasurableSpace
       (OrderedObservationState
         ((sourceLargeDiamond t j).enclosed : Set Lattice)
@@ -204,14 +211,19 @@ theorem no_twoSearchCommonCap_protectedHistoryInput_actualSource
         (sourceSmallDiamond_admissible t ht).2.2.1
         (coherentSourceAnchor t j) 0 (coherentSourceAnchor_not_mem_small t j))
       (historySourceColors (coherentSourceHeightBound_spec t j))
-      C₀ r q L rObs outer C c theta b epsilon ell K) : False := by
-  exact not_twoSearchCommonCap_sourceColorAgreement (coherentSourceHeightBound_spec t j)
-    (sourceLargeDiamond_admissible t j).2.2.2.2.1
-    (coherentSourceLarge_evenBoundary t j) (coherentSourceSmall_evenBoundary t)
-    (sourceSmallDiamond_admissible t ht).2.2.1
-    (coherentSourceAnchor t j) 0 (coherentSourceAnchor_not_mem_small t j)
-    (sourceSmallDiamond t).target_mem
-    (coherentOddPoint_mem_small t ht) coherentOddPoint_not_even H.commonAgreement
+      C₀ r q L C c b) : False := by
+  let hM := coherentSourceHeightBound_spec t j
+  let hED := (sourceLargeDiamond_admissible t j).2.2.2.2.1
+  let hD := coherentSourceLarge_evenBoundary t j
+  let hE := coherentSourceSmall_evenBoundary t
+  let hF := (sourceSmallDiamond_admissible t ht).2.2.1
+  let a := coherentSourceAnchor t j
+  let ha := coherentSourceAnchor_not_mem_small t j
+  obtain ⟨hmass, hdisagree⟩ := negativeFlatSample_actualSource_mass_and_disagreement t j n ht
+  have hagree := property_at_positive_mass H.commonAgreement hmass
+  exact hdisagree (hagree 0 (sourceSmallDiamond t).enclosed
+    (negativeFlatSample_twoSearchCommonCapSuccess hM hED hD hE hF
+      a 0 ha (sourceSmallDiamond t).target_mem 0) rfl (1, 0) (coherentOddPoint_mem_small t ht))
 
 end
 
