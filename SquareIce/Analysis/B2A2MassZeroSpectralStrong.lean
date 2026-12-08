@@ -652,50 +652,6 @@ theorem norm_massZeroNorthStrongLimit_le (D : StationaryModel)
     (InfiniteVolume.PhaseAugmented.RowTransferenceL2.norm_convolutionOperator_streamGradientKernelTwo_three
       D (hμpos n)) V
 
-/-- Inner-product covariance on torus frequency indices, with no real-valued
-or finite-cutoff assumption on the observable. -/
-def innerCovariance (D : StationaryModel) (V : phaseH D) : Frequency → ℂ :=
-  fun z => ⟪V, translateLp D 2 (frequencyLattice z) V⟫_ℂ
-
-/-- Positive definiteness is the exact Koopman Gram inequality for any complex
-observable. -/
-theorem positiveCovariance_innerCovariance (D : StationaryModel) (V : phaseH D) :
-    PositiveCovariance (innerCovariance D V) := by
-  intro t a
-  have he := inner_self_eq_norm_sq (𝕜 := ℂ)
-    (∑ z ∈ t, a z • translateLp D 2 (frequencyLattice z) V)
-  simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right,
-    inner_translate_frequency] at he
-  have hsum :
-      (∑ u ∈ t, ∑ v ∈ t, conj (a u) * a v * innerCovariance D V (v - u)) =
-        ∑ x ∈ t, a x * ∑ y ∈ t, conj (a y) * innerCovariance D V (x - y) := by
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro v hv
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro u hu
-    ring
-  rw [hsum]
-  change 0 ≤ RCLike.re (∑ x ∈ t, a x * ∑ y ∈ t,
-    conj (a y) * ⟪V, translateLp D 2 (frequencyLattice (x - y)) V⟫_ℂ)
-  rw [he]
-  exact sq_nonneg _
-
-/-- Hermitian symmetry of the inner-product covariance. -/
-theorem innerCovariance_neg (D : StationaryModel) (V : phaseH D) (z : Frequency) :
-    innerCovariance D V (-z) = conj (innerCovariance D V z) := by
-  have h := inner_translate_frequency D V z 0
-  rw [zero_sub] at h
-  change ⟪translateLp D 2 (frequencyLattice z) V, translateLp D 2 0 V⟫_ℂ =
-    innerCovariance D V (-z) at h
-  rw [translateLp_zero] at h
-  change innerCovariance D V (-z) = conj (innerCovariance D V z)
-  rw [← h]
-  change ⟪translateLp D 2 (frequencyLattice z) V, V⟫_ℂ =
-    conj (⟪V, translateLp D 2 (frequencyLattice z) V⟫_ℂ)
-  rw [inner_conj_symm]
-
 /-- The existing finite-covariance Herglotz construction instantiated with an
 arbitrary complex observable on the actual augmented action. -/
 theorem exists_spectralMeasure_innerCovariance (D : StationaryModel)

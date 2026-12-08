@@ -72,15 +72,22 @@ elab "audit_b2a2_masszero_spectral_strong " mod:ident : command => do
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.massZeroNorthStrongLimit,
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.tendsto_massZeroNorthStrongLimit,
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.norm_massZeroNorthStrongLimit_le,
-    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.innerCovariance,
-    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.positiveCovariance_innerCovariance,
-    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.innerCovariance_neg,
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.exists_spectralMeasure_innerCovariance,
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.exists_strong_massZero_southwest_of_finiteCovariance,
     `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.exists_strong_massZero_north_of_finiteCovariance
   ]
   unless expected.all indexed.contains do
     throwError "A required spectral strong declaration is missing from {module}"
+  let covarianceModule := `SquareIce.Analysis.O2TranslationCovariance
+  let some covarianceIndex := env.getModuleIdx? covarianceModule
+    | throwError "The translation covariance module is not imported"
+  let shared := #[
+    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.innerCovariance,
+    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.positiveCovariance_innerCovariance,
+    `SquareIce.MassiveMultiplier.MassZeroSpectralStrong.innerCovariance_neg
+  ]
+  unless shared.all (fun name => env.const2ModIdx.toArray.contains (name, covarianceIndex)) do
+    throwError "A required covariance declaration is missing from {covarianceModule}"
   let privatePrefix := "_private." ++ module.toString ++ "."
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut publicCount : Nat := 0

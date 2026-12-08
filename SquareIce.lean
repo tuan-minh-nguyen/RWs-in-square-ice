@@ -21,6 +21,7 @@ import SquareIce.Analysis.O2FiniteSpectralDensity
 import SquareIce.Analysis.O2SpectralExistence
 import SquareIce.Analysis.O2SpectralResolvent
 import SquareIce.Analysis.O2SpectralTraceLimit
+import SquareIce.Analysis.O2TranslationCovariance
 import SquareIce.Analysis.O2ActualSpectralExistence
 import SquareIce.Analysis.O2MaximalMoment
 import SquareIce.Analysis.O2ActualComparisonAssembly
@@ -1104,6 +1105,8 @@ import SquareIce.Probability.PhysicalCorrectedTerminalRealMomentClient
 -- Wave 99 coordinator-reviewed late artifact A; not a board acceptance.
 import SquareIce.Analysis.CumulativeNonperiodicSpectral
 import SquareIce.Analysis.RealRadiusCumulativeBridge
+import SquareIce.Analysis.RealRadiusCutoffSpectral
+import SquareIce.Analysis.RealPlanarRadiusSpectral
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
 -- Wave 100 accepted bounded directions D, H, F and E.

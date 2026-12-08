@@ -4,10 +4,11 @@ import SquareIce.Analysis.O2CutoffSpectralDensity
 import SquareIce.Analysis.O2SpectralExistence
 import SquareIce.Analysis.O2SpectralResolvent
 import SquareIce.Analysis.O2SpectralTraceLimit
+import SquareIce.Analysis.O2TranslationCovariance
 import SquareIce.Analysis.O2ActualSpectralExistence
 import Lean
 
-/-! Full declaration audit for all seven spectral modules. The actual-spectral
+/-! Full declaration audit for the spectral modules. The actual-spectral
 module requires the separately owned `O2RegularizedSymmetry`; its preview source
 and hash are recorded in the handoff. -/
 
@@ -50,4 +51,5 @@ audit_spectral_module SquareIce.Analysis.O2CutoffSpectralDensity
 audit_spectral_module SquareIce.Analysis.O2SpectralExistence
 audit_spectral_module SquareIce.Analysis.O2SpectralResolvent
 audit_spectral_module SquareIce.Analysis.O2SpectralTraceLimit
+audit_spectral_module SquareIce.Analysis.O2TranslationCovariance
 audit_spectral_module SquareIce.Analysis.O2ActualSpectralExistence

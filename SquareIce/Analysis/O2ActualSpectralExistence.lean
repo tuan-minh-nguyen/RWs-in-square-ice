@@ -1,4 +1,5 @@
 import SquareIce.Analysis.O2SpectralExistence
+import SquareIce.Analysis.O2TranslationCovariance
 import SquareIce.Analysis.O2CutoffSpectralDensity
 import SquareIce.Analysis.O2RegularizedSymmetry
 import SquareIce.Analysis.O2SpectralTraceLimit
@@ -66,17 +67,6 @@ theorem frequencyBox_image_neg (R : ℕ) :
     exact (mem_frequencyBox_neg_iff R w).2 hw
   · intro hz
     exact Finset.mem_image.mpr ⟨-z,(mem_frequencyBox_neg_iff R z).2 hz,neg_neg z⟩
-
-/-- Translation invariance of the Gram matrix of an arbitrary observable. -/
-theorem inner_translate_frequency (D : StationaryModel) (V : phaseH D)
-    (u v : Frequency) :
-    ⟪translateLp D 2 (frequencyLattice u) V,
-      translateLp D 2 (frequencyLattice v) V⟫_ℂ =
-      ⟪V,translateLp D 2 (frequencyLattice (v-u)) V⟫_ℂ := by
-  have h : frequencyLattice (v-u) + frequencyLattice u = frequencyLattice v := by
-    apply Prod.ext <;> simp [frequencyLattice,Pi.sub_apply]
-  rw [←h,translateLp_add,
-    (translateLp D 2 (frequencyLattice u)).inner_map_map]
 
 /-- The literal regularized field is real-valued on the augmented law,
 so no imaginary covariance is discarded in the Fourier coefficients. -/
@@ -219,43 +209,6 @@ theorem exists_regularizedCutoff_spectralTrace
       tendsto_one_div_add_atTop_nhds_zero_nat
     exact projection_trace_eq_spectralIntegral D V ν hchar m hm hm0
 
-
-/-- Representatives on a fundamental domain of the unit torus. -/
-def unitRepresentative (x : Torus) : Fin 2 → ℝ :=
-  (measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ)) x).1
-
-theorem measurable_unitRepresentative : Measurable unitRepresentative :=
-  measurable_subtype_coe.comp (measurableEquivPiIoc _).measurable
-
-theorem unitRepresentative_injective : Function.Injective unitRepresentative := by
-  intro x y h
-  apply (measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))).injective
-  exact Subtype.ext h
-
-theorem map_unitRepresentative :
-    Measure.map unitRepresentative (volume : Measure Torus) =
-      (volume : Measure (Fin 2 → ℝ)).restrict
-        {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1} := by
-  let a : Fin 2 → ℝ := fun _ => 0
-  change Measure.map (Subtype.val ∘ measurableEquivPiIoc a) _ = _
-  rw [← Measure.map_map measurable_subtype_coe (measurableEquivPiIoc a).measurable,
-    (measurePreserving_equivPiIoc a).map_eq]
-  simpa [a] using
-    (map_comap_subtype_coe
-      (MeasurableSet.univ_pi' (fun i : Fin 2 => measurableSet_Ioc
-        (a := a i) (b := a i + 1))) (volume : Measure (Fin 2 → ℝ)))
-
-theorem torus_volume_singleton (x : Torus) :
-    (volume : Measure Torus) {x} = 0 := by
-  have hpre : unitRepresentative ⁻¹' {unitRepresentative x} = {x} := by
-    ext y
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
-    exact unitRepresentative_injective.eq_iff
-  have h := congrArg (fun μ : Measure (Fin 2 → ℝ) => μ {unitRepresentative x})
-    map_unitRepresentative
-  rw [Measure.map_apply measurable_unitRepresentative (measurableSet_singleton _),
-    hpre, Measure.restrict_apply (measurableSet_singleton _)] at h
-  exact h.trans (measure_mono_null Set.inter_subset_left (measure_singleton _))
 
 /-- Angular representatives, on the fundamental domain (0,2π] in each
 direction. This choice retains normalized Haar measure. -/
