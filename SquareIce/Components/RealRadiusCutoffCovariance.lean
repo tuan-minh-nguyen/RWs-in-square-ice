@@ -1,5 +1,6 @@
-import SquareIce.Components.RealRadiusCutoff
+import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.CoherentE3Consumer
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
 /-!
 # Covariance of fields selected by their actual component radius
@@ -153,16 +154,34 @@ private lemma expect_withSigns_mul_eq_zero {I J : Set ℝ} {x y : Lattice}
         · simp [coefficient, hi]
       · simp [hij]
 
-private theorem integral_value_mul_eq_zero {D : StationaryModel}
+private theorem integrable_value_mul (D : StationaryModel)
+    (I J : Set ℝ) (M : ℕ)
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
+    (x y : Lattice) : Integrable (fun ω => value I M x ω * value J M y ω) D.π := by
+  let GI := phaseField I M hI
+  let GJ := phaseField J M hJ
+  apply Integrable.of_bound
+    ((measurable_cylinder I (candidates M x) x).mul
+      (measurable_cylinder J (candidates M y) y)).aestronglyMeasurable (GI.bound * GJ.bound)
+  filter_upwards [] with ω
+  have hi : ‖value I M x ω‖ ≤ GI.bound := by
+    simpa [GI, phaseField, phaseValue, phaseAnchor] using GI.norm_le 0 ω x
+  have hj : ‖value J M y ω‖ ≤ GJ.bound := by
+    simpa [GJ, phaseField, phaseValue, phaseAnchor] using GJ.norm_le 0 ω y
+  change ‖value I M x ω * value J M y ω‖ ≤ GI.bound * GJ.bound
+  rw [norm_mul]
+  exact mul_le_mul hi hj (norm_nonneg _) ((norm_nonneg _).trans hi)
+
+private theorem setIntegral_value_mul_eq_zero {D : StationaryModel}
     (S : CoherentE3Input D)
     (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
     (I J : Set ℝ) (M : ℕ)
     (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
-    (x y : Lattice)
+    (x y : Lattice) {A : Set Environment} (hA : MeasurableSet[selectedGeometrySigma] A)
     (hvanish : ∀ {ω : Environment} (i j : OddFaceIndex),
       j.1 ∈ complementComponent (normalizedHeight ω) i.1 →
       ActiveAt I i x ω → ¬ ActiveAt J j y ω) :
-    (∫ ω, value I M x ω * value J M y ω ∂D.π) = 0 := by
+    (∫ ω in A, value I M x ω * value J M y ω ∂D.π) = 0 := by
   let s := candidates M x ∪ candidates M y
   let B := (s.card : ℝ) * ((M : ℝ) + 1)
   let F : SelectedSignObservable s (B * B) := {
@@ -186,24 +205,11 @@ private theorem integral_value_mul_eq_zero {D : StationaryModel}
     · exact cylinder_eq_of_active_subset J
         (fun _ h => Finset.mem_union_right _ (mem_candidates_of_active hJ h))
         (fun _ h => mem_candidates_of_active hJ h)
-  have hint : Integrable (fun ω => value I M x ω * value J M y ω) D.π := by
-    let GI := phaseField I M hI
-    let GJ := phaseField J M hJ
-    apply Integrable.of_bound
-      ((measurable_cylinder I (candidates M x) x).mul
-        (measurable_cylinder J (candidates M y) y)).aestronglyMeasurable (GI.bound * GJ.bound)
-    filter_upwards [] with ω
-    have hi : ‖value I M x ω‖ ≤ GI.bound := by
-      simpa [GI, phaseField, phaseValue, phaseAnchor] using GI.norm_le 0 ω x
-    have hj : ‖value J M y ω‖ ≤ GJ.bound := by
-      simpa [GJ, phaseField, phaseValue, phaseAnchor] using GJ.norm_le 0 ω y
-    change ‖value I M x ω * value J M y ω‖ ≤ GI.bound * GJ.bound
-    rw [norm_mul]
-    exact mul_le_mul hi hj (norm_nonneg _) ((norm_nonneg _).trans hi)
-  have hfair := S.fair_sign_observable s _ F Set.univ MeasurableSet.univ
-    (by simpa only [Measure.restrict_univ] using hint.congr hae.symm)
-  rw [Measure.restrict_univ] at hfair
-  rw [← integral_congr_ae hae, hfair]
+  have haeA : (fun ω => if h : GoodSeeds s ω then F.apply h (actualComponentSigns h) else 0)
+      =ᵐ[D.π.restrict A] fun ω => value I M x ω * value J M y ω := ae_restrict_of_ae hae
+  have hint := (integrable_value_mul D I J M hI hJ x y).integrableOn (s := A)
+  have hfair := S.fair_sign_observable s _ F A hA (hint.congr haeA.symm)
+  rw [← integral_congr_ae haeA, hfair]
   apply integral_eq_zero_of_ae
   filter_upwards [] with ω
   by_cases hgood : GoodSeeds s ω
@@ -219,21 +225,19 @@ theorem integral_value_mul_eq_zero_of_disjoint {D : StationaryModel}
     {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
     (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : Disjoint I J) (x y : Lattice) :
     (∫ ω, value I M x ω * value J M y ω ∂D.π) = 0 := by
-  apply integral_value_mul_eq_zero S hfinite I J M hI hJ x y
-  rintro ω i j hmem ⟨hCi, _hpi, hi⟩ ⟨hCj, _hpj, hj⟩
-  rw [radius_eq_of_mem_component hCi hCj hmem] at hj
-  exact Set.disjoint_left.mp hIJ hi hj
+  simpa only [Measure.restrict_univ] using setIntegral_value_mul_eq_zero
+    S hfinite I J M hI hJ x y MeasurableSet.univ (by
+      rintro ω i j hmem ⟨hCi, _hpi, hi⟩ ⟨hCj, _hpj, hj⟩
+      rw [radius_eq_of_mem_component hCi hCj hmem] at hj
+      exact Set.disjoint_left.mp hIJ hi hj)
 
-/-- Two faces farther apart than the upper bound on the fill diameter have
-zero covariance for the bounded radius selection. -/
-theorem integral_value_mul_eq_zero_of_dist {D : StationaryModel}
-    (S : CoherentE3Input D)
-    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
-    {I : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
-    {x y : Lattice} (hxy : (M : ℝ) < lInfinityDist x y) :
-    (∫ ω, value I M x ω * value I M y ω ∂D.π) = 0 := by
-  apply integral_value_mul_eq_zero S hfinite I I M hI hI x y
-  rintro ω i j hmem ⟨hCi, hpi, hi⟩ ⟨hCj, hpj, _hj⟩
+private theorem not_activeAt_of_dist {I : Set ℝ} {M : ℕ}
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    {x y : Lattice} (hxy : (M : ℝ) < lInfinityDist x y)
+    {ω : Environment} {i j : OddFaceIndex}
+    (hmem : j.1 ∈ complementComponent (normalizedHeight ω) i.1) :
+    ActiveAt I i x ω → ¬ ActiveAt I j y ω := by
+  rintro ⟨hCi, hpi, hi⟩ ⟨hCj, hpj, _hj⟩
   have hp : componentPotential (normalizedHeight ω) i.1 hCi y ≠ 0 := by
     rw [← componentPotential_eq_of_mem hmem hCj hCi]
     exact hpj
@@ -243,6 +247,46 @@ theorem integral_value_mul_eq_zero_of_dist {D : StationaryModel}
   rw [dist_comm, dist_integerToPlane] at hd
   have hr : dualRadius (normalizedHeight ω) i.1 hCi ≤ (M : ℝ) + 1 := hI hi
   linarith
+
+/-- Two faces farther apart than the upper bound on the fill diameter have
+zero covariance for the bounded radius selection. -/
+theorem integral_value_mul_eq_zero_of_dist {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    {x y : Lattice} (hxy : (M : ℝ) < lInfinityDist x y) :
+    (∫ ω, value I M x ω * value I M y ω ∂D.π) = 0 := by
+  simpa only [Measure.restrict_univ] using setIntegral_value_mul_eq_zero
+    S hfinite I I M hI hI x y MeasurableSet.univ
+    (fun _ _ hmem => not_activeAt_of_dist hI hxy hmem)
+
+/-- At distances larger than the cutoff, the product of the two cumulative
+planar cutoff values has conditional and unconditional mean zero. -/
+theorem planarCutoff_mul_eq_zero_of_dist {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {L : ℝ} (hL : 0 ≤ L) {x y : Lattice} (hxy : L < lInfinityDist x y) :
+    let f := fun ω =>
+      RealPlanarRadiusCutoff.cylinder (Set.Iic L) (candidates ⌊L⌋₊ x) x ω *
+        RealPlanarRadiusCutoff.cylinder (Set.Iic L) (candidates ⌊L⌋₊ y) y ω
+    D.π[f | selectedGeometrySigma] =ᵐ[D.π] 0 ∧ (∫ ω, f ω ∂D.π) = 0 := by
+  dsimp only
+  simp_rw [RealPlanarRadiusCutoff.cylinder_Iic_eq_dual]
+  have hI : Set.Iic (L - 2) ⊆ Set.Iic ((⌊L⌋₊ : ℝ) + 1) :=
+    Set.Iic_subset_Iic.mpr (by linarith [Nat.lt_floor_add_one L])
+  have hd := (Nat.floor_le hL).trans_lt hxy
+  have hzero {A : Set Environment} (hA : MeasurableSet[selectedGeometrySigma] A) :
+      ∫ ω in A, value (Set.Iic (L - 2)) ⌊L⌋₊ x ω * value (Set.Iic (L - 2)) ⌊L⌋₊ y ω
+        ∂D.π = 0 :=
+    setIntegral_value_mul_eq_zero S hfinite _ _ _ hI hI x y hA
+      (fun _ _ hmem => not_activeAt_of_dist hI hd hmem)
+  refine ⟨?_, integral_value_mul_eq_zero_of_dist S hfinite hI hd⟩
+  apply Filter.EventuallyEq.symm
+  refine ae_eq_condExp_of_forall_setIntegral_eq selectedGeometrySigma_le
+    (integrable_value_mul D _ _ _ hI hI x y) (fun _ _ _ => by simp [IntegrableOn]) ?_
+    stronglyMeasurable_const.aestronglyMeasurable
+  intro A hA _
+  simpa only [value, Pi.zero_apply, integral_zero] using (hzero hA).symm
 
 end
 end SquareIce.ComponentBandBridge.RealRadiusCutoff

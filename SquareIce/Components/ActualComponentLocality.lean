@@ -101,6 +101,23 @@ lemma complementComponent_eq_of_agree_on_box
   intro v w hv
   exact oddOpenStep_iff_of_agree_on_component_box hC hagree hbox hv
 
+/-- A common factor on the spins of all even neighbours also multiplies the
+component one-form on every nearest-neighbour edge. -/
+lemma componentForm_adjacent_eq_mul_of_spin_mul {sigma tau : Lattice → ℤ}
+    {C : Set Lattice} {a : ℤ}
+    (hspin : ∀ {u v : Lattice}, Adjacent u v → v ∈ C → tau u = a * sigma u)
+    {u v : Lattice} (huv : Adjacent u v) :
+    componentForm 1 tau C u v = a * componentForm 1 sigma C u v := by
+  by_cases hu : EvenFace u
+  · by_cases hv : v ∈ C
+    · simp [componentForm, hu, hv, hspin huv hv]
+    · simp [componentForm, hu, hv]
+  · by_cases hv : EvenFace v
+    · by_cases huC : u ∈ C
+      · simp [componentForm, hu, hv, huC, hspin (adjacent_symm huv) huC, mul_neg]
+      · simp [componentForm, hu, hv, huC]
+    · simp [componentForm, hu, hv]
+
 lemma componentForm_adjacent_eq_of_component_eq
     {h k : Lattice → ℤ} {seed : Lattice} {R : ℕ}
     (_hC : (complementComponent h seed).Finite)
@@ -111,27 +128,11 @@ lemma componentForm_adjacent_eq_of_component_eq
     componentForm 1 (evenSpin h) (complementComponent h seed) u v =
       componentForm 1 (evenSpin k) (complementComponent k seed) u v := by
   have hspin {a b : Lattice} (hab : Adjacent a b)
-      (hb : b ∈ complementComponent h seed) : evenSpin h a = evenSpin k a := by
-    have hbbox : b ∈ boxFaces R := mem_boxFaces_of_containedInBox hbox hb
-    unfold evenSpin
-    rw [hagree a (mem_boxFaces_succ_of_adjacent hbbox hab)]
-  rcases evenFace_or_oddFace u with hu | hu
-  · by_cases hv : v ∈ complementComponent h seed
-    · have hvk : v ∈ complementComponent k seed := by rw [hcomp]; exact hv
-      simp only [componentForm, hu, hv, hvk, if_true]
-      rw [hspin huv hv]
-    · have hvk : v ∉ complementComponent k seed := by rw [hcomp]; exact hv
-      simp [componentForm, hu, hv, hvk]
-  · have hu' := not_evenFace_of_oddFace hu
-    rcases evenFace_or_oddFace v with hv | hv
-    · by_cases huC : u ∈ complementComponent h seed
-      · have huk : u ∈ complementComponent k seed := by rw [hcomp]; exact huC
-        simp only [componentForm, hu', hv, huC, huk, if_false, if_true]
-        rw [hspin (adjacent_symm huv) huC]
-      · have huk : u ∉ complementComponent k seed := by rw [hcomp]; exact huC
-        simp [componentForm, hu', hv, huC, huk]
-    · have hv' := not_evenFace_of_oddFace hv
-      simp [componentForm, hu', hv']
+      (hb : b ∈ complementComponent h seed) : evenSpin k a = 1 * evenSpin h a := by
+    have hbbox := mem_boxFaces_of_containedInBox hbox hb
+    simp only [one_mul, evenSpin, hagree a (mem_boxFaces_succ_of_adjacent hbbox hab)]
+  rw [hcomp]
+  simpa only [one_mul] using (componentForm_adjacent_eq_mul_of_spin_mul hspin huv).symm
 
 lemma exterior_anchor_eq_of_component_eq {h k : Lattice → ℤ} {seed : Lattice}
     (hC : (complementComponent h seed).Finite)

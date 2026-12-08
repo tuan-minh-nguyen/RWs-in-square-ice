@@ -243,6 +243,7 @@ import SquareIce.TorusLimit.SupportedLocalFibreNormalForm
 import SquareIce.TorusLimit.AdaptedRawSupportedResidualAssembly
 import SquareIce.Components.ShiftedActualBand
 import SquareIce.Components.ActualComponentLocality
+import SquareIce.Components.PhaseLocalReconstruction
 import SquareIce.Components.ActualBandMeasurability
 import SquareIce.InfiniteVolume.TiledResidualAreaUniform
 import SquareIce.Analysis.B1A2LowFrequency

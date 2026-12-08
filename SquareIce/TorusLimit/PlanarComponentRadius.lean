@@ -20,18 +20,18 @@ private theorem toReal_mem_closedBall_of_mem_centeredFaceBox
   simp only [mem_closedBall, Prod.dist_eq, Real.dist_eq, Pick.toReal, max_le_iff]
   exact ⟨by exact_mod_cast hx, by exact_mod_cast hy⟩
 
-/-- A surrounding agreement circuit bounds the fill of the actual planar
-component in the same closed box as the circuit. -/
-theorem filledPlanarComponent_subset_closedBall_of_surroundingAgreementCircuit
-    {h : Lattice → ℤ} {seed : Lattice} {κ : ℤ} {γ : List Lattice} {r R : ℕ}
-    (C : SignedAgreementCircuit h κ γ) (hann : CircuitInAnnulus seed r R γ)
+/-- For any face inside an agreement circuit, its filled planar component
+lies in the closed box containing the circuit. -/
+theorem filledPlanarComponent_subset_closedBall_of_insideAgreementCircuit
+    {h : Lattice → ℤ} {center seed : Lattice} {κ : ℤ} {γ : List Lattice} {r R : ℕ}
+    (C : SignedAgreementCircuit h κ γ) (hann : CircuitInAnnulus center r R γ)
     (hin : Pick.toReal seed ∈ boundedComplementInterior (agreementCircuitPolygon C)) :
     filledPlanarRegion (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)) ⊆
-      closedBall (Pick.toReal seed) (R : ℝ) := by
+      closedBall (Pick.toReal center) (R : ℝ) := by
   have hvertex (z : Lattice) (hz : z ∈ γ) :
-      Pick.toReal z ∈ closedBall (Pick.toReal seed) (R : ℝ) :=
+      Pick.toReal z ∈ closedBall (Pick.toReal center) (R : ℝ) :=
     toReal_mem_closedBall_of_mem_centeredFaceBox ((List.forall_iff_forall_mem.mp hann z hz).1)
-  have hboundary : (agreementCircuitPolygon C).boundary ⊆ closedBall (Pick.toReal seed) (R : ℝ) := by
+  have hboundary : (agreementCircuitPolygon C).boundary ⊆ closedBall (Pick.toReal center) (R : ℝ) := by
     intro p hp
     obtain ⟨k, hk, hseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hp
     exact (convex_closedBall _ _).segment_subset
@@ -39,6 +39,16 @@ theorem filledPlanarComponent_subset_closedBall_of_surroundingAgreementCircuit
   apply filledPlanarRegion_subset_closedBall
   exact (planarComponent_subset_of_surroundingAgreementCircuit (seed := seed) C).trans
     (connectedComponentIn_subset_closedBall_of_isBounded hboundary hin.2)
+
+/-- A surrounding agreement circuit bounds the fill of the actual planar
+component in the same closed box as the circuit. -/
+theorem filledPlanarComponent_subset_closedBall_of_surroundingAgreementCircuit
+    {h : Lattice → ℤ} {seed : Lattice} {κ : ℤ} {γ : List Lattice} {r R : ℕ}
+    (C : SignedAgreementCircuit h κ γ) (hann : CircuitInAnnulus seed r R γ)
+    (hin : Pick.toReal seed ∈ boundedComplementInterior (agreementCircuitPolygon C)) :
+    filledPlanarRegion (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)) ⊆
+      closedBall (Pick.toReal seed) (R : ℝ) :=
+  filledPlanarComponent_subset_closedBall_of_insideAgreementCircuit C hann hin
 
 /-- The radius `1 + diam` of the actual planar fill
 has the deterministic circuit bound used in the manuscript. -/
@@ -53,7 +63,9 @@ theorem filledPlanarComponent_radius_le_of_surroundingAgreementCircuit
   have hR : (⌊L / 8⌋₊ : ℝ) ≤ L / 8 := Nat.floor_le (by linarith)
   linarith
 
-private theorem signedAgreementCircuit_of_spin_mul_on_vertices
+/-- Multiplying the even spins by one common sign on the circuit preserves
+its vertices and changes its prescribed sign by that factor. -/
+theorem signedAgreementCircuit_of_spin_mul_on_vertices
     {h k : Lattice → ℤ} {s a : ℤ} {γ : List Lattice}
     (C : SignedAgreementCircuit h s γ)
     (hspin : ∀ u ∈ γ, evenSpin k u = a * evenSpin h u) :
