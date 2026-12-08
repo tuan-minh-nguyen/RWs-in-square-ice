@@ -1107,6 +1107,9 @@ import SquareIce.Analysis.CumulativeNonperiodicSpectral
 import SquareIce.Analysis.RealRadiusCumulativeBridge
 import SquareIce.Analysis.RealRadiusCutoffSpectral
 import SquareIce.Analysis.RealPlanarRadiusSpectral
+import SquareIce.Analysis.RealRadiusBandSecondMoment
+import SquareIce.Analysis.RealRadiusQadd
+import SquareIce.Analysis.RealRadiusQheight
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
 -- Wave 100 accepted bounded directions D, H, F and E.

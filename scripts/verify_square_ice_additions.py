@@ -839,6 +839,8 @@ AUDITS = [
     "RealRadiusCumulativeBridgeAudit.lean",
     "RealPlanarRadiusCutoffAudit.lean",
     "RealPlanarRadiusSpectralAudit.lean",
+    "RealRadiusQaddAudit.lean",
+    "RealRadiusQheightAudit.lean",
     "RaySpinkaReturnWindowAudit.lean",
     "FiniteAlternatingAudit.lean",
     "RaySpinkaCor43ReturnGeometryAudit.lean",
