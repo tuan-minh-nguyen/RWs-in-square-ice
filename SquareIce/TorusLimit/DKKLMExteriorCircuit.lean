@@ -437,6 +437,19 @@ private lemma winding_zero_of_outside_outerSquare {P : Pick.LatticePolygon}
         change (v.2 : ℝ) < ((P.vert i).2 : ℝ)
         linarith [(abs_le.mp (hvertices i).2).1]
 
+/-- The bounded side of a circuit in the annulus lies within the outer square. -/
+theorem dist_le_outer_of_mem_agreementCircuitInterior
+    {h : Lattice → ℤ} {k : ℤ} {γ : List Lattice} (C : SignedAgreementCircuit h k γ)
+    {x : ℝ × ℝ} {r R : ℝ} (hC : (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R)
+    {v : Lattice} (hv : Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C)) :
+    dist (Pick.toReal v) x ≤ R := by
+  by_contra hn
+  have hw : (agreementCircuitPolygon C).winding (Pick.toReal v) = 0 := by
+    apply winding_zero_of_outside_outerSquare _ hn
+    intro z hz
+    simpa only [Metric.mem_closedBall, Prod.dist_eq, Real.dist_eq] using (hC hz).2
+  exact ((mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple C) _).mp hv).2 hw
+
 private noncomputable def annulusSeed (x : ℝ × ℝ) : Lattice :=
   Classical.choose (exists_oddFace_mem_closedOddDiamond x)
 
@@ -459,6 +472,23 @@ private lemma boundary_subset_annulus_of_marked {h : Lattice → ℤ}
   have he := SquareIce.PartialCircuitBlocking.consecutive_getElem hi
   exact (hmark ⟨Consecutive.rel C.path.2 he, Or.inl he⟩).2.2 hz
 
+private theorem annulusExteriorCircuit_seed_spec
+    {h : Lattice → ℤ} {x : ℝ × ℝ} {r R : ℝ} {γ : List Lattice}
+    (hselected : annulusExteriorCircuit? h x r R = some γ) :
+    ∃ C : SignedAgreementCircuit h 1 γ,
+      (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R ∧
+      Pick.toReal (annulusSeed x) ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  have hseed : annulusSeed x ∈ enclosedOddFaces (positiveAnnulusEdge h x r R) (outerSquareFaces x R) := by
+    by_contra hs
+    unfold annulusExteriorCircuit? exteriorCircuit? selectDualCircuit? at hselected
+    rw [dif_neg (fun hs' => hs hs'.1)] at hselected
+    cases hselected
+  obtain ⟨δ, D, hδ, hinside, hmark, _⟩ := exteriorCircuit_some (positiveAnnulusEdge_symm h x r R)
+    (fun {_ _} he => ⟨he.1, he.2.1⟩) (finite_outerSquareFaces x R) hseed
+  have heq : δ = γ := Option.some.inj (hδ.symm.trans hselected)
+  subst δ
+  exact ⟨D, boundary_subset_annulus_of_marked D hmark, hinside⟩
+
 /-- A selected circuit is an actual positive agreement circuit in the real
 annulus on the configuration from which it was selected. -/
 theorem annulusExteriorCircuit_spec
@@ -466,20 +496,55 @@ theorem annulusExteriorCircuit_spec
     (hselected : annulusExteriorCircuit? h x r R = some γ) :
     ∃ C : SignedAgreementCircuit h 1 γ,
       (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R := by
-  have hseed : annulusSeed x ∈ enclosedOddFaces (positiveAnnulusEdge h x r R) (outerSquareFaces x R) := by
-    by_contra hs
-    unfold annulusExteriorCircuit? exteriorCircuit? selectDualCircuit? at hselected
-    rw [dif_neg (fun hs' => hs hs'.1)] at hselected
-    cases hselected
-  obtain ⟨δ, D, hδ, _, hmark, _⟩ := exteriorCircuit_some (positiveAnnulusEdge_symm h x r R)
-    (fun {_ _} he => ⟨he.1, he.2.1⟩) (finite_outerSquareFaces x R) hseed
-  have heq : δ = γ := Option.some.inj (hδ.symm.trans hselected)
-  subst δ
-  exact ⟨D, boundary_subset_annulus_of_marked D hmark⟩
+  obtain ⟨C, hann, _⟩ := annulusExteriorCircuit_seed_spec hselected
+  exact ⟨C, hann⟩
+
+/-- Exterior selection in the all-positive configuration supplies a single
+covering circuit for every selectable positive contour of the annulus. -/
+theorem exists_annulusExteriorCircuit_cover_of_all_positive
+    {g : Lattice → ℤ} (hg : ∀ u, EvenFace u → evenSpin g u = 1)
+    {x : ℝ × ℝ} {r R : ℝ} {h : Lattice → ℤ} {γ : List Lattice}
+    (hselected : annulusExteriorCircuit? h x r R = some γ) :
+    ∃ (β : List Lattice) (B : SignedAgreementCircuit g 1 β),
+      annulusExteriorCircuit? g x r R = some β ∧
+      ∀ {H : Lattice → ℤ} {δ : List Lattice} (C : SignedAgreementCircuit H 1 δ),
+        annulusExteriorCircuit? H x r R = some δ →
+        boundedComplementInterior (agreementCircuitPolygon C) ⊆
+          boundedComplementInterior (agreementCircuitPolygon B) := by
+  let A := positiveAnnulusEdge g x r R
+  let V := outerSquareFaces x R
+  have hflat {H : Lattice → ℤ} {δ : List Lattice} (C : SignedAgreementCircuit H 1 δ)
+      (hs : annulusExteriorCircuit? H x r R = some δ) :
+      ∃ F : SignedAgreementCircuit g 1 δ,
+        (∀ ⦃u v⦄, CircuitDiagonal g δ u v → A u v) ∧
+        (∀ u ∉ V, OddFace u → (agreementCircuitPolygon F).winding (Pick.toReal u) = 0) ∧
+        Pick.toReal (annulusSeed x) ∈ boundedComplementInterior (agreementCircuitPolygon F) := by
+    obtain ⟨C', hann, hseed⟩ := annulusExteriorCircuit_seed_spec hs
+    have F : SignedAgreementCircuit g 1 δ := by
+      refine ⟨⟨C.path.1.imp (fun {_} he => ⟨he.1, hg _ he.1⟩), ?_⟩,
+        C.2.1, C.2.2.1, C.2.2.2⟩
+      apply C.path.2.imp
+      intro u v he
+      exact ⟨he.1, he.2.1, (hg u he.2.1).trans (hg v (evenFace_of_diagonal he.1 he.2.1)).symm⟩
+    refine ⟨F, fun {_ _} he => positiveAnnulusEdge_of_circuitDiagonal F hann he, ?_, hseed⟩
+    intro u hu _
+    apply winding_zero_of_outside_outerSquare _ hu
+    intro z hz
+    simpa only [Metric.mem_closedBall, Prod.dist_eq, Real.dist_eq] using (hann hz).2
+  obtain ⟨C, _⟩ := annulusExteriorCircuit_spec hselected
+  obtain ⟨F, hmarked, hfar, hseed⟩ := hflat C hselected
+  have hs := mem_enclosedOddFaces_of_mem_interior F hmarked hfar (annulusSeed_spec x).1 hseed
+  obtain ⟨β, B, hβ, _, _, hmax⟩ := exteriorCircuit_some (positiveAnnulusEdge_symm g x r R)
+    (fun {_ _} he => ⟨he.1, he.2.1⟩) (finite_outerSquareFaces x R) hs
+  refine ⟨β, B, hβ, ?_⟩
+  intro H δ C hδ
+  obtain ⟨F, hmarked, hfar, hseed⟩ := hflat C hδ
+  exact hmax F hmarked hfar hseed
 
 private lemma exists_oddDiagonal_across_evenDiagonal {a b : Lattice}
     (hab : DiagonalAdjacent a b) (ha : EvenFace a) :
-    ∃ v w : Lattice, OddFace v ∧ OddFace w ∧ DiagonalAdjacent v w ∧ a + b = v + w := by
+    ∃ v w : Lattice, OddFace v ∧ OddFace w ∧ DiagonalAdjacent v w ∧ a + b = v + w ∧
+      Adjacent a v ∧ Adjacent a w := by
   let v := (a.1, b.2)
   let w := (b.1, a.2)
   have hv : Adjacent a v := by
@@ -490,11 +555,56 @@ private lemma exists_oddDiagonal_across_evenDiagonal {a b : Lattice}
     rw [adjacent_iff_coords]
     dsimp [w]
     rcases diagonalAdjacent_iff_coords.mp hab with hs | hs | hs | hs <;> omega
-  refine ⟨v, w, oddFace_of_even_adjacent hv ha, oddFace_of_even_adjacent hw ha, ?_, ?_⟩
+  refine ⟨v, w, oddFace_of_even_adjacent hv ha, oddFace_of_even_adjacent hw ha, ?_, ?_, hv, hw⟩
   · rw [diagonalAdjacent_iff_coords]
     dsimp [v, w]
     rcases diagonalAdjacent_iff_coords.mp hab with hs | hs | hs | hs <;> omega
   · exact Prod.ext rfl (add_comm _ _)
+
+private lemma one_odd_side_mem_interior
+    {h : Lattice → ℤ} {k : ℤ} {γ : List Lattice}
+    (C : SignedAgreementCircuit h k γ) {a b v w : Lattice}
+    (he : CircuitDiagonal h γ a b) (hv : OddFace v) (hw : OddFace w)
+    (hvw : DiagonalAdjacent v w) (hsum : a + b = v + w) :
+    Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C) ∨
+      Pick.toReal w ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  have hwind := winding_ne_of_circuitDiagonal C he hvw hv hsum
+  have hodd_off (u : Lattice) (hu : OddFace u) :
+      Pick.toReal u ∉ (agreementCircuitPolygon C).boundary := by
+    intro huB
+    obtain ⟨i, hi, huB⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C huB
+    exact (notMem_embeddedAgreementEdges_of_l1Dist_lt (h := h) hu (by simp [l1Dist]))
+      ⟨γ[i], γ[i + 1], List.isChain_iff_getElem.mp C.path.2 i hi, huB⟩
+  rw [mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple C),
+    mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple C)]
+  by_cases h0 : (agreementCircuitPolygon C).winding (Pick.toReal v) = 0
+  · exact Or.inr ⟨hodd_off w hw, fun h => hwind (h0.trans h.symm)⟩
+  · exact Or.inl ⟨hodd_off v hv, h0⟩
+
+/-- Every vertex on the circuit has an adjacent odd face in its strict
+interior. -/
+theorem exists_oddAdjacent_mem_interior_of_mem_circuit
+    {h : Lattice → ℤ} {k : ℤ} {γ : List Lattice}
+    (C : SignedAgreementCircuit h k γ) {a : Lattice} (ha : a ∈ γ) :
+    ∃ v, OddFace v ∧ Adjacent a v ∧
+      Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  obtain ⟨b, hab⟩ : ∃ b, CircuitDiagonal h γ a b := by
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
+    by_cases hnext : i + 1 < γ.length
+    · have hp := SquareIce.PartialCircuitBlocking.consecutive_getElem (γ := γ) hnext
+      exact ⟨γ[i + 1], Consecutive.rel C.path.2 hp, Or.inl hp⟩
+    · have hlength := C.2.2.2
+      have hpred : i - 1 + 1 = i := by omega
+      have hprev : i - 1 + 1 < γ.length := by omega
+      have hp : Consecutive γ γ[i - 1] γ[i] := by
+        simpa only [hpred] using
+          SquareIce.PartialCircuitBlocking.consecutive_getElem (γ := γ) hprev
+      exact ⟨γ[i - 1], agreementDiagonal_symm (Consecutive.rel C.path.2 hp), Or.inr hp⟩
+  obtain ⟨v, w, hv, hw, hvw, hsum, hav, haw⟩ :=
+    exists_oddDiagonal_across_evenDiagonal hab.1.1 hab.1.2.1
+  rcases one_odd_side_mem_interior C hab hv hw hvw hsum with hI | hI
+  · exact ⟨v, hv, hav, hI⟩
+  · exact ⟨w, hw, haw, hI⟩
 
 private lemma disjoint_pathTrace_of_oppositeSigns
     {h : Lattice → ℤ} {k l : ℤ} {γ δ : List Lattice} (C : SignedAgreementCircuit h k γ)
@@ -523,21 +633,8 @@ theorem pathTrace_subset_interior_of_nested_oppositeSigns
   let b := δ[1]'(by omega)
   have hab : Consecutive δ a b := SquareIce.PartialCircuitBlocking.consecutive_getElem hi
   have he := Consecutive.rel D.path.2 hab
-  obtain ⟨v, w, hv, hw, hvw, hsum⟩ := exists_oddDiagonal_across_evenDiagonal he.1 he.2.1
-  have hwind := winding_ne_of_circuitDiagonal D ⟨he, Or.inl hab⟩ hvw hv hsum
-  have hodd_off (u : Lattice) (hu : OddFace u) :
-      Pick.toReal u ∉ (agreementCircuitPolygon D).boundary := by
-    intro huB
-    obtain ⟨i, hi, huB⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary D huB
-    exact (notMem_embeddedAgreementEdges_of_l1Dist_lt (h := h) hu (by simp [l1Dist]))
-      ⟨δ[i], δ[i + 1], List.isChain_iff_getElem.mp D.path.2 i hi, huB⟩
-  have hine : Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon D) ∨
-      Pick.toReal w ∈ boundedComplementInterior (agreementCircuitPolygon D) := by
-    rw [mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple D),
-      mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple D)]
-    by_cases h0 : (agreementCircuitPolygon D).winding (Pick.toReal v) = 0
-    · exact Or.inr ⟨hodd_off w hw, fun h => hwind (h0.trans h.symm)⟩
-    · exact Or.inl ⟨hodd_off v hv, h0⟩
+  obtain ⟨v, w, hv, hw, hvw, hsum, _, _⟩ := exists_oddDiagonal_across_evenDiagonal he.1 he.2.1
+  have hine := one_odd_side_mem_interior D ⟨he, Or.inl hab⟩ hv hw hvw hsum
   have hseg : segment ℝ (Pick.toReal v) (Pick.toReal w) ⊆
       (agreementCircuitPolygon C).boundaryᶜ := by
     intro q hq hqC

@@ -308,6 +308,64 @@ theorem zeroWindingPMF_openBoundary_decreasing_comparison [Nonempty (ZeroWinding
   exact h (pos_iff_ne_zero.mpr hp)
 
 /-- The decreasing-event comparison under the actual both-zero law. -/
+private theorem pmf_mass_partition_inter {α : Type*} [Fintype α] (p : PMF α)
+    (A B : Set α) :
+    p.toOuterMeasure A = p.toOuterMeasure (A ∩ B) + p.toOuterMeasure (A ∩ Bᶜ) := by
+  classical
+  simp only [PMF.toOuterMeasure_apply, tsum_fintype, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases ha : x ∈ A <;> by_cases hb : x ∈ B <;> simp [ha, hb]
+
+/-- An increasing signed interior observation decreases the probability
+of a decreasing signed interior event under a homogeneous positive boundary. -/
+theorem zeroWindingPMF_openBoundary_decreasing_given_increasing
+    [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    {R : EvenSpinReveal L} (hR : IsHomogeneousOpenReveal D R) (c : ℝ≥0) (hc : 1 ≤ c)
+    {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → s ∈ B → t ∈ B)
+    (hU : IsE8WindowInteriorEvent D (e8SignedEvent A))
+    (hV : IsE8WindowInteriorEvent D (e8SignedEvent B)) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let P := includeZeroWinding ⁻¹' e8OpenBoundaryEvent D R.edgeSupport
+    let U := includeZeroWinding ⁻¹' e8SignedEvent A
+    let V := includeZeroWinding ⁻¹' e8SignedEvent B
+    0 < p (P ∩ V) → p (P ∩ (U ∩ V)) / p (P ∩ V) ≤ p (P ∩ U) / p P := by
+  dsimp only
+  let μ := zeroWindingPMF L c hc
+  let p := μ.toOuterMeasure
+  let P := includeZeroWinding ⁻¹' e8OpenBoundaryEvent D R.edgeSupport
+  let U := includeZeroWinding ⁻¹' e8SignedEvent A
+  let V := includeZeroWinding ⁻¹' e8SignedEvent B
+  change 0 < p (P ∩ V) → p (P ∩ (U ∩ V)) / p (P ∩ V) ≤ p (P ∩ U) / p P
+  intro hpos
+  have hP := hpos.trans_le (measure_mono Set.inter_subset_left)
+  let q := p (P ∩ U) / p P
+  have hq : q * p P = p (P ∩ U) :=
+    ENNReal.div_mul_cancel hP.ne' (pmf_mass_ne_top μ P)
+  have hVcompl : IsE8WindowInteriorEvent D (e8SignedEvent Bᶜ) := by
+    intro a b ha hb hs he
+    exact not_congr (hV ha hb hs he)
+  have hmul : q * p (P ∩ Vᶜ) ≤ p (P ∩ (U ∩ Vᶜ)) := by
+    by_cases hzero : p (P ∩ Vᶜ) = 0
+    · rw [hzero, mul_zero]
+      exact zero_le
+    have hpos' : 0 < p (P ∩ Vᶜ) := pos_iff_ne_zero.mpr hzero
+    have hcomp := zeroWindingPMF_openBoundary_decreasing_comparison hL hD hR c hc
+      (B := Bᶜ) hA (fun {_ _} hst ht hs => ht (hB hst hs)) hU hVcompl
+    change 0 < p (P ∩ Vᶜ) → q ≤ p (P ∩ (U ∩ Vᶜ)) / p (P ∩ Vᶜ) at hcomp
+    exact (ENNReal.le_div_iff_mul_le (Or.inl hzero) (Or.inl (pmf_mass_ne_top μ _))).mp (hcomp hpos')
+  apply (ENNReal.div_le_iff_le_mul (Or.inl hpos.ne') (Or.inl (pmf_mass_ne_top μ _))).mpr
+  apply ENNReal.le_of_add_le_add_right (pmf_mass_ne_top μ (P ∩ (U ∩ Vᶜ)))
+  calc
+    p (P ∩ (U ∩ V)) + p (P ∩ (U ∩ Vᶜ)) = p (P ∩ U) := by
+      simpa only [Set.inter_assoc] using (pmf_mass_partition_inter μ (P ∩ U) V).symm
+    _ = q * p (P ∩ V) + q * p (P ∩ Vᶜ) := by
+      rw [← mul_add, ← pmf_mass_partition_inter μ P V, hq]
+    _ ≤ q * p (P ∩ V) + p (P ∩ (U ∩ Vᶜ)) := add_le_add le_rfl hmul
+
 theorem zeroWindingPMF_window_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
     (hC : CrossingBoundaryConnected D) (c : ℝ≥0) (hc : 1 ≤ c)

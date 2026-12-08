@@ -1,6 +1,8 @@
 import SquareIce.TorusLimit.DKKLMExteriorCircuit
 import SquareIce.TorusLimit.E8PlanarConditionalTransport
 import SquareIce.TorusLimit.AdaptiveGeometricConditioning
+import SquareIce.TorusLimit.DKKLMCrossDomainMarkov
+import SquareIce.TorusLimit.DKKLMBothZeroSpinRaise
 
 /-! # Conditioning on the selected positive circuit
 
@@ -19,6 +21,7 @@ namespace SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit
 open DKKLMExteriorCircuit SquareIce.PartialCircuitBlocking
 open DKKLMAuxiliary.PlanarConditionalTransport DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope.AdaptiveGeometry
 open DKKLMPolarExplored ProjectedSignedLaw
+open Lemma18_5Transport SignedOpenFiniteEnergy.SpinRaise
 
 variable {L : ℕ} [NeZero L]
 
@@ -47,17 +50,19 @@ theorem isE8WindowExteriorEvent_selectedPositiveCircuitEvent
   intro a b hab _
   exact ⟨forward hab, forward (fun u hu => (hab u hu).symm)⟩
 
-/-- A selected contour in a fundamental-square annulus has the canonical
-polygonal domain needed for its homogeneous Markov law. -/
-theorem exists_window_of_selectedPositiveCircuitEvent (hL : Even L)
+/-- The periodic domain of a selected contour has its exact planar interior
+on fundamental representatives. -/
+theorem exists_window_of_annulusExteriorCircuit (hL : Even L)
     {x : ℝ × ℝ} {r R : ℝ}
     (hbox : ∀ u : Lattice, dist (Pick.toReal u) x ≤ R →
       1 ≤ u.1 ∧ u.1 ≤ (L : ℤ) - 2 ∧ 1 ≤ u.2 ∧ u.2 ≤ (L : ℤ) - 2)
-    {γ : List Lattice} {a : State L} (hsel : a ∈ selectedPositiveCircuitEvent x r R γ) :
-    ∃ (D : PolarDomain L) (C : SignedAgreementCircuit (gaugeHeight a.1) 1 γ),
+    {γ : List Lattice} {h : Lattice → ℤ} (hsel : annulusExteriorCircuit? h x r R = some γ) :
+    ∃ (D : PolarDomain L) (C : SignedAgreementCircuit h 1 γ),
       InteriorInFundamentalSquare D ∧ CircuitBoundaryGeometry D γ ∧
       (∀ u, dist (Pick.toReal u) x ≤ R →
-        (D.Inside u ↔ Pick.toReal u ∈ boundedComplementInterior (agreementCircuitPolygon C))) := by
+        (D.Inside u ↔ Pick.toReal u ∈ boundedComplementInterior (agreementCircuitPolygon C))) ∧
+      (∀ w : Vertex L, w ∈ D.interior ↔
+        Pick.toReal (vertexRep L w) ∈ boundedComplementInterior (agreementCircuitPolygon C)) := by
   classical
   obtain ⟨C, hC⟩ := annulusExteriorCircuit_spec hsel
   have hlen := C.2.2.2
@@ -92,7 +97,7 @@ theorem exists_window_of_selectedPositiveCircuitEvent (hL : Even L)
     hplus hminus hcover p m hp hm hmNotPlus hγ
   have hD := circuitBoundaryGeometry_geometricPolarDomainOfCircuitWindow hL C
     hplus hminus hcover p m hp hm hmNotPlus hγ
-  refine ⟨D, C, hD.1, hD.2, ?_⟩
+  refine ⟨D, C, hD.1, hD.2, ?_, fun _ => Iff.rfl⟩
   intro u hu
   have ⟨h₁, h₂, h₃, h₄⟩ := hbox u hu
   have hrep : vertexRep L (vertexMod L u) = u :=
@@ -100,6 +105,20 @@ theorem exists_window_of_selectedPositiveCircuitEvent (hL : Even L)
   change Pick.toReal (vertexRep L (vertexMod L u)) ∈
     boundedComplementInterior (agreementCircuitPolygon C) ↔ _
   rw [hrep]
+
+/-- A selected contour in a fundamental-square annulus has the canonical
+polygonal domain needed for its homogeneous Markov law. -/
+theorem exists_window_of_selectedPositiveCircuitEvent (hL : Even L)
+    {x : ℝ × ℝ} {r R : ℝ}
+    (hbox : ∀ u : Lattice, dist (Pick.toReal u) x ≤ R →
+      1 ≤ u.1 ∧ u.1 ≤ (L : ℤ) - 2 ∧ 1 ≤ u.2 ∧ u.2 ≤ (L : ℤ) - 2)
+    {γ : List Lattice} {a : State L} (hsel : a ∈ selectedPositiveCircuitEvent x r R γ) :
+    ∃ (D : PolarDomain L) (C : SignedAgreementCircuit (gaugeHeight a.1) 1 γ),
+      InteriorInFundamentalSquare D ∧ CircuitBoundaryGeometry D γ ∧
+      (∀ u, dist (Pick.toReal u) x ≤ R →
+        (D.Inside u ↔ Pick.toReal u ∈ boundedComplementInterior (agreementCircuitPolygon C))) := by
+  obtain ⟨D, C, hD, hgeometry, hinside, _⟩ := exists_window_of_annulusExteriorCircuit hL hbox hsel
+  exact ⟨D, C, hD, hgeometry, hinside⟩
 
 private def realNegativeCircuitFamilies (D : PolarDomain L) (x : ℝ × ℝ) (r R : ℝ) :
     Set (Finset (Vertex L)) :=
@@ -366,5 +385,424 @@ theorem zeroWindingPMF_one_continuousNestedCircuit_mass_eq_selected_sum
     · have hz : p Vγ = 0 := (not_lt.mp hpos).antisymm zero_le
       have ha0 : p (A ∩ Vγ) = 0 := le_antisymm ((measure_mono inter_subset_right).trans_eq hz) zero_le
       rw [hz, ha0, mul_zero]
+
+private theorem evenAgreement_edges_on_support [Nonempty (ZeroWindingEnvironment L)]
+    {a : ZeroWindingState L} (ha : a ∈ (zeroWindingPMF L 1 le_rfl).support) :
+    a.2 = evenAgreements a.1.1.1 := by
+  by_contra h
+  exact ((PMF.mem_support_iff _ _).mp ha) (by simp [zeroWindingPMF_one_apply, h])
+
+private theorem positiveBoundaryPreimage_iff_positiveSpin_on_support
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L)
+    {γ : List Lattice} (hγ : ObservationCircuitShape γ)
+    {a : ZeroWindingState L} (ha : a ∈ (zeroWindingPMF L 1 le_rfl).support) :
+    a ∈ positiveBoundaryPreimage γ ↔
+      includeZeroWinding a ∈ e8SignedEvent (positiveSpinEvent γ) := by
+  let R := positiveCircuitReveal (L := L) hL hγ
+  have hm (v : Vertex L) : v ∈ R.spinSupport ↔ ∃ u ∈ γ, vertexMod L u = v := by
+    classical
+    simp [R, positiveCircuitReveal]
+  have hp (v : Vertex L) (hv : v ∈ R.spinSupport) :
+      (toSignedState (toSpinState (includeZeroWinding a))).1 v =
+        torusSpin (includeZeroWinding a).1 v := by
+    simp [toSignedState, toSpinState, evenSpinRepresentative, R.spin_even v hv]
+  rw [positiveBoundaryPreimage_eq_circuitReveal hL hγ]
+  change toSpinState (includeZeroWinding a) ∈ R.event ↔
+    ∀ u ∈ γ, (toSignedState (toSpinState (includeZeroWinding a))).1 (vertexMod L u) = true
+  constructor
+  · intro h u hu
+    have hv := (hm (vertexMod L u)).mpr ⟨u, hu, rfl⟩
+    exact (hp _ hv).trans (h.1 _ hv)
+  · intro h
+    have hs (v : Vertex L) (hv : v ∈ R.spinSupport) :
+        torusSpin (includeZeroWinding a).1 v = true := by
+      obtain ⟨u, hu, rfl⟩ := (hm v).mp hv
+      exact (hp _ hv).symm.trans (h u hu)
+    refine ⟨hs, fun q hq => decide_eq_true ?_⟩
+    have he := R.endpoints_mem q hq
+    change q ∈ a.2
+    rw [evenAgreement_edges_on_support ha]
+    exact (mem_evenAgreements_iff_torusSpin hL (includeZeroWinding a).1 q).mpr
+      ((hs _ he.1).trans (hs _ he.2).symm)
+
+private theorem positiveBoundaryPreimage_iff_windowBoundary_on_support
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L)
+    {D : PolarDomain L} {γ : List Lattice} (G : CircuitBoundaryGeometry D γ)
+    {a : ZeroWindingState L} (ha : a ∈ (zeroWindingPMF L 1 le_rfl).support) :
+    a ∈ positiveBoundaryPreimage γ ↔
+      includeZeroWinding a ∈ e8OpenBoundaryEvent D ∅ := by
+  rw [positiveBoundaryPreimage_eq_e8OpenBoundaryEvent hL G]
+  let R := positiveCircuitReveal (L := L) hL G.shape
+  let b := includeZeroWinding a
+  change b ∈ e8OpenBoundaryEvent D R.edgeSupport ↔ b ∈ e8OpenBoundaryEvent D ∅
+  refine ⟨fun h => ⟨h.1, by simp⟩, ?_⟩
+  intro h
+  refine ⟨h.1, fun q hq => ?_⟩
+  change q ∈ a.2
+  rw [evenAgreement_edges_on_support ha]
+  apply (evenAgreements_iff_gaugeHeight b q).mpr
+  have hR := G.isHomogeneousOpenReveal hL
+  have he := R.endpoints_mem q hq
+  rw [← (hR.representatives q hq).1, ← (hR.representatives q hq).2,
+    h.1.1.level_eq _ ((hR.marked _).mp he.1), h.1.1.level_eq _ ((hR.marked _).mp he.2)]
+
+private theorem isE8WindowInteriorEvent_positiveSpinEvent_of_inside_or_marked
+    {D : PolarDomain L} (hL : Even L) {γ : List Lattice} (hγ : γ.Forall EvenFace)
+    (hγD : ∀ u ∈ γ, D.Inside u ∨ D.boundarySign (vertexMod L u) ≠ none) :
+    IsE8WindowInteriorEvent D (e8SignedEvent (positiveSpinEvent γ)) := by
+  intro a b _ _ hs _
+  change (∀ u ∈ γ, (toSignedState (toSpinState a)).1 (vertexMod L u) = true) ↔
+    (∀ u ∈ γ, (toSignedState (toSpinState b)).1 (vertexMod L u) = true)
+  apply forall_congr'
+  intro u
+  apply forall_congr'
+  intro hu
+  have he := List.forall_iff_forall_mem.mp hγ u hu
+  have hev := (evenFace_vertexMod_iff hL (vertexMod_vertexRep L (vertexMod L u)).symm).mp he
+  change (evenSpinRepresentative (torusSpin a.1) (vertexMod L u) = true) ↔
+    (evenSpinRepresentative (torusSpin b.1) (vertexMod L u) = true)
+  simp only [evenSpinRepresentative, if_pos hev, hs _ hev (hγD u hu)]
+
+private theorem zeroWindingPMF_one_positiveBoundaryPreimage_inter_pos
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L) {γ δ : List Lattice}
+    (hγ : ObservationCircuitShape γ) (hδ : ObservationCircuitShape δ) :
+    0 < (zeroWindingPMF L 1 le_rfl).toOuterMeasure
+      (positiveBoundaryPreimage γ ∩ positiveBoundaryPreimage δ) := by
+  obtain ⟨m, hm⟩ := hL
+  rw [← two_mul] at hm
+  subst L
+  let a := squareIceAuxiliaryState (FiniteComponentFlipDLR.flatOddSample m, false)
+  have hf : twoGaugeHeight a.1 = flatOddHeight := by
+    change twoGaugeHeight (FiniteComponentFlipDLR.flatOddSample m, false) = _
+    rw [twoGaugeHeight_false]
+    unfold FiniteComponentFlipDLR.flatOddSample
+    rw [zeroWindingHeight_environmentOfHeight]
+    rfl
+  have hc (zs : List Lattice) (hz : ObservationCircuitShape zs) :
+      a ∈ positiveBoundaryPreimage zs := by
+    apply actualOpenObservationCircuit_of_signedAgreementCircuit_of_canonicalEdges
+      (show Even (2 * m) from ⟨m, two_mul m⟩) a true zs
+      _ rfl
+    rw [hf]
+    have hspin (u : Lattice) (hu : EvenFace u) : evenSpin flatOddHeight u = 1 := by
+      simp [evenSpin, flatOddHeight_apply, hu]
+    refine ⟨⟨hz.1.imp (fun {_} hu => ⟨hu, hspin _ hu⟩), ?_⟩,
+      hz.2.2.1, hz.2.2.2.1, hz.2.2.2.2⟩
+    apply hz.2.1.imp
+    intro u v he
+    exact ⟨he.1, he.2, (hspin u he.2).trans (hspin v (evenFace_of_diagonal he.1 he.2)).symm⟩
+  have ha : a ∈ (zeroWindingPMF (2 * m) 1 le_rfl).support := by
+    rw [PMF.mem_support_iff, zeroWindingPMF_one_apply]
+    rw [if_pos (show a.2 = evenAgreements a.1.1.1 from rfl)]
+    exact ENNReal.inv_ne_zero.mpr
+      (ENNReal.mul_ne_top ENNReal.ofNat_ne_top (ENNReal.natCast_ne_top _))
+  exact pos_iff_ne_zero.mpr fun h => Set.disjoint_left.mp
+    ((PMF.toOuterMeasure_apply_eq_zero_iff _ _).mp h) ha ⟨hc γ hγ, hc δ hδ⟩
+
+/-- A contour of a polygonal subdomain lies either in the strict interior
+or on the marked boundary of the covering domain. -/
+theorem contour_inside_or_marked_of_nested_window
+    {D B : PolarDomain L} {h : Lattice → ℤ} {γ : List Lattice}
+    (G : CircuitBoundaryGeometry D γ) (C : SignedAgreementCircuit h 1 γ)
+    (hI : ∀ w : Vertex L, w ∈ D.interior ↔
+      Pick.toReal (vertexRep L w) ∈ boundedComplementInterior (agreementCircuitPolygon C))
+    (hsub : D.interior ⊆ B.interior) :
+    ∀ u ∈ γ, B.Inside u ∨ B.boundarySign (vertexMod L u) ≠ none := by
+  intro u hu
+  obtain ⟨v, _, huv, hv⟩ := exists_oddAdjacent_mem_interior_of_mem_circuit C hu
+  obtain ⟨hx, hx', hy, hy'⟩ := coords_of_mem_agreementCircuitInterior C hv G.in_fundamental_square
+  have hr : vertexRep L (vertexMod L v) = v :=
+    vertexRep_vertexMod_of_coords L (by omega) (by omega) (by omega) (by omega)
+  have hvD : D.Inside v := (hI (vertexMod L v)).mpr (hr.symm ▸ hv)
+  by_cases h : B.Inside u
+  · exact Or.inl h
+  · exact Or.inr (B.adjacent_boundary v u (adjacent_symm huv) (hsub hvD) h)
+
+/-- DKKLM Corollary 15.6 for negative circuits in the real annulus on the
+both-zero-winding square-ice law. The smaller perimeter may meet the
+larger one. -/
+theorem zeroWindingPMF_one_realNegativeCircuit_domain_mono
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L)
+    {D E : PolarDomain L} (hD : InteriorInFundamentalSquare D)
+    (hE : InteriorInFundamentalSquare E) {γ δ : List Lattice}
+    (G : CircuitBoundaryGeometry D γ) (H : CircuitBoundaryGeometry E δ)
+    (hsub : D.interior ⊆ E.interior)
+    (hγE : ∀ u ∈ γ, E.Inside u ∨ E.boundarySign (vertexMod L u) ≠ none)
+    (x : ℝ × ℝ) (r R : ℝ) :
+    let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
+    let QD := positiveBoundaryPreimage (L := L) γ
+    let QE := positiveBoundaryPreimage (L := L) δ
+    let UD := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent D x r R
+    let UE := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent E x r R
+    p (QD ∩ UD) / p QD ≤ p (QE ∩ UE) / p QE := by
+  let μ := zeroWindingPMF L 1 le_rfl
+  let p := μ.toOuterMeasure
+  let QD := positiveBoundaryPreimage (L := L) γ
+  let QE := positiveBoundaryPreimage (L := L) δ
+  let UD : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent D x r R
+  let UE : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent E x r R
+  let V : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' e8SignedEvent (positiveSpinEvent γ)
+  let P : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' e8OpenBoundaryEvent E ∅
+  change p (QD ∩ UD) / p QD ≤ p (QE ∩ UE) / p QE
+  have hswap (W : Set (ZeroWindingState L)) :
+      p (QE ∩ (W ∩ V)) = p (QD ∩ (W ∩ P)) := by
+    apply μ.toOuterMeasure_apply_eq_of_inter_support_eq
+    ext a
+    constructor
+    · rintro ⟨⟨hqe, hw, hv⟩, ha⟩
+      exact ⟨⟨(positiveBoundaryPreimage_iff_positiveSpin_on_support hL G.shape ha).mpr hv, hw,
+        (positiveBoundaryPreimage_iff_windowBoundary_on_support hL H ha).mp hqe⟩, ha⟩
+    · rintro ⟨⟨hqd, hw, hp⟩, ha⟩
+      exact ⟨⟨(positiveBoundaryPreimage_iff_windowBoundary_on_support hL H ha).mpr hp, hw,
+        (positiveBoundaryPreimage_iff_positiveSpin_on_support hL G.shape ha).mp hqd⟩, ha⟩
+  have hswap0 : p (QE ∩ V) = p (QD ∩ P) := by
+    simpa only [univ_inter] using hswap Set.univ
+  have hpos : 0 < p (QE ∩ V) := by
+    have heq : p (QE ∩ V) = p (QE ∩ QD) := by
+      apply μ.toOuterMeasure_apply_eq_of_inter_support_eq
+      ext a
+      constructor
+      · rintro ⟨⟨hqe, hv⟩, ha⟩
+        exact ⟨⟨hqe, (positiveBoundaryPreimage_iff_positiveSpin_on_support hL G.shape ha).mpr hv⟩, ha⟩
+      · rintro ⟨⟨hqe, hqd⟩, ha⟩
+        exact ⟨⟨hqe, (positiveBoundaryPreimage_iff_positiveSpin_on_support hL G.shape ha).mp hqd⟩, ha⟩
+    rw [heq]
+    exact zeroWindingPMF_one_positiveBoundaryPreimage_inter_pos hL H.shape G.shape
+  have hExt : IsE8WindowExteriorEvent D (e8OpenBoundaryEvent E ∅) := by
+    apply isE8WindowExteriorEvent_e8OpenBoundaryEvent_of_support D E ∅
+    · intro v hv hi
+      exact E.boundary_outside _ (by simpa only [vertexMod_vertexRep] using hv) (hsub hi)
+    · intro q hq hi
+      exact (hq.mp (hsub hi.1)) (hsub hi.2)
+    · simp
+  have huniv : IsE8WindowInteriorEvent D (Set.univ : Set (State L)) := by
+    intro a b _ _ _ _
+    rfl
+  have hMarkov := zeroWindingPMF_openBoundary_exterior_conditional_inter hL hD 1 le_rfl
+    (positiveCircuitReveal hL G.shape).edgeSupport
+    (isE8WindowInteriorEvent_realNegativeInteriorCircuitEvent hL D x r R) huniv hExt
+  simp only [Set.preimage_inter, Set.univ_inter, Set.inter_univ,
+    ← positiveBoundaryPreimage_eq_e8OpenBoundaryEvent hL G] at hMarkov
+  change (0 < p (QD ∩ P) → p (QD ∩ (UD ∩ P)) / p (QD ∩ P) = p (QD ∩ UD) / p QD) at hMarkov
+  have hMark := hMarkov (hswap0 ▸ hpos)
+  have hUE : IsE8WindowInteriorEvent E (realNegativeInteriorCircuitEvent D x r R) := by
+    apply isE8WindowInteriorEvent_negativeOpenFamilyEvent hL
+    rintro K ⟨η, _, _, _, _, hsupp, rfl⟩ q hq _
+    obtain ⟨u, v, hp, he⟩ := (mem_negativeCircuitEdgeFinset η q).mp hq
+    have hi := hsupp.2 u v q hp he
+    exact Or.inl ⟨hsub hi.1, hsub hi.2⟩
+  have hInc {s t : TorusSignedState L} (hst : EvenSignedLE s t) (hs : s ∈ positiveSpinEvent γ) :
+      t ∈ positiveSpinEvent γ := by
+    intro u hu
+    have he := List.forall_iff_forall_mem.mp G.shape.1 u hu
+    have hev := (evenFace_vertexMod_iff hL (vertexMod_vertexRep L (vertexMod L u)).symm).mp he
+    have hle := hst.1 (vertexMod L u) hev
+    rw [hs u hu] at hle
+    exact le_antisymm le_top hle
+  have hfkg := zeroWindingPMF_openBoundary_decreasing_given_increasing hL hE
+    (H.isHomogeneousOpenReveal hL) 1 le_rfl
+    (negativeOpenFamilyEvent_decreasing (realNegativeCircuitFamilies D x r R) ∅)
+    (fun {_ _} hst hs => hInc hst hs) hUE
+    (isE8WindowInteriorEvent_positiveSpinEvent_of_inside_or_marked hL G.shape.1 hγE)
+  simp only [← positiveBoundaryPreimage_eq_e8OpenBoundaryEvent hL H] at hfkg
+  change (0 < p (QE ∩ V) → p (QE ∩ (UD ∩ V)) / p (QE ∩ V) ≤ p (QE ∩ UD) / p QE) at hfkg
+  have hf := hfkg hpos
+  rw [hswap UD, hswap0, hMark] at hf
+  apply hf.trans
+  apply ENNReal.div_le_div_right (measure_mono _) _
+  rintro a ⟨ha, hneg⟩
+  refine ⟨ha, ?_⟩
+  obtain ⟨η, hη, C, hAnn, hx, hinside⟩ := (realNegativeInteriorCircuitEvent_iff hL D a).mp hneg
+  exact (realNegativeInteriorCircuitEvent_iff hL E a).mpr
+    ⟨η, hη, C, hAnn, hx, interiorObservationCircuitSupport_iff_inside.mpr
+      (fun u hu => hsub (hinside.1 u hu))⟩
+
+/-- The finite-domain comparison in DKKLM (300). The alternating-pair
+probability under the initial exterior observation is bounded by the
+negative-circuit probability in a positive window containing the selected
+interiors. -/
+theorem zeroWindingPMF_one_continuousNestedCircuit_le_covering_negativeCircuit
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L) (x : ℝ × ℝ) (r R : ℝ) (hr : 1 ≤ r)
+    {B : PolarDomain L} (hB : InteriorInFundamentalSquare B)
+    {β : List Lattice} (H : CircuitBoundaryGeometry B β)
+    (D : List Lattice → PolarDomain L) (E : Set (State L))
+    (hwindow : ∀ γ, some γ ∈ annulusSelectionValues L x r R →
+      ∃ (h : Lattice → ℤ) (C : SignedAgreementCircuit h 1 γ),
+        InteriorInFundamentalSquare (D γ) ∧ CircuitBoundaryGeometry (D γ) γ ∧
+        IsE8WindowExteriorEvent (D γ) E ∧
+        (∀ u, dist (Pick.toReal u) x ≤ R → ((D γ).Inside u ↔
+          Pick.toReal u ∈ boundedComplementInterior (agreementCircuitPolygon C))) ∧
+        (D γ).interior ⊆ B.interior ∧
+        (∀ w : Vertex L, w ∈ (D γ).interior ↔
+          Pick.toReal (vertexRep L w) ∈ boundedComplementInterior (agreementCircuitPolygon C))) :
+    let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
+    let A : Set (ZeroWindingState L) :=
+      {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
+    let V := includeZeroWinding ⁻¹' E
+    let Q := positiveBoundaryPreimage (L := L) β
+    let U := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent B x r R
+    0 < p V → p (A ∩ V) / p V ≤ p (Q ∩ U) / p Q := by
+  classical
+  let μ := zeroWindingPMF L 1 le_rfl
+  let p := μ.toOuterMeasure
+  let A : Set (ZeroWindingState L) :=
+    {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
+  let V : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' E
+  let Q := positiveBoundaryPreimage (L := L) β
+  let U : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent B x r R
+  let q := p (Q ∩ U) / p Q
+  change 0 < p V → p (A ∩ V) / p V ≤ q
+  intro hpos
+  let f (a : ZeroWindingState L) := annulusExteriorCircuit? (gaugeHeight (includeZeroWinding a).1) x r R
+  let F (i : ↥(annulusSelectionValues L x r R)) : Set (ZeroWindingState L) := {a | f a = i.1}
+  have hcover (a : ZeroWindingState L) : ∃ i, a ∈ F i :=
+    ⟨⟨f a, Finset.mem_image.mpr ⟨a, Finset.mem_univ a, rfl⟩⟩, rfl⟩
+  have hdisjoint : Pairwise fun i j => Disjoint (F i) (F j) := by
+    intro i j hne
+    refine disjoint_left.mpr fun a hi hj => ?_
+    change f a = i.1 at hi
+    change f a = j.1 at hj
+    exact hne (Subtype.ext (hi.symm.trans hj))
+  have hmass := zeroWindingPMF_one_continuousNestedCircuit_mass_eq_selected_sum hL x r R hr D E
+    (fun γ hγ => by
+      obtain ⟨h, C, hD, G, hE, hi, _, _⟩ := hwindow γ hγ
+      exact ⟨h, C, hD, G, hE, hi⟩)
+  apply (ENNReal.div_le_iff_le_mul (Or.inl hpos.ne')
+    (Or.inl (CircuitBoundReduction.pmf_toOuterMeasure_ne_top μ _))).mpr
+  rw [hmass, pmf_toOuterMeasure_eq_sum_of_finite_partition μ F hdisjoint hcover V, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  cases hi : i.1 with
+  | none => exact zero_le
+  | some γ =>
+    obtain ⟨_, C, hD, G, _, _, hs, hI⟩ := hwindow γ (hi ▸ i.2)
+    have hγB := contour_inside_or_marked_of_nested_window G C hI hs
+    have heq : V ∩ F i = includeZeroWinding ⁻¹' (selectedPositiveCircuitEvent x r R γ ∩ E) := by
+      ext a
+      change (a ∈ V ∧ f a = i.1) ↔ f a = some γ ∧ a ∈ V
+      rw [hi, and_comm]
+    rw [heq]
+    exact mul_le_mul_left
+      (zeroWindingPMF_one_realNegativeCircuit_domain_mono hL hD hB G H hs hγB x r R) _
+
+/-- The covering contour in the all-positive configuration supplies the
+nested windows for the finite-domain comparison. -/
+theorem exists_flat_covering_window_negativeCircuit_ge
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L)
+    {x : ℝ × ℝ} {r R : ℝ} (hr : 1 ≤ r)
+    (hbox : ∀ u : Lattice, dist (Pick.toReal u) x ≤ R →
+      1 ≤ u.1 ∧ u.1 ≤ (L : ℤ) - 2 ∧ 1 ≤ u.2 ∧ u.2 ≤ (L : ℤ) - 2)
+    (E : Set (State L))
+    (hE : ∀ D : PolarDomain L,
+      (∀ v ∈ D.interior, dist (Pick.toReal (vertexRep L v)) x ≤ R) →
+      IsE8WindowExteriorEvent D E)
+    {h : Lattice → ℤ} {γ₀ : List Lattice} (hsel : annulusExteriorCircuit? h x r R = some γ₀) :
+    ∃ (β : List Lattice) (B : PolarDomain L),
+      annulusExteriorCircuit? flatOddHeight x r R = some β ∧
+      InteriorInFundamentalSquare B ∧ CircuitBoundaryGeometry B β ∧
+      let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
+      let A : Set (ZeroWindingState L) :=
+        {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
+      let V := includeZeroWinding ⁻¹' E
+      let Q := positiveBoundaryPreimage (L := L) β
+      let U := includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent B x r R
+      0 < p V → p (A ∩ V) / p V ≤ p (Q ∩ U) / p Q := by
+  classical
+  have hg (u : Lattice) (hu : EvenFace u) : evenSpin flatOddHeight u = 1 := by
+    simp [evenSpin, flatOddHeight_apply, hu]
+  obtain ⟨β, _, hβ, hcover⟩ := exists_annulusExteriorCircuit_cover_of_all_positive hg hsel
+  obtain ⟨B, _, hB, H, _, hBrep⟩ := exists_window_of_annulusExteriorCircuit hL hbox hβ
+  have hw (γ : List Lattice) (hγ : some γ ∈ annulusSelectionValues L x r R) :
+      ∃ (D : PolarDomain L) (h : Lattice → ℤ) (A : SignedAgreementCircuit h 1 γ),
+        InteriorInFundamentalSquare D ∧ CircuitBoundaryGeometry D γ ∧ IsE8WindowExteriorEvent D E ∧
+        (∀ u, dist (Pick.toReal u) x ≤ R →
+          (D.Inside u ↔ Pick.toReal u ∈ boundedComplementInterior (agreementCircuitPolygon A))) ∧
+        D.interior ⊆ B.interior ∧
+        (∀ w : Vertex L, w ∈ D.interior ↔
+          Pick.toReal (vertexRep L w) ∈ boundedComplementInterior (agreementCircuitPolygon A)) := by
+    obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hγ
+    obtain ⟨D, A, hD, G, hInside, hRep⟩ := exists_window_of_annulusExteriorCircuit hL hbox ha
+    obtain ⟨_, hann⟩ := annulusExteriorCircuit_spec ha
+    refine ⟨D, _, A, hD, G, hE D ?_, hInside, ?_, hRep⟩
+    · intro v hv
+      exact dist_le_outer_of_mem_agreementCircuitInterior A hann ((hRep v).mp hv)
+    · intro v hv
+      exact (hBrep v).mpr (hcover A ha ((hRep v).mp hv))
+  let D (γ : List Lattice) : PolarDomain L :=
+    if hγ : some γ ∈ annulusSelectionValues L x r R then Classical.choose (hw γ hγ) else B
+  refine ⟨β, B, hβ, hB, H, ?_⟩
+  apply zeroWindingPMF_one_continuousNestedCircuit_le_covering_negativeCircuit hL x r R hr hB H D E
+  intro γ hγ
+  simpa only [D, dif_pos hγ] using Classical.choose_spec (hw γ hγ)
+
+/-- A positive lower bound for the alternating pair under an enclosing
+positive boundary transfers to the negative circuit under the flat
+covering contour. -/
+theorem exists_flat_covering_window_of_alternating_pair_bound
+    [Nonempty (ZeroWindingEnvironment L)] (hL : Even L)
+    {x : ℝ × ℝ} {r R : ℝ} (hr : 1 ≤ r)
+    (hbox : ∀ u : Lattice, dist (Pick.toReal u) x ≤ R →
+      1 ≤ u.1 ∧ u.1 ≤ (L : ℤ) - 2 ∧ 1 ≤ u.2 ∧ u.2 ≤ (L : ℤ) - 2)
+    {M : PolarDomain L} {η : List Lattice} (G : CircuitBoundaryGeometry M η)
+    (hM : ∀ v : Vertex L, dist (Pick.toReal (vertexRep L v)) x ≤ R → v ∈ M.interior)
+    {c : ℝ≥0∞} (hc : 0 < c) :
+    let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
+    let A : Set (ZeroWindingState L) :=
+      {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
+    let Q := positiveBoundaryPreimage (L := L) η
+    c ≤ p (A ∩ Q) / p Q →
+    ∃ (β : List Lattice) (B : PolarDomain L),
+      annulusExteriorCircuit? flatOddHeight x r R = some β ∧
+      InteriorInFundamentalSquare B ∧ CircuitBoundaryGeometry B β ∧
+      c ≤ p (positiveBoundaryPreimage β ∩
+        includeZeroWinding ⁻¹' realNegativeInteriorCircuitEvent B x r R) /
+        p (positiveBoundaryPreimage β) := by
+  dsimp only
+  intro hbound
+  let μ := zeroWindingPMF L 1 le_rfl
+  let p := μ.toOuterMeasure
+  let A : Set (ZeroWindingState L) :=
+    {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
+  let Q := positiveBoundaryPreimage (L := L) η
+  let E := e8OpenBoundaryEvent M ∅
+  let V : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' E
+  have hApos : 0 < p (A ∩ Q) := by
+    apply pos_iff_ne_zero.mpr
+    intro hz
+    change c ≤ p (A ∩ Q) / p Q at hbound
+    rw [hz, ENNReal.zero_div] at hbound
+    exact (not_le_of_gt hc) hbound
+  have hA : (A ∩ Q).Nonempty := by
+    apply Set.nonempty_iff_ne_empty.mpr
+    intro he
+    rw [he, measure_empty] at hApos
+    exact (lt_irrefl _ hApos)
+  obtain ⟨a, ha, _⟩ := hA
+  obtain ⟨γ, _, _, _, hsel, _⟩ := annulusExteriorCircuit_some_of_continuousNestedCircuit hr ha
+  have hE (D : PolarDomain L)
+      (hD : ∀ v ∈ D.interior, dist (Pick.toReal (vertexRep L v)) x ≤ R) :
+      IsE8WindowExteriorEvent D E := by
+    have hs : D.interior ⊆ M.interior := fun v hv => hM v (hD v hv)
+    apply isE8WindowExteriorEvent_e8OpenBoundaryEvent_of_support D M ∅
+    · intro v hv hi
+      exact M.boundary_outside _ (by simpa only [vertexMod_vertexRep] using hv) (hs hi)
+    · intro q hq hi
+      exact (hq.mp (hs hi.1)) (hs hi.2)
+    · simp
+  have hmass (S : Set (ZeroWindingState L)) : p (S ∩ V) = p (S ∩ Q) := by
+    apply μ.toOuterMeasure_apply_eq_of_inter_support_eq
+    ext b
+    constructor
+    · rintro ⟨⟨hb, hv⟩, hs⟩
+      exact ⟨⟨hb, (positiveBoundaryPreimage_iff_windowBoundary_on_support hL G hs).mpr hv⟩, hs⟩
+    · rintro ⟨⟨hb, hq⟩, hs⟩
+      exact ⟨⟨hb, (positiveBoundaryPreimage_iff_windowBoundary_on_support hL G hs).mp hq⟩, hs⟩
+  have hden : p V = p Q := by simpa only [Set.univ_inter] using hmass Set.univ
+  have hV : 0 < p V := hden.symm ▸ hApos.trans_le (measure_mono inter_subset_right)
+  obtain ⟨β, B, hβ, hB, H, hcompare⟩ := exists_flat_covering_window_negativeCircuit_ge hL hr hbox E hE hsel
+  have hle := hcompare hV
+  change p (A ∩ V) / p V ≤ _ at hle
+  rw [hmass A, hden] at hle
+  exact ⟨β, B, hβ, hB, H, hbound.trans hle⟩
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit

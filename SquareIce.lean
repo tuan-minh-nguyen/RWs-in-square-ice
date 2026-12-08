@@ -1244,6 +1244,7 @@ import SquareIce.Probability.RaySpinkaLocalMixingLimitM7
 import SquareIce.Probability.RaySpinkaLocalMixingLimitM7Client
 import SquareIce.Probability.RaySpinkaCor42Geometry
 import SquareIce.Probability.RaySpinkaCor42SignWindow
+import SquareIce.Probability.RaySpinkaProtectedProbeGeometry
 import SquareIce.Probability.RaySpinkaCor42GeometryClient
 import SquareIce.Probability.RaySpinkaHistoryTwoStepSuccess
 import SquareIce.Probability.RaySpinkaHistoryTwoStepSuccessClient
