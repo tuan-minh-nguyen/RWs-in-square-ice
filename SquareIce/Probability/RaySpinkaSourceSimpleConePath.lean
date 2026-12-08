@@ -245,7 +245,6 @@ theorem cone_stageOne_shellReflection (fuel n : ℕ) (hn : 0 < n) (he : Even n)
     (hbound : 2 * fuel + 2 ≤ n) {s u : ShiftedCurrent 0}
     (hs : ConeNormalizedView (n + 2) s)
     (hdomains : u.root.certificate.enclosed = s.root.certificate.enclosed)
-    (hexteriors : u.root.certificate.exterior = s.root.certificate.exterior)
     (hR : ShellResampling (sourceDiamondGeometry n) s.currentHeight u.currentHeight)
     (hreflect : ∀ z ∈ (sourceDiamondGeometry n).enclosed,
       u.currentHeight z = 2 * circuitHeight (sourceDiamondGeometry n) s.currentHeight -
@@ -260,11 +259,10 @@ theorem cone_stageOne_shellReflection (fuel n : ℕ) (hn : 0 < n) (he : Even n)
     rcases he with ⟨k, hk⟩
     exact ⟨k + 1, by omega⟩
   have hbound' : 2 * (fuel + 1) + 2 ≤ n + 2 := by omega
-  have hgeom := cone_selectedPathGeometry (fuel + 1) (n + 2) hbound' he' hs
   have hstage := sourceSimpleStageOne_shellReflection
     (s := s) (u := u) (δ := sourceDiamondGeometry n) fuel
-    (cone_sourceDiamond_rawOutermost hn he hs).1
-    (sourceDiamond_simpleDiagonalLoop hn he) hdomains hexteriors hR hreflect hgeom
+    (SourceSimpleOutermostChild.ofRaw (cone_sourceDiamond_rawOutermost hn he hs).1
+      (sourceDiamond_simpleDiagonalLoop hn he)) hdomains hR hreflect
   have horig := cone_sourceSimpleShiftedTrace (fuel + 1) (n + 2) hbound' he' hs
   refine ⟨hstage.1.trans horig.1, ?_, ?_⟩
   · rw [hstage.2.1, horig.2.1]

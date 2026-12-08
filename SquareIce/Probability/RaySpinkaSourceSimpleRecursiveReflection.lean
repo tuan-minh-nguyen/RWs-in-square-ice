@@ -6,15 +6,10 @@ set_option warningAsError true
 /-!
 # Recursive reflection for source-simple exploration
 
-The raw recursive envelope is not used here. Full reflection inside an
-already fixed current root transports source-simple eligible children in both
-directions. At a selected source-outermost loop this identifies the reflected
-selector's domain and reverses its unshifted level. A recursive selected-path
-outermostness premise extends this to the whole source-simple shifted trace.
-
-The premise below is only about the intended source `×`-loop selection. It
-does not assert a raw envelope, a raw-to-simple cover, or outermostness against
-non-simple `LoopGeometry` competitors.
+Reflection inside the current domain preserves the list of admissible
+enclosed domains. Selecting the domain before its representative fixes
+the choice under reflection. We obtain the same sequence of domains
+and the opposite signs at every depth.
 -/
 
 namespace SquareIce.RaySpinka.SourceSimpleRecursiveReflection
@@ -99,22 +94,19 @@ theorem sourceSimpleOutermostChild_reflect {s s' : ShiftedCurrent v}
   intro η hη
   exact hδ.2 η ((simpleDiagonalChildGeometry_reflect_iff hR η).mp hη)
 
-/-- A selected source-simple outermost representative determines the selected
-reflected representative's domain and exact unshifted level. -/
+/-- Reflection preserves the selected domain and reverses the exact
+unshifted level. -/
 theorem sourceSimpleOutermostChild?_reflect_eq {s s' : ShiftedCurrent v}
     (hR : CurrentReflection s s') {γ : SourceSimpleEligibleChild s.root}
     {ε : SourceSimpleEligibleChild s'.root}
-    (hγouter : SourceSimpleOutermostChild γ.1 s.root)
+    (hγ : sourceSimpleOutermostChild? s.root = some γ)
     (hε : sourceSimpleOutermostChild? s'.root = some ε) :
     ε.1.enclosed = γ.1.enclosed ∧
       circuitHeight ε.1 s'.currentHeight = -circuitHeight γ.1 s.currentHeight := by
   have hγ' : SimpleDiagonalChildGeometry γ.1 s'.root :=
     (simpleDiagonalChildGeometry_reflect_iff hR γ.1).mpr γ.2
-  have hmax : ∀ η : LoopGeometry v, SimpleDiagonalChildGeometry η s'.root →
-      η.enclosed ⊆ γ.1.enclosed := by
-    intro η hη
-    exact hγouter.2 η ((simpleDiagonalChildGeometry_reflect_iff hR η).mp hη)
-  have hdom := sourceSimpleOutermostChild?_enclosed_eq_of_maximum hγ' hmax hε
+  have hdom := sourceSimpleOutermostChild?_enclosed_eq_of_eligible_iff
+    (fun θ => (simpleDiagonalChildGeometry_reflect_iff hR θ).symm) hγ hε
   refine ⟨hdom, ?_⟩
   calc
     circuitHeight ε.1 s'.currentHeight = circuitHeight γ.1 s'.currentHeight :=
@@ -189,12 +181,12 @@ at one source-simple step. -/
 theorem currentReflection_shiftedCurrentOfSelection {s s' : ShiftedCurrent v}
     (hR : CurrentReflection s s') {γ : SourceSimpleEligibleChild s.root}
     {ε : SourceSimpleEligibleChild s'.root}
-    (hγouter : SourceSimpleOutermostChild γ.1 s.root)
+    (hγ : sourceSimpleOutermostChild? s.root = some γ)
     (hε : sourceSimpleOutermostChild? s'.root = some ε) :
     CurrentReflection (shiftedCurrentOfSelection s γ)
         (shiftedCurrentOfSelection s' ε) ∧
       circuitHeight ε.1 s'.currentHeight = -circuitHeight γ.1 s.currentHeight := by
-  obtain ⟨hdom, hlevel⟩ := sourceSimpleOutermostChild?_reflect_eq hR hγouter hε
+  obtain ⟨hdom, hlevel⟩ := sourceSimpleOutermostChild?_reflect_eq hR hγ hε
   refine ⟨⟨?_, ?_⟩, hlevel⟩
   · simpa only [shiftedCurrentOfSelection_enclosed] using hdom
   · intro z hz
@@ -206,13 +198,10 @@ theorem currentReflection_shiftedCurrentOfSelection {s s' : ShiftedCurrent v}
     rw [hR.2 z (γ.2.1.1 hzγ), hlevel]
     ring
 
-/-- **Arbitrary-fuel source-simple suffix covariance.** Reflection inside the
-current root preserves every later enclosed domain and negates every later
-unshifted transition level. The only geometric premise is outermostness of
-the selected source-simple representative along the old selected path. -/
+/-- Reflection inside the current domain preserves every later enclosed
+domain and negates every later unshifted transition level. -/
 theorem sourceSimpleShiftedTrace_reflect_covariance (fuel : ℕ)
-    {s s' : ShiftedCurrent v} (hR : CurrentReflection s s')
-    (hgeom : SelectedPathGeometry fuel s) :
+    {s s' : ShiftedCurrent v} (hR : CurrentReflection s s') :
     (sourceSimpleShiftedTrace fuel s').map
         (fun t => t.root.certificate.enclosed) =
       (sourceSimpleShiftedTrace fuel s).map
@@ -240,9 +229,8 @@ theorem sourceSimpleShiftedTrace_reflect_covariance (fuel : ℕ)
               rw [hγ] at hn
               contradiction
           | some ε =>
-              obtain ⟨hγouter, htail⟩ := selectedPathGeometry_succ hgeom hγ
               obtain ⟨hnextR, hlevel⟩ :=
-                currentReflection_shiftedCurrentOfSelection hR hγouter hε
+                currentReflection_shiftedCurrentOfSelection hR hγ hε
               have hnext : sourceSimpleNext? s =
                   some (shiftedCurrentOfSelection s γ) := by
                 simp [sourceSimpleNext?, hγ]
@@ -251,12 +239,11 @@ theorem sourceSimpleShiftedTrace_reflect_covariance (fuel : ℕ)
                 simp [sourceSimpleNext?, hε]
               rw [sourceSimpleShiftedTrace_eq_cons hnext,
                 sourceSimpleShiftedTrace_eq_cons hnext']
-              obtain ⟨hdomains, hlevels⟩ := ih hnextR htail
+              obtain ⟨hdomains, hlevels⟩ := ih hnextR
               simp only [List.map_cons, sourceSimpleLevelSequence,
                 List.cons.injEq]
               refine ⟨⟨?_, hdomains⟩, ⟨?_, hlevels⟩⟩
-              · simpa only [shiftedCurrentOfSelection_enclosed] using
-                  (sourceSimpleOutermostChild?_reflect_eq hR hγouter hε).1
+              · exact hnextR.1
               · change circuitHeight ε.1 s'.currentHeight =
                   -circuitHeight γ.1 s.currentHeight
                 exact hlevel
@@ -325,12 +312,11 @@ lemma map_sign_neg_of_abs_two {L : List ℤ}
 reversed by reflection, while its length and all transition positions are
 preserved by the preceding level/domain covariance theorem. -/
 theorem sourceSimpleSignSequence_reflect_covariance (fuel : ℕ)
-    {s s' : ShiftedCurrent v} (hR : CurrentReflection s s')
-    (hgeom : SelectedPathGeometry fuel s) :
+    {s s' : ShiftedCurrent v} (hR : CurrentReflection s s') :
     sourceSimpleSignSequence s' (sourceSimpleShiftedTrace fuel s') =
       (sourceSimpleSignSequence s (sourceSimpleShiftedTrace fuel s)).map not := by
   unfold sourceSimpleSignSequence
-  rw [(sourceSimpleShiftedTrace_reflect_covariance fuel hR hgeom).2,
+  rw [(sourceSimpleShiftedTrace_reflect_covariance fuel hR).2,
     List.map_map, List.map_map]
   simp only [Function.comp_def]
   exact map_sign_neg_of_abs_two (sourceSimpleLevelSequence_abs fuel s)
@@ -398,14 +384,11 @@ local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 variable {v : ℤ × ℤ}
 
-/-- One revealed source shell is fixed and its normalized successor is
-reflected. The raw-outermost assumption is local to this one revealed loop;
-there is no assertion about arbitrary deeper raw competitors. -/
+/-- Reflection inside a revealed greatest simple loop fixes its domain and
+level, and reflects its normalized successor. -/
 theorem exists_sourceSimpleNext_shellReflection {s u : ShiftedCurrent v}
-    {δ : LoopGeometry v} (houter : SourceOutermostChild δ s.root)
-    (hδs : SimpleDiagonalLoop δ)
+    {δ : LoopGeometry v} (houter : SourceSimpleOutermostChild δ s.root)
     (hdomains : u.root.certificate.enclosed = s.root.certificate.enclosed)
-    (hexteriors : u.root.certificate.exterior = s.root.certificate.exterior)
     (hR : ShellResampling δ s.currentHeight u.currentHeight)
     (hreflect : ∀ z ∈ δ.enclosed,
       u.currentHeight z = 2 * circuitHeight δ s.currentHeight - s.currentHeight z) :
@@ -416,14 +399,13 @@ theorem exists_sourceSimpleNext_shellReflection {s u : ShiftedCurrent v}
       circuitHeight ε.1 u.currentHeight = circuitHeight γ.1 s.currentHeight ∧
       CurrentReflection (shiftedCurrentOfSelection s γ)
         (shiftedCurrentOfSelection u ε) := by
-  have hrefl : ShellResampling δ s.currentHeight s.currentHeight :=
-    ⟨fun _ _ => rfl, houter.1.2.2⟩
-  obtain ⟨γ, hγ, hγdom, hγlevel⟩ :=
-    exists_sourceSimpleOutermost_shellResampling houter hδs rfl rfl rfl hrefl
-  obtain ⟨ε, hε, hεdom, hεlevel⟩ :=
-    exists_sourceSimpleOutermost_shellResampling houter hδs hdomains hexteriors
-      (by rw [u.root_height, s.root_height]) hR
-  refine ⟨γ, ε, hγ, hε, hεlevel.trans hγlevel.symm, ?_⟩
+  have hu : SourceSimpleOutermostChild δ u.root :=
+    sourceSimpleOutermostChild_reflectInside houter hdomains
+      (by rw [u.root_height, s.root_height]) hR hreflect
+  obtain ⟨γ, hγ, hγdom, hγlevel⟩ := exists_sourceSimpleSelection_of_outermost houter
+  obtain ⟨ε, hε, hεdom, hεlevel⟩ := exists_sourceSimpleSelection_of_outermost hu
+  have hεlevel' := hεlevel.trans (circuitHeight_eq_of_shellResampling hR)
+  refine ⟨γ, ε, hγ, hε, hεlevel'.trans hγlevel.symm, ?_⟩
   refine ⟨?_, ?_⟩
   · simp only [shiftedCurrentOfSelection_enclosed]
     exact hεdom.trans hγdom.symm
@@ -436,23 +418,18 @@ theorem exists_sourceSimpleNext_shellReflection {s u : ShiftedCurrent v}
     rw [shiftedCurrentOfSelection_apply, shiftedCurrentOfSelection_apply]
     change u.currentHeight z - circuitHeight ε.1 u.currentHeight =
       -(s.currentHeight z - circuitHeight γ.1 s.currentHeight)
-    rw [hreflect z hzδ, hεlevel, hγlevel]
+    rw [hreflect z hzδ, hεlevel', hγlevel]
     ring
 
-/-- **Positive-stage prefix stability and recursive suffix reflection.**
-Reflecting inside a revealed source-simple first child fixes its domain and
-sign, fixes every later domain, and negates every later unshifted level/sign.
-Only the one revealed shell uses a raw maximum; all recursive descendants use
-the selected-source-simple path premise. -/
+/-- Reflecting inside a revealed first child fixes that domain and level.
+It fixes every later domain and reverses the later unshifted levels. -/
 theorem sourceSimpleStageOne_shellReflection (fuel : ℕ)
     {s u : ShiftedCurrent v} {δ : LoopGeometry v}
-    (houter : SourceOutermostChild δ s.root) (hδs : SimpleDiagonalLoop δ)
+    (houter : SourceSimpleOutermostChild δ s.root)
     (hdomains : u.root.certificate.enclosed = s.root.certificate.enclosed)
-    (hexteriors : u.root.certificate.exterior = s.root.certificate.exterior)
     (hR : ShellResampling δ s.currentHeight u.currentHeight)
     (hreflect : ∀ z ∈ δ.enclosed,
-      u.currentHeight z = 2 * circuitHeight δ s.currentHeight - s.currentHeight z)
-    (hgeom : SelectedPathGeometry (fuel + 1) s) :
+      u.currentHeight z = 2 * circuitHeight δ s.currentHeight - s.currentHeight z) :
     (sourceSimpleShiftedTrace (fuel + 1) u).map
         (fun t => t.root.certificate.enclosed) =
       (sourceSimpleShiftedTrace (fuel + 1) s).map
@@ -466,8 +443,7 @@ theorem sourceSimpleStageOne_shellReflection (fuel : ℕ)
         ((sourceSimpleSignSequence s
           (sourceSimpleShiftedTrace (fuel + 1) s)).drop 1).map not := by
   obtain ⟨γ, ε, hγ, hε, hlevel, hnextR⟩ :=
-    exists_sourceSimpleNext_shellReflection houter hδs hdomains hexteriors hR hreflect
-  obtain ⟨_hγouter, htail⟩ := selectedPathGeometry_succ hgeom hγ
+    exists_sourceSimpleNext_shellReflection houter hdomains hR hreflect
   have hnext : sourceSimpleNext? s = some (shiftedCurrentOfSelection s γ) := by
     simp [sourceSimpleNext?, hγ]
   have hnext' : sourceSimpleNext? u = some (shiftedCurrentOfSelection u ε) := by
@@ -475,8 +451,8 @@ theorem sourceSimpleStageOne_shellReflection (fuel : ℕ)
   rw [sourceSimpleShiftedTrace_eq_cons hnext,
     sourceSimpleShiftedTrace_eq_cons hnext']
   obtain ⟨hdoms, hlevels⟩ :=
-    sourceSimpleShiftedTrace_reflect_covariance fuel hnextR htail
-  have hsigns := sourceSimpleSignSequence_reflect_covariance fuel hnextR htail
+    sourceSimpleShiftedTrace_reflect_covariance fuel hnextR
+  have hsigns := sourceSimpleSignSequence_reflect_covariance fuel hnextR
   refine ⟨?_, ?_, ?_⟩
   · simp only [List.map_cons, List.cons.injEq]
     exact ⟨hnextR.1, hdoms⟩

@@ -1,4 +1,5 @@
 import SquareIce.Probability.RaySpinkaAdaptiveConditionalLaw
+import SquareIce.Probability.RaySpinkaSourceSimpleRecursiveReflection
 
 set_option warningAsError true
 set_option maxHeartbeats 800000
@@ -34,6 +35,7 @@ open SquareIce.RaySpinka.SourceSimpleSaturation
 open SquareIce.RaySpinka.AdaptiveShellSaturation
 open SquareIce.RaySpinka.SourceSimpleRecursion
 open SquareIce.RaySpinka.SourceSimpleRecursion.NextLaw
+open SquareIce.RaySpinka.SourceSimpleRecursiveReflection
 open SquareIce.RaySpinka.PairedAdaptiveRecursion
 open LoopGeometry
 
@@ -340,15 +342,8 @@ theorem exists_sourceSimpleNext_of_sourceSimpleOutermost {s : ShiftedCurrent v}
       sourceSimpleNext? s = some (shiftedCurrentOfSelection s ε) ∧
       (shiftedCurrentOfSelection s ε).root.certificate.enclosed = δ.enclosed ∧
       circuitHeight ε.1 s.currentHeight = circuitHeight δ s.currentHeight := by
-  cases hnext : sourceSimpleOutermostChild? s.root with
-  | none =>
-      exact ((sourceSimpleOutermostChild?_none_iff s.root).mp hnext δ hout.1).elim
-  | some ε =>
-      refine ⟨ε, ?_, ?_, ?_⟩
-      · simp [sourceSimpleNext?, hnext]
-      · simpa only [shiftedCurrentOfSelection_enclosed] using
-          sourceSimpleOutermostChild?_enclosed_eq_of_maximum hout.1 hout.2 hnext
-      · exact sourceSimpleOutermostChild?_height_eq_of_maximum hout.1 hout.2 hnext
+  obtain ⟨ε, hnext, hdom, hlev⟩ := exists_sourceSimpleSelection_of_outermost hout
+  exact ⟨ε, by simp [sourceSimpleNext?, hnext], hdom, hlev⟩
 
 namespace Observation
 
@@ -696,6 +691,110 @@ theorem exists_sourceSimpleStoppedIterate_view {c : InteriorCurrent v}
       change sourceSimpleStoppedIterate (tail.length + 1) s = some u
       rw [sourceSimpleStoppedIterate_succ_eq_bind_next, hnext, Option.bind_some]
       exact hiter
+
+private def readSuffix (n : ℕ) (s : ShiftedCurrent v) :
+    List (Finset (ℤ × ℤ)) × List Bool :=
+  let L := sourceSimpleShiftedTrace n s
+  (L.map (fun t => t.root.certificate.enclosed), sourceSimpleSignSequence s L)
+
+private lemma readSuffix_eq_of_view_eq (n : ℕ) {s t : ShiftedCurrent v}
+    (hst : currentView s = currentView t) : readSuffix n s = readSuffix n t := by
+  let g (z : ℤ × ℤ) : ℤ := 2 * s.root.height - s.currentHeight z
+  have hg : ∀ z ∈ s.root.certificate.enclosed, g z = 2 * s.root.height - s.currentHeight z :=
+    fun _ _ => rfl
+  let r := ShiftedCurrent.ofRoot (reflectedRoot s.root g hg)
+  have h₁ : CurrentReflection s r := by
+    have h := currentReflection_ofRoot_reflectedRoot s.root g hg
+    refine ⟨h.1, fun z hz => ?_⟩
+    have hr : r.currentHeight z = -(ShiftedCurrent.ofRoot s.root).currentHeight z := h.2 z hz
+    rwa [show (ShiftedCurrent.ofRoot s.root).currentHeight z = s.currentHeight z by
+      rw [shiftedCurrentOfRoot_apply, s.root_height, sub_zero]] at hr
+  have h₂ : CurrentReflection r t := by
+    refine ⟨(congrArg CurrentView.enclosed hst).symm.trans h₁.1.symm, fun z hz => ?_⟩
+    have ht : t.currentHeight = s.currentHeight := (congrArg CurrentView.height hst).symm
+    rw [ht]
+    exact h₁.symm.2 z hz
+  apply Prod.ext
+  · exact (sourceSimpleShiftedTrace_reflect_covariance n h₁).1.symm.trans
+      (sourceSimpleShiftedTrace_reflect_covariance n h₂).1.symm
+  · change sourceSimpleSignSequence s (sourceSimpleShiftedTrace n s) =
+      sourceSimpleSignSequence t (sourceSimpleShiftedTrace n t)
+    rw [sourceSimpleSignSequence_reflect_covariance n h₂,
+      sourceSimpleSignSequence_reflect_covariance n h₁, List.map_map]
+    simp [Function.comp_def]
+
+/-- The domains and signs after the retained history, sampled under its exact
+conditional law. -/
+noncomputable def suffixLaw {c : InteriorCurrent v} (H : History c) (n : ℕ) :
+    PMF (List (Finset (ℤ × ℤ)) × List Bool) :=
+  (law H).map (fun h => readSuffix n (terminalSource h))
+
+/-- The suffix law is that of the literal stopped continuation of the source
+trace on the retained history fibre. -/
+theorem suffixLaw_eq_map_sourceSimpleStoppedIterate {c : InteriorCurrent v}
+    (H : History c) (n : ℕ) :
+    suffixLaw H n = (law H).map (fun h =>
+      match sourceSimpleStoppedIterate H.length (startCurrent h) with
+      | none => ([], [])
+      | some s =>
+        let L := sourceSimpleShiftedTrace n s
+        (L.map (fun t => t.root.certificate.enclosed), sourceSimpleSignSequence s L)) := by
+  unfold suffixLaw
+  congr 1
+  funext h
+  obtain ⟨t, ht, hview⟩ := exists_sourceSimpleStoppedIterate_view H h rfl
+  rw [ht]
+  exact (readSuffix_eq_of_view_eq n hview).symm
+
+/-- Conditional on a retained history, reflecting the terminal interior
+preserves the law of the subsequent domains and reverses every subsequent
+sign. The depth of the suffix is arbitrary. -/
+theorem suffixLaw_map_flip {c : InteriorCurrent v} (H : History c) (n : ℕ) :
+    (suffixLaw H n).map (fun z => (z.1, z.2.map not)) = suffixLaw H n := by
+  let d := H.terminalCurrent
+  let r := interiorReflectionEquiv d.γ d.a 0
+  let observe (h : InteriorExtension d.γ d.a 0) := readSuffix n (d.withInterior h)
+  let _ := d.fintype
+  let _ := d.nonempty
+  have hmap : (uniformInterior d).map r = uniformInterior d :=
+    uniformOfFintype_map_equiv r
+  have hr (h : InteriorExtension d.γ d.a 0) :
+      CurrentReflection (d.withInterior h) (d.withInterior (r h)) := by
+    refine ⟨rfl, ?_⟩
+    intro z hz
+    have hz' : z ∈ d.γ.enclosed := hz
+    rw [d.withInterior_apply_of_mem (r h) hz', d.withInterior_apply_of_mem h hz']
+    change 2 * (0 : ℤ) - h.1.1 ⟨z, hz'⟩ = -h.1.1 ⟨z, hz'⟩
+    ring
+  have hread (h : InteriorExtension d.γ d.a 0) :
+      observe (r h) = ((observe h).1, (observe h).2.map not) :=
+    Prod.ext (sourceSimpleShiftedTrace_reflect_covariance n (hr h)).1
+      (sourceSimpleSignSequence_reflect_covariance n (hr h))
+  have hlaw : suffixLaw H n = (uniformInterior d).map observe := by
+    change (law H).map (observe ∘ terminalInterior) = _
+    rw [← PMF.map_comp, law_map_terminalInterior]
+  rw [hlaw, PMF.map_comp]
+  calc
+    _ = (uniformInterior d).map (observe ∘ r) := by
+      congr 1
+      funext h
+      exact (hread h).symm
+    _ = _ := by rw [← PMF.map_comp, hmap]
+
+/-- On every event determined by the subsequent enclosed domains, the two
+possible signs of the next transition have equal probabilities. -/
+theorem suffixLaw_nextSign_eq {c : InteriorCurrent v} (H : History c) (n : ℕ)
+    (A : Set (List (Finset (ℤ × ℤ)))) :
+    (suffixLaw H n).toOuterMeasure {z | z.1 ∈ A ∧ z.2.head? = some true} =
+      (suffixLaw H n).toOuterMeasure {z | z.1 ∈ A ∧ z.2.head? = some false} := by
+  conv_lhs => rw [← suffixLaw_map_flip H n, PMF.toOuterMeasure_map_apply]
+  congr 1
+  ext z
+  change (z.1 ∈ A ∧ (z.2.map not).head? = some true) ↔
+    (z.1 ∈ A ∧ z.2.head? = some false)
+  cases hz : z.2 with
+  | nil => simp
+  | cons b bs => cases b <;> simp
 
 end History
 

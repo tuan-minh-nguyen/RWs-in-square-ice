@@ -305,7 +305,8 @@ private lemma exists_old_rerouted_envelope {h h' : ℤ × ℤ → ℤ}
   · exact mem_shellFill_of_mem_child hδ hC hδC hzδ
   · exact mem_shellFill_reroute hδ hη hexterior hC hzη
 
-private lemma circuitHeight_eq_of_shellResampling {δ : LoopGeometry v}
+/-- The height on the retained circuit is unchanged. -/
+lemma circuitHeight_eq_of_shellResampling {δ : LoopGeometry v}
     {h h' : ℤ × ℤ → ℤ} (hR : ShellResampling δ h h') :
     circuitHeight δ h' = circuitHeight δ h := by
   exact hR.2 _ (List.head_mem δ.circuit_ne)
@@ -471,6 +472,51 @@ private lemma circuit_outside_of_not_inside {h : ℤ × ℤ → ℤ}
     (outside_child_reach_parent hδ hwe)
   exact hnr hp
 
+/-- Reflection in a selected simple circuit preserves its maximality among
+simple circuits. A disjoint competitor is either inside the selected
+circuit or has unchanged heights. A competitor sharing a vertex with the
+selected circuit must have the reflection level, which is fixed. -/
+theorem sourceSimpleOutermostChild_reflectInside
+    {h h' : ℤ × ℤ → ℤ} {parent : EssentialLoopDatum h v} {parent' : EssentialLoopDatum h' v}
+    {δ : LoopGeometry v} (houter : SourceSimpleOutermostChild δ parent)
+    (hdomains : parent'.certificate.enclosed = parent.certificate.enclosed)
+    (hheight : parent'.height = parent.height) (hR : ShellResampling δ h h')
+    (hreflect : ∀ z ∈ δ.enclosed, h' z = 2 * circuitHeight δ h - h z) :
+    SourceSimpleOutermostChild δ parent' := by
+  have hδ := essentialChildGeometry_shellResampling houter.1.1 hdomains hheight hR
+  refine ⟨⟨hδ, houter.1.2⟩, ?_⟩
+  intro η hη
+  have unchanged (hconst : ∀ z ∈ η.circuit, h z = circuitHeight η h') :
+      η.enclosed ⊆ δ.enclosed := by
+    have hlevel : circuitHeight η h = circuitHeight η h' :=
+      hconst _ (List.head_mem η.circuit_ne)
+    apply houter.2 η
+    refine ⟨⟨?_, ?_, ?_⟩, hη.2⟩
+    · rw [← hdomains]
+      exact hη.1.1
+    · rw [hlevel, ← hheight]
+      exact hη.1.2.1
+    · intro z hz
+      rw [hlevel]
+      exact hconst z hz
+  by_cases hdis : η.circuit.Disjoint δ.circuit
+  · by_cases hin : ∀ z ∈ η.circuit, z ∈ δ.enclosed
+    · exact enclosed_subset_of_circuit_inside hη.1 hδ hdis hin
+    · have hout := circuit_outside_of_not_inside hη.1 hδ hη.2 houter.1.2.even hdis hin
+      exact unchanged (fun z hz => (hR.1 z (hout z hz)).symm.trans (hη.1.2.2 z hz))
+  · rw [List.disjoint_left] at hdis
+    push Not at hdis
+    obtain ⟨z, hzη, hzδ⟩ := hdis
+    have hlevel : circuitHeight η h' = circuitHeight δ h :=
+      (hη.1.2.2 z hzη).symm.trans (hR.2 z hzδ)
+    apply unchanged
+    intro w hw
+    have hh : h' w = circuitHeight η h' := hη.1.2.2 w hw
+    by_cases hwδ : w ∈ δ.enclosed
+    · have hr := hreflect w hwδ
+      linarith
+    · exact (hR.1 w hwδ).symm.trans hh
+
 
 /-- Every source-simple eligible competitor after shell resampling is
 contained in a specified circuit which was raw outermost before resampling.
@@ -562,19 +608,8 @@ theorem exists_sourceSimpleOutermost_shellResampling {h h' : ℤ × ℤ → ℤ}
     intro η hη
     exact enclosed_subset_revealed_of_shellResampling_sourceSimple
       houter hδs hη hdomains hexterior hheight hR
-  cases hnext : sourceSimpleOutermostChild? parent' with
-  | none =>
-      exact ((sourceSimpleOutermostChild?_none_iff parent').mp hnext
-        δ hδsimple).elim
-  | some ε =>
-      have hdom : ε.1.enclosed = δ.enclosed :=
-        sourceSimpleOutermostChild?_enclosed_eq_of_maximum hδsimple hmax hnext
-      have hlevel : circuitHeight ε.1 h' = circuitHeight δ h := by
-        calc
-          circuitHeight ε.1 h' = circuitHeight δ h' :=
-            simpleDiagonalChildHeightUnique parent' ε.1 δ ε.2 hδsimple hdom
-          _ = circuitHeight δ h := circuitHeight_eq_of_shellResampling hR
-      exact ⟨ε, rfl, hdom, hlevel⟩
+  obtain ⟨ε, hnext, hdom, hlevel⟩ := exists_sourceSimpleSelection_of_outermost ⟨hδsimple, hmax⟩
+  exact ⟨ε, hnext, hdom, hlevel.trans (circuitHeight_eq_of_shellResampling hR)⟩
 
 /-- One-step source-simple selector saturation on the actual integrated shell
 fibre.  No raw `SimpleDiagonalChildrenOnly` premise occurs. -/

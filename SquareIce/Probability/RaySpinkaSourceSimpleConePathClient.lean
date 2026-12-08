@@ -96,11 +96,10 @@ theorem exactCone_reflected_sourceSimpleShiftedTrace (N : ℕ) (hN : 0 < N)
         List.replicate (N - 1) (-2) ∧
       sourceSimpleSignSequence u (sourceSimpleShiftedTrace (N - 1) u) =
         List.replicate (N - 1) false := by
-  have hgeom := exactCone_selectedPathGeometry N hN
   have horig := exactCone_sourceSimpleShiftedTrace N hN
-  have hdom := (sourceSimpleShiftedTrace_reflect_covariance (N - 1) hR hgeom).1
-  have hlevel := (sourceSimpleShiftedTrace_reflect_covariance (N - 1) hR hgeom).2
-  have hsign := sourceSimpleSignSequence_reflect_covariance (N - 1) hR hgeom
+  have hdom := (sourceSimpleShiftedTrace_reflect_covariance (N - 1) hR).1
+  have hlevel := (sourceSimpleShiftedTrace_reflect_covariance (N - 1) hR).2
+  have hsign := sourceSimpleSignSequence_reflect_covariance (N - 1) hR
   refine ⟨hdom.trans horig.1, ?_, ?_⟩
   · rw [hlevel, horig.2.1]
     simp

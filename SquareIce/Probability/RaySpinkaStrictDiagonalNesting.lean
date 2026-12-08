@@ -131,7 +131,10 @@ private lemma eastSteps' (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1 + 1, z.2)
       have hend : ((z.1 + 1 : ℤ) + (n : ℤ), z.2) =
           (z.1 + ((n + 1 : ℕ) : ℤ), z.2) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext
+        · simp only [Nat.cast_add, Nat.cast_one]
+          ring
+        · rfl
       rw [← hend]
       exact .head hstep q
 
@@ -145,7 +148,10 @@ private lemma westSteps' (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1 - 1, z.2)
       have hend : ((z.1 - 1 : ℤ) - (n : ℤ), z.2) =
           (z.1 - ((n + 1 : ℕ) : ℤ), z.2) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext
+        · simp only [Nat.cast_add, Nat.cast_one]
+          ring
+        · rfl
       rw [← hend]
       exact .head hstep q
 
@@ -159,7 +165,10 @@ private lemma northSteps' (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1, z.2 + 1)
       have hend : (z.1, (z.2 + 1 : ℤ) + (n : ℤ)) =
           (z.1, z.2 + ((n + 1 : ℕ) : ℤ)) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext
+        · rfl
+        · simp only [Nat.cast_add, Nat.cast_one]
+          ring
       rw [← hend]
       exact .head hstep q
 
@@ -173,7 +182,10 @@ private lemma southSteps' (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1, z.2 - 1)
       have hend : (z.1, (z.2 - 1 : ℤ) - (n : ℤ)) =
           (z.1, z.2 - ((n + 1 : ℕ) : ℤ)) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext
+        · rfl
+        · simp only [Nat.cast_add, Nat.cast_one]
+          ring
       rw [← hend]
       exact .head hstep q
 

@@ -107,7 +107,6 @@ theorem sixInitial_signSequence_reflected :
       (sourceSimpleSignSequence SixInitialCurrent
         (sourceSimpleShiftedTrace 1 SixInitialCurrent)).map not :=
   sourceSimpleSignSequence_reflect_covariance 1 sixInitial_currentReflection
-    sixInitial_selectedPathGeometry_one
 
 /-- The corresponding nested-domain trace is fixed literally. -/
 theorem sixInitial_domains_reflected :
@@ -115,8 +114,7 @@ theorem sixInitial_domains_reflected :
         (fun t => t.root.certificate.enclosed) =
       (sourceSimpleShiftedTrace 1 SixInitialCurrent).map
         (fun t => t.root.certificate.enclosed) :=
-  (sourceSimpleShiftedTrace_reflect_covariance 1 sixInitial_currentReflection
-    sixInitial_selectedPathGeometry_one).1
+  (sourceSimpleShiftedTrace_reflect_covariance 1 sixInitial_currentReflection).1
 
 end
 end SquareIce.RaySpinka.SourceSimpleRecursiveReflection.Client
@@ -303,7 +301,6 @@ theorem sixInitial_signSequence_reflected_two :
       (sourceSimpleSignSequence SixInitialCurrent
         (sourceSimpleShiftedTrace 2 SixInitialCurrent)).map not :=
   sourceSimpleSignSequence_reflect_covariance 2 sixInitial_currentReflection
-    sixInitial_selectedPathGeometry_two
 
 /-- The literal two-step suffix domain trace starts at the verified radius
 four and radius two source loops. -/
@@ -350,8 +347,8 @@ theorem sixInitial_domainTrace_two :
 theorem sixInitial_reflected_domainTrace_two :
     (sourceSimpleShiftedTrace 2 sixReflectedCurrent).map
       (fun t => t.root.certificate.enclosed) = [diamond 4, diamond 2] := by
-  rw [(sourceSimpleShiftedTrace_reflect_covariance 2 sixInitial_currentReflection
-    sixInitial_selectedPathGeometry_two).1, sixInitial_domainTrace_two]
+  rw [(sourceSimpleShiftedTrace_reflect_covariance 2 sixInitial_currentReflection).1,
+    sixInitial_domainTrace_two]
 
 end
 end SquareIce.RaySpinka.SourceSimpleRecursiveReflection.Client
@@ -464,8 +461,9 @@ theorem sixStageOne_twoWindows :
     exact sixStageOne_reflectionFormula hz
   exact sourceSimpleStageOne_shellReflection
     (s := SixInitialCurrent) (u := sixStageOneCurrent) (δ := closedFourGeometry)
-    1 closedFour_initial_rawOutermost closedFour_simpleDiagonalLoop rfl rfl
-    sixStageOne_shellResampling hform sixInitial_selectedPathGeometry_two
+    1 (SourceSimpleOutermostChild.ofRaw closedFour_initial_rawOutermost
+      closedFour_simpleDiagonalLoop) rfl
+    sixStageOne_shellResampling hform
 
 /-- The stage-one domain sequence has the same explicit values as the old
 one. -/

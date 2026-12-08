@@ -118,30 +118,74 @@ theorem sourceSimpleChildren_domainExhaustive {h : ℤ × ℤ → ℤ}
       refine ⟨γ, mem_sourceSimpleChildren.mpr ⟨δ.enclosed, hδ.1.1, hrep⟩,
         (sourceSimpleGeometryRepresentative?_domain hrep).symm⟩
 
-/-- The source-only outermost/failure selector.  It maximizes enclosed-domain
-cardinality over `sourceSimpleChildren`, not over the raw complete catalogue. -/
+private def sourceSimpleDomains {h : ℤ × ℤ → ℤ} (parent : EssentialLoopDatum h v) :
+    Finset (Finset (ℤ × ℤ)) :=
+  parent.certificate.enclosed.powerset.filter (SourceSimpleGeometryAtDomain parent)
+
+private lemma mem_sourceSimpleDomains {h : ℤ × ℤ → ℤ} {parent : EssentialLoopDatum h v}
+    {D : Finset (ℤ × ℤ)} : D ∈ sourceSimpleDomains parent ↔
+      SourceSimpleGeometryAtDomain parent D := by
+  rw [sourceSimpleDomains, Finset.mem_filter, Finset.mem_powerset]
+  refine ⟨And.right, fun hD => ⟨?_, hD⟩⟩
+  obtain ⟨γ, hγ, rfl⟩ := hD
+  exact hγ.1.1
+
+private def largestSourceSimpleDomain? (domains : Finset (Finset (ℤ × ℤ))) :
+    Option (Finset (ℤ × ℤ)) :=
+  if h : domains.Nonempty then some (Classical.choose (domains.exists_max_image Finset.card h))
+  else none
+
+private lemma largestSourceSimpleDomain?_spec {domains : Finset (Finset (ℤ × ℤ))}
+    {D : Finset (ℤ × ℤ)} (h : largestSourceSimpleDomain? domains = some D) :
+    D ∈ domains ∧ ∀ E ∈ domains, E.card ≤ D.card := by
+  unfold largestSourceSimpleDomain? at h
+  split at h
+  · rename_i hne
+    cases h
+    exact Classical.choose_spec (domains.exists_max_image Finset.card hne)
+  · contradiction
+
+/-- First choose an enclosed domain of maximal size, then choose a simple
+representative of that domain. The choice of domain depends only on which
+domains are available. -/
 noncomputable def sourceSimpleOutermostChild? {h : ℤ × ℤ → ℤ}
     (parent : EssentialLoopDatum h v) :
     Option (SourceSimpleEligibleChild parent) :=
-  if hC : (sourceSimpleChildren parent).Nonempty then
-    some (Classical.choose ((sourceSimpleChildren parent).exists_max_image
-      (fun γ => γ.1.enclosed.card) hC))
-  else none
+  (largestSourceSimpleDomain? (sourceSimpleDomains parent)).bind
+    (sourceSimpleGeometryRepresentative? parent)
+
+private lemma sourceSimpleOutermostChild?_selectedDomain {h : ℤ × ℤ → ℤ}
+    {parent : EssentialLoopDatum h v} {γ : SourceSimpleEligibleChild parent}
+    (hγ : sourceSimpleOutermostChild? parent = some γ) :
+    largestSourceSimpleDomain? (sourceSimpleDomains parent) = some γ.1.enclosed := by
+  obtain ⟨D, hD, hrep⟩ := Option.bind_eq_some_iff.mp hγ
+  rwa [sourceSimpleGeometryRepresentative?_domain hrep]
 
 lemma sourceSimpleOutermostChild?_mem {h : ℤ × ℤ → ℤ}
     {parent : EssentialLoopDatum h v} {γ : SourceSimpleEligibleChild parent}
     (hγ : sourceSimpleOutermostChild? parent = some γ) :
     γ ∈ sourceSimpleChildren parent := by
-  unfold sourceSimpleOutermostChild? at hγ
-  split at hγ
-  · rename_i hC
-    have hspec := Classical.choose_spec
-      ((sourceSimpleChildren parent).exists_max_image
-        (fun δ => δ.1.enclosed.card) hC)
-    simp only [Option.some.injEq] at hγ
-    subst γ
-    exact hspec.1
-  · contradiction
+  obtain ⟨D, _, hrep⟩ := Option.bind_eq_some_iff.mp hγ
+  refine mem_sourceSimpleChildren.mpr ⟨D, ?_, hrep⟩
+  rw [← sourceSimpleGeometryRepresentative?_domain hrep]
+  exact γ.2.1.1
+
+/-- Equality of the available simple loops preserves the selected domain.
+The representatives are permitted to differ. -/
+theorem sourceSimpleOutermostChild?_enclosed_eq_of_eligible_iff
+    {h h' : ℤ × ℤ → ℤ} {parent : EssentialLoopDatum h v} {parent' : EssentialLoopDatum h' v}
+    {γ : SourceSimpleEligibleChild parent} {δ : SourceSimpleEligibleChild parent'}
+    (heligible : ∀ θ, SimpleDiagonalChildGeometry θ parent ↔ SimpleDiagonalChildGeometry θ parent')
+    (hγ : sourceSimpleOutermostChild? parent = some γ)
+    (hδ : sourceSimpleOutermostChild? parent' = some δ) :
+    δ.1.enclosed = γ.1.enclosed := by
+  have hdomains : sourceSimpleDomains parent = sourceSimpleDomains parent' := by
+    ext D
+    rw [mem_sourceSimpleDomains, mem_sourceSimpleDomains]
+    exact exists_congr fun θ => and_congr (heligible θ) Iff.rfl
+  have hγD := sourceSimpleOutermostChild?_selectedDomain hγ
+  rw [hdomains] at hγD
+  exact Option.some.inj ((sourceSimpleOutermostChild?_selectedDomain hδ).symm.trans hγD)
 
 /-- Failure is exactly absence of a source-simple eligible child.  This is
 strictly the source-simple stopping rule; the old raw selector instead tests
@@ -152,15 +196,21 @@ theorem sourceSimpleOutermostChild?_none_iff {h : ℤ × ℤ → ℤ}
       ∀ δ : LoopGeometry v, ¬ SimpleDiagonalChildGeometry δ parent := by
   constructor
   · intro hnone δ hδ
-    obtain ⟨γ, hγ, _⟩ := sourceSimpleChildren_domainExhaustive parent hδ
-    have hne : (sourceSimpleChildren parent).Nonempty := ⟨γ, hγ⟩
-    rw [sourceSimpleOutermostChild?] at hnone
-    simp [hne] at hnone
+    let domains := sourceSimpleDomains parent
+    have hne : domains.Nonempty := ⟨δ.enclosed, mem_sourceSimpleDomains.mpr ⟨δ, hδ, rfl⟩⟩
+    unfold sourceSimpleOutermostChild? largestSourceSimpleDomain? at hnone
+    rw [dif_pos hne] at hnone
+    let D := Classical.choose (domains.exists_max_image Finset.card hne)
+    have hD : D ∈ domains := (Classical.choose_spec (domains.exists_max_image Finset.card hne)).1
+    change sourceSimpleGeometryRepresentative? parent D = none at hnone
+    exact ((sourceSimpleGeometryRepresentative?_eq_none parent D).mp hnone)
+      (mem_sourceSimpleDomains.mp hD)
   · intro hno
-    unfold sourceSimpleOutermostChild?
-    apply dif_neg
-    rintro ⟨γ, _⟩
-    exact hno γ.1 γ.2
+    have hne : ¬ (sourceSimpleDomains parent).Nonempty := by
+      rintro ⟨D, hD⟩
+      obtain ⟨γ, hγ, _⟩ := mem_sourceSimpleDomains.mp hD
+      exact hno γ hγ
+    simp [sourceSimpleOutermostChild?, largestSourceSimpleDomain?, hne]
 
 /-- Raw stopping implies source-simple stopping.  No converse or equality of
 raw and restricted selected representatives is claimed. -/
@@ -182,23 +232,9 @@ theorem sourceSimpleOutermostChild?_enclosed_eq_of_maximum {h : ℤ × ℤ → �
       δ.enclosed ⊆ θ.enclosed)
     (hγ : sourceSimpleOutermostChild? parent = some γ) :
     γ.1.enclosed = θ.enclosed := by
-  obtain ⟨ε, hε, hdom⟩ := sourceSimpleChildren_domainExhaustive parent hθ
-  rw [hdom]
-  unfold sourceSimpleOutermostChild? at hγ
-  split at hγ
-  · rename_i hC
-    have hspec := Classical.choose_spec
-      ((sourceSimpleChildren parent).exists_max_image
-        (fun δ => δ.1.enclosed.card) hC)
-    simp only [Option.some.injEq] at hγ
-    subst γ
-    apply Finset.eq_of_subset_of_card_le
-    · rw [← hdom]
-      exact hmax _ (Classical.choose
-        ((sourceSimpleChildren parent).exists_max_image
-          (fun δ => δ.1.enclosed.card) hC)).2
-    · exact hspec.2 ε hε
-  · contradiction
+  apply Finset.eq_of_subset_of_card_le (hmax _ γ.2)
+  exact (largestSourceSimpleDomain?_spec (sourceSimpleOutermostChild?_selectedDomain hγ)).2 _
+    (mem_sourceSimpleDomains.mpr ⟨θ, hθ, rfl⟩)
 
 /-- Under a known maximum, the selected subtype value is genuinely outermost
 on the source-simple catalogue, not merely a cardinality maximizer. -/
@@ -228,6 +264,18 @@ theorem sourceSimpleOutermostChild?_height_eq_of_maximum {h : ℤ × ℤ → ℤ
     circuitHeight γ.1 h = circuitHeight θ h := by
   exact simpleDiagonalChildHeightUnique parent γ.1 θ γ.2 hθ
     (sourceSimpleOutermostChild?_enclosed_eq_of_maximum hθ hmax hγ)
+
+/-- A greatest eligible simple domain determines the selected domain and
+its level. -/
+theorem exists_sourceSimpleSelection_of_outermost {h : ℤ × ℤ → ℤ}
+    {parent : EssentialLoopDatum h v} {δ : LoopGeometry v}
+    (hδ : SourceSimpleOutermostChild δ parent) :
+    ∃ γ : SourceSimpleEligibleChild parent, sourceSimpleOutermostChild? parent = some γ ∧
+      γ.1.enclosed = δ.enclosed ∧ circuitHeight γ.1 h = circuitHeight δ h := by
+  cases hnext : sourceSimpleOutermostChild? parent with
+  | none => exact ((sourceSimpleOutermostChild?_none_iff parent).mp hnext δ hδ.1).elim
+  | some γ => exact ⟨γ, rfl, sourceSimpleOutermostChild?_enclosed_eq_of_maximum hδ.1 hδ.2 hnext,
+      sourceSimpleOutermostChild?_height_eq_of_maximum hδ.1 hδ.2 hnext⟩
 
 end
 end SquareIce.RaySpinka.SourceSimpleCatalogue
