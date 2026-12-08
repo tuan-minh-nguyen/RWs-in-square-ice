@@ -1,4 +1,5 @@
 import SquareIce.Probability.RaySpinkaProtectedStop
+import SquareIce.Probability.RaySpinkaProtectedConditionalProbability
 import SquareIce.Probability.RaySpinkaEquation47StoppedM5
 
 set_option warningAsError true
@@ -20,68 +21,6 @@ open SquareIce SquareIce.Environment InfiniteVolume TorusLimit
 open SquareIce.RaySpinka
 
 noncomputable section
-
-/-- Integrate a conditional failure estimate over the protected history event
-on which it is asserted. -/
-theorem measureReal_inter_le_of_condExpKernel_le
-    {Ω : Type*} {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
-    {μ : @Measure Ω mΩ} [IsProbabilityMeasure μ]
-    {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
-    {A B : Set Ω} (hA : @MeasurableSet Ω mΩ A) (hB : @MeasurableSet Ω m B)
-    {q : ℝ}
-    (hcond : ∀ᵐ ω ∂(μ.restrict B),
-      (condExpKernel (mΩ := mΩ) μ m ω).real A ≤ q) :
-    μ.real (A ∩ B) ≤ q * μ.real B := by
-  let f : Ω → ℝ := A.indicator (fun _ => 1)
-  have hf : Integrable f μ := (integrable_const 1).indicator hA
-  have hkeq : (fun ω => (condExpKernel (mΩ := mΩ) μ m ω).real A) =ᵐ[μ]
-      μ[f | m] := condExpKernel_ae_eq_condExp (mΩ := mΩ) (μ := μ) (m := m) hm hA
-  have hcongr : (∫ ω in B, (condExpKernel (mΩ := mΩ) μ m ω).real A ∂μ) =
-      ∫ ω in B, (μ[f | m]) ω ∂μ := by
-    apply setIntegral_congr_ae (hm B hB)
-    filter_upwards [hkeq] with ω hω _
-    exact hω
-  have hmeas : MeasurableSet[mΩ] B := hm B hB
-  calc
-    μ.real (A ∩ B) = μ.real (B ∩ A) := by rw [Set.inter_comm]
-    _ = ∫ ω in B, f ω ∂μ := by
-      simp only [f]
-      rw [integral_indicator hA, setIntegral_const, measureReal_restrict_apply hA,
-        smul_eq_mul, mul_one]
-      exact congrArg μ.real (Set.inter_comm B A)
-    _ = ∫ ω in B, (μ[f | m]) ω ∂μ := (setIntegral_condExp hm hf hB).symm
-    _ = ∫ ω in B, (condExpKernel (mΩ := mΩ) μ m ω).real A ∂μ := hcongr.symm
-    _ ≤ ∫ _ω in B, q ∂μ := by
-      apply setIntegral_mono_ae_restrict
-        (integrable_toReal_condExpKernel (mΩ := mΩ) (μ := μ) (m := m) hA).integrableOn
-        (integrable_const q).integrableOn
-      exact hcond
-    _ = q * μ.real B := by rw [setIntegral_const, smul_eq_mul]; ring
-
-/-- Conditional two-attempt failure bounds telescope to a geometric tail.
-`B j` is the actual protected unsuccessful history before attempt `j`. -/
-theorem measureReal_le_pow_of_nested_condExpKernel
-    {Ω : Type*} {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
-    {μ : @Measure Ω mΩ} [IsProbabilityMeasure μ]
-    {ℱ : Filtration ℕ mΩ} (B : ℕ → Set Ω) {q : ℝ}
-    (hB : ∀ j, MeasurableSet[ℱ (2 * j)] (B j))
-    (hnested : ∀ j, B (j + 1) ⊆ B j)
-    (hcond : ∀ j, ∀ᵐ ω ∂(μ.restrict (B j)),
-      (condExpKernel (mΩ := mΩ) μ (ℱ (2 * j)) ω).real (B (j + 1)) ≤ q)
-    (hq : 0 ≤ q) (j : ℕ) : μ.real (B j) ≤ q ^ j * μ.real (B 0) := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-      have hnext : MeasurableSet (B (j + 1)) := (ℱ.le _) _ (hB (j + 1))
-      have hstep : μ.real (B (j + 1) ∩ B j) ≤ q * μ.real (B j) :=
-        measureReal_inter_le_of_condExpKernel_le (ℱ.le _) hnext (hB j) (hcond j)
-      have hinter : B (j + 1) ∩ B j = B (j + 1) :=
-        Set.inter_eq_left.mpr (hnested j)
-      rw [hinter] at hstep
-      calc
-        μ.real (B (j + 1)) ≤ q * μ.real (B j) := hstep
-        _ ≤ q * (q ^ j * μ.real (B 0)) := mul_le_mul_of_nonneg_left ih hq
-        _ = q ^ (j + 1) * μ.real (B 0) := by ring
 
 section ProtectedEvents
 

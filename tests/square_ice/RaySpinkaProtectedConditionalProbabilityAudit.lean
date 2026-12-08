@@ -1,0 +1,5 @@
+import SquareIce.Probability.RaySpinkaProtectedConditionalProbability
+
+#print axioms SquareIce.RaySpinka.ProtectedIteration.measureReal_inter_le_of_condExpKernel_le
+#print axioms SquareIce.RaySpinka.ProtectedIteration.measureReal_le_pow_of_nested_condExpKernel
+#print axioms SquareIce.RaySpinka.ProtectedIteration.measureReal_le_pow_of_antitone_condExpKernel_after
