@@ -1112,6 +1112,7 @@ import SquareIce.Analysis.RealRadiusQadd
 import SquareIce.Analysis.RealRadiusQaddActual
 import SquareIce.Analysis.RealRadiusQheight
 import SquareIce.Analysis.RealPlanarTransverseScale
+import SquareIce.Analysis.RealRadiusQheightActual
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
 -- Wave 100 accepted bounded directions D, H, F and E.
@@ -2610,6 +2611,7 @@ import SquareIce.Analysis.CumulativeSmallExponentPhaseTail
 import SquareIce.Components.O1SpinFlipSourceInput
 import SquareIce.TorusLimit.O1TwoGaugeSpinFlipClient
 import SquareIce.Probability.SourceTerminalBridge
+import SquareIce.Analysis.CumulativePhaseTailEstimates
 import SquareIce.Analysis.CumulativeSelectedCutoffPhaseTail
 import SquareIce.Probability.RaySpinkaTailTriviality
 import SquareIce.Probability.RaySpinkaTailTrivialityClient

@@ -1,7 +1,7 @@
 import SquareIce.Analysis.CoherentIncrementOrthogonality
 import SquareIce.Components.CoherentPhysicalSignObservables
 import SquareIce.Analysis.CumulativeNonperiodicQhcomp
-import SquareIce.Analysis.CumulativeSelectedCutoffPhaseTail
+import SquareIce.Analysis.CumulativePhaseTailEstimates
 import SquareIce.Analysis.O2CoherentBandMoments
 
 set_option warningAsError true
