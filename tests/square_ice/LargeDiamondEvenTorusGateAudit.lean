@@ -1,0 +1,13 @@
+import SquareIce.Probability.LargeDiamondEvenTorusGate
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.rawShiftedColoringLaw
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.rawShiftedEvenTorusLaw
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.LargeDiamondEvenTorusFiniteCylinderComparison
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.largeDiamondLaw_eq_rawShiftedEvenTorusLimit_of_comparison
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.exists_largeDiamondProperLaw_eq_shiftedEvenTorusLimit_of_comparison
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.tendsto_scaledFullCellPhaseMixture_to_shiftedEvenTorusLimit
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.exists_balancedPlaneIdentification_of_comparison
+#print axioms SquareIce.RaySpinka.EvenTorusLawGate.exists_balancedPlaneIdentification

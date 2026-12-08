@@ -1,0 +1,50 @@
+import SquareIce.Probability.DeepCellPhaseAveragingClient
+
+set_option warningAsError true
+set_option autoImplicit false
+
+/-! Import-only per-declaration axiom audit. -/
+
+-- DeepCellPhaseAveraging.lean: 33 declarations
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.AxisDeepGood
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.emod_strict_of_reflectedIndex_strict
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.axisDeepGood_of_residual
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.residual_of_axisDeepGood
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.axisDeepGood_iff_residual
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepCellGood_iff_axis
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepCellGood_iff_residual
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.two_mul_add_two_le_of_deepCellGood
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.not_deepCellGood_of_eq_two_mul_add_one
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepOffset
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepOffset_lt_two_mul
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepAxisPhase
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepAxisPhase_val
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseCandidate
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseCandidate_phasePoint_x
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseCandidate_phasePoint_y
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseCandidate_deepCellGood
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepOffset_div
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseCandidate_injective
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseFamily
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.card_deepPhaseFamily
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseFamily_mem_good
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.card_vertex_two_mul
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseDensity
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseDensity_eq
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.one_div_four_le_deepPhaseDensity
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.fixedCellDeepPhaseDensity
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhaseDensity_eq_four_mul_fixedCell
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.one_div_sixteen_le_fixedCellDeepPhaseDensity
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.fintypeExpect_le_of_forall
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhasePairErrorMean
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhasePairErrorMean_le
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.deepPhasePairErrorMean_two_mul
+
+-- DeepCellPhaseAveragingClient.lean: 7 declarations
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.family_26_6_card
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.density_26_6
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.fixedCell_density_26_6
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.odd_cell_deep_26_6
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.boundary_13_6_has_no_deep_phase
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.average_26_6
+#print axioms SquareIce.RaySpinka.TranslatedLocalMixing.DeepPhase.Client.density_and_average_26_6

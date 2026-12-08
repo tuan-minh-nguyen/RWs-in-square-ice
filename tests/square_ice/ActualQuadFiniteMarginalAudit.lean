@@ -1,0 +1,46 @@
+import SquareIce.Probability.ActualQuadFiniteMarginalClient
+
+set_option warningAsError true
+set_option autoImplicit false
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.quadUniformSourcePMF_map_cell
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.quadUniformSourcePMF_map_cell
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.quadUniformSource_map_cell
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.quadUniformSource_map_cell
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseQuadReflectedLaw
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseQuadReflectedLaw
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.signedCellBoxObservation
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.signedCellBoxObservation
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.measurable_signedCellBoxObservation
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.measurable_signedCellBoxObservation
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseSignedBoxLaw
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseSignedBoxLaw
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.signedCellBoxObservation_quadPhaseMap
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.signedCellBoxObservation_quadPhaseMap
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseSignedBoxLaw_eq_sourceSignedProbability
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.fixedPhaseSignedBoxLaw_eq_sourceSignedProbability
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginalClient.actual_deepPhase_fixedPhaseSignedBoxLaw_client
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginalClient.actual_deepPhase_fixedPhaseSignedBoxLaw_client
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginalClient.actual_fixedPhaseSignedBoxLaw_eq_cellAmbientMarginal_client
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginalClient.actual_fixedPhaseSignedBoxLaw_eq_cellAmbientMarginal_client
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceMeasurableSpace
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceMeasurableSpace
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceMeasurableSingletonClass
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceMeasurableSingletonClass
+
+#check @SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceNonempty
+#print axioms SquareIce.RaySpinka.ActualQuadFiniteMarginal.sourceNonempty

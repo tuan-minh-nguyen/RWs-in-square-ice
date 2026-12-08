@@ -1,0 +1,8 @@
+import SquareIce.Probability.LargeDiamondRawProperGate
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.LargeDiamondRawProperGate.exists_properLimit_of_largeDiamondPaddedLimit
+#print axioms SquareIce.RaySpinka.LargeDiamondRawProperGate.exists_largeDiamondPaddedAndProperLimit
+#print axioms SquareIce.RaySpinka.LargeDiamondRawProperGate.largeDiamond_maxEntropy_iff_entropyDensity

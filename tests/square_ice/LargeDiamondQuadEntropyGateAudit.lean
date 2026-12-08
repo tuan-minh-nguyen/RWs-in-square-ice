@@ -1,0 +1,8 @@
+import SquareIce.Probability.LargeDiamondQuadEntropyGate
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.QuadEntropyGate.properLaw_eq_of_raw_tendsto_of_proper_tendsto
+#print axioms SquareIce.RaySpinka.QuadEntropyGate.exists_largeDiamond_maxEntropyLimit_of_quadRawLimit
+#print axioms SquareIce.RaySpinka.QuadEntropyGate.exists_largeDiamond_balancedLaw_of_quadRawLimit

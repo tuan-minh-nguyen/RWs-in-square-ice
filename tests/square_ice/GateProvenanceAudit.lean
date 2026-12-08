@@ -1,0 +1,14 @@
+import SquareIce.Probability.GateProvenance
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.GateProvenance.colorNegation
+#print axioms SquareIce.RaySpinka.GateProvenance.environmentOfColoring_colorNegation
+#print axioms SquareIce.RaySpinka.GateProvenance.anchoredEnvironmentLaw_colorNegation
+#print axioms SquareIce.RaySpinka.GateProvenance.measurePreserving_reverse_anchoredEnvironmentLaw_largeDiamond
+#print axioms SquareIce.RaySpinka.GateProvenance.environmentOfColoring_nativeColorTranslate
+#print axioms SquareIce.RaySpinka.GateProvenance.measurePreserving_translate_anchoredEnvironmentLaw_largeDiamond
+#print axioms SquareIce.RaySpinka.GateProvenance.anchoredEnvironmentLaw_measureReal_eq_zero_or_one_translationInvariant
+#print axioms SquareIce.RaySpinka.GateProvenance.largeDiamond_anchoredArrow_provenance
+#print axioms SquareIce.RaySpinka.GateProvenance.exists_largeDiamond_anchoredArrow_provenance_of_paddedLimit

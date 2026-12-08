@@ -1,0 +1,15 @@
+import SquareIce.Probability.LargeDiamondRawTargetGate
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.RawTargetGate.rawShiftedColoring
+#print axioms SquareIce.RaySpinka.RawTargetGate.measurable_rawShiftedColoring
+#print axioms SquareIce.RaySpinka.RawTargetGate.map_rawShiftedColoring_product
+#print axioms SquareIce.RaySpinka.RawTargetGate.rawBalancedColoringLaw_eq_map_product
+#print axioms SquareIce.RaySpinka.RawTargetGate.map_val_eq_map_val_iff
+#print axioms SquareIce.RaySpinka.RawTargetGate.map_val_eq_of_largeDiamondLimits
+#print axioms SquareIce.RaySpinka.RawTargetGate.rawLimit_eq_rawShifted_product
+#print axioms SquareIce.RaySpinka.RawTargetGate.exists_largeDiamond_rawTarget_product
+#print axioms SquareIce.RaySpinka.RawTargetGate.rawLimit_eq_rawBalanced_iff_anchored
+#print axioms SquareIce.RaySpinka.RawTargetGate.tendsto_scaledFullCellPhaseMixture_rawBalanced_real_of_anchored

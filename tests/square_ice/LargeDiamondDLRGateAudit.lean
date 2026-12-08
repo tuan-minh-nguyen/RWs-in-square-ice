@@ -1,0 +1,10 @@
+import SquareIce.Probability.LargeDiamondDLRGate
+
+set_option warningAsError true
+set_option autoImplicit false
+
+#print axioms SquareIce.RaySpinka.DLRGate.measureReal_probabilityMix
+#print axioms SquareIce.RaySpinka.DLRGate.hasUniformFiniteInteriorPosterior_probabilityMix
+#print axioms SquareIce.RaySpinka.DLRGate.hasNativeArrowFiniteInteriorDLR_probabilityMix
+#print axioms SquareIce.RaySpinka.DLRGate.stationary_finiteInteriorDLR_probabilityMix
+#print axioms SquareIce.RaySpinka.DLRGate.exists_proper_dlr_package_of_largeDiamondPaddedLimit

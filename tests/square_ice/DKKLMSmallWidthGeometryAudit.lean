@@ -1,0 +1,58 @@
+import SquareIce.TorusLimit.DKKLMSmallWidthGeometryClient
+
+set_option warningAsError true
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+open SquareIce Environment.Torus
+open SquareIce.TorusLimit.DKKLMAuxiliary.SignedOpenFiniteEnergy.SmallWidthGeometry
+open SquareIce.TorusLimit.DKKLMAuxiliary.SignedOpenFiniteEnergy.SmallWidthGeometry.Client
+
+#check @closedStrip
+#check @mem_closedStrip
+#check @integerToPlane_mem_translatedRectangle_iff
+#check @card_closedStrip
+#check @belowTraceRegion
+#check @mem_belowTraceRegion
+#check @trace_vertex_notMem_belowTraceRegion
+#check @card_belowTraceRegion_le
+#check @torusBelowTraceRegion
+#check @vertexMod_mem_torusBelowTraceRegion
+#check @card_torusBelowTraceRegion_le
+#check @torusBelowTraceRegion_even
+#check @card_torusBelowTraceRegion_le_paper
+#check @inv_pow_le_inv_pow_of_card_le
+#check @inv_mul_le_map_filter_inter_measureReal_torusBelowTraceRegion
+#check @map_filter_inter_negativePathFamily_belowTrace_le
+#check @boundaryHeights
+#check @top_boundary_mem_belowTraceRegion
+#check @intermediate_column_mem_belowTraceRegion
+#check @bottom_right_boundary_mem_belowTraceRegion
+#check @last_trace_point_notMem_belowTraceRegion
+#check @torus_boundary_belowTraceRegion_nonempty
+#check @maximal_closedStrip_allPlus_lower_bound
+
+#print axioms closedStrip
+#print axioms mem_closedStrip
+#print axioms integerToPlane_mem_translatedRectangle_iff
+#print axioms card_closedStrip
+#print axioms belowTraceRegion
+#print axioms mem_belowTraceRegion
+#print axioms trace_vertex_notMem_belowTraceRegion
+#print axioms card_belowTraceRegion_le
+#print axioms torusBelowTraceRegion
+#print axioms vertexMod_mem_torusBelowTraceRegion
+#print axioms card_torusBelowTraceRegion_le
+#print axioms torusBelowTraceRegion_even
+#print axioms card_torusBelowTraceRegion_le_paper
+#print axioms inv_pow_le_inv_pow_of_card_le
+#print axioms inv_mul_le_map_filter_inter_measureReal_torusBelowTraceRegion
+#print axioms map_filter_inter_negativePathFamily_belowTrace_le
+#print axioms boundaryHeights
+#print axioms top_boundary_mem_belowTraceRegion
+#print axioms intermediate_column_mem_belowTraceRegion
+#print axioms bottom_right_boundary_mem_belowTraceRegion
+#print axioms last_trace_point_notMem_belowTraceRegion
+#print axioms torus_boundary_belowTraceRegion_nonempty
+#print axioms maximal_closedStrip_allPlus_lower_bound

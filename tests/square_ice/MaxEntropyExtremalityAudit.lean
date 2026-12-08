@@ -1,0 +1,63 @@
+import SquareIce.TorusLimit.MaxEntropyExtremalityClient
+
+set_option autoImplicit false
+set_option warningAsError true
+
+open scoped Classical
+
+#check @SquareIce.TorusLimit.M7.IsExtremalStationaryColoringLaw
+#print axioms SquareIce.TorusLimit.M7.IsExtremalStationaryColoringLaw
+
+#check @SquareIce.TorusLimit.M7.probabilityMix_self
+#print axioms SquareIce.TorusLimit.M7.probabilityMix_self
+
+#check @SquareIce.TorusLimit.M7.not_isExtremalStationaryColoringLaw_probabilityMix_of_ne
+#print axioms SquareIce.TorusLimit.M7.not_isExtremalStationaryColoringLaw_probabilityMix_of_ne
+
+#check @SquareIce.TorusLimit.M7.exists_nonextremal_isMaxEntropyColoringLaw_of_ne
+#print axioms SquareIce.TorusLimit.M7.exists_nonextremal_isMaxEntropyColoringLaw_of_ne
+
+#check @SquareIce.TorusLimit.M7.exists_nonextremal_max_with_strict_boxEntropy_gain
+#print axioms SquareIce.TorusLimit.M7.exists_nonextremal_max_with_strict_boxEntropy_gain
+
+#check @SquareIce.TorusLimit.M7.MaximalStationaryMixtureComponents
+#print axioms SquareIce.TorusLimit.M7.MaximalStationaryMixtureComponents
+
+#check @SquareIce.TorusLimit.M7.isExtremalStationaryColoringLaw_of_uniqueness_of_components
+#print axioms SquareIce.TorusLimit.M7.isExtremalStationaryColoringLaw_of_uniqueness_of_components
+
+#check @SquareIce.TorusLimit.M7.eq_of_isMaxEntropyColoringLaw_of_extremal
+#print axioms SquareIce.TorusLimit.M7.eq_of_isMaxEntropyColoringLaw_of_extremal
+
+#check @SquareIce.TorusLimit.M7.maxEntropyColoringUniquenessInput_of_extremal
+#print axioms SquareIce.TorusLimit.M7.maxEntropyColoringUniquenessInput_of_extremal
+
+#check @SquareIce.TorusLimit.M7.maximal_extremality_iff_nonempty_uniquenessInput_of_components
+#print axioms SquareIce.TorusLimit.M7.maximal_extremality_iff_nonempty_uniquenessInput_of_components
+
+#check @SquareIce.TorusLimit.M7.maxEntropyColoringUniquenessInput_boxTopologicalEntropy_of_extremal
+#print axioms SquareIce.TorusLimit.M7.maxEntropyColoringUniquenessInput_boxTopologicalEntropy_of_extremal
+
+#check @SquareIce.TorusLimit.M7.boxLaw_eq_of_isMaxEntropyColoringLaw_boxTopologicalEntropy_of_extremal
+#print axioms SquareIce.TorusLimit.M7.boxLaw_eq_of_isMaxEntropyColoringLaw_boxTopologicalEntropy_of_extremal
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.half
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.half
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.half_pos
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.half_pos
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.half_lt_one
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.half_lt_one
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.torus_mixture_not_extremal_of_ne
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.torus_mixture_not_extremal_of_ne
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.torus_mixture_self
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.torus_mixture_self
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.nonunique_intended_half_witness
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.nonunique_intended_half_witness
+
+#check @SquareIce.TorusLimit.M7.ExtremalityClient.intended_finite_box_client
+#print axioms SquareIce.TorusLimit.M7.ExtremalityClient.intended_finite_box_client

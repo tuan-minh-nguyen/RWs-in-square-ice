@@ -342,7 +342,8 @@ def main():
                 'module': module, 'source': str(source.relative_to(ROOT)),
                 'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                 'command': command, 'returncode': proc.returncode,
-                'log': str(log_path.relative_to(ROOT)),
+                # --work-dir may deliberately be outside the repository root.
+                'log': str(log_path),
             })
             if proc.returncode:
                 raise SystemExit(

@@ -1,0 +1,94 @@
+import SquareIce.TorusLimit.DKKLMPlaneAdaptiveFiniteEnergyClient
+
+set_option autoImplicit false
+set_option warningAsError true
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.planeAdaptiveAllPlusEvent
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.planeAdaptiveAllPlusEvent
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.planeOfState_preimage_adaptive_inter
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.planeOfState_preimage_adaptive_inter
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion_even
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion_even
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion_card_le
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.liftedRegion_card_le
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.inv_mul_le_e8Plane_adaptiveAllPlus_div
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.inv_mul_le_e8Plane_adaptiveAllPlus_div
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.inv_mul_mul_le_e8Plane_adaptiveAllPlus
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.inv_mul_mul_le_e8Plane_adaptiveAllPlus
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.le_plane_adaptive_ratio_of_tendsto
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.le_plane_adaptive_ratio_of_tendsto
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probePositiveEvent
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probePositiveEvent
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.isClopen_probePositiveEvent
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.isClopen_probePositiveEvent
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_of_positive
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_of_positive
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_of_not_positive
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_of_not_positive
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_even
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_even
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_card_le_one
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probeRegion_card_le_one
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.charged_adaptive_inter_eq
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.charged_adaptive_inter_eq
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.isClopen_charged_adaptive_inter
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.isClopen_charged_adaptive_inter
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probe_residue_even
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probe_residue_even
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.negative_residue_even
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.negative_residue_even
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probe_residue_ne_target
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.probe_residue_ne_target
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.negative_residue_ne_target
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.negative_residue_ne_target
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.charged_lifted_cellStable
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.charged_lifted_cellStable
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.e8Plane_charged_pos
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.e8Plane_charged_pos
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.eventually_e8Sequence_charged_adaptive_ratio
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.eventually_e8Sequence_charged_adaptive_ratio
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.exists_charged_adaptive_e8Plane_cluster
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.exists_charged_adaptive_e8Plane_cluster
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.original_plane_negative
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.original_plane_negative
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.original_plane_positive
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.original_plane_positive
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.opposite_plane_positive
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.opposite_plane_positive
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.opposite_plane_negative
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.opposite_plane_negative
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.actual_charged_branches
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.PlaneAdaptiveFiniteEnergy.Client.actual_charged_branches

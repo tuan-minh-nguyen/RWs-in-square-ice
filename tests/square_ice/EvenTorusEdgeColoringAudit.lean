@@ -1,0 +1,60 @@
+import SquareIce.TorusLimit.EvenTorusEdgeColoringClient
+
+set_option warningAsError true
+
+open scoped Classical
+
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegEquiv
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegEquiv
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.uniformShiftMeasure_map_neg
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.uniformShiftMeasure_map_neg
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegation
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegation
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurable_colorNegation
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurable_colorNegation
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegation_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.colorNegation_shiftedIceColoring
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurePreserving_colorNegation_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurePreserving_colorNegation_shiftedColoringLaw
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxColorNegation
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxColorNegation
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxRestriction_colorNegation
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxRestriction_colorNegation
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.map_boxColorNegation
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.map_boxColorNegation
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastOne
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastOne
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.eastColorPair
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.eastColorPair
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.pairAddEquiv
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.pairAddEquiv
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.pairNegEquiv
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.pairNegEquiv
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw_map_add
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw_map_add
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw_map_neg
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.boxEastPairLaw_map_neg
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_marginal_equiv_atom
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_marginal_equiv_atom
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_diagonal
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_diagonal
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.sub_eq_one_or_neg_one
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.sub_eq_one_or_neg_one
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_pair_eq_one_sixth_of_invariants
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_pair_eq_one_sixth_of_invariants
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurePreserving_reverse_evenTorusProbability
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measurePreserving_reverse_evenTorusProbability
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_of_ne
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_of_ne
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_evenTorus
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_evenTorus
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_evenTorus_cluster
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.measureMass_boxEastPairLaw_evenTorus_cluster
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_01
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_01
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_01_pos
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_01_pos
+#check @SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_00
+#print axioms SquareIce.TorusLimit.CommonLimit.RawConvergence.EdgeColoring.Client.evenTorus_pair_00
