@@ -260,6 +260,57 @@ theorem integral_value_mul_eq_zero_of_dist {D : StationaryModel}
     S hfinite I I M hI hI x y MeasurableSet.univ
     (fun _ _ hmem => not_activeAt_of_dist hI hxy hmem)
 
+/-- Every planar radius band is centred conditional on the selected
+even-spin configuration. -/
+theorem ae_condExp_planarCylinder_eq_zero {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    (I : Set ℝ) (M : ℕ) (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Set.Iic ((M : ℝ) + 1))
+    (x : Lattice) :
+    D.π[(fun ω => RealPlanarRadiusCutoff.cylinder I (candidates M x) x ω) |
+      selectedGeometrySigma] =ᵐ[D.π] 0 := by
+  let J := (fun r : ℝ => r + 2) ⁻¹' I
+  let s := candidates M x
+  let B := (s.card : ℝ) * ((M : ℝ) + 1)
+  let F : SelectedSignObservable s B :=
+    ⟨fun h => withSigns J x h, fun h ε => abs_withSigns_le hI x h ε, withSigns_coherent J x s⟩
+  have hmean {ω : Environment} (hs : GoodSeeds s ω) :
+      (𝔼 ε : physicalComponents s hs → Bool, F.apply hs ε) = 0 := by
+    change (𝔼 ε : physicalComponents s hs → Bool, withSigns J x hs ε) = 0
+    unfold withSigns
+    rw [Finset.expect_sum_comm]
+    apply Finset.sum_eq_zero
+    intro i _
+    rw [← Finset.mul_expect, ComponentSigns.expect_spin_eval, mul_zero]
+  have hae : (fun ω => if h : GoodSeeds s ω then F.apply h (actualComponentSigns h) else 0)
+      =ᵐ[D.π] fun ω => value J M x ω := by
+    filter_upwards [ae_goodSeeds D hfinite s] with ω hs
+    rw [dif_pos hs]
+    exact withSigns_actual J x hs
+  have hint : Integrable (value J M x) D.π := by
+    let field := phaseField J M hI
+    apply Integrable.of_bound (measurable_cylinder J s x).aestronglyMeasurable field.bound
+    filter_upwards [] with ω
+    change ‖value J M x ω‖ ≤ field.bound
+    simpa [field, phaseField, phaseValue, phaseAnchor] using field.norm_le 0 ω x
+  simp_rw [RealPlanarRadiusCutoff.cylinder_eq_dual_cylinder]
+  change D.π[value J M x | selectedGeometrySigma] =ᵐ[D.π] 0
+  apply Filter.EventuallyEq.symm
+  refine ae_eq_condExp_of_forall_setIntegral_eq selectedGeometrySigma_le hint
+    (fun _ _ _ => by simp [IntegrableOn]) ?_ stronglyMeasurable_const.aestronglyMeasurable
+  intro A hA _
+  simp only [Pi.zero_apply, integral_zero]
+  symm
+  have haeA : (fun ω => if h : GoodSeeds s ω then F.apply h (actualComponentSigns h) else 0)
+      =ᵐ[D.π.restrict A] fun ω => value J M x ω := ae_restrict_of_ae hae
+  rw [← integral_congr_ae haeA,
+    S.fair_sign_observable s B F A hA (hint.integrableOn.congr haeA.symm)]
+  apply integral_eq_zero_of_ae
+  filter_upwards [] with ω
+  split_ifs with hs
+  · exact hmean hs
+  · rfl
+
 /-- At distances larger than the cutoff, the product of the two cumulative
 planar cutoff values has conditional and unconditional mean zero. -/
 theorem planarCutoff_mul_eq_zero_of_dist {D : StationaryModel}

@@ -67,7 +67,9 @@ private lemma mem_component_of_normalizedSummand_sub_ne_zero
   by_contra hv
   exact hne (normalizedSummand_sub_eq_zero_of_not_mem huv hu hv)
 
-private lemma mem_componentSeeds_of_normalizedSummand_sub_ne_zero
+/-- Every nonzero summand in an oriented edge difference is marked by a
+face of the component containing the odd endpoint. -/
+lemma mem_componentSeeds_of_normalizedSummand_sub_ne_zero
     {ω : Environment} {i : OddFaceIndex} {u v : Lattice}
     (huv : Adjacent u v) (hu : EvenFace u)
     (hC : (complementComponent (normalizedHeight ω) v).Finite)

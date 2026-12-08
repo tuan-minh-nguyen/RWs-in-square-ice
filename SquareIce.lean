@@ -652,6 +652,9 @@ import SquareIce.Components.ComponentNormalizedSaturatedBand
 import SquareIce.Components.RealRadiusCutoff
 import SquareIce.Components.RealRadiusCutoffCovariance
 import SquareIce.Components.RealPlanarRadiusCutoff
+import SquareIce.Components.RealPlanarRadiusMoments
+import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.Components.RealPlanarSameScaleCount
 import SquareIce.Analysis.RegularMikhlinPhaseL2
 import SquareIce.Probability.PhysicalSecondMomentEnvelope
 import SquareIce.TorusLimit.FlatStarRemoteIndependence
