@@ -1,3 +1,4 @@
+import SquareIce.Probability.RaySpinkaObservationDisagreement
 import Mathlib
 
 /-!
@@ -153,10 +154,6 @@ theorem indepFun_exterior_of_tendsto_probabilityMeasure
   have hr : Measurable r := measurable_pi_lambda _ (fun s => measurable_pi_apply (e s))
   have hi := (hind n).comp hr measurable_id
   simpa only [Function.comp_def, id_eq, r, e] using hi
-
-/-- The disagreement event at one visible coordinate. -/
-def disagreementAt {ι A : Type*} (v : ι) : Set ((ι → A) × (ι → A)) :=
-  {ω | ω.1 v ≠ ω.2 v}
 
 /-- On a finite discrete alphabet, one-coordinate disagreement is clopen. -/
 theorem isClopen_disagreementAt {ι A : Type*} [TopologicalSpace A]

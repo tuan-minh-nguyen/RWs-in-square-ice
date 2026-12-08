@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaCor43SourceGeometry
+import SquareIce.Probability.RaySpinkaProtectedEvents
 import SquareIce.Probability.RaySpinkaWholeRegionCovariance
 
 set_option warningAsError true
@@ -27,58 +27,6 @@ open SquareIce.RaySpinka.NativeColoringCoupling
 open SquareIce.RaySpinka.WholeRegionCovariance
 
 noncomputable section
-
-variable {v : ℤ × ℤ}
-
-/-- A genuine domain encloses a dyadic box whose radius meets the protected
-threshold. -/
-def EnclosesDyadicAtLeast (v : ℤ × ℤ) (C₀ r : ℕ)
-    (D : Finset (ℤ × ℤ)) : Prop :=
-  ∃ q, C₀ * r ≤ 2 ^ q ∧ vertexBox v (2 ^ q) ⊆ D
-
-/-- The scale gate on an optional current domain. `none` is actual scale
-exit, not a vacuously true universal statement. -/
-def DyadicScaleGate (v : ℤ × ℤ) (C₀ r : ℕ) :
-    Option (Finset (ℤ × ℤ)) → Prop
-  | none => False
-  | some D => EnclosesDyadicAtLeast v C₀ r D
-
-lemma dyadicScaleGate_some {D : Finset (ℤ × ℤ)} {C₀ r : ℕ} :
-    DyadicScaleGate v C₀ r (some D) ↔ EnclosesDyadicAtLeast v C₀ r D := Iff.rfl
-
-@[simp] lemma not_dyadicScaleGate_none {C₀ r : ℕ} :
-    ¬ DyadicScaleGate v C₀ r (none (α := Finset (ℤ × ℤ))) := by
-  simp [DyadicScaleGate]
-
-lemma enclosesDyadicAtLeast_mono {D E : Finset (ℤ × ℤ)} {C₀ r : ℕ}
-    (h : EnclosesDyadicAtLeast v C₀ r D) (hDE : D ⊆ E) :
-    EnclosesDyadicAtLeast v C₀ r E := by
-  obtain ⟨q, hq, hbox⟩ := h
-  exact ⟨q, hq, hbox.trans hDE⟩
-
-lemma dyadicScaleGate_mono {D E : Finset (ℤ × ℤ)} {C₀ r : ℕ}
-    (h : DyadicScaleGate v C₀ r (some D)) (hDE : D ⊆ E) :
-    DyadicScaleGate v C₀ r (some E) :=
-  enclosesDyadicAtLeast_mono h hDE
-
-/-- At an existing return-index domain, the optional protected gate is exactly
-the existential scale supplied by `ReturnDyadicGate`. -/
-lemma dyadicScaleGate_returnDyadicGate {C₀ r : ℕ}
-    {B : Finset (ℤ × ℤ)} {j : ℕ} {hist : EssentialHistory B}
-    {D : Finset (ℤ × ℤ)}
-    (hD : hist.domains[zeroHeightWalkLength j - 1]? = some D)
-    (hgate : ReturnDyadicGate v C₀ r j hist) :
-    DyadicScaleGate v C₀ r (hist.domains[zeroHeightWalkLength j - 1]?) := by
-  rw [hD]
-  exact hgate D hD
-
-lemma returnDyadicGate_of_dyadicScaleGate {C₀ r : ℕ}
-    {B : Finset (ℤ × ℤ)} {j : ℕ} {hist : EssentialHistory B}
-    (hgate : DyadicScaleGate v C₀ r (hist.domains[zeroHeightWalkLength j - 1]?)) :
-    ReturnDyadicGate v C₀ r j hist := by
-  intro D hD
-  rw [hD] at hgate
-  exact hgate
 
 /-- The exploration and native arrow clients use the same lattice box. -/
 lemma vertexBox_eq_colorCube (v : ℤ × ℤ) (r : ℕ) :

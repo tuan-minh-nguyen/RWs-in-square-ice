@@ -27,32 +27,6 @@ noncomputable section
 
 variable {Ω : Type*}
 
-/-- Scale exit before, or at, either the horizon or the common-circuit stop. -/
-def protectedScaleExitEvent (v : ℤ × ℤ)
-    (prime : ℕ → Ω → Option (Finset (ℤ × ℤ)))
-    (success : ℕ → Ω → Prop) (C₀ r m : ℕ) : Set Ω :=
-  {ω | protectedZeta v prime C₀ r m ω ≤ m ∧
-    protectedZeta v prime C₀ r m ω ≤ protectedTau success m ω}
-
-/-- The three alternatives in the manuscript: protected success, scale exit,
-or non-success with no scale exit. -/
-lemma mem_scaleExit_union_nonSuccess_of_not_protectedStop {v : ℤ × ℤ}
-    {prime : ℕ → Ω → Option (Finset (ℤ × ℤ))}
-    {success : ℕ → Ω → Prop} {C₀ r m : ℕ} {ω : Ω}
-    (hstop : ω ∉ protectedStopEvent v prime success C₀ r m) :
-    ω ∈ protectedScaleExitEvent v prime success C₀ r m ∪
-      protectedNonSuccessEvent v prime success C₀ r m := by
-  by_cases htau : protectedTau success m ω ≤ m
-  · by_cases htz : protectedTau success m ω < protectedZeta v prime C₀ r m ω
-    · exact (hstop ⟨htau, htz⟩).elim
-    · left
-      exact ⟨by omega, by omega⟩
-  · by_cases hzeta : protectedZeta v prime C₀ r m ω ≤ m
-    · left
-      exact ⟨hzeta, by omega⟩
-    · right
-      exact ⟨by omega, by omega⟩
-
 /-- The actual pair produced by the stopped exploration.  Failure values are
 still well-defined because `colors` is defined at every finite index. -/
 noncomputable def protectedColoringOutput

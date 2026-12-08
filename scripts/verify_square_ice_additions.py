@@ -1463,6 +1463,7 @@ AUDITS = [
     "O3WideCorrectorBoundaryStatisticsAudit.lean",
     "RaySpinkaProtectedPowerArithmeticAudit.lean",
     "RaySpinkaProtectedConditionalProbabilityAudit.lean",
+    "RaySpinkaSourceProcessEstimateAudit.lean",
     "RaySpinkaProtectedFinitePowerAudit.lean",
     "O3CelnewGoodEventAudit.lean",
     "O3ContiguousCellChangedMatrixClient.lean",

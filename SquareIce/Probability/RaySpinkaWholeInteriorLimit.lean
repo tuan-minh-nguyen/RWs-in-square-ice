@@ -2,6 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import SquareIce.Probability.RaySpinkaObservationDisagreement
 import SquareIce.Probability.RaySpinkaProperLimitIdentification
 
 /-!
@@ -31,18 +32,6 @@ open SquareIce.RaySpinka LimitCoupling NativeColoringCoupling NativeCellCovarian
 
 noncomputable section
 set_option warningAsError true
-
-/-- Disagreement somewhere in a finite observation region.  This is literally
-`CovarianceL4.finiteDisagreement`, the event consumed by the existing
-covariance estimates. -/
-def interiorDisagreement {ι A : Type*} (I : Finset ι) :
-    Set ((ι → A) × (ι → A)) := CovarianceL4.finiteDisagreement I
-
-@[simp] theorem mem_interiorDisagreement_iff {ι A : Type*} {I : Finset ι}
-    {z : (ι → A) × (ι → A)} :
-    z ∈ interiorDisagreement I ↔ ∃ v ∈ I, z.1 v ≠ z.2 v := by
-  simp [interiorDisagreement, CovarianceL4.finiteDisagreement,
-    LimitCoupling.disagreementAt]
 
 /-- A fixed finite-interior disagreement event is clopen in the cylinder
 topology.  Finiteness, rather than compactness of the observation alphabet

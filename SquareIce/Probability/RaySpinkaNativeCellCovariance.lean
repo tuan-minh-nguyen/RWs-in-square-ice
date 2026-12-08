@@ -2,6 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import SquareIce.Probability.RaySpinkaObservationDisagreement
 import SquareIce.Probability.RaySpinkaLimitCoupling
 import SquareIce.Probability.TiledCorrectorQbrsumResidualOccupation
 import SquareIce.Analysis.O3ChangingCellSmallMixing
@@ -324,10 +325,6 @@ theorem abs_covariance_le_two_mul_moment_mul_sqrt_failure
       exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hD) (Real.sqrt_nonneg _)
     _ = 2 * Real.sqrt (Real.sqrt (∫ ω, F ω ^ 4 ∂μ) *
           Real.sqrt (∫ ω, H ω ^ 4 ∂μ)) * Real.sqrt (γ.real A) := by rw [hsimplify]
-/-- Coordinates on which two full fields differ. -/
-def finiteDisagreement {ι α : Type*} (I : Finset ι) :
-    Set ((ι → α) × (ι → α)) := ⋃ v ∈ I, LimitCoupling.disagreementAt (A := α) v
-
 /-- Native exterior-coupling covariance estimate for a local observable and an
 observable of the retained exterior.  The only statistical input is the actual
 full-field coupling and its pointwise disagreement rates. -/

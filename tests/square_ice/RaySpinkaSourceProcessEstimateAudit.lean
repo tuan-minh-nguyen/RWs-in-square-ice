@@ -1,0 +1,10 @@
+import SquareIce.Probability.RaySpinkaSourceProcessPower
+
+#print axioms SquareIce.RaySpinka.WholeInteriorLimit.mem_interiorDisagreement_iff
+#print axioms SquareIce.RaySpinka.ProtectedIteration.mem_protectedStopEvent_iff
+#print axioms SquareIce.RaySpinka.ProtectedIteration.ProcessInputs.measurableSet_protectedNonSuccessEvent
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.measureReal_scaleExit_le_of_cited_decrement
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.finalPair_agrees_of_protectedStop
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.measureReal_finalDisagreement_le_power_after_initial_steps
+
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.measureReal_finalDisagreement_le_power_of_cited_source
