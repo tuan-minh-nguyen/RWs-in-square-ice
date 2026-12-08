@@ -40,56 +40,6 @@ set_option warningAsError true
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
-/-- The cap which normalizes the Chebyshev contribution to exactly `1/4`. -/
-noncomputable def protectedPositiveCap (Cs : ℝ) (Ncut₀ Ncut₁ : ℕ) : ℝ :=
-  Real.sqrt (4 * ((ComponentSigns.oddDF 1 : ℝ) * Cs *
-    (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁))))
-
-lemma oddDF_one_pos_real : 0 < (ComponentSigns.oddDF 1 : ℝ) := by
-  exact_mod_cast ComponentSigns.oddDF_pos 1
-
-lemma bandJ_pos_real (Ncut₀ Ncut₁ : ℕ) :
-    0 < (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁) : ℝ) := by
-  exact_mod_cast (show 0 < BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁) by
-    unfold BandMoments.bandJ
-    omega)
-
-lemma protectedPositiveCap_chebyshevNumerator_pos {Cs : ℝ} (hCs : 0 < Cs)
-    (Ncut₀ Ncut₁ : ℕ) :
-    0 < (ComponentSigns.oddDF 1 : ℝ) * Cs *
-      (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁)) := by
-  exact mul_pos (mul_pos oddDF_one_pos_real hCs) (bandJ_pos_real Ncut₀ Ncut₁)
-
-lemma protectedPositiveCap_pos {Cs : ℝ} (hCs : 0 < Cs) (Ncut₀ Ncut₁ : ℕ) :
-    0 < protectedPositiveCap Cs Ncut₀ Ncut₁ := by
-  unfold protectedPositiveCap
-  exact Real.sqrt_pos.2 (by
-    have h := protectedPositiveCap_chebyshevNumerator_pos hCs Ncut₀ Ncut₁
-    linarith)
-
-lemma protectedPositiveCap_sq {Cs : ℝ} (hCs : 0 < Cs) (Ncut₀ Ncut₁ : ℕ) :
-    protectedPositiveCap Cs Ncut₀ Ncut₁ ^ 2 =
-      4 * ((ComponentSigns.oddDF 1 : ℝ) * Cs *
-        (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁))) := by
-  unfold protectedPositiveCap
-  rw [Real.sq_sqrt]
-  have h := (protectedPositiveCap_chebyshevNumerator_pos hCs Ncut₀ Ncut₁).le
-  linarith
-
-lemma protectedPositiveCap_div_sq {Cs : ℝ} (hCs : 0 < Cs) (Ncut₀ Ncut₁ : ℕ) :
-    ((ComponentSigns.oddDF 1 : ℝ) * Cs *
-      (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁))) /
-        protectedPositiveCap Cs Ncut₀ Ncut₁ ^ 2 = 1 / 4 := by
-  rw [protectedPositiveCap_sq hCs]
-  have hC := protectedPositiveCap_chebyshevNumerator_pos hCs Ncut₀ Ncut₁
-  calc
-    _ = (((ComponentSigns.oddDF 1 : ℝ) * Cs *
-      (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁))) /
-        ((ComponentSigns.oddDF 1 : ℝ) * Cs *
-          (BandMoments.bandJ ((2 : ℝ) ^ Ncut₀) ((2 : ℝ) ^ Ncut₁)))) / 4 := by
-      field_simp [hC.ne']
-    _ = 1 / 4 := by rw [div_self hC.ne']
-
 /-- With the normalized cap, a strict-circuit error at most `1/2` gives a
 `1/4` lower bound for the actual fair-phase protected event. -/
 theorem one_quarter_le_measureReal_cumulativeOuterConstantCapEvent_positiveCap

@@ -49,3 +49,4 @@ elab "audit_d4_module " mod:ident : command => do
   logInfo m!"D4_AUDIT_DONE|{module}|total={declarations.size}|publicGenerated={declarations.size - privateCount}|private={privateCount}|indexOnly={indexOnly.size}"
 
 audit_d4_module SquareIce.Components.CumulativeChangingCellCircuitTransport
+audit_d4_module SquareIce.Components.CumulativeChangingCellProtection

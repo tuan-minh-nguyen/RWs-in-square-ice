@@ -2,6 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import SquareIce.Analysis.O3ProtectedCellEvent
 import SquareIce.Analysis.O3ActualCellContractionClient
 import SquareIce.Analysis.CellGridPerturbation
 import SquareIce.Components.AEChangingCellResidualConstantShear
@@ -383,52 +384,6 @@ theorem actualCumulative_nestedDualEnergy_contraction_of_old_coarse_bounds
     D hfinite Ncut₁ N M k hN hM hk hL hsmall ν hν hs hC₁ ht hts p
     good hgood hAfine hglobalScale hlocalScale hA herror hd
 
-
-/-- Measurability of an environment event indexed by the two-point phase. -/
-lemma measurableSet_phase_indexed_environment_event
-    (S : Phase → Set Environment) (hS : ∀ σ, MeasurableSet (S σ)) :
-    MeasurableSet {a : Ω | a.1 ∈ S a.2} := by
-  have heq : {a : Ω | a.1 ∈ S a.2} =
-      ⋃ σ : Phase, {a : Ω | a.1 ∈ S σ ∧ a.2 = σ} := by
-    ext a
-    simp
-  rw [heq]
-  exact MeasurableSet.iUnion fun σ =>
-    ((hS σ).preimage measurable_fst).inter
-      ((measurableSet_singleton σ).preimage measurable_snd)
-
-/-- The literal interval value at an outer-cell anchor. -/
-noncomputable def cumulativeOuterIntervalCenter
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (Ncut₀ Ncut₁ : ℕ) (U : Rect) (a : Ω) : ℝ :=
-  cumulativeIntervalPhaseValue D hfinite Ncut₀ Ncut₁ a.2
-    (cellAnchor U 0 0) a.1
-
-/-- The native outer-cell protective event, with one common cap on its
-actual added interval value. -/
-def cumulativeOuterConstantCapEvent
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (Ncut₀ Ncut₁ : ℕ) (U : Rect) (κ : ℝ) : Set Ω :=
-  {a | CumulativeCellConstantBetween D hfinite Ncut₀ Ncut₁ a.2 U 0 0 a.1 ∧
-    |cumulativeOuterIntervalCenter D hfinite Ncut₀ Ncut₁ U a| ≤ κ}
-
-lemma measurableSet_cumulativeOuterConstantCapEvent
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (Ncut₀ Ncut₁ : ℕ) (U : Rect) (κ : ℝ) :
-    MeasurableSet (cumulativeOuterConstantCapEvent D hfinite Ncut₀ Ncut₁ U κ) := by
-  apply MeasurableSet.inter
-  · exact measurableSet_phase_indexed_environment_event
-      (fun σ => {ω | CumulativeCellConstantBetween D hfinite Ncut₀ Ncut₁ σ U 0 0 ω})
-      (fun σ => measurableSet_cumulativeCellConstantBetween D hfinite Ncut₀ Ncut₁ σ U 0 0)
-  · exact measurableSet_phase_indexed_environment_event
-      (fun σ => {ω | |cumulativeIntervalPhaseValue D hfinite Ncut₀ Ncut₁ σ
-        (cellAnchor U 0 0) ω| ≤ κ})
-      (fun σ => measurableSet_le
-        (measurable_cumulativeIntervalPhaseValue D hfinite Ncut₀ Ncut₁ σ
-          (cellAnchor U 0 0)).abs measurable_const)
 
 /-- On the native outer-cell constant event, the two literal cumulative
 fields differ by exactly their common anchor interval. -/

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import SquareIce.Components.CumulativeChangingCellProtection
 import SquareIce.Components.AEChangingCellResidualConstantShear
 import SquareIce.Components.ComponentNormalizedProtectiveTail
 import SquareIce.Components.RawCumulativeMeanCellCorrection
@@ -44,76 +45,6 @@ open CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
 open FiniteCell.Perturbation FiniteCell.ConstantStreamResponse FiniteCell.CellIsotropy
 
 noncomputable section
-
-/-- Two-endpoint native protective condition pulled back through the actual
-checkerboard phase anchor. No translation covariance or phase change is
-used: both fields are evaluated on the same translated environment. -/
-def PhaseShellConstantBetween {D : StationaryModel}
-    (B : AEActualBandData D OddFaceIndex) (σ : Phase)
-    (x y : Lattice) (ω : Environment) : Prop :=
-  ShellConstantBetween B (x - phaseAnchor σ) (y - phaseAnchor σ)
-    (SquareIce.translate (phaseAnchor σ) ω)
-
-/-- The two-endpoint phase protective event is measurable. -/
-theorem measurableSet_phaseShellConstantBetween {D : StationaryModel}
-    (B : AEActualBandData D OddFaceIndex) (σ : Phase) (x y : Lattice) :
-    MeasurableSet {ω | PhaseShellConstantBetween B σ x y ω} := by
-  exact (measurableSet_shellConstantBetween B
-    (x - phaseAnchor σ) (y - phaseAnchor σ)).preimage
-      (InfiniteVolume.measurable_translate (phaseAnchor σ))
-
-/-- On the native event, a band has exactly equal values at the two
-phase-labeled faces. -/
-theorem normalizedPhaseValue_eq_of_phaseShellConstantBetween
-    {D : StationaryModel} (B : AEActualBandData D OddFaceIndex)
-    {σ : Phase} {x y : Lattice} {ω : Environment}
-    (hω : PhaseShellConstantBetween B σ x y ω) :
-    normalizedPhaseValue B σ x ω = normalizedPhaseValue B σ y ω := by
-  exact sub_eq_zero.mp (normalizedIncrementBetween_eq_zero_of_shellConstantBetween B hω)
-
-/-- The added signed field on levels `M+1,…,N`, before imposing any
-cell-constancy event. -/
-noncomputable def cumulativeIntervalPhaseValue
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (M N : ℕ) (σ : Phase) (x : Lattice) (ω : Environment) : ℝ :=
-  ∑ n ∈ Finset.Ico (M + 1) (N + 1),
-    normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite n) σ x ω
-
-/-- Native cell-constant event for the whole interval between two cutoffs.
-The lower cutoff is `M` and the upper cutoff is `N`; the fixed cell offset and
-anchor are not resampled. -/
-def CumulativeCellConstantBetween
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (M N : ℕ) (σ : Phase) (U : Rect) (θ : GridOffset U)
-    (x : Lattice) (ω : Environment) : Prop :=
-  ∀ n ∈ Finset.Ico (M + 1) (N + 1), ∀ f : Rect.Face U,
-    PhaseShellConstantBetween (AEActualBandData.dyadicBand D hfinite n) σ
-      (cellAnchor U θ x + ((f.1.val : ℤ), (f.2.val : ℤ)))
-      (cellAnchor U θ x) ω
-
-/-- The full finite-cell changing-cutoff event is measurable. -/
-theorem measurableSet_cumulativeCellConstantBetween
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (M N : ℕ) (σ : Phase) (U : Rect) (θ : GridOffset U) (x : Lattice) :
-    MeasurableSet {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω} := by
-  let S : Set Environment := ⋂ n ∈ Finset.Ico (M + 1) (N + 1), ⋂ f : Rect.Face U,
-    {ω | PhaseShellConstantBetween (AEActualBandData.dyadicBand D hfinite n) σ
-      (cellAnchor U θ x + ((f.1.val : ℤ), (f.2.val : ℤ)))
-      (cellAnchor U θ x) ω}
-  have heq : {ω | CumulativeCellConstantBetween D hfinite M N σ U θ x ω} = S := by
-    ext ω
-    simp only [S, CumulativeCellConstantBetween, Set.mem_ofPred_eq, Set.mem_iInter]
-  rw [heq]
-  dsimp only [S]
-  refine (Finset.Ico (M + 1) (N + 1)).measurableSet_biInter ?_
-  intro n hn
-  apply MeasurableSet.iInter
-  intro f
-  exact measurableSet_phaseShellConstantBetween
-    (AEActualBandData.dyadicBand D hfinite n) σ _ _
 
 /-- On the cell-constant event, changing the actual cumulative cutoff adds
 precisely the anchor value of the signed cutoff interval to every cell face. -/

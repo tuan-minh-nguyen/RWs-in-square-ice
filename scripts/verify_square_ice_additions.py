@@ -1256,6 +1256,7 @@ AUDITS = [
     "PlanarExternalAllOrientationsAudit.lean",
     "B1A2MassZeroRawMatrixAudit.lean",
     "O3NativeProtectedProbabilityAudit.lean",
+    "O3NativeProtectedProbabilityAEAudit.lean",
     "LowerWitnessHighestAudit.lean",
     "DKKLMBothZeroSmallScaleAudit.lean",
     "OriginalBackwardStoppedIntervalAudit.lean",

@@ -68,18 +68,6 @@ theorem cumulativeCellConstantBetween_reverse_iff
       CumulativeCellConstantBetween D hfinite M N σ U θ x ω := by
   simp only [CumulativeCellConstantBetween, phaseShellConstantBetween_reverse_iff]
 
-/-- The full signed interval value is measurable for every pair of cutoffs. -/
-theorem measurable_cumulativeIntervalPhaseValue
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (M N : ℕ) (σ : Phase) (x : Lattice) :
-    Measurable (fun ω => cumulativeIntervalPhaseValue D hfinite M N σ x ω) := by
-  unfold cumulativeIntervalPhaseValue
-  apply Finset.measurable_sum
-  intro n _hn
-  exact measurable_normalizedPhaseValue
-    (AEActualBandData.dyadicBand D hfinite n) σ x
-
 /-- Height reversal negates the complete sum of all added dyadic levels. -/
 theorem cumulativeIntervalPhaseValue_reverse
     (D : StationaryModel)

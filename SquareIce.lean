@@ -1790,6 +1790,7 @@ import SquareIce.Probability.PhysicalFairScaleTransport
 import SquareIce.Components.CumulativeFairBaseResponse
 import SquareIce.Probability.RealizedClockFourthOccupation
 import SquareIce.Probability.PhysicalFairScaleConvergence
+import SquareIce.Components.CumulativeChangingCellProtection
 import SquareIce.Components.CumulativeChangingCellGauge
 import SquareIce.Probability.TiledCorrectorQbrsumDivergenceTerminalIntegrability
 import SquareIce.Probability.RealizedClockRandomCountOccupation
@@ -2182,7 +2183,9 @@ import SquareIce.TorusLimit.PlanarExternalBoundaryAllOrientationsClient
 import SquareIce.Analysis.B1A2MassZeroSpectralStrong
 import SquareIce.Analysis.B1A2MassZeroCanonical
 import SquareIce.Analysis.B1A2MassZeroRawMatrixClient
+import SquareIce.Analysis.O3ProtectedCellEvent
 import SquareIce.Analysis.O3NativeProtectedProbability
+import SquareIce.Analysis.O3NativeProtectedProbabilityAE
 import SquareIce.Analysis.O3NativeProtectedContraction
 import SquareIce.TorusLimit.BacktrackingLowerWitnessHighest
 import SquareIce.TorusLimit.BacktrackingLowerWitnessHighestClient

@@ -16,11 +16,13 @@ run_cmd do
   let fullEnv := env.setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let targets : Array (Name × Array Name) := #[
-    (`SquareIce.Analysis.O3NativeProtectedProbability, #[
+    (`SquareIce.Analysis.O3ProtectedCellEvent, #[
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.phaseLaw_real_singleton,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_law_eq_two_average,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_law_compl_le_of_forall_phase,
-      `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_abs_gt_le_integral_sq_div_sq,
+      `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_abs_gt_le_integral_sq_div_sq
+    ]),
+    (`SquareIce.Analysis.O3NativeProtectedProbability, #[
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_cumulativeCellConstantCapBetween_compl_le,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.measureReal_cumulativeOuterConstantCapEvent_compl_le,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.exists_cumulativeOuterConstantCapEvent_compl_bound,

@@ -16,14 +16,16 @@ run_cmd do
   let fullEnv := env.setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let targets : Array (Name × Array Name) := #[
-    (`SquareIce.Analysis.O3NativeProtectedPositivity, #[
+    (`SquareIce.Analysis.O3ProtectedCellEvent, #[
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.oddDF_one_pos_real,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.bandJ_pos_real,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap_chebyshevNumerator_pos,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap_pos,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap_sq,
-      `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap_div_sq,
+      `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.protectedPositiveCap_div_sq
+    ]),
+    (`SquareIce.Analysis.O3NativeProtectedPositivity, #[
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.one_quarter_le_measureReal_cumulativeOuterConstantCapEvent_positiveCap,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.exists_one_quarter_le_measureReal_cumulativeOuterConstantCapEvent,
       `SquareIce.ComponentBandBridge.O3NativeProtectedProbability.exists_measureReal_cumulativeOuterConstantCapEvent_pos
