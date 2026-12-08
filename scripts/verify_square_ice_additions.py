@@ -1458,6 +1458,7 @@ AUDITS = [
     "RaySpinkaAdaptiveConditionalLawDownstreamClient.lean",
     "O2CelwideVarianceAudit.lean",
     "O3WideCorrectorBoundaryStatisticsAudit.lean",
+    "RaySpinkaProtectedPowerArithmeticAudit.lean",
     "RaySpinkaProtectedFinitePowerAudit.lean",
     "O3CelnewGoodEventAudit.lean",
     "O3ContiguousCellChangedMatrixClient.lean",

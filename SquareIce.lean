@@ -2378,6 +2378,7 @@ import SquareIce.Analysis.O3WideCorrectorSourceMoments
 import SquareIce.Probability.RaySpinkaProtectedWholeBoxGeometry
 import SquareIce.Probability.RaySpinkaProtectedStop
 import SquareIce.Probability.RaySpinkaProtectedProbability
+import SquareIce.Probability.RaySpinkaProtectedPowerArithmetic
 import SquareIce.Probability.RaySpinkaProtectedFinitePower
 import SquareIce.Probability.RaySpinkaProtectedFinitePowerClient
 import SquareIce.Analysis.O3CelnewGoodEvent
