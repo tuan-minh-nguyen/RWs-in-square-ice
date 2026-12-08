@@ -235,7 +235,9 @@ private lemma sum_signCylinder_ite {n : ℕ} (s : Fin n → Bool)
       exact hs htP
     simp [hne]
 
-private lemma expect_ite_eq_sum_signCylinder {α : Type*} [Fintype α]
+/-- Decompose an indicator of a finite sign event into its individual sign
+cylinders while retaining the weight of the original observation. -/
+lemma expect_ite_eq_sum_signCylinder {α : Type*} [Fintype α]
     (μ : PMF α) (G : α → ℝ) {n : ℕ} (s : α → Fin n → Bool)
     (P : (Fin n → Bool) → Prop) [DecidablePred P] :
     Coupling.expect μ (fun h => G h * if P (s h) then 1 else 0) =

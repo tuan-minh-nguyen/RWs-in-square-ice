@@ -1,5 +1,6 @@
 import SquareIce.Probability.RaySpinkaMaximalDomainSelectionFibre
 import SquareIce.Probability.RaySpinkaCertifiedEvenDomainClient
+import SquareIce.Probability.RaySpinkaCovariance
 
 /-!
 # Signed exterior of the initial exploration
@@ -198,6 +199,101 @@ theorem continuationLaw_marginals (hF : FiniteSimplyConnected F) (ha : a ∉ F) 
     apply congrArg ((PMF.uniformOfFintype (Height01 D)).bind)
     funext h
     exact (hbranch _).trans (by simp only [Function.comp_apply, recordColors_reveal])
+
+
+private theorem expect_product {A B : Type*} [Fintype A] [Fintype B]
+    (p : PMF A) (q : PMF B) (f : A → ℝ) (g : B → ℝ) :
+    Coupling.expect (p.bind fun a => q.map fun b => (a, b)) (fun z => f z.1 * g z.2) =
+      Coupling.expect p f * Coupling.expect q g := by
+  classical
+  have happly (a : A) (b : B) :
+      (p.bind fun x => q.map fun y => (x, y)) (a, b) = p a * q b := by
+    rw [PMF.bind_apply, tsum_eq_single a]
+    · congr 1
+      rw [PMF.map_apply, tsum_eq_single b]
+      · simp
+      · intro b' hb'
+        simp [Ne.symm hb']
+    · intro a' ha'
+      have hzero : (q.map fun y => (a', y)) (a, b) = 0 := by
+        rw [PMF.map_apply, ENNReal.tsum_eq_zero]
+        intro y
+        simp [Ne.symm ha']
+      rw [hzero, mul_zero]
+  unfold Coupling.expect
+  rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [happly, ENNReal.toReal_mul]
+  ring
+
+/-- The signed-exterior construction gives the two uniform proper-colouring
+marginals and the exterior expectation factorisation used in the
+finite-volume coupling of Proposition 3.12. -/
+theorem continuationLaw_color_marginals
+    (hF : FiniteSimplyConnected F) (ha : a ∉ F) (root : Lattice)
+    (hD : ExteriorConnected D) (hE : ExteriorConnected E)
+    (b : Lattice) (hbD : b ∉ D) (hbE : b ∉ E)
+    (S : Set Lattice) (hFS : (F : Set Lattice) ⊆ S)
+    (next : SignedRecord (D := D) hF ha root → PMF (Height01 D × Height01 E))
+    (hfirst : ∀ ρ, (next ρ).map Prod.fst = uniformPosterior (revealSignedExterior hF ha root) ρ)
+    (hsecond : ∀ ρ, (next ρ).map Prod.snd = PMF.uniformOfFintype (Height01 E)) :
+    let p := continuationLaw hF ha root next
+    p.map (fun z => heightToColor D z.1) =
+        squareLatticeUniformLaw D (by decide : (0 : ZMod 3) ≠ 1) ∧
+    p.map (fun z => heightToColor E z.2) =
+        squareLatticeUniformLaw E (by decide : (0 : ZMod 3) ≠ 1) ∧
+    ∀ (u : (↥((D : Set Lattice) \ S) → ZMod 3) → ℝ)
+        (w : Coloring (squareLatticeModel E 0 1) → ℝ),
+      Coupling.expect p (fun z => u (fun v => extendColor D (heightToColor D z.1) v.1) *
+        w (heightToColor E z.2)) =
+      Coupling.expect p (fun z => u (fun v => extendColor D (heightToColor D z.1) v.1)) *
+        Coupling.expect p (fun z => w (heightToColor E z.2)) := by
+  classical
+  dsimp only
+  let p := continuationLaw hF ha root next
+  have hp := continuationLaw_marginals hF ha root next hfirst hsecond
+  have hDcolor : p.map (heightToColor D ∘ Prod.fst) =
+      squareLatticeUniformLaw D (by decide : (0 : ZMod 3) ≠ 1) := by
+    rw [← PMF.map_comp, hp.1]
+    let _ := squareLatticeColoringNonempty D (by decide : (0 : ZMod 3) ≠ 1)
+    exact map_uniform_equiv (heightColorEquiv D hD b hbD)
+  have hEcolor : p.map (heightToColor E ∘ Prod.snd) =
+      squareLatticeUniformLaw E (by decide : (0 : ZMod 3) ≠ 1) := by
+    rw [← PMF.map_comp, hp.2.1]
+    let _ := squareLatticeColoringNonempty E (by decide : (0 : ZMod 3) ≠ 1)
+    exact map_uniform_equiv (heightColorEquiv E hE b hbE)
+  refine ⟨hDcolor, hEcolor, ?_⟩
+  intro u w
+  let ext (h : Height01 D) (v : ↥((D : Set Lattice) \ S)) :=
+    extendColor D (heightToColor D h) v.1
+  let restrict (c : {v : D // v.1 ∉ F} → ZMod 3) (v : ↥((D : Set Lattice) \ S)) :=
+    c ⟨⟨v.1, v.2.1⟩, fun hv => v.2.2 (hFS hv)⟩
+  have hext (h : Height01 D) : restrict (exteriorColors F h) = ext h := by
+    funext v
+    have hv : v.1 ∈ D := v.2.1
+    simp [restrict, exteriorColors, ext, extendColor, hv, heightToColor]
+  let ρ := (PMF.uniformOfFintype (Height01 D)).map ext
+  let ν := (PMF.uniformOfFintype (Height01 E)).map (heightToColor E)
+  have hm : p.map (fun z => (ext z.1, heightToColor E z.2)) =
+      ρ.bind (fun e => ν.map (fun c => (e, c))) := by
+    have h := congrArg (PMF.map fun z => (restrict z.1, heightToColor E z.2)) hp.2.2
+    simpa only [p, ρ, ν, PMF.map_comp, PMF.map_bind, PMF.bind_map, Function.comp_def, hext] using h
+  have hρ : p.map (ext ∘ Prod.fst) = ρ := by
+    rw [← PMF.map_comp, hp.1]
+  have hν : p.map (heightToColor E ∘ Prod.snd) = ν := by
+    rw [← PMF.map_comp, hp.2.1]
+  let _ : Fintype ↥((D : Set Lattice) \ S) :=
+    ((Finset.finite_toSet D).subset Set.sdiff_subset).fintype
+  calc
+    _ = Coupling.expect (ρ.bind fun e => ν.map (fun c => (e, c))) (fun z => u z.1 * w z.2) :=
+      Coupling.expect_comp_of_map p _ _ hm _
+    _ = Coupling.expect ρ u * Coupling.expect ν w := expect_product ρ ν u w
+    _ = _ := by
+      rw [← Coupling.expect_comp_of_map p ρ _ hρ u,
+        ← Coupling.expect_comp_of_map p ν _ hν w]
+      rfl
 
 end
 

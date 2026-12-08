@@ -18,6 +18,21 @@ open ComponentConditionalOrthogonality
 
 noncomputable section
 
+/-- The finiteness of a marked component is measurable from the selected
+even spins. -/
+theorem measurableSet_selectedFiniteComponent (i : OddFaceIndex) :
+    MeasurableSet[selectedGeometrySigma] {ω | FiniteComponentAt i.1 ω} := by
+  let f (ω : Environment) : ℝ := if FiniteComponentAt i.1 ω then 1 else 0
+  have hf : Measurable f := Measurable.ite (measurableSet_finiteComponentAt i.1)
+    measurable_const measurable_const
+  have hfm := measurable_of_const_on_selectedField hf (fun ω η h => by
+    simp only [f, finiteComponentAt_iff_of_selectedField_eq h i.1])
+  have he : f ⁻¹' {1} = {ω | FiniteComponentAt i.1 ω} := by
+    ext ω
+    by_cases h : FiniteComponentAt i.1 ω <;> simp [f, h]
+  rw [← he]
+  exact hfm (measurableSet_singleton 1)
+
 /-- The fair probability of a marked sign assignment depends measurably on
 the selected spins. -/
 theorem measurable_markSignFairAverage_selectedGeometry {s : Finset OddFaceIndex}

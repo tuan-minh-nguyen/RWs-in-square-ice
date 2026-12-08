@@ -1243,6 +1243,7 @@ import SquareIce.Probability.RaySpinkaGeneralHeightClient
 import SquareIce.Probability.RaySpinkaLocalMixingLimitM7
 import SquareIce.Probability.RaySpinkaLocalMixingLimitM7Client
 import SquareIce.Probability.RaySpinkaCor42Geometry
+import SquareIce.Probability.RaySpinkaCor42SignWindow
 import SquareIce.Probability.RaySpinkaCor42GeometryClient
 import SquareIce.Probability.RaySpinkaHistoryTwoStepSuccess
 import SquareIce.Probability.RaySpinkaHistoryTwoStepSuccessClient
@@ -2235,6 +2236,7 @@ import SquareIce.TorusLimit.DKKLMNormalizedCircuitLawClient
 import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepair
 import SquareIce.TorusLimit.AdaptivePolarFibreSupportRepairClient
 import SquareIce.TorusLimit.PlanarExternalExteriorSides
+import SquareIce.TorusLimit.PlanarComponentPotentials
 import SquareIce.TorusLimit.PlanarExternalExteriorSidesClient
 import SquareIce.TorusLimit.MeasurablePlanarExteriorSelection
 import SquareIce.TorusLimit.MeasurablePlanarExteriorSelectionClient

@@ -1,4 +1,5 @@
 import SquareIce.Components.RealPlanarRadiusIndependence
+import SquareIce.Components.RealRadiusCutoffCovariance
 import SquareIce.Components.BoxedComponentFlip
 import SquareIce.Components.NativeJointComponentDLR
 import SquareIce.Components.RawCumulativeMeanCellDihedral
@@ -22,6 +23,15 @@ open PhaseAugmented
 
 noncomputable section
 
+private theorem coherentSigns_of_evenTorusLimit {D : StationaryModel}
+    (hπ : Tendsto evenTorusProbability atTop
+      (𝓝 (⟨D.π, inferInstance⟩ : ProbabilityMeasure Environment))) :
+    CoherentConsumer.CoherentE3Input D := by
+  apply coherentE3Input_of_all_native_flips D
+  intro i
+  unfold boundedComponentFlip FiniteComponentAt
+  exact measurePreserving_componentFlip_of_evenTorusLimit hπ i.1 i.2
+
 /-- Corollary 3.8 for the arrow law specified by the unrestricted even-torus
 limit. The coherent sign law follows from preservation of bounded-component
 flips under that limit. -/
@@ -32,12 +42,8 @@ theorem iCondIndepFun_cylinder_of_evenTorusLimit {D : StationaryModel}
     (hI : ∀ j, (fun r : ℝ => r + 2) ⁻¹' I j ⊆ Set.Iic ((M j : ℝ) + 1))
     (hIJ : Pairwise fun j k => Disjoint (I j) (I k)) :
     iCondIndepFun selectedGeometrySigma selectedGeometrySigma_le
-      (fun j ω x => cylinder (I j) (RealRadiusCutoff.candidates (M j) x) x ω) D.π := by
-  refine iCondIndepFun_cylinder (coherentE3Input_of_all_native_flips D ?_) I M hI hIJ
-  intro i
-  unfold boundedComponentFlip FiniteComponentAt
-  exact measurePreserving_componentFlip_of_evenTorusLimit hπ i.1 i.2
-
+      (fun j ω x => cylinder (I j) (RealRadiusCutoff.candidates (M j) x) x ω) D.π :=
+  iCondIndepFun_cylinder (coherentSigns_of_evenTorusLimit hπ) I M hI hIJ
 
 private lemma selectedField_reverse (ω : Environment) :
     selectedField (SquareIce.reverse ω) = selectedField ω := by
@@ -100,6 +106,20 @@ theorem ae_condExp_cylinder_eq_zero_of_evenTorusLimit {D : StationaryModel}
   simp_rw [hodd, integral_neg, integral_indicator (selectedGeometrySigma_le A hA)] at h
   simp only [Pi.zero_apply, integral_zero]
   linarith
+
+/-- Corollary 3.10 for the unrestricted even-torus limit. The product of two
+cutoff values at a separation larger than the cutoff has zero conditional
+and unconditional mean. -/
+theorem planarCutoff_mul_eq_zero_of_dist_of_evenTorusLimit {D : StationaryModel}
+    (hπ : Tendsto evenTorusProbability atTop
+      (𝓝 (⟨D.π, inferInstance⟩ : ProbabilityMeasure Environment)))
+    {L : ℝ} (hL : 0 ≤ L) {x y : Lattice} (hxy : L < lInfinityDist x y) :
+    let f := fun ω =>
+      cylinder (Set.Iic L) (RealRadiusCutoff.candidates ⌊L⌋₊ x) x ω *
+        cylinder (Set.Iic L) (RealRadiusCutoff.candidates ⌊L⌋₊ y) y ω
+    D.π[f | selectedGeometrySigma] =ᵐ[D.π] 0 ∧ (∫ ω, f ω ∂D.π) = 0 :=
+  RealRadiusCutoff.planarCutoff_mul_eq_zero_of_dist_of_coherentSigns
+    (coherentSigns_of_evenTorusLimit hπ) hL hxy
 
 end
 
