@@ -81,17 +81,15 @@ lemma agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent
   rw [hC]
   exact hu
 
-/-- The root sign is constant on every vertex of a simple dual-interface
-cycle, and its support is the native ordered signed agreement circuit. -/
-theorem signedAgreementCircuit_support_of_dualBoundaryCycle
-    {h : Lattice → ℤ} (C : BoundedOddComponent h) {u : Lattice}
-    {p : (dualBoundaryGraph C.1).Walk u u} (hp : p.IsCycle) :
+/-- A simple cycle in a dual interface of agreement edges is an ordered
+signed circuit. -/
+theorem signedAgreementCircuit_support_of_agreementDualCycle
+    {h : Lattice → ℤ} {F : Set Lattice} {u : Lattice}
+    {p : (dualBoundaryGraph F).Walk u u} (hp : p.IsCycle)
+    (hA : ∀ {a b : Lattice}, (dualBoundaryGraph F).Adj a b → AgreementDiagonal h a b) :
     SignedAgreementCircuit h (evenSpin h u) p.support := by
-  have hA : ∀ {a b : Lattice}, (dualBoundaryGraph C.1).Adj a b →
-      AgreementDiagonal h a b := fun hab =>
-    agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent C hab
   have huEven : EvenFace u := by
-    have huv : (dualBoundaryGraph C.1).Adj u p.snd := p.adj_snd hp.not_nil
+    have huv : (dualBoundaryGraph F).Adj u p.snd := p.adj_snd hp.not_nil
     exact (hA huv).2.1
   have hEven : ∀ z ∈ p.support, EvenFace z := by
     intro z hz
@@ -114,6 +112,15 @@ theorem signedAgreementCircuit_support_of_dualBoundaryCycle
   · rw [SimpleGraph.Walk.length_support]
     have := four_le_length_of_isCycle_dualBoundaryGraph hp
     omega
+
+/-- The root sign is constant on every vertex of a simple dual-interface
+cycle of a bounded odd component. -/
+theorem signedAgreementCircuit_support_of_dualBoundaryCycle
+    {h : Lattice → ℤ} (C : BoundedOddComponent h) {u : Lattice}
+    {p : (dualBoundaryGraph C.1).Walk u u} (hp : p.IsCycle) :
+    SignedAgreementCircuit h (evenSpin h u) p.support :=
+  signedAgreementCircuit_support_of_agreementDualCycle hp
+    (fun hab => agreementDiagonal_of_dualBoundaryAdj_boundedOddComponent C hab)
 
 /-- The sign attached to the converted cycle has the two literal exterior
 values, since it is an actual `evenSpin`, not a newly chosen parameter. -/

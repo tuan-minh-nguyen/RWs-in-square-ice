@@ -15,9 +15,9 @@ exterior fibre.  This file puts both conclusions on the same normalized
 both-zero law, conditioned on the same positive open-circuit reveal, before
 taking their minimum.
 
-The high-height counting estimate is still an explicit hypothesis.  Nothing
-below proves DCKMO's free-energy estimate, the flat-square height-102 bound,
-the low-to-high intermediate circuit construction, or (330)/(331).
+The large-scale branch uses the count on the annulus in the conclusion.
+The construction of intermediate circuits on the zero-even-boundary square
+is in `DKKLMSquareIntermediateCircuits`.
 -/
 
 open scoped BigOperators ENNReal NNReal
@@ -122,13 +122,13 @@ theorem smallLargeCircuitConstant_le_zeroWinding_negativeCircuitConditionalProba
     (a : ZeroWindingEnvironment L × Bool)
     (ha : squareIceAuxiliaryState a ∈ positiveBoundaryPreimage (L := L) γ)
     (N : ℕ) (δ : ℝ≥0∞)
-    (hlarge : ∀ (seed : Lattice) (r R : ℕ), N < r →
-      δ * (Nat.card (PlanarHeightFibre D a) : ℝ≥0∞) ≤
-        (Nat.card (intermediateLevelFamilyEvent (D := D) a seed r R) : ℝ≥0∞))
     (h : ∃ s ∈ (positiveCircuitReveal hL G.shape).event,
       s ∈ (spinPMF L 1 le_rfl).support)
     (seed : Lattice) {r R : ℕ} (hr : 4 ≤ r)
     (hR : R = smallScaleOuter r)
+    (hlarge : N < r →
+      δ * (Nat.card (PlanarHeightFibre D a) : ℝ≥0∞) ≤
+        (Nat.card (intermediateLevelFamilyEvent (D := D) a seed r R) : ℝ≥0∞))
     (hsupp : ∀ w ∈ smallScaleCircuit seed r, D.Inside w)
     (hfree : ∀ q ∈ circuitSquareIndices (smallScaleCircuit seed r),
       q ∉ (positiveCircuitReveal hL G.shape).edgeSupport)
@@ -151,7 +151,7 @@ theorem smallLargeCircuitConstant_le_zeroWinding_negativeCircuitConditionalProba
   by_cases hrlarge : N < r
   · exact (min_le_right _ _).trans
       (zeroWindingPMF_one_positiveBoundary_negativeCircuit_lower_bound_of_intermediateLevel_counting
-        hL hD G hγ a ha seed r R δ (hlarge seed r R hrlarge))
+        hL hD G hγ a ha seed r R δ (hlarge hrlarge))
   · have hrN' : r ≤ N := le_of_not_gt hrlarge
     have hsmallreal := smallScaleCircuitConstant_le_zeroWinding_negativeCircuitConditionalProbability
       hL hD (G.isHomogeneousOpenReveal hL) 1 le_rfl h seed hr hrN' hsupp hfree hP

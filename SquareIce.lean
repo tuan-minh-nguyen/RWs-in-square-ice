@@ -1944,6 +1944,7 @@ import SquareIce.TorusLimit.ProtectiveFiniteFibre
 import SquareIce.Probability.DCKMOBoundaryPushing
 import SquareIce.Probability.DCKMOBoundaryPushingClient
 import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometry
+import SquareIce.TorusLimit.DKKLMIntermediateLevelSeparation
 import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometryTest
 import SquareIce.TorusLimit.DiagonalUpperEnvelope
 import SquareIce.TorusLimit.SmallScaleCircuitWitnesses
@@ -1975,6 +1976,7 @@ import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
 import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
+import SquareIce.Probability.DKKLMSquareIntermediateCircuits
 import SquareIce.Analysis.CellInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedMoserDoubling

@@ -23,51 +23,6 @@ open InfiniteVolume
 
 noncomputable section
 
-private lemma agreement_of_consecutivePair_signedCircuit
-    {h : Lattice → ℤ} {κ : ℤ} {γ : List Lattice}
-    (C : SignedAgreementCircuit h κ γ) {u z : Lattice}
-    (hp : ConsecutivePair γ u z) : AgreementDiagonal h u z := by
-  obtain ⟨pre, post, rfl⟩ := hp
-  exact (List.isChain_cons_cons.mp C.path.2.right_of_append).1
-
-private lemma circuitDiagonal_of_mem_signedCircuit_edges
-    {G : SimpleGraph Lattice} {r : Lattice}
-    {h : Lattice → ℤ} {κ : ℤ}
-    (p : G.Walk r r) (C : SignedAgreementCircuit h κ p.support)
-    {u z : Lattice} (he : s(u, z) ∈ p.edges) :
-    CircuitDiagonal h p.support u z := by
-  change s(u, z) ∈ List.map SimpleGraph.Dart.edge p.darts at he
-  obtain ⟨d, hd, hed⟩ := List.mem_map.mp he
-  rw [SimpleGraph.dart_edge_eq_mk'_iff'] at hed
-  rcases hed with ⟨hu, hz⟩ | ⟨hu, hz⟩
-  · subst u
-    subst z
-    have hp : ConsecutivePair p.support d.fst d.snd := by
-      obtain ⟨pre, post, heq⟩ := p.mem_darts_iff_fst_snd_infix_support.mp hd
-      rw [List.append_assoc] at heq
-      exact ⟨pre, post, by simpa only [List.cons_append, List.nil_append] using heq.symm⟩
-    exact ⟨agreement_of_consecutivePair_signedCircuit C hp, Or.inl hp⟩
-  · subst u
-    subst z
-    have hp : ConsecutivePair p.support d.fst d.snd := by
-      obtain ⟨pre, post, heq⟩ := p.mem_darts_iff_fst_snd_infix_support.mp hd
-      rw [List.append_assoc] at heq
-      exact ⟨pre, post, by simpa only [List.cons_append, List.nil_append] using heq.symm⟩
-    exact ⟨agreementDiagonal_symm (agreement_of_consecutivePair_signedCircuit C hp),
-      Or.inr hp⟩
-
-private lemma mem_walkEdges_support_getElem
-    {V : Type*} {G : SimpleGraph V} {r : V} (p : G.Walk r r)
-    (k : ℕ) (hk : k + 1 < p.support.length) :
-    s(p.support[k], p.support[k + 1]) ∈ p.edges := by
-  have hklen : k < p.length := by
-    rw [SimpleGraph.Walk.length_support] at hk
-    omega
-  rw [SimpleGraph.Walk.mk_mem_edges_iff_exists]
-  refine ⟨k, hklen, ?_⟩
-  rw [p.getVert_eq_support_getElem hklen.le,
-    p.getVert_eq_support_getElem (by omega : k + 1 ≤ p.length)]
-
 private lemma exists_external_segment_of_mem_circuitBoundary
     {G : SimpleGraph Lattice} {r : Lattice}
     {h : Lattice → ℤ} {κ : ℤ} {E : Set (Lattice × Lattice)}

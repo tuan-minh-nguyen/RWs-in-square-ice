@@ -324,7 +324,7 @@ lemma absoluteProbability_fkg {D : Set Lattice} [Fintype D]
     absoluteProbability C A * absoluteProbability C B ≤
       absoluteProbability C (A ∩ B) := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   change weightedProbability (fun x : AbsoluteHom C => profileWeight C x) A *
     weightedProbability (fun x : AbsoluteHom C => profileWeight C x) B ≤
       weightedProbability (fun x : AbsoluteHom C => profileWeight C x) (A ∩ B)
@@ -336,7 +336,7 @@ lemma absoluteProbability_nonneg {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Admissible C] (A : Set (AbsoluteHom C)) :
     0 ≤ absoluteProbability C A := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   exact weightedProbability_nonneg _ (fun x => (profileWeight_pos C x).le)
     (profileWeight_sum_pos C) A
 
@@ -344,7 +344,7 @@ lemma absoluteProbability_le_one {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Admissible C] (A : Set (AbsoluteHom C)) :
     absoluteProbability C A ≤ 1 := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   exact weightedProbability_le_one _ (fun x => (profileWeight_pos C x).le)
     (profileWeight_sum_pos C) A
 
@@ -365,8 +365,8 @@ theorem signedAbsoluteProbability_eq_absoluteProbability {D : Set Lattice} [Fint
     (C : PlanarBoundaryData D) [Admissible C] (A : Set (AbsoluteHom C)) :
     signedAbsoluteProbability C A = absoluteProbability C A := by
   classical
-  letI : Fintype (SignedHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (SignedHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   let F : PlanarProfile D → ℝ := fun p => by
     classical
     exact if hp : AbsoluteCondition C p then eventIndicator A ⟨p, hp⟩ else 0
@@ -434,8 +434,8 @@ theorem absolute_crossing_probability_mono {D : Set Lattice} [Fintype D]
     absoluteProbability C (profileCrossingEvent C S A B r m) ≤
       absoluteProbability C' (profileCrossingEvent C' S A B r m) := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C') := Fintype.ofFinite _
   have hmono : Monotone (eventIndicator (rawProfileCrossingEvent (D := D) S A B r m)) :=
     monotone_eventIndicator (increasing_rawProfileCrossingEvent S A B r m)
   have h := absoluteHom_cbc C C' hCC'
@@ -492,7 +492,7 @@ theorem exists_absolute_crossing_one_sub_le_rpow {D : Set Lattice} [Fintype D]
       (1 - absoluteProbability C (profileCrossingEvent C S A B r m)) ^
         ((Fintype.card ι : ℝ)⁻¹) := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   have h := exists_one_sub_le_rpow_one_sub_weightedProbability_iUnion
     (fun x : AbsoluteHom C => profileWeight C x)
     (fun x => (profileWeight_pos C x).le) (profileWeight_sum_pos C)
@@ -511,7 +511,7 @@ theorem absolute_crossing_prod_le_inter {D : Set Lattice} [Fintype D]
       absoluteProbability C {x | ∀ i ∈ s,
         x ∈ profileCrossingEvent C (S i) (A i) (B i) (r i) (m i)} := by
   classical
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   exact weightedProbability_prod_le_inter
     (fun x : AbsoluteHom C => profileWeight C x)
     (fun x => (profileWeight_pos C x).le) (profileWeight_sum_pos C)

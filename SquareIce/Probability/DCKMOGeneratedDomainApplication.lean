@@ -1,4 +1,5 @@
 import SquareIce.Probability.DKKLMSquareHeight100Client
+import SquareIce.Probability.DKKLMSquareIntermediateCircuits
 import SquareIce.Probability.RaySpinkaFiniteRectangles
 
 set_option warningAsError true
@@ -523,6 +524,49 @@ theorem exists_pos_square_height100_circuit_probability_of_dckmo
   exact square_height100_circuit_probability_lower_of_flat_height102
     (-2 * (n : ℤ) - 1) (4 * (n : ℤ) + 1) (by omega)
     ((n : ℝ) - 1 / 2) (2 * (n : ℝ)) c (hflat n hn)
+
+/-- The DCKMO estimate bounds the probability of the ordered even-level
+circuits in DKKLM Lemma 16.5 under the zero-even-boundary square law. -/
+theorem exists_pos_square_intermediateLevel_probability_of_dckmo
+    (hinput : DCKMOGeneratedDomainCircuitInput) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      let a : ℤ := -2 * (n : ℤ) - 1
+      let m : ℤ := 4 * (n : ℤ) + 1
+      let hm : 0 ≤ m := by dsimp [m]; omega
+      let _ : Fintype (squareEvenDomainFaces a m) := Fintype.ofFinite _
+      let _ : Admissible (squareEvenZeroBoundary a m).data :=
+        squareEvenZeroBoundary_admissible a m hm
+      c ≤ (planarSignedUniformMeasure (squareEvenZeroBoundary a m).data).real
+        (squareIntermediateLevelEvent n) := by
+  obtain ⟨c, hc, N, hN⟩ := exists_pos_square_height100_circuit_probability_of_dckmo hinput
+  refine ⟨c, hc, max N 1, fun n hn => ?_⟩
+  dsimp only
+  exact (hN n ((le_max_left N 1).trans hn)).trans
+    (measureReal_mono (squareHeight100_event_subset_intermediateLevelEvent n
+      ((lt_of_lt_of_le Nat.zero_lt_one (le_max_right N 1)).trans_le hn)) (measure_ne_top _ _))
+
+/-- The real-annulus lower bound on the larger square in DKKLM (298),
+using the DCKMO circuit estimate at the integer radius `⌈r⌉₊`. -/
+theorem exists_pos_square_continuousNestedCircuit_probability_of_dckmo
+    (hinput : DCKMOGeneratedDomainCircuitInput) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (r : ℝ) (x : ℝ × ℝ), 4 ≤ r → N ≤ ⌈r⌉₊ →
+      dist x 0 ≤ 2 →
+      let n : ℕ := ⌈r⌉₊
+      let a : ℤ := -2 * (n : ℤ) - 1
+      let m : ℤ := 4 * (n : ℤ) + 1
+      let hm : 0 ≤ m := by dsimp [m]; omega
+      let _ : Fintype (squareEvenDomainFaces a m) := Fintype.ofFinite _
+      let _ : Admissible (squareEvenZeroBoundary a m).data :=
+        squareEvenZeroBoundary_admissible a m hm
+      c ≤ (planarSignedUniformMeasure (squareEvenZeroBoundary a m).data).real
+        (squareContinuousNestedCircuitEvent n x r) := by
+  obtain ⟨c, hc, N, hN⟩ := exists_pos_square_height100_circuit_probability_of_dckmo hinput
+  refine ⟨c, hc, N, fun r x hr hNr hx => ?_⟩
+  dsimp only
+  have hceil := Nat.ceil_lt_add_one (show 0 ≤ r by linarith)
+  exact (hN ⌈r⌉₊ hNr).trans (measureReal_mono
+    (squareHeight100_event_subset_continuousNestedCircuit hr (by linarith) (Nat.le_ceil r) hx)
+    (measure_ne_top _ _))
 
 end
 

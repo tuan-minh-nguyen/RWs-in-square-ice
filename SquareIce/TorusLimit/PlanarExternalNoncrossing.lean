@@ -170,82 +170,43 @@ lemma segment_subset_closure_planarComponent_of_dualBoundaryAdj
         (toReal_mem_closedOddDiamond_of_adjacent huw)
         (toReal_mem_closedOddDiamond_of_adjacent hzw) hq)
 
-/-- A genuine external edge lies on a simple cycle of the full finite dual
-interface. No cycle property of the external subgraph is assumed. -/
-lemma exists_dualBoundary_cycle_containing_externalEdge
-    {h : Lattice → ℤ} (C : BoundedOddComponent h) {u z : Lattice}
-    (he : (u, z) ∈ planarExternalBoundaryEdges h
-      (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-        (Pick.toReal C.representative))) :
-    ∃ (r : Lattice) (p : (dualBoundaryGraph C.1).Walk r r),
+/-- Each edge in the dual interface of a finite set lies on a simple cycle. -/
+lemma exists_dualBoundary_cycle_containing_edge
+    {F : Set Lattice} (hF : F.Finite) {u z : Lattice}
+    (he : (dualBoundaryGraph F).Adj u z) :
+    ∃ (r : Lattice) (p : (dualBoundaryGraph F).Walk r r),
       p.IsCycle ∧ s(u, z) ∈ p.edges := by
   classical
-  let G := dualBoundaryGraph C.1
+  let G := dualBoundaryGraph F
   let H := G.induce G.support
-  let _ : Finite G.support := (dualBoundaryGraph_support_finite C.2.1).to_subtype
+  let _ : Finite G.support := (dualBoundaryGraph_support_finite hF).to_subtype
   let _ : Fintype G.support := Fintype.ofFinite _
   let _ : H.LocallyFinite := fun _ => Fintype.ofFinite _
   let _ : DecidableRel H.Adj := Classical.decRel _
-  have huDual : G.Adj u z := by
-    exact planarExternalBoundaryGraph_adj_dual C he
-  let us : G.support := ⟨u, huDual.left_mem_support⟩
-  let zs : G.support := ⟨z, huDual.right_mem_support⟩
-  have hAdj : H.Adj us zs := huDual
+  let us : G.support := ⟨u, he.left_mem_support⟩
+  let zs : G.support := ⟨z, he.right_mem_support⟩
+  have hAdj : H.Adj us zs := he
   have heven (v : G.support) : Even (H.degree v) := by
     have hdeg : H.degree v = G.degree v.1 :=
       degree_induce_of_neighborSet_subset_local v (G.neighborSet_subset_support v.1)
     rw [hdeg]
-    exact even_degree_dualBoundaryGraph_all C.1 v.1
+    exact even_degree_dualBoundaryGraph_all F v.1
   obtain ⟨r, p, hp, hpEdge⟩ := exists_isCycle_containing_edge_of_evenDegree H heven hAdj
   let inc : H →g G := ⟨Subtype.val, fun h => h⟩
   refine ⟨inc r, p.map inc, hp.map (fun _ _ h => Subtype.val_injective h), ?_⟩
   rw [SimpleGraph.Walk.edges_map]
   exact List.mem_map.mpr ⟨s(us, zs), hpEdge, rfl⟩
 
-private lemma nc_agreement_of_consecutivePair_signedCircuit
-    {h : Lattice → ℤ} {κ : ℤ} {γ : List Lattice}
-    (C : SignedAgreementCircuit h κ γ) {u z : Lattice}
-    (hp : ConsecutivePair γ u z) : AgreementDiagonal h u z := by
-  obtain ⟨pre, post, rfl⟩ := hp
-  exact (List.isChain_cons_cons.mp C.path.2.right_of_append).1
-
-private lemma nc_circuitDiagonal_of_mem_signedCircuit_edges
-    {G : SimpleGraph Lattice} {r : Lattice}
-    {h : Lattice → ℤ} {κ : ℤ}
-    (p : G.Walk r r) (C : SignedAgreementCircuit h κ p.support)
-    {u z : Lattice} (he : s(u, z) ∈ p.edges) :
-    CircuitDiagonal h p.support u z := by
-  change s(u, z) ∈ List.map SimpleGraph.Dart.edge p.darts at he
-  obtain ⟨d, hd, hed⟩ := List.mem_map.mp he
-  rw [SimpleGraph.dart_edge_eq_mk'_iff'] at hed
-  rcases hed with ⟨hu, hz⟩ | ⟨hu, hz⟩
-  · subst u
-    subst z
-    have hp : ConsecutivePair p.support d.fst d.snd := by
-      obtain ⟨pre, post, heq⟩ := p.mem_darts_iff_fst_snd_infix_support.mp hd
-      rw [List.append_assoc] at heq
-      exact ⟨pre, post, by simpa only [List.cons_append, List.nil_append] using heq.symm⟩
-    exact ⟨nc_agreement_of_consecutivePair_signedCircuit C hp, Or.inl hp⟩
-  · subst u
-    subst z
-    have hp : ConsecutivePair p.support d.fst d.snd := by
-      obtain ⟨pre, post, heq⟩ := p.mem_darts_iff_fst_snd_infix_support.mp hd
-      rw [List.append_assoc] at heq
-      exact ⟨pre, post, by simpa only [List.cons_append, List.nil_append] using heq.symm⟩
-    exact ⟨agreementDiagonal_symm (nc_agreement_of_consecutivePair_signedCircuit C hp),
-      Or.inr hp⟩
-
-private lemma nc_mem_walkEdges_support_getElem
-    {V : Type*} {G : SimpleGraph V} {r : V} (p : G.Walk r r)
-    (k : ℕ) (hk : k + 1 < p.support.length) :
-    s(p.support[k], p.support[k + 1]) ∈ p.edges := by
-  have hklen : k < p.length := by
-    rw [SimpleGraph.Walk.length_support] at hk
-    omega
-  rw [SimpleGraph.Walk.mk_mem_edges_iff_exists]
-  refine ⟨k, hklen, ?_⟩
-  rw [p.getVert_eq_support_getElem hklen.le,
-    p.getVert_eq_support_getElem (by omega : k + 1 ≤ p.length)]
+/-- A genuine external edge lies on a simple cycle of the full finite dual
+interface. -/
+lemma exists_dualBoundary_cycle_containing_externalEdge
+    {h : Lattice → ℤ} (C : BoundedOddComponent h) {u z : Lattice}
+    (he : (u, z) ∈ planarExternalBoundaryEdges h
+      (connectedComponentIn (embeddedAgreementEdges h)ᶜ
+        (Pick.toReal C.representative))) :
+    ∃ (r : Lattice) (p : (dualBoundaryGraph C.1).Walk r r),
+      p.IsCycle ∧ s(u, z) ∈ p.edges :=
+  exists_dualBoundary_cycle_containing_edge C.2.1 (planarExternalBoundaryGraph_adj_dual C he)
 
 private lemma nc_exists_dual_segment_of_mem_circuitBoundary
     {h : Lattice → ℤ} (C : BoundedOddComponent h) {r : Lattice} {κ : ℤ}
@@ -258,7 +219,7 @@ private lemma nc_exists_dual_segment_of_mem_circuitBoundary
           (Pick.toReal C.representative)) ∧
       x ∈ segment ℝ (Pick.toReal a) (Pick.toReal b) := by
   obtain ⟨k, hk, hxseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary CC hx
-  have hmem := nc_mem_walkEdges_support_getElem p k hk
+  have hmem := mem_walkEdges_support_getElem p k hk
   have hd : (dualBoundaryGraph (complementComponent h C.representative)).Adj
       p.support[k] p.support[k + 1] := by
     rw [C.complementComponent_representative]
@@ -399,7 +360,7 @@ theorem mem_cycle_edges_of_external_of_external_mem
     exact hclosure hxseg
   have hinner (v : Lattice) (hv : v ∈ C.1) :
       (agreementCircuitPolygon hcircuit).winding (Pick.toReal v) ≠ 0 := by
-    have hd := nc_circuitDiagonal_of_mem_signedCircuit_edges p hcircuit hrootEdge
+    have hd := circuitDiagonal_of_mem_signedCircuit_edges p hcircuit hrootEdge
     obtain ⟨v₀, w₀, hv₀, hw₀, hdiag, hmid, hsides⟩ :=
       nc_exists_component_exterior_sides C hroot
     have hne := winding_ne_of_circuitDiagonal hcircuit hd hdiag hv₀ hmid

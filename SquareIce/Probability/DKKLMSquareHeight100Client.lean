@@ -5,9 +5,9 @@ set_option warningAsError true
 /-!
 # Positive square-trace conditioning and the height-100 consumer
 
-The positive flat-square lower bound at height `102` remains an explicit
-hypothesis.  Nothing here derives scale-uniform positivity from enclosure
-geometry, nor does it prove DKKLM (295), (296), or Lemma 16.5.
+We transfer the positive flat-square lower bound at height `102` to
+height `100` on the square with zero even boundary. The intermediate
+circuits constructed from this event are in `DKKLMSquareIntermediateCircuits`.
 -/
 
 open MeasureTheory

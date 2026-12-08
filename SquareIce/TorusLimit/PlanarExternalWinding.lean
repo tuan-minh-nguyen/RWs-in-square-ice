@@ -16,6 +16,40 @@ namespace SquareIce.TorusLimit
 
 open InfiniteVolume
 
+/-- A walk edge is an agreement diagonal of its signed circuit. -/
+lemma circuitDiagonal_of_mem_signedCircuit_edges
+    {G : SimpleGraph Lattice} {r : Lattice} {h : Lattice → ℤ} {κ : ℤ}
+    (p : G.Walk r r) (C : SignedAgreementCircuit h κ p.support)
+    {u z : Lattice} (he : s(u, z) ∈ p.edges) :
+    CircuitDiagonal h p.support u z := by
+  change s(u, z) ∈ List.map SimpleGraph.Dart.edge p.darts at he
+  obtain ⟨d, hd, hed⟩ := List.mem_map.mp he
+  obtain ⟨pre, post, heq⟩ := p.mem_darts_iff_fst_snd_infix_support.mp hd
+  rw [List.append_assoc] at heq
+  have hp : ConsecutivePair p.support d.fst d.snd :=
+    ⟨pre, post, by simpa only [List.cons_append, List.nil_append] using heq.symm⟩
+  have ha : AgreementDiagonal h d.fst d.snd := by
+    obtain ⟨pre', post', heq'⟩ := hp
+    rw [heq'] at C
+    exact (List.isChain_cons_cons.mp C.path.2.right_of_append).1
+  rw [SimpleGraph.dart_edge_eq_mk'_iff'] at hed
+  rcases hed with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · exact ⟨ha, Or.inl hp⟩
+  · exact ⟨agreementDiagonal_symm ha, Or.inr hp⟩
+
+/-- Consecutive vertices in the support of a walk determine one of its edges. -/
+lemma mem_walkEdges_support_getElem
+    {V : Type*} {G : SimpleGraph V} {u v : V} (p : G.Walk u v)
+    (k : ℕ) (hk : k + 1 < p.support.length) :
+    s(p.support[k], p.support[k + 1]) ∈ p.edges := by
+  have hklen : k < p.length := by
+    rw [SimpleGraph.Walk.length_support] at hk
+    omega
+  rw [SimpleGraph.Walk.mk_mem_edges_iff_exists]
+  refine ⟨k, hklen, ?_⟩
+  rw [p.getVert_eq_support_getElem hklen.le,
+    p.getVert_eq_support_getElem (by omega : k + 1 ≤ p.length)]
+
 private lemma consecutivePair_getElem_indices {γ : List Lattice} {u z : Lattice}
     (hp : ConsecutivePair γ u z) :
     ∃ k : ℕ, ∃ hk : k + 1 < γ.length, γ[k] = u ∧ γ[k + 1] = z := by
