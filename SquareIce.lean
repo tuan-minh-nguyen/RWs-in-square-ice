@@ -1945,6 +1945,8 @@ import SquareIce.Probability.DCKMOBoundaryPushing
 import SquareIce.Probability.DCKMOBoundaryPushingClient
 import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometry
 import SquareIce.TorusLimit.DKKLMIntermediateLevelSeparation
+import SquareIce.TorusLimit.DKKLMExteriorCircuit
+import SquareIce.TorusLimit.DKKLMExteriorCircuitMarkov
 import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometryTest
 import SquareIce.TorusLimit.DiagonalUpperEnvelope
 import SquareIce.TorusLimit.SmallScaleCircuitWitnesses

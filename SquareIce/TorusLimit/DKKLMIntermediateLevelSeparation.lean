@@ -115,23 +115,21 @@ private lemma avoidingOddStep_of_mem_iff {F : Set Lattice} {h : Lattice → ℤ}
   · exact hab.2.elim (fun h => h.2 (hmem.mp h.1)) (fun h => h.2 (hmem.mpr h.1))
   · exact hab.2.elim (fun h => h.2 (hmem.mpr h.1)) (fun h => h.2 (hmem.mp h.1))
 
-/-- A finite component strictly above an even height is enclosed by an
-exact-level agreement circuit in its dual interface. -/
-theorem exists_exactLevelCircuit_surrounding_oddSuperlevelComponent
-    {h : Lattice → ℤ} (hh : OneLipschitz h) (hodd : ∀ v, OddFace v → Odd (h v))
-    {k : ℤ} (hk : Even k) {seed : Lattice} (hs : OddFace seed) (hseed : k < h seed)
-    (hfin : (oddSuperlevelComponent h k seed).Finite) :
-    ∃ (γ : List Lattice) (C : ExactLevelAgreementCircuit h k γ),
-      (∀ v ∈ oddSuperlevelComponent h k seed,
-        Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C.1)) ∧
-      (∀ u ∈ γ, ∃ v ∈ oddSuperlevelComponent h k seed, Adjacent u v) := by
+/-- A finite diagonally connected set of odd faces is surrounded by a
+cycle of its dual interface. The cycle depends only on the set of odd faces. -/
+theorem exists_dualBoundaryCycle_surrounding_connectedOddSet
+    {F : Set Lattice} (hfin : F.Finite) (hodd : ∀ v ∈ F, OddFace v)
+    {seed : Lattice} (hsF : seed ∈ F)
+    (hconn : ∀ v ∈ F,
+      Relation.ReflTransGen (fun x y => DiagonalAdjacent x y ∧ y ∈ F) seed v) :
+    ∃ (r : Lattice) (p : (dualBoundaryGraph F).Walk r r), p.IsCycle ∧
+      ∀ {h : Lattice → ℤ} {k : ℤ} (C : SignedAgreementCircuit h k p.support),
+        ∀ v ∈ F, Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
   classical
-  let F := oddSuperlevelComponent h k seed
-  have hsF : seed ∈ F := Relation.ReflTransGen.refl
   obtain ⟨a, ha, hamax⟩ := Finset.exists_max_image hfin.toFinset Prod.fst
     ⟨seed, hfin.mem_toFinset.mpr hsF⟩
   have haF : a ∈ F := hfin.mem_toFinset.mp ha
-  have haodd := (oddSuperlevelComponent_odd_high hs hseed haF).1
+  have haodd := hodd a haF
   have hmax (v : Lattice) (hv : v ∈ F) : v.1 ≤ a.1 := hamax v (hfin.mem_toFinset.mpr hv)
   let b := a + (1, 1)
   let c := b + (1, 1)
@@ -151,6 +149,87 @@ theorem exists_exactLevelCircuit_surrounding_oddSuperlevelComponent
     rw [diagonalAdjacent_iff_coords]
     exact Or.inr (Or.inr (Or.inr ⟨by simp [u, z], by simp [u, z]⟩))
   obtain ⟨r, p, hp, hcutEdge⟩ := exists_dualBoundary_cycle_containing_edge hfin hcut
+  refine ⟨r, p, hp, ?_⟩
+  intro h k C
+  have hsupport {x : Lattice} (hx : x ∈ p.support) :
+      x ∈ (dualBoundaryGraph F).support := by
+    rw [p.mem_support_iff_exists_mem_edges_of_not_nil hp.not_nil] at hx
+    obtain ⟨e, he, hxe⟩ := hx
+    induction e using Sym2.ind with
+    | _ u z =>
+      have hadj := p.adj_of_mem_edges he
+      have hm : Sym2.Mem x s(u, z) := hxe
+      rw [Sym2.mem_iff'] at hm
+      exact hm.elim (fun e => e ▸ hadj.left_mem_support) (fun e => e ▸ hadj.right_mem_support)
+  have hhalo {u} (hu : u ∈ p.support) : u ∈ oddCellHalo F :=
+    dualBoundaryGraph_support_subset_halo F (hsupport hu)
+  let P := agreementCircuitPolygon C
+  have hnj := circuitDiagonal_of_mem_signedCircuit_edges p C hcutEdge
+  have hwne := winding_ne_of_circuitDiagonal C hnj hab haodd hmid
+  have hc0 : P.winding (Pick.toReal c) = 0 := by
+    let _ : NeZero p.support.dropLast.length := ⟨by
+      have := C.2.2.2
+      simp only [List.length_dropLast]
+      omega⟩
+    apply Pick.winding_eq_zero_of_right
+    intro i
+    have hi := hhalo (agreementCircuitPolygon_vert_mem' C i)
+    obtain ⟨v, hvF, hv⟩ := Set.mem_iUnion₂.mp hi
+    have hle : (P.vert i).1 ≤ v.1 + 1 := hv.2.1
+    have hfar : (P.vert i).1 < c.1 := by
+      have := hmax v hvF
+      simp only [c, b, Prod.fst_add]
+      omega
+    change ((P.vert i).1 : ℝ) < (c.1 : ℝ)
+    exact_mod_cast hfar
+  have hb0 : P.winding (Pick.toReal b) = 0 :=
+    (winding_eq_of_avoidingOddStep_source C
+      (avoidingOddStep_of_mem_iff p hbc hbodd (iff_of_false hbF hcF))).trans hc0
+  have hpath_mem {v : Lattice}
+      (hv : Relation.ReflTransGen (fun x y => DiagonalAdjacent x y ∧ y ∈ F) seed v) :
+      v ∈ F := by
+    cases hv with
+    | refl => exact hsF
+    | tail _ he => exact he.2
+  have hconst (v : Lattice) (hv : v ∈ F) :
+      P.winding (Pick.toReal seed) = P.winding (Pick.toReal v) := by
+    have hpath := hconn v hv
+    induction hpath with
+    | refl => rfl
+    | @tail y z hy hstep ih =>
+      have hyF := hpath_mem hy
+      exact (ih hyF).trans (winding_eq_of_avoidingOddStep_source C
+        (avoidingOddStep_of_mem_iff p hstep.1 (hodd y hyF) (iff_of_true hyF hstep.2)))
+  intro v hv
+  apply (mem_boundedComplementInterior_iff_winding P (agreementCircuitPolygon_isSimple C) _).mpr
+  constructor
+  · intro hvP
+    obtain ⟨i, hi, hseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hvP
+    exact (notMem_embeddedAgreementEdges_of_l1Dist_lt (h := h) (hodd v hv) (by simp [l1Dist]))
+      ⟨p.support[i], p.support[i + 1], List.isChain_iff_getElem.mp C.path.2 i hi, hseg⟩
+  · intro hv0
+    exact hwne ((hconst a haF).symm.trans ((hconst v hv).trans (hv0.trans hb0.symm)))
+
+/-- A finite component strictly above an even height is enclosed by an
+exact-level agreement circuit in its dual interface. -/
+theorem exists_exactLevelCircuit_surrounding_oddSuperlevelComponent
+    {h : Lattice → ℤ} (hh : OneLipschitz h) (hodd : ∀ v, OddFace v → Odd (h v))
+    {k : ℤ} (hk : Even k) {seed : Lattice} (hs : OddFace seed) (hseed : k < h seed)
+    (hfin : (oddSuperlevelComponent h k seed).Finite) :
+    ∃ (γ : List Lattice) (C : ExactLevelAgreementCircuit h k γ),
+      (∀ v ∈ oddSuperlevelComponent h k seed,
+        Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C.1)) ∧
+      (∀ u ∈ γ, ∃ v ∈ oddSuperlevelComponent h k seed, Adjacent u v) := by
+  classical
+  let F := oddSuperlevelComponent h k seed
+  have hsF : seed ∈ F := Relation.ReflTransGen.refl
+  have ho : ∀ v ∈ F, OddFace v := fun _ hv => (oddSuperlevelComponent_odd_high hs hseed hv).1
+  have hconn (v : Lattice) (hv : v ∈ F) :
+      Relation.ReflTransGen (fun x y => DiagonalAdjacent x y ∧ y ∈ F) seed v := by
+    induction hv with
+    | refl => exact Relation.ReflTransGen.refl
+    | tail hprev hstep ih => exact ih.tail ⟨hstep.1, hprev.tail hstep⟩
+  obtain ⟨r, p, hp, hinside⟩ := exists_dualBoundaryCycle_surrounding_connectedOddSet hfin ho hsF hconn
   have hlevel {u z} (hu : (dualBoundaryGraph F).Adj u z) : h u = k ∧ h z = k :=
     height_eq_of_oddSuperlevelCut hh hodd hk hs hseed hu
   have hvertex {x : Lattice} (hx : x ∈ p.support) :
@@ -171,53 +250,10 @@ theorem exists_exactLevelCircuit_surrounding_oddSuperlevelComponent
   have C : ExactLevelAgreementCircuit h k p.support :=
     ⟨by simpa only [evenSpin, (hvertex p.start_mem_support).1] using
         signedAgreementCircuit_support_of_agreementDualCycle hp hA, fun _ hx => (hvertex hx).1⟩
-  have hhalo {u} (hu : u ∈ p.support) : u ∈ oddCellHalo F :=
-    dualBoundaryGraph_support_subset_halo F (hvertex hu).2
-  let P := agreementCircuitPolygon C.1
-  have hnj := circuitDiagonal_of_mem_signedCircuit_edges p C.1 hcutEdge
-  have hwne := winding_ne_of_circuitDiagonal C.1 hnj hab haodd hmid
-  have hc0 : P.winding (Pick.toReal c) = 0 := by
-    let _ : NeZero p.support.dropLast.length := ⟨by
-      have := C.1.2.2.2
-      simp only [List.length_dropLast]
-      omega⟩
-    apply Pick.winding_eq_zero_of_right
-    intro i
-    have hi := hhalo (agreementCircuitPolygon_vert_mem' C.1 i)
-    obtain ⟨v, hvF, hv⟩ := Set.mem_iUnion₂.mp hi
-    have hle : (P.vert i).1 ≤ v.1 + 1 := hv.2.1
-    have hfar : (P.vert i).1 < c.1 := by
-      have := hmax v hvF
-      simp only [c, b, Prod.fst_add]
-      omega
-    change ((P.vert i).1 : ℝ) < (c.1 : ℝ)
-    exact_mod_cast hfar
-  have hb0 : P.winding (Pick.toReal b) = 0 :=
-    (winding_eq_of_avoidingOddStep_source C.1
-      (avoidingOddStep_of_mem_iff p hbc hbodd (iff_of_false hbF hcF))).trans hc0
-  have hconst (v : Lattice) (hv : v ∈ F) :
-      P.winding (Pick.toReal seed) = P.winding (Pick.toReal v) := by
-    induction hv with
-    | refl => rfl
-    | @tail y z hy hstep ih =>
-      have hyodd := (oddSuperlevelComponent_odd_high hs hseed hy).1
-      exact ih.trans (winding_eq_of_avoidingOddStep_source C.1
-        (avoidingOddStep_of_mem_iff p hstep.1 hyodd (iff_of_true hy (hy.tail hstep))))
-  refine ⟨p.support, C, ?_, ?_⟩
-  swap
-  · intro u hu
-    obtain ⟨z, hz⟩ := (hvertex hu).2
-    exact exists_adjacent_in_set_of_dualBoundaryAdj hz
-  intro v hv
-  apply (mem_boundedComplementInterior_iff_winding P (agreementCircuitPolygon_isSimple C.1) _).mpr
-  constructor
-  · intro hvP
-    obtain ⟨i, hi, hseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C.1 hvP
-    have hvodd := (oddSuperlevelComponent_odd_high hs hseed hv).1
-    exact (notMem_embeddedAgreementEdges_of_l1Dist_lt (h := h) hvodd (by simp [l1Dist]))
-      ⟨p.support[i], p.support[i + 1], List.isChain_iff_getElem.mp C.1.path.2 i hi, hseg⟩
-  · intro hv0
-    exact hwne ((hconst a haF).symm.trans ((hconst v hv).trans (hv0.trans hb0.symm)))
+  refine ⟨p.support, C, hinside C.1, ?_⟩
+  intro u hu
+  obtain ⟨z, hz⟩ := (hvertex hu).2
+  exact exists_adjacent_in_set_of_dualBoundaryAdj hz
 
 private lemma isOpen_boundedComplementInterior (P : Pick.LatticePolygon) :
     IsOpen (boundedComplementInterior P) := by
@@ -229,7 +265,9 @@ private lemma isOpen_boundedComplementInterior (P : Pick.LatticePolygon) :
   intro q hq
   exact ⟨connectedComponentIn_subset _ _ hq, connectedComponentIn_eq hq ▸ hp.2⟩
 
-private lemma mem_interior_of_bounded_component_of_inside_trace
+/-- A bounded complementary component of a trace inside a simple polygon
+also lies inside that polygon. -/
+theorem mem_interior_of_bounded_component_of_inside_trace
     (P : Pick.LatticePolygon) (hP : P.IsSimple) {T B : Set (ℝ × ℝ)}
     (hT : T ⊆ boundedComplementInterior P) (hB : IsPreconnected B)
     (hPB : P.boundary ⊆ B) (hBT : B ⊆ Tᶜ)

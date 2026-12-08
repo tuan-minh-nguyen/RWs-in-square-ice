@@ -28,7 +28,9 @@ open SquareIce.PartialCircuitBlocking
 
 variable {L : ℕ} [NeZero L]
 
-private theorem pmf_toOuterMeasure_eq_sum_of_finite_partition
+/-- On a finite probability space, sum the mass over a finite disjoint
+partition of the sample space. -/
+theorem pmf_toOuterMeasure_eq_sum_of_finite_partition
     {α ι : Type*} [Fintype α] [Fintype ι] (μ : PMF α) (F : ι → Set α)
     (hdisjoint : Pairwise fun i j => Disjoint (F i) (F j))
     (hcover : ∀ a, ∃ i, a ∈ F i) (K : Set α) :
@@ -151,11 +153,11 @@ private theorem polarExteriorFibre_eq_of_mem {D : PolarDomain L} {a b : ZeroWind
   ext c
   exact ⟨fun hc => S.trans hb hc, fun hc => S.trans (S.symm hb) hc⟩
 
-private noncomputable def negativeCircuitEdgeFinset (γ : List Lattice) : Finset (Vertex L) := by
+noncomputable def negativeCircuitEdgeFinset (γ : List Lattice) : Finset (Vertex L) := by
   classical
   exact Finset.univ.filter fun q => q ∈ circuitSquares γ
 
-private theorem mem_negativeCircuitEdgeFinset (γ : List Lattice) (q : Vertex L) :
+theorem mem_negativeCircuitEdgeFinset (γ : List Lattice) (q : Vertex L) :
     q ∈ negativeCircuitEdgeFinset γ ↔ q ∈ circuitSquares γ := by
   classical
   simp [negativeCircuitEdgeFinset]
@@ -190,6 +192,51 @@ private theorem exists_circuitObservationEdge (hL : Even L) {γ : List Lattice}
     (fun hvu => diagonalAdjacent_symm (isChain_relation_of_consecutivePair hγ.2.1 hvu).1)
   exact exists_observationEdge_of_diagonalAdjacent hL he hd
 
+/-- Opening all edges of the geometric circuit in the negative configuration
+certifies the actual signed open circuit. -/
+theorem actualOpenObservationCircuit_neg_of_edgeFinset (hL : Even L)
+    (a : ZeroWindingState L) {γ : List Lattice} (hshape : ObservationCircuitShape γ)
+    (hopen : ∀ q ∈ negativeCircuitEdgeFinset γ, q ∈ spinSignedOpenEdges
+      (torusSpin (includeZeroWinding a).1) a.2 false) :
+    actualOpenObservationCircuit a false γ := by
+  have hspin (u : Lattice) (hu : u ∈ γ) :
+      actualNormalizedSpin a (vertexMod L u) =
+        torusSpin (includeZeroWinding a).1 (vertexMod L u) := by
+    have he := List.forall_iff_forall_mem.mp hshape.1 u hu
+    have hev := (evenFace_vertexMod_iff hL (vertexMod_vertexRep L (vertexMod L u)).symm).mp he
+    simp [actualNormalizedSpin, toSpinState, evenSpinRepresentative, hev]
+  have hpair (u v : Lattice) (hp : ConsecutivePair γ u v ∨ ConsecutivePair γ v u) :
+      actualNormalizedSpin a (vertexMod L u) = false ∧
+        actualNormalizedSpin a (vertexMod L v) = false := by
+    obtain ⟨q, hq⟩ := exists_circuitObservationEdge hL hshape hp
+    have hmem := hopen q ((mem_negativeCircuitEdgeFinset γ q).mpr ⟨u, v, hp, hq⟩)
+    have hs := (Finset.mem_filter.mp hmem).2
+    have hu := hp.elim (fun h => (mem_of_consecutivePair h).1) (fun h => (mem_of_consecutivePair h).2)
+    have hv := hp.elim (fun h => (mem_of_consecutivePair h).2) (fun h => (mem_of_consecutivePair h).1)
+    rcases hq with hq | hq
+    · rw [hq] at hs
+      constructor
+      · rw [hspin u hu]
+        exact hs.1
+      · rw [hspin v hv]
+        exact hs.2
+    · rw [hq] at hs
+      constructor
+      · rw [hspin u hu]
+        exact hs.2
+      · rw [hspin v hv]
+        exact hs.1
+  refine ⟨hshape, ?_, fun u v hp => exists_circuitObservationEdge hL hshape hp, ?_⟩
+  · intro z hz
+    have hγ := hshape.2.2.2
+    obtain ⟨u, v, hzuv, hp⟩ := exists_consecutivePair_of_mem (by omega) hz
+    have h := hpair u v (Or.inl hp)
+    exact hzuv.elim (fun hzu => hzu ▸ h.1) (fun hzv => hzv ▸ h.2)
+  · intro u v q hp hq
+    change decide (q ∈ spinSignedOpenEdges
+      (torusSpin (includeZeroWinding a).1) a.2 false) = true
+    exact decide_eq_true (hopen q ((mem_negativeCircuitEdgeFinset γ q).mpr ⟨u, v, hp, hq⟩))
+
 private theorem negativeCircuitPreimage_eq_negativeOpenFamily (hL : Even L)
     (D : PolarDomain L) (seed : Lattice) (r R : ℕ) :
     includeZeroWinding ⁻¹' e8SignedEvent
@@ -210,43 +257,8 @@ private theorem negativeCircuitPreimage_eq_negativeOpenFamily (hL : Even L)
       InteriorObservationCircuitSupport D γ
   constructor
   · rintro ⟨K, ⟨γ, hγ, hshape, hann, hroot, hsupp, rfl⟩, hopen⟩
-    refine ⟨γ, hγ, ?_, hann, hroot, hsupp⟩
-    have hspin (u : Lattice) (hu : u ∈ γ) :
-        actualNormalizedSpin a (vertexMod L u) =
-          torusSpin (includeZeroWinding a).1 (vertexMod L u) := by
-      have he := List.forall_iff_forall_mem.mp hshape.1 u hu
-      have hev := (evenFace_vertexMod_iff hL (vertexMod_vertexRep L (vertexMod L u)).symm).mp he
-      simp [actualNormalizedSpin, toSpinState, evenSpinRepresentative, hev]
-    have hpair (u v : Lattice) (hp : ConsecutivePair γ u v ∨ ConsecutivePair γ v u) :
-        actualNormalizedSpin a (vertexMod L u) = false ∧
-          actualNormalizedSpin a (vertexMod L v) = false := by
-      obtain ⟨q, hq⟩ := exists_circuitObservationEdge hL hshape hp
-      have hmem := hopen q ((mem_negativeCircuitEdgeFinset γ q).mpr ⟨u, v, hp, hq⟩)
-      have hs := (Finset.mem_filter.mp hmem).2
-      have hu := hp.elim (fun h => (mem_of_consecutivePair h).1) (fun h => (mem_of_consecutivePair h).2)
-      have hv := hp.elim (fun h => (mem_of_consecutivePair h).2) (fun h => (mem_of_consecutivePair h).1)
-      rcases hq with hq | hq
-      · rw [hq] at hs
-        constructor
-        · rw [hspin u hu]
-          exact hs.1
-        · rw [hspin v hv]
-          exact hs.2
-      · rw [hq] at hs
-        constructor
-        · rw [hspin u hu]
-          exact hs.2
-        · rw [hspin v hv]
-          exact hs.1
-    refine ⟨hshape, ?_, fun u v hp => exists_circuitObservationEdge hL hshape hp, ?_⟩
-    · intro z hz
-      obtain ⟨u, v, hzuv, hp⟩ := exists_consecutivePair_of_mem (by omega) hz
-      have h := hpair u v (Or.inl hp)
-      exact hzuv.elim (fun hzu => hzu ▸ h.1) (fun hzv => hzv ▸ h.2)
-    · intro u v q hp hq
-      change decide (q ∈ spinSignedOpenEdges
-        (torusSpin (includeZeroWinding a).1) a.2 false) = true
-      exact decide_eq_true (hopen q ((mem_negativeCircuitEdgeFinset γ q).mpr ⟨u, v, hp, hq⟩))
+    exact ⟨γ, hγ, actualOpenObservationCircuit_neg_of_edgeFinset hL a hshape hopen,
+      hann, hroot, hsupp⟩
   · rintro ⟨γ, hγ, hC, hann, hroot, hsupp⟩
     refine ⟨negativeCircuitEdgeFinset γ,
       ⟨γ, hγ, hC.1, hann, hroot, hsupp, rfl⟩, ?_⟩
