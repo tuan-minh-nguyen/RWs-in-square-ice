@@ -37,6 +37,7 @@ import SquareIce.Probability.DelayedMoments
 import SquareIce.Probability.CylinderStationarity
 import SquareIce.Probability.FullPlaneWalk
 import SquareIce.Probability.FullPlaneStationaryResponse
+import SquareIce.Probability.FullPlaneMassiveCorrector
 import SquareIce.Probability.FullPlaneTiltMoments
 import SquareIce.Probability.FullPlaneFiniteJoint
 import SquareIce.Probability.FullPlanePoissonResolvent
@@ -552,6 +553,7 @@ import SquareIce.SixVertexBridge
 import SquareIce.Probability.CompletedJumpProductMartingale
 import SquareIce.Probability.CanonicalDisjointIntervalLaw
 import SquareIce.SixVertexWeightedBridge
+import SquareIce.FiniteVolumeGibbs
 import SquareIce.TorusLimit.PivotalArmSurvival
 import SquareIce.Analysis.ReversibleResolventConvexity
 import SquareIce.Probability.CanonicalJumpCondition

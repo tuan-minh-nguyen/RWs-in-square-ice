@@ -18,33 +18,6 @@ open SquareIce.Environment.Torus.SixVertexBridge
 
 noncomputable section
 
-/-- The six local vertex types, with the same orientation convention as the public source. -/
-inductive VertexType where
-  | t1 | t2 | t3 | t4 | t5 | t6
-  deriving DecidableEq
-
-/-- The local type determined by left, right, lower and upper Boolean arrows. -/
-def vertexType? : Bool → Bool → Bool → Bool → Option VertexType
-  | true, true, true, true => some .t1
-  | false, false, false, false => some .t2
-  | true, true, false, false => some .t3
-  | false, false, true, true => some .t4
-  | true, false, false, true => some .t5
-  | false, true, true, false => some .t6
-  | _, _, _, _ => none
-
-/-- The three-parameter weight assigned to a local vertex type. -/
-def vertexWeight (a b c : ℝ) : VertexType → ℝ
-  | .t1 => a | .t2 => a
-  | .t3 => b | .t4 => b
-  | .t5 => c | .t6 => c
-
-/-- Local weight, zero precisely when the four arrows violate the ice rule. -/
-def localWeight (a b c : ℝ) (l r d u : Bool) : ℝ :=
-  match vertexType? l r d u with
-  | none => 0
-  | some t => vertexWeight a b c t
-
 /-- Number of vertices of a specified type in an arrow configuration. -/
 def numType {N M : ℕ} (ω : ArrowConfig N M) (t : VertexType) : ℕ :=
   (univ.filter fun v => vertexType? (ω.left v) (ω.right v) (ω.below v) (ω.above v) = some t).card
@@ -65,11 +38,6 @@ def Z6V (a b c : ℝ) (N M : ℕ) : ℝ := ∑ ω : ArrowConfig N M, w6V a b c �
 
 /-- The straight-normalised finite-torus partition function. -/
 def Z6V1 (c : ℝ) (N M : ℕ) : ℝ := Z6V 1 1 c N M
-
-theorem inDegree_eq_two_iff_isSome (l r d u : Bool) :
-    inDegree l r d u = 2 ↔ vertexType? l r d u ≠ none := by
-  revert l r d u
-  decide
 
 private theorem numType_eq_sum {N M : ℕ} (ω : ArrowConfig N M) (t : VertexType) :
     numType ω t = ∑ v : Fin N × Fin M,
@@ -113,13 +81,6 @@ theorem w6V_eq_prod {N M : ℕ} (a b c : ℝ) (ω : ArrowConfig N M) :
       by_contra hne
       exact hv ((inDegree_eq_two_iff_isSome _ _ _ _).2 hne)
     simp [localWeight, this]
-
-/-- With `a=b=1`, a valid vertex has weight `c` exactly when its vertical arrows differ. -/
-theorem localWeight_one_one (c : ℝ) (l r d u : Bool) :
-    localWeight 1 1 c l r d u =
-      if inDegree l r d u = 2 then (if d = u then 1 else c) else 0 := by
-  cases l <;> cases r <;> cases d <;> cases u <;>
-    simp [localWeight, vertexType?, vertexWeight, inDegree]
 
 /-- Product formula for the straight-normalised weight. -/
 theorem w6V1_eq_prod {N M : ℕ} (c : ℝ) (ω : ArrowConfig N M) :

@@ -6,6 +6,7 @@ SixVertex/Defs.lean at commit 435fb57856860eda7a65c8fec9e5fb29eff2b46b.
 This is an independent Lean 4.33.1 proof, not an import of that project.
 -/
 import SquareIce.Environment.Finite
+import SquareIce.SixVertexLocalWeight
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Tactic.FinCases
 
@@ -57,11 +58,6 @@ def below (ω : ArrowConfig N M) (v : Fin N × Fin M) : Bool :=
 def above (ω : ArrowConfig N M) (v : Fin N × Fin M) : Bool := ω.vert v
 
 end ArrowConfig
-
-/-- Literal mirror of upstream `SixVertex.inDegree`. -/
-def inDegree (l r d u : Bool) : ℕ :=
-  (if l then 1 else 0) + (if r then 0 else 1) +
-    (if d then 1 else 0) + (if u then 0 else 1)
 
 /-- Literal mirror of upstream `SixVertex.ArrowConfig.IceRule`. -/
 def ArrowConfig.IceRule (ω : ArrowConfig N M) : Prop :=
