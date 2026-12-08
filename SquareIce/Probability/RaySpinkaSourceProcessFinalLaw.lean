@@ -1,4 +1,3 @@
-import SquareIce.Probability.RaySpinkaSourceProcessScale
 import SquareIce.Probability.RaySpinkaSourceProcessPower
 import SquareIce.Probability.RaySpinkaSecondLargeDomainResamplingClient
 

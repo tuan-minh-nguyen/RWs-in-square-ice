@@ -1,8 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 set_option warningAsError true
-open scoped BigOperators ENNReal
-open MeasureTheory ProbabilityTheory Filter Set Real
 namespace SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 
 noncomputable section
@@ -26,9 +29,11 @@ theorem two_pow_clog_le_two_mul {a : ℕ} (ha : 1 ≤ a) :
 
 /-- Actual initial and protected exponents for a colour observation of
 radius r+1 supporting arrows based in radius r. -/
-theorem exists_sourceScaleParameters (C₀ r t : ℕ)
+theorem sourceScaleParameters (C₀ r t : ℕ)
     (hC : 1 ≤ C₀) (hr : 1 ≤ r) (ht : 128 * (C₀ * r) ≤ t) :
-    ∃ q L : ℕ, C₀ * (r + 1) ≤ 2 ^ q ∧
+    let q := Nat.clog 2 (C₀ * (r + 1))
+    let L := Nat.log 2 (t / 16) - q
+    C₀ * (r + 1) ≤ 2 ^ q ∧
       2 ^ (q + L) ≤ t / 16 ∧ t ≤ 128 * (C₀ * r) * 2 ^ L := by
   let a := C₀ * r
   let A := C₀ * (r + 1)
@@ -63,14 +68,23 @@ theorem exists_sourceScaleParameters (C₀ r t : ℕ)
   let L := s - q
   have hsum : q + L = s := by dsimp [L]; omega
   have hpows : 2 ^ s = 2 ^ q * 2 ^ L := by rw [← pow_add, hsum]
-  refine ⟨q, L, hqlo, ?_, ?_⟩
-  · rwa [hsum]
+  refine ⟨hqlo, ?_, ?_⟩
+  · change 2 ^ (q + L) ≤ t / 16
+    rwa [hsum]
   · calc
       t ≤ 32 * 2 ^ s := htupper
       _ = (32 * 2 ^ q) * 2 ^ L := by rw [hpows, Nat.mul_assoc]
       _ ≤ (128 * a) * 2 ^ L := by
         apply Nat.mul_le_mul_right
         omega
+
+/-- The same two exponents as existential witnesses. -/
+theorem exists_sourceScaleParameters (C₀ r t : ℕ)
+    (hC : 1 ≤ C₀) (hr : 1 ≤ r) (ht : 128 * (C₀ * r) ≤ t) :
+    ∃ q L : ℕ, C₀ * (r + 1) ≤ 2 ^ q ∧
+      2 ^ (q + L) ≤ t / 16 ∧ t ≤ 128 * (C₀ * r) * 2 ^ L :=
+  ⟨Nat.clog 2 (C₀ * (r + 1)), Nat.log 2 (t / 16) - Nat.clog 2 (C₀ * (r + 1)),
+    sourceScaleParameters C₀ r t hC hr ht⟩
 
 /-- No auxiliary logarithmic scale-width assumption is needed once the
 integer initial-scale comparison has been established. -/
