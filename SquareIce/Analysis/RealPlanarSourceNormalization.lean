@@ -53,4 +53,23 @@ theorem planarCumulativeEnergy_eventual_log_of_source
   exact transverseEnergy_eventual_log_of_dchlrr_zeroWinding_of_qhcomp
     (planarCumulativeEnergy D) hφ hlim hinput hB h
 
+/-- We obtain the bounds on the squared spatial scale at the manuscript
+normalization from the source on the same arrow law. -/
+theorem planarSpatialScale_eventual_sq_bounds_of_source
+    (A : SourceInput D μ arrows height) (S : CoherentE3Input D)
+    {φ : ℕ → ℕ} (hφ : StrictMono φ)
+    (hlim : Tendsto (zeroWindingProbability ∘ φ) atTop
+      (𝓝 (⟨D.π, D.probability⟩ : ProbabilityMeasure Environment)))
+    (hinput : PositiveLogTorusDCHLRRInput) :
+    ∃ c C T₀ : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, T₀ ≤ t →
+      c * (t * Real.sqrt (Real.log t)) ≤
+          (paperSpatialScale (transverseEnergyAmplitude (planarCumulativeEnergy D))
+            (Real.toNNReal t)) ^ 2 ∧
+        (paperSpatialScale (transverseEnergyAmplitude (planarCumulativeEnergy D))
+          (Real.toNNReal t)) ^ 2 ≤ C * (t * Real.sqrt (Real.log t)) := by
+  obtain ⟨c, C, R, hc, hC, henergy⟩ :=
+    planarCumulativeEnergy_eventual_log_of_source A S hφ hlim hinput
+  exact eventual_transverseSpatialScale_sq_bounds_of_log (planarCumulativeEnergy D)
+    hc hC henergy
+
 end SquareIce.Analysis.RealPlanarSourceNormalization
