@@ -1109,6 +1109,7 @@ import SquareIce.Analysis.RealRadiusCutoffSpectral
 import SquareIce.Analysis.RealPlanarRadiusSpectral
 import SquareIce.Analysis.RealRadiusBandSecondMoment
 import SquareIce.Analysis.RealRadiusQadd
+import SquareIce.Analysis.RealRadiusQaddActual
 import SquareIce.Analysis.RealRadiusQheight
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
 
