@@ -652,6 +652,10 @@ import SquareIce.Components.ComponentNormalizedSaturatedBand
 import SquareIce.Components.RealRadiusCutoff
 import SquareIce.Components.RealRadiusCutoffCovariance
 import SquareIce.Components.RealPlanarRadiusCutoff
+import SquareIce.Probability.DisjointSignAverages
+import SquareIce.Components.RealRadiusCutoffSignEvaluation
+import SquareIce.Components.RealPlanarRadiusIndependence
+import SquareIce.Components.EvenTorusPlanarRadiusIndependence
 import SquareIce.Components.RealPlanarRadiusMoments
 import SquareIce.Components.RealPlanarRadiusMasking
 import SquareIce.Components.RealPlanarSameScaleCount
@@ -2512,6 +2516,7 @@ import SquareIce.Probability.RaySpinkaActualOrderedInitialState
 import SquareIce.Probability.RaySpinkaAdaptiveTerminalClient
 import SquareIce.Probability.RaySpinkaCertifiedEvenDomain
 import SquareIce.Probability.RaySpinkaCertifiedEvenDomainClient
+import SquareIce.Probability.RaySpinkaSignedExteriorInitiation
 import SquareIce.Probability.RaySpinkaCommonDomainObservation
 import SquareIce.Probability.RaySpinkaEvenDomainPadding
 import SquareIce.Probability.RaySpinkaExactAbsoluteMarginalClient

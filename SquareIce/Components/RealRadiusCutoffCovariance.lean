@@ -1,4 +1,5 @@
 import SquareIce.Components.RealPlanarRadiusCutoff
+import SquareIce.Components.RealRadiusCutoffSignEvaluation
 import SquareIce.Components.CoherentE3Consumer
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
@@ -23,53 +24,29 @@ open PhaseAugmented
 
 noncomputable section
 
-private lemma activeAt_iff_of_selectedField_eq {I : Set ℝ} {x : Lattice}
-    {ω η : Environment} (hf : selectedField ω = selectedField η)
-    {i : OddFaceIndex} (hω : FiniteComponentAt i.1 ω) (hη : FiniteComponentAt i.1 η) :
-    ActiveAt I i x ω ↔ ActiveAt I i x η := by
-  have hpot := componentPotential_eq_of_selectedField_eq hf i.1 hω hη
-  have hrad := dualRadius_eq_of_selectedField_eq hf i.1 hω hη
-  constructor
-  · rintro ⟨_hf, hp, hr⟩
-    exact ⟨hη, by rwa [← hpot], by rwa [← hrad]⟩
-  · rintro ⟨_hf, hp, hr⟩
-    exact ⟨hω, by rwa [hpot], by rwa [hrad]⟩
-
-private def coefficient (I : Set ℝ) (i : OddFaceIndex) (x : Lattice)
-    (ω : Environment) : ℝ :=
-  if ActiveAt I i x ω then unsignedNormalizedSummand i x ω else 0
-
 private def withSigns (I : Set ℝ) (x : Lattice) {s : Finset OddFaceIndex}
     {ω : Environment} (hgood : GoodSeeds s ω) (ε : physicalComponents s hgood → Bool) : ℝ :=
-  ∑ i : s, coefficient I i.1 x ω * ComponentSigns.spin (ε (componentIndex hgood i))
+  markedValue I x ω (fun i => ε (componentIndex hgood i))
 
 private lemma withSigns_actual (I : Set ℝ) (x : Lattice) {s : Finset OddFaceIndex}
     {ω : Environment} (hgood : GoodSeeds s ω) :
-    withSigns I x hgood (actualComponentSigns hgood) = cylinder I s x ω := by
-  unfold withSigns cylinder coefficient
-  rw [← Finset.sum_coe_sort s]
-  apply Finset.sum_congr rfl
-  intro i _hi
-  by_cases ha : ActiveAt I i.1 x ω
-  · simp only [ha, if_true, spin_actualComponentSigns_componentIndex]
-    unfold unsignedNormalizedSummand normalizedSummand AEActualBandData.saturatedSummand
-    ring
-  · simp [ha]
+    withSigns I x hgood (actualComponentSigns hgood) = cylinder I s x ω :=
+  markedValue_actual I x hgood
 
 private lemma abs_withSigns_le {I : Set ℝ} {M : ℕ}
     (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (x : Lattice) {s : Finset OddFaceIndex}
     {ω : Environment} (hgood : GoodSeeds s ω) (ε : physicalComponents s hgood → Bool) :
     |withSigns I x hgood ε| ≤ (s.card : ℝ) * ((M : ℝ) + 1) := by
-  unfold withSigns
+  unfold withSigns markedValue
   calc
-    |∑ i : s, coefficient I i.1 x ω * ComponentSigns.spin (ε (componentIndex hgood i))|
-      ≤ ∑ i : s, |coefficient I i.1 x ω * ComponentSigns.spin (ε (componentIndex hgood i))| :=
+    |∑ i : s, markedCoefficient I i.1 x ω * ComponentSigns.spin (ε (componentIndex hgood i))|
+      ≤ ∑ i : s, |markedCoefficient I i.1 x ω * ComponentSigns.spin (ε (componentIndex hgood i))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i : s, ((M : ℝ) + 1) := by
       apply Finset.sum_le_sum
       intro i _hi
       rw [abs_mul, ComponentSigns.spin_abs, mul_one]
-      unfold coefficient
+      unfold markedCoefficient
       split_ifs with hi
       · obtain ⟨hC, _hp, hr⟩ := hi
         have hm : (1 : ℝ) ≤ (componentMultiplicity (normalizedHeight ω) i.1.1 : ℝ) := by
@@ -90,38 +67,13 @@ private lemma abs_withSigns_le {I : Set ℝ} {M : ℕ}
 private lemma withSigns_coherent (I : Set ℝ) (x : Lattice) (s : Finset OddFaceIndex) :
     SelectedFieldCoherent (fun {ω} (h : GoodSeeds s ω) => withSigns I x h) := by
   intro ω η hω hη hf ε
-  unfold withSigns
-  apply Finset.sum_congr rfl
-  intro i _hi
-  rw [transportSigns_componentIndex hf hω hη ε i]
-  unfold coefficient
-  rw [activeAt_iff_of_selectedField_eq hf (hω i.1 i.2) (hη i.1 i.2),
-    unsignedNormalizedSummand_eq_of_selectedField_eq hf hω hη i x]
-
-private lemma mem_component_of_same_index {s : Finset OddFaceIndex} {ω : Environment}
-    (hgood : GoodSeeds s ω) {i j : s}
-    (hij : componentIndex hgood i = componentIndex hgood j) :
-    j.1.1 ∈ complementComponent (normalizedHeight ω) i.1.1 := by
-  have hj := (mem_componentSeeds j.1.2 (hgood j.1 j.2) j.1).mpr
-    (seed_mem_complementComponent (normalizedHeight ω) j.1.1)
-  change j.1 ∈ physicalComponent hgood j at hj
-  have hc : physicalComponent hgood i = physicalComponent hgood j :=
-    congrArg Subtype.val hij
-  rw [← hc] at hj
-  exact (mem_componentSeeds i.1.2 (hgood i.1 i.2) j.1).mp hj
-
-private lemma radius_eq_of_mem_component {h : Lattice → ℤ} {i j : Lattice}
-    (hi : (complementComponent h i).Finite) (hj : (complementComponent h j).Finite)
-    (hij : j ∈ complementComponent h i) : dualRadius h j hj = dualRadius h i hi := by
-  let f : (Σ' C : Set Lattice, C.Finite) → ℝ := fun P =>
-    1 + Metric.diam (integerToPlane '' {z | ¬ ZeroConnected
-      (componentForm 1 (evenSpin h) P.1) z
-      (exteriorGeometryOfFinite (s := 1) (sigma := evenSpin h) P.2).anchor})
-  have heq : (⟨complementComponent h j, hj⟩ : Σ' C : Set Lattice, C.Finite) =
-      ⟨complementComponent h i, hi⟩ :=
-    PSigma.ext (SaturatedActualPhase.complementComponent_eq_of_mem hij) (proof_irrel_heq _ _)
-  change f ⟨complementComponent h j, hj⟩ = f ⟨complementComponent h i, hi⟩
-  exact congrArg f heq
+  change markedValue I x ω (fun i => ε (componentIndex hω i)) =
+    markedValue I x η (fun i =>
+      transportSigns (physicalComponents_eq_of_selectedField_eq hf hω hη) ε (componentIndex hη i))
+  rw [markedValue_eq_of_selectedField_eq I x hf hω hη]
+  congr 1
+  funext i
+  exact (transportSigns_componentIndex hf hω hη ε i).symm
 
 private lemma expect_withSigns_mul_eq_zero {I J : Set ℝ} {x y : Lattice}
     {s : Finset OddFaceIndex} {ω : Environment} (hgood : GoodSeeds s ω)
@@ -129,7 +81,7 @@ private lemma expect_withSigns_mul_eq_zero {I J : Set ℝ} {x y : Lattice}
       ActiveAt I i.1 x ω → ¬ ActiveAt J j.1 y ω) :
     (𝔼 ε : physicalComponents s hgood → Bool,
       withSigns I x hgood ε * withSigns J y hgood ε) = 0 := by
-  unfold withSigns
+  unfold withSigns markedValue
   simp_rw [Finset.sum_mul_sum]
   rw [Finset.expect_sum_comm]
   apply Finset.sum_eq_zero
@@ -138,7 +90,7 @@ private lemma expect_withSigns_mul_eq_zero {I J : Set ℝ} {x y : Lattice}
   apply Finset.sum_eq_zero
   intro j _hj
   calc
-    _ = coefficient I i.1 x ω * coefficient J j.1 y ω *
+    _ = markedCoefficient I i.1 x ω * markedCoefficient J j.1 y ω *
         (𝔼 ε : physicalComponents s hgood → Bool,
           ComponentSigns.spin (ε (componentIndex hgood i)) *
           ComponentSigns.spin (ε (componentIndex hgood j))) := by
@@ -150,8 +102,8 @@ private lemma expect_withSigns_mul_eq_zero {I J : Set ℝ} {x y : Lattice}
       rw [ComponentSigns.expect_spin_pair]
       by_cases hij : componentIndex hgood i = componentIndex hgood j
       · by_cases hi : ActiveAt I i.1 x ω
-        · simp [coefficient, hvanish i j hij hi]
-        · simp [coefficient, hi]
+        · simp [markedCoefficient, hvanish i j hij hi]
+        · simp [markedCoefficient, hi]
       · simp [hij]
 
 private theorem integrable_value_mul (D : StationaryModel)
@@ -215,7 +167,7 @@ private theorem setIntegral_value_mul_eq_zero {D : StationaryModel}
   by_cases hgood : GoodSeeds s ω
   · rw [dif_pos hgood]
     exact expect_withSigns_mul_eq_zero hgood
-      (fun i j hij => hvanish i.1 j.1 (mem_component_of_same_index hgood hij))
+      (fun i j hij => hvanish i.1 j.1 (mem_complementComponent_of_componentIndex_eq hgood hij))
   · simp only [dif_neg hgood, Pi.zero_apply]
 
 /-- Disjoint sets of actual radii are orthogonal at any two faces. -/
@@ -228,7 +180,7 @@ theorem integral_value_mul_eq_zero_of_disjoint {D : StationaryModel}
   simpa only [Measure.restrict_univ] using setIntegral_value_mul_eq_zero
     S hfinite I J M hI hJ x y MeasurableSet.univ (by
       rintro ω i j hmem ⟨hCi, _hpi, hi⟩ ⟨hCj, _hpj, hj⟩
-      rw [radius_eq_of_mem_component hCi hCj hmem] at hj
+      rw [dualRadius_eq_of_mem_complementComponent hCi hCj hmem] at hj
       exact Set.disjoint_left.mp hIJ hi hj)
 
 private theorem not_activeAt_of_dist {I : Set ℝ} {M : ℕ}
@@ -277,7 +229,7 @@ theorem ae_condExp_planarCylinder_eq_zero {D : StationaryModel}
   have hmean {ω : Environment} (hs : GoodSeeds s ω) :
       (𝔼 ε : physicalComponents s hs → Bool, F.apply hs ε) = 0 := by
     change (𝔼 ε : physicalComponents s hs → Bool, withSigns J x hs ε) = 0
-    unfold withSigns
+    unfold withSigns markedValue
     rw [Finset.expect_sum_comm]
     apply Finset.sum_eq_zero
     intro i _
