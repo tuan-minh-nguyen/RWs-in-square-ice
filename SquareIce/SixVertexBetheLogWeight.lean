@@ -159,6 +159,23 @@ theorem integrable_exp_mul_iceBethe_logWeight :
   have h := hin.union hout
   rwa [union_compl_self, integrableOn_univ] at h
 
+theorem iceBethe_logWeight_le_exp {x : ℝ} (hx : 1 ≤ |x|) :
+    (1 / 2) * Real.log (1 + (3 / 4) / Real.sinh x ^ 2) ≤
+      12 * Real.exp (-(3 / 2) * |x|) := by
+  have h := (le_abs_self _).trans (abs_weighted_iceBethe_logWeight_le hx)
+  have he : Real.exp (-|x| / 2) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [abs_nonneg x])
+  have hb : Real.exp ((3 / 2) * |x|) *
+      ((1 / 2) * Real.log (1 + (3 / 4) / Real.sinh x ^ 2)) ≤ 12 := by linarith
+  have hcancel : Real.exp (-(3 / 2) * |x|) * Real.exp ((3 / 2) * |x|) = 1 := by
+    rw [← Real.exp_add]
+    simp
+  calc
+    _ = Real.exp (-(3 / 2) * |x|) * (Real.exp ((3 / 2) * |x|) *
+        ((1 / 2) * Real.log (1 + (3 / 4) / Real.sinh x ^ 2))) := by
+      rw [← mul_assoc, hcancel, one_mul]
+    _ ≤ Real.exp (-(3 / 2) * |x|) * 12 := mul_le_mul_of_nonneg_left hb (Real.exp_pos _).le
+    _ = _ := by ring
+
 end
 
 end SquareIce.SixVertexBethe
