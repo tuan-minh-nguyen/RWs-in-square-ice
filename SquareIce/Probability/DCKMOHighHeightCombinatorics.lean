@@ -208,6 +208,46 @@ theorem exists_short_balancing_pair {E : Type*} {S L B : ℕ} (hL : 0 < L)
   change ((L + i.val : ℕ) : ℤ) - i.val = L
   omega
 
+/-- Two entry columns and the lists of turns, with a bound on their total length. -/
+abbrev ShortPathCode (N B : ℕ) :=
+  Fin N × Fin N × {p : List Bool × List Bool // p.1.length + p.2.length ≤ B}
+
+private def shortPathCodeEmbedding (N B : ℕ) : ShortPathCode N B ↪
+    Fin N × Fin N × Fin (B + 1) × Fin (B + 1) × (Fin B → Bool) := by
+  let f (p : ShortPathCode N B) : Fin N × Fin N × Fin (B + 1) × Fin (B + 1) × (Fin B → Bool) :=
+    (p.1, p.2.1, ⟨p.2.2.val.1.length, by have := p.2.2.property; omega⟩,
+      ⟨p.2.2.val.2.length, by have := p.2.2.property; omega⟩,
+      fun i => ((p.2.2.val.1 ++ p.2.2.val.2)[i.val]?).getD false)
+  have h : Function.Injective f := by
+    rintro ⟨i, j, ⟨u, v⟩, h⟩ ⟨i', j', ⟨u', v'⟩, h'⟩ he
+    have hi : i = i' := congrArg Prod.fst he
+    have hj : j = j' := congrArg (fun x => x.2.1) he
+    have hu : u.length = u'.length := congrArg (fun x => x.2.2.1.val) he
+    have hv : v.length = v'.length := congrArg (fun x => x.2.2.2.1.val) he
+    have hw : u ++ v = u' ++ v' := by
+      apply List.ext_getElem (by simp [hu, hv])
+      intro n hn hn'
+      have hB : n < B := by
+        simp only [List.length_append] at hn
+        exact hn.trans_le h
+      have hget := congrArg (fun x => x.2.2.2.2 ⟨n, hB⟩) he
+      change ((u ++ v)[n]?).getD false = ((u' ++ v')[n]?).getD false at hget
+      rwa [List.getElem?_eq_getElem hn, List.getElem?_eq_getElem hn'] at hget
+    obtain ⟨rfl, rfl⟩ := List.append_inj hw hu
+    subst i'
+    subst j'
+    rfl
+  exact ⟨f, h⟩
+
+instance (N B : ℕ) : Finite (ShortPathCode N B) :=
+  Finite.of_injective _ (shortPathCodeEmbedding N B).injective
+
+/-- We encode the two lists by their lengths and a single padded word. -/
+theorem card_shortPathCode_le (N B : ℕ) :
+    Nat.card (ShortPathCode N B) ≤ N ^ 2 * (B + 1) ^ 2 * 2 ^ B := by
+  simpa [Nat.card_eq_fintype_card, pow_two, mul_assoc] using
+    Nat.card_le_card_of_injective _ (shortPathCodeEmbedding N B).injective
+
 /-- An arc is long for the `12*N/n` threshold in DCKMO Lemma 4.3 when its
 cardinality, after clearing denominators, exceeds `12*N/n`. -/
 def LongArc (N n size : ℕ) : Prop := 12 * N < n * size

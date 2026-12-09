@@ -100,7 +100,7 @@ private theorem inDegree_reverseIf {l r d u : Bool} (h : inDegree l r d u = 2)
   exact ⟨hs .west, hs .east⟩
 
 /-- A selection of vertical and horizontal edges for reversal. -/
-structure CylinderEdgeSet (N m : ℕ) where
+@[ext] structure CylinderEdgeSet (N m : ℕ) where
   vert : Fin (m + 1) → Finset (Fin N)
   horiz : Fin m → Finset (Fin N)
 
@@ -197,6 +197,21 @@ theorem reverseHoriz_reverse {s : CylinderEdgeSet (N + 1) m} {ω : CylinderSecto
     (hs : s.Paired ω) (hω : ω.IceRule) (j : Fin m) (i : Fin (N + 1)) :
     s.reverseHoriz (reverse hs hω) j i = ω.2 j i := by
   exact reverseIf_involutive _ _
+
+/-- Two configurations that agree after reversing the same edges agree
+before the reversal. -/
+theorem eq_of_reverse_fields_eq (s : CylinderEdgeSet N m) {ω ξ : CylinderSectorConfig N m k}
+    (hv : s.reverseVert ω = s.reverseVert ξ) (hh : s.reverseHoriz ω = s.reverseHoriz ξ) : ω = ξ := by
+  apply Prod.ext
+  · funext j
+    apply Subtype.ext
+    ext i
+    rw [← decide_eq_decide]
+    have h := congrArg (fun g : Fin (m + 1) → Finset (Fin N) => decide (i ∈ g j)) hv
+    simp only [decide_mem_reverseVert] at h
+    exact (reverseIf_involutive _).injective h
+  · funext j i
+    exact (reverseIf_involutive _).injective (congrFun (congrFun hh j) i)
 
 end CylinderEdgeSet
 

@@ -776,14 +776,33 @@ theorem sideValueEdges_paired {α : Type*} {ω : CylinderSectorConfig N (m + 1) 
   rw [selected_sideValueEdges, selected_sideValueEdges]
   exact Iff.of_eq (congrArg P (edgeSideValues_turn hω hF (.inl (j, i, p))))
 
+/-- Right and left side values for selection of a vertical edge. -/
+theorem mem_sideValueEdges_vert {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (j : Fin (m + 2)) (i : Fin N) :
+    i ∈ (sideValueEdges ω F P).vert j ↔
+      if i ∈ (ω.1 j).1 then P (F i j, F (nxt i) j) else P (F (nxt i) j, F i j) := by
+  simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and, edgeSideValues_lower]
+  by_cases hi : i ∈ (ω.1 j).1 <;> simp [hi, orderedSides]
+
+/-- Right and left side values for selection of a horizontal edge. -/
+theorem mem_sideValueEdges_horiz {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (j : Fin (m + 1)) (i : Fin N) :
+    i ∈ (sideValueEdges ω F P).horiz j ↔
+      if ω.2 j i then P (F (nxt i) j.succ, F (nxt i) j.castSucc)
+      else P (F (nxt i) j.castSucc, F (nxt i) j.succ) := by
+  have hm : i ∈ (sideValueEdges ω F P).horiz j ↔ P (edgeSideValues ω F (.inl (j, i, .east))) := by
+    simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [hm]
+  simp only [edgeSideValues, localSideValues, orderedSides]
+  split <;> simp_all
+
 /-- At the bottom, selection from the two side values uses the right face
 in the next column for an up arrow and the current column for a down arrow. -/
 theorem mem_sideValueEdges_vert_zero {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
     (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (i : Fin N) :
     i ∈ (sideValueEdges ω F P).vert 0 ↔
-      if i ∈ (ω.1 0).1 then P (F i 0, F (nxt i) 0) else P (F (nxt i) 0, F i 0) := by
-  simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and, edgeSideValues_lower]
-  by_cases hi : i ∈ (ω.1 0).1 <;> simp [hi, orderedSides]
+      if i ∈ (ω.1 0).1 then P (F i 0, F (nxt i) 0) else P (F (nxt i) 0, F i 0) :=
+  mem_sideValueEdges_vert ω F P 0 i
 
 theorem mem_sideValueEdges_bottom_iff {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
     (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (i : Fin N) :
@@ -949,6 +968,115 @@ theorem exists_leftCompanion_levelCrossing {ω : CylinderSectorConfig N (m + 1) 
       (leftCompanion ω ((follow ω)^[i.val + 1] e))
     rw [Function.iterate_succ_apply', follow_apply, ← leftCompanion_otherEnd ω ((follow ω)^[i.val] e)]
     exact leftCompanion_turn hω _
+
+/-- The directed ends of the edges in a boundary path, in order. -/
+noncomputable def pathSteps {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) : List (CylinderHalfEdge N (m + 1)) :=
+  List.ofFn (fun n : Fin (exitIndex hω he) => (follow ω)^[n.val] e)
+
+private theorem touches_iff_mem_pathSteps {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (p : CylinderHalfEdge N (m + 1)) :
+    touches hω he p ↔ ∃ q ∈ pathSteps hω he, p = q ∨ p = otherEnd q := by
+  constructor
+  · rintro ⟨n, hn, hp⟩
+    exact ⟨(follow ω)^[n] e, List.mem_ofFn.mpr ⟨⟨n, hn⟩, rfl⟩, hp⟩
+  · rintro ⟨q, hq, hp⟩
+    obtain ⟨n, rfl⟩ := List.mem_ofFn.mp hq
+    exact ⟨n.val, n.isLt, hp⟩
+
+private theorem outgoing_of_mem_pathSteps {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) {p : CylinderHalfEdge N (m + 1)}
+    (hp : p ∈ pathSteps hω he) : outgoing ω p = true := by
+  obtain ⟨n, rfl⟩ := List.mem_ofFn.mp hp
+  exact outgoing_iterate_before_exit hω he n.isLt
+
+/-- The ordered directed ends determine the traversed edges and the original
+arrows along the path. -/
+theorem path_arrows_eq_of_steps_eq {ω ξ : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) (hξ : ξ.IceRule) {e f : CylinderHalfEdge N (m + 1)}
+    (he : IsStart ω e) (hf : IsStart ξ f) (h : pathSteps hω he = pathSteps hξ hf) :
+    pathEdges hω he = pathEdges hξ hf ∧
+    (∀ j i, i ∈ (pathEdges hω he).vert j → (i ∈ (ω.1 j).1 ↔ i ∈ (ξ.1 j).1)) ∧
+    (∀ j i, i ∈ (pathEdges hω he).horiz j → ω.2 j i = ξ.2 j i) := by
+  have ht (p : CylinderHalfEdge N (m + 1)) : touches hω he p ↔ touches hξ hf p := by
+    simp only [touches_iff_mem_pathSteps, h]
+  have ho {p : CylinderHalfEdge N (m + 1)} (hp : touches hω he p) : outgoing ω p = outgoing ξ p := by
+    obtain ⟨q, hq, hsame⟩ := (touches_iff_mem_pathSteps hω he p).mp hp
+    have hqω := outgoing_of_mem_pathSteps hω he hq
+    have hqξ := outgoing_of_mem_pathSteps hξ hf (h ▸ hq)
+    rcases hsame with h₁ | h₂
+    · rw [h₁, hqω, hqξ]
+    · rw [h₂, outgoing_otherEnd, outgoing_otherEnd, hqω, hqξ]
+  refine ⟨?_, ?_, ?_⟩
+  · apply CylinderEdgeSet.ext
+    · funext j
+      ext i
+      simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and, ht]
+    · funext j
+      ext i
+      simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and, ht]
+  · intro j i hi
+    have h := ho (p := lower j i) (by simpa only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and] using hi)
+    rw [outgoing_lower, outgoing_lower] at h
+    exact decide_eq_decide.mp h
+  · intro j i hi
+    have h := ho (p := .inl (j, i, .east))
+      (by simpa only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and] using hi)
+    simpa only [outgoing, CylinderPort.incoming, Bool.not_not] using h
+
+private def turnChoice (ω : CylinderSectorConfig N (m + 1) k) : CylinderHalfEdge N (m + 1) → Bool
+  | .inl (j, i, _) => decide (ω.2 j (prv i) ≠ !decide (i ∈ (ω.1 j.succ).1))
+  | .inr _ => false
+
+private def turnWith (b : Bool) : CylinderHalfEdge N (m + 1) → CylinderHalfEdge N (m + 1)
+  | .inl (j, i, p) => .inl (j, i, if b then p.leftTurn else p.rightTurn)
+  | .inr e => .inr e
+
+private theorem turn_eq_turnWith (ω : CylinderSectorConfig N (m + 1) k) (p : CylinderHalfEdge N (m + 1)) :
+    turn ω p = turnWith (turnChoice ω p) p := by
+  rcases p with ⟨j, i, p⟩ | e
+  · simp [turn, pairedPort, CylinderPort.mate, CylinderPort.incoming, turnChoice, turnWith]
+  · rfl
+
+/-- One bit per traversed edge records which of the two turns follows it. -/
+noncomputable def pathTurns {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) : List Bool :=
+  List.ofFn (fun n : Fin (exitIndex hω he) => turnChoice ω (otherEnd ((follow ω)^[n.val] e)))
+
+@[simp] theorem length_pathTurns {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) : (pathTurns hω he).length = exitIndex hω he :=
+  List.length_ofFn
+
+/-- Starting at the same edge, the two choices of turn determine every
+subsequent directed edge along the path. -/
+theorem pathSteps_eq_of_pathTurns_eq {ω ξ : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) (hξ : ξ.IceRule) {e : CylinderHalfEdge N (m + 1)}
+    (he : IsStart ω e) (hf : IsStart ξ e) (h : pathTurns hω he = pathTurns hξ hf) :
+    pathSteps hω he = pathSteps hξ hf := by
+  have hlen := congrArg List.length h
+  simp only [length_pathTurns] at hlen
+  have hstep (n : ℕ) (hn : n < exitIndex hω he) : (follow ω)^[n] e = (follow ξ)^[n] e := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+        have hnω : n < exitIndex hω he := by omega
+        have hnξ : n < exitIndex hξ hf := by omega
+        have hbit := congrArg (fun l : List Bool => l[n]?) h
+        simp only [pathTurns, List.getElem?_ofFn, dif_pos hnω, dif_pos hnξ, Option.some.injEq] at hbit
+        rw [Function.iterate_succ_apply', Function.iterate_succ_apply', follow_apply, follow_apply,
+          turn_eq_turnWith, turn_eq_turnWith, hbit, ih hnω]
+  unfold pathSteps
+  apply List.ext_getElem (by simp only [List.length_ofFn, hlen])
+  intro n hn hn'
+  simpa only [List.getElem_ofFn] using hstep n (by simpa only [List.length_ofFn] using hn)
+
+/-- A common entry edge and the same turn sequence give the same directed path. -/
+theorem pathSteps_eq_of_start_eq_and_pathTurns_eq {ω ξ : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) (hξ : ξ.IceRule) {e f : CylinderHalfEdge N (m + 1)}
+    (he : IsStart ω e) (hf : IsStart ξ f) (hstart : e = f) (h : pathTurns hω he = pathTurns hξ hf) :
+    pathSteps hω he = pathSteps hξ hf := by
+  subst f
+  exact pathSteps_eq_of_pathTurns_eq hω hξ he hf h
 
 end CylinderHalfEdge
 
