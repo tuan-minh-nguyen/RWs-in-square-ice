@@ -13,9 +13,9 @@ bijection, this is a permutation of actual ice configurations. It preserves a
 rooted zero crossing and constructs the crossing at the reflected height.
 
 Source: Duminil-Copin, Karrila, Manolescu and Oulamara,
-DOI 10.4171/JEMS/1436, Section 4.1. The cyclic order and boundary-crossing
-extraction needed for the full alternating-crossing induction are not proved
-in this module.
+DOI 10.4171/JEMS/1436, Section 4.1. The intermediate crossings and their
+alternating extension are proved in `SixVertexCylinderIntermediateLevels`
+and `SixVertexCylinderAlternatingCrossings`.
 -/
 
 set_option autoImplicit false

@@ -166,7 +166,7 @@ theorem pathHeightDifference_bottom (hω : ω.IceRule) (a b : upwardPaths hω)
       have hab' : a.val.val.val < b.val.val.val := hab
       split_ifs at hinc ⊢ <;> omega
 
-private theorem periodic_height_next (F : ℤ → Fin (m + 2) → ℤ)
+theorem periodic_height_next (F : ℤ → Fin (m + 2) → ℤ)
     (hF : Function.Periodic F (N + 1 : ℕ)) (i : Fin (N + 1)) (j : Fin (m + 2)) :
     F (nxt i).val j = F ((i.val : ℤ) + 1) j := by
   by_cases hi : i = Fin.last N
@@ -381,7 +381,7 @@ theorem exists_balanced_strip_levelCrossings (hω : ω.IceRule) {L : ℕ} (hL : 
 noncomputable abbrev upwardEdges (hω : ω.IceRule) (a : upwardPaths hω) :
     CylinderEdgeSet (N + 1) (m + 1) := pathEdges hω (startHalfEdge_isStart ω (.inl a.val))
 
-private theorem pathHeightDifference_east (hω : ω.IceRule) (a b : upwardPaths hω)
+theorem pathHeightDifference_east (hω : ω.IceRule) (a b : upwardPaths hω)
     (i : ℤ) (j : Fin (m + 2)) :
     pathHeightDifference hω a b (i + 1) j - pathHeightDifference hω a b i j =
       (if cylinderColumn (N + 1) i ∈ (upwardEdges hω a).vert j then 2 * ω.east i j else 0) -
@@ -393,7 +393,7 @@ private theorem pathHeightDifference_east (hω : ω.IceRule) (a b : upwardPaths 
   dsimp only [upwardEdges]
   split_ifs at ha hb ⊢ <;> linarith
 
-private theorem pathHeightDifference_north (hω : ω.IceRule) (a b : upwardPaths hω)
+theorem pathHeightDifference_north (hω : ω.IceRule) (a b : upwardPaths hω)
     (i : ℤ) (j : Fin (m + 1)) :
     pathHeightDifference hω a b i j.succ - pathHeightDifference hω a b i j.castSucc =
       (if prv (cylinderColumn (N + 1) i) ∈ (upwardEdges hω a).horiz j then 2 * ω.north i j else 0) -

@@ -345,7 +345,7 @@ def CylinderFaceAdjacent (u v : Fin (N+1) × Fin (m+1)) : Prop :=
   (u.2=v.2 ∧ (u.1=nxt v.1 ∨ v.1=nxt u.1)) ∨
     (u.1=v.1 ∧ (u.2.val+1=v.2.val ∨ v.2.val+1=u.2.val))
 
-private theorem cylinderFaceAdjacent_symm {u v : Fin (N+1) × Fin (m+1)}
+theorem cylinderFaceAdjacent_symm {u v : Fin (N+1) × Fin (m+1)}
     (h : CylinderFaceAdjacent u v) : CylinderFaceAdjacent v u := by
   rcases h with ⟨hrow,hcol⟩ | ⟨hcol,hrow⟩
   · exact Or.inl ⟨hrow.symm,hcol.symm⟩

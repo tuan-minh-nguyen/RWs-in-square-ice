@@ -248,12 +248,6 @@ theorem cylinderClusterReflection_involutive
   simp only [cylinderClusterReflection]
   split <;> omega
 
-private theorem cluster_adjacent_symm {u v : Fin (N+1) × Fin (m+1)}
-    (h : CylinderFaceAdjacent u v) : CylinderFaceAdjacent v u := by
-  rcases h with ⟨hrow,hcol⟩ | ⟨hcol,hrow⟩
-  · exact Or.inl ⟨hrow.symm,hcol.symm⟩
-  · exact Or.inr ⟨hcol.symm,hrow.symm⟩
-
 private theorem clusterReflection_isCylinderHeight
     {ξ f : Fin (N+1) → Fin (m+1) → ℤ}
     (hξ : IsCylinderHeight ξ) (hf : IsCylinderHeight f) (t : ℤ)
@@ -275,7 +269,7 @@ private theorem clusterReflection_isCylinderHeight
       exact hunit
     · have hq : f v.1 v.2=t+1 :=
         (hag v hv).trans (cylinderClosedLowerCluster_exterior_height hξ t R hv hu
-          (cluster_adjacent_symm huv))
+          (cylinderFaceAdjacent_symm huv))
       simp only [cylinderClusterReflection,if_neg hu,if_pos hv,hq] at *
       rw [show 2*(t+1)-f u.1 u.2-(t+1)=-(f u.1 u.2-(t+1)) by ring,abs_neg]
       exact hunit

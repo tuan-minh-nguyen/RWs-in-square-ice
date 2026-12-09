@@ -7,8 +7,11 @@ applies to the actual balanced cylinder law with prescribed, cyclically
 ordered starts. We construct the finite Bethe roots, identify the largest
 row eigenvalue and prove the quadratic comparison in every feasible even
 sector. We then prove the two-level estimate, rotation, cluster revelation,
-and the alternating crossing estimate. The planar circuit and buffered
-rectangle estimates are the remaining probability inputs.
+and the alternating crossing estimate. We further prove the exact conditioning and product formula after revealing
+the zero-crossing clusters. The high crossings lie in distinct components.
+In at least half of those components, every one of six prescribed rows has
+at most $12W/n$ faces, where $W$ is the width and $n$ is the number of high
+crossings. The planar circuit and buffered rectangle estimates remain open.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -97,7 +100,10 @@ statements listed here.
 | `SixVertexCylinderClusterCrossings.lean` | Preservation of revealed walks, reflected crossings, and the root-cluster involution on actual ice configurations |
 | `SixVertexCylinderIntermediateLevels.lean` | Intermediate crossing with start strictly inside the prescribed bottom interval |
 | `SixVertexCylinderAlternatingCrossings.lean` | Iterated reflection, distinct cyclically ordered starts, and the count on actual ice configurations |
-| `SixVertexCylinderAlternatingBethe.lean` | Positive exponential lower bound for the prescribed-start alternating event |
+| `SixVertexCylinderAlternatingBethe.lean` | Exponential lower bounds for the alternating event and the product after revealing the zero-crossing clusters |
+| `SixVertexCylinderDomainProduct.lean` | Exact bijection between exterior-conditioned heights and their component restrictions |
+| `SixVertexCylinderAlternatingExploration.lean` | Choice of a realized exploration and the conditional product over unrevealed components |
+| `SixVertexCylinderClusterSeparation.lean` | Distinct components of the high crossings, product indexed by their starts and the six-row width bound |
 
 ## Finite Bethe roots
 
@@ -562,6 +568,42 @@ factor in the remaining $arepsilon/2$ at fixed width. The export
 arithmetic hypotheses. The audit also proves positivity for an actual
 four-crossing event with $W=8$ and $K=2$.
 
+### Conditional product after revealing the zero-crossing clusters
+
+Fix prescribed alternating starts with $n$ crossings at height zero and
+$n$ crossings at height $Kgeq4$. We reveal the components of height at
+most one containing the zero starts and the heights on these components.
+Using finite averaging, we choose a realized observation for which the
+conditional alternating-event probability is at least its original
+probability. This proves the selection in DCKMO (4.3).
+
+On the unrevealed face set, we restrict the exterior-conditioned height
+ensemble to its connected components under edge adjacency. We prove that
+any collection of realized component restrictions determines an admissible
+height with the fixed exterior. Hence these restrictions have the product
+of their uniform laws. Every high crossing lies in the component of its
+starting face, and the zero crossings persist under the revelation.
+
+We preserve the signs of the through paths in the intermediate crossing
+argument. To separate two high starts, we choose one upward path in each
+of the two intervening bottom arcs. The periodic difference of the heights
+after the two single-path reversals takes different values at the high
+starts and remains constant along any path in the unrevealed set. We use
+this to prove that the $n$ high crossings start in distinct components.
+Consequently the conditional alternating-event probability is precisely
+the product of the $n$ individual high-crossing probabilities in those
+components. The export
+`eventually_cylinder_alternating_exploration_bethe_lower` gives the same
+exponential lower bound as above for that product, for one realized
+revelation at each sufficiently large height.
+
+The components are disjoint, so the sum of their numbers of faces in a
+row is at most $W$. Across any six prescribed rows, we use this bound to
+choose at least $n/2$ of the components with at most $12W/n$ faces in each
+of the rows. This is the row-count estimate used in the selection of narrow
+domains in DCKMO Lemma 4.3. The assembly of the planar domains and the planar
+crossing probability comparisons are still required.
+
 ### Import and proof maintenance
 
 We move the existing discrete primitives, row flux, cylinder configuration,
@@ -593,16 +635,17 @@ lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderRoote
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderClusterAudit.lean
 lake build SquareIce.SixVertexCylinderAlternatingBethe
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderAlternatingAudit.lean
+lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderExplorationAudit.lean
 ```
 
-The five focused audits check 272 axiom reports and 37 explicit signatures.
+The six focused audits check 300 axiom reports and 39 explicit signatures.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur. We checked all
-75 modules in the current cylinder import closure for proof placeholders,
+78 modules in the current cylinder import closure for proof placeholders,
 custom axioms, unsafe declarations, draft imports and resource-limit
 overrides. The new audit is registered in
-`scripts/verify_square_ice_additions.py`. The new build and the repeated
-cylinder checks are recorded in
-`verification/prop34-cylinder-alternating-20261210.log`.
+`scripts/verify_square_ice_additions.py`. The builds and repeated cylinder checks are recorded in
+`verification/prop34-cylinder-alternating-20261210.log` and
+`verification/prop34-cylinder-exploration-20261210.log`.
 The earlier weighted and row-trace compatibility checks are recorded in
 `verification/prop34-cylinder-height-order-20261209.log`.
 The checks cover the cylinder closure and the named audits.
@@ -623,12 +666,13 @@ files were recovered.
 
 ## Remaining obligations for Proposition 3.4
 
-We have proved the square-ice cylinder estimate through the prescribed-start
-alternating families. We still need the following steps.
+We have proved the square-ice cylinder estimate, the conditioning on the
+zero-crossing clusters, the product over distinct high-crossing components,
+and the width count on prescribed rows. We still need the following steps.
 
 - Transfer the cylinder estimate to the uniform planar high-height circuit
-  estimate. This uses the explored domains, slice estimates and planar
-  crossing comparisons in DCKMO Theorem 1.7 and Theorem 1.4, as used in
+  estimate. This requires constructing the planar slice domains and proving
+  their crossing comparisons in DCKMO Theorem 1.7 and Theorem 1.4, as used in
   DKKLM (295).
 - Prove the buffered, exterior-conditioned rectangle estimate of DKKLM
   Lemma 19.1 and apply it in the quadratic arm estimate.
