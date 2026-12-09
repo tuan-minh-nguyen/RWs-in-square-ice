@@ -1,3 +1,4 @@
+import SquareIce.SixVertexCylinderBetheFreeEnergy
 import SquareIce.SixVertexBetheFreeEnergy
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheFiniteRoots
@@ -9,6 +10,8 @@ set_option warningAsError true
 open MeasureTheory Set
 open scoped ENNReal BigOperators
 open SquareIce.SixVertexBethe
+open SquareIce.Environment.Torus.SixVertexRowTrace
+open SquareIce.Environment.Torus.SixVertexRowTrace.CylinderHalfEdge
 
 example : (∫⁻ x, iceBetheDensity univ x) = ENNReal.ofReal (1 / 2) :=
   lintegral_iceBetheDensity_univ
@@ -103,7 +106,7 @@ example {N n : ℕ → ℕ} (hN : ∀ k, 0 < N k) (hnN : ∀ k, 2 * n k ≤ N k)
   exists_iceBetheRoots_logarithmic_limit hN hnN hlim
 
 example {N k n : ℕ} (hN : 0 < N) (hhalf : 2*k = N)
-    (hkeven : Even k) (hneven : Even n) (hnN : 2*n ≤ N) :
+    (hkeven : Even k) (hneven : Even n) (hnN : n ≤ N) :
     letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) :=
       SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty (by omega)
     letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N n) :=
@@ -112,7 +115,7 @@ example {N k n : ℕ} (hN : 0 < N) (hhalf : 2*k = N)
       Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N n 1))/(N : ℝ);
     -(2*iceBetheLogIntegralError N) ≤ d ∧
       d ≤ iceBetheQuadraticConstant*(1/2-(n : ℝ)/N)^2 + 2*iceBetheLogIntegralError N :=
-  iceBethe_spectral_freeEnergy_quadratic hN hhalf hkeven hneven hnN
+  iceBethe_spectral_freeEnergy_quadratic_all hN hhalf hkeven hneven hnN
 
 example {N n : ℕ} (hN : 0 < N) (hnN : 2*n ≤ N) (heven : Even n) :
     letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N n) :=
@@ -127,6 +130,27 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2*n ≤ N) (heven : Even n) :
         (∫ y in s, (iceBetheDensity s y).toReal *
           ((1/2)*Real.log (1+(3/4)/Real.sinh y^2)))| ≤ iceBetheLogIntegralError N :=
   exists_iceBetheRoots_spectral_logIntegral hN hnN heven
+
+example {N k n : ℕ} (hN : 0 < N) (hhalf : 2*k = N)
+    (hkeven : Even k) (hneven : Even n) (hnN : n ≤ N) {ε : ℝ} (hε : 0 < ε) :
+    letI : Nonempty (RowSector N k) := rowSector_nonempty (by omega)
+    letI : Nonempty (RowSector N n) := rowSector_nonempty (by omega)
+    ∃ M : ℕ, ∀ m : ℕ, M ≤ m →
+      Real.exp (-(iceBetheQuadraticConstant*(1/2-(n : ℝ)/N)^2+
+        2*iceBetheLogIntegralError N+ε)*(N : ℝ)*((m : ℝ)+1)) ≤
+      cylinderSectorPartition 1 N m n / cylinderSectorPartition 1 N m k :=
+  cylinderSectorPartition_bethe_lower hN hhalf hkeven hneven hnN hε
+
+example {N L : ℕ} (hwidth : 4 ∣ N+1) (hL : 0 < L) (hLeven : Even L)
+    (hLwidth : 2*L ≤ N+1) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in Filter.atTop,
+      Real.exp (-(iceBetheQuadraticConstant*((L : ℝ)/((N+1 : ℕ):ℝ))^2 +
+        2*iceBetheLogIntegralError (N+1) + 2*Real.log 2/(L : ℝ) + ε)*
+        ((N+1 : ℕ):ℝ)*((m : ℝ)+2)) ≤
+      (Nat.card {η : CylinderSectorConfig (N+1) (m+1) ((N+1)/2) //
+        η.IceRule ∧ HasSeparatedVerticalLevels η L} : ℝ) /
+        cylinderSectorPartition 1 (N+1) (m+1) ((N+1)/2) :=
+  eventually_cylinder_level_bethe_lower hwidth hL hLeven hLwidth hε
 
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
@@ -310,3 +334,12 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2*n ≤ N) (heven : Even n) :
 #print axioms ASM.Paper.Ice.local_interchange
 #print axioms ASM.Paper.Perron.continuation
 #print axioms ASM.Paper.Perron.positive_of_common_phase
+
+#print axioms SquareIce.SixVertexBethe.interlaced_compl_iff
+#print axioms SquareIce.SixVertexBethe.transferMatrix_one_compl
+#print axioms SquareIce.SixVertexBethe.rowSectorComplementEquiv
+#print axioms SquareIce.SixVertexBethe.sectorTransferMatrix_one_compl
+#print axioms SquareIce.SixVertexBethe.sectorSpectralRadius_one_compl
+#print axioms SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic_all
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderSectorPartition_bethe_lower
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_level_bethe_lower

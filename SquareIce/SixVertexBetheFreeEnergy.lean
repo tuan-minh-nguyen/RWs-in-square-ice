@@ -54,5 +54,28 @@ theorem iceBethe_spectral_freeEnergy_quadratic {N k n : ℕ} (hN : 0 < N)
   constructor <;> linarith [(abs_le.mp hbase).1,(abs_le.mp hbase).2,
     (abs_le.mp hbound).1,(abs_le.mp hbound).2,hcomp.1,hcomp.2]
 
+theorem iceBethe_spectral_freeEnergy_quadratic_all {N k n : ℕ} (hN : 0 < N)
+    (hhalf : 2*k = N) (hkeven : Even k) (hneven : Even n) (hn : n ≤ N) :
+    letI : Nonempty (RowSector N k) := rowSector_nonempty (by omega)
+    letI : Nonempty (RowSector N n) := rowSector_nonempty hn
+    let d := (Real.log (sectorSpectralRadius N k 1) - Real.log (sectorSpectralRadius N n 1))/(N : ℝ);
+    -(2*iceBetheLogIntegralError N) ≤ d ∧
+      d ≤ iceBetheQuadraticConstant*(1/2-(n : ℝ)/N)^2 + 2*iceBetheLogIntegralError N := by
+  let : Nonempty (RowSector N k) := rowSector_nonempty (by omega)
+  let : Nonempty (RowSector N n) := rowSector_nonempty hn
+  by_cases hlow : 2*n ≤ N
+  · exact iceBethe_spectral_freeEnergy_quadratic hN hhalf hkeven hneven hlow
+  · let : Nonempty (RowSector N (N-n)) := rowSector_nonempty (Nat.sub_le N n)
+    have hevenN : Even N := ⟨k,by omega⟩
+    have heven : Even (N-n) := (Nat.even_sub hn).mpr ⟨fun _ => hneven,fun _ => hevenN⟩
+    have hbound := iceBethe_spectral_freeEnergy_quadratic hN hhalf hkeven heven (by omega : 2*(N-n) ≤ N)
+    have hsq : (1/2-((N-n : ℕ):ℝ)/N)^2 = (1/2-(n : ℝ)/N)^2 := by
+      rw [Nat.cast_sub hn]
+      have hNr : (N : ℝ) ≠ 0 := by positivity
+      field_simp [hNr]
+      ring
+    rw [sectorSpectralRadius_one_compl hn,hsq] at hbound
+    exact hbound
+
 end
 end SquareIce.SixVertexBethe

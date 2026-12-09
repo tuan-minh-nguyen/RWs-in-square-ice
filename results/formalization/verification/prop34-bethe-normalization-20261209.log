@@ -1,28 +1,18 @@
-$ lake build SquareIce.SixVertexBetheFreeEnergy
-✔ [3541/3562] Built SquareIce.BetheAnsatz.StripKernels (10s)
-✔ [3542/3562] Built SquareIce.SixVertexBetheQuadratic (11s)
-✔ [3543/3562] Built SquareIce.BetheAnsatz.BethePhase (7.3s)
-✔ [3544/3562] Built SquareIce.BetheAnsatz.RealMomentum (4.6s)
-✔ [3545/3562] Built SquareIce.BetheAnsatz.RealBetheRoots (6.3s)
-✔ [3546/3562] Built SquareIce.BetheAnsatz.PhaseRatios (4.3s)
-✔ [3547/3562] Built SquareIce.BetheAnsatz.FourierSlater (6.3s)
-✔ [3548/3562] Built SquareIce.SixVertexBethePhaseBridge (6.9s)
-✔ [3549/3562] Built SquareIce.BetheAnsatz.PeriodicWeights (6.1s)
-✔ [3550/3562] Built SquareIce.BetheAnsatz.QuantumEquations (5.9s)
-✔ [3551/3562] Built SquareIce.BetheAnsatz.SectorConnectivity (4.9s)
-✔ [3552/3562] Built SquareIce.BetheAnsatz.BetheJacobian (5.9s)
-✔ [3553/3562] Built SquareIce.SixVertexBetheTransferBridge (9.0s)
-✔ [3554/3562] Built SquareIce.BetheAnsatz.SectorWave (8.1s)
-✔ [3555/3562] Built SquareIce.BetheAnsatz.ImplicitBethe (5.4s)
-✔ [3556/3562] Built SquareIce.BetheAnsatz.FreeFermion (7.2s)
-✔ [3557/3562] Built SquareIce.BetheAnsatz.AdmissibleRoots (4.4s)
-✔ [3558/3562] Built SquareIce.BetheAnsatz.BetheFamily (4.0s)
-✔ [3559/3562] Built SquareIce.SixVertexBethePerron (4.4s)
-✔ [3560/3562] Built SquareIce.SixVertexBetheSpectral (5.2s)
-✔ [3561/3562] Built SquareIce.SixVertexBetheSpectralLog (4.7s)
-✔ [3562/3562] Built SquareIce.SixVertexBetheFreeEnergy (4.7s)
-Build completed successfully (3562 jobs).
-$ lake env python3 /tmp/check_square_ice_lean.py tests/square_ice/SixVertexBetheNormalizationAudit.lean
+Proposition 3.4 focused cylinder and Bethe verification
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+All 68 transitive project targets were built sequentially with lake build.
+The final target was: lake build SquareIce.SixVertexCylinderBetheFreeEnergy
+All targets passed (1909.9 seconds total).
+One inherited style warning: TorusLimit/TorusLimit.lean:189, let preferred over letI.
+No new theorem-module warnings occurred.
+
+Scoped source scan: 68 modules, 13887 lines; no placeholders, custom axioms,
+unsafe declarations, or resource-limit overrides.
+
+Command: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
+Expected: 190 axiom reports and 16 explicit statement examples.
+
 'SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -265,4 +255,18 @@ $ lake env python3 /tmp/check_square_ice_lean.py tests/square_ice/SixVertexBethe
 'ASM.Paper.Ice.local_interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ASM.Paper.Perron.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ASM.Paper.Perron.positive_of_common_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
-Lean exited 0 in 4.8s at 3616 MiB peak RSS
+'SquareIce.SixVertexBethe.interlaced_compl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SixVertexBethe.transferMatrix_one_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SixVertexBethe.rowSectorComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SixVertexBethe.sectorTransferMatrix_one_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SixVertexBethe.sectorSpectralRadius_one_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderSectorPartition_bethe_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_level_bethe_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Lean exited 0 in 76.1s at 5062 MiB peak RSS

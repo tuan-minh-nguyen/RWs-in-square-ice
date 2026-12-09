@@ -1,5 +1,6 @@
 import SquareIce.BetheAnsatz.PeriodicWeights
 import SquareIce.SixVertexTransferMatrix
+import Mathlib.LinearAlgebra.Matrix.Reindex
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -135,6 +136,87 @@ theorem cyclicWeight_one_eq_transferMatrix (N : ℕ) (s t : Bits N) :
       by_cases h₂ : InterlacedLE (bitState N t) (bitState N s)
     · exact (he (interlacedLE_both _ _ h₁ h₂)).elim
     all_goals simp [he,h₁,h₂]
+
+private theorem cnt_compl_add {N : ℕ} (x : Finset (Fin N)) (t : Fin N) :
+    cnt xᶜ t + cnt x t = t.val+1 := by
+  have h₁ : xᶜ.filter (· ≤ t) = Finset.Iic t \ x := by ext i; simp [and_comm]
+  have h₂ : x.filter (· ≤ t) = Finset.Iic t ∩ x := by ext i; simp [and_comm]
+  rw [cnt,cnt,h₁,h₂,Finset.card_sdiff_add_card_inter,Fin.card_Iic]
+
+private theorem interlacedLE_compl_iff {N : ℕ} (x y : Finset (Fin N)) :
+    InterlacedLE xᶜ yᶜ ↔ InterlacedLE y x := by
+  rw [interlacedLE_iff,interlacedLE_iff]
+  have hx : x.card ≤ N := by simpa using Finset.card_le_card (Finset.subset_univ x)
+  have hy : y.card ≤ N := by simpa using Finset.card_le_card (Finset.subset_univ y)
+  simp only [Finset.card_compl,Fintype.card_fin]
+  constructor
+  · rintro ⟨hc,h⟩
+    refine ⟨by omega,fun t => ?_⟩
+    have hh := h t
+    have hxt := cnt_compl_add x t
+    have hyt := cnt_compl_add y t
+    omega
+  · rintro ⟨hc,h⟩
+    refine ⟨by omega,fun t => ?_⟩
+    have hh := h t
+    have hxt := cnt_compl_add x t
+    have hyt := cnt_compl_add y t
+    omega
+
+theorem interlaced_compl_iff {N : ℕ} (x y : Finset (Fin N)) :
+    Interlaced xᶜ yᶜ ↔ Interlaced x y := by
+  simp only [Interlaced,interlacedLE_compl_iff,or_comm]
+
+theorem transferMatrix_one_compl {N : ℕ} (x y : Finset (Fin N)) :
+    transferMatrix N 1 xᶜ yᶜ = transferMatrix N 1 x y := by
+  have hc : xᶜ=yᶜ ↔ x=y := by
+    constructor
+    · intro h
+      simpa only [compl_compl] using congrArg (fun s : Finset (Fin N) => sᶜ) h
+    · exact congrArg (fun s : Finset (Fin N) => sᶜ)
+  simp only [transferMatrix,hc,interlaced_compl_iff,one_pow]
+
+def rowSectorComplementEquiv {N n : ℕ} (hn : n ≤ N) : RowSector N n ≃ RowSector N (N-n) where
+  toFun x := ⟨x.valᶜ,by simp only [Finset.card_compl,Fintype.card_fin,x.property]⟩
+  invFun x := ⟨x.valᶜ,by simp only [Finset.card_compl,Fintype.card_fin,x.property,Nat.sub_sub_self hn]⟩
+  left_inv x := by apply Subtype.ext; simp
+  right_inv x := by apply Subtype.ext; simp
+
+theorem sectorTransferMatrix_one_compl {N n : ℕ} (hn : n ≤ N) (x y : RowSector N n) :
+    sectorTransferMatrix N (N-n) 1 (rowSectorComplementEquiv hn x) (rowSectorComplementEquiv hn y) =
+      sectorTransferMatrix N n 1 x y := transferMatrix_one_compl x.val y.val
+
+private theorem radius_greatest_abs_spectrum {N n : ℕ} [Nonempty (RowSector N n)] :
+    IsGreatest ((fun t : ℝ => |t|) '' spectrum ℝ (sectorTransferMatrix N n 1))
+      (sectorSpectralRadius N n 1) := by
+  let hA := sectorTransferMatrix_isHermitian N n 1
+  have he : spectrum ℝ (sectorTransferMatrix N n 1) = Set.range hA.eigenvalues := by
+    simpa only [RCLike.ofReal_real_eq_id,Set.image_id] using hA.spectrum_eq_image_range
+  rw [he]
+  obtain ⟨i,_,hi⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (fun j => |hA.eigenvalues j|)
+  refine ⟨⟨hA.eigenvalues i,⟨i,rfl⟩,hi.symm⟩,?_⟩
+  rintro t ⟨u,⟨j,rfl⟩,rfl⟩
+  exact Finset.le_sup' (fun j => |hA.eigenvalues j|) (mem_univ j)
+
+theorem sectorSpectralRadius_one_compl {N n : ℕ} (hn : n ≤ N)
+    [Nonempty (RowSector N n)] [Nonempty (RowSector N (N-n))] :
+    sectorSpectralRadius N (N-n) 1 = sectorSpectralRadius N n 1 := by
+  let e := rowSectorComplementEquiv hn
+  have he : Matrix.reindexAlgEquiv ℝ ℝ e (sectorTransferMatrix N n 1) =
+      sectorTransferMatrix N (N-n) 1 := by
+    ext x y
+    change sectorTransferMatrix N n 1 (e.symm x) (e.symm y) = _
+    have hh := (sectorTransferMatrix_one_compl hn (e.symm x) (e.symm y)).symm
+    change _ = sectorTransferMatrix N (N-n) 1 (e (e.symm x)) (e (e.symm y)) at hh
+    simpa only [Equiv.apply_symm_apply] using hh
+  have hs : spectrum ℝ (sectorTransferMatrix N (N-n) 1) =
+      spectrum ℝ (sectorTransferMatrix N n 1) := by
+    rw [←he]
+    exact AlgEquiv.spectrum_eq (Matrix.reindexAlgEquiv ℝ ℝ e) _
+  have h₁ := radius_greatest_abs_spectrum (N := N) (n := n)
+  have h₂ := radius_greatest_abs_spectrum (N := N) (n := N-n)
+  rw [hs] at h₂
+  exact h₂.unique h₁
 
 end
 end SquareIce.SixVertexBethe

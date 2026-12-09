@@ -1,13 +1,14 @@
-# Proposition 3.4: spectral identification and quadratic free-energy comparison
+# Proposition 3.4: spectral comparison and two-level cylinder estimate
 
 Proposition 3.4 remains open. We have proved existence, uniqueness and
 quantitative condensation of the finite square-ice Bethe roots and their
 uniform logarithmic approximation. For every even sector up to half filling,
 we have now proved a positive eigenvector, the identification with the
 dominant eigenvalue of the existing row matrix, and the exact logarithmic
-formula. We have also proved the finite-width quadratic comparison below.
-The alternating cylinder crossings and the planar probability estimates
-remain open obligations.
+formula. Using arrow reversal, we extend the finite-width quadratic comparison
+to every feasible even sector. We also prove a positive exponential lower
+bound for the actual two-level cylinder crossing event. The construction of
+many alternating crossings and the planar probability estimates remain open.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -85,10 +86,11 @@ statements listed here.
 | `SixVertexBetheLogIntegral.lean` | Uniform logarithmic approximation with an explicit error tending to zero |
 | `SixVertexBethePhaseBridge.lean` | Equality of the real momentum and normalized square-ice phase |
 | `SixVertexBethePerron.lean` | Positive eigenvector from the constructed roots, including half filling |
-| `SixVertexBetheTransferBridge.lean` | Exact equality of the two unit-weight row matrices |
+| `SixVertexBetheTransferBridge.lean` | Exact equality of the two unit-weight row matrices, arrow-reversal equivalence and complementary-sector spectral symmetry |
 | `SixVertexBetheSpectral.lean` | Dominant-eigenvalue identification and lower bound `2` |
 | `SixVertexBetheSpectralLog.lean` | Exact logarithmic spectral formula and uniform continuum approximation |
-| `SixVertexBetheFreeEnergy.lean` | Finite-width quadratic comparison with explicit error |
+| `SixVertexBetheFreeEnergy.lean` | Finite-width quadratic comparison for every feasible even sector, with explicit error |
+| `SixVertexCylinderBetheFreeEnergy.lean` | Actual cylinder partition-ratio bound and positive two-level crossing probability estimate |
 
 ## Finite Bethe roots
 
@@ -168,7 +170,7 @@ $D\leq 1/(2N)+D/3$, and hence $D\leq 3/(4N)$.
 This is a direct distribution-function form of quantitative condensation
 for the square-ice equations in arXiv:2012.11675v2, (15), (16), and (19).
 The logarithmic approximation below addresses the singular expression.
-The transfer-matrix eigenvalue identification remains open.
+The dominant-eigenvalue identification for even sectors is proved below.
 
 We also proved, for the same actual finite roots,
 
@@ -271,7 +273,7 @@ $$
 \leq C\left(\frac12-M([-q,q])\right)^2.
 $$
 
-For $N>0$ divisible by four and every even $n$ with $2n\leq N$, we prove
+For $N>0$ divisible by four and every even $n$ with $n\leq N$, we prove
 
 $$
 -2E_N\leq
@@ -280,11 +282,15 @@ $$
 $$
 
 The exact export is
-`SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic`.
+`SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic_all`.
 Its parameters specify positive width, a half-filled even sector, and a
 feasible even comparison sector. All analytic and spectral ingredients are
 proved. The error $E_N$ is the explicit function above, with $E_N\to0$.
-The two $\log2/N$ terms cancel in the comparison.
+The two $\log2/N$ terms cancel in the comparison. We prove the exact
+identity $\rho_{N,N-n}=\rho_{N,n}$ by complementing every row state,
+proving the equality of the matrix entries, and transporting the real
+spectrum through matrix reindexing. Thus the comparison also covers sectors
+above half filling.
 
 The algebraic Bethe-vector, free-fermion and analytic-continuation proofs are
 adapted from [evgobmm/asm-limit-shape](https://github.com/evgobmm/asm-limit-shape/tree/f21b45c8cce49f0710ca18be35f2a0efac2f9320)
@@ -309,27 +315,69 @@ proof. We now share the real driving bound across the real and nonnegative
 extended-real proofs. We factored the repeated Fubini integrability proof,
 measure-integral conversion, and symmetric-interval membership check.
 
+### Two-level cylinder probability
+
+Write $Z_{N,m,n}=\texttt{cylinderSectorPartition}(1,N,m,n)$ for the
+partition function of the actual arrow configurations on the cylinder of
+width $N$, with $m$ vertex rows and $n$ up arrows in every row. For even $n$,
+$0\leq n\leq N$, and $N>0$ divisible by four, we prove that for every
+$\varepsilon>0$, for all sufficiently large $m$,
+
+$$
+\frac{Z_{N,m,n}}{Z_{N,m,N/2}}
+\geq\exp\left[-\left(C\left(\frac12-\frac nN\right)^2
++2E_N+\varepsilon\right)N(m+1)\right].
+$$
+
+For $W>0$ divisible by four, even $L>0$, and $2L\leq W$, let $P_{W,m,L}$
+be the proportion of balanced ice configurations on the cylinder with $m+1$
+vertex rows that have two vertical level paths at heights $H$ and $H+L$ for
+some integer $H$. The path event is precisely the existing
+`CylinderHalfEdge.HasSeparatedVerticalLevels`. We prove that for every
+$\varepsilon>0$, for all sufficiently large $m$,
+
+$$
+P_{W,m,L}\geq\exp\left[-\left(
+C\left(\frac LW\right)^2+2E_W+\frac{2\log2}{L}+\varepsilon
+\right)W(m+2)\right].
+$$
+
+We construct the comparison sector $n=W/2+L$, establish its evenness and
+feasibility, and apply the exact strip-reversal count. We prove that both
+partition functions and the event probability are strictly positive before
+exponentiating the logarithmic estimate. No partition-limit, spectral or
+probability lower-bound hypothesis is assumed in these two exports:
+
+- `cylinderSectorPartition_bethe_lower`;
+- `eventually_cylinder_level_bethe_lower`.
+
+They are in `SquareIce.Environment.Torus.SixVertexRowTrace`. The source is
+[Duminil-Copin, Karrila, Manolescu and Oulamara, DOI 10.4171/JEMS/1436](https://doi.org/10.4171/JEMS/1436),
+Section 4.1 and Lemma 4.2. The event has two separated levels; the alternating
+family in Proposition 4.1 still requires the conditional boundary comparison.
+
 ## Validation and recovery
 
 Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexBetheFreeEnergy
+lake build SquareIce.SixVertexCylinderBetheFreeEnergy
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 182 declaration axiom reports and fourteen explicit final
+The focused audit checks 190 declaration axiom reports and sixteen explicit final
 signatures, including the quadratic, finite-root, quantitative-condensation, root-separation,
-logarithmic-limit and actual spectral free-energy theorems.
+logarithmic-limit, actual spectral free-energy, actual cylinder partition-ratio
+and positive two-level probability theorems.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur in their axiom
-reports. The 52 analytic and finite spectral modules were scanned for
+reports. All 68 project modules in the new cylinder theorem's dependency closure were scanned for
 placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. No full repository build or complete
 audit registry was rerun in the restored checkout.
 
-The counters below refer only to these 52 analytic and finite spectral modules:
+The counters below refer only to these 68 modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -349,11 +397,12 @@ files were recovered.
 
 The continuum estimates, finite-root construction, quantitative condensation,
 logarithmic approximation, even-sector spectral identification and finite-width
-quadratic comparison above are proved. To finish Proposition 3.4, we still
+quadratic comparison and two-level cylinder estimate above are proved. To
+finish Proposition 3.4, we still
 need:
 
-- the integration of the finite-width spectral comparison with the construction
-  of many alternating cylinder height crossings, as in DCKMO Section 4.1;
+- the conditional boundary comparison and construction of many alternating
+  cylinder height crossings, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.

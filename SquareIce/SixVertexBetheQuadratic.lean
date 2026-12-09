@@ -10,8 +10,8 @@ set_option warningAsError true
 Using the exponential density comparison and the exact omitted-mass
 identity, we prove the quadratic bound for the continuum integral in
 arXiv:2012.11675v2, (22), (58), and (60), at square ice. The identification
-with the finite-cylinder spectral free energy remains a separate step
-in Proposition 3.4.
+with the finite-cylinder spectral expression is proved in
+`SixVertexBetheSpectralLog` and used in `SixVertexBetheFreeEnergy`.
 -/
 
 open MeasureTheory Set Filter
