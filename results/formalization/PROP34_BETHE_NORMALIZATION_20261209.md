@@ -10,8 +10,10 @@ to every feasible even sector. We also prove a positive exponential lower
 bound for the actual two-level cylinder crossing event. The construction of
 many alternating crossings and the planar probability estimates remain open.
 The exact conditioned cylinder height comparison and reflection inequality
-are also now proved; identifying the explored domains in the crossing
-induction remains an obligation.
+are also now proved. We also construct the rotation bijection and prove
+the lower bound with the lower crossing starting at a prescribed bottom
+face. Identifying the explored domains in the crossing induction remains
+an obligation.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -95,6 +97,7 @@ statements listed here.
 | `SixVertexBetheFreeEnergy.lean` | Finite-width quadratic comparison for every feasible even sector, with explicit error |
 | `SixVertexCylinderBetheFreeEnergy.lean` | Actual cylinder partition-ratio bound and positive two-level crossing probability estimate |
 | `SixVertexCylinderHeightOrder.lean` | Exact finite height/arrow correspondence, conditioned boundary comparison and reflection inequality |
+| `SixVertexCylinderRootedLevels.lean` | Rotation bijection, transport of level crossings and the fixed-root count bound |
 
 ## Finite Bethe roots
 
@@ -360,6 +363,45 @@ They are in `SquareIce.Environment.Torus.SixVertexRowTrace`. The source is
 Section 4.1 and Lemma 4.2. The event has two separated levels; the alternating
 family in Proposition 4.1 still requires the conditional boundary comparison.
 
+### A prescribed bottom face
+
+We construct the exact horizontal shift of a normalized height:
+
+$$
+(\tau_r h)(i,j)=h(i+r,j)-h(r,0),
+$$
+
+where addition of columns is modulo the cylinder width. We prove that this
+map is a bijection of the actual balanced height ensemble. We transport the
+vertical paths explicitly. For every two-level configuration, we choose
+the initial face of a lower-level path and rotate it to column zero.
+Using the finite covering count, we prove
+
+$$
+\#\{\text{two-level ice configurations}\}
+\leq W\,\#\{\text{ice configurations with a level-zero crossing
+starting at column zero and another crossing at level }L\}.
+$$
+
+The exact export is `card_cylinder_rooted_levels_lower`. The configurations
+on both sides are the existing ice-rule arrow configurations. Using the
+proved two-level estimate, for the same $W,L,\varepsilon$ and all
+sufficiently large $m$, we further prove
+
+$$
+P^{\mathrm{root}}_{W,m,L}
+\geq\frac1W\exp\left[-\left(
+C\left(\frac LW\right)^2+2E_W+\frac{2\log2}{L}+\varepsilon
+\right)W(m+2)\right].
+$$
+
+Here $P^{\mathrm{root}}_{W,m,L}$ is the proportion of actual balanced ice
+configurations with those two crossings. The export is
+`eventually_rooted_cylinder_level_bethe_lower`. The rooted-path predicate
+prescribes the first face as $(0,0)$, and retains the same top boundary and
+adjacency as the previous level-crossing predicate. This is the rotation
+step of DCKMO Proposition 4.1. The alternating-family induction remains open.
+
 ### Conditioned cylinder heights
 
 We now prove the boundary comparison on the actual balanced cylinder
@@ -436,24 +478,26 @@ Validation used Lean 4.33.1 and the unchanged Mathlib pin
 lake build SquareIce.SixVertexCylinderBetheFreeEnergy SquareIce.SixVertexCylinderHeightOrder
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderHeightOrderAudit.lean
+lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderRootedLevelsAudit.lean
 ```
 
-The two focused audits check 205 declaration axiom reports and twenty explicit final
+The three focused audits check 213 declaration axiom reports and twenty-four explicit final
 signatures, including the quadratic, finite-root, quantitative-condensation, root-separation,
 logarithmic-limit, actual spectral free-energy, actual cylinder partition-ratio
 and positive two-level probability theorems, and the actual conditioned
-cylinder comparison and reflection statements.
+cylinder comparison, reflection, rotation, and fixed-root probability statements.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur in their axiom
-reports. All 74 project modules in the focused proof and compatibility scopes were scanned for
+reports. All 75 project modules in the focused proof and compatibility scopes were scanned for
 placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. The legacy weighted-root and row-trace modules were also rebuilt, and their
 existing registered audits passed with warnings treated as errors. The
 declaration-preservation checks and these compatibility replays are recorded
-in `verification/prop34-cylinder-height-order-20261209.log`. No full repository
+in `verification/prop34-cylinder-height-order-20261209.log`. The rotation and
+fixed-root checks are in `verification/prop34-cylinder-rooted-levels-20261209.log`. No full repository
 build or complete audit registry was rerun in the restored checkout.
 
-The counters below refer only to these 74 modules:
+The counters below refer only to these 75 modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -473,8 +517,8 @@ files were recovered.
 
 The continuum estimates, finite-root construction, quantitative condensation,
 logarithmic approximation, even-sector spectral identification and finite-width
-quadratic comparison, two-level cylinder estimate, and exact conditioned
-height comparison and reflection above are proved. To finish Proposition 3.4,
+quadratic comparison, two-level and fixed-root cylinder estimates, and exact
+conditioned height comparison and reflection above are proved. To finish Proposition 3.4,
 we still
 need:
 

@@ -152,6 +152,17 @@ example {N L : ℕ} (hwidth : 4 ∣ N+1) (hL : 0 < L) (hLeven : Even L)
         cylinderSectorPartition 1 (N+1) (m+1) ((N+1)/2) :=
   eventually_cylinder_level_bethe_lower hwidth hL hLeven hLwidth hε
 
+example {N L : ℕ} (hwidth : 4 ∣ N+1) (hL : 0 < L) (hLeven : Even L)
+    (hLwidth : 2*L ≤ N+1) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in Filter.atTop,
+      Real.exp (-(iceBetheQuadraticConstant*((L : ℝ)/((N+1 : ℕ):ℝ))^2 +
+        2*iceBetheLogIntegralError (N+1) + 2*Real.log 2/(L : ℝ) + ε)*
+        ((N+1 : ℕ):ℝ)*((m : ℝ)+2))/((N+1 : ℕ):ℝ) ≤
+      (Nat.card {ω : CylinderSectorConfig (N+1) (m+1) ((N+1)/2) //
+        ω.IceRule ∧ HasRootedSeparatedVerticalLevels ω.heightFunction L} : ℝ) /
+        cylinderSectorPartition 1 (N+1) (m+1) ((N+1)/2) :=
+  eventually_rooted_cylinder_level_bethe_lower hwidth hL hLeven hLwidth hε
+
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_univ_le_of_mem_compl_Icc
@@ -343,3 +354,5 @@ example {N L : ℕ} (hwidth : 4 ∣ N+1) (hL : 0 < L) (hLeven : Even L)
 #print axioms SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic_all
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderSectorPartition_bethe_lower
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_level_bethe_lower
+
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_rooted_cylinder_level_bethe_lower

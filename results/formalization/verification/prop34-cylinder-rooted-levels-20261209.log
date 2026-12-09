@@ -1,0 +1,34 @@
+Proposition 3.4 prescribed-root cylinder levels
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+Current focused proof and compatibility scope: 75 modules, 14784 lines.
+No placeholders, custom axioms, unsafe declarations or resource-limit overrides.
+Three focused audits: 213 axiom reports, 24 explicit source-facing examples.
+Only propext, Classical.choice and Quot.sound occur.
+The existing 43-report weighted and 70-report row-trace compatibility audits
+remain verified from the preceding import-refactor batch; their sources did not change.
+No frozen manuscript root was closed. Proposition 3.4 remains open.
+
+Actual module build:
+✔ [3589/3590] Built SquareIce.SixVertexCylinderRootedLevels (4.8s)
+✔ [3590/3590] Built SquareIce.SixVertexCylinderBetheFreeEnergy (4.2s)
+Build completed successfully (3590 jobs).
+
+Command: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderRootedLevelsAudit.lean
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightShift' depends on axioms: [propext]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightShiftEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightShiftEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.HasRootedVerticalLevelCrossing' depends on axioms: [propext, Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.HasRootedSeparatedVerticalLevels' depends on axioms: [propext,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.exists_shift_rooted_separated_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.card_cylinder_rooted_levels_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Lean exited 0 in 17.9s at 3391 MiB peak RSS

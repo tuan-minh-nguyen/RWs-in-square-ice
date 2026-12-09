@@ -65,6 +65,7 @@ def code_only(source: str) -> str:
 LOGS = ROOT / "results" / "formalization" / "verification"
 LOGS.mkdir(parents=True, exist_ok=True)
 AUDITS = [
+    "SixVertexCylinderRootedLevelsAudit.lean",
     "SixVertexCylinderHeightOrderAudit.lean",
     "SixVertexBetheNormalizationAudit.lean",
     "ActualFiniteGreenKuboAudit.lean",

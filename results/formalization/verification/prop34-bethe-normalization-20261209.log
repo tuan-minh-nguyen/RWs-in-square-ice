@@ -1,13 +1,12 @@
-Proposition 3.4 focused Bethe and cylinder verification after import refactor
+Proposition 3.4 focused Bethe and cylinder verification, including prescribed-root levels
 Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 
 lake build SquareIce.SixVertexCylinderBetheFreeEnergy
-Fresh target: 5.3 seconds, passed with no warnings.
-Its transitive project closure has 68 modules and 12848 lines.
+The transitive project closure has 70 modules and 13640 lines.
 No placeholders, custom axioms, unsafe declarations or resource-limit overrides.
 
 Command: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
-Expected: 190 axiom reports and 16 explicit statement examples.
+Expected: 191 axiom reports and 17 explicit statement examples.
 
 'SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one' depends on axioms: [propext,
  Classical.choice,
@@ -265,4 +264,7 @@ Expected: 190 axiom reports and 16 explicit statement examples.
 'SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_level_bethe_lower' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Lean exited 0 in 4.7s at 3620 MiB peak RSS
+'SquareIce.Environment.Torus.SixVertexRowTrace.eventually_rooted_cylinder_level_bethe_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Lean exited 0 in 4.9s at 3635 MiB peak RSS

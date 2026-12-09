@@ -1,4 +1,4 @@
-import SquareIce.SixVertexCylinderPathHeight
+import SquareIce.SixVertexCylinderRootedLevels
 import SquareIce.SixVertexBetheFreeEnergy
 
 set_option autoImplicit false
@@ -11,7 +11,9 @@ We combine the proved quadratic spectral estimate with the cylinder partition
 limits and strip-reversal count. The two-level event is exactly
 `CylinderHalfEdge.HasSeparatedVerticalLevels`: two vertical height crossings
 whose height values differ by `L`. We prove a positive exponential lower bound
-for its probability under the uniform balanced cylinder law.
+for its probability under the uniform balanced cylinder law. Using the proved
+rotation bijection, we also bound the probability that the lower crossing
+starts at the bottom face in column zero.
 
 Source: Duminil-Copin, Karrila, Manolescu and Oulamara,
 DOI 10.4171/JEMS/1436, Section 4.1 and Lemma 4.2.
@@ -122,6 +124,32 @@ theorem eventually_cylinder_level_bethe_lower {N L : ℕ} (hwidth : 4 ∣ N+1)
   rw [←Real.exp_log (hP m)]
   apply Real.exp_le_exp.mpr
   nlinarith only [hmul]
+
+theorem eventually_rooted_cylinder_level_bethe_lower {N L : ℕ} (hwidth : 4 ∣ N+1)
+    (hL : 0 < L) (hLeven : Even L) (hLwidth : 2*L ≤ N+1) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop,
+      Real.exp (-(iceBetheQuadraticConstant*((L : ℝ)/((N+1 : ℕ):ℝ))^2 +
+        2*iceBetheLogIntegralError (N+1) + 2*Real.log 2/(L : ℝ) + ε)*
+        ((N+1 : ℕ):ℝ)*((m : ℝ)+2))/((N+1 : ℕ):ℝ) ≤
+      (Nat.card {ω : CylinderSectorConfig (N+1) (m+1) ((N+1)/2) //
+        ω.IceRule ∧ HasRootedSeparatedVerticalLevels ω.heightFunction L} : ℝ) /
+        cylinderSectorPartition 1 (N+1) (m+1) ((N+1)/2) := by
+  have hhalf : 2*((N+1)/2)=N+1 := by obtain ⟨t,ht⟩ := hwidth;omega
+  have hW : (0 : ℝ) < ((N+1 : ℕ):ℝ) := by positivity
+  have hZ (m : ℕ) : 0 ≤ cylinderSectorPartition 1 (N+1) (m+1) ((N+1)/2) := by
+    rw [cylinderSectorPartition_one]
+    positivity
+  filter_upwards [eventually_cylinder_level_bethe_lower hwidth hL hLeven hLwidth hε] with m hm
+  have hc := card_cylinder_rooted_levels_lower (m := m) hhalf L
+  have hcr : (Nat.card {ω : CylinderSectorConfig (N+1) (m+1) ((N+1)/2) //
+        ω.IceRule ∧ HasSeparatedVerticalLevels ω L} : ℝ) ≤
+      ((N+1 : ℕ):ℝ)*(Nat.card {ω : CylinderSectorConfig (N+1) (m+1) ((N+1)/2) //
+        ω.IceRule ∧ HasRootedSeparatedVerticalLevels ω.heightFunction L} : ℝ) := by exact_mod_cast hc
+  have hd := div_le_div_of_nonneg_right hcr (hZ m)
+  have hh := hm.trans hd
+  apply (div_le_iff₀ hW).mpr
+  convert hh using 1
+  ring
 
 end
 end SquareIce.Environment.Torus.SixVertexRowTrace
