@@ -38,15 +38,7 @@ theorem lintegral_iceBetheDrive : ∫⁻ x, iceBetheDrive x = 1 / 3 := by
 
 theorem iceBetheDrive_le_one (x : ℝ) : iceBetheDrive x ≤ 1 := by
   rw [iceBetheDrive, ← ENNReal.ofReal_one]
-  apply ENNReal.ofReal_le_ofReal
-  unfold iceBetheWeight
-  refine (div_le_one (by positivity)).2 ?_
-  have hs : Real.sqrt 3 ≤ 2 := by
-    rw [Real.sqrt_le_left (by norm_num)]
-    norm_num
-  have hc := Real.one_le_cosh (2 * x)
-  have hp := Real.two_le_pi
-  nlinarith
+  exact ENNReal.ofReal_le_ofReal (iceBetheWeight_le_one x)
 
 /-- Integration against `ξ(x - y)` over a set of rapidities. -/
 def iceBetheOperator (s : Set ℝ) (f : ℝ → ℝ≥0∞) (x : ℝ) : ℝ≥0∞ :=

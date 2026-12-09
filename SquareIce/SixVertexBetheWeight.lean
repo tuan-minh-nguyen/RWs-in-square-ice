@@ -28,6 +28,16 @@ theorem iceBetheWeight_pos (x : ℝ) : 0 < iceBetheWeight x := by
   unfold iceBetheWeight
   positivity
 
+theorem iceBetheWeight_le_one (x : ℝ) : iceBetheWeight x ≤ 1 := by
+  unfold iceBetheWeight
+  refine (div_le_one (by positivity)).2 ?_
+  have hs : Real.sqrt 3 ≤ 2 := by
+    rw [Real.sqrt_le_left (by norm_num)]
+    norm_num
+  have hc := Real.one_le_cosh (2 * x)
+  have hp := Real.two_le_pi
+  nlinarith
+
 theorem iceBetheWeight_neg (x : ℝ) : iceBetheWeight (-x) = iceBetheWeight x := by
   simp [iceBetheWeight, mul_neg]
 

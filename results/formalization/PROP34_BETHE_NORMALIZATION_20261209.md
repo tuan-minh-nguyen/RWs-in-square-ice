@@ -1,8 +1,10 @@
-# Proposition 3.4: continuum quadratic estimate and finite Bethe roots
+# Proposition 3.4: continuum estimate and quantitative Bethe-root condensation
 
 Proposition 3.4 remains open. We have proved the quadratic estimate for the
 square-ice continuum Bethe integral and existence and uniqueness of the
 symmetric strictly ordered finite Bethe roots, including half filling.
+We have also proved the uniform distribution-function error bound $3/(4N)$
+for the finite roots and the matching constructed continuum measure.
 The identification with the finite-cylinder spectral free energy and the
 planar probability estimates remain open obligations.
 
@@ -75,6 +77,10 @@ statements listed here.
 | `SixVertexBetheTailExponential.lean` | Mass-deficit and density-difference estimates |
 | `SixVertexBetheQuadratic.lean` | Quadratic continuum free-energy integral estimate |
 | `SixVertexBetheFiniteRoots.lean` | Existence, uniqueness, symmetry and strict ordering of finite roots |
+| `SixVertexBetheCDFComparison.lean` | Phase-integral comparison by distribution functions, with coefficient `1/3` |
+| `SixVertexBetheCounting.lean` | Empirical measure and clipped counting-function error `1/(2N)` |
+| `SixVertexBetheContinuumCounting.lean` | Continuum measure, symmetry, derivative equation and clipped distribution identity |
+| `SixVertexBetheCondensation.lean` | Uniform distribution-function error `3/(4N)` in every sector |
 
 ## Finite Bethe roots
 
@@ -117,25 +123,70 @@ arXiv:2012.11675v2](https://arxiv.org/abs/2012.11675v2), equations (10), (19),
 Appendix A.1, and Section 3.1, Remark 13. We specialize to square ice, where
 the normalized interaction phase is $-\Phi$.
 
+### Quantitative condensation
+
+For every $N>0$ and $2n\leq N$, we construct the finite roots above and a
+rapidity set $s$ with $M(s)=n/N$. At half filling we take $s=\mathbb R$;
+otherwise we take the unique nonnegative cutoff $q$ with
+$s=[-q,q]$ and $M(s)=n/N$. Write
+
+$$
+\mu_{N,n}=\frac1N\sum_{i=0}^{n-1}\delta_{\lambda_i},
+\quad \nu_s(dy)=\mathbf1_s(y)r_s(y)\,dy.
+$$
+
+We proved
+
+$$
+\sup_{t\in\mathbb R}\left|
+\mu_{N,n}(({-\infty},t])-\nu_s(({-\infty},t])
+\right|\leq\frac{3}{4N}.
+$$
+
+The exact exported declaration is
+`SquareIce.SixVertexBethe.exists_iceBetheRoots_quantitative_condensation`.
+It assumes only $N>0$ and $2n\leq N$. Both the roots and the normalized
+continuum measure are constructed. The audit also checks this statement
+with the continuum distribution written as its literal density integral.
+
+We prove the clipped counting-function error $1/(2N)$ directly from the
+ordered roots and the exact finite equations. For two finite measures of
+the same mass, we prove the phase-integral bound by one third of their
+uniform distribution-function difference. We prove the continuum clipped
+counting identity for both finite symmetric intervals and the full line.
+For the uniform difference $D$ we then have
+$D\leq 1/(2N)+D/3$, and hence $D\leq 3/(4N)$.
+
+This is a direct distribution-function form of quantitative condensation
+for the square-ice equations in arXiv:2012.11675v2, (15), (16), and (19).
+It does not identify the transfer-matrix eigenvalue or by itself justify
+passage to its logarithmic expression at the singular point.
+
+We removed an unused action-term lemma and an unused local positivity
+proof. We now share the real driving bound across the real and nonnegative
+extended-real proofs. We factored the repeated Fubini integrability proof,
+measure-integral conversion, and symmetric-interval membership check.
+
 ## Validation and recovery
 
 Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexBetheFiniteRoots SquareIce.SixVertexBetheQuadratic
+lake build SquareIce.SixVertexBetheCondensation SquareIce.SixVertexBetheQuadratic
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 83 public declarations and seven explicit final
-signatures, including the complete quadratic theorem and the finite-root theorem. Only `propext`,
-`Classical.choice`, and `Quot.sound` occur in their axiom reports. The thirteen
+The focused audit checks 113 public declarations and eight explicit final
+signatures, including the quadratic, finite-root and quantitative-condensation theorems.
+Only `propext`,
+`Classical.choice`, and `Quot.sound` occur in their axiom reports. The seventeen
 modules were scanned for placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. No full repository build or complete
 audit registry was rerun in the restored checkout.
 
-The counters below refer only to these thirteen Bethe modules:
+The counters below refer only to these seventeen Bethe modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -154,18 +205,20 @@ files were recovered.
 ## Remaining obligations for Proposition 3.4
 
 The continuum quadratic integral estimate and finite-root existence,
-uniqueness, symmetry and strict ordering above are proved. To finish
+uniqueness, symmetry, strict ordering and quantitative condensation above
+are proved. To finish
 Proposition 3.4, we still need:
 
 - the Bethe eigenvector construction, nonvanishing and identification of
-  the dominant transfer-matrix eigenvalue, together with quantitative
-  condensation of the roots and sufficient control to transfer the
-  continuum estimate to the width-dependent cylinder spectral free energy;
+  the dominant transfer-matrix eigenvalue;
+- passage to the logarithmic eigenvalue expression, including control at
+  its singular point, and the width-dependent cylinder free-energy bound;
 - the construction of many alternating height crossings from the verified
   two-level cylinder comparison, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.
 
-The continuum and finite-root theorems do not discharge these spectral and planar
+The continuum and quantitative-condensation theorems do not discharge
+these spectral and planar
 probability obligations.

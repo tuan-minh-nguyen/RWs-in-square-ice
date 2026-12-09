@@ -1,5 +1,6 @@
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheFiniteRoots
+import SquareIce.SixVertexBetheCondensation
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -44,6 +45,23 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
         ((i : ℝ) - ((n : ℝ) - 1) / 2) / (N : ℝ)) ∧
       StrictMono x ∧ ∀ i, x i.rev = -x i :=
   existsUnique_symmetric_strictMono_iceBetheRoots hN hnN
+
+example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
+    ∃ (x : Fin n → ℝ) (s : Set ℝ),
+      (∀ i, iceBethePhase (x i) + (∑ j, iceBethePhase (x i - x j)) / (N : ℝ) =
+        ((i : ℝ) - ((n : ℝ) - 1) / 2) / (N : ℝ)) ∧
+      (s = univ ∨ ∃ q : ℝ, 0 ≤ q ∧ s = Icc (-q) q) ∧
+      iceBetheMass s = (n : ℝ) / N ∧
+      ∀ t, |iceBetheEmpiricalCDF N x t -
+        (∫ y in s ∩ Iic t, (iceBetheDensity s y).toReal)| ≤ 3 / (4 * (N : ℝ)) := by
+  obtain ⟨x,s,hx,hshape,hm,hbound⟩ := exists_iceBetheRoots_quantitative_condensation hN hnN
+  have hs : MeasurableSet s := by
+    rcases hshape with rfl | ⟨q,_,rfl⟩
+    · exact MeasurableSet.univ
+    · exact measurableSet_Icc
+  refine ⟨x,s,hx,hshape,hm,fun t => ?_⟩
+  rw [← iceBetheMeasure_real hs measurableSet_Iic]
+  exact hbound t
 
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
@@ -128,3 +146,33 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_strictMono
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_symmetric
 #print axioms SquareIce.SixVertexBethe.existsUnique_symmetric_strictMono_iceBetheRoots
+#print axioms SquareIce.SixVertexBethe.iceBetheWeight_le_one
+#print axioms SquareIce.SixVertexBethe.iceBethePhase_abs_le
+#print axioms SquareIce.SixVertexBethe.integrable_iceBethePhase_sub
+#print axioms SquareIce.SixVertexBethe.iceBethePhase_integral_cdf_bound
+#print axioms SquareIce.SixVertexBethe.iceBetheCounting
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalCDF
+#print axioms SquareIce.SixVertexBethe.strictMono_iceBetheCounting
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalCDF_bounds
+#print axioms SquareIce.SixVertexBethe.iceBetheCounting_empirical_bound
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalMeasure
+#print axioms SquareIce.SixVertexBethe.instIsFiniteMeasureIceBetheEmpiricalMeasure
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalMeasure_mass
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalMeasure_integral
+#print axioms SquareIce.SixVertexBethe.iceBetheEmpiricalMeasure_Iic
+#print axioms SquareIce.SixVertexBethe.iceBetheMeasure
+#print axioms SquareIce.SixVertexBethe.instIsFiniteMeasureIceBetheMeasure
+#print axioms SquareIce.SixVertexBethe.iceBetheMeasure_mass
+#print axioms SquareIce.SixVertexBethe.iceBetheDensity_neg_Icc
+#print axioms SquareIce.SixVertexBethe.iceBetheDensity_neg_univ
+#print axioms SquareIce.SixVertexBethe.integral_iceBetheMeasure
+#print axioms SquareIce.SixVertexBethe.iceBetheDensity_eq_integral
+#print axioms SquareIce.SixVertexBethe.iceBetheMeasure_real
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumCounting
+#print axioms SquareIce.SixVertexBethe.hasDerivAt_iceBetheContinuumCounting
+#print axioms SquareIce.SixVertexBethe.strictMono_iceBetheContinuumCounting
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumCounting_Icc_cdf
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumCounting_univ_cdf
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_cdf_Icc
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_cdf_univ
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_quantitative_condensation

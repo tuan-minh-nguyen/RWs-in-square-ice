@@ -56,9 +56,6 @@ private theorem hasDerivAt_iceBetheActionTerm (x : ℝ) :
 private theorem continuous_iceBetheActionTerm : Continuous iceBetheActionTerm :=
   continuous_iff_continuousAt.mpr fun x => (hasDerivAt_iceBetheActionTerm x).continuousAt
 
-private theorem iceBetheActionTerm_zero : iceBetheActionTerm 0 = 0 := by
-  simp [iceBetheActionTerm]
-
 private theorem iceBetheActionTerm_neg (x : ℝ) :
     iceBetheActionTerm (-x) = iceBetheActionTerm x := by
   have h := intervalIntegral.integral_comp_neg (f := iceBethePhase) (a := (0 : ℝ)) (b := x)
@@ -164,7 +161,7 @@ private theorem bethe_pair_abs_le {n : ℕ} (x : Fin n → ℝ) :
         apply sum_le_sum
         intro j _
         by_cases h : i = j
-        · subst j; simp; ring_nf; exact le_rfl
+        · subst j; simp [two_mul]
         · simpa only [h, if_false, sub_zero, sub_zero, zero_sub, abs_neg] using
             abs_sub_le (x i) 0 (x j)
       _ = _ := by simp [sum_sub_distrib, sum_add_distrib]
@@ -201,7 +198,6 @@ private theorem betheAction_coercive {N n : ℕ} (hN : 0 < N) (hn : 0 < n)
     apply (div_lt_iff₀ hd).mpr
     linarith
   obtain ⟨a, hta, ha⟩ := exists_between ht
-  have ha0 : 0 < a := (div_nonneg (by linarith : (0 : ℝ) ≤ n - 1) hd.le).trans_lt hta
   have hc : 0 < a - (1 / 2 - a) * ((n : ℝ) - 1) / (N : ℝ) := by
     have h := (div_lt_iff₀ hd).mp hta
     apply sub_pos.mpr

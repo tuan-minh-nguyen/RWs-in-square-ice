@@ -1,3 +1,4 @@
+import SquareIce.SixVertexBetheCondensation
 import SquareIce.SixVertexBetheFiniteRoots
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheLogWeight
