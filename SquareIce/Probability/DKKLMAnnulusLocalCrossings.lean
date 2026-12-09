@@ -1,3 +1,4 @@
+import Mathlib.Topology.Path
 import SquareIce.Probability.DKKLMAnnulusTileHits
 import SquareIce.TorusLimit.RadialCellCrossing
 
@@ -16,14 +17,6 @@ open Set
 open SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing
 
 namespace SquareIce.SeparatedAnnulusGrid
-
-private theorem dist_gridCentre_le_of_mem_gridTile {x z : ℝ × ℝ} {a : ℝ} {u : ℤ × ℤ}
-    (hz : z ∈ gridTile x a u) : dist z (gridCentre x a u) ≤ a := by
-  rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff]
-  exact ⟨abs_le.mpr ⟨by dsimp [gridCentre]; linarith [hz.1.1],
-      by dsimp [gridCentre]; linarith [hz.1.2]⟩,
-    abs_le.mpr ⟨by dsimp [gridCentre]; linarith [hz.2.1],
-      by dsimp [gridCentre]; linarith [hz.2.2]⟩⟩
 
 private theorem dist_gridCentre_gt_of_large_radius {x z : ℝ × ℝ} {a : ℝ} (ha : 0 ≤ a)
     {m : ℕ} {u : ℤ × ℤ} (hu : u ∈ annulusGrid m)

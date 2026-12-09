@@ -81,6 +81,14 @@ theorem exists_gridTile_of_radius {x z : ℝ × ℝ} {a : ℝ} (ha : 0 < a) {m :
       ⟨abs_sub_le_of_mem_inner ha hi₁ htile.1, abs_sub_le_of_mem_inner ha hi₂ htile.2⟩)
   exact ⟨⟨u, hu⟩, htile⟩
 
+theorem dist_gridCentre_le_of_mem_gridTile {x z : ℝ × ℝ} {a : ℝ} {u : ℤ × ℤ}
+    (hz : z ∈ gridTile x a u) : dist z (gridCentre x a u) ≤ a := by
+  rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff]
+  exact ⟨abs_le.mpr ⟨by dsimp [gridCentre]; linarith [hz.1.1],
+      by dsimp [gridCentre]; linarith [hz.1.2]⟩,
+    abs_le.mpr ⟨by dsimp [gridCentre]; linarith [hz.2.1],
+      by dsimp [gridCentre]; linarith [hz.2.2]⟩⟩
+
 private theorem dist_lt_of_mem_same_tile {x z w : ℝ × ℝ} {a : ℝ} {u : ℤ × ℤ}
     (hz : z ∈ gridTile x a u) (hw : w ∈ gridTile x a u) :
     dist z w < 2 * a := by
@@ -88,15 +96,15 @@ private theorem dist_lt_of_mem_same_tile {x z w : ℝ × ℝ} {a : ℝ} {u : ℤ
   exact ⟨abs_lt.mpr ⟨by linarith [hz.1.1, hw.1.2], by linarith [hz.1.2, hw.1.1]⟩,
     abs_lt.mpr ⟨by linarith [hz.2.1, hw.2.2], by linarith [hz.2.2, hw.2.1]⟩⟩
 
-/-- A continuous path joining the inner and outer parts of this annulus
-visits at least `m` distinct tiles. The sampled radii are spaced by one
-tile width. -/
-theorem exists_injective_gridTile_hits {x : ℝ × ℝ} {a : ℝ} (ha : 0 < a) {m : ℕ}
+/-- A continuous path has distinct tiles at the specified radial levels,
+which are spaced by one tile width. -/
+theorem exists_injective_gridTile_hits_at_radii {x : ℝ × ℝ} {a : ℝ} (ha : 0 < a) {m : ℕ}
     (γ : ℝ → ℝ × ℝ) (hγ : ContinuousOn γ (Set.Icc 0 1))
     (hstart : dist (γ 0) x ≤ (4 * (m : ℝ) + 1) * a)
     (hend : (6 * (m : ℝ) - 1) * a ≤ dist (γ 1) x) :
     ∃ u : Fin m ↪ annulusGrid m, ∃ t : Fin m → ℝ,
-      ∀ i, t i ∈ Set.Icc 0 1 ∧ γ (t i) ∈ gridTile x a (u i).1 := by
+      ∀ i, t i ∈ Set.Icc 0 1 ∧ γ (t i) ∈ gridTile x a (u i).1 ∧
+        dist (γ (t i)) x = (4 * (m : ℝ) + 2 * (i : ℝ) + 1) * a := by
   let radius (i : Fin m) : ℝ := (4 * (m : ℝ) + 2 * (i : ℝ) + 1) * a
   have hcont : ContinuousOn (fun t => dist (γ t) x) (Set.Icc 0 1) :=
     continuous_dist.comp_continuousOn (hγ.prodMk continuousOn_const)
@@ -136,7 +144,64 @@ theorem exists_injective_gridTile_hits {x : ℝ × ℝ} {a : ℝ} (ha : 0 < a) {
     rcases lt_trichotomy i j with hlt | heq | hgt
     · exact False.elim (horder hlt h)
     · exact heq
-    · exact False.elim (horder hgt h.symm)⟩, t, fun i => ⟨ht i, hu i⟩⟩
+    · exact False.elim (horder hgt h.symm)⟩, t, fun i => ⟨ht i, hu i, hrad i⟩⟩
+
+/-- A continuous path joining the inner and outer parts of this annulus
+visits at least `m` distinct tiles. -/
+theorem exists_injective_gridTile_hits {x : ℝ × ℝ} {a : ℝ} (ha : 0 < a) {m : ℕ}
+    (γ : ℝ → ℝ × ℝ) (hγ : ContinuousOn γ (Set.Icc 0 1))
+    (hstart : dist (γ 0) x ≤ (4 * (m : ℝ) + 1) * a)
+    (hend : (6 * (m : ℝ) - 1) * a ≤ dist (γ 1) x) :
+    ∃ u : Fin m ↪ annulusGrid m, ∃ t : Fin m → ℝ,
+      ∀ i, t i ∈ Set.Icc 0 1 ∧ γ (t i) ∈ gridTile x a (u i).1 := by
+  obtain ⟨u, t, ht⟩ := exists_injective_gridTile_hits_at_radii ha γ hγ hstart hend
+  exact ⟨u, t, fun i => ⟨(ht i).1, (ht i).2.1⟩⟩
+
+/-- Omitting the first two radial levels leaves `m - 2` distinct tiles.
+Their local inner squares of radius `a + 1` stay strictly between the
+global clipped radii `4 * m * a + 1` and `8 * m * a - 1`. -/
+theorem exists_injective_gridTile_hits_between_clipped_radii {x : ℝ × ℝ}
+    {a : ℝ} (ha : 2 ≤ a) {m : ℕ} (hm : 2 ≤ m)
+    (γ : ℝ → ℝ × ℝ) (hγ : ContinuousOn γ (Set.Icc 0 1))
+    (hstart : dist (γ 0) x = 4 * (m : ℝ) * a + 1)
+    (hend : dist (γ 1) x = 8 * (m : ℝ) * a - 1) :
+    ∃ u : Fin (m - 2) ↪ annulusGrid m, ∃ t : Fin (m - 2) → ℝ,
+      ∀ i, t i ∈ Set.Icc 0 1 ∧ γ (t i) ∈ gridTile x a (u i).1 ∧
+        Metric.closedBall (gridCentre x a (u i).1) (a + 1) ⊆
+          {z | 4 * (m : ℝ) * a + 1 < dist z x ∧ dist z x < 8 * (m : ℝ) * a - 1} := by
+  have ha' : 0 < a := by linarith
+  have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have haend : (6 * (m : ℝ) - 1) * a ≤ dist (γ 1) x := by
+    rw [hend]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hm') (sub_nonneg.mpr ha)]
+  obtain ⟨u, t, h⟩ := exists_injective_gridTile_hits_at_radii ha' γ hγ
+    (by rw [hstart]; nlinarith) haend
+  let skip : Fin (m - 2) ↪ Fin m :=
+    ⟨fun i => ⟨i.val + 2, by have hi := i.isLt; omega⟩,
+      fun i j hij => Fin.ext (by have he := congrArg Fin.val hij; dsimp at he; omega)⟩
+  refine ⟨skip.trans u, t ∘ skip, fun i => ⟨(h (skip i)).1, (h (skip i)).2.1, ?_⟩⟩
+  intro z hz
+  let c := gridCentre x a (u (skip i)).1
+  have hz' : dist z c ≤ a + 1 := hz
+  have hvisit : dist (γ (t (skip i))) c ≤ a :=
+    dist_gridCentre_le_of_mem_gridTile (h (skip i)).2.1
+  have hlower : dist (γ (t (skip i))) x ≤ a + (a + 1) + dist z x := by
+    calc
+      _ ≤ dist (γ (t (skip i))) c + dist c x := dist_triangle _ _ _
+      _ ≤ a + (dist c z + dist z x) := add_le_add hvisit (dist_triangle _ _ _)
+      _ ≤ _ := by rw [dist_comm c z]; linarith
+  rw [(h (skip i)).2.2] at hlower
+  have hn : 2 ≤ (skip i).val := by change 2 ≤ i.val + 2; omega
+  have hskip : (2 : ℝ) ≤ (skip i : ℝ) := by exact_mod_cast hn
+  refine ⟨by nlinarith [mul_nonneg (sub_nonneg.mpr hskip) ha'.le], ?_⟩
+  have hzbox : z ∈ enlargedGridBox x a (u (skip i)).1 := by
+    have hout : dist z c ≤ 2 * a := hz'.trans (by linarith)
+    rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff] at hout
+    exact hout
+  have hupper : max |z.1 - x.1| |z.2 - x.2| ≤ (6 * (m : ℝ) + 1) * a :=
+    enlargedGridBox_subset_square ha'.le (u (skip i)).2 hzbox
+  rw [← Real.dist_eq, ← Real.dist_eq, ← Prod.dist_eq] at hupper
+  nlinarith [mul_nonneg (sub_nonneg.mpr hm') (sub_nonneg.mpr ha)]
 
 /-- Counting incidences in the opposite order preserves all visits when
 each member of a family selects distinct tiles. -/

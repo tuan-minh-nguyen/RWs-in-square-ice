@@ -1981,6 +1981,9 @@ import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
 import SquareIce.Probability.DKKLMSquareIntermediateCircuits
 import SquareIce.Probability.DKKLMSquarePolarWindow
+import SquareIce.Probability.DKKLMSquarePeriodicCircuitLaw
+import SquareIce.TorusLimit.DKKLMCircuitChain
+import SquareIce.TorusLimit.DKKLMCircuitChainLaw
 import SquareIce.Analysis.CellInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedMoserDoubling
@@ -2578,6 +2581,10 @@ import SquareIce.Probability.PositiveCommonInteriorClient
 import SquareIce.Components.O1ExactCrossingSourceTransfer
 import SquareIce.Probability.DKKLMSeparatedGridTail
 import SquareIce.Probability.DKKLMAnnulusLocalCrossings
+import SquareIce.Probability.DKKLMAnnulusAlternatingSubpaths
+import SquareIce.Probability.DKKLMAnnulusScaleProduct
+import SquareIce.Probability.DKKLMAnnulusArmCapacity
+import SquareIce.Probability.DKKLMRectanglePathOrder
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.Probability.RaySpinkaStoppedProposition41
 import SquareIce.Components.O1PhysicalCrossingInterface
