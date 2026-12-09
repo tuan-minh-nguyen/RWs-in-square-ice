@@ -1,6 +1,6 @@
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheFiniteRoots
-import SquareIce.SixVertexBetheCondensation
+import SquareIce.SixVertexBetheLogIntegral
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -75,6 +75,31 @@ example {N n : ℕ} (hN : 0 < N) {x : Fin n → ℝ}
         Real.log (2 * ((N : ℝ) + n)) := by
   have hi := iceBetheRoots_ne_zero_of_even hN hx hn i
   exact ⟨hi,iceBetheRoots_abs_ge hN hx i hi,iceBetheRoots_logWeight_le hN hx i⟩
+
+example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
+    ∃ (x : Fin n → ℝ) (s : Set ℝ),
+      (∀ i, iceBethePhase (x i) + (∑ j, iceBethePhase (x i - x j)) / (N : ℝ) =
+        ((i : ℝ) - ((n : ℝ) - 1) / 2) / (N : ℝ)) ∧
+      (s = univ ∨ ∃ q : ℝ, 0 ≤ q ∧ s = Icc (-q) q) ∧
+      iceBetheMass s = (n : ℝ) / N ∧
+      |(∑ i, (1 / 2) * Real.log (1 + (3 / 4) / Real.sinh (x i) ^ 2)) / (N : ℝ) -
+        (∫ y in s, (iceBetheDensity s y).toReal *
+          ((1 / 2) * Real.log (1 + (3 / 4) / Real.sinh y ^ 2)))| ≤
+        (3 / 2) * (∫ y in Ioo (-(1 / (2 * (N : ℝ)))) (1 / (2 * (N : ℝ))),
+          (1 / 2) * Real.log (1 + (3 / 4) / Real.sinh y ^ 2)) +
+        (5 / (2 * (N : ℝ))) * Real.log (6 * (N : ℝ)) := by
+  exact exists_iceBetheRoots_log_integral hN hnN
+
+example {N n : ℕ → ℕ} (hN : ∀ k, 0 < N k) (hnN : ∀ k, 2 * n k ≤ N k)
+    (hlim : Filter.Tendsto N Filter.atTop Filter.atTop) :
+    ∃ (x : ∀ k, Fin (n k) → ℝ) (s : ℕ → Set ℝ),
+      (∀ k, IceBetheRoots (N k) (n k) (x k) ∧
+        (s k = univ ∨ ∃ q : ℝ, 0 ≤ q ∧ s k = Icc (-q) q) ∧
+        iceBetheMass (s k) = (n k : ℝ) / N k) ∧
+      Filter.Tendsto (fun k => (∑ i, iceBetheLogWeight (x k i)) / (N k : ℝ) -
+        (∫ y in s k, (iceBetheDensity (s k) y).toReal * iceBetheLogWeight y))
+        Filter.atTop (nhds 0) :=
+  exists_iceBetheRoots_logarithmic_limit hN hnN hlim
 
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
@@ -195,3 +220,35 @@ example {N n : ℕ} (hN : 0 < N) {x : Fin n → ℝ}
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_abs_ge
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_logWeight_le
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_ne_zero_of_even
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight
+#print axioms SquareIce.SixVertexBethe.iceBetheLogDerivative
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_nonneg
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_neg
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_abs
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_zero
+#print axioms SquareIce.SixVertexBethe.measurable_iceBetheLogWeight
+#print axioms SquareIce.SixVertexBethe.iceBetheLogDerivative_pos
+#print axioms SquareIce.SixVertexBethe.hasDerivAt_iceBetheLogWeight
+#print axioms SquareIce.SixVertexBethe.tendsto_iceBetheLogWeight_atTop
+#print axioms SquareIce.SixVertexBethe.integrableOn_iceBetheLogDerivative
+#print axioms SquareIce.SixVertexBethe.integral_iceBetheLogDerivative
+#print axioms SquareIce.SixVertexBethe.iceBetheCappedLogWeight
+#print axioms SquareIce.SixVertexBethe.strictAntiOn_iceBetheLogWeight
+#print axioms SquareIce.SixVertexBethe.iceBetheCappedLogWeight_nonneg
+#print axioms SquareIce.SixVertexBethe.iceBetheCappedLogWeight_eq
+#print axioms SquareIce.SixVertexBethe.iceBetheCappedLogWeight_le
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_le_log_inv
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_cutoff_le
+#print axioms SquareIce.SixVertexBethe.integrable_iceBetheCappedLogWeight
+#print axioms SquareIce.SixVertexBethe.iceBetheCappedLogWeight_cdf_bound
+#print axioms SquareIce.SixVertexBethe.iceBetheMeasure_le_volume
+#print axioms SquareIce.SixVertexBethe.integrable_iceBetheLogWeight_measure
+#print axioms SquareIce.SixVertexBethe.iceBetheLogWeight_cap_error
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_log_cap_error
+#print axioms SquareIce.SixVertexBethe.iceBetheLogIntegralError
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_log_integral_Icc
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_log_integral_univ
+#print axioms SquareIce.SixVertexBethe.tendsto_iceBetheLogWeight_small_integral
+#print axioms SquareIce.SixVertexBethe.tendsto_iceBetheLogIntegralError
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_log_integral
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_logarithmic_limit

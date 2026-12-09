@@ -1,10 +1,12 @@
-# Proposition 3.4: continuum estimate and quantitative Bethe-root condensation
+# Proposition 3.4: continuum estimate and logarithmic Bethe-root limit
 
 Proposition 3.4 remains open. We have proved the quadratic estimate for the
 square-ice continuum Bethe integral and existence and uniqueness of the
 symmetric strictly ordered finite Bethe roots, including half filling.
 We have also proved the uniform distribution-function error bound $3/(4N)$
 for the finite roots and the matching constructed continuum measure.
+We have proved the uniform logarithmic approximation with an explicit error
+tending to zero, including half filling.
 The identification with the finite-cylinder spectral free energy and the
 planar probability estimates remain open obligations.
 
@@ -69,7 +71,7 @@ statements listed here.
 | `SixVertexBetheComparison.lean` | Nested rapidity-set and tail comparisons |
 | `SixVertexBetheMass.lean` | Continuity and existence of a finite cutoff |
 | `SixVertexBetheNormalization.lean` | Exact omitted-mass identity and unique cutoff |
-| `SixVertexBetheLogWeight.lean` | Logarithmic and exponentially weighted integrability |
+| `SixVertexBetheLogWeight.lean` | Logarithmic integrability, derivative, capped function and cutoff estimates |
 | `SixVertexBetheCriticalMoment.lean` | Critical hyperbolic-cosine and exponential moments |
 | `SixVertexBetheDrivingBounds.lean` | Translated driving bounds and correction estimates |
 | `SixVertexBetheExponentialConvolution.lean` | Exact convolution correction |
@@ -81,6 +83,7 @@ statements listed here.
 | `SixVertexBetheCounting.lean` | Empirical measure and clipped counting-function error `1/(2N)`, root separation and logarithmic-factor bound |
 | `SixVertexBetheContinuumCounting.lean` | Continuum measure, symmetry, derivative equation and clipped distribution identity |
 | `SixVertexBetheCondensation.lean` | Uniform distribution-function error `3/(4N)` in every sector |
+| `SixVertexBetheLogIntegral.lean` | Uniform logarithmic approximation with an explicit error tending to zero |
 
 ## Finite Bethe roots
 
@@ -159,8 +162,8 @@ $D\leq 1/(2N)+D/3$, and hence $D\leq 3/(4N)$.
 
 This is a direct distribution-function form of quantitative condensation
 for the square-ice equations in arXiv:2012.11675v2, (15), (16), and (19).
-It does not identify the transfer-matrix eigenvalue or by itself justify
-passage to its logarithmic expression at the singular point.
+The logarithmic approximation below addresses the singular expression.
+The transfer-matrix eigenvalue identification remains open.
 
 We also proved, for the same actual finite roots,
 
@@ -180,10 +183,47 @@ $$
 
 The last formula is interpreted using the same real-valued representative
 at zero as in the continuum theorem. When $n$ is even, we establish that
-the zero value is never evaluated. These bounds are steps toward control
-of the singular logarithmic eigenvalue expression; convergence of that
-expression is still open. We added the proofs to the existing counting
-module.
+the zero value is never evaluated. Using these bounds and the distribution-function estimate, we prove
+the logarithmic approximation below. The root bounds remain in the
+existing counting module.
+
+### Logarithmic approximation
+
+For every $N>0$ and $2n\leq N$, we construct the roots and matching set $s$
+above and prove
+
+$$
+\left|\frac1N\sum_{i=0}^{n-1}\mathcal L(\lambda_i)
+-\int_s r_s(y)\mathcal L(y)\,dy\right|\leq E_N,
+$$
+
+where
+
+$$
+E_N=\frac32\int_{-1/(2N)}^{1/(2N)}\mathcal L(y)\,dy
++\frac5{2N}\log(6N),\quad E_N\longrightarrow0.
+$$
+
+The exact exports are `exists_iceBetheRoots_log_integral` and
+`exists_iceBetheRoots_logarithmic_limit` in `SquareIce.SixVertexBethe`.
+The latter constructs roots and matching sets along every sequence of
+positive widths tending to infinity with $2n\leq N$. No root-existence or
+logarithmic-convergence hypothesis occurs in either theorem.
+
+We cap the logarithmic function at $a=1/(2(N+n))$. Using Fubini and the
+positive derivative factor, we bound the capped integral difference by
+twice the distribution-function error times $\mathcal L(a)$. Using root
+separation, we prove that the empirical cap error is at most
+$\mathcal L(a)/N$, accounting for a possible single zero root in odd
+sectors. We bound the continuum measure by $3/2$ times Lebesgue measure.
+Using absolute integrability and dominated convergence, we prove $E_N\to0$.
+For even $n$, every root is nonzero. For odd $n$, the literal representative
+has $\mathcal L(0)=0$; this remains an approximation theorem for that
+representative, not a transfer-eigenvalue formula.
+
+We centralized the logarithmic function, its measurability and derivative
+in the existing logarithmic module and reused these facts in its old
+integrability proofs.
 
 We removed an unused action-term lemma and an unused local positivity
 proof. We now share the real driving bound across the real and nonnegative
@@ -196,21 +236,21 @@ Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexBetheCondensation SquareIce.SixVertexBetheQuadratic
+lake build SquareIce.SixVertexBetheLogIntegral SquareIce.SixVertexBetheQuadratic
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 119 public declarations and ten explicit final
+The focused audit checks 151 public declarations and twelve explicit final
 signatures, including the quadratic, finite-root, quantitative-condensation, root-separation
-and logarithmic-factor theorems.
+and logarithmic-limit theorems.
 Only `propext`,
-`Classical.choice`, and `Quot.sound` occur in their axiom reports. The seventeen
+`Classical.choice`, and `Quot.sound` occur in their axiom reports. The eighteen
 modules were scanned for placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. No full repository build or complete
 audit registry was rerun in the restored checkout.
 
-The counters below refer only to these seventeen Bethe modules:
+The counters below refer only to these eighteen Bethe modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -229,20 +269,20 @@ files were recovered.
 ## Remaining obligations for Proposition 3.4
 
 The continuum quadratic integral estimate and finite-root existence,
-uniqueness, symmetry, strict ordering and quantitative condensation above
-are proved. To finish
+uniqueness, symmetry, strict ordering, quantitative condensation and the
+uniform logarithmic approximation above are proved. To finish
 Proposition 3.4, we still need:
 
 - the Bethe eigenvector construction, nonvanishing and identification of
   the dominant transfer-matrix eigenvalue;
-- passage to the logarithmic eigenvalue expression, including control at
-  its singular point, and the width-dependent cylinder free-energy bound;
+- the identification of the logarithmic Bethe expression with the spectral
+  expression and the width-dependent cylinder free-energy bound;
 - the construction of many alternating height crossings from the verified
   two-level cylinder comparison, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.
 
-The continuum and quantitative-condensation theorems do not discharge
+The continuum, condensation and logarithmic-approximation theorems do not discharge
 these spectral and planar
 probability obligations.
