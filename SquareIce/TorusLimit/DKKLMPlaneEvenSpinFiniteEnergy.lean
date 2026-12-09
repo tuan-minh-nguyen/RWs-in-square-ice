@@ -239,31 +239,28 @@ def exteriorEvenSpinField (S : Finset Lattice) (s : PlaneSpinState)
     (z : {z : Lattice // EvenFace z ∧ z ∉ S}) : Bool :=
   planeSpin s z.1
 
-private lemma measurable_exteriorEvenSpinField (S : Finset Lattice) :
-    Measurable (exteriorEvenSpinField S) :=
-  measurable_pi_lambda _ (fun z => (continuous_planeSpin z.1).measurable)
+lemma continuous_exteriorEvenSpinField (S : Finset Lattice) :
+    Continuous (exteriorEvenSpinField S) :=
+  continuous_pi fun z => continuous_planeSpin z.1
 
-/-- In an even E8 plane limit at `c = 1`, the probability of any prescribed
-finite even-spin pattern, given any event measurable in the exterior even
-spins, is bounded below in terms of the size of the prescribed set. -/
-theorem inv_pow_mul_le_planePatternCell_inter_exterior_of_tendsto_e8Sequence
-    {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)
-    {π : ProbabilityMeasure PlaneSpinState}
-    (hπ : Tendsto (e8Sequence ∘ φ) atTop (𝓝 π))
-    (S : Finset Lattice) (hS : ∀ z ∈ S, EvenFace z) (ξ : S → Bool)
+lemma measurable_exteriorEvenSpinField (S : Finset Lattice) :
+    Measurable (exteriorEvenSpinField S) :=
+  (continuous_exteriorEvenSpinField S).measurable
+
+/-- A lower bound on the mass of an event tested against exterior spin
+cylinders extends to every measurable event of the exterior spins. -/
+theorem mul_measureReal_exterior_le_inter_of_cylinders
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (S : Finset Lattice)
+    {T : Set PlaneSpinState} (hT : MeasurableSet T) {δ : ℝ} (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1)
+    (hCylinder : ∀ (I : Finset {z : Lattice // EvenFace z ∧ z ∉ S}) (F : Set (I → Bool)),
+      δ * μ.real (exteriorEvenSpinField S ⁻¹' cylinder I F) ≤
+        μ.real (exteriorEvenSpinField S ⁻¹' cylinder I F ∩ T))
     {B : Set ({z : Lattice // EvenFace z ∧ z ∉ S} → Bool)} (hB : MeasurableSet B) :
-    ((32 : ℝ) ^ S.card)⁻¹ * (π : Measure PlaneSpinState).real (exteriorEvenSpinField S ⁻¹' B) ≤
-      (π : Measure PlaneSpinState).real (exteriorEvenSpinField S ⁻¹' B ∩ planePatternCell S ξ) := by
+    δ * μ.real (exteriorEvenSpinField S ⁻¹' B) ≤ μ.real (exteriorEvenSpinField S ⁻¹' B ∩ T) := by
   let U := {z : Lattice // EvenFace z ∧ z ∉ S}
   let f := exteriorEvenSpinField S
-  let μ : Measure PlaneSpinState := π
   let ν : Measure (U → Bool) := μ.map f
-  let T := planePatternCell S ξ
-  let δ : ℝ := ((32 : ℝ) ^ S.card)⁻¹
-  have hδ : 0 ≤ δ := inv_nonneg.mpr (pow_nonneg (by norm_num) _)
-  have hδ₁ : δ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
   have hf := measurable_exteriorEvenSpinField S
-  have hT := (isClopen_planePatternCell S ξ).1.measurableSet
   have : IsFiniteMeasure ν := μ.isFiniteMeasure_map f
   change δ * μ.real (f ⁻¹' B) ≤ μ.real (f ⁻¹' B ∩ T)
   refine le_of_forall_pos_le_add (fun ε hε => ?_)
@@ -286,20 +283,7 @@ theorem inv_pow_mul_le_planePatternCell_inter_exterior_of_tendsto_e8Sequence
     rw [← Set.preimage_symmDiff,
       ← Measure.map_apply hf ((MeasurableSet.cylinder I hF).symmDiff hB)]
     exact hCB
-  let J : Finset Lattice := I.image Subtype.val
-  let G : Set (J → Bool) :=
-    (fun g (z : I) => g ⟨z.1.1, Finset.mem_image_of_mem _ z.2⟩) ⁻¹' F
-  have hJ : ∀ z ∈ J, EvenFace z := by
-    intro z hz
-    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hz
-    exact w.2.1
-  have hdis : Disjoint J S := by
-    rw [Finset.disjoint_left]
-    intro z hz hzS
-    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hz
-    exact w.2.2 hzS
-  have hbound : δ * μ.real A ≤ μ.real (A ∩ T) :=
-    inv_pow_mul_le_planePatternCell_of_tendsto_e8Sequence hφ hπ J S hJ hS hdis G ξ
+  have hbound : δ * μ.real A ≤ μ.real (A ∩ T) := hCylinder I F
   have hB' := hf hB
   have hA₁ := abs_measureReal_sub_le_measureReal_symmDiff
     (μ := μ) hA.nullMeasurableSet hB'.nullMeasurableSet
@@ -317,6 +301,36 @@ theorem inv_pow_mul_le_planePatternCell_inter_exterior_of_tendsto_e8Sequence
   have hmul := mul_le_mul_of_nonneg_left hleft hδ
   have herr := mul_le_mul_of_nonneg_right hδ₁ (show 0 ≤ ε / 2 by positivity)
   linarith
+
+
+/-- In an even E8 plane limit at `c = 1`, the probability of any prescribed
+finite even-spin pattern, given any event measurable in the exterior even
+spins, is bounded below in terms of the size of the prescribed set. -/
+theorem inv_pow_mul_le_planePatternCell_inter_exterior_of_tendsto_e8Sequence
+    {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)
+    {π : ProbabilityMeasure PlaneSpinState}
+    (hπ : Tendsto (e8Sequence ∘ φ) atTop (𝓝 π))
+    (S : Finset Lattice) (hS : ∀ z ∈ S, EvenFace z) (ξ : S → Bool)
+    {B : Set ({z : Lattice // EvenFace z ∧ z ∉ S} → Bool)} (hB : MeasurableSet B) :
+    ((32 : ℝ) ^ S.card)⁻¹ * (π : Measure PlaneSpinState).real (exteriorEvenSpinField S ⁻¹' B) ≤
+      (π : Measure PlaneSpinState).real (exteriorEvenSpinField S ⁻¹' B ∩ planePatternCell S ξ) := by
+  refine mul_measureReal_exterior_le_inter_of_cylinders _ S
+    (isClopen_planePatternCell S ξ).1.measurableSet (by positivity)
+    (inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))) ?_ hB
+  intro I F
+  let J : Finset Lattice := I.image Subtype.val
+  let G : Set (J → Bool) :=
+    (fun g (z : I) => g ⟨z.1.1, Finset.mem_image_of_mem _ z.2⟩) ⁻¹' F
+  have hJ : ∀ z ∈ J, EvenFace z := by
+    intro z hz
+    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hz
+    exact w.2.1
+  have hdis : Disjoint J S := by
+    rw [Finset.disjoint_left]
+    intro z hz hzS
+    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hz
+    exact w.2.2 hzS
+  exact inv_pow_mul_le_planePatternCell_of_tendsto_e8Sequence hφ hπ J S hJ hS hdis G ξ
 
 end
 

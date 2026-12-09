@@ -1980,6 +1980,7 @@ import SquareIce.Probability.DKKLMSquareRegion
 import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
 import SquareIce.Probability.DKKLMSquareIntermediateCircuits
+import SquareIce.Probability.DKKLMSquarePolarWindow
 import SquareIce.Analysis.CellInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedMoserDoubling
@@ -2567,10 +2568,16 @@ import SquareIce.Probability.RaySpinkaProtectedHistoryLimit
 import SquareIce.Probability.RaySpinkaExactProposition41GlobalMass
 import SquareIce.Components.O1SaturatedPhysicalBandClient
 import SquareIce.Probability.RaySpinkaRetainedHistorySecondOutsideIn
+import SquareIce.Probability.RaySpinkaRetainedHistoryAnnulus
+import SquareIce.Probability.RaySpinkaCor42Unconditioned
+import SquareIce.Probability.RaySpinkaProtectedExactZeroSource
+import SquareIce.Probability.RaySpinkaLargeDiamondTargetIdentification
 import SquareIce.Probability.PositiveMaximalHistory
 import SquareIce.Probability.PositiveMaximalHistoryClient
 import SquareIce.Probability.PositiveCommonInteriorClient
 import SquareIce.Components.O1ExactCrossingSourceTransfer
+import SquareIce.Probability.DKKLMSeparatedGridTail
+import SquareIce.Probability.DKKLMAnnulusLocalCrossings
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.Probability.RaySpinkaStoppedProposition41
 import SquareIce.Components.O1PhysicalCrossingInterface
@@ -2805,6 +2812,8 @@ import SquareIce.TorusLimit.DKKLMPlaneExteriorClopen
 import SquareIce.TorusLimit.DKKLMPlaneExteriorClopenClient
 
 import SquareIce.TorusLimit.RectangularLimitOddComponentFiniteness
+import SquareIce.TorusLimit.DKKLMPlaneExteriorTailLimits
+import SquareIce.TorusLimit.DKKLMPlaneBoundedWidthCrossing
 
 import SquareIce.TorusLimit.DKKLMAdaptiveRandomSetFiniteEnergy
 

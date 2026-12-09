@@ -23,7 +23,7 @@ def armObservationFaces (x : ℝ × ℝ) (R : ℝ) : Finset (ℤ × ℤ) :=
   let N : ℕ := ⌈R + 1 + dist x (0 : ℝ × ℝ)⌉₊
   (Finset.Icc (-(N : ℤ)) N) ×ˢ (Finset.Icc (-(N : ℤ)) N)
 
-private theorem mem_armObservationFaces (x : ℝ × ℝ) (R : ℝ)
+theorem mem_armObservationFaces (x : ℝ × ℝ) (R : ℝ)
     (z : ℤ × ℤ)
     (hz : squareDistance x ((z.1 : ℝ), (z.2 : ℝ)) ≤ R + 1) :
     z ∈ armObservationFaces x R := by

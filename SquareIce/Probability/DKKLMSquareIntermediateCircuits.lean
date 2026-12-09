@@ -3,6 +3,8 @@ import SquareIce.TorusLimit.DKKLMIntermediateLevelSeparation
 import SquareIce.Analysis.ReversibleHeightSource
 import SquareIce.Components.ActualContinuousCircuitDefect
 import SquareIce.TorusLimit.PlanarLocality
+import SquareIce.TorusLimit.E8PlanarHeightFibre
+import SquareIce.Components.ComponentTranslation
 import Mathlib.Topology.Homeomorph.Lemmas
 
 /-! # Intermediate circuits on the zero-boundary square
@@ -534,6 +536,96 @@ theorem squareHeight100_event_subset_continuousNestedCircuit {n : ℕ} {r : ℝ}
   intro g hg
   exact continuousNestedCircuit_of_square_height100 hr₀ hr hr' hx g hg
     (fun _ hu => squareHeightExtension_eq g hu)
+
+open ComponentTranslation
+
+private lemma squareEvenBoundary_even {a m : ℤ} {z : Lattice}
+    (hz : z ∈ squareEvenBoundary a m) : EvenFace z :=
+  hz.elim (fun h => h.1) (fun h => h.2)
+
+private lemma corner_mem_squareEvenBoundary (a : ℤ) {m : ℤ} (hm : 0 ≤ m) :
+    (a, a) ∈ squareEvenBoundary a m := by
+  apply Or.inr
+  exact ⟨⟨⟨le_rfl, by omega, le_rfl, by omega⟩, Or.inl rfl⟩, ⟨a, by simp⟩⟩
+
+private lemma squareHeightExtension_eq_flat_on_compl {a m : ℤ}
+    (g : SignedHom (squareEvenZeroBoundary a m).data) {z : Lattice}
+    (hz : z ∉ squareEvenDomainFaces a m \ squareEvenBoundary a m) :
+    squareHeightExtension g z = flatOddHeight z := by
+  by_cases hD : z ∈ squareEvenDomainFaces a m
+  · have hB : z ∈ squareEvenBoundary a m := by
+      by_contra h
+      exact hz ⟨hD, h⟩
+    rw [squareHeightExtension_eq g hD,
+      ((squareEvenZeroBoundary a m).signedCondition_data_iff g.1).mp g.2 ⟨z, hD⟩ hB,
+      flatOddHeight_apply, if_pos (squareEvenBoundary_even hB)]
+    rfl
+  · simp [squareHeightExtension, hD, flatOddHeight_apply]
+
+/-- The heights with exact zero values on the even square boundary are
+equivalent to all whole-plane heights with the flat exterior on its
+complement. The boundary belongs to both the finite square and the fixed
+exterior. -/
+def squareEvenZeroBoundaryEquiv_flatExterior (a : ℤ) {m : ℤ} (hm : 0 ≤ m) :
+    SignedHom (squareEvenZeroBoundary a m).data ≃
+      {f : Lattice → ℤ // OneLipschitz f ∧
+        ∀ z ∉ squareEvenDomainFaces a m \ squareEvenBoundary a m, f z = flatOddHeight z} where
+  toFun g := ⟨squareHeightExtension g, squareHeightExtension_oneLipschitz g,
+    fun _ => squareHeightExtension_eq_flat_on_compl g⟩
+  invFun f := by
+    let z : Lattice := (a, a)
+    have hzB := corner_mem_squareEvenBoundary a hm
+    have hzEven : EvenFace z := squareEvenBoundary_even hzB
+    have hz : f.1 z = 0 := by
+      rw [f.2.2 z (fun h => h.2 hzB), flatOddHeight_apply, if_pos hzEven]
+    let h := translatedHeight f.1 z
+    have h0 : h 0 = 0 := translatedHeight_zero f.1 z
+    have hL : OneLipschitz h := translatedHeight_oneLipschitz f.2.1 z
+    let g : PlanarHeight (squareEvenDomainFaces a m) :=
+      ⟨fun v => f.1 v.1, ⟨fun {u v} huv =>
+        f.2.1 _ _ ((coloringAdjacent_iff_adjacent _ _).mp huv), fun v hv => by
+        have hv' : EvenFace (v.1 - z) :=
+          (evenFace_add_iff hzEven).mp (by rwa [sub_add_cancel])
+        have he := even_height h0 hL hv'
+        simpa [h, translatedHeight, hz] using he⟩⟩
+    refine ⟨g, ((squareEvenZeroBoundary a m).signedCondition_data_iff g).mpr ?_⟩
+    intro v hv
+    change f.1 v.1 = 0
+    rw [f.2.2 v.1 (fun h => h.2 hv), flatOddHeight_apply,
+      if_pos (squareEvenBoundary_even hv)]
+  left_inv g := by
+    apply Subtype.ext
+    apply Subtype.ext
+    funext v
+    exact squareHeightExtension_eq g v.2
+  right_inv f := by
+    apply Subtype.ext
+    funext z
+    by_cases hz : z ∈ squareEvenDomainFaces a m
+    · exact squareHeightExtension_eq _ hz
+    · exact (squareHeightExtension_eq_flat_on_compl _ (fun h => hz h.1)).trans
+        (f.2.2 z (fun h => hz h.1)).symm
+
+/-- The zero-even-boundary square law lives on an actual flat-exterior
+height fibre when the periodic window has the prescribed planar interior. -/
+def squareEvenZeroBoundaryEquiv_planarHeightFibre
+    {L : ℕ} [NeZero L] {D : PolarDomain L} (a : ℤ) {m : ℤ} (hm : 0 ≤ m)
+    (s : ZeroWindingEnvironment L × Bool)
+    (hI : planarInterior D = squareEvenDomainFaces a m \ squareEvenBoundary a m)
+    (hflat : twoGaugeHeight s = flatOddHeight) :
+    SignedHom (squareEvenZeroBoundary a m).data ≃ PlanarHeightFibre D s :=
+  (squareEvenZeroBoundaryEquiv_flatExterior a hm).trans
+    (Equiv.subtypeEquivRight fun _ => by rw [hI, hflat])
+
+/-- The equivalence preserves the entire extended height. -/
+theorem squareEvenZeroBoundaryEquiv_planarHeightFibre_apply
+    {L : ℕ} [NeZero L] {D : PolarDomain L} (a : ℤ) {m : ℤ} (hm : 0 ≤ m)
+    (s : ZeroWindingEnvironment L × Bool)
+    (hI : planarInterior D = squareEvenDomainFaces a m \ squareEvenBoundary a m)
+    (hflat : twoGaugeHeight s = flatOddHeight)
+    (g : SignedHom (squareEvenZeroBoundary a m).data) :
+    (squareEvenZeroBoundaryEquiv_planarHeightFibre a hm s hI hflat g).1 =
+      squareHeightExtension g := rfl
 
 end
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

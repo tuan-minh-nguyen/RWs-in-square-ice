@@ -44,20 +44,26 @@ private lemma e8PMF_one_apply (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnviron
     auxiliaryWeight_one (evenAgreements_union_oddAgreements _) _]
   split <;> simp
 
+/-- Forgetting the auxiliary edges at square ice gives the uniform law on
+the full E8 sector with its Boolean gauge. -/
+theorem e8PMF_one_map_fst (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnvironment L)] :
+    (e8PMF L 1 le_rfl).map Prod.fst =
+      PMF.uniformOfFintype (E8Environment L × Bool) := by
+  classical
+  ext a
+  rw [PMF.map_apply, tsum_fintype, Fintype.sum_prod_type, PMF.uniformOfFintype_apply]
+  simp only [e8PMF_one_apply, Finset.sum_ite_irrel, Finset.sum_const_zero,
+    Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true, Fintype.card_prod,
+    Fintype.card_bool, Nat.cast_mul, Nat.cast_ofNat, mul_comm]
+
 /-- At square ice, projecting the auxiliary law to arrows gives the uniform
 law on the full E8 sector, including nonzero period gains. -/
 theorem e8PMF_one_map_arrows (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnvironment L)] :
     (e8PMF L 1 le_rfl).map (fun a => a.1.1) =
       PMF.uniformOfFintype (E8Environment L) := by
   classical
-  have hpair : (e8PMF L 1 le_rfl).map Prod.fst =
-      PMF.uniformOfFintype (E8Environment L × Bool) := by
-    ext a
-    rw [PMF.map_apply, tsum_fintype, Fintype.sum_prod_type, PMF.uniformOfFintype_apply]
-    simp only [e8PMF_one_apply, Finset.sum_ite_irrel, Finset.sum_const_zero,
-      Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true, Fintype.card_prod,
-      Fintype.card_bool, Nat.cast_mul, Nat.cast_ofNat, mul_comm]
-  rw [show (fun a : State L => a.1.1) = Prod.fst ∘ Prod.fst from rfl, ← PMF.map_comp, hpair]
+  rw [show (fun a : State L => a.1.1) = Prod.fst ∘ Prod.fst from rfl, ← PMF.map_comp,
+    e8PMF_one_map_fst]
   ext ω
   rw [PMF.map_apply, tsum_fintype, Fintype.sum_prod_type, PMF.uniformOfFintype_apply]
   simp only [PMF.uniformOfFintype_apply, Fintype.card_prod, Fintype.card_bool, Nat.cast_mul,

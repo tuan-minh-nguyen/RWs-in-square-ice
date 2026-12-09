@@ -431,6 +431,18 @@ private theorem squareOuterEvenFaces_exists_inward_odd (a m : ℤ) (hm : 0 ≤ m
     · rw [ht]
       simp
 
+private lemma squareEvenBoundary_subset_outerSquare (a : ℤ) (m : ℕ) :
+    squareEvenBoundary a (m : ℤ) ⊆ squareFaces (a - 1) ((m : ℤ) + 2) := by
+  intro w hw
+  change a - 1 ≤ w.1 ∧ w.1 ≤ a - 1 + ((m : ℤ) + 2) ∧
+    a - 1 ≤ w.2 ∧ w.2 ≤ a - 1 + ((m : ℤ) + 2)
+  rcases hw with h | h
+  · rcases h.2 with ⟨hl | hr, hy⟩ | ⟨hb | ht, hx⟩
+    all_goals obtain ⟨h₁, h₂⟩ := ‹_ ∧ _›; omega
+  · have hi := h.1.1
+    change a ≤ w.1 ∧ w.1 ≤ a + (m : ℤ) ∧ a ≤ w.2 ∧ w.2 ≤ a + (m : ℤ) at hi
+    omega
+
 /-- The closed bounded region of the canonical diagonal cycle contains
 exactly the proposed square faces, including the outer even faces. -/
 theorem faceCentre_mem_closed_boundedRegion_iff {a : ℤ} {m : ℕ} (hm : Odd m)
@@ -451,16 +463,7 @@ theorem faceCentre_mem_closed_boundedRegion_iff {a : ℤ} {m : ℕ} (hm : Odd m)
   have hDiag (v w : squareEvenBoundary a (m : ℤ))
       (hw : (squareEvenBoundaryDiagonalGraph a (m : ℤ)).Adj v w) :
       |w.1.1 - v.1.1| = 1 ∧ |w.1.2 - v.1.2| = 1 := hw
-  have hV : squareEvenBoundary a (m : ℤ) ⊆ squareFaces (a - 1) ((m : ℤ) + 2) := by
-    intro w hw
-    change a - 1 ≤ w.1 ∧ w.1 ≤ a - 1 + ((m : ℤ) + 2) ∧
-      a - 1 ≤ w.2 ∧ w.2 ≤ a - 1 + ((m : ℤ) + 2)
-    rcases hw with h | h
-    · rcases h.2 with ⟨hl | hr, hy⟩ | ⟨hb | ht, hx⟩
-      all_goals obtain ⟨h₁, h₂⟩ := ‹_ ∧ _›; omega
-    · have hi := h.1.1
-      change a ≤ w.1 ∧ w.1 ≤ a + (m : ℤ) ∧ a ≤ w.2 ∧ w.2 ≤ a + (m : ℤ) at hi
-      omega
+  have hV := squareEvenBoundary_subset_outerSquare a m
   have hEven : ∀ w ∈ squareEvenBoundary a (m : ℤ), RaySpinka.EvenVertex w := by
     rintro w (h | h)
     · exact h.1
@@ -580,6 +583,88 @@ theorem squareEvenBoundary_signedCircuit_surrounds_of_mem_openSquare
   refine ⟨hsub hseed, ?_⟩
   rw [← hconst, hw]
   norm_num
+
+/-- A lattice face belongs to the open Jordan interior of the canonical
+even boundary precisely when it belongs to the finite square domain and
+is not on its even boundary. -/
+theorem squareEvenBoundary_signedCircuit_interior_iff {a : ℤ} {m : ℕ}
+    (hm : Odd m) {h : Lattice → ℤ} {κ : ℤ}
+    (C : SignedAgreementCircuit h κ (squareEvenBoundaryWalk a m))
+    {z : Lattice} :
+    Pick.toReal z ∈ boundedComplementInterior (agreementCircuitPolygon C) ↔
+      z ∈ squareEvenDomainFaces a (m : ℤ) \ squareEvenBoundary a (m : ℤ) := by
+  obtain ⟨u, p, hp, hsupport⟩ := exists_squareEvenBoundaryDiagonalCycle a m hm
+  have hp0 : 0 < p.length := by have ht := hp.three_le_length; omega
+  rw [bridge_polygon_eq C p hp hp0 hsupport]
+  let P := diagonalWalkPolygon p hp0
+  let tr : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) := Homeomorph.subRight (1 / 2, 1 / 2)
+  let T := diagonalWalkTrace p
+  have hP : P.boundary = tr '' T := diagonalWalkPolygon_boundary p hp0
+  have hCompl : tr '' Tᶜ = P.boundaryᶜ := by
+    rw [hP]
+    exact tr.toEquiv.image_compl T
+  have hIso : Isometry tr := by
+    apply Isometry.of_dist_eq
+    intro x y
+    change dist (x - (1 / 2, 1 / 2)) (y - (1 / 2, 1 / 2)) = dist x y
+    exact dist_sub_right _ _ _
+  have hShift : tr (squareIceFaceCentre z) = Pick.toReal z := by
+    change squareIceFaceCentre z - (1 / 2, 1 / 2) = Pick.toReal z
+    ext <;> simp [squareIceFaceCentre, Pick.toReal]
+  have hSupport : squareIceFaceCentre z ∈ T ↔ z ∈ squareEvenBoundary a (m : ℤ) := by
+    rw [faceCentre_mem_diagonalWalkTrace_iff p hp0 (fun _ _ h => h.1)]
+    constructor
+    · rintro ⟨v, _, rfl⟩
+      exact v.2
+    · intro hz
+      have hb : z ∈ p.support.map Subtype.val := by
+        rw [hsupport]
+        exact (mem_squareEvenBoundaryWalk_iff a m hm z).mpr hz
+      obtain ⟨v, hv, hvz⟩ := List.mem_map.mp hb
+      exact ⟨v, hv, hvz⟩
+  have hOff : squareIceFaceCentre z ∉ T ↔ Pick.toReal z ∉ P.boundary := by
+    rw [← hShift, hP]
+    constructor
+    · rintro hn ⟨v, hv, he⟩
+      exact hn (tr.injective he ▸ hv)
+    · exact fun hn hv => hn ⟨_, hv, rfl⟩
+  have hBound (hz : squareIceFaceCentre z ∉ T) :
+      squareIceFaceCentre z ∈ boundedComplement T ↔
+        Pick.toReal z ∈ boundedComplementInterior P := by
+    have heq : tr '' connectedComponentIn Tᶜ (squareIceFaceCentre z) =
+        connectedComponentIn P.boundaryᶜ (Pick.toReal z) := by
+      rw [tr.image_connectedComponentIn hz, hCompl, hShift]
+    constructor
+    · intro h
+      exact ⟨hOff.mp hz, heq ▸ hIso.lipschitz.isBounded_image h.2⟩
+    · intro h
+      have hi : Isometry tr.symm := by
+        apply Isometry.of_dist_eq
+        intro x y
+        rw [← hIso.dist_eq (tr.symm x) (tr.symm y), tr.apply_symm_apply, tr.apply_symm_apply]
+      have ht := hi.lipschitz.isBounded_image h.2
+      have hcomp : (fun w : ℝ × ℝ => tr.symm (tr w)) = id :=
+        funext tr.symm_apply_apply
+      rw [← heq, Set.image_image, hcomp, Set.image_id] at ht
+      exact ⟨hz, ht⟩
+  constructor
+  · intro hz
+    have ho := hOff.mpr hz.1
+    have hb := (hBound ho).mpr hz
+    have hV := squareEvenBoundary_subset_outerSquare a m
+    refine ⟨?_, fun h => ho (hSupport.mpr h)⟩
+    apply mem_squareEvenDomainFaces_of_faceCentre_mem_closure a (m : ℤ) (by positivity)
+      (V := squareEvenBoundary a (m : ℤ))
+      hV
+      (fun _ hv => hv.elim (fun h => h.1) (fun h => h.2))
+      (squareEvenBoundaryDiagonalGraph a (m : ℤ)) (fun _ _ h => h) hp
+    exact subset_closure hb
+  · intro hz
+    have hOffTrace : squareIceFaceCentre z ∉ T := fun h => hz.2 (hSupport.mp h)
+    obtain ⟨hRoot, hEq⟩ := faceCentre_mem_closed_boundedRegion_iff hm p hp hsupport
+    have hComp := mem_connectedComponentIn_compl_of_mem_closure
+      (isClosed_diagonalWalkTrace p) ((hEq z).mpr hz.1) hOffTrace
+    exact (hBound hOffTrace).mp ⟨hOffTrace, (connectedComponentIn_eq hComp) ▸ hRoot.2⟩
 
 end
 
