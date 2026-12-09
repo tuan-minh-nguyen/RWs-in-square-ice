@@ -239,6 +239,49 @@ theorem annulusEvenFaces_grid_subset_outer (x : ℝ × ℝ) {a : ℝ} (ha : 0 �
   refine ⟨((mem_annulusEvenFaces _ _ _ _).mp hz).1, dist_nonneg, ?_⟩
   exact hbound.trans (mul_le_mul_of_nonneg_right (by linarith) ha)
 
+/-- The grid estimate for counts with a fixed number of arms
+discarded at each site. Thresholds of the reduced counts have the same
+finite spin supports as thresholds of the original counts. -/
+theorem measure_sum_grid_continuousSignedK_sub_ge_le
+    (μ : Measure PlaneSpinState) {m K : ℕ} (hm : 0 < m)
+    (x : ℝ × ℝ) {a : ℝ} (ha : 0 < a)
+    (hshift : a + 1 ≤ 2 * a - 1) (s t : ℤ) (cutoff : ℕ) (E : Set PlaneSpinState)
+    {q b : ℝ≥0∞} (hqb : q ≤ b ^ 2) (hb : b ≤ 1)
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (8 * (m : ℝ) * a))] E)
+    (htail : ∀ (u : annulusGrid m) (k : ℕ) (A : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces (gridCentre x a u.1) 0 (2 * a))] A →
+      μ (A ∩ {ω | k ≤ continuousSignedK (planeHeight ω) (gridCentre x a u.1)
+        a (2 * a) hshift s t - cutoff}) ≤ q ^ k * μ A) :
+    μ (E ∩ {ω | 25 * (K * m ^ 2) ≤ ∑ u : annulusGrid m,
+      (continuousSignedK (planeHeight ω) (gridCentre x a u.1) a (2 * a) hshift s t - cutoff)}) ≤
+      25 * ((b ^ K * ((1 - b)⁻¹) ^ 20) ^ (m ^ 2) * μ E) := by
+  let D (u : annulusGrid m) := annulusEvenFaces (gridCentre x a u.1) 0 (2 * a)
+  let X (u : annulusGrid m) (ω : PlaneSpinState) :=
+    continuousSignedK (planeHeight ω) (gridCentre x a u.1) a (2 * a) hshift s t - cutoff
+  have hE' (u : annulusGrid m) : MeasurableSet[annulusExteriorSigma (D u)] E :=
+    annulusExteriorSigma_antitone (annulusEvenFaces_grid_subset_outer x ha.le hm u) E hE
+  have hother (u v : annulusGrid m)
+      (huv : Disjoint (enlargedGridBox x a u.1) (enlargedGridBox x a v.1))
+      (k : ℕ) : MeasurableSet[annulusExteriorSigma (D u)] {ω | k ≤ X v ω} := by
+    by_cases hk : k = 0
+    · simp only [hk, Nat.zero_le, Set.ofPred_true]
+      exact MeasurableSet.univ
+    have heq : {ω : PlaneSpinState | k ≤ X v ω} =
+        {ω : PlaneSpinState | k + cutoff ≤ continuousSignedK (planeHeight ω)
+          (gridCentre x a v.1) a (2 * a) hshift s t} := by
+      ext ω
+      simp only [X, Set.mem_ofPred_eq]
+      omega
+    have hd : Disjoint (annulusEvenFaces (gridCentre x a v.1) a (2 * a)) (D u) :=
+      Finset.disjoint_left.mpr fun z hzv hzu =>
+        Set.disjoint_left.mp huv (annulusEvenFaces_subset_enlargedGridBox x a u.1 hzu)
+          (annulusEvenFaces_subset_enlargedGridBox x a v.1 hzv)
+    rw [heq]
+    exact measurableSet_continuousSignedK_threshold_of_disjoint (D u) (gridCentre x a v.1)
+      hshift hd s t (k + cutoff)
+  exact measure_sum_annulusGrid_ge_le_of_exterior (K := K) μ X E x ha
+    (fun u => annulusExteriorSigma (D u)) hqb hb hE' hother htail
+
 /-- The conditional tail bound of DKKLM (344) for the actual plane counts.
 The tests on other tiles in the same class are measurable outside the
 current box by the disjointness of boxes of the same class. -/
@@ -254,19 +297,9 @@ theorem measure_sum_grid_continuousSignedK_ge_le
         a (2 * a) hshift s t}) ≤ q ^ k * μ A) :
     μ (E ∩ {ω | 25 * (K * m ^ 2) ≤ ∑ u : annulusGrid m,
       continuousSignedK (planeHeight ω) (gridCentre x a u.1) a (2 * a) hshift s t}) ≤
-      25 * ((b ^ K * ((1 - b)⁻¹) ^ 20) ^ (m ^ 2) * μ E) := by
-  let D (u : annulusGrid m) := annulusEvenFaces (gridCentre x a u.1) 0 (2 * a)
-  let X (u : annulusGrid m) (ω : PlaneSpinState) :=
-    continuousSignedK (planeHeight ω) (gridCentre x a u.1) a (2 * a) hshift s t
-  have hE' (u : annulusGrid m) : MeasurableSet[annulusExteriorSigma (D u)] E :=
-    annulusExteriorSigma_antitone (annulusEvenFaces_grid_subset_outer x ha.le hm u) E hE
-  refine measure_sum_annulusGrid_ge_le_of_exterior μ X E x ha
-    (fun u => annulusExteriorSigma (D u)) hqb hb hE' ?_ htail
-  intro u v huv k
-  apply measurableSet_continuousSignedK_threshold_of_disjoint
-  exact Finset.disjoint_left.mpr fun z hzv hzu =>
-    Set.disjoint_left.mp huv (annulusEvenFaces_subset_enlargedGridBox x a u.1 hzu)
-      (annulusEvenFaces_subset_enlargedGridBox x a v.1 hzv)
+      25 * ((b ^ K * ((1 - b)⁻¹) ^ 20) ^ (m ^ 2) * μ E) :=
+  measure_sum_grid_continuousSignedK_sub_ge_le μ hm x ha hshift s t 0 E hqb hb hE
+    (fun u k A hA => by simpa only [Nat.sub_zero] using htail u k A hA)
 
 end
 

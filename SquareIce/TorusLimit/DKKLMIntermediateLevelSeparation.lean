@@ -35,7 +35,8 @@ private lemma oddSuperlevelComponent_odd_high {h : Lattice → ℤ} {k : ℤ} {s
   | refl => exact ⟨hs, hk⟩
   | tail _ hstep ih => exact ⟨oddFace_of_diagonal hstep.1 ih.1, hstep.2⟩
 
-private lemma adjacent_of_even_odd_diagonal_midpoint {u z v w : Lattice}
+/-- The endpoints of two crossing diagonals of different parity are adjacent. -/
+lemma adjacent_of_even_odd_diagonal_midpoint {u z v w : Lattice}
     (hu : EvenFace u) (hv : OddFace v)
     (huv : DiagonalAdjacent u z) (hvw : DiagonalAdjacent v w) (hmid : u + z = v + w) :
     Adjacent u v := by

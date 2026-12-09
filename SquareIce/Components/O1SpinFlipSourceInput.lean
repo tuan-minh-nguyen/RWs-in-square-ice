@@ -42,7 +42,7 @@ private lemma evenSpin_add_two (h : Lattice → ℤ) (z : Lattice) :
 
 /-- Global reversal of all even spins reverses the starting sign of every
 ordered crossing while preserving its start order and path witnesses. -/
-private theorem hasOrderedCrossings_of_evenSpin_neg {h g : Lattice → ℤ}
+theorem hasOrderedCrossings_of_evenSpin_neg {h g : Lattice → ℤ}
     (hs : ∀ z, evenSpin g z = -evenSpin h z)
     (x : Lattice) (n : ℕ) (d : Fin 4) (sign : ℤ) (m : ℕ) :
     HasOrderedCrossings g x n d sign m ↔

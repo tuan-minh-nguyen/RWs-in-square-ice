@@ -1,0 +1,157 @@
+import SquareIce.Probability.DKKLMAnnulusScaleProduct
+
+set_option autoImplicit false
+set_option warningAsError true
+
+/-!
+# The first annular threshold from single signed circuits
+
+Two disjoint doubled subannuli of a larger annulus can contain the two
+signs in the required order. We apply the single-circuit bounds from the
+outside in. Only an exterior observation is needed at the inner step.
+-/
+
+open MeasureTheory Set
+open scoped ENNReal
+open SquareIce InfiniteVolume TorusLimit TorusLimit.DKKLMPolarExplored
+open SquareIce.PartialCircuitBlocking
+
+namespace SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
+
+/-- The event of a surrounding signed circuit in the specified annulus
+of the unpinned plane spin law. -/
+def planeAnnularCircuitEvent (x : ℝ × ℝ) (r R : ℝ) (κ : ℤ) : Set PlaneSpinState :=
+  {ω | ∃ (γ : List Lattice) (C : SignedAgreementCircuit (planeHeight ω) κ γ),
+    (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R ∧
+      x ∈ boundedComplementInterior (agreementCircuitPolygon C)}
+
+private theorem exists_planePatternEvent_eq_planeAnnularCircuitEvent
+    (x : ℝ × ℝ) (r R : ℝ) (κ : ℤ) :
+    ∃ F : Set (annulusEvenFaces x r R → Bool),
+      planeAnnularCircuitEvent x r R κ = planePatternEvent (annulusEvenFaces x r R) F := by
+  let S := annulusEvenFaces x r R
+  refine ⟨finitePlaneObservation S '' planeAnnularCircuitEvent x r R κ, ?_⟩
+  ext ω
+  constructor
+  · intro hω
+    exact ⟨ω, hω, rfl⟩
+  · rintro ⟨η, ⟨γ, C, hC, hx⟩, hEq⟩
+    have D : SignedAgreementCircuit (planeHeight ω) κ γ := by
+      apply (signedAgreementCircuit_congr_of_evenSpin (h := planeHeight η) (g := planeHeight ω) ?_).mp C
+      intro z hz he
+      have hzC := hC (toReal_mem_agreementCircuitPolygon_boundary_of_mem C hz)
+      have hzS : z ∈ S := (mem_annulusEvenFaces x r R z).mpr
+        ⟨he, (squareDistance_eq_dist x (Pick.toReal z)) ▸ (show r ≤ squareDistance x
+          (Pick.toReal z) from hzC.1.le), (squareDistance_eq_dist x (Pick.toReal z)) ▸
+            (show squareDistance x (Pick.toReal z) ≤ R from hzC.2)⟩
+      have hspin : planeSpin η z = planeSpin ω z := congrFun hEq ⟨z, hzS⟩
+      rw [evenSpin_eq_if_planeSpin, evenSpin_eq_if_planeSpin, hspin]
+    exact ⟨γ, D, hC, hx⟩
+
+theorem measurableSet_planeAnnularCircuitEvent (x : ℝ × ℝ) (r R : ℝ) (κ : ℤ) :
+    MeasurableSet (planeAnnularCircuitEvent x r R κ) := by
+  obtain ⟨F, hF⟩ := exists_planePatternEvent_eq_planeAnnularCircuitEvent x r R κ
+  rw [hF]
+  exact (isClopen_planePatternEvent _ _).1.measurableSet
+
+/-- A circuit event in a disjoint band can be used as a test event for an
+exterior estimate. -/
+theorem measurableSet_planeAnnularCircuitEvent_of_disjoint (D : Finset Lattice)
+    (x : ℝ × ℝ) (r R : ℝ) (κ : ℤ) (hd : Disjoint (annulusEvenFaces x r R) D) :
+    MeasurableSet[annulusExteriorSigma D] (planeAnnularCircuitEvent x r R κ) := by
+  obtain ⟨F, hF⟩ := exists_planePatternEvent_eq_planeAnnularCircuitEvent x r R κ
+  rw [hF]
+  let S := annulusEvenFaces x r R
+  let j (z : S) : {z : Lattice // EvenFace z ∧ z ∉ D} :=
+    ⟨z.1, ((mem_annulusEvenFaces x r R z.1).mp z.2).1,
+      fun hz => Finset.disjoint_left.mp hd z.2 hz⟩
+  let g (b : {z : Lattice // EvenFace z ∧ z ∉ D} → Bool) (z : S) := b (j z)
+  have hg : Measurable g := measurable_pi_lambda _ (fun z => measurable_pi_apply (j z))
+  exact MeasurableSpace.measurableSet_comap.mpr ⟨g ⁻¹' F, hg MeasurableSet.of_discrete, rfl⟩
+
+private theorem annulusEvenFaces_zero_subset (x : ℝ × ℝ) {r R : ℝ} (h : r ≤ R) :
+    annulusEvenFaces x 0 r ⊆ annulusEvenFaces x 0 R := by
+  intro z hz
+  rw [mem_annulusEvenFaces] at hz ⊢
+  exact ⟨hz.1, hz.2.1, hz.2.2.trans h⟩
+
+/-- A single-circuit lower bound of `δ` under each exterior observation
+gives a zero-count event of mass at least `δ ^ 2` times the exterior
+mass on annuli with outer radius eight times the inner radius. -/
+theorem measure_one_le_signedK_of_single_circuit_bounds
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (x : ℝ × ℝ) {r δ : ℝ}
+    (hr : 4 ≤ r) (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcircuits : ∀ a : ℝ, 4 ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ F : Set PlaneSpinState,
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
+      ENNReal.ofReal δ * μ F ≤ μ (F ∩ planeAnnularCircuitEvent x a (2 * a) κ))
+    (hshift : r + 1 ≤ 8 * r - 1) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (8 * r))] E) :
+    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1)}) ≤
+      ENNReal.ofReal (1 - δ ^ 2) * μ E := by
+  let a := r + 1
+  let b := 3 * r
+  let I := planeAnnularCircuitEvent x a (2 * a) (-1)
+  let O := planeAnnularCircuitEvent x b (2 * b) 1
+  have hEo : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * b))] E :=
+    annulusExteriorSigma_antitone (annulusEvenFaces_zero_subset x (by dsimp [b]; linarith)) E hE
+  have hEi : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E :=
+    annulusExteriorSigma_antitone (annulusEvenFaces_zero_subset x (by dsimp [a]; linarith)) E hE
+  have hab : 2 * a < b := by dsimp [a, b]; linarith
+  have hO : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] O := by
+    apply measurableSet_planeAnnularCircuitEvent_of_disjoint
+    rw [Finset.disjoint_left]
+    intro z hzO hzI
+    rw [mem_annulusEvenFaces] at hzO hzI
+    exact (not_lt_of_ge (hzO.2.1.trans hzI.2.2)) hab
+  have ho := hcircuits b (by dsimp [b]; linarith) 1 (Or.inl rfl) E hEo
+  have hi := hcircuits a (by dsimp [a]; linarith) (-1) (Or.inr rfl) (E ∩ O) (hEi.inter hO)
+  have hmass : ENNReal.ofReal (δ ^ 2) * μ E ≤ μ (E ∩ (O ∩ I)) := by
+    rw [ENNReal.ofReal_pow hδ.le, pow_two, mul_assoc, ← inter_assoc]
+    exact (mul_le_mul_right ho _).trans hi
+  have hmass' : δ ^ 2 * μ.real E ≤ μ.real (E ∩ (O ∩ I)) := by
+    have h := ENNReal.toReal_mono (measure_ne_top μ _) hmass
+    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg δ)] at h
+  have hsub : E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1)} ⊆
+      E \ (O ∩ I) := by
+    rintro ω ⟨hω, hk⟩
+    refine ⟨hω, ?_⟩
+    rintro ⟨⟨γ, C, hC, hxC⟩, ⟨η, D, hD, hxD⟩⟩
+    have hzero := continuousSignedK_eq_zero_of_separated_circuits hshift le_rfl hab
+      (show 2 * b < 8 * r - 1 by dsimp [b]; linarith) C D hC hD hxC hxD
+    change 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1) at hk
+    rw [hzero] at hk
+    omega
+  have hmeas : MeasurableSet (O ∩ I) :=
+    (measurableSet_planeAnnularCircuitEvent _ _ _ _).inter
+      (measurableSet_planeAnnularCircuitEvent _ _ _ _)
+  have hpart := measureReal_inter_add_sdiff (μ := μ) (s := E) hmeas
+  have hreal : μ.real (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω)
+      x r (8 * r) hshift 1 (-1)}) ≤ (1 - δ ^ 2) * μ.real E := by
+    linarith [measureReal_mono (μ := μ) hsub]
+  have hconv := ENNReal.ofReal_le_ofReal hreal
+  have hδ_sq : δ ^ 2 < 1 := pow_lt_one₀ hδ.le hδ₁ (by decide)
+  rwa [ofReal_measureReal, ENNReal.ofReal_mul (sub_nonneg.mpr hδ_sq.le), ofReal_measureReal] at hconv
+
+/-- Uniform single-circuit estimates on doubled annuli suffice for a
+power-law bound on the first signed threshold at large ratios. -/
+theorem measure_one_le_signedK_of_single_circuit_bounds_large_ratio
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (x : ℝ × ℝ) {r R δ : ℝ}
+    (hr : 4 ≤ r) (hR : 32 * r ≤ R) (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcircuits : ∀ a : ℝ, 4 ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ F : Set PlaneSpinState,
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
+      ENNReal.ofReal δ * μ F ≤ μ (F ∩ planeAnnularCircuitEvent x a (2 * a) κ))
+    (hshift : r + 1 ≤ R - 1) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E) :
+    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+      ENNReal.ofReal ((r / R) ^ (-Real.log (1 - δ ^ 2) / Real.log 512)) * μ E := by
+  have hq : 0 < 1 - δ ^ 2 := sub_pos.mpr (pow_lt_one₀ hδ.le hδ₁ (by decide))
+  have hq₁ : 1 - δ ^ 2 < 1 := sub_lt_self _ (by positivity)
+  simpa only [show (8 : ℝ) * 8 ^ 2 = 512 by norm_num] using
+    (measure_signedK_le_of_fixed_ratio_of_large_ratio μ x (ratio := 8) (by norm_num) hr
+      (by simpa only [show (4 : ℝ) * 8 = 32 by norm_num] using hR) hq hq₁ hshift 1 (-1) 1 hE
+      (fun a ha hsh F hF => measure_one_le_signedK_of_single_circuit_bounds
+        μ x ha hδ hδ₁ hcircuits hsh hF))
+
+end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior

@@ -20,8 +20,47 @@ open SquareIce InfiniteVolume OrderedRectangleCrossings DoublingAnnulus
 
 namespace SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 
-/-- Every even face used by the four rectangle crossing events lies in the
-set of faces hidden by the annular exterior observation. -/
+/-- The even faces at distance at most one crossing width from the
+closed rectangle. Conditioning outside this set allows the buffer in
+DKKLM Lemma 19.1. -/
+noncomputable def bufferedCrossingEvenFaces (X : Lattice) (n : ℕ) (d : Fin 4) : Finset Lattice := by
+  classical
+  exact (armObservationFaces (Pick.toReal X) (25 * (n : ℝ))).filter fun z =>
+    EvenFace z ∧ ∃ p ∈ crossingRectangle X n d, dist (Pick.toReal z) p ≤ (n : ℝ)
+
+theorem mem_bufferedCrossingEvenFaces {X z : Lattice} {n : ℕ} {d : Fin 4} :
+    z ∈ bufferedCrossingEvenFaces X n d ↔
+      EvenFace z ∧ ∃ p ∈ crossingRectangle X n d, dist (Pick.toReal z) p ≤ (n : ℝ) := by
+  classical
+  rw [bufferedCrossingEvenFaces, Finset.mem_filter]
+  refine ⟨And.right, fun h => ⟨?_, h⟩⟩
+  obtain ⟨p, hp, hz⟩ := h.2
+  have hd := abs_coordinate_sub_le_of_mem_crossingRectangle hp
+  have hdist : dist p (Pick.toReal X) ≤ 24 * (n : ℝ) := by
+    rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff]
+    exact hd
+  apply mem_armObservationFaces
+  rw [squareDistance_eq_dist]
+  change dist (Pick.toReal z) (Pick.toReal X) ≤ 25 * (n : ℝ) + 1
+  linarith [dist_triangle (Pick.toReal z) p (Pick.toReal X)]
+
+theorem crossingEvenFaces_subset_bufferedCrossingEvenFaces (X : Lattice) (n : ℕ) (d : Fin 4) :
+    crossingEvenFaces X n d ⊆ bufferedCrossingEvenFaces X n d := by
+  intro z hz
+  obtain ⟨he, hzR⟩ := mem_crossingEvenFaces.mp hz
+  exact mem_bufferedCrossingEvenFaces.mpr ⟨he, Pick.toReal z, hzR, by simp⟩
+
+/-- The rectangle and its exterior buffer lie in the outer annular square. -/
+theorem bufferedCrossingEvenFaces_subset_annulusEvenFaces
+    (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r) (j : Fin 4) :
+    bufferedCrossingEvenFaces (rectangleCentre x r j) (rectangleWidth r) (direction j) ⊆
+      annulusEvenFaces x 0 (2 * r) := by
+  intro z hz
+  obtain ⟨he, p, hp, hz⟩ := mem_bufferedCrossingEvenFaces.mp hz
+  exact (mem_annulusEvenFaces x 0 (2 * r) z).mpr
+    ⟨he, dist_nonneg, dist_le_of_within_crossingRectangle_margin x hr j hp hz⟩
+
+/-- The unbuffered rectangle support is contained in the outer annular square. -/
 theorem crossingEvenFaces_subset_annulusEvenFaces
     (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r) (j : Fin 4) :
     crossingEvenFaces (rectangleCentre x r j) (rectangleWidth r) (direction j) ⊆
@@ -54,7 +93,7 @@ doubled annulus gives the large threshold bound. -/
 theorem measure_large_signedK_le_of_crossing_tail (μ : Measure PlaneSpinState)
     {q : ℝ≥0∞}
     (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
-      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (crossingEvenFaces v n d)] E →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
         μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤ q ^ k * μ E)
     (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r) (hshift : r + 1 ≤ 2 * r - 1)
     (s t : ℤ) (k : ℕ) {E : Set PlaneSpinState}
@@ -65,7 +104,7 @@ theorem measure_large_signedK_le_of_crossing_tail (μ : Measure PlaneSpinState)
   calc
     _ ≤ ∑ _j : Fin 4, q ^ k * μ E := Finset.sum_le_sum fun j _ =>
       hcross _ _ _ k (rectangleWidth_pos hr) E
-        (annulusExteriorSigma_antitone (crossingEvenFaces_subset_annulusEvenFaces x hr j) E hE)
+        (annulusExteriorSigma_antitone (bufferedCrossingEvenFaces_subset_annulusEvenFaces x hr j) E hE)
     _ = 4 * q ^ k * μ E := by
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat,
         mul_assoc]
@@ -81,23 +120,19 @@ private theorem exists_uniform_threshold {a : ℝ≥0∞} (ha : a < 1) :
     norm_num
   exact ⟨M, hM, (mul_le_mul_right hlt.le 4).trans_eq hmul⟩
 
-/-- The uniform crossing tail and the threshold-one estimate give the
-geometric tail at every threshold on doubled annuli. For radii below 100,
-we use the deterministic bound on the number of possible arms. -/
-theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
-    (μ : Measure PlaneSpinState) (s t : ℤ) {q ρ : ℝ}
-    (hq : 0 < q) (hq₁ : q < 1) (hρ : 0 < ρ) (hρ₁ : ρ < 1)
+/-- The buffered crossing estimate gives the geometric bound at every
+sufficiently large threshold. With bounded radius we use the capacity
+bound on the number of arms. -/
+theorem exists_doubling_geometric_tail_above_of_crossings
+    (μ : Measure PlaneSpinState) (s t : ℤ) {q : ℝ}
+    (hq : 0 < q) (hq₁ : q < 1)
     (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
-      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (crossingEvenFaces v n d)] E →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
         μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
-          ENNReal.ofReal q ^ k * μ E)
-    (hone : ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
-      (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
-      μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
-        ENNReal.ofReal ρ * μ E) :
-    ∃ c : ℝ, 0 < c ∧ c < 1 ∧
+          ENNReal.ofReal q ^ k * μ E) :
+    ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∃ M : ℕ, 1625 ≤ M ∧
       ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
-        (k : ℕ) (E : Set PlaneSpinState),
+        (k : ℕ), M ≤ k → ∀ (E : Set PlaneSpinState),
         MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
         μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
           ENNReal.ofReal c ^ k * μ E := by
@@ -112,6 +147,61 @@ theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
   have hqB : ENNReal.ofReal q = B ^ (32 : ℕ) := by
     rw [← hroot, ENNReal.ofReal_pow ha.le]
   obtain ⟨M, hM, hsmall⟩ := exists_uniform_threshold hB
+  refine ⟨a, ha, ha₁, M, hM, ?_⟩
+  intro x r hr hshift k hlarge E hE
+  let A (k : ℕ) := E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}
+  have hmono : Antitone (fun k => μ (A k)) :=
+    fun _ _ hjk => measure_mono (fun _ h => ⟨h.1, hjk.trans h.2⟩)
+  change μ (A k) ≤ _
+  by_cases hr' : 100 ≤ r
+  · let j := k / 8 - 1
+    have hj : 8 * (j + 1) ≤ k := by dsimp only [j]; omega
+    have hj' : k ≤ 16 * j := by dsimp only [j]; omega
+    have hbpow : B ^ (16 * j) ≤ B ^ k := pow_le_pow_right_of_le_one' hB.le hj'
+    have hfour : 4 * B ^ k ≤ 1 := by
+      exact (mul_le_mul_right (pow_le_pow_right_of_le_one' hB.le hlarge) 4).trans hsmall
+    have hprod : 32 * j = 16 * j + 16 * j := by omega
+    calc
+      μ (A k) ≤ μ (A (8 * (j + 1))) := hmono hj
+      _ ≤ 4 * ENNReal.ofReal q ^ j * μ E :=
+        measure_large_signedK_le_of_crossing_tail μ hcross x hr' hshift s t j hE
+      _ = (4 * B ^ (16 * j) * B ^ (16 * j)) * μ E := by
+        rw [hqB, ← pow_mul, hprod, pow_add, mul_assoc (4 : ℝ≥0∞) (B ^ (16 * j)) (B ^ (16 * j))]
+      _ ≤ (4 * B ^ k * B ^ k) * μ E := by gcongr
+      _ ≤ (1 * B ^ k) * μ E := by gcongr
+      _ = ENNReal.ofReal a ^ k * μ E := by rw [one_mul]
+  · have hEmpty : A k = ∅ := by
+      refine eq_empty_iff_forall_notMem.mpr (fun ω h => ?_)
+      have hK : (k : ℝ) ≤ (continuousSignedK (planeHeight ω) x r (2 * r) hshift s t : ℝ) :=
+        by exact_mod_cast h.2
+      have hkBig : (1625 : ℝ) ≤ k := by exact_mod_cast hM.trans hlarge
+      have hcap := continuousSignedK_le (planeHeight ω) x (by linarith : 0 ≤ r) hshift s t
+      linarith
+    rw [hEmpty, measure_empty]
+    exact zero_le
+
+/-- The uniform crossing tail and the threshold-one estimate give the
+geometric tail at every threshold on doubled annuli. For radii below 100,
+we use the deterministic bound on the number of possible arms. -/
+theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
+    (μ : Measure PlaneSpinState) (s t : ℤ) {q ρ : ℝ}
+    (hq : 0 < q) (hq₁ : q < 1) (hρ : 0 < ρ) (hρ₁ : ρ < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+          ENNReal.ofReal q ^ k * μ E)
+    (hone : ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
+      (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+      μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+        ENNReal.ofReal ρ * μ E) :
+    ∃ c : ℝ, 0 < c ∧ c < 1 ∧
+      ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
+        (k : ℕ) (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+        μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+          ENNReal.ofReal c ^ k * μ E := by
+  obtain ⟨a, ha, ha₁, M, hM, habove⟩ :=
+    exists_doubling_geometric_tail_above_of_crossings μ s t hq hq₁ hcross
   let u := ρ ^ (1 / (M : ℝ))
   have hMreal : (0 : ℝ) < M := by exact_mod_cast (show 0 < M by omega)
   have hu : 0 < u := Real.rpow_pos_of_pos hρ _
@@ -130,35 +220,9 @@ theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
   · subst k
     simpa only [pow_zero, one_mul] using measure_mono (μ := μ) (s := A 0) inter_subset_left
   by_cases hlarge : M ≤ k
-  · by_cases hr' : 100 ≤ r
-    · let j := k / 8 - 1
-      have hj : 8 * (j + 1) ≤ k := by dsimp only [j]; omega
-      have hj' : k ≤ 16 * j := by dsimp only [j]; omega
-      have hbpow : B ^ (16 * j) ≤ B ^ k := pow_le_pow_right_of_le_one' hB.le hj'
-      have hfour : 4 * B ^ k ≤ 1 := by
-        exact (mul_le_mul_right (pow_le_pow_right_of_le_one' hB.le hlarge) 4).trans hsmall
-      have hprod : 32 * j = 16 * j + 16 * j := by omega
-      calc
-        μ (A k) ≤ μ (A (8 * (j + 1))) := hmono hj
-        _ ≤ 4 * ENNReal.ofReal q ^ j * μ E :=
-          measure_large_signedK_le_of_crossing_tail μ hcross x hr' hshift s t j hE
-        _ = (4 * B ^ (16 * j) * B ^ (16 * j)) * μ E := by
-          rw [hqB, ← pow_mul, hprod, pow_add, mul_assoc (4 : ℝ≥0∞) (B ^ (16 * j)) (B ^ (16 * j))]
-        _ ≤ (4 * B ^ k * B ^ k) * μ E := by gcongr
-        _ ≤ (1 * B ^ k) * μ E := by gcongr
-        _ ≤ ENNReal.ofReal c ^ k * μ E := by
-          rw [one_mul]
-          gcongr
-          exact ENNReal.ofReal_le_ofReal (le_max_left _ _)
-    · have hEmpty : A k = ∅ := by
-        refine eq_empty_iff_forall_notMem.mpr (fun ω h => ?_)
-        have hK : (k : ℝ) ≤ (continuousSignedK (planeHeight ω) x r (2 * r) hshift s t : ℝ) :=
-          by exact_mod_cast h.2
-        have hkBig : (1625 : ℝ) ≤ k := by exact_mod_cast hM.trans hlarge
-        have hcap := continuousSignedK_le (planeHeight ω) x (by linarith : 0 ≤ r) hshift s t
-        linarith
-      rw [hEmpty, measure_empty]
-      exact zero_le
+  · refine (habove x r hr hshift k hlarge E hE).trans ?_
+    gcongr
+    exact le_max_left _ _
   · have hle : ENNReal.ofReal u ^ M ≤ ENNReal.ofReal u ^ k :=
       pow_le_pow_right_of_le_one' (ENNReal.ofReal_lt_one.mpr hu₁).le (by omega)
     calc
@@ -172,6 +236,59 @@ theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
 
 open UnpinnedDKKLM Client
 
+/-- The buffered lattice estimate gives the claimed tail in a real
+rectangle on the arrow marginal. The two source signs account for the
+factor of two. -/
+theorem measure_realOrderedCrossingCount_le_of_buffered_crossing_tail
+    (π : ProbabilityMeasure Environment) {q : ℝ}
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw π : Measure PlaneSpinState)
+            (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+          ENNReal.ofReal q ^ k * (planeSpinLaw π : Measure PlaneSpinState) E)
+    (d : Fin 4) {a b w ℓ : ℝ} (hw : 1 ≤ w) (hℓ : ℓ ≤ 48 * w) (k : ℕ) :
+    (π : Measure Environment) {ω | 2 * k ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ} ≤
+      2 * ENNReal.ofReal q ^ k := by
+  let μ : Measure PlaneSpinState := planeSpinLaw π
+  let n := ⌊w⌋₊
+  let v := rectangleComparisonCenter d a b w
+  let E := {ω : Environment | 2 * k ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ}
+  let C (s : ℤ) := {ω : PlaneSpinState | HasOrderedCrossings (planeHeight ω) v n d s (2 * k)}
+  have hn : 0 < n := Nat.succ_le_iff.mp (by
+    simpa only [Nat.floor_one] using Nat.floor_mono hw : 1 ≤ n)
+  have hE : MeasurableSet E :=
+    measurableSet_le measurable_const (measurable_realOrderedCrossingCount d a b w ℓ)
+  have hsub : Prod.fst ⁻¹' E ⊆ C 1 ∪ C (-1) := by
+    rintro ⟨ω, g⟩ hω
+    have hw₀ : 0 ≤ w := zero_le_one.trans hw
+    have h := (le_realOrderedCrossingCount_iff (normalizedHeight ω) d hw₀ hℓ k).mp hω
+    have hπ := hasOrderedCrossings_of_realRectangle hw₀ hℓ h
+    cases g
+    · left
+      change HasOrderedCrossings (planeHeight (ω, false)) v n d 1 (2 * k)
+      have hh : planeHeight (ω, false) = normalizedHeight ω := by
+        funext z
+        simp [planeHeight, twoGaugeOffset]
+      rw [hh]
+      exact hπ
+    · right
+      have hs (z : Lattice) : evenSpin (planeHeight (ω, true)) z =
+          -evenSpin (normalizedHeight ω) z := evenSpin_add_two _ _
+      exact (hasOrderedCrossings_of_evenSpin_neg hs v n d (-1) (2 * k)).mpr (by rwa [neg_neg])
+  have hpos : μ (C 1) ≤ ENNReal.ofReal q ^ k := by
+    simpa only [C, univ_inter, measure_univ, mul_one] using hcross v n d k hn univ MeasurableSet.univ
+  have hneg : μ (C (-1)) ≤ ENNReal.ofReal q ^ k := by
+    dsimp only [C]
+    rw [measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip planeGaugeFlip_involutive
+      (measurePreserving_planeGaugeFlip_planeSpinLaw π) planeHeight evenSpin_planeGaugeFlip]
+    exact hpos
+  change (π : Measure Environment) E ≤ _
+  rw [← map_fst_planeSpinLaw π, Measure.map_apply measurable_fst hE]
+  calc
+    μ (Prod.fst ⁻¹' E) ≤ μ (C 1 ∪ C (-1)) := measure_mono hsub
+    _ ≤ μ (C 1) + μ (C (-1)) := measure_union_le _ _
+    _ ≤ _ := by rw [two_mul]; exact add_le_add hpos hneg
+
 /-- Reduction of the quadratic estimate on the arrow law to a uniform
 crossing tail and a uniformly positive chance of a zero count on each
 doubled annulus. -/
@@ -179,7 +296,7 @@ theorem exists_actualContinuousK_quadratic_tail_of_crossings_and_threshold_one
     (π : ProbabilityMeasure Environment) {q ρ : ℝ}
     (hq : 0 < q) (hq₁ : q < 1) (hρ : 0 < ρ) (hρ₁ : ρ < 1)
     (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
-      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (crossingEvenFaces v n d)] E →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
         (planeSpinLaw π : Measure PlaneSpinState)
             (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
           ENNReal.ofReal q ^ k * (planeSpinLaw π : Measure PlaneSpinState) E)

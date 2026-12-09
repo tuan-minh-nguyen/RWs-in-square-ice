@@ -114,4 +114,43 @@ theorem continuousSignedK_eq_zero_of_nestedCircuit_in_subannulus
     exact (continuousAgreementArmEvent_iff_le h x hshift 1).mpr (by omega)
   simp only [continuousSignedK, if_pos hC, hzero, mul_zero, max_self]
 
+/-- Circuits in two concentric bands with a gap make an alternating
+nested pair. If both bands lie between the arm boundaries, the signed
+counter is zero. -/
+theorem continuousSignedK_eq_zero_of_separated_circuits
+    {h : Lattice → ℤ} {x : ℝ × ℝ} {r R a b c d : ℝ}
+    (hshift : r + 1 ≤ R - 1) (ha : r + 1 ≤ a) (hgap : b < c) (hd : d < R - 1)
+    {γ δ : List Lattice} (C : SignedAgreementCircuit h 1 γ)
+    (D : SignedAgreementCircuit h (-1) δ)
+    (hC : (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x c d)
+    (hD : (agreementCircuitPolygon D).boundary ⊆ realSquareAnnulus x a b)
+    (hxC : x ∈ boundedComplementInterior (agreementCircuitPolygon C))
+    (hxD : x ∈ boundedComplementInterior (agreementCircuitPolygon D)) :
+    continuousSignedK h x r R hshift 1 (-1) = 0 := by
+  obtain ⟨u, hu⟩ := Pick.boundary_nonempty (agreementCircuitPolygon C)
+  obtain ⟨v, hv⟩ := Pick.boundary_nonempty (agreementCircuitPolygon D)
+  have hb : b ≤ d := hgap.le.trans ((hC hu).1.le.trans (hC hu).2)
+  have hc : a ≤ c := (hD hv).1.le.trans ((hD hv).2.trans hgap.le)
+  apply continuousSignedK_eq_zero_of_nestedCircuit_in_subannulus hshift ha hd
+  refine ⟨γ, δ, C.2.2.2, D.2.2.2, C, D,
+    fun z hz => ⟨hc.trans_lt (hC hz).1, (hC hz).2⟩,
+    fun z hz => ⟨(hD hz).1, (hD hz).2.trans hb⟩, ?_, hxD, ?_⟩
+  · exact disjoint_left.mpr fun z hzC hzD => (not_lt_of_ge ((hD hzD).2.trans hgap.le)) (hC hzC).1
+  · intro z hz
+    have hDb : (agreementCircuitPolygon D).boundary ⊆ closedBall x b := by
+      intro w hw
+      have h : squareDistance x w ≤ b := (hD hw).2
+      rw [squareDistance_eq_dist] at h
+      exact h
+    have hzb : z ∈ closedBall x b :=
+      connectedComponentIn_subset_closedBall_of_isBounded hDb hz.2 (mem_connectedComponentIn hz.1)
+    have hxb : x ∈ closedBall x b := by
+      have hb₀ : 0 ≤ b := dist_nonneg.trans hzb
+      exact mem_closedBall_self hb₀
+    apply mem_interior_of_isPreconnected (convex_closedBall x b).isPreconnected _ hxb hzb hxC
+    intro w hw hwC
+    have hdist : c < squareDistance x w := (hC hwC).1
+    rw [squareDistance_eq_dist] at hdist
+    exact (not_lt_of_ge (hw.trans hgap.le)) hdist
+
 end SquareIce

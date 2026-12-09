@@ -579,66 +579,80 @@ private theorem rectangleCentre_axes (x : ℝ × ℝ) (r : ℝ) (j : Fin 4) :
   by_cases h : direction j = 0 ∨ direction j = 2 <;>
     simp [crossingProgress, crossingOrder, comparisonLower, h]
 
-/-- The full comparison rectangle lies in the outer square. This lets the
-same exterior event serve for the annulus and for all four rectangles. -/
-theorem dist_le_of_mem_crossingRectangle (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r)
-    (j : Fin 4) {z : ℤ × ℤ}
-    (hz : Components.integerToPlane z ∈
-      crossingRectangle (rectangleCentre x r j) (rectangleWidth r) (direction j)) :
-    dist (Pick.toReal z) x ≤ 2 * r := by
+private theorem real_crossing_progress_and_order
+    {X : ℤ × ℤ} {n : ℕ} (d : Fin 4) {z : ℝ × ℝ} (hz : z ∈ crossingRectangle X n d) :
+    ((crossingStart n d : ℤ) : ℝ) ≤ realCrossingProgress d z - (crossingProgress d X : ℝ) ∧
+      realCrossingProgress d z - (crossingProgress d X : ℝ) ≤ (crossingStart n d : ℝ) + n ∧
+      |realCrossingOrder d z - (crossingOrder d X : ℝ)| ≤ 24 * (n : ℝ) := by
+  fin_cases d <;>
+    simp (disch := decide) [crossingRectangle, crossingRectangleE, mem_translatedRectangle] at hz <;>
+    simp (disch := decide) only [crossingStart, realCrossingProgress, realCrossingOrder,
+      crossingProgress, crossingOrder, Int.cast_neg, Int.cast_mul, Int.cast_ofNat,
+      Int.cast_natCast, abs_le, if_pos, if_neg] <;>
+    refine ⟨by linarith [hz.1.1, hz.2.2], by linarith [hz.1.2, hz.2.1],
+      by linarith [hz.1.1, hz.2.2], by linarith [hz.1.2, hz.2.1]⟩
+
+private theorem dist_le_of_mem_real_crossingRectangle (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r)
+    (j : Fin 4) {z : ℝ × ℝ}
+    (hz : z ∈ crossingRectangle (rectangleCentre x r j) (rectangleWidth r) (direction j)) :
+    dist z x ≤ 24 * (rectangleWidth r : ℝ) + 1 := by
   let c := integerCentre x
   let a := innerRadius r
   let n := rectangleWidth r
   let b := a + (n : ℤ)
   let d := direction j
   let X := rectangleCentre x r j
-  obtain ⟨_, ha, _, hb, hb'⟩ := rectangle_radii_bounds hr
-  have ha₀ : 0 ≤ a := by exact_mod_cast (show (0 : ℝ) ≤ a by linarith)
-  have hb₀ : b ≤ 24 * (n : ℤ) := by
-    exact_mod_cast (show (b : ℝ) ≤ 24 * (n : ℝ) by linarith)
-  obtain ⟨hX₁, hX₂⟩ := rectangleCentre_axes x r j
-  obtain ⟨hP, hT⟩ := (mem_crossingRectangle_iff d).mp hz
-  have hsub₁ : crossingProgress d (z - X) = crossingProgress d z - crossingProgress d X := by
-    by_cases hd : d = 0 ∨ d = 2
-    · simp [crossingProgress, hd]
-    · simp [crossingProgress, hd]
-      omega
-  have hsub₂ : crossingOrder d (z - X) = crossingOrder d z - crossingOrder d X := by
-    by_cases hd : d = 0 ∨ d = 2
-    · simp [crossingOrder, hd]
-      omega
-    · simp [crossingOrder, hd]
-  rw [hsub₁, hX₁] at hP
-  rw [hsub₂, hX₂] at hT
-  have hprogress : |crossingProgress d z - crossingProgress d c| ≤ 24 * (n : ℤ) := by
-    rcases hP with ⟨hP₁, hP₂⟩
-    change crossingStart n d ≤ crossingProgress d z -
-      (rectangleStart c a b j - crossingStart n d) at hP₁
-    change crossingProgress d z - (rectangleStart c a b j - crossingStart n d) ≤
-      crossingStart n d + (n : ℤ) at hP₂
-    change |crossingProgress (direction j) z - crossingProgress (direction j) c| ≤ _
+  obtain ⟨_, ha, _, hb, _⟩ := rectangle_radii_bounds hr
+  have ha₀ : 0 ≤ (a : ℝ) := by linarith
+  have hb' : (b : ℝ) = (a : ℝ) + (n : ℝ) := by simp [b]
+  obtain ⟨hx₁, hx₂⟩ := rectangleCentre_axes x r j
+  have hx₁' : (crossingProgress d X : ℝ) = (rectangleStart c a b j : ℝ) -
+      (crossingStart n d : ℝ) := by exact_mod_cast hx₁
+  have hx₂' : (crossingOrder d X : ℝ) = (crossingOrder d c : ℝ) := by exact_mod_cast hx₂
+  obtain ⟨hp₁, hp₂, ht⟩ := real_crossing_progress_and_order d hz
+  rw [hx₁'] at hp₁ hp₂
+  rw [hx₂'] at ht
+  have hp : |realCrossingProgress d z - (crossingProgress d c : ℝ)| ≤ 24 * (n : ℝ) := by
+    change |realCrossingProgress (direction j) z -
+      (crossingProgress (direction j) c : ℝ)| ≤ _
     rw [abs_le]
     by_cases hj : j.val < 2
-    · simp only [d, rectangleStart, if_pos hj] at hP₁ hP₂
-      dsimp only [b] at hb₀ hP₁ hP₂
-      omega
-    · simp only [d, rectangleStart, if_neg hj] at hP₁ hP₂
-      dsimp only [b] at hb₀ hP₁ hP₂
-      omega
-  have horder : |crossingOrder d z - crossingOrder d c| ≤ 24 * (n : ℤ) := abs_le.mpr hT
-  have hdist : dist (Pick.toReal z) (Pick.toReal c) ≤ 24 * (n : ℝ) := by
+    · simp only [d, rectangleStart, if_pos hj, Int.cast_add] at hp₁ hp₂
+      exact ⟨by linarith, by linarith⟩
+    · simp only [d, rectangleStart, if_neg hj, Int.cast_add, Int.cast_neg] at hp₁ hp₂
+      exact ⟨by linarith, by linarith⟩
+  have hdist : dist z (Pick.toReal c) ≤ 24 * (n : ℝ) := by
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff]
-    change |(z.1 : ℝ) - (c.1 : ℝ)| ≤ _ ∧ |(z.2 : ℝ) - (c.2 : ℝ)| ≤ _
-    have h₁ : |z.1 - c.1| ≤ 24 * (n : ℤ) := by
-      by_cases hd : d = 0 ∨ d = 2
-      · simpa only [crossingProgress, if_pos hd] using hprogress
-      · simpa only [crossingOrder, if_neg hd] using horder
-    have h₂ : |z.2 - c.2| ≤ 24 * (n : ℤ) := by
-      by_cases hd : d = 0 ∨ d = 2
-      · simpa only [crossingOrder, if_pos hd, neg_sub_neg, abs_sub_comm c.2 z.2] using horder
-      · simpa only [crossingProgress, if_neg hd, neg_sub_neg, abs_sub_comm c.2 z.2] using hprogress
-    exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂⟩
+    change |z.1 - (c.1 : ℝ)| ≤ _ ∧ |z.2 - (c.2 : ℝ)| ≤ _
+    by_cases hd : d = 0 ∨ d = 2
+    · exact ⟨by simpa only [realCrossingProgress, crossingProgress, if_pos hd] using hp,
+        by simpa only [realCrossingOrder, crossingOrder, if_pos hd, Int.cast_neg, neg_sub_neg,
+          abs_sub_comm (c.2 : ℝ) z.2] using ht⟩
+    · exact ⟨by simpa only [realCrossingOrder, crossingOrder, if_neg hd] using ht,
+        by simpa only [realCrossingProgress, crossingProgress, if_neg hd, Int.cast_neg,
+          neg_sub_neg, abs_sub_comm (c.2 : ℝ) z.2] using hp⟩
   exact (dist_triangle _ (Pick.toReal c) _).trans
-    (add_le_add hdist (dist_integerCentre_lt_one x).le |>.trans hb')
+    (add_le_add hdist (dist_integerCentre_lt_one x).le)
+
+/-- The comparison rectangles and the closed neighbourhood of radius
+one rectangle width lie inside the outer square. -/
+theorem dist_le_of_within_crossingRectangle_margin (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r)
+    (j : Fin 4) {z p : ℝ × ℝ}
+    (hp : p ∈ crossingRectangle (rectangleCentre x r j) (rectangleWidth r) (direction j))
+    (hz : dist z p ≤ (rectangleWidth r : ℝ)) :
+    dist z x ≤ 2 * r := by
+  have hw : (rectangleWidth r : ℝ) ≤ r / 14 := Nat.floor_le (by linarith)
+  linarith [dist_triangle z p x, dist_le_of_mem_real_crossingRectangle x hr j hp]
+
+/-- The full comparison rectangle lies inside the outer square. -/
+theorem dist_le_of_mem_crossingRectangle (x : ℝ × ℝ) {r : ℝ} (hr : 100 ≤ r)
+    (j : Fin 4) {z : ℤ × ℤ}
+    (hz : Components.integerToPlane z ∈
+      crossingRectangle (rectangleCentre x r j) (rectangleWidth r) (direction j)) :
+    dist (Pick.toReal z) x ≤ 2 * r := by
+  apply dist_le_of_within_crossingRectangle_margin x hr j hz
+  change dist (Pick.toReal z) (Pick.toReal z) ≤ _
+  rw [dist_self]
+  positivity
 
 end SquareIce.DoublingAnnulus

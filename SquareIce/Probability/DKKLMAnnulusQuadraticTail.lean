@@ -24,19 +24,20 @@ namespace SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 
 open SeparatedAnnulusGrid
 
-/-- Apply the grid estimate at the global threshold `100 * K * m`. -/
-theorem measure_doubling_continuousSignedK_grid_threshold_le
+/-- Apply the grid estimate after discarding `cutoff` arms from
+each local count. The global threshold pays for all discarded arms. -/
+theorem measure_doubling_continuousSignedK_grid_threshold_le_of_sub
     (μ : Measure PlaneSpinState) (x : ℝ × ℝ)
     {r : ℝ} (hr : 4 ≤ r) (hshift : r + 1 ≤ 2 * r - 1)
-    {m K : ℕ} (hm : 4 ≤ m) (hK : 3 ≤ K) (s t : ℤ)
+    {m K : ℕ} (hm : 4 ≤ m) (hK : 3 ≤ K) (s t : ℤ) (cutoff : ℕ)
     {q b : ℝ≥0∞} (hqb : q ≤ b ^ 2) (hb : b ≤ 1)
     (E : Set PlaneSpinState)
     (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E)
     (htail : ∀ (y : ℝ × ℝ) (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1)
       (k : ℕ) (A : Set PlaneSpinState),
       MeasurableSet[annulusExteriorSigma (annulusEvenFaces y 0 (2 * a))] A →
-      μ (A ∩ {ω | k ≤ continuousSignedK (planeHeight ω) y a (2 * a) ha s t}) ≤ q ^ k * μ A) :
-    μ (E ∩ {ω | 100 * K * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+      μ (A ∩ {ω | k ≤ continuousSignedK (planeHeight ω) y a (2 * a) ha s t - cutoff}) ≤ q ^ k * μ A) :
+    μ (E ∩ {ω | 100 * (K + cutoff) * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
       25 * ((b ^ K * ((1 - b)⁻¹) ^ 20) ^ (m ^ 2) * μ E) := by
   let a := r / (4 * (m : ℝ))
   have hm0 : 0 < m := by omega
@@ -51,31 +52,64 @@ theorem measure_doubling_continuousSignedK_grid_threshold_le
     have hE' : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (8 * (m : ℝ) * a))] E := by
       exact Eq.mpr (congrArg (fun R : ℝ =>
         MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E) hR') hE
-    have hg := measure_sum_grid_continuousSignedK_ge_le μ (K := K) hm0 x
-      (by linarith : 0 < a) hshiftA s t E hqb hb hE'
+    have hg := measure_sum_grid_continuousSignedK_sub_ge_le μ (K := K) hm0 x
+      (by linarith : 0 < a) hshiftA s t cutoff E hqb hb hE'
       (fun u k A hA => htail (gridCentre x a u.1) a ha hshiftA k A hA)
     apply (measure_mono ?_).trans hg
     rintro ω ⟨hωE, hωK⟩
     refine ⟨hωE, ?_⟩
-    change 100 * K * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t at hωK
-    have hglobal : 100 * K * m ≤ continuousSignedK (planeHeight ω) x
+    change 100 * (K + cutoff) * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t at hωK
+    have hglobal : 100 * (K + cutoff) * m ≤ continuousSignedK (planeHeight ω) x
         (4 * (m : ℝ) * a) (8 * (m : ℝ) * a) hshiftR s t := by
       simpa only [hr', hR'] using hωK
-    have hlocal := sum_grid_continuousSignedK_ge_of_continuousSignedK (planeHeight ω) x ha hm
-      (by omega : 1 ≤ K) hshiftA hshiftR hglobal
-    simpa only [Set.mem_ofPred_eq, Nat.mul_assoc] using hlocal
+    let X (u : annulusGrid m) :=
+      continuousSignedK (planeHeight ω) (gridCentre x a u.1) a (2 * a) hshiftA s t
+    have hlocal : 25 * (K + cutoff) * m ^ 2 ≤ ∑ u, X u :=
+      sum_grid_continuousSignedK_ge_of_continuousSignedK (planeHeight ω) x ha hm
+        (by omega : 1 ≤ K + cutoff) hshiftA hshiftR hglobal
+    have hcost : (20 * m ^ 2) * cutoff ≤ (25 * m ^ 2) * cutoff :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+    have hsum : (∑ u, X u) ≤ (∑ u, (X u - cutoff)) + (20 * m ^ 2) * cutoff := by
+      calc
+        _ ≤ ∑ u : annulusGrid m, (X u - cutoff + cutoff) :=
+          Finset.sum_le_sum (fun u _ => by omega)
+        _ = _ := by
+          rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+            Fintype.card_coe, card_annulusGrid, nsmul_eq_mul, Nat.cast_id]
+    have heq : 25 * (K + cutoff) * m ^ 2 = 25 * (K * m ^ 2) + (25 * m ^ 2) * cutoff := by ring
+    rw [heq] at hlocal
+    change 25 * (K * m ^ 2) ≤ ∑ u : annulusGrid m, (X u - cutoff)
+    omega
   · have hempty :
-      (E ∩ {ω | 100 * K * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) =
+      (E ∩ {ω | 100 * (K + cutoff) * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) =
         ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       rintro ω ⟨_, hω⟩
       apply ha
-      have hle : 280 * m ≤ 100 * K * m :=
+      have hle : 280 * m ≤ 100 * (K + cutoff) * m :=
         Nat.mul_le_mul_right m (by omega)
       exact four_le_annulusGridRadius_of_continuousSignedK (by linarith) hshift s t hm0
         (hle.trans hω)
     rw [hempty, measure_empty]
     exact zero_le
+
+/-- Apply the grid estimate at the global threshold `100 * K * m`. -/
+theorem measure_doubling_continuousSignedK_grid_threshold_le
+    (μ : Measure PlaneSpinState) (x : ℝ × ℝ)
+    {r : ℝ} (hr : 4 ≤ r) (hshift : r + 1 ≤ 2 * r - 1)
+    {m K : ℕ} (hm : 4 ≤ m) (hK : 3 ≤ K) (s t : ℤ)
+    {q b : ℝ≥0∞} (hqb : q ≤ b ^ 2) (hb : b ≤ 1)
+    (E : Set PlaneSpinState)
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E)
+    (htail : ∀ (y : ℝ × ℝ) (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1)
+      (k : ℕ) (A : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces y 0 (2 * a))] A →
+      μ (A ∩ {ω | k ≤ continuousSignedK (planeHeight ω) y a (2 * a) ha s t}) ≤ q ^ k * μ A) :
+    μ (E ∩ {ω | 100 * K * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+      25 * ((b ^ K * ((1 - b)⁻¹) ^ 20) ^ (m ^ 2) * μ E) := by
+  simpa only [add_zero] using measure_doubling_continuousSignedK_grid_threshold_le_of_sub
+    μ x hr hshift hm hK s t 0 hqb hb E hE
+      (fun y a ha hsh k A hA => by simpa only [Nat.sub_zero] using htail y a ha hsh k A hA)
 
 private theorem exists_grid_exponential_threshold {b : ℝ≥0∞} (hb : b < 1) :
     ∃ K : ℕ, 3 ≤ K ∧ b ^ K * ((1 - b)⁻¹) ^ 20 ≤ ENNReal.ofReal (1 / 50) := by
@@ -103,18 +137,19 @@ private theorem absorb_grid_prefactor {m : ℕ} (hm : 0 < m) {z w : ℝ≥0∞}
     _ ≤ ((25 : ℝ≥0∞) ^ (m ^ 2) * (ENNReal.ofReal (1 / 50)) ^ (m ^ 2)) * w := by gcongr
     _ = _ := by rw [← mul_pow, hprod]
 
-/-- A uniform geometric bound for the signed counter on doubled annuli
-implies a uniform quadratic exponent on those same annuli. -/
-theorem exists_doubling_continuousSignedK_quadratic_tail
-    (μ : Measure PlaneSpinState) (s t : ℤ) {q : ℝ} (hq : 0 < q) (hq1 : q < 1)
+/-- A geometric bound at large thresholds on doubled annuli suffices
+for a quadratic bound at those thresholds. At each tile we subtract the
+cutoff before applying the separated-grid estimate. -/
+theorem exists_doubling_continuousSignedK_quadratic_tail_above
+    (μ : Measure PlaneSpinState) (s t : ℤ) (cutoff : ℕ) {q : ℝ} (hq : 0 < q) (hq1 : q < 1)
     (htail : ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
-      (k : ℕ) (E : Set PlaneSpinState),
+      (k : ℕ), cutoff ≤ k → ∀ (E : Set PlaneSpinState),
       MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
       μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
         (ENNReal.ofReal q) ^ k * μ E) :
     ∃ c : ℝ, 0 < c ∧ c < 1 ∧
       ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
-        (k : ℕ) (E : Set PlaneSpinState),
+        (k : ℕ), cutoff ≤ k → ∀ (E : Set PlaneSpinState),
         MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
         μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
           ENNReal.ofReal (c ^ ((k : ℝ) ^ 2)) * μ E := by
@@ -129,7 +164,7 @@ theorem exists_doubling_continuousSignedK_quadratic_tail
     dsimp only [b]
     nlinarith [sq_nonneg (1 - q)]
   obtain ⟨K, hK, hthreshold⟩ := exists_grid_exponential_threshold (ENNReal.ofReal_lt_one.mpr hb1)
-  let B := 100 * K
+  let B := 100 * (K + cutoff)
   have hB : 0 < B := Nat.mul_pos (by norm_num) (by omega)
   have hBr : 0 < (B : ℝ) := by exact_mod_cast hB
   let c := b ^ (1 / ((2 * (B : ℝ)) ^ 2))
@@ -139,7 +174,7 @@ theorem exists_doubling_continuousSignedK_quadratic_tail
     congr 1
     ring
   refine ⟨c, Real.rpow_pos_of_pos hb _, Real.rpow_lt_one hb.le hb1 (by positivity), ?_⟩
-  intro x r hr hshift n E hE
+  intro x r hr hshift n hn E hE
   rw [hform]
   let m := n / B
   have hlo : B * m ≤ n := Nat.mul_div_le n B
@@ -156,8 +191,28 @@ theorem exists_doubling_continuousSignedK_quadratic_tail
     have hexp : ((n : ℝ) / (2 * (B : ℝ))) ^ 2 ≤ (m : ℝ) ^ 2 := by
       apply pow_le_pow_left₀ (by positivity)
       exact (div_le_iff₀ (by positivity)).mpr (by simpa only [mul_comm (m : ℝ)] using hupper')
-    have hg := measure_doubling_continuousSignedK_grid_threshold_le μ x hr hshift hm hK
-      s t hqb (ENNReal.ofReal_lt_one.mpr hb1).le E hE htail
+    have hsubtail (y : ℝ × ℝ) (a : ℝ) (ha : 4 ≤ a) (hsh : a + 1 ≤ 2 * a - 1)
+        (k : ℕ) (F : Set PlaneSpinState)
+        (hF : MeasurableSet[annulusExteriorSigma (annulusEvenFaces y 0 (2 * a))] F) :
+        μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) y a (2 * a) hsh s t - cutoff}) ≤
+          ENNReal.ofReal q ^ k * μ F := by
+      by_cases hk : k = 0
+      · subst k
+        simpa only [pow_zero, one_mul] using
+          (measure_mono (μ := μ) (s := F ∩ {ω | 0 ≤ continuousSignedK
+            (planeHeight ω) y a (2 * a) hsh s t - cutoff}) inter_subset_left)
+      have hsub : F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) y a (2 * a) hsh s t - cutoff} ⊆
+          F ∩ {ω | k + cutoff ≤ continuousSignedK (planeHeight ω) y a (2 * a) hsh s t} := by
+        rintro ω ⟨hω, hKω⟩
+        change k ≤ continuousSignedK (planeHeight ω) y a (2 * a) hsh s t - cutoff at hKω
+        refine ⟨hω, ?_⟩
+        change k + cutoff ≤ continuousSignedK (planeHeight ω) y a (2 * a) hsh s t
+        omega
+      refine (measure_mono hsub).trans ((htail y a ha hsh (k + cutoff) (by omega) F hF).trans ?_)
+      exact mul_le_mul_left
+        (pow_le_pow_right_of_le_one' (ENNReal.ofReal_lt_one.mpr hq1).le (by omega)) _
+    have hg := measure_doubling_continuousSignedK_grid_threshold_le_of_sub μ x hr hshift hm hK
+      s t cutoff hqb (ENNReal.ofReal_lt_one.mpr hb1).le E hE hsubtail
     have hsub : (E ∩ {ω | n ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ⊆
         E ∩ {ω | B * m ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t} :=
       fun _ hω => ⟨hω.1, hlo.trans hω.2⟩
@@ -180,12 +235,31 @@ theorem exists_doubling_continuousSignedK_quadratic_tail
       apply (div_le_iff₀ (by positivity)).mpr
       have h := mul_le_mul_of_nonneg_left (hN.trans hB2) (Nat.cast_nonneg n)
       nlinarith
-    apply (htail x r hr hshift n E hE).trans
+    apply (htail x r hr hshift n hn E hE).trans
     gcongr
     · rw [← ENNReal.ofReal_pow hq.le, ← Real.rpow_natCast]
       apply ENNReal.ofReal_le_ofReal
       exact (Real.rpow_le_rpow hq.le hbq (Nat.cast_nonneg _)).trans
         (Real.rpow_le_rpow_of_exponent_ge hb hb1.le hexp)
+
+/-- A uniform geometric bound for the signed counter on doubled annuli
+implies a uniform quadratic exponent on those same annuli. -/
+theorem exists_doubling_continuousSignedK_quadratic_tail
+    (μ : Measure PlaneSpinState) (s t : ℤ) {q : ℝ} (hq : 0 < q) (hq1 : q < 1)
+    (htail : ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
+      (k : ℕ) (E : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+      μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+        (ENNReal.ofReal q) ^ k * μ E) :
+    ∃ c : ℝ, 0 < c ∧ c < 1 ∧
+      ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ (hshift : r + 1 ≤ 2 * r - 1)
+        (k : ℕ) (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+        μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift s t}) ≤
+          ENNReal.ofReal (c ^ ((k : ℝ) ^ 2)) * μ E := by
+  obtain ⟨c, hc, hc₁, h⟩ := exists_doubling_continuousSignedK_quadratic_tail_above μ s t 0 hq hq1
+    (fun x r hr hshift k _ E hE => htail x r hr hshift k E hE)
+  exact ⟨c, hc, hc₁, fun x r hr hshift k E hE => h x r hr hshift k (Nat.zero_le _) E hE⟩
 
 /-- A local geometric tail at ratio two suffices for the full quadratic
 annular exponent in DKKLM Theorem 19.7. The conditional bound is written

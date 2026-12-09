@@ -72,96 +72,105 @@ theorem measure_inter_finset_signedK_thresholds_le
     apply (hlocal i hiI F hF).trans
     gcongr
 
-private theorem exists_pow_four_scale {r R : ℝ} (hr : 0 < r) (hR : 8 * r ≤ R) :
-    ∃ n : ℕ, 0 < n ∧ r * 4 ^ n ≤ R / 2 ∧ R / r ≤ 32 ^ n := by
-  have h := pow_unbounded_of_one_lt (R / (2 * r)) (show (1 : ℝ) < 4 by norm_num)
+private theorem exists_pow_scale {r R a : ℝ} (hr : 0 < r) (ha : 1 < a)
+    (hR : (2 * a) * r ≤ R) :
+    ∃ n : ℕ, 0 < n ∧ r * a ^ n ≤ R / 2 ∧ R / r ≤ (2 * a ^ 2) ^ n := by
+  have h := pow_unbounded_of_one_lt (R / (2 * r)) ha
   let k := Nat.find h
-  have hk : R / (2 * r) < (4 : ℝ) ^ k := Nat.find_spec h
+  have hk : R / (2 * r) < a ^ k := Nat.find_spec h
   have hk₂ : 2 ≤ k := by
-    have hfour : 4 ≤ R / (2 * r) :=
-      (le_div_iff₀ (by positivity)).2 (by linarith)
+    have hscale : a ≤ R / (2 * r) :=
+      (le_div_iff₀ (by positivity)).mpr (by linarith)
     by_contra! hk₂
-    have hle : (4 : ℝ) ^ k ≤ 4 := by
-      simpa only [pow_one] using
-        pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 4) (show k ≤ 1 by omega)
-    exact (not_lt_of_ge (hle.trans hfour)) hk
+    have hle : a ^ k ≤ a := by
+      simpa only [pow_one] using pow_le_pow_right₀ ha.le (show k ≤ 1 by omega)
+    exact (not_lt_of_ge (hle.trans hscale)) hk
   let n := k - 1
   have hn : 0 < n := by dsimp [n]; omega
   have hn' : n < k := by omega
   have hk' : n + 1 = k := by omega
-  have hlow : (4 : ℝ) ^ n ≤ R / (2 * r) := le_of_not_gt (Nat.find_min h hn')
+  have hlow : a ^ n ≤ R / (2 * r) := le_of_not_gt (Nat.find_min h hn')
   refine ⟨n, hn, ?_, ?_⟩
   · have hlow' := (le_div_iff₀ (by positivity : 0 < 2 * r)).mp hlow
     linarith
   · have hhigh := (div_lt_iff₀ (by positivity : 0 < 2 * r)).mp hk
     rw [← hk', pow_succ] at hhigh
-    have hhigh' : R / r < 8 * (4 : ℝ) ^ n := (div_lt_iff₀ hr).2 (by linarith)
+    have hhigh' : R / r < (2 * a) * a ^ n := (div_lt_iff₀ hr).mpr (by linarith)
     apply hhigh'.le.trans
     calc
-      8 * (4 : ℝ) ^ n ≤ 8 ^ n * 4 ^ n := by
+      _ ≤ (2 * a) ^ n * a ^ n := by
         gcongr
         simpa only [pow_one] using
-          pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 8) (show 1 ≤ n by omega)
-      _ = 32 ^ n := by rw [← mul_pow]; norm_num
+          pow_le_pow_right₀ (by linarith : 1 ≤ 2 * a) (show 1 ≤ n by omega)
+      _ = _ := by rw [← mul_pow]; ring
 
-private theorem decay_after_pow_four_scale {r R q : ℝ} (hr : 0 < r) (hR : 0 < R)
-    (hq0 : 0 < q) (hq1 : q < 1) {n : ℕ} (hn : R / r ≤ 32 ^ n) :
-    q ^ n ≤ (r / R) ^ (-Real.log q / Real.log 32) := by
-  let β := -Real.log q / Real.log 32
-  have hβ : 0 < β := div_pos (neg_pos.mpr (Real.log_neg hq0 hq1)) (Real.log_pos (by norm_num))
-  have hβlog : β * Real.log 32 = -Real.log q :=
-    div_mul_cancel₀ _ (Real.log_pos (by norm_num)).ne'
-  have hbase : (1 / (32 : ℝ)) ^ n ≤ r / R := by
+private theorem decay_after_pow_scale {r R q c : ℝ} (hc : 1 < c) (hr : 0 < r) (hR : 0 < R)
+    (hq0 : 0 < q) (hq1 : q < 1) {n : ℕ} (hn : R / r ≤ c ^ n) :
+    q ^ n ≤ (r / R) ^ (-Real.log q / Real.log c) := by
+  let β := -Real.log q / Real.log c
+  have hβ : 0 < β := div_pos (neg_pos.mpr (Real.log_neg hq0 hq1)) (Real.log_pos hc)
+  have hβlog : β * Real.log c = -Real.log q :=
+    div_mul_cancel₀ _ (Real.log_pos hc).ne'
+  have hbase : (1 / (c : ℝ)) ^ n ≤ r / R := by
     rw [one_div_pow]
     exact (div_le_div_iff₀ (by positivity) hR).2 (by simpa [mul_comm] using (div_le_iff₀ hr).1 hn)
-  have hq : (1 / (32 : ℝ)) ^ β = q := by
-    rw [Real.rpow_def_of_pos (by norm_num), Real.log_div (by norm_num) (by norm_num),
-      Real.log_one, zero_sub, neg_mul, mul_comm (Real.log 32) β, hβlog, neg_neg,
+  have hq : (1 / (c : ℝ)) ^ β = q := by
+    rw [Real.rpow_def_of_pos (by positivity), Real.log_div (by norm_num) (by linarith),
+      Real.log_one, zero_sub, neg_mul, mul_comm (Real.log c) β, hβlog, neg_neg,
       Real.exp_log hq0]
   calc
-    q ^ n = ((1 / (32 : ℝ)) ^ n) ^ β := by
-      rw [← Real.rpow_natCast_mul (by norm_num : 0 ≤ 1 / (32 : ℝ)),
-        mul_comm, Real.rpow_mul_natCast (by norm_num : 0 ≤ 1 / (32 : ℝ)), hq]
+    q ^ n = ((1 / (c : ℝ)) ^ n) ^ β := by
+      rw [← Real.rpow_natCast_mul (by positivity : 0 ≤ 1 / c),
+        mul_comm, Real.rpow_mul_natCast (by positivity : 0 ≤ 1 / c), hq]
     _ ≤ (r / R) ^ β := Real.rpow_le_rpow (by positivity) hbase hβ.le
 
-private theorem measure_signedK_le_of_doubling_of_large_ratio
-    (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q : ℝ}
-    (hr : 4 ≤ r) (hR : 8 * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
+/-- Conditional bounds on annuli of a fixed ratio multiply across
+concentric annuli with disjoint spin supports. -/
+theorem measure_signedK_le_of_fixed_ratio_of_large_ratio
+    (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q ratio : ℝ}
+    (hratio : 2 ≤ ratio) (hr : 4 ≤ r) (hR : (4 * ratio) * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
     (hshift : r + 1 ≤ R - 1) (s t : ℤ) (k : ℕ) {E : Set PlaneSpinState}
     (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E)
-    (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1) (F : Set PlaneSpinState),
-      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
-      μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha s t}) ≤
+    (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ ratio * a - 1) (F : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (ratio * a))] F →
+      μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x a (ratio * a) ha s t}) ≤
         ENNReal.ofReal q * μ F) :
     μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ≤
-      ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log 32)) * μ E := by
+      ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log (8 * ratio ^ 2))) * μ E := by
   have hr0 : 0 < r := by linarith
-  obtain ⟨n, _, hlow, hhigh⟩ := exists_pow_four_scale hr0 hR
-  let a (i : ℕ) := 2 * r * (4 : ℝ) ^ i
-  let b (i : ℕ) := 2 * a i
+  let c := 2 * ratio
+  have hc : 1 < c := by dsimp [c]; linarith
+  have hR' : (2 * c) * r ≤ R := by
+    rw [show 2 * c = 4 * ratio by dsimp [c]; ring]
+    exact hR
+  obtain ⟨n, _, hlow, hhigh⟩ := exists_pow_scale hr0 hc hR'
+  have hR0 : 0 < R := (by positivity : 0 < (2 * c) * r).trans_le hR'
+  let a (i : ℕ) := 2 * r * c ^ i
+  let b (i : ℕ) := ratio * a i
   have ha (i : ℕ) : 2 * r ≤ a i := by
-    have hpow : 1 ≤ (4 : ℝ) ^ i := one_le_pow₀ (by norm_num)
+    have hpow : 1 ≤ c ^ i := one_le_pow₀ hc.le
     simpa only [a, mul_one] using mul_le_mul_of_nonneg_left hpow (by positivity : 0 ≤ 2 * r)
   have hsh (i : ℕ) : a i + 1 < b i - 1 := by
-    dsimp only [b]
+    change a i + 1 < ratio * a i - 1
+    have hratioa := mul_le_mul_of_nonneg_right hratio (by linarith [ha i] : 0 ≤ a i)
     linarith [ha i]
   let hshift' (i : ℕ) := (hsh i).le
-  have hbform (i : ℕ) : b i = r * (4 : ℝ) ^ (i + 1) := by
-    simp only [a, b, pow_succ]
+  have hbform (i : ℕ) : b i = r * c ^ (i + 1) := by
+    simp only [a, b, pow_succ, c]
     ring
   have hb (i : ℕ) (hi : i ∈ Finset.range n) : b i ≤ R / 2 := by
     have hi' : i + 1 ≤ n := Finset.mem_range.mp hi
     rw [hbform]
     exact (mul_le_mul_of_nonneg_left
-      (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 4) hi') hr0.le).trans hlow
+      (pow_le_pow_right₀ hc.le hi') hr0.le).trans hlow
   have hsep (i : ℕ) (_ : i ∈ Finset.range n) (j : ℕ) (_ : j ∈ Finset.range n)
       (hij : i < j) : b i < a j := by
     rw [hbform]
-    change r * (4 : ℝ) ^ (i + 1) < 2 * r * (4 : ℝ) ^ j
-    have hmono : r * (4 : ℝ) ^ (i + 1) ≤ r * (4 : ℝ) ^ j :=
+    change r * c ^ (i + 1) < 2 * r * c ^ j
+    have hmono : r * c ^ (i + 1) ≤ r * c ^ j :=
       mul_le_mul_of_nonneg_left
-        (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 4) hij) hr0.le
-    have hpos : 0 < r * (4 : ℝ) ^ j := by positivity
+        (pow_le_pow_right₀ hc.le hij) hr0.le
+    have hpos : 0 < r * c ^ j := mul_pos hr0 (pow_pos (zero_lt_one.trans hc) _)
     linarith
   have hsub : (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ⊆
       E ∩ {ω | ∀ i ∈ Finset.range n,
@@ -183,7 +192,24 @@ private theorem measure_signedK_le_of_doubling_of_large_ratio
     _ ≤ _ := by
       rw [← ENNReal.ofReal_pow hq0.le]
       gcongr
-      exact decay_after_pow_four_scale hr0 (by linarith) hq0 hq1 hhigh
+      have heq : 2 * c ^ 2 = 8 * ratio ^ 2 := by dsimp [c]; ring
+      rw [heq] at hhigh
+      exact decay_after_pow_scale (by nlinarith : 1 < 8 * ratio ^ 2) hr0 hR0 hq0 hq1 hhigh
+
+private theorem measure_signedK_le_of_doubling_of_large_ratio
+    (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q : ℝ}
+    (hr : 4 ≤ r) (hR : 8 * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
+    (hshift : r + 1 ≤ R - 1) (s t : ℤ) (k : ℕ) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E)
+    (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1) (F : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
+      μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha s t}) ≤
+        ENNReal.ofReal q * μ F) :
+    μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ≤
+      ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log 32)) * μ E := by
+  simpa only [show (8 : ℝ) * 2 ^ 2 = 32 by norm_num] using
+    measure_signedK_le_of_fixed_ratio_of_large_ratio μ x (ratio := 2) (by norm_num) hr
+      (by simpa only [show (4 : ℝ) * 2 = 8 by norm_num] using hR) hq0 hq1 hshift s t k hE hlocal
 
 /-- A uniform conditional bound on a fixed threshold at doubling scales
 gives power-law decay in the ratio of the radii. -/
@@ -205,7 +231,7 @@ theorem measure_signedK_le_of_doubling
   have hρ : R / r ≤ (32 : ℝ) ^ (1 : ℕ) :=
     (div_le_iff₀ hr0).mpr (by simp only [pow_one]; linarith)
   have hdecay : q ≤ (r / R) ^ (-Real.log q / Real.log 32) := by
-    simpa only [pow_one] using decay_after_pow_four_scale hr0 hR0 hq0 hq1 hρ
+    simpa only [pow_one] using decay_after_pow_scale (by norm_num : (1 : ℝ) < 32) hr0 hR0 hq0 hq1 hρ
   have hshr : r + 1 < 2 * r - 1 := by linarith
   have hE' : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E := by
     refine annulusExteriorSigma_antitone ?_ E hE
