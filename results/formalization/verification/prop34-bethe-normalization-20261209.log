@@ -1,14 +1,10 @@
-Proposition 3.4 focused cylinder and Bethe verification
+Proposition 3.4 focused Bethe and cylinder verification after import refactor
 Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 
-All 68 transitive project targets were built sequentially with lake build.
-The final target was: lake build SquareIce.SixVertexCylinderBetheFreeEnergy
-All targets passed (1909.9 seconds total).
-One inherited style warning: TorusLimit/TorusLimit.lean:189, let preferred over letI.
-No new theorem-module warnings occurred.
-
-Scoped source scan: 68 modules, 13887 lines; no placeholders, custom axioms,
-unsafe declarations, or resource-limit overrides.
+lake build SquareIce.SixVertexCylinderBetheFreeEnergy
+Fresh target: 5.3 seconds, passed with no warnings.
+Its transitive project closure has 68 modules and 12848 lines.
+No placeholders, custom axioms, unsafe declarations or resource-limit overrides.
 
 Command: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 Expected: 190 axiom reports and 16 explicit statement examples.
@@ -269,4 +265,4 @@ Expected: 190 axiom reports and 16 explicit statement examples.
 'SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_level_bethe_lower' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Lean exited 0 in 76.1s at 5062 MiB peak RSS
+Lean exited 0 in 4.7s at 3620 MiB peak RSS

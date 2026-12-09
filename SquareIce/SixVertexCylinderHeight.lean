@@ -1,5 +1,5 @@
-import SquareIce.SixVertexCylinderSector
-import SquareIce.Height
+import SquareIce.SixVertexCylinderConfig
+import SquareIce.DiscretePrimitive
 
 set_option warningAsError true
 

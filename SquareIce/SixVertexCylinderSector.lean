@@ -1,4 +1,5 @@
 import SquareIce.SixVertexSectorTrace
+import SquareIce.SixVertexCylinderConfig
 
 set_option warningAsError true
 
@@ -18,18 +19,6 @@ open scoped BigOperators Topology
 namespace SquareIce.Environment.Torus.SixVertexRowTrace
 
 noncomputable section
-
-/-- The vertical arrow states and the horizontal arrows on the cylinder. -/
-abbrev CylinderSectorConfig (N m k : ℕ) :=
-  (Fin (m + 1) → RowSector N k) × (Fin m → Fin N → Bool)
-
-/-- The ice rule at every degree-four vertex of the cylinder. -/
-def CylinderSectorConfig.IceRule {N m k : ℕ} (ω : CylinderSectorConfig N m k) : Prop :=
-  ∀ j : Fin m, Flux (ω.1 j.castSucc).1 (ω.1 j.succ).1 (ω.2 j)
-
-instance {N m k : ℕ} (ω : CylinderSectorConfig N m k) : Decidable ω.IceRule := by
-  unfold CylinderSectorConfig.IceRule
-  infer_instance
 
 /-- The product of local weights at the degree-four vertices. -/
 def cylinderSectorWeight {N m k : ℕ} (c : ℝ) (ω : CylinderSectorConfig N m k) : ℝ :=

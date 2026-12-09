@@ -1,0 +1,801 @@
+Proposition 3.4 conditioned cylinder height comparison and compatibility verification
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+Focused proof and compatibility source scan: 74 modules, 14562 lines.
+No placeholders, custom axioms, unsafe declarations or resource-limit overrides.
+Thirteen exact source-byte preservation checks passed for moved declarations
+and the remaining public implementations. Only import lines and the inherited
+letI-to-let style correction changed in the other existing modules.
+
+Fresh cylinder-height check: 4.4 seconds (previous full import check: 105 seconds).
+Fresh cylinder Bethe probability check: 5.3 seconds (previous: 120 seconds).
+Fresh actual conditioned height comparison target: 6.5 seconds.
+Both focused audits passed: 205 axiom reports, 20 explicit statement examples.
+
+Finite refactor build:
+
+TARGET SquareIce.SixVertexFiniteWeight
+✔ [3012/3012] Built SquareIce.SixVertexFiniteWeight (4.0s)
+Build completed successfully (3012 jobs).
+
+TARGET SquareIce.SixVertexFiniteRowTrace
+✔ [3201/3201] Built SquareIce.SixVertexFiniteRowTrace (5.3s)
+Build completed successfully (3201 jobs).
+
+TARGET SquareIce.SixVertexSectorTrace
+✔ [3202/3202] Built SquareIce.SixVertexSectorTrace (4.9s)
+Build completed successfully (3202 jobs).
+
+TARGET SquareIce.SixVertexCylinderSector
+✔ [3204/3204] Built SquareIce.SixVertexCylinderSector (4.3s)
+Build completed successfully (3204 jobs).
+
+TARGET SquareIce.Probability.DCKMOHighHeightCombinatorics
+✔ [3006/3006] Built SquareIce.Probability.DCKMOHighHeightCombinatorics (6.0s)
+Build completed successfully (3006 jobs).
+
+TARGET SquareIce.SixVertexCylinderSwitch
+✔ [3205/3205] Built SquareIce.SixVertexCylinderSwitch (3.8s)
+Build completed successfully (3205 jobs).
+
+TARGET SquareIce.SixVertexCylinderPaths
+✔ [3207/3207] Built SquareIce.SixVertexCylinderPaths (8.2s)
+Build completed successfully (3207 jobs).
+
+TARGET SquareIce.SixVertexCylinderPathHeight
+✔ [3210/3210] Built SquareIce.SixVertexCylinderPathHeight (6.3s)
+Build completed successfully (3210 jobs).
+
+TARGET SquareIce.SixVertexCylinderBetheFreeEnergy
+✔ [3581/3581] Built SquareIce.SixVertexCylinderBetheFreeEnergy (5.3s)
+Build completed successfully (3581 jobs).
+
+TARGET SquareIce.SixVertexCylinderHeightOrder
+✔ [3210/3210] Built SquareIce.SixVertexCylinderHeightOrder (6.1s)
+Build completed successfully (3210 jobs).
+ALL TARGETS PASSED in 76.4 seconds
+
+Updated explicit height equivalence:
+✔ [3210/3210] Built SquareIce.SixVertexCylinderHeightOrder (6.5s)
+Build completed successfully (3210 jobs).
+
+Legacy public-interface build:
+✔ [8714/8718] Built SquareIce.Height (107s)
+✔ [8715/8718] Built SquareIce.InfiniteVolume.Basic (85s)
+✔ [8716/8718] Built SquareIce.TorusLimit.TorusLimit (97s)
+✔ [8717/8718] Built SquareIce.SixVertexWeightedBridge (105s)
+✔ [8718/8718] Built SquareIce.SixVertexRowTrace (98s)
+Build completed successfully (8718 jobs).
+
+Boundary comparison audit:
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderSectorConfig.heightFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderSectorConfig.heightFunction_east' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderSectorConfig.heightFunction_north' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.IsCylinderHeight' depends on axioms: [propext, Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderSectorConfig.isCylinderHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderSectorConfig.heightFunction_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightFinset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.mem_cylinderHeightFinset_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightFinset_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.CylinderFaceAdjacent' depends on axioms: [propext, Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.conditionedCylinderHeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeight_realizedBoundary_holley' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeight_conditional_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cylinderHeightEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Lean exited 0 in 5.9s at 3382 MiB peak RSS
+
+Existing weighted bridge audit replay:
+COMMAND: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexWeightedBridgeAudit.lean
+SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType : Type
+SquareIce.Environment.Torus.SixVertexWeightedBridge.vertexType? : Bool →
+  Bool → Bool → Bool → Option.{0} SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType
+SquareIce.Environment.Torus.SixVertexWeightedBridge.vertexWeight : ℝ →
+  ℝ → ℝ → SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight : ℝ → ℝ → ℝ → Bool → Bool → Bool → Bool → ℝ
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.numType : {N M : ℕ} →
+  SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M →
+    SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType → ℕ
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V : {N M : ℕ} →
+  ℝ → ℝ → ℝ → SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M → ℝ
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 : {N M : ℕ} →
+  ℝ → SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V : ℝ → ℝ → ℝ → ℕ → ℕ → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V1 : ℝ → ℕ → ℕ → ℝ
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.iceWeight : {N M : ℕ} →
+  ℝ → ℝ → ℝ → (Subtype.{1} fun ω => ω.IceRule) → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight : ℝ →
+  ℝ → ℝ → (n : ℕ) → SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition : ℝ → ℝ → ℝ → ℕ → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight : ℝ →
+  ℝ → ℝ → (n : ℕ) → SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation : ℝ →
+  ℝ → ℝ → (n : ℕ) → (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ) → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability : ℝ →
+  ℝ →
+    ℝ →
+      (n : ℕ) →
+        (s : Set.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1))) → [Fintype.{0} ↑s] → ℝ
+SquareIce.Environment.Torus.SixVertexWeightedBridge.inDegree_eq_two_iff_isSome : ∀ (l r d u : Bool),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexBridge.inDegree l r d u) 2 ↔
+    Ne.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.vertexType? l r d u) none.{0}
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_eq_prod : ∀ {N M : ℕ} (a b c : ℝ)
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V a b c ω)
+    (∏ v,
+      SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight a b c (ω.left v) (ω.right v) (ω.below v)
+        (ω.above v))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight_one_one : ∀ (c : ℝ) (l r d u : Bool),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight 1 1 c l r d u)
+    (ite.{1} (Eq.{1} (SquareIce.Environment.Torus.SixVertexBridge.inDegree l r d u) 2) (ite.{1} (Eq.{1} d u) 1 c) 0)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1_eq_prod : ∀ {N M : ℕ} (c : ℝ)
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 c ω)
+    (∏ v,
+      SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight 1 1 c (ω.left v) (ω.right v) (ω.below v)
+        (ω.above v))
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1_eq_verticalChangeProduct : ∀ {N M : ℕ} (c : ℝ)
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1 c ω)
+    (ite.{1} ω.IceRule (∏ v, ite.{1} (Eq.{1} (ω.below v) (ω.above v)) 1 c) 0)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_of_ice : ∀ {N M : ℕ} (a b c : ℝ)
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  ω.IceRule →
+    Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V a b c ω)
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0} a
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t1)
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t2)))
+          (HPow.hPow.{0, 0, 0} b
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t3)
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t4))))
+        (HPow.hPow.{0, 0, 0} c
+          (HAdd.hAdd.{0, 0, 0}
+            (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+              SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t5)
+            (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType ω
+              SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t6))))
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_one_eq_indicator : ∀ {N M : ℕ}
+  (ω : SquareIce.Environment.Torus.SixVertexBridge.ArrowConfig N M),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V 1 1 1 ω) (ite.{1} ω.IceRule 1 0)
+SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V_eq_sum_ice : ∀ (a b c : ℝ) (N M : ℕ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V a b c N M)
+    (∑ ω,
+      HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0} a
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t1)
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t2)))
+          (HPow.hPow.{0, 0, 0} b
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t3)
+              (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+                SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t4))))
+        (HPow.hPow.{0, 0, 0} c
+          (HAdd.hAdd.{0, 0, 0}
+            (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+              SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t5)
+            (SquareIce.Environment.Torus.SixVertexWeightedBridge.numType (↑ω)
+              SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType.t6))))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V_one_eq_card_ice : ∀ (N M : ℕ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V 1 1 1 N M)
+    ↑(Fintype.card.{0} (Subtype.{1} fun ω => ω.IceRule))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_eq_Z6V : ∀ (a b c : ℝ) (n : ℕ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition a b c n)
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V a b c (HAdd.hAdd.{0, 0, 0} n 1) (HAdd.hAdd.{0, 0, 0} n 1))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_eq_w6V : ∀ (a b c : ℝ) (n : ℕ)
+  (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight a b c n ω)
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V a b c
+      ↑((SquareIce.Environment.Torus.SixVertexBridge.iceEnvironmentEquiv n) ω))
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_nonneg : ∀ {a b c : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        ∀ (n : ℕ) (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+          LE.le.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight a b c n ω)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_nonneg : ∀ {a b c : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c → ∀ (n : ℕ), LE.le.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition a b c n)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_pos : ∀ {a b c : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LT.lt.{0} 0 c →
+        ∀ (n : ℕ) (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+          LT.lt.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight a b c n ω)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_pos : ∀ {a b c : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LT.lt.{0} 0 c → ∀ (n : ℕ), LT.lt.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition a b c n)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_total : ∀ {a b c : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LT.lt.{0} 0 c →
+        ∀ (n : ℕ), Eq.{1} (∑ ω, SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight a b c n ω) 1
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_nonneg : ∀ {a b c : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        ∀ (n : ℕ) (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+          LE.le.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight a b c n ω)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_le_one : ∀ {a b c : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LT.lt.{0} 0 c →
+        ∀ (n : ℕ) (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+          LE.le.{0} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight a b c n ω) 1
+SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation_eq_quotient : ∀ (a b c : ℝ) (n : ℕ)
+  (f : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation a b c n f)
+    (HDiv.hDiv.{0, 0, 0}
+      (∑ ω, HMul.hMul.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight a b c n ω) (f ω))
+      (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition a b c n))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation_eq_upstream : ∀ (a b c : ℝ) (n : ℕ)
+  (f : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation a b c n f)
+    (HDiv.hDiv.{0, 0, 0}
+      (∑ ω,
+        HMul.hMul.{0, 0, 0} (SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V a b c ↑ω)
+          (f ((Equiv.symm.{1, 1} (SquareIce.Environment.Torus.SixVertexBridge.iceEnvironmentEquiv n)) ω)))
+      (SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V a b c (HAdd.hAdd.{0, 0, 0} n 1)
+        (HAdd.hAdd.{0, 0, 0} n 1)))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_eq_quotient : ∀ (a b c : ℝ) (n : ℕ)
+  (s : Set.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1))) [inst : Fintype.{0} ↑s],
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability a b c n s)
+    (HDiv.hDiv.{0, 0, 0} (∑ ω, SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight a b c n ↑ω)
+      (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition a b c n))
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_nonneg : ∀ {a b c : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        ∀ (n : ℕ) (s : Set.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)))
+          [inst : Fintype.{0} ↑s],
+          LE.le.{0} 0 (SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability a b c n s)
+@SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_le_one : ∀ {a b c : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LT.lt.{0} 0 c →
+        ∀ (n : ℕ) (s : Set.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)))
+          [inst : Fintype.{0} ↑s],
+          LE.le.{0} (SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability a b c n s) 1
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_one : ∀ (n : ℕ)
+  (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight 1 1 1 n ω) 1
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_one : ∀ (n : ℕ),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition 1 1 1 n)
+    ↑(Fintype.card.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)))
+SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_one : ∀ (n : ℕ)
+  (ω : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+  Eq.{1} (SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight 1 1 1 n ω)
+    (SquareIce.Environment.Data.mass.{0, 0} (SquareIce.Environment.Torus.uniformData (HAdd.hAdd.{0, 0, 0} n 1)) ω)
+SquareIce.Environment.Torus.SixVertexWeightedBridge.uniform_expectation_eq_weighted : ∀ (n : ℕ)
+  (f : SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ),
+  Eq.{1}
+    (SquareIce.Environment.Data.expectation.{0, 0} (SquareIce.Environment.Torus.uniformData (HAdd.hAdd.{0, 0, 0} n 1))
+      f)
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation 1 1 1 n f)
+SquareIce.Environment.Torus.SixVertexWeightedBridge.uniformMeasure_toReal_eq_cylinderProbability : ∀ (n : ℕ)
+  (s : Set.{0} (SquareIce.Environment.Torus.IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1))) [inst : Fintype.{0} ↑s],
+  Eq.{1} ((SquareIce.TorusLimit.uniformMeasure (HAdd.hAdd.{0, 0, 0} n 1)) s).toReal
+    (SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability 1 1 1 n s)
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.VertexType' does not depend on any axioms
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.vertexType?' depends on axioms: [propext]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.vertexWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.numType' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V1' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.iceWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.inDegree_eq_two_iff_isSome' depends on axioms: [propext]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_eq_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.localWeight_one_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1_eq_prod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V1_eq_verticalChangeProduct' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_of_ice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.w6V_one_eq_indicator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V_eq_sum_ice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.Z6V_one_eq_card_ice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_eq_Z6V' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_eq_w6V' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_total' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation_eq_quotient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.weightedExpectation_eq_upstream' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_eq_quotient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.cylinderProbability_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootIceWeight_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootPartition_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.rootNormalizedWeight_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.uniform_expectation_eq_weighted' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexWeightedBridge.uniformMeasure_toReal_eq_cylinderProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Lean exited 0 in 68.9s at 4917 MiB peak RSS
+
+Existing row trace audit replay:
+COMMAND: lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexRowTraceAudit.lean
+@Psi : {N : ℕ} → Finset.{0} (Fin N) → Fin N → ℤ
+@InterlacedLE : {N : ℕ} → Finset.{0} (Fin N) → Finset.{0} (Fin N) → Prop
+@Interlaced : {N : ℕ} → Finset.{0} (Fin N) → Finset.{0} (Fin N) → Prop
+transferMatrix : (N : ℕ) → ℝ → Matrix.{0, 0, 0} (Finset.{0} (Fin N)) (Finset.{0} (Fin N)) ℝ
+@cnt : {N : ℕ} → Finset.{0} (Fin N) → Fin N → ℕ
+@orderEmbOfFin_le_iff : ∀ {N : ℕ} {x : Finset.{0} (Fin N)} {n : ℕ} (h : Eq.{1} (Finset.card.{0} x) n) (k : Fin n)
+  (t : Fin N), LE.le.{0} ((Finset.orderEmbOfFin.{0} x h) k) t ↔ LT.lt.{0} (↑k) (cnt x t)
+@cnt_le_card : ∀ {N : ℕ} (x : Finset.{0} (Fin N)) (t : Fin N), LE.le.{0} (cnt x t) (Finset.card.{0} x)
+@interlacedLE_iff : ∀ {N : ℕ} (x y : Finset.{0} (Fin N)),
+  InterlacedLE x y ↔
+    Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y) ∧
+      ∀ (t : Fin N), LE.le.{0} (cnt y t) (cnt x t) ∧ LE.le.{0} (cnt x t) (HAdd.hAdd.{0, 0, 0} (cnt y t) 1)
+@interlaced_iff : ∀ {N : ℕ} (x y : Finset.{0} (Fin N)),
+  Interlaced x y ↔
+    Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y) ∧
+      ((∀ (t : Fin N), LE.le.{0} (cnt y t) (cnt x t) ∧ LE.le.{0} (cnt x t) (HAdd.hAdd.{0, 0, 0} (cnt y t) 1)) ∨
+        ∀ (t : Fin N), LE.le.{0} (cnt x t) (cnt y t) ∧ LE.le.{0} (cnt y t) (HAdd.hAdd.{0, 0, 0} (cnt x t) 1))
+@Interlaced.symm : ∀ {N : ℕ} {x y : Finset.{0} (Fin N)}, Interlaced x y → Interlaced y x
+@interlaced_comm : ∀ {N : ℕ} (x y : Finset.{0} (Fin N)), Interlaced x y ↔ Interlaced y x
+@Interlaced.card_eq : ∀ {N : ℕ} {x y : Finset.{0} (Fin N)},
+  Interlaced x y → Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y)
+@interlaced_refl : ∀ {N : ℕ} (x : Finset.{0} (Fin N)), Interlaced x x
+@transferMatrix_apply : ∀ {N : ℕ} (c : ℝ) (x y : Finset.{0} (Fin N)),
+  Eq.{1} (transferMatrix N c x y)
+    (ite.{1} (Eq.{1} x y) 2
+      (ite.{1} (Interlaced x y) (HPow.hPow.{0, 0, 0} c (Finset.card.{0} {i | Ne.{1} (Psi x i) (Psi y i)})) 0))
+@transferMatrix_apply_of_ne : ∀ {N : ℕ} {c : ℝ} {x y : Finset.{0} (Fin N)},
+  Ne.{1} x y →
+    Interlaced x y →
+      Eq.{1} (transferMatrix N c x y) (HPow.hPow.{0, 0, 0} c (Finset.card.{0} {i | Ne.{1} (Psi x i) (Psi y i)}))
+@transferMatrix_apply_of_not_interlaced : ∀ {N : ℕ} {c : ℝ} {x y : Finset.{0} (Fin N)},
+  Ne.{1} x y → ¬Interlaced x y → Eq.{1} (transferMatrix N c x y) 0
+@transferMatrix_apply_eq_zero_of_card_ne : ∀ {N : ℕ} {c : ℝ} {x y : Finset.{0} (Fin N)},
+  Ne.{1} (Finset.card.{0} x) (Finset.card.{0} y) → Eq.{1} (transferMatrix N c x y) 0
+@transferMatrix_symm : ∀ {N : ℕ} {c : ℝ} (x y : Finset.{0} (Fin N)),
+  Eq.{1} (transferMatrix N c x y) (transferMatrix N c y x)
+@transferMatrix_transpose : ∀ {N : ℕ} {c : ℝ},
+  Eq.{1} (Matrix.transpose.{0, 0, 0} (transferMatrix N c)) (transferMatrix N c)
+@transferMatrix_isHermitian : ∀ {N : ℕ} {c : ℝ}, Matrix.IsHermitian.{0, 0} (transferMatrix N c)
+@transferMatrix_nonneg : ∀ {N : ℕ} {c : ℝ},
+  LE.le.{0} 0 c → ∀ (x y : Finset.{0} (Fin N)), LE.le.{0} 0 (transferMatrix N c x y)
+@transferMatrix_pos_iff : ∀ {N : ℕ} {c : ℝ},
+  LT.lt.{0} 0 c → ∀ (x y : Finset.{0} (Fin N)), LT.lt.{0} 0 (transferMatrix N c x y) ↔ Eq.{1} x y ∨ Interlaced x y
+@nxt_castSucc : ∀ {n : ℕ} (i : Fin n), Eq.{1} (SixVertexBridge.nxt i.castSucc) i.succ
+@prv_succ : ∀ {n : ℕ} (i : Fin n), Eq.{1} (SixVertexBridge.prv i.succ) i.castSucc
+@prv_zero : ∀ {n : ℕ}, Eq.{1} (SixVertexBridge.prv 0) (Fin.last n)
+@cnt_zero : ∀ {n : ℕ} (x : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (cnt x 0) (ite.{1} (Membership.mem.{0, 0} x 0) 1 0)
+@cnt_succ : ∀ {n : ℕ} (x : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))) (i : Fin n),
+  Eq.{1} (cnt x i.succ) (HAdd.hAdd.{0, 0, 0} (cnt x i.castSucc) (ite.{1} (Membership.mem.{0, 0} x i.succ) 1 0))
+@cnt_last : ∀ {n : ℕ} (x : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))), Eq.{1} (cnt x (Fin.last n)) (Finset.card.{0} x)
+toInt : Bool → ℤ
+@Flux : {N : ℕ} → Finset.{0} (Fin N) → Finset.{0} (Fin N) → (Fin N → Bool) → Prop
+@rowWeight : {N : ℕ} → ℝ → Finset.{0} (Fin N) → Finset.{0} (Fin N) → (Fin N → Bool) → ℝ
+@rowSum : {N : ℕ} → ℝ → Finset.{0} (Fin N) → Finset.{0} (Fin N) → ℝ
+inDegree_eq_two_iff : ∀ (l r d u : Bool),
+  Eq.{1} (SixVertexBridge.inDegree l r d u) 2 ↔
+    Eq.{1} (toInt r) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (toInt l) (toInt d)) (toInt u))
+@prod_ite_vertical : ∀ {N : ℕ} (c : ℝ) (x y : Finset.{0} (Fin N)),
+  Eq.{1} (∏ i, ite.{1} (Eq.{1} (decide (Membership.mem.{0, 0} x i)) (decide (Membership.mem.{0, 0} y i))) 1 c)
+    (HPow.hPow.{0, 0, 0} c (Finset.card.{0} {i | Ne.{1} (Psi x i) (Psi y i)}))
+@rowWeight_eq : ∀ {N : ℕ} (c : ℝ) (x y : Finset.{0} (Fin N)) (h : Fin N → Bool),
+  Eq.{1} (rowWeight c x y h)
+    (ite.{1} (Flux x y h) (HPow.hPow.{0, 0, 0} c (Finset.card.{0} {i | Ne.{1} (Psi x i) (Psi y i)})) 0)
+@Dd : {n : ℕ} →
+  Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) →
+    Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) → Fin (HAdd.hAdd.{0, 0, 0} n 1) → ℤ
+@eFlux : {n : ℕ} →
+  Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) →
+    Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) → Fin (HAdd.hAdd.{0, 0, 0} n 1) → ℤ
+@Dd_zero : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))), Eq.{1} (Dd x y 0) (eFlux x y 0)
+@Dd_succ : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))) (i : Fin n),
+  Eq.{1} (Dd x y i.succ) (HAdd.hAdd.{0, 0, 0} (Dd x y i.castSucc) (eFlux x y i.succ))
+@Dd_last : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (Dd x y (Fin.last n)) (HSub.hSub.{0, 0, 0} ↑(Finset.card.{0} x) ↑(Finset.card.{0} y))
+@Flux.eq_add_Dd : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))}
+  {h : Fin (HAdd.hAdd.{0, 0, 0} n 1) → Bool},
+  Flux x y h →
+    ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)),
+      Eq.{1} (toInt (h i)) (HAdd.hAdd.{0, 0, 0} (toInt (h (Fin.last n))) (Dd x y i))
+@Flux.card_eq : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))} {h : Fin (HAdd.hAdd.{0, 0, 0} n 1) → Bool},
+  Flux x y h → Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y)
+@ValidS : {n : ℕ} →
+  Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) → Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) → Bool → Prop
+@hOf : {n : ℕ} →
+  Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) →
+    Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) → Bool → Fin (HAdd.hAdd.{0, 0, 0} n 1) → Bool
+@toInt_hOf : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))} {s : Bool},
+  ValidS x y s →
+    ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)), Eq.{1} (toInt (hOf x y s i)) (HAdd.hAdd.{0, 0, 0} (toInt s) (Dd x y i))
+@flux_hOf : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))} {s : Bool}, ValidS x y s → Flux x y (hOf x y s)
+@validS_of_flux : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))}
+  {h : Fin (HAdd.hAdd.{0, 0, 0} n 1) → Bool}, Flux x y h → ValidS x y (h (Fin.last n))
+@hOf_last : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))} {s : Bool},
+  ValidS x y s → Eq.{1} (hOf x y s (Fin.last n)) s
+@hOf_h_last : ∀ {n : ℕ} {x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))} {h : Fin (HAdd.hAdd.{0, 0, 0} n 1) → Bool},
+  Flux x y h → Eq.{1} (hOf x y (h (Fin.last n))) h
+@card_flux_eq : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (Finset.card.{0} {h | Flux x y h}) (Finset.card.{0} {s | ValidS x y s})
+@eq_iff_Dd_zero : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} x y ↔ ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)), Eq.{1} (Dd x y i) 0
+@validS_false_iff : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  ValidS x y false ↔
+    Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y) ∧
+      ∀ (t : Fin (HAdd.hAdd.{0, 0, 0} n 1)),
+        LE.le.{0} (cnt y t) (cnt x t) ∧ LE.le.{0} (cnt x t) (HAdd.hAdd.{0, 0, 0} (cnt y t) 1)
+@validS_true_iff : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  ValidS x y true ↔
+    Eq.{1} (Finset.card.{0} x) (Finset.card.{0} y) ∧
+      ∀ (t : Fin (HAdd.hAdd.{0, 0, 0} n 1)),
+        LE.le.{0} (cnt x t) (cnt y t) ∧ LE.le.{0} (cnt y t) (HAdd.hAdd.{0, 0, 0} (cnt x t) 1)
+@interlaced_iff_validS : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Interlaced x y ↔ ValidS x y false ∨ ValidS x y true
+@card_flux : ∀ {n : ℕ} (x y : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (Finset.card.{0} {h | Flux x y h}) (ite.{1} (Eq.{1} x y) 2 (ite.{1} (Interlaced x y) 1 0))
+@rowSum_eq_transferMatrix : ∀ {N : ℕ},
+  LT.lt.{0} 0 N → ∀ (c : ℝ) (x y : Finset.{0} (Fin N)), Eq.{1} (rowSum c x y) (transferMatrix N c x y)
+@pow_succ_apply_chain.{u_1,
+    u_2} : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype.{u_1} S] [inst_1 : DecidableEq.{u_1 + 1} S]
+  [inst_2 : CommSemiring.{u_2} R] (A : Matrix.{u_1, u_1, u_2} S S R) (m : ℕ) (a b : S),
+  Eq.{u_2 + 1} (HPow.hPow.{max u_1 u_2, 0, max u_1 u_2} A (HAdd.hAdd.{0, 0, 0} m 1) a b)
+    (∑ x,
+      ite.{u_2 + 1} (Eq.{u_1 + 1} (x 0) a)
+        (HMul.hMul.{u_2, u_2, u_2} (∏ j, A (x j.castSucc) (x j.succ)) (A (x (Fin.last m)) b)) 0)
+@trace_pow_succ_eq_sum_chain.{u_1,
+    u_2} : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype.{u_1} S] [inst_1 : DecidableEq.{u_1 + 1} S]
+  [inst_2 : CommSemiring.{u_2} R] (A : Matrix.{u_1, u_1, u_2} S S R) (m : ℕ),
+  Eq.{u_2 + 1} (Matrix.trace.{u_1, u_2} (HPow.hPow.{max u_1 u_2, 0, max u_1 u_2} A (HAdd.hAdd.{0, 0, 0} m 1)))
+    (∑ x, ∏ j, A (x j) (x ((finRotate (HAdd.hAdd.{0, 0, 0} m 1)) j)))
+@stateRows : {N M : ℕ} → (Prod.{0, 0} (Fin N) (Fin M) → Bool) → Fin M → Finset.{0} (Fin N)
+stateRowsEquiv : (N M : ℕ) → Equiv.{1, 1} (Prod.{0, 0} (Fin N) (Fin M) → Bool) (Fin M → Finset.{0} (Fin N))
+@decide_mem_stateRows : ∀ {N M : ℕ} (V : Prod.{0, 0} (Fin N) (Fin M) → Bool) (i : Fin N) (j : Fin M),
+  Eq.{1} (decide (Membership.mem.{0, 0} (stateRows V j) i)) (V (Prod.mk.{0, 0} i j))
+@sum_prod_rows : ∀ {N M : ℕ} (G : Fin M → (Fin N → Bool) → ℝ),
+  Eq.{1} (∑ H, ∏ j, G j fun i => H (Prod.mk.{0, 0} i j)) (∏ j, ∑ h, G j h)
+@sum_weight_mul : ∀ {N M : ℕ} (c : ℝ) (Φ : (Fin M → Finset.{0} (Fin N)) → ℝ),
+  Eq.{1} (∑ ω, HMul.hMul.{0, 0, 0} (Φ (stateRows ω.vert)) (SixVertexWeightedBridge.w6V1 c ω))
+    (∑ x, HMul.hMul.{0, 0, 0} (Φ x) (∏ j, rowSum c (x (SixVertexBridge.prv j)) (x j)))
+@Z6V1_eq_sum_chain : ∀ {N M : ℕ},
+  LT.lt.{0} 0 N →
+    ∀ (c : ℝ),
+      Eq.{1} (SixVertexWeightedBridge.Z6V1 c N M) (∑ x, ∏ j, transferMatrix N c (x (SixVertexBridge.prv j)) (x j))
+@prod_prv_eq_prod_nxt.{u_1} : ∀ {M : ℕ} {S : Type u_1} (A : S → S → ℝ) (x : Fin M → S),
+  Eq.{1} (∏ j, A (x (SixVertexBridge.prv j)) (x j)) (∏ j, A (x j) (x ((finRotate M) j)))
+@Z6V1_eq_trace : ∀ {N M : ℕ},
+  LT.lt.{0} 0 N →
+    LT.lt.{0} 0 M →
+      ∀ (c : ℝ),
+        Eq.{1} (SixVertexWeightedBridge.Z6V1 c N M) (Matrix.trace.{0, 0} (HPow.hPow.{0, 0, 0} (transferMatrix N c) M))
+rootPartition_one_one_eq_trace : ∀ (n : ℕ) (c : ℝ),
+  Eq.{1} (SixVertexWeightedBridge.rootPartition 1 1 c n)
+    (Matrix.trace.{0, 0} (HPow.hPow.{0, 0, 0} (transferMatrix (HAdd.hAdd.{0, 0, 0} n 1) c) (HAdd.hAdd.{0, 0, 0} n 1)))
+rootPartition_unit_eq_trace : ∀ (n : ℕ),
+  Eq.{1} (SixVertexWeightedBridge.rootPartition 1 1 1 n)
+    (Matrix.trace.{0, 0} (HPow.hPow.{0, 0, 0} (transferMatrix (HAdd.hAdd.{0, 0, 0} n 1) 1) (HAdd.hAdd.{0, 0, 0} n 1)))
+card_iceEnvironment_eq_trace : ∀ (n : ℕ),
+  Eq.{1} (↑(Fintype.card.{0} (IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1))))
+    (Matrix.trace.{0, 0} (HPow.hPow.{0, 0, 0} (transferMatrix (HAdd.hAdd.{0, 0, 0} n 1) 1) (HAdd.hAdd.{0, 0, 0} n 1)))
+weightedExpectation_one_one_eq_trace_quotient : ∀ (n : ℕ) (c : ℝ) (f : IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1) → ℝ),
+  Eq.{1} (SixVertexWeightedBridge.weightedExpectation 1 1 c n f)
+    (HDiv.hDiv.{0, 0, 0} (∑ ω, HMul.hMul.{0, 0, 0} (SixVertexWeightedBridge.rootIceWeight 1 1 c n ω) (f ω))
+      (Matrix.trace.{0, 0}
+        (HPow.hPow.{0, 0, 0} (transferMatrix (HAdd.hAdd.{0, 0, 0} n 1) c) (HAdd.hAdd.{0, 0, 0} n 1))))
+'SquareIce.Environment.Torus.SixVertexRowTrace.Psi' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.InterlacedLE' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Interlaced' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cnt' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.orderEmbOfFin_le_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cnt_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.interlacedLE_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.interlaced_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Interlaced.symm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.interlaced_comm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Interlaced.card_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.interlaced_refl' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_apply_of_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_apply_of_not_interlaced' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_apply_eq_zero_of_card_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_symm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_isHermitian' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.transferMatrix_pos_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.nxt_castSucc' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.prv_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.prv_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cnt_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cnt_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.cnt_last' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.toInt' does not depend on any axioms
+'SquareIce.Environment.Torus.SixVertexRowTrace.Flux' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rowWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rowSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.inDegree_eq_two_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.prod_ite_vertical' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rowWeight_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Dd' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.eFlux' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Dd_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Dd_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Dd_last' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Flux.eq_add_Dd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Flux.card_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.ValidS' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.hOf' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.toInt_hOf' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.flux_hOf' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.validS_of_flux' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.hOf_last' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.hOf_h_last' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.card_flux_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.eq_iff_Dd_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.validS_false_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.validS_true_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.interlaced_iff_validS' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.card_flux' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rowSum_eq_transferMatrix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.pow_succ_apply_chain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.trace_pow_succ_eq_sum_chain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.stateRows' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.stateRowsEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.decide_mem_stateRows' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sum_prod_rows' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.sum_weight_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Z6V1_eq_sum_chain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.prod_prv_eq_prod_nxt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.Z6V1_eq_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rootPartition_one_one_eq_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.rootPartition_unit_eq_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.card_iceEnvironment_eq_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.Environment.Torus.SixVertexRowTrace.weightedExpectation_one_one_eq_trace_quotient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Lean exited 0 in 54.6s at 5059 MiB peak RSS

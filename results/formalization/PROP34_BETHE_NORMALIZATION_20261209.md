@@ -1,4 +1,4 @@
-# Proposition 3.4: spectral comparison and two-level cylinder estimate
+# Proposition 3.4: cylinder estimates and conditioned height comparison
 
 Proposition 3.4 remains open. We have proved existence, uniqueness and
 quantitative condensation of the finite square-ice Bethe roots and their
@@ -9,6 +9,9 @@ formula. Using arrow reversal, we extend the finite-width quadratic comparison
 to every feasible even sector. We also prove a positive exponential lower
 bound for the actual two-level cylinder crossing event. The construction of
 many alternating crossings and the planar probability estimates remain open.
+The exact conditioned cylinder height comparison and reflection inequality
+are also now proved; identifying the explored domains in the crossing
+induction remains an obligation.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -91,6 +94,7 @@ statements listed here.
 | `SixVertexBetheSpectralLog.lean` | Exact logarithmic spectral formula and uniform continuum approximation |
 | `SixVertexBetheFreeEnergy.lean` | Finite-width quadratic comparison for every feasible even sector, with explicit error |
 | `SixVertexCylinderBetheFreeEnergy.lean` | Actual cylinder partition-ratio bound and positive two-level crossing probability estimate |
+| `SixVertexCylinderHeightOrder.lean` | Exact finite height/arrow correspondence, conditioned boundary comparison and reflection inequality |
 
 ## Finite Bethe roots
 
@@ -356,28 +360,100 @@ They are in `SquareIce.Environment.Torus.SixVertexRowTrace`. The source is
 Section 4.1 and Lemma 4.2. The event has two separated levels; the alternating
 family in Proposition 4.1 still requires the conditional boundary comparison.
 
+### Conditioned cylinder heights
+
+We now prove the boundary comparison on the actual balanced cylinder
+ensemble. Let $\mathcal H_a$ be its finite set of height functions with
+value $a$ at the bottom face in column zero. We prove its exact
+characterization by that value and the unit jumps between neighboring
+faces, including the horizontal period. We also construct the bijection
+with the existing ice-rule arrow configurations. The exports are
+`mem_cylinderHeightFinset_iff` and `cylinderHeightEquiv`.
+
+For a set $D$ of faces and a realized height $\xi\in\mathcal H_a$, let
+$\mathcal H_a^\xi(D)$ be the heights in $\mathcal H_a$ that agree with
+$\xi$ outside $D$. This set is nonempty. For realized
+$\xi\in\mathcal H_a$, $\eta\in\mathcal H_b$, with
+$a\leq b$ and $a\equiv b\pmod2$, suppose that $\xi(u)\leq\eta(u)$ at
+outside faces $u$ adjacent to $D$. For every nonnegative increasing
+function $\varphi$ of the heights in $D$, we prove
+
+$$
+\frac{\sum_{h\in\mathcal H_a^\xi(D)}\varphi(h|_D)}
+ {|\mathcal H_a^\xi(D)|}
+\leq
+\frac{\sum_{h\in\mathcal H_b^\eta(D)}\varphi(h|_D)}
+ {|\mathcal H_b^\eta(D)|}.
+$$
+
+We construct the pointwise minimum and maximum inside $D$, keep the
+respective prescribed values outside, and prove the unit-jump and root
+conditions. We prove that restriction to $D$ is injective on each
+conditioned set, so the normalized sums have the correct uniform weights.
+Using Mathlib's four-functions theorem, we prove the comparison.
+
+If $a=0$, $t\geq0$ is an integer, and $\xi(u)\leq t$ at the same outside
+boundary faces, we further prove
+
+$$
+\frac{\sum_{h\in\mathcal H_0^\xi(D)}\varphi(h|_D)}
+ {|\mathcal H_0^\xi(D)|}
+\leq
+\frac{\sum_{h\in\mathcal H_0^\xi(D)}\varphi((2t-h)|_D)}
+ {|\mathcal H_0^\xi(D)|}.
+$$
+
+We prove the reflected-set identity and cardinality equality explicitly.
+The exports are `cylinderHeight_realizedBoundary_holley` and
+`cylinderHeight_conditional_reflection`. Their source is DCKMO Section 4.1,
+the proof of Proposition 4.1. The audit checks the comparison and reflection
+with their reference heights constructed from actual ice configurations.
+The geometric exploration and crossing induction are still required.
+
+### Import and proof maintenance
+
+We move the existing discrete primitives, row flux, cylinder configuration,
+finite weights and finite row proofs into focused modules. Their public
+names and declaration bodies are unchanged. We verify this against the
+committed source bytes. The original height, weighted-root and row-trace
+modules retain their interfaces. The finite cylinder proofs now avoid the
+full-plane probability imports.
+
+In the same environment, fresh builds of `SixVertexCylinderHeight` fell
+from 105 seconds to 4.4 seconds, and `SixVertexCylinderBetheFreeEnergy`
+from 120 seconds to 5.3 seconds. The repeated 190-report audit fell from
+76.1 seconds to 4.7 seconds. These are measured focused checks, not a full
+repository benchmark. We also repair the inherited `letI` style warning
+in the torus law proof. We remove only integrated proof prototypes and
+redundant staging copies; all recovered originals remain intact.
+
 ## Validation and recovery
 
 Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexCylinderBetheFreeEnergy
+lake build SquareIce.SixVertexCylinderBetheFreeEnergy SquareIce.SixVertexCylinderHeightOrder
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
+lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderHeightOrderAudit.lean
 ```
 
-The focused audit checks 190 declaration axiom reports and sixteen explicit final
+The two focused audits check 205 declaration axiom reports and twenty explicit final
 signatures, including the quadratic, finite-root, quantitative-condensation, root-separation,
 logarithmic-limit, actual spectral free-energy, actual cylinder partition-ratio
-and positive two-level probability theorems.
+and positive two-level probability theorems, and the actual conditioned
+cylinder comparison and reflection statements.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur in their axiom
-reports. All 68 project modules in the new cylinder theorem's dependency closure were scanned for
+reports. All 74 project modules in the focused proof and compatibility scopes were scanned for
 placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
-`scripts/verify_square_ice_additions.py`. No full repository build or complete
-audit registry was rerun in the restored checkout.
+`scripts/verify_square_ice_additions.py`. The legacy weighted-root and row-trace modules were also rebuilt, and their
+existing registered audits passed with warnings treated as errors. The
+declaration-preservation checks and these compatibility replays are recorded
+in `verification/prop34-cylinder-height-order-20261209.log`. No full repository
+build or complete audit registry was rerun in the restored checkout.
 
-The counters below refer only to these 68 modules:
+The counters below refer only to these 74 modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -397,12 +473,14 @@ files were recovered.
 
 The continuum estimates, finite-root construction, quantitative condensation,
 logarithmic approximation, even-sector spectral identification and finite-width
-quadratic comparison and two-level cylinder estimate above are proved. To
-finish Proposition 3.4, we still
+quadratic comparison, two-level cylinder estimate, and exact conditioned
+height comparison and reflection above are proved. To finish Proposition 3.4,
+we still
 need:
 
-- the conditional boundary comparison and construction of many alternating
-  cylinder height crossings, as in DCKMO Section 4.1;
+- the geometric exploration, identification of its conditioned domains and
+  boundary values, and construction of many alternating cylinder height
+  crossings, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.

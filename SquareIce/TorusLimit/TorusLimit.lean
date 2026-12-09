@@ -186,7 +186,7 @@ lemma uniformMeasure_map_equiv (n : ℕ) [NeZero n]
     Measure.map e (uniformMeasure n) = uniformMeasure n := by
   classical
   ext s hs
-  letI := Fintype.ofFinite s
+  let := Fintype.ofFinite s
   rw [Measure.map_apply Measurable.of_discrete hs]
   simp only [uniformMeasure_apply]
   have he : (e ⁻¹' s : Set (IceEnvironment n)) ≃ s :=

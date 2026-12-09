@@ -1,4 +1,4 @@
-import SquareIce.SixVertexRowTrace
+import SquareIce.SixVertexFiniteRowTrace
 import Mathlib.Analysis.Matrix.Spectrum
 
 set_option warningAsError true
