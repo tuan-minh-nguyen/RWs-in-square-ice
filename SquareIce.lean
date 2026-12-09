@@ -563,6 +563,11 @@ import SquareIce.Probability.SuccessiveRenewalDecomposition
 import SquareIce.Probability.CanonicalPrefixIndependence
 import SquareIce.SixVertexRowTrace
 import SquareIce.SixVertexSectorTrace
+import SquareIce.SixVertexCylinderSector
+import SquareIce.SixVertexCylinderHeight
+import SquareIce.SixVertexCylinderSwitch
+import SquareIce.SixVertexCylinderPaths
+import SquareIce.SixVertexCylinderPathHeight
 import SquareIce.SixVertexSectorEnsemble
 import SquareIce.Probability.DKKLMSquareHeight100Client
 import SquareIce.Probability.DKKLMSquareEmbeddedSupport

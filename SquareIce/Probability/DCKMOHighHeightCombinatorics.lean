@@ -5,13 +5,9 @@ set_option warningAsError true
 /-!
 # Finite path-budget steps in DCKMO's high-height argument
 
-This module proves the short-pair selection used in DCKMO Lemma 4.2.  The
-left/right pairing is retained: averaging over all `2*L` paths alone would not
-bound either selected pair.  We also prove the finite disjoint-edge budget
-which supplies the total-length hypothesis in the cylinder application.
-
-No cylinder free-energy estimate, circuit probability, or height theorem is
-asserted here.
+We prove the path selection and edge budget used in Duminil-Copin, Karrila,
+Manolescu and Oulamara, DOI 10.4171/JEMS/1436, Lemmas 4.2 and 4.3. In Lemma
+4.2, the chosen pair divides the excess of upward crossings in half.
 -/
 
 open scoped BigOperators
@@ -125,6 +121,92 @@ theorem exists_pairedLength_le_div_of_disjoint {E : Type*} [DecidableEq E]
   have hsum' : (∑ i, pairedLength left right i) ≤ 2 * M * N :=
     hsplit.trans_le (hsum.trans hedges)
   simpa using exists_pairedLength_le_div hL left right hsum'
+
+/-- Using the first time each positive level is reached, we select `d`
+positive steps in order. The steps strictly between two successive selections
+sum to zero. -/
+theorem exists_ordered_excess_steps {S d : ℕ} (a : ℕ → ℤ)
+    (ha : ∀ j < S, a j = -1 ∨ a j = 1)
+    (hsum : ∑ j ∈ Finset.range S, a j = d) :
+    ∃ cut : Fin d → Fin S, StrictMono cut ∧
+      ∀ i, a (cut i).val = 1 ∧ ∑ j ∈ Finset.range (cut i).val, a j = i.val := by
+  let f (n : ℕ) := ∑ j ∈ Finset.range n, a j
+  have hreach (i : Fin d) : ∃ n, (i.val : ℤ) + 1 ≤ f n :=
+    ⟨S, by rw [show f S = d from hsum]; exact_mod_cast i.isLt⟩
+  let t (i : Fin d) := Nat.find (hreach i)
+  have hle (i : Fin d) : t i ≤ S := Nat.find_min' (hreach i) (by
+    rw [show f S = d from hsum]
+    exact_mod_cast i.isLt)
+  have hlevel (i : Fin d) : (i.val : ℤ) + 1 ≤ f (t i) := Nat.find_spec (hreach i)
+  have hpos (i : Fin d) : 0 < t i := by
+    by_contra! h
+    have hi := hlevel i
+    have hz : t i = 0 := by omega
+    simp [hz, f] at hi
+    omega
+  let cut (i : Fin d) : Fin S := ⟨t i - 1, by have := hle i; have := hpos i; omega⟩
+  have hnext (i : Fin d) : (cut i).val + 1 = t i := by
+    have := hpos i
+    dsimp [cut]
+    omega
+  have hprev (i : Fin d) : f (cut i).val < (i.val : ℤ) + 1 := by
+    apply lt_of_not_ge (Nat.find_min (hreach i) ?_)
+    change (cut i).val < t i
+    rw [← hnext i]
+    omega
+  have hstep (i : Fin d) : f (t i) = f (cut i).val + a (cut i).val := by
+    rw [← hnext i]
+    simp only [f, Finset.sum_range_succ]
+  have hcut (i : Fin d) : a (cut i).val = 1 ∧ f (cut i).val = i.val ∧ f (t i) = i.val + 1 := by
+    have hp := hprev i
+    have hn := hlevel i
+    have he := hstep i
+    rcases ha _ (cut i).isLt with h | h <;> omega
+  refine ⟨cut, ?_, fun i => ⟨(hcut i).1, (hcut i).2.1⟩⟩
+  intro i j hij
+  have h : t i ≤ t j := Nat.find_min' (hreach i) (by have := hlevel j; omega)
+  have hne : t i ≠ t j := by
+    intro he
+    have hi := (hcut i).2.2
+    have hj := (hcut j).2.2
+    rw [he] at hi
+    omega
+  change (cut i).val < (cut j).val
+  have hi := hnext i
+  have hj := hnext j
+  omega
+
+/-- Choose two upward paths whose intervening arc, including the first path,
+contains half the excess of upward paths. Their combined length is at most
+`B / L`, where `B` bounds the total length of the paths. -/
+theorem exists_short_balancing_pair {E : Type*} {S L B : ℕ} (hL : 0 < L)
+    (a : ℕ → ℤ) (ha : ∀ j < S, a j = -1 ∨ a j = 1)
+    (hsum : ∑ j ∈ Finset.range S, a j = (L + L : ℕ))
+    (paths : Fin S → List E) (hlen : (∑ i, (paths i).length) ≤ B) :
+    ∃ i j : Fin S, i < j ∧ a i.val = 1 ∧ a j.val = 1 ∧
+      (∑ n ∈ Finset.Ico i.val j.val, a n) = L ∧
+      L * ((paths i).length + (paths j).length) ≤ B := by
+  obtain ⟨cut, hmono, hcut⟩ := exists_ordered_excess_steps a ha hsum
+  let first (i : Fin L) : Fin (L + L) := i.castAdd L
+  let second (i : Fin L) : Fin (L + L) := i.natAdd L
+  have htotal : (∑ i : Fin L, pairedLength (paths ∘ cut ∘ first) (paths ∘ cut ∘ second) i) ≤ B := by
+    let e : Fin (L + L) ↪ Fin S := ⟨cut, hmono.injective⟩
+    calc
+      _ = ∑ i : Fin (L + L), (paths (e i)).length := by
+        rw [Fin.sum_univ_add]
+        simp [pairedLength, first, second, e, Finset.sum_add_distrib]
+      _ = ∑ i ∈ Finset.univ.map e, (paths i).length := by rw [Finset.sum_map]
+      _ ≤ ∑ i : Fin S, (paths i).length := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+      _ ≤ B := hlen
+  obtain ⟨i, hi⟩ := exists_pairedLength_mul_le hL _ _ htotal
+  have horder : cut (first i) < cut (second i) := by
+    apply hmono
+    change i.val < L + i.val
+    omega
+  refine ⟨cut (first i), cut (second i), horder, (hcut (first i)).1, (hcut (second i)).1, ?_, hi⟩
+  rw [Finset.sum_Ico_eq_sub _ (le_of_lt horder), (hcut (first i)).2, (hcut (second i)).2]
+  change ((L + i.val : ℕ) : ℤ) - i.val = L
+  omega
 
 /-- An arc is long for the `12*N/n` threshold in DCKMO Lemma 4.3 when its
 cardinality, after clearing denominators, exceeds `12*N/n`. -/
