@@ -46,6 +46,87 @@ def cylinderComponentHeights (N m k : ℕ) (a : ℤ) (D : Finset (Fin (N + 1) ×
     Finset (c.supp → ℤ) :=
   (conditionedCylinderHeights N m k a D ξ).image fun f v => f v.1.1.1 v.1.1.2
 
+
+/-- A component restriction is admissible exactly when it has unit increments
+on its edges and to the fixed exterior, and keeps the anchor if present. -/
+theorem mem_cylinderComponentHeights_iff (hhalf : 2 * k = N + 1)
+    (a : ℤ) (D : Finset (Fin (N + 1) × Fin (m + 1)))
+    {ξ : Fin (N + 1) → Fin (m + 1) → ℤ} (hξ : ξ ∈ cylinderHeightFinset N m k a)
+    (c : (cylinderFaceGraph D).ConnectedComponent) (g : c.supp → ℤ) :
+    g ∈ cylinderComponentHeights N m k a D ξ c ↔
+      (∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 → |g u - g v| = 1) ∧
+      (∀ (u : c.supp) (v : Fin (N + 1) × Fin (m + 1)), v ∉ D →
+        CylinderFaceAdjacent u.1.1 v → |g u - ξ v.1 v.2| = 1) ∧
+      (∀ u : c.supp, u.1.1 = (0, 0) → g u = a) := by
+  constructor
+  · intro hg
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hg
+    obtain ⟨hF, hfix⟩ := Finset.mem_filter.mp hf
+    have hvalid := (mem_cylinderHeightFinset_iff hhalf a).mp hF
+    refine ⟨fun u v h => cylinderHeight_adjacent_unit hvalid.2 h, ?_, ?_⟩
+    · intro u v hv h
+      rw [← hfix v hv]
+      exact cylinderHeight_adjacent_unit hvalid.2 h
+    · intro u hu
+      dsimp only
+      rw [hu]
+      exact hvalid.1
+  · rintro ⟨hinside, hedge, hroot⟩
+    let U : Set (Fin (N + 1) × Fin (m + 1)) :=
+      {v | ∃ u : c.supp, u.1.1 = v}
+    let F (i : Fin (N + 1)) (j : Fin (m + 1)) : ℤ :=
+      if h : (i, j) ∈ U then g h.choose else ξ i j
+    have hin (u : c.supp) : F u.1.1.1 u.1.1.2 = g u := by
+      have h : u.1.1 ∈ U := ⟨u, rfl⟩
+      change (if h : u.1.1 ∈ U then g h.choose else ξ u.1.1.1 u.1.1.2) = _
+      rw [dif_pos h]
+      exact congrArg g (Subtype.ext (Subtype.ext h.choose_spec))
+    have hout (v : Fin (N + 1) × Fin (m + 1)) (h : v ∉ U) :
+        F v.1 v.2 = ξ v.1 v.2 := by
+      change (if h : v ∈ U then g h.choose else ξ v.1 v.2) = _
+      exact dif_neg h
+    have hOutside (u : c.supp) (v : Fin (N + 1) × Fin (m + 1))
+        (h : CylinderFaceAdjacent u.1.1 v) (hv : v ∉ U) : v ∉ D := by
+      intro hD
+      let w : D := ⟨v, hD⟩
+      have he := cylinderFaceGraph_component_eq_of_adjacent (u := u.1) (v := w) h
+      exact hv ⟨⟨w, he.symm.trans u.2⟩, rfl⟩
+    have hvalid := (mem_cylinderHeightFinset_iff hhalf a).mp hξ
+    have h0 : F 0 0 = a := by
+      by_cases h : (0, 0) ∈ U
+      · obtain ⟨v, hv⟩ := h
+        have hh := hin v
+        rw [hv] at hh
+        exact hh.trans (hroot v hv)
+      · exact (hout (0, 0) h).trans hvalid.1
+    have hunit (u v : Fin (N + 1) × Fin (m + 1)) (h : CylinderFaceAdjacent u v) :
+        |F u.1 u.2 - F v.1 v.2| = 1 := by
+      by_cases hu : u ∈ U <;> by_cases hv : v ∈ U
+      · obtain ⟨u', rfl⟩ := hu
+        obtain ⟨v', rfl⟩ := hv
+        rw [hin u', hin v']
+        exact hinside u' v' h
+      · obtain ⟨u', rfl⟩ := hu
+        rw [hin u', hout v hv]
+        exact hedge u' v (hOutside u' v h hv) h
+      · obtain ⟨v', rfl⟩ := hv
+        have h' := cylinderFaceAdjacent_symm h
+        rw [hout u hu, hin v', abs_sub_comm]
+        exact hedge v' u (hOutside v' u h' hu) h'
+      · rw [hout u hu, hout v hv]
+        exact cylinderHeight_adjacent_unit hvalid.2 h
+    have hmem : F ∈ conditionedCylinderHeights N m k a D ξ := by
+      refine Finset.mem_filter.mpr ⟨(mem_cylinderHeightFinset_iff hhalf a).mpr ⟨h0, ?_, ?_⟩, ?_⟩
+      · intro i j
+        exact hunit (nxt i, j) (i, j) (Or.inl ⟨rfl, Or.inl rfl⟩)
+      · intro i j
+        exact hunit (i, j.succ) (i, j.castSucc) (Or.inr ⟨rfl, Or.inr rfl⟩)
+      · intro v hv
+        apply hout
+        rintro ⟨u, rfl⟩
+        exact hv u.1.2
+    exact Finset.mem_image.mpr ⟨F, hmem, funext hin⟩
+
 /-- The exact finite height law after fixing the exterior is the product
 of the restrictions to its unrevealed components. Any separately realized
 component restrictions can be glued to the same fixed exterior. -/

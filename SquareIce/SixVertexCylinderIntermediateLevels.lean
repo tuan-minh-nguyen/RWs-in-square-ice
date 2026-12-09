@@ -671,5 +671,140 @@ theorem not_reachable_above_of_interlaced_crossings (hω : ω.IceRule)
   rw [hlift, hlift] at he
   exact hdiff he.symm
 
+/-- The faces above an interface that separates high and low vertical
+crossings admit an injective planar lift preserving face adjacency. -/
+theorem exists_planarEmbedding_above_levelInterface (hω : ω.IceRule)
+    (hhalf : 2 * k = N + 1) (t : ℤ) {a b H L : ℤ} (hab : a < b)
+    (hH : t + 1 < H) (hL : L < t)
+    (ha : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) a) H)
+    (hb : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) b) L) :
+    let D := {u : Fin (N + 1) × Fin (m + 2) // t < ω.heightFunction u.1 u.2}
+    ∃ e : D ↪ (ℤ × ℤ),
+      (∀ u : D, cylinderColumn (N + 1) (e u).1 = u.1.1 ∧ (e u).2 = (u.1.2.val : ℤ)) ∧
+      ∀ u v : D, CylinderFaceAdjacent u.1 v.1 ↔
+        ((e u).2 = (e v).2 ∧ ((e u).1 = (e v).1 + 1 ∨ (e v).1 = (e u).1 + 1)) ∨
+        ((e u).1 = (e v).1 ∧ ((e u).2 + 1 = (e v).2 ∨ (e v).2 + 1 = (e u).2)) := by
+  obtain ⟨_, _, _, p, _, hside⟩ := exists_upwardInterfacePath hω hhalf t hab hH hL ha hb
+  let D := {u : Fin (N + 1) × Fin (m + 2) // t < ω.heightFunction u.1 u.2}
+  let f := ω.heightFunction
+  let ξ := reverseUpwardPath hω p
+  let δ (i : ℤ) (j : Fin (m + 2)) := ξ.height i j - ω.height i j
+  let x (i : Fin (N + 1)) (j : Fin (m + 2)) : ℤ :=
+    (i.val : ℤ) - ((N + 1 : ℕ) : ℤ) * (δ i.val j / 2)
+  have hcol (i : Fin (N + 1)) (j : Fin (m + 2)) : cylinderColumn (N + 1) (x i j) = i := by
+    have hm : (x i j : ZMod (N + 1)) = ((i.val : ℤ) : ZMod (N + 1)) := by
+      dsimp only [x]
+      simp only [Int.cast_sub, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, sub_zero]
+    exact (congrArg (ZMod.finEquiv (N + 1)).symm hm).trans (cylinderColumn_cast i)
+  have hperiod (i : ℤ) (j : Fin (m + 2)) : δ (i + (N + 1 : ℕ)) j = δ i j + 2 := by
+    have hξ := ξ.height_period i j
+    have hωp := ω.height_period i j
+    change ξ.height (i + (N + 1 : ℕ)) j - ξ.height i j =
+      ((N + 1 : ℕ) : ℤ) - 2 * (((upwardEdges hω p).reverseVert ω 0).card : ℤ) at hξ
+    have hcount := card_reverseVert_zero_of_upward hω p.val p.2
+    change ((upwardEdges hω p).reverseVert ω 0).card = k - 1 at hcount
+    dsimp only [δ]
+    omega
+  have hsel := pathEdges_subset_sideValueEdges hω (ω.heightFunction_sideValuesAgree hω hhalf)
+    (atLevel t) (.inl p.val) hside
+  have he (i : Fin (N + 1)) (j : Fin (m + 2)) (hi : t < f i j) (hnext : t < f (nxt i) j) :
+      x (nxt i) j = x i j + 1 := by
+    have hnot : i ∉ (upwardEdges hω p).vert j := by
+      intro h
+      have h' := (mem_level_vertical_iff (ω := ω) hhalf t i j).mp (hsel.1 j h)
+      change (f i j = t ∧ f (nxt i) j = t + 1) ∨ (f i j = t + 1 ∧ f (nxt i) j = t) at h'
+      rcases h' with h' | h' <;> omega
+    have hw : ξ.east i.val j = ω.east i.val j := by
+      change (CylinderEdgeSet.reverse _ hω).east (i.val : ℤ) j = _
+      rw [CylinderEdgeSet.east_reverse, cylinderColumn_cast, if_neg hnot]
+    have hξ := ξ.height_east i.val j
+    have hωd := ω.height_east i.val j
+    rw [hw] at hξ
+    have hstep : δ ((i.val : ℤ) + 1) j = δ i.val j := by dsimp only [δ]; omega
+    by_cases hl : i = Fin.last N
+    · subst i
+      have hd := hperiod 0 j
+      simp only [zero_add, Nat.cast_add, Nat.cast_one] at hd
+      simp only [Fin.val_last] at hstep
+      rw [hstep] at hd
+      have hh : δ (N : ℤ) j / 2 = δ 0 j / 2 + 1 := by rw [hd]; omega
+      simp only [x, nxt, finRotate_last, Fin.val_zero, Nat.cast_zero, Fin.val_last, hh]
+      push_cast
+      ring
+    · have hi' : ((nxt i).val : ℤ) = (i.val : ℤ) + 1 := by
+        exact_mod_cast (coe_finRotate_of_ne_last hl)
+      simp only [x, hi', hstep]
+      ring
+  have hn (i : Fin (N + 1)) (j : Fin (m + 1)) (hi : t < f i j.castSucc) (hj : t < f i j.succ) :
+      x i j.succ = x i j.castSucc := by
+    have hnot : prv i ∉ (upwardEdges hω p).horiz j := by
+      intro h
+      have h' := (mem_level_horizontal_iff hω t (prv i) j).mp (hsel.2 j h)
+      rw [show nxt (prv i) = i from (finRotate (N + 1)).apply_symm_apply i] at h'
+      change (f i j.castSucc = t ∧ f i j.succ = t + 1) ∨
+        (f i j.castSucc = t + 1 ∧ f i j.succ = t) at h'
+      rcases h' with h' | h' <;> omega
+    have hw : ξ.north i.val j = ω.north i.val j := by
+      change (CylinderEdgeSet.reverse _ hω).north (i.val : ℤ) j = _
+      rw [CylinderEdgeSet.north_reverse, cylinderColumn_cast, if_neg hnot]
+    have hξ := CylinderSectorConfig.height_north (reverseUpwardPath_iceRule hω p) i.val j
+    have hωd := CylinderSectorConfig.height_north hω i.val j
+    change ξ.height i.val j.succ - ξ.height i.val j.castSucc = ξ.north i.val j at hξ
+    rw [hw] at hξ
+    have hstep : δ i.val j.succ = δ i.val j.castSucc := by dsimp only [δ]; omega
+    simp only [x, hstep]
+  let e (u : D) : ℤ × ℤ := (x u.1.1 u.1.2, (u.1.2.val : ℤ))
+  have hcol' (u : D) : cylinderColumn (N + 1) (e u).1 = u.1.1 := hcol _ _
+  have heinj : Function.Injective e := by
+    intro u v h
+    apply Subtype.ext
+    apply Prod.ext
+    · rw [← hcol' u, ← hcol' v, h]
+    · apply Fin.ext
+      have he := congrArg Prod.snd h
+      change (u.1.2.val : ℤ) = (v.1.2.val : ℤ) at he
+      exact_mod_cast he
+  refine ⟨⟨e, heinj⟩, fun u => ⟨hcol' u, rfl⟩, ?_⟩
+  intro u v
+  change CylinderFaceAdjacent u.1 v.1 ↔
+    ((e u).2 = (e v).2 ∧ ((e u).1 = (e v).1 + 1 ∨ (e v).1 = (e u).1 + 1)) ∨
+      ((e u).1 = (e v).1 ∧ ((e u).2 + 1 = (e v).2 ∨ (e v).2 + 1 = (e u).2))
+  constructor
+  · intro h
+    have hu : t < f u.1.1 u.1.2 := u.2
+    have hv : t < f v.1.1 v.1.2 := v.2
+    dsimp only [e]
+    rcases h with ⟨hr, hc | hc⟩ | ⟨hc, hr | hr⟩
+    · rw [hr, hc] at hu ⊢
+      exact Or.inl ⟨rfl, Or.inl (he _ _ hv hu)⟩
+    · rw [← hr, hc] at hv ⊢
+      exact Or.inl ⟨rfl, Or.inr (he _ _ hu hv)⟩
+    · let j : Fin (m + 1) := ⟨u.1.2.val, by have := v.1.2.isLt; omega⟩
+      have hu' : u.1.2 = j.castSucc := Fin.ext rfl
+      have hv' : v.1.2 = j.succ := Fin.ext hr.symm
+      rw [hu', hc] at hu ⊢
+      rw [hv'] at hv ⊢
+      exact Or.inr ⟨(hn _ _ hu hv).symm, Or.inl (by simp)⟩
+    · let j : Fin (m + 1) := ⟨v.1.2.val, by have := u.1.2.isLt; omega⟩
+      have hu' : u.1.2 = j.succ := Fin.ext hr.symm
+      have hv' : v.1.2 = j.castSucc := Fin.ext rfl
+      rw [hu', hc] at hu ⊢
+      rw [hv'] at hv ⊢
+      exact Or.inr ⟨hn _ _ hv hu, Or.inr (by simp)⟩
+  · rintro (⟨hr, hc | hc⟩ | ⟨hc, hr | hr⟩)
+    · change (u.1.2.val : ℤ) = (v.1.2.val : ℤ) at hr
+      refine Or.inl ⟨Fin.ext (by exact_mod_cast hr), Or.inl ?_⟩
+      rw [← hcol' u, ← hcol' v, hc, cylinderColumn_succ]
+    · change (u.1.2.val : ℤ) = (v.1.2.val : ℤ) at hr
+      refine Or.inl ⟨Fin.ext (by exact_mod_cast hr), Or.inr ?_⟩
+      rw [← hcol' v, ← hcol' u, hc, cylinderColumn_succ]
+    · refine Or.inr ⟨by rw [← hcol' u, ← hcol' v, hc], Or.inl ?_⟩
+      change (u.1.2.val : ℤ) + 1 = (v.1.2.val : ℤ) at hr
+      omega
+    · refine Or.inr ⟨by rw [← hcol' u, ← hcol' v, hc], Or.inr ?_⟩
+      change (v.1.2.val : ℤ) + 1 = (u.1.2.val : ℤ) at hr
+      omega
+
+
 end
 end SquareIce.Environment.Torus.SixVertexRowTrace

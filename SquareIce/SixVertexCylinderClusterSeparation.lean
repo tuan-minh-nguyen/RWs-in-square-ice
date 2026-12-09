@@ -9,7 +9,9 @@ the intervening bottom arcs separate the high starts. Using this separation,
 we identify distinct unrevealed components for the high crossings and
 write the conditional probability as a product indexed by their starts.
 Counting component faces on the given rows proves the corresponding
-small-width selection.
+small-width selection. We also lift the unrevealed faces and the adjacent
+fixed faces to the planar lattice, preserving rows and edge adjacency.
+The component height law has height two on its edge boundary.
 
 We use the exploration of Duminil-Copin, Karrila, Manolescu and Oulamara,
 DOI 10.4171/JEMS/1436, Section 4.2 and Lemma 4.3.
@@ -70,21 +72,16 @@ private theorem raiseOutsideLowerCluster_isCylinderHeight
   exact ⟨fun i j => hu (nxt i, j) (i, j) (Or.inl ⟨rfl, Or.inl rfl⟩),
     fun i j => hu (i, j.succ) (i, j.castSucc) (Or.inr ⟨rfl, Or.inr rfl⟩)⟩
 
-/-- The two high crossings on opposite sides of the revealed low crossings
-belong to different components of the complement of the revealed clusters. -/
-theorem not_reachable_outside_cylinderLowerCluster_of_interlaced (hhalf : 2 * k = N + 1)
+private theorem exists_raisedExteriorConfig (hhalf : 2 * k = N + 1)
     {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
-    (R : Finset (Fin (N + 1) × Fin (m + 2))) {a b c d K : ℤ}
-    (hab : a < b) (hbc : b < c) (hcd : c < d) (hda : d < a + (N + 1 : ℕ))
-    (hK : 2 < K) (hRb : (cylinderColumn (N + 1) b, 0) ∈ R)
-    (hRd : (cylinderColumn (N + 1) d, 0) ∈ R)
-    (ha : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) a) K)
-    (hb : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) b) 0)
-    (hc : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) c) K)
-    (hd : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) d) 0) :
-    ¬ Relation.ReflTransGen (fun u v : Fin (N + 1) × Fin (m + 2) =>
-      CylinderFaceAdjacent u v ∧ u ∉ cylinderLowerCluster f 1 R ∧ v ∉ cylinderLowerCluster f 1 R)
-        (cylinderColumn (N + 1) a, 0) (cylinderColumn (N + 1) c, 0) := by
+    (R : Finset (Fin (N + 1) × Fin (m + 2))) :
+    ∃ (ω : {ω : CylinderSectorConfig (N + 1) (m + 1) k // ω.IceRule}) (e : ℤ),
+      (∀ v : Fin (N + 1) × Fin (m + 2), v ∉ cylinderLowerCluster f 1 R →
+        1 - e < ω.1.heightFunction v.1 v.2) ∧
+      (∀ i, (i, 0) ∈ R → HasRootedVerticalLevelCrossing f i 0 →
+        HasRootedVerticalLevelCrossing ω.1.heightFunction i (-e)) ∧
+      (∀ i H, 2 < H → HasRootedVerticalLevelCrossing f i H →
+        HasRootedVerticalLevelCrossing ω.1.heightFunction i (H - e)) := by
   let X := cylinderLowerCluster f 1 R
   let g := raiseOutsideLowerCluster f R
   let e := g 0 0
@@ -100,13 +97,14 @@ theorem not_reachable_outside_cylinderLowerCluster_of_interlaced (hhalf : 2 * k 
       dsimp only [F]
       rw [sub_sub_sub_cancel_right]
       exact hg.2 i j
-  have hhigh (i : Fin (N + 1)) (hi : HasRootedVerticalLevelCrossing f i K) :
-      HasRootedVerticalLevelCrossing F i (K - e) := by
+  have hhigh (i : Fin (N + 1)) (H : ℤ) (hH : 2 < H)
+      (hi : HasRootedVerticalLevelCrossing f i H) :
+      HasRootedVerticalLevelCrossing F i (H - e) := by
     obtain ⟨l, v, h0, htop, hlevel, hstep⟩ := hi
     refine ⟨l, v, h0, htop, ?_, hstep⟩
     intro j
     simp only [F, g, raiseOutsideLowerCluster, hlevel j, raiseLow,
-      if_neg (show ¬ K ≤ 1 by omega), ite_self]
+      if_neg (show ¬ H ≤ 1 by omega), ite_self]
   have hlow (i : Fin (N + 1)) (hRi : (i, 0) ∈ R)
       (hi : HasRootedVerticalLevelCrossing f i 0) :
       HasRootedVerticalLevelCrossing F i (-e) := by
@@ -119,25 +117,142 @@ theorem not_reachable_outside_cylinderLowerCluster_of_interlaced (hhalf : 2 * k 
     simp only [if_pos hX, hlevel j, zero_sub]
   obtain ⟨ω, _, hωF⟩ := Finset.mem_image.mp hF
   have heq : ω.1.heightFunction = F := by simpa only [zero_add] using hωF
-  have hnot := not_reachable_above_of_interlaced_crossings ω.2 hhalf (1 - e)
-    hab hbc hcd hda (show -e < 1 - e by omega) (show 1 - e + 1 < K - e by omega)
-    (heq.symm ▸ hhigh _ ha) (heq.symm ▸ hlow _ hRb hb)
-    (heq.symm ▸ hhigh _ hc) (heq.symm ▸ hlow _ hRd hd)
-  rw [heq] at hnot
-  have hAt (u : Fin (N + 1) × Fin (m + 2)) (hu : u ∉ X) : 1 - e < F u.1 u.2 := by
+  refine ⟨ω, e, ?_, ?_, ?_⟩
+  · intro u hu
+    rw [heq]
     change 1 - e < (if u ∈ X then f u.1 u.2 else raiseLow (f u.1 u.2)) - e
     rw [if_neg hu]
     unfold raiseLow
     split <;> omega
+  · intro i hr h
+    rw [heq]
+    exact hlow i hr h
+  · intro i H hH h
+    rw [heq]
+    exact hhigh i H hH h
+
+/-- The two high crossings on opposite sides of the revealed low crossings
+belong to different components of the complement of the revealed clusters. -/
+theorem not_reachable_outside_cylinderLowerCluster_of_interlaced (hhalf : 2 * k = N + 1)
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
+    (R : Finset (Fin (N + 1) × Fin (m + 2))) {a b c d K : ℤ}
+    (hab : a < b) (hbc : b < c) (hcd : c < d) (hda : d < a + (N + 1 : ℕ))
+    (hK : 2 < K) (hRb : (cylinderColumn (N + 1) b, 0) ∈ R)
+    (hRd : (cylinderColumn (N + 1) d, 0) ∈ R)
+    (ha : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) a) K)
+    (hb : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) b) 0)
+    (hc : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) c) K)
+    (hd : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) d) 0) :
+    ¬ Relation.ReflTransGen (fun u v : Fin (N + 1) × Fin (m + 2) =>
+      CylinderFaceAdjacent u v ∧ u ∉ cylinderLowerCluster f 1 R ∧ v ∉ cylinderLowerCluster f 1 R)
+        (cylinderColumn (N + 1) a, 0) (cylinderColumn (N + 1) c, 0) := by
+  obtain ⟨ω, e, hAt, hlow, hhigh⟩ := exists_raisedExteriorConfig hhalf hf R
+  have hnot := not_reachable_above_of_interlaced_crossings ω.2 hhalf (1 - e)
+    hab hbc hcd hda (show -e < 1 - e by omega) (show 1 - e + 1 < K - e by omega)
+    (hhigh _ K hK ha) (hlow _ hRb hb) (hhigh _ K hK hc) (hlow _ hRd hd)
   have hLift {u v : Fin (N + 1) × Fin (m + 2)}
-      (h : Relation.ReflTransGen (fun u v => CylinderFaceAdjacent u v ∧ u ∉ X ∧ v ∉ X) u v) :
-      Relation.ReflTransGen (fun u v => CylinderFaceAdjacent u v ∧ 1 - e < F u.1 u.2 ∧
-        1 - e < F v.1 v.2) u v := by
+      (h : Relation.ReflTransGen (fun u v => CylinderFaceAdjacent u v ∧
+        u ∉ cylinderLowerCluster f 1 R ∧ v ∉ cylinderLowerCluster f 1 R) u v) :
+      Relation.ReflTransGen (fun u v => CylinderFaceAdjacent u v ∧
+        1 - e < ω.1.heightFunction u.1 u.2 ∧ 1 - e < ω.1.heightFunction v.1 v.2) u v := by
     induction h with
     | refl => exact .refl
     | @tail u v hpre hnext ih => exact ih.tail ⟨hnext.1, hAt u hnext.2.1, hAt v hnext.2.2⟩
   exact fun hreach => hnot (hLift hreach)
 
+/-- The unexplored faces and their adjacent fixed faces have a common
+planar lift preserving and reflecting edge adjacency. -/
+theorem exists_planarEmbedding_outside_cylinderLowerCluster (hhalf : 2 * k = N + 1)
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
+    (R : Finset (Fin (N + 1) × Fin (m + 2))) {a b K : ℤ} (hab : a < b)
+    (hK : 2 < K) (hRb : (cylinderColumn (N + 1) b, 0) ∈ R)
+    (ha : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) a) K)
+    (hb : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) b) 0) :
+    let D := (cylinderLowerCluster f 1 R)ᶜ
+    ∃ e : D ↪ (ℤ × ℤ),
+      (∀ u : D, cylinderColumn (N + 1) (e u).1 = u.1.1 ∧ (e u).2 = (u.1.2.val : ℤ)) ∧
+      ∀ u v : D, CylinderFaceAdjacent u.1 v.1 ↔
+        ((e u).2 = (e v).2 ∧ ((e u).1 = (e v).1 + 1 ∨ (e v).1 = (e u).1 + 1)) ∨
+        ((e u).1 = (e v).1 ∧ ((e u).2 + 1 = (e v).2 ∨ (e v).2 + 1 = (e u).2)) := by
+  let D := (cylinderLowerCluster f 1 R)ᶜ
+  obtain ⟨ω, e, hAt, hlow, hhigh⟩ := exists_raisedExteriorConfig hhalf hf R
+  obtain ⟨F, hFcoords, hF⟩ := exists_planarEmbedding_above_levelInterface ω.2 hhalf (1 - e) hab
+    (show 1 - e + 1 < K - e by omega) (show -e < 1 - e by omega)
+    (hhigh _ K hK ha) (hlow _ hRb hb)
+  let inAbove : D ↪ {v : Fin (N + 1) × Fin (m + 2) // 1 - e < ω.1.heightFunction v.1 v.2} :=
+    ⟨fun u => ⟨u.1, hAt u.1 (Finset.mem_compl.mp u.2)⟩, by
+      intro u v h
+      exact Subtype.ext (congrArg
+        (fun w : {v : Fin (N + 1) × Fin (m + 2) // 1 - e < ω.1.heightFunction v.1 v.2} =>
+          w.1) h)⟩
+  exact ⟨inAbove.trans F, fun u => hFcoords (inAbove u), fun u v => hF (inAbove u) (inAbove v)⟩
+
+/-- A prescribed alternating family gives the planar lift of the entire
+exterior of its revealed zero-crossing clusters. -/
+theorem exists_planarEmbedding_alternatingExterior (hhalf : 2 * k = N + 1)
+    {n : ℕ} (hn : 0 < n) {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ} (hK : 2 < K)
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    (hA : HasCylinderAlternatingCrossingsAt f K n S) :
+    let D := (cylinderLowerCluster f 1 (cylinderAlternatingZeroStarts S))ᶜ
+    ∃ e : D ↪ (ℤ × ℤ),
+      (∀ u : D, cylinderColumn (N + 1) (e u).1 = u.1.1 ∧ (e u).2 = (u.1.2.val : ℤ)) ∧
+      ∀ u v : D, CylinderFaceAdjacent u.1 v.1 ↔
+        ((e u).2 = (e v).2 ∧ ((e u).1 = (e v).1 + 1 ∨ (e v).1 = (e u).1 + 1)) ∨
+        ((e u).1 = (e v).1 ∧ ((e u).2 + 1 = (e v).2 ∨ (e v).2 + 1 = (e u).2)) := by
+  obtain ⟨s, _, hw, hs, hc⟩ := hA
+  have hN : NeZero (2 * n) := ⟨by omega⟩
+  let i : Fin (2 * n) := ⟨1, by omega⟩
+  let j : Fin (2 * n) := 0
+  let R := cylinderAlternatingZeroStarts (m := m) S
+  have hel : j.val % 2 = 0 := by change 0 % 2 = 0; decide
+  have ho : i.val % 2 ≠ 0 := by change 1 % 2 ≠ 0; decide
+  have hlow : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) (s j + (N + 1 : ℕ))) 0 := by
+    rw [cylinderColumn_period, ← hs j]
+    simpa only [if_pos hel] using hc j
+  have hhigh : HasRootedVerticalLevelCrossing f (cylinderColumn (N + 1) (s i)) K := by
+    rw [← hs i]
+    simpa only [if_neg ho] using hc i
+  have hR : (cylinderColumn (N + 1) (s j + (N + 1 : ℕ)), 0) ∈ R := by
+    rw [cylinderColumn_period, ← hs j]
+    exact Finset.mem_image.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hel⟩, rfl⟩
+  exact exists_planarEmbedding_outside_cylinderLowerCluster hhalf
+    ((mem_cylinderHeightFinset_iff hhalf 0).mp hf).2 R (hw i j) hK hR hhigh hlow
+
+
+/-- At an edge from an unrevealed component to its fixed exterior, the
+exterior height is two. The component restrictions are exactly the unit
+height functions with these boundary values and the original anchor. -/
+theorem mem_cylinderRevealedComponentHeights_iff (hhalf : 2 * k = N + 1)
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    (R : Finset (Fin (N + 1) × Fin (m + 2)))
+    (c : (cylinderFaceGraph (cylinderClosedLowerCluster f 1 R)ᶜ).ConnectedComponent)
+    (g : c.supp → ℤ) :
+    let D := (cylinderClosedLowerCluster f 1 R)ᶜ
+    g ∈ cylinderComponentHeights N (m + 1) k 0 D f c ↔
+      (∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 → |g u - g v| = 1) ∧
+      (∀ (u : c.supp) (v : Fin (N + 1) × Fin (m + 2)), v ∉ D →
+        CylinderFaceAdjacent u.1.1 v → |g u - 2| = 1) ∧
+      (∀ u : c.supp, u.1.1 = (0, 0) → g u = 0) := by
+  let D := (cylinderClosedLowerCluster f 1 R)ᶜ
+  have hunit := ((mem_cylinderHeightFinset_iff hhalf 0).mp hf).2
+  have hboundary (u : c.supp) (v : Fin (N + 1) × Fin (m + 2)) (hv : v ∉ D)
+      (hAdj : CylinderFaceAdjacent u.1.1 v) : f v.1 v.2 = 2 :=
+    cylinderClosedLowerCluster_exterior_height hunit 1 R
+      (by simpa only [D, Finset.mem_compl, not_not] using hv)
+      (Finset.mem_compl.mp u.1.2) (cylinderFaceAdjacent_symm hAdj)
+  constructor
+  · intro hg
+    obtain ⟨h₁, h₂, h₃⟩ := (mem_cylinderComponentHeights_iff hhalf 0 D hf c g).mp hg
+    refine ⟨h₁, ?_, h₃⟩
+    intro u v hv hAdj
+    rw [← hboundary u v hv hAdj]
+    exact h₂ u v hv hAdj
+  · rintro ⟨h₁, h₂, h₃⟩
+    apply (mem_cylinderComponentHeights_iff hhalf 0 D hf c g).mpr
+    refine ⟨h₁, ?_, h₃⟩
+    intro u v hv hAdj
+    rw [hboundary u v hv hAdj]
+    exact h₂ u v hv hAdj
 
 theorem alternatingHighStart_mem_unrevealed
     (hhalf : 2 * k = N + 1) {n : ℕ} {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ}

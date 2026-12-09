@@ -34,6 +34,20 @@ example {N m k n : ℕ} (hhalf : 2 * k = N + 1) {S : Fin (2 * n) → Fin (N + 1)
           12 * (N + 1) :=
   exists_half_alternatingHighComponents_narrow_rows hhalf hK hf hA J hJ
 
+
+-- The complement of the revealed clusters, including faces adjacent to the
+-- unrevealed components, has a planar lift that preserves the row.
+example {N m k : ℕ} (hhalf : 2 * k = N + 1)
+    {S : Fin 4 → Fin (N + 1)} {f : Fin (N + 1) → Fin (m + 2) → ℤ}
+    (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    (hA : HasCylinderAlternatingCrossingsAt f 4 2 S) :
+    let D := (cylinderLowerCluster f 1 (cylinderAlternatingZeroStarts (n := 2) S))ᶜ
+    ∃ e : D ↪ (ℤ × ℤ), ∀ u : D,
+      cylinderColumn (N + 1) (e u).1 = u.1.1 ∧ (e u).2 = (u.1.2.val : ℤ) := by
+  obtain ⟨e, he, _⟩ := exists_planarEmbedding_alternatingExterior hhalf
+    (by decide) (by decide) hf hA
+  exact ⟨e, he⟩
+
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderFaceAdjacent_symm
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderHalfEdge.pathHeightDifference_east
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderHalfEdge.pathHeightDifference_north
@@ -62,3 +76,10 @@ example {N m k n : ℕ} (hhalf : 2 * k = N + 1) {S : Fin (2 * n) → Fin (N + 1)
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderComponentRow
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_half_alternatingHighComponents_narrow_rows
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_alternating_exploration_bethe_lower
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderEdgeSet.east_reverse
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderEdgeSet.north_reverse
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_above_levelInterface
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.mem_cylinderComponentHeights_iff
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_outside_cylinderLowerCluster
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_alternatingExterior
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.mem_cylinderRevealedComponentHeights_iff

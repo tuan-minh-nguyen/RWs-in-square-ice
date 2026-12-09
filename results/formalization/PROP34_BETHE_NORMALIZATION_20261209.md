@@ -11,7 +11,9 @@ and the alternating crossing estimate. We further prove the exact conditioning a
 the zero-crossing clusters. The high crossings lie in distinct components.
 In at least half of those components, every one of six prescribed rows has
 at most $12W/n$ faces, where $W$ is the width and $n$ is the number of high
-crossings. The planar circuit and buffered rectangle estimates remain open.
+crossings. We also construct the planar lift of the unrevealed and adjacent
+fixed faces and identify the exact component height law on its edge boundary.
+The planar circuit and buffered rectangle estimates remain open.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -101,9 +103,9 @@ statements listed here.
 | `SixVertexCylinderIntermediateLevels.lean` | Intermediate crossing with start strictly inside the prescribed bottom interval |
 | `SixVertexCylinderAlternatingCrossings.lean` | Iterated reflection, distinct cyclically ordered starts, and the count on actual ice configurations |
 | `SixVertexCylinderAlternatingBethe.lean` | Exponential lower bounds for the alternating event and the product after revealing the zero-crossing clusters |
-| `SixVertexCylinderDomainProduct.lean` | Exact bijection between exterior-conditioned heights and their component restrictions |
+| `SixVertexCylinderDomainProduct.lean` | Exact bijection and local admissibility of exterior-conditioned component heights |
 | `SixVertexCylinderAlternatingExploration.lean` | Choice of a realized exploration and the conditional product over unrevealed components |
-| `SixVertexCylinderClusterSeparation.lean` | Distinct components of the high crossings, product indexed by their starts and the six-row width bound |
+| `SixVertexCylinderClusterSeparation.lean` | Distinct high-crossing components, product indexed by their starts, row widths and planar lift |
 
 ## Finite Bethe roots
 
@@ -604,6 +606,40 @@ of the rows. This is the row-count estimate used in the selection of narrow
 domains in DCKMO Lemma 4.3. The assembly of the planar domains and the planar
 crossing probability comparisons are still required.
 
+### Planar lift and the exact component boundary law
+
+We reverse one upward through path on the interface. Write $d$ for the
+difference of the reversed and original heights on the covering strip.
+The function $d$ increases by two on adding $W$ to the column. Across any
+edge with both faces outside the low clusters, the increment of $d$ on
+the covering strip is zero. We lift the face in column $i$ and row $j$ to
+the planar face with row $j$ and column
+
+$$
+i-Wleftlfloorrac{d(i,j)}2
+ight
+floor.
+$$
+
+At the cylinder seam the change of $d$ is exactly two between the chosen
+representatives. The formula therefore gives the unit planar step also
+across that seam. We recover the original column modulo $W$, preserve the
+row, and prove both directions of nearest-neighbour adjacency. The lift
+includes the unrevealed faces and the fixed faces adjacent to them across
+edges.
+
+A restriction to a connected component is admissible precisely when it
+has unit increments across its internal edges and its edges to the fixed
+exterior, with the original anchor if the component contains it. We prove
+the converse by joining the restriction to the fixed heights, leaving all
+other components at the reference height function. For the revealed
+zero-crossing clusters, every exterior face adjacent by an edge has
+height two. The export
+`mem_cylinderRevealedComponentHeights_iff` states the resulting exact
+component ensemble. The planar lift and this characterization identify
+the model on the embedded face sets. The uniform planar crossing and
+circuit estimates are still required.
+
 ### Import and proof maintenance
 
 We move the existing discrete primitives, row flux, cylinder configuration,
@@ -638,14 +674,15 @@ lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderAlter
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderExplorationAudit.lean
 ```
 
-The six focused audits check 300 axiom reports and 39 explicit signatures.
+The six focused audits check 307 axiom reports and 40 explicit signatures.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur. We checked all
 78 modules in the current cylinder import closure for proof placeholders,
 custom axioms, unsafe declarations, draft imports and resource-limit
 overrides. The new audit is registered in
 `scripts/verify_square_ice_additions.py`. The builds and repeated cylinder checks are recorded in
-`verification/prop34-cylinder-alternating-20261210.log` and
-`verification/prop34-cylinder-exploration-20261210.log`.
+`verification/prop34-cylinder-alternating-20261210.log`,
+`verification/prop34-cylinder-exploration-20261210.log`, and
+`verification/prop34-cylinder-planar-lift-20261210.log`.
 The earlier weighted and row-trace compatibility checks are recorded in
 `verification/prop34-cylinder-height-order-20261209.log`.
 The checks cover the cylinder closure and the named audits.
@@ -668,7 +705,8 @@ files were recovered.
 
 We have proved the square-ice cylinder estimate, the conditioning on the
 zero-crossing clusters, the product over distinct high-crossing components,
-and the width count on prescribed rows. We still need the following steps.
+the width count on prescribed rows, and the planar lift and exact local
+boundary law. We still need the following steps.
 
 - Transfer the cylinder estimate to the uniform planar high-height circuit
   estimate. This requires constructing the planar slice domains and proving

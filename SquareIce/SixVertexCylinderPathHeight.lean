@@ -26,14 +26,14 @@ namespace CylinderEdgeSet
 variable {N m k : ℕ} {ω : CylinderSectorConfig (N + 1) m k}
   {s : CylinderEdgeSet (N + 1) m}
 
-private theorem east_reverse (hs : s.Paired ω) (hω : ω.IceRule)
+theorem east_reverse (hs : s.Paired ω) (hω : ω.IceRule)
     (i : ℤ) (j : Fin (m + 1)) : (reverse hs hω).east i j =
     if cylinderColumn (N + 1) i ∈ s.vert j then -ω.east i j else ω.east i j := by
   simp only [CylinderSectorConfig.east, reverse, reverseVert]
   by_cases h₁ : cylinderColumn (N + 1) i ∈ s.vert j <;>
     by_cases h₂ : cylinderColumn (N + 1) i ∈ (ω.1 j).1 <;> simp [h₁, h₂, toInt]
 
-private theorem north_reverse (hs : s.Paired ω) (hω : ω.IceRule)
+theorem north_reverse (hs : s.Paired ω) (hω : ω.IceRule)
     (i : ℤ) (j : Fin m) : (reverse hs hω).north i j =
     if prv (cylinderColumn (N + 1) i) ∈ s.horiz j then -ω.north i j else ω.north i j := by
   simp only [CylinderSectorConfig.north, reverse, reverseHoriz_eq]
