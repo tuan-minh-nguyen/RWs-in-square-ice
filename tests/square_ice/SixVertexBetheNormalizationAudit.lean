@@ -1,3 +1,4 @@
+import SquareIce.SixVertexBetheFreeEnergy
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheFiniteRoots
 import SquareIce.SixVertexBetheLogIntegral
@@ -100,6 +101,32 @@ example {N n : ℕ → ℕ} (hN : ∀ k, 0 < N k) (hnN : ∀ k, 2 * n k ≤ N k)
         (∫ y in s k, (iceBetheDensity (s k) y).toReal * iceBetheLogWeight y))
         Filter.atTop (nhds 0) :=
   exists_iceBetheRoots_logarithmic_limit hN hnN hlim
+
+example {N k n : ℕ} (hN : 0 < N) (hhalf : 2*k = N)
+    (hkeven : Even k) (hneven : Even n) (hnN : 2*n ≤ N) :
+    letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N k) :=
+      SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty (by omega)
+    letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N n) :=
+      SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty (by omega)
+    let d := (Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N k 1) -
+      Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N n 1))/(N : ℝ);
+    -(2*iceBetheLogIntegralError N) ≤ d ∧
+      d ≤ iceBetheQuadraticConstant*(1/2-(n : ℝ)/N)^2 + 2*iceBetheLogIntegralError N :=
+  iceBethe_spectral_freeEnergy_quadratic hN hhalf hkeven hneven hnN
+
+example {N n : ℕ} (hN : 0 < N) (hnN : 2*n ≤ N) (heven : Even n) :
+    letI : Nonempty (SquareIce.Environment.Torus.SixVertexRowTrace.RowSector N n) :=
+      SquareIce.Environment.Torus.SixVertexRowTrace.rowSector_nonempty (by omega)
+    ∃ (x : Fin n → ℝ) (s : Set ℝ),
+      (∀ i, iceBethePhase (x i) + (∑ j, iceBethePhase (x i-x j))/(N : ℝ) =
+        ((i : ℝ)-((n : ℝ)-1)/2)/(N : ℝ)) ∧
+      (s = univ ∨ ∃ q : ℝ, 0 ≤ q ∧ s = Icc (-q) q) ∧
+      iceBetheMass s = (n : ℝ)/N ∧
+      |Real.log (SquareIce.Environment.Torus.SixVertexRowTrace.sectorSpectralRadius N n 1)/(N : ℝ) -
+        Real.log 2/(N : ℝ) -
+        (∫ y in s, (iceBetheDensity s y).toReal *
+          ((1/2)*Real.log (1+(3/4)/Real.sinh y^2)))| ≤ iceBetheLogIntegralError N :=
+  exists_iceBetheRoots_spectral_logIntegral hN hnN heven
 
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
@@ -252,3 +279,34 @@ example {N n : ℕ → ℕ} (hN : ∀ k, 0 < N k) (hnN : ∀ k, 2 * n k ≤ N k)
 #print axioms SquareIce.SixVertexBethe.tendsto_iceBetheLogIntegralError
 #print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_log_integral
 #print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_logarithmic_limit
+#print axioms SquareIce.SixVertexBethe.iceBetheEigenvalue
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_positive
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_positive
+#print axioms SquareIce.SixVertexBethe.iceRowSectorEquiv
+#print axioms SquareIce.SixVertexBethe.sectorMatrix_one_eq
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_sector_positive
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_spectralRadius
+#print axioms SquareIce.SixVertexBethe.iceBetheEigenvalue_ge_two
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_spectralRadius
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_log_eigenvalue
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_log_spectralRadius
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_spectral_logIntegral
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumFreeEnergy
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumFreeEnergy_nonneg
+#print axioms SquareIce.SixVertexBethe.iceBetheContinuumFreeEnergy_le_univ
+#print axioms SquareIce.SixVertexBethe.iceBetheQuadraticConstant
+#print axioms SquareIce.SixVertexBethe.iceBetheQuadraticConstant_pos
+#print axioms SquareIce.SixVertexBethe.iceBethe_continuum_freeEnergy_quadratic_all
+#print axioms SquareIce.SixVertexBethe.cyclicWeight_one_eq_transferMatrix
+#print axioms SquareIce.SixVertexBethe.realMomentum_eq_iceBethePhase
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_realEquations
+#print axioms SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic
+#print axioms ASM.Paper.Bethe.perron_connected
+#print axioms ASM.Paper.Bethe.real_roots_exist
+#print axioms ASM.Paper.Bethe.real_admissible
+#print axioms ASM.Paper.Bethe.roots_eq
+#print axioms ASM.Paper.Bethe.free_positive_wave
+#print axioms ASM.Paper.Ice.bethe_eigenvector
+#print axioms ASM.Paper.Ice.local_interchange
+#print axioms ASM.Paper.Perron.continuation
+#print axioms ASM.Paper.Perron.positive_of_common_phase

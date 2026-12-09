@@ -114,6 +114,78 @@ theorem iceBethe_continuum_freeEnergy_quadratic {q : ℝ} (hq : 1 ≤ q) :
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hexp hT₀) (by positivity)
     _ = (216 / 7 + (3 / 2) * I) * δ ^ 2 := by rw [hmass]; ring
 
+def iceBetheContinuumFreeEnergy (s : Set ℝ) : ℝ :=
+  ∫ x in s, (iceBetheDensity s x).toReal * iceBetheLogWeight x
+
+theorem iceBetheContinuumFreeEnergy_nonneg (s : Set ℝ) :
+    0 ≤ iceBetheContinuumFreeEnergy s :=
+  integral_nonneg fun x => mul_nonneg ENNReal.toReal_nonneg (iceBetheLogWeight_nonneg x)
+
+theorem iceBetheContinuumFreeEnergy_le_univ (s : Set ℝ) :
+    iceBetheContinuumFreeEnergy s ≤ iceBetheContinuumFreeEnergy univ := by
+  unfold iceBetheContinuumFreeEnergy
+  calc
+    _ ≤ ∫ x in s, (iceBetheDensity univ x).toReal * iceBetheLogWeight x := by
+      apply integral_mono (integrable_iceBetheDensity_mul_logWeight s).integrableOn
+        (integrable_iceBetheDensity_mul_logWeight univ).integrableOn
+      intro x
+      exact mul_le_mul_of_nonneg_right
+        (ENNReal.toReal_mono (iceBetheDensity_ne_top univ x)
+          (iceBetheDensity_mono (subset_univ s) x)) (iceBetheLogWeight_nonneg x)
+    _ ≤ _ := by
+      simpa only [iceBetheLogWeight,Measure.restrict_univ] using setIntegral_le_integral
+        (integrable_iceBetheDensity_mul_logWeight univ)
+        (ae_of_all _ fun x => mul_nonneg ENNReal.toReal_nonneg (iceBetheLogWeight_nonneg x))
+
+def iceBetheQuadraticConstant : ℝ :=
+  216/7 + (3/2)*(∫ x : ℝ, Real.exp ((3/2)*|x|)*iceBetheLogWeight x) +
+    iceBetheContinuumFreeEnergy univ / ((7/27)*Real.exp (-(3/2)))^2
+
+theorem iceBetheQuadraticConstant_pos : 0 < iceBetheQuadraticConstant := by
+  have hF := iceBetheContinuumFreeEnergy_nonneg univ
+  have hI : 0 ≤ ∫ x : ℝ, Real.exp ((3/2)*|x|)*iceBetheLogWeight x :=
+    integral_nonneg fun x => mul_nonneg (Real.exp_pos _).le (iceBetheLogWeight_nonneg x)
+  unfold iceBetheQuadraticConstant
+  positivity
+
+theorem iceBethe_continuum_freeEnergy_quadratic_all {q : ℝ} (hq : 0 ≤ q) :
+    0 ≤ iceBetheContinuumFreeEnergy univ - iceBetheContinuumFreeEnergy (Icc (-q) q) ∧
+    iceBetheContinuumFreeEnergy univ - iceBetheContinuumFreeEnergy (Icc (-q) q) ≤
+      iceBetheQuadraticConstant * (1/2 - iceBetheMass (Icc (-q) q))^2 := by
+  let b : ℝ := (7/27)*Real.exp (-(3/2))
+  let d : ℝ := 1/2 - iceBetheMass (Icc (-q) q)
+  let I := ∫ x : ℝ, Real.exp ((3/2)*|x|)*iceBetheLogWeight x
+  have hb : 0 < b := by dsimp [b]; positivity
+  have hF := iceBetheContinuumFreeEnergy_nonneg univ
+  have hI : 0 ≤ I := integral_nonneg fun x =>
+    mul_nonneg (Real.exp_pos _).le (iceBetheLogWeight_nonneg x)
+  have hC : iceBetheQuadraticConstant = 216/7+(3/2)*I+iceBetheContinuumFreeEnergy univ/b^2 := rfl
+  refine ⟨sub_nonneg.mpr (iceBetheContinuumFreeEnergy_le_univ _),?_⟩
+  change _ ≤ iceBetheQuadraticConstant*d^2
+  by_cases hq' : 1 ≤ q
+  · have hh := (iceBethe_continuum_freeEnergy_quadratic hq').2
+    change _ ≤ (216/7+(3/2)*I)*d^2 at hh
+    have hh' : iceBetheContinuumFreeEnergy univ-iceBetheContinuumFreeEnergy (Icc (-q) q) ≤
+        (216/7+(3/2)*I)*d^2 := by
+      simpa only [iceBetheContinuumFreeEnergy,iceBetheLogWeight,Measure.restrict_univ] using hh
+    exact hh'.trans (mul_le_mul_of_nonneg_right (by rw [hC]; exact le_add_of_nonneg_right (div_nonneg hF (sq_nonneg b))) (sq_nonneg d))
+  · have hd : b ≤ d := calc
+      b ≤ (7/27)*Real.exp (-(3/2)*q) := by
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        apply Real.exp_le_exp.mpr
+        linarith
+      _ ≤ d := iceBetheMass_Icc_deficit_ge_exp hq
+    have hd' : b^2 ≤ d^2 := by nlinarith
+    calc
+      _ ≤ iceBetheContinuumFreeEnergy univ := sub_le_self _ (iceBetheContinuumFreeEnergy_nonneg _)
+      _ = (iceBetheContinuumFreeEnergy univ/b^2)*b^2 := by field_simp
+      _ ≤ (iceBetheContinuumFreeEnergy univ/b^2)*d^2 :=
+        mul_le_mul_of_nonneg_left hd' (div_nonneg hF (sq_nonneg b))
+      _ ≤ iceBetheQuadraticConstant*d^2 := by
+        apply mul_le_mul_of_nonneg_right _ (sq_nonneg d)
+        rw [hC]
+        linarith
+
 end
 
 end SquareIce.SixVertexBethe

@@ -1,14 +1,13 @@
-# Proposition 3.4: continuum estimate and logarithmic Bethe-root limit
+# Proposition 3.4: spectral identification and quadratic free-energy comparison
 
-Proposition 3.4 remains open. We have proved the quadratic estimate for the
-square-ice continuum Bethe integral and existence and uniqueness of the
-symmetric strictly ordered finite Bethe roots, including half filling.
-We have also proved the uniform distribution-function error bound $3/(4N)$
-for the finite roots and the matching constructed continuum measure.
-We have proved the uniform logarithmic approximation with an explicit error
-tending to zero, including half filling.
-The identification with the finite-cylinder spectral free energy and the
-planar probability estimates remain open obligations.
+Proposition 3.4 remains open. We have proved existence, uniqueness and
+quantitative condensation of the finite square-ice Bethe roots and their
+uniform logarithmic approximation. For every even sector up to half filling,
+we have now proved a positive eigenvector, the identification with the
+dominant eigenvalue of the existing row matrix, and the exact logarithmic
+formula. We have also proved the finite-width quadratic comparison below.
+The alternating cylinder crossings and the planar probability estimates
+remain open obligations.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -77,13 +76,19 @@ statements listed here.
 | `SixVertexBetheExponentialConvolution.lean` | Exact convolution correction |
 | `SixVertexBetheDensityExponential.lean` | Two-sided exponential density bounds |
 | `SixVertexBetheTailExponential.lean` | Mass-deficit and density-difference estimates |
-| `SixVertexBetheQuadratic.lean` | Quadratic continuum free-energy integral estimate |
+| `SixVertexBetheQuadratic.lean` | Quadratic continuum estimate for every nonnegative cutoff, with an explicit positive constant |
 | `SixVertexBetheFiniteRoots.lean` | Existence, uniqueness, symmetry and strict ordering of finite roots |
 | `SixVertexBetheCDFComparison.lean` | Phase-integral comparison by distribution functions, with coefficient `1/3` |
 | `SixVertexBetheCounting.lean` | Empirical measure and clipped counting-function error `1/(2N)`, root separation and logarithmic-factor bound |
 | `SixVertexBetheContinuumCounting.lean` | Continuum measure, symmetry, derivative equation and clipped distribution identity |
 | `SixVertexBetheCondensation.lean` | Uniform distribution-function error `3/(4N)` in every sector |
 | `SixVertexBetheLogIntegral.lean` | Uniform logarithmic approximation with an explicit error tending to zero |
+| `SixVertexBethePhaseBridge.lean` | Equality of the real momentum and normalized square-ice phase |
+| `SixVertexBethePerron.lean` | Positive eigenvector from the constructed roots, including half filling |
+| `SixVertexBetheTransferBridge.lean` | Exact equality of the two unit-weight row matrices |
+| `SixVertexBetheSpectral.lean` | Dominant-eigenvalue identification and lower bound `2` |
+| `SixVertexBetheSpectralLog.lean` | Exact logarithmic spectral formula and uniform continuum approximation |
+| `SixVertexBetheFreeEnergy.lean` | Finite-width quadratic comparison with explicit error |
 
 ## Finite Bethe roots
 
@@ -225,6 +230,80 @@ We centralized the logarithmic function, its measurability and derivative
 in the existing logarithmic module and reused these facts in its old
 integrability proofs.
 
+### Spectral identification and finite-width comparison
+
+Write $\rho_{N,n}=\texttt{sectorSpectralRadius}(N,n,1)$ for the largest
+absolute eigenvalue of the existing interlacing row matrix restricted to
+$n$ up arrows. For $N>0$, even $n$, and $2n\leq N$, we prove
+
+$$
+\log\rho_{N,n}=\log2+\sum_{i=0}^{n-1}\mathcal L(\lambda_i).
+$$
+
+The eigenvalue identification uses the constructed finite roots. We prove
+that the real momentum at twice the rapidity is $2\pi\Phi$. We construct
+the positive spectral branch by analytic continuation from the free-fermion
+point, and prove the exact equality of its unit-weight row matrix with the
+existing interlacing matrix. Using a weighted maximum comparison, we bound
+all absolute eigenvalues by this positive eigenvalue. We prove that the
+positive eigenvalue belongs to the real spectrum. Thus we identify it with
+the existing largest absolute eigenvalue. No eigenvector, nonvanishing,
+positivity, spectral-identification or convergence hypothesis is assumed
+in the final constructed result.
+
+Using reflection of the roots, we show that the two products in the Bethe
+expression agree. Using the positive eigenvalue and the norm of each
+factor, we prove the exact logarithmic formula. In even sectors every root
+is nonzero. The odd-sector logarithmic spectral formula is not claimed.
+
+Put
+
+$$
+F(s)=\int_s r_s(x)\mathcal L(x)\,dx,\quad
+b=\frac7{27}e^{-3/2},\quad
+C=\frac{216}{7}+\frac32 I+\frac{F(\mathbb R)}{b^2}>0.
+$$
+
+We extend the continuum quadratic comparison to every $q\geq0$:
+
+$$
+0\leq F(\mathbb R)-F([-q,q])
+\leq C\left(\frac12-M([-q,q])\right)^2.
+$$
+
+For $N>0$ divisible by four and every even $n$ with $2n\leq N$, we prove
+
+$$
+-2E_N\leq
+\frac{\log\rho_{N,N/2}-\log\rho_{N,n}}{N}
+\leq C\left(\frac12-\frac nN\right)^2+2E_N.
+$$
+
+The exact export is
+`SquareIce.SixVertexBethe.iceBethe_spectral_freeEnergy_quadratic`.
+Its parameters specify positive width, a half-filled even sector, and a
+feasible even comparison sector. All analytic and spectral ingredients are
+proved. The error $E_N$ is the explicit function above, with $E_N\to0$.
+The two $\log2/N$ terms cancel in the comparison.
+
+The algebraic Bethe-vector, free-fermion and analytic-continuation proofs are
+adapted from [evgobmm/asm-limit-shape](https://github.com/evgobmm/asm-limit-shape/tree/f21b45c8cce49f0710ca18be35f2a0efac2f9320)
+at immutable commit `f21b45c8cce49f0710ca18be35f2a0efac2f9320`.
+All retained Lean sources are re-elaborated with this project's unchanged
+pins. We preserve the Apache-2.0 license and source paths under
+`SquareIce/BetheAnsatz/`. We retain 27 required modules from the original
+31-module dependency closure. We remove four unrelated copied modules and
+the unused limit-shape, integral-operator and dressed-density declarations.
+We strengthen the real-root barriers and Perron continuation from strict
+filling below one half to filling at most one half.
+
+We move the existing finite interlacing and sector matrix declarations to
+`SquareIce/SixVertexTransferMatrix.lean`, with unchanged declaration bodies.
+The row-sum and torus trace proofs retain their existing public interfaces.
+This separates the finite spectral proofs from the full-plane measure
+imports. We split the logarithmic proof into reusable scalar and product
+lemmas so that it elaborates with the default resource limits.
+
 We removed an unused action-term lemma and an unused local positivity
 proof. We now share the real driving bound across the real and nonnegative
 extended-real proofs. We factored the repeated Fubini integrability proof,
@@ -236,21 +315,21 @@ Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexBetheLogIntegral SquareIce.SixVertexBetheQuadratic
+lake build SquareIce.SixVertexBetheFreeEnergy
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 151 public declarations and twelve explicit final
-signatures, including the quadratic, finite-root, quantitative-condensation, root-separation
-and logarithmic-limit theorems.
-Only `propext`,
-`Classical.choice`, and `Quot.sound` occur in their axiom reports. The eighteen
-modules were scanned for placeholders, custom axioms, unsafe declarations,
+The focused audit checks 182 declaration axiom reports and fourteen explicit final
+signatures, including the quadratic, finite-root, quantitative-condensation, root-separation,
+logarithmic-limit and actual spectral free-energy theorems.
+Only `propext`, `Classical.choice`, and `Quot.sound` occur in their axiom
+reports. The 52 analytic and finite spectral modules were scanned for
+placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. No full repository build or complete
 audit registry was rerun in the restored checkout.
 
-The counters below refer only to these eighteen Bethe modules:
+The counters below refer only to these 52 analytic and finite spectral modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -268,21 +347,16 @@ files were recovered.
 
 ## Remaining obligations for Proposition 3.4
 
-The continuum quadratic integral estimate and finite-root existence,
-uniqueness, symmetry, strict ordering, quantitative condensation and the
-uniform logarithmic approximation above are proved. To finish
-Proposition 3.4, we still need:
+The continuum estimates, finite-root construction, quantitative condensation,
+logarithmic approximation, even-sector spectral identification and finite-width
+quadratic comparison above are proved. To finish Proposition 3.4, we still
+need:
 
-- the Bethe eigenvector construction, nonvanishing and identification of
-  the dominant transfer-matrix eigenvalue;
-- the identification of the logarithmic Bethe expression with the spectral
-  expression and the width-dependent cylinder free-energy bound;
-- the construction of many alternating height crossings from the verified
-  two-level cylinder comparison, as in DCKMO Section 4.1;
+- the integration of the finite-width spectral comparison with the construction
+  of many alternating cylinder height crossings, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.
 
-The continuum, condensation and logarithmic-approximation theorems do not discharge
-these spectral and planar
-probability obligations.
+These planar probability obligations remain open. No frozen manuscript root
+for Proposition 3.4 is marked complete in this batch.

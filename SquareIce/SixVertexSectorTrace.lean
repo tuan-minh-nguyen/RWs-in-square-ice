@@ -26,13 +26,6 @@ namespace SquareIce.Environment.Torus.SixVertexRowTrace
 
 noncomputable section
 
-/-- Row states with exactly `k` up arrows. -/
-abbrev RowSector (N k : ℕ) := {x : Finset (Fin N) // x.card = k}
-
-/-- The block of the transfer matrix with `k` up arrows. -/
-def sectorTransferMatrix (N k : ℕ) (c : ℝ) : Matrix (RowSector N k) (RowSector N k) ℝ :=
-  (transferMatrix N c).submatrix Subtype.val Subtype.val
-
 /-- The partition function at a prescribed up-arrow count in the first row. -/
 def sectorPartition (c : ℝ) (N m k : ℕ) : ℝ := by
   classical
@@ -114,15 +107,6 @@ theorem sectorPartition_eq_trace {N : ℕ} (hN : 0 < N) (c : ℝ) (m k : ℕ) :
       rw [trace_pow_succ_eq_sum_chain]
       exact Finset.sum_congr rfl (fun x _ => prod_prv_eq_prod_nxt _ x)
 
-theorem rowSector_nonempty {N k : ℕ} (hk : k ≤ N) : Nonempty (RowSector N k) := by
-  obtain ⟨x, _, hx⟩ := Finset.exists_subset_card_eq (s := (Finset.univ : Finset (Fin N)))
-    (by simpa using hk)
-  exact ⟨⟨x, hx⟩⟩
-
-theorem sectorTransferMatrix_isHermitian (N k : ℕ) (c : ℝ) :
-    (sectorTransferMatrix N k c).IsHermitian :=
-  (transferMatrix_isHermitian (N := N) (c := c)).submatrix Subtype.val
-
 private theorem trace_pow_eq_eigenvalue_sum {I : Type*} [Fintype I] [DecidableEq I]
     {A : Matrix I I ℝ} (hA : A.IsHermitian) (m : ℕ) :
     Matrix.trace (A ^ m) = ∑ i, hA.eigenvalues i ^ m := by
@@ -138,10 +122,6 @@ private theorem trace_pow_eq_eigenvalue_sum {I : Type*} [Fintype I] [DecidableEq
   rw [Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self,
     one_mul, Matrix.trace_diagonal]
   rfl
-
-/-- The largest absolute eigenvalue of the nonempty sector block. -/
-def sectorSpectralRadius (N k : ℕ) (c : ℝ) [Nonempty (RowSector N k)] : ℝ :=
-  Finset.univ.sup' Finset.univ_nonempty fun i => |(sectorTransferMatrix_isHermitian N k c).eigenvalues i|
 
 /-- At fixed width, both parities of the periodic length have the same
 exponential rate. For odd powers we retain just the diagonal terms in
