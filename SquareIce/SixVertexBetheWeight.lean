@@ -37,17 +37,18 @@ theorem continuous_iceBetheWeight : Continuous iceBetheWeight := by
   intro x
   exact (by positivity : (0 : ℝ) < Real.pi * (1 + 2 * Real.cosh (2 * x))).ne'
 
-private def iceBethePrimitive (x : ℝ) : ℝ :=
+/-- The normalized odd driving phase in the finite square-ice Bethe equations. -/
+def iceBethePhase (x : ℝ) : ℝ :=
   Real.arctan (Real.tanh x / Real.sqrt 3) / Real.pi
 
-private theorem hasDerivAt_iceBethePrimitive (x : ℝ) :
-    HasDerivAt iceBethePrimitive (iceBetheWeight x) x := by
+theorem hasDerivAt_iceBethePhase (x : ℝ) :
+    HasDerivAt iceBethePhase (iceBetheWeight x) x := by
   have hc : Real.cosh x ≠ 0 := (Real.cosh_pos x).ne'
   have hs : Real.sqrt 3 ≠ 0 := (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3)).ne'
   have h := (((Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) hc).div_const
     (Real.sqrt 3)).arctan.div_const Real.pi
   simp only [Pi.div_apply, ← pow_two, Real.cosh_sq_sub_sinh_sq] at h
-  unfold iceBethePrimitive
+  unfold iceBethePhase
   simp only [Real.tanh_eq_sinh_div_cosh]
   convert! h using 1
   unfold iceBetheWeight
@@ -77,19 +78,19 @@ private theorem tendsto_tanh_atTop : Tendsto Real.tanh atTop (𝓝 1) := by
     nlinarith only [hexp]
   · norm_num
 
-private theorem tendsto_iceBethePrimitive_atTop :
-    Tendsto iceBethePrimitive atTop (𝓝 (1 / 6)) := by
+theorem tendsto_iceBethePhase_atTop :
+    Tendsto iceBethePhase atTop (𝓝 (1 / 6)) := by
   have h := (Real.continuous_arctan.tendsto _).comp
     (tendsto_tanh_atTop.div_const (Real.sqrt 3))
   have h' := h.div_const Real.pi
   have hnum : Real.pi / 6 / Real.pi = (1 / 6 : ℝ) := by field_simp
-  unfold iceBethePrimitive
+  unfold iceBethePhase
   simpa only [Function.comp_def, one_div, Real.arctan_inv_sqrt_three, hnum] using h'
 
 theorem integrable_iceBetheWeight : Integrable iceBetheWeight := by
   have hpos : IntegrableOn iceBetheWeight (Ioi 0) :=
-    integrableOn_Ioi_deriv_of_nonneg' (fun x _ => hasDerivAt_iceBethePrimitive x)
-      (fun x _ => (iceBetheWeight_pos x).le) tendsto_iceBethePrimitive_atTop
+    integrableOn_Ioi_deriv_of_nonneg' (fun x _ => hasDerivAt_iceBethePhase x)
+      (fun x _ => (iceBetheWeight_pos x).le) tendsto_iceBethePhase_atTop
   have hneg : IntegrableOn iceBetheWeight (Iic 0) := by
     rw [← Measure.map_neg_eq_self (volume : Measure ℝ)]
     let e : MeasurableEmbedding (fun x : ℝ => -x) := (Homeomorph.neg ℝ).measurableEmbedding
@@ -101,9 +102,9 @@ theorem integrable_iceBetheWeight : Integrable iceBetheWeight := by
 theorem integral_iceBetheWeight : ∫ x, iceBetheWeight x = 1 / 3 := by
   have hpos : ∫ x in Ioi 0, iceBetheWeight x = 1 / 6 := by
     have h := integral_Ioi_of_hasDerivAt_of_nonneg' (a := 0)
-      (fun x _ => hasDerivAt_iceBethePrimitive x)
-      (fun x _ => (iceBetheWeight_pos x).le) tendsto_iceBethePrimitive_atTop
-    simpa [iceBethePrimitive] using h
+      (fun x _ => hasDerivAt_iceBethePhase x)
+      (fun x _ => (iceBetheWeight_pos x).le) tendsto_iceBethePhase_atTop
+    simpa [iceBethePhase] using h
   have hneg : ∫ x in Iic 0, iceBetheWeight x = 1 / 6 := by
     have h := integral_comp_neg_Iic (f := iceBetheWeight) (c := 0)
     simp only [neg_zero, iceBetheWeight_neg] at h

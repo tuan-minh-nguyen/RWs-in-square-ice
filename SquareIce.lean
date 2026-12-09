@@ -1,3 +1,4 @@
+import SquareIce.SixVertexBetheFiniteRoots
 import SquareIce.SixVertexBetheQuadratic
 import SquareIce.SixVertexBetheLogWeight
 import SquareIce.SixVertexBetheCriticalMoment

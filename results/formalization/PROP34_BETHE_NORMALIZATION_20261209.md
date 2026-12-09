@@ -1,9 +1,10 @@
-# Proposition 3.4: the continuum quadratic free-energy estimate
+# Proposition 3.4: continuum quadratic estimate and finite Bethe roots
 
 Proposition 3.4 remains open. We have proved the quadratic estimate for the
-square-ice continuum Bethe integral. The comparison with the finite-cylinder
-spectral free energy and the planar probability estimates remain separate
-obligations.
+square-ice continuum Bethe integral and existence and uniqueness of the
+symmetric strictly ordered finite Bethe roots, including half filling.
+The identification with the finite-cylinder spectral free energy and the
+planar probability estimates remain open obligations.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -73,6 +74,48 @@ statements listed here.
 | `SixVertexBetheDensityExponential.lean` | Two-sided exponential density bounds |
 | `SixVertexBetheTailExponential.lean` | Mass-deficit and density-difference estimates |
 | `SixVertexBetheQuadratic.lean` | Quadratic continuum free-energy integral estimate |
+| `SixVertexBetheFiniteRoots.lean` | Existence, uniqueness, symmetry and strict ordering of finite roots |
+
+## Finite Bethe roots
+
+For $N>0$ and $2n\leq N$, write
+
+$$
+\Phi(x)=\frac{1}{\pi}\arctan\!\left(\frac{\tanh x}{\sqrt3}\right).
+$$
+
+We proved that there is a unique $\lambda\in\mathbb R^n$ such that
+
+$$
+N\Phi(\lambda_i)+\sum_{j=0}^{n-1}\Phi(\lambda_i-\lambda_j)
+=i-\frac{n-1}{2},\quad 0\leq i<n.
+$$
+
+Moreover, $\lambda_i<\lambda_j$ for $i<j$ and
+$\lambda_{n-1-i}=-\lambda_i$. The exact exported declaration is
+`SquareIce.SixVertexBethe.existsUnique_symmetric_strictMono_iceBetheRoots`.
+No root existence, interlacement, eigenvalue, or convergence assumption
+occurs in this theorem.
+
+Writing $\Psi(x)=\int_0^x\Phi(t)\,dt$, we minimize the Yang--Yang action
+
+$$
+S(\lambda)=\sum_i\Psi(\lambda_i)
++\frac{1}{2N}\sum_{i,j}\Psi(\lambda_i-\lambda_j)
+-\frac1N\sum_i\left(i-\frac{n-1}{2}\right)\lambda_i.
+$$
+
+For $n>0$, we prove a bound $S(\lambda)\geq c\lVert\lambda\rVert-B$
+with $c>0$ and finite $B$. In particular, half filling is included.
+At a minimum we differentiate each one-dimensional variation.
+For uniqueness, we compare the equations at an index maximizing the
+difference of two solutions. Using uniqueness and reflection, we establish
+symmetry. Comparing two equations, we establish strict ordering.
+
+Source: [Duminil-Copin, Kozlowski, Krachun, Manolescu and Tikhonovskaia,
+arXiv:2012.11675v2](https://arxiv.org/abs/2012.11675v2), equations (10), (19),
+Appendix A.1, and Section 3.1, Remark 13. We specialize to square ice, where
+the normalized interaction phase is $-\Phi$.
 
 ## Validation and recovery
 
@@ -80,19 +123,19 @@ Validation used Lean 4.33.1 and the unchanged Mathlib pin
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```
-lake build SquareIce.SixVertexBetheQuadratic
+lake build SquareIce.SixVertexBetheFiniteRoots SquareIce.SixVertexBetheQuadratic
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 69 public declarations and six explicit final
-signatures, including the complete quadratic theorem. Only `propext`,
-`Classical.choice`, and `Quot.sound` occur in their axiom reports. The twelve
+The focused audit checks 83 public declarations and seven explicit final
+signatures, including the complete quadratic theorem and the finite-root theorem. Only `propext`,
+`Classical.choice`, and `Quot.sound` occur in their axiom reports. The thirteen
 modules were scanned for placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. No full repository build or complete
 audit registry was rerun in the restored checkout.
 
-The counters below refer only to these twelve continuum modules:
+The counters below refer only to these thirteen Bethe modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -110,17 +153,19 @@ files were recovered.
 
 ## Remaining obligations for Proposition 3.4
 
-The continuum quadratic integral estimate above is proved. To finish
+The continuum quadratic integral estimate and finite-root existence,
+uniqueness, symmetry and strict ordering above are proved. To finish
 Proposition 3.4, we still need:
 
-- the finite Bethe-root and transfer-matrix identification, with sufficient
-  control to transfer the continuum estimate to the width-dependent
-  cylinder spectral free energy;
+- the Bethe eigenvector construction, nonvanishing and identification of
+  the dominant transfer-matrix eigenvalue, together with quantitative
+  condensation of the roots and sufficient control to transfer the
+  continuum estimate to the width-dependent cylinder spectral free energy;
 - the construction of many alternating height crossings from the verified
   two-level cylinder comparison, as in DCKMO Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.
 
-The continuum theorem does not discharge these finite-cylinder and planar
+The continuum and finite-root theorems do not discharge these spectral and planar
 probability obligations.

@@ -1,10 +1,11 @@
 import SquareIce.SixVertexBetheQuadratic
+import SquareIce.SixVertexBetheFiniteRoots
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open MeasureTheory Set
-open scoped ENNReal
+open scoped ENNReal BigOperators
 open SquareIce.SixVertexBethe
 
 example : (∫⁻ x, iceBetheDensity univ x) = ENNReal.ofReal (1 / 2) :=
@@ -36,6 +37,13 @@ example (q : ℝ) (hq : 1 ≤ q) :
       ∫ x in s, (iceBetheDensity s x).toReal * ℒ x
     0 ≤ Δ ∧ Δ ≤ (216 / 7 + (3 / 2) * I) * δ ^ 2 :=
   iceBethe_continuum_freeEnergy_quadratic hq
+
+example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
+    ∃! x : Fin n → ℝ,
+      (∀ i, iceBethePhase (x i) + (∑ j, iceBethePhase (x i - x j)) / (N : ℝ) =
+        ((i : ℝ) - ((n : ℝ) - 1) / 2) / (N : ℝ)) ∧
+      StrictMono x ∧ ∀ i, x i.rev = -x i :=
+  existsUnique_symmetric_strictMono_iceBetheRoots hN hnN
 
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
@@ -106,3 +114,17 @@ example (q : ℝ) (hq : 1 ≤ q) :
 #print axioms SquareIce.SixVertexBethe.continuous_iceBetheWeight
 #print axioms SquareIce.SixVertexBethe.integrable_iceBetheWeight
 #print axioms SquareIce.SixVertexBethe.integral_iceBetheWeight
+#print axioms SquareIce.SixVertexBethe.iceBethePhase
+#print axioms SquareIce.SixVertexBethe.hasDerivAt_iceBethePhase
+#print axioms SquareIce.SixVertexBethe.tendsto_iceBethePhase_atTop
+#print axioms SquareIce.SixVertexBethe.continuous_iceBethePhase
+#print axioms SquareIce.SixVertexBethe.iceBethePhase_neg
+#print axioms SquareIce.SixVertexBethe.iceBethePhase_zero
+#print axioms SquareIce.SixVertexBethe.strictMono_iceBethePhase
+#print axioms SquareIce.SixVertexBethe.IceBetheRoots
+#print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_unique
+#print axioms SquareIce.SixVertexBethe.existsUnique_iceBetheRoots
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_strictMono
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_symmetric
+#print axioms SquareIce.SixVertexBethe.existsUnique_symmetric_strictMono_iceBetheRoots
