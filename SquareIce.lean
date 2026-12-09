@@ -1,3 +1,4 @@
+import SquareIce.SixVertexBetheNormalization
 import SquareIce.Height
 
 import SquareIce.Analysis.O2ManuscriptMultiplier
