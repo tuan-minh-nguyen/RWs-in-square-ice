@@ -63,6 +63,19 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
   rw [← iceBetheMeasure_real hs measurableSet_Iic]
   exact hbound t
 
+example {N n : ℕ} (hN : 0 < N) {x : Fin n → ℝ}
+    (hx : IceBetheRoots N n x) {i j : Fin n} (hij : i ≤ j) :
+    ((j : ℝ) - (i : ℝ)) / ((N : ℝ) + n) ≤ x j - x i :=
+  iceBetheRoots_separation hN hx hij
+
+example {N n : ℕ} (hN : 0 < N) {x : Fin n → ℝ}
+    (hx : IceBetheRoots N n x) (hn : Even n) (i : Fin n) :
+    x i ≠ 0 ∧ 1 / (2 * ((N : ℝ) + n)) ≤ |x i| ∧
+      (1 / 2) * Real.log (1 + (3 / 4) / Real.sinh (x i) ^ 2) ≤
+        Real.log (2 * ((N : ℝ) + n)) := by
+  have hi := iceBetheRoots_ne_zero_of_even hN hx hn i
+  exact ⟨hi,iceBetheRoots_abs_ge hN hx i hi,iceBetheRoots_logWeight_le hN hx i⟩
+
 #print axioms SquareIce.SixVertexBethe.iceBetheDrive_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_le_mul_of_abs_sub_le_one
 #print axioms SquareIce.SixVertexBethe.iceBetheDensity_univ_le_of_mem_compl_Icc
@@ -176,3 +189,9 @@ example {N n : ℕ} (hN : 0 < N) (hnN : 2 * n ≤ N) :
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_cdf_Icc
 #print axioms SquareIce.SixVertexBethe.iceBetheRoots_cdf_univ
 #print axioms SquareIce.SixVertexBethe.exists_iceBetheRoots_quantitative_condensation
+#print axioms SquareIce.SixVertexBethe.hasDerivAt_iceBetheCounting
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_separation
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_abs_sub_ge
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_abs_ge
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_logWeight_le
+#print axioms SquareIce.SixVertexBethe.iceBetheRoots_ne_zero_of_even

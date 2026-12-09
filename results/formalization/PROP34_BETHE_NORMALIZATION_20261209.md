@@ -78,7 +78,7 @@ statements listed here.
 | `SixVertexBetheQuadratic.lean` | Quadratic continuum free-energy integral estimate |
 | `SixVertexBetheFiniteRoots.lean` | Existence, uniqueness, symmetry and strict ordering of finite roots |
 | `SixVertexBetheCDFComparison.lean` | Phase-integral comparison by distribution functions, with coefficient `1/3` |
-| `SixVertexBetheCounting.lean` | Empirical measure and clipped counting-function error `1/(2N)` |
+| `SixVertexBetheCounting.lean` | Empirical measure and clipped counting-function error `1/(2N)`, root separation and logarithmic-factor bound |
 | `SixVertexBetheContinuumCounting.lean` | Continuum measure, symmetry, derivative equation and clipped distribution identity |
 | `SixVertexBetheCondensation.lean` | Uniform distribution-function error `3/(4N)` in every sector |
 
@@ -162,6 +162,29 @@ for the square-ice equations in arXiv:2012.11675v2, (15), (16), and (19).
 It does not identify the transfer-matrix eigenvalue or by itself justify
 passage to its logarithmic expression at the singular point.
 
+We also proved, for the same actual finite roots,
+
+$$
+\lambda_j-\lambda_i\geq\frac{j-i}{N+n},\quad i\leq j.
+$$
+
+Every nonzero root satisfies
+$|\lambda_i|\geq1/(2(N+n))$. When $n$ is even, all roots are nonzero.
+For every root, including the assigned value of the logarithmic function
+at zero, we proved
+
+$$
+\frac12\log\left(1+\frac{3}{4\sinh^2\lambda_i}\right)
+\leq\log(2(N+n)).
+$$
+
+The last formula is interpreted using the same real-valued representative
+at zero as in the continuum theorem. When $n$ is even, we establish that
+the zero value is never evaluated. These bounds are steps toward control
+of the singular logarithmic eigenvalue expression; convergence of that
+expression is still open. We added the proofs to the existing counting
+module.
+
 We removed an unused action-term lemma and an unused local positivity
 proof. We now share the real driving bound across the real and nonnegative
 extended-real proofs. We factored the repeated Fubini integrability proof,
@@ -177,8 +200,9 @@ lake build SquareIce.SixVertexBetheCondensation SquareIce.SixVertexBetheQuadrati
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 ```
 
-The focused audit checks 113 public declarations and eight explicit final
-signatures, including the quadratic, finite-root and quantitative-condensation theorems.
+The focused audit checks 119 public declarations and ten explicit final
+signatures, including the quadratic, finite-root, quantitative-condensation, root-separation
+and logarithmic-factor theorems.
 Only `propext`,
 `Classical.choice`, and `Quot.sound` occur in their axiom reports. The seventeen
 modules were scanned for placeholders, custom axioms, unsafe declarations,
