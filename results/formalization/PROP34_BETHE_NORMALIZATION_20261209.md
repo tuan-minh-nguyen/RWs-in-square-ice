@@ -1,4 +1,4 @@
-# Proposition 3.4: cylinder estimates and conditioned height comparison
+# Proposition 3.4: cylinder estimates and cluster exploration
 
 Proposition 3.4 remains open. We have proved existence, uniqueness and
 quantitative condensation of the finite square-ice Bethe roots and their
@@ -12,8 +12,10 @@ many alternating crossings and the planar probability estimates remain open.
 The exact conditioned cylinder height comparison and reflection inequality
 are also now proved. We also construct the rotation bijection and prove
 the lower bound with the lower crossing starting at a prescribed bottom
-face. Identifying the explored domains in the crossing induction remains
-an obligation.
+face. For low-height cluster explorations, we now identify the exact
+conditional ensemble and constant boundary height. We construct the local
+reflection and an involution of actual ice configurations. The extraction
+and cyclic order of the additional boundary crossings remain open.
 
 We recovered the three surviving Bethe drafts, repaired their proofs, and
 continued the analytic argument. The following results are verified in Lean.
@@ -98,6 +100,8 @@ statements listed here.
 | `SixVertexCylinderBetheFreeEnergy.lean` | Actual cylinder partition-ratio bound and positive two-level crossing probability estimate |
 | `SixVertexCylinderHeightOrder.lean` | Exact finite height/arrow correspondence, conditioned boundary comparison and reflection inequality |
 | `SixVertexCylinderRootedLevels.lean` | Rotation bijection, transport of level crossings and the fixed-root count bound |
+| `SixVertexCylinderClusterRevelation.lean` | Actual low-cluster revelation identity, boundary heights and exact conditional reflection |
+| `SixVertexCylinderClusterCrossings.lean` | Preservation of revealed walks, reflected crossings, and the root-cluster involution on actual ice configurations |
 
 ## Finite Bethe roots
 
@@ -452,6 +456,65 @@ the proof of Proposition 4.1. The audit checks the comparison and reflection
 with their reference heights constructed from actual ice configurations.
 The geometric exploration and crossing induction are still required.
 
+### Low-height cluster exploration
+
+Fix an integer $t$ and a finite set $R$ of cylinder faces with $h(r)\leq t$
+for every $r\in R$. Write $X(h)$ for the union of the components of
+$\{h\leq t\}$ meeting $R$, where adjacency means sharing an edge. Define
+$\overline X(h)$ as $X(h)$ together with all adjacent faces. We prove
+stability of both sets under changes outside $\overline X(h)$. For every
+face $v\in\overline X(h)\setminus X(h)$, we prove $h(v)=t+1$.
+
+Let $\mathcal H_0$ be the actual balanced cylinder height ensemble, with
+height zero at the root $\rho=(0,0)$. We prove the exact identity
+
+$$
+\{g\in\mathcal H_0:X(g)=X(h),\ g|_{X(h)}=h|_{X(h)}\}
+=\{g\in\mathcal H_0:g|_{\overline X(h)}=h|_{\overline X(h)}\}.
+$$
+
+Both sets contain $h$, so the conditional counting denominator is positive.
+When $\rho\in\overline X(h)$, define
+
+$$
+T_hg(v)=
+\begin{cases}
+g(v),&v\in\overline X(h),\\
+2(t+1)-g(v),&v\notin\overline X(h).
+\end{cases}
+$$
+
+We prove that $T_h$ is an involution of this exact conditional ensemble.
+Consequently its uniform distribution is invariant under $T_h$. No
+conditional-law, exploration-stability or reflection-invariance premise
+occurs in these results. The exports include
+`cylinderClusterRevelation_eq_conditioned`,
+`cylinderClusterReflectionEquiv`, and
+`cylinderClusterRevelation_sum_reflection`.
+
+We next prove that every constant-height walk from $R$, with consecutive
+faces sharing a vertex, lies in $X(h)$ whenever its height is at most $t-1$.
+Every crossing at height $t+1$ is fixed face by face. A crossing at height
+$H>t+1$ lies outside $\overline X(h)$; using the same faces after reflection,
+we construct a crossing at height $2(t+1)-H$. We also prove the resulting
+inequality between the actual conditional crossing counts.
+
+For $R=\{\rho\}$ and $t\geq0$, we prove that $h\mapsto T_hh$ is an
+involution of the entire actual height ensemble. Through the proved
+height/arrow bijection, we construct the permutation
+`cylinderRootClusterReflectionConfigEquiv` of valid ice configurations.
+For $t\geq1$ we preserve a rooted zero crossing. The unconditional count
+comparison is `card_cylinder_rooted_reflected_levels`: the number of ice
+configurations with a rooted zero crossing and an $H$ crossing is at most
+the number with a rooted zero crossing and a $2(t+1)-H$ crossing, for
+$H>t+1$. The source is DCKMO Section 4.1.
+
+This proves the conditional-law and reflection steps for these actual
+low-cluster explorations. We still need to extract the two ordered boundary
+crossings and prove the canonical cyclic-order induction from DCKMO
+Proposition 4.1. We do not identify this new count comparison with that
+completed induction.
+
 ### Import and proof maintenance
 
 We move the existing discrete primitives, row flux, cylinder configuration,
@@ -476,28 +539,33 @@ Validation used Lean 4.33.1 and the unchanged Mathlib pin
 
 ```
 lake build SquareIce.SixVertexCylinderBetheFreeEnergy SquareIce.SixVertexCylinderHeightOrder
+lake build SquareIce.SixVertexCylinderClusterRevelation SquareIce.SixVertexCylinderClusterCrossings
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexBetheNormalizationAudit.lean
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderHeightOrderAudit.lean
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderRootedLevelsAudit.lean
+lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderClusterAudit.lean
 ```
 
-The three focused audits check 213 declaration axiom reports and twenty-four explicit final
+The four focused audits check 247 declaration axiom reports and thirty-three explicit final
 signatures, including the quadratic, finite-root, quantitative-condensation, root-separation,
 logarithmic-limit, actual spectral free-energy, actual cylinder partition-ratio
 and positive two-level probability theorems, and the actual conditioned
-cylinder comparison, reflection, rotation, and fixed-root probability statements.
+cylinder comparison, reflection, rotation, fixed-root probability, and actual
+cluster-exploration statements.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur in their axiom
-reports. All 75 project modules in the focused proof and compatibility scopes were scanned for
+reports. All 77 project modules in the focused proof and compatibility scopes were scanned for
 placeholders, custom axioms, unsafe declarations,
 and resource-limit overrides; none occur. The audit is registered in
 `scripts/verify_square_ice_additions.py`. The legacy weighted-root and row-trace modules were also rebuilt, and their
 existing registered audits passed with warnings treated as errors. The
 declaration-preservation checks and these compatibility replays are recorded
 in `verification/prop34-cylinder-height-order-20261209.log`. The rotation and
-fixed-root checks are in `verification/prop34-cylinder-rooted-levels-20261209.log`. No full repository
+fixed-root checks are in `verification/prop34-cylinder-rooted-levels-20261209.log`.
+The 34 new declaration reports, nine explicit signatures and cluster-module
+builds are in `verification/prop34-cylinder-cluster-20261209.log`. No full repository
 build or complete audit registry was rerun in the restored checkout.
 
-The counters below refer only to these 75 modules:
+The counters below refer only to these 77 modules:
 
 ```
 DRAFT_ANCHORS: 0
@@ -518,13 +586,15 @@ files were recovered.
 The continuum estimates, finite-root construction, quantitative condensation,
 logarithmic approximation, even-sector spectral identification and finite-width
 quadratic comparison, two-level and fixed-root cylinder estimates, and exact
-conditioned height comparison and reflection above are proved. To finish Proposition 3.4,
+conditioned height comparison, low-cluster revelation, and exact conditional
+and root-cluster reflection above are proved. To finish Proposition 3.4,
 we still
 need:
 
-- the geometric exploration, identification of its conditioned domains and
-  boundary values, and construction of many alternating cylinder height
-  crossings, as in DCKMO Section 4.1;
+- the extraction of the two ordered boundary crossings from the revealed
+  low-height clusters, and the canonical cyclic-order exploration and
+  induction constructing many alternating cylinder crossings, as in DCKMO
+  Section 4.1;
 - the uniform planar high-height circuit estimate used in DKKLM (295);
 - the buffered, exterior-conditioned rectangle estimate of DKKLM Lemma 19.1
   and its application to the quadratic arm estimate.
