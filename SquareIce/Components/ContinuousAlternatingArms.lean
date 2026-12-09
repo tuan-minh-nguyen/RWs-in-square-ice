@@ -19,7 +19,8 @@ noncomputable def squareBoundaryArclength (x : ℝ × ℝ) (r : ℝ) (z : ℝ ×
   else if z.2 - x.2 = r then 5 * r - (z.1 - x.1)
   else 7 * r - (z.2 - x.2)
 
-private theorem squareBoundaryArclength_cases {x z : ℝ × ℝ} {r : ℝ}
+/-- The four formulas for arclength and their disjoint intervals on the square boundary. -/
+theorem squareBoundaryArclength_cases {x z : ℝ × ℝ} {r : ℝ}
     (hz : squareDistance x z = r) :
     let a := squareBoundaryArclength x r z
     (z.2 - x.2 = -r ∧ a = z.1 - x.1 + r ∧ 0 ≤ a ∧ a ≤ 2 * r) ∨

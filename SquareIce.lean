@@ -2587,6 +2587,8 @@ import SquareIce.Probability.DKKLMAnnulusArmCapacity
 import SquareIce.Probability.DKKLMRectanglePathOrder
 import SquareIce.Probability.DKKLMAnnulusQuadraticTail
 import SquareIce.Probability.DKKLMContinuousSignedRectangle
+import SquareIce.Probability.DKKLMDoublingAnnulusRectangles
+import SquareIce.Probability.DKKLMDoublingAnnulusRectangleTail
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.Probability.RaySpinkaStoppedProposition41
 import SquareIce.Components.O1PhysicalCrossingInterface
