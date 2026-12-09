@@ -27,17 +27,17 @@ variable {N m k : ℕ} [NeZero N]
 def cylinderColumn (N : ℕ) [NeZero N] (i : ℤ) : Fin N :=
   (ZMod.finEquiv N).symm (i : ZMod N)
 
-private theorem cylinderColumn_succ (i : ℤ) :
+theorem cylinderColumn_succ (i : ℤ) :
     cylinderColumn N (i + 1) = nxt (cylinderColumn N i) := by
   unfold cylinderColumn
   rw [Int.cast_add, Int.cast_one, map_add, map_one]
   exact (finRotate_apply ((ZMod.finEquiv N).symm (i : ZMod N))).symm
 
-private theorem cylinderColumn_period (i : ℤ) :
+theorem cylinderColumn_period (i : ℤ) :
     cylinderColumn N (i + N) = cylinderColumn N i := by
   simp [cylinderColumn, Int.cast_add]
 
-private theorem cylinderColumn_cast (i : Fin N) : cylinderColumn N i.val = i := by
+theorem cylinderColumn_cast (i : Fin N) : cylinderColumn N i.val = i := by
   cases N with
   | zero => exact Fin.elim0 i
   | succ n =>

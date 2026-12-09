@@ -288,11 +288,11 @@ private theorem clusterReflection_isCylinderHeight
   · intro i j
     exact hedge (u := (i,j.succ)) (v := (i,j.castSucc)) (Or.inr ⟨rfl,Or.inr rfl⟩)
 
-theorem cylinderClusterReflection_mem (hhalf : 2*k=N+1)
+theorem cylinderClusterReflection_mem_of_root_or_zero (hhalf : 2*k=N+1)
     {ξ f : Fin (N+1) → Fin (m+1) → ℤ} (hξ : ξ ∈ cylinderHeightFinset N m k 0)
     (t : ℤ) (R : Finset (Fin (N+1) × Fin (m+1)))
     (hR : ∀ r ∈ R,ξ r.1 r.2 ≤ t)
-    (hroot : (0,0) ∈ cylinderClosedLowerCluster ξ t R)
+    (hroot : (0,0) ∈ cylinderClosedLowerCluster ξ t R ∨ t+1=0)
     (hf : f ∈ cylinderClusterRevelation N m k ξ t R) :
     cylinderClusterReflection ξ t R f ∈ cylinderClusterRevelation N m k ξ t R := by
   classical
@@ -305,12 +305,24 @@ theorem cylinderClusterReflection_mem (hhalf : 2*k=N+1)
   obtain ⟨hf0,hunitf⟩ := (mem_cylinderHeightFinset_iff hhalf 0).mp hfh
   have hunitξ := ((mem_cylinderHeightFinset_iff hhalf 0).mp hξ).2
   refine Finset.mem_filter.mpr ⟨(mem_cylinderHeightFinset_iff hhalf 0).mpr ⟨?_,?_⟩,?_⟩
-  · simpa only [cylinderClusterReflection,if_pos hroot] using hf0
+  · rcases hroot with hroot | hzero
+    · simpa only [cylinderClusterReflection,if_pos hroot] using hf0
+    · simp only [cylinderClusterReflection, hzero, hf0, mul_zero, sub_zero]
+      split <;> rfl
   · exact clusterReflection_isCylinderHeight hunitξ hunitf t R hag'
   · intro v hv
     have hvC : v ∈ cylinderClosedLowerCluster ξ t R := by
       simpa only [Finset.mem_compl,not_not] using hv
     simpa only [cylinderClusterReflection,if_pos hvC] using hag' v hvC
+
+theorem cylinderClusterReflection_mem (hhalf : 2*k=N+1)
+    {ξ f : Fin (N+1) → Fin (m+1) → ℤ} (hξ : ξ ∈ cylinderHeightFinset N m k 0)
+    (t : ℤ) (R : Finset (Fin (N+1) × Fin (m+1)))
+    (hR : ∀ r ∈ R,ξ r.1 r.2 ≤ t)
+    (hroot : (0,0) ∈ cylinderClosedLowerCluster ξ t R)
+    (hf : f ∈ cylinderClusterRevelation N m k ξ t R) :
+    cylinderClusterReflection ξ t R f ∈ cylinderClusterRevelation N m k ξ t R :=
+  cylinderClusterReflection_mem_of_root_or_zero hhalf hξ t R hR (Or.inl hroot) hf
 
 /-- The actual conditional ensemble is invariant under reflection off the
 constant explored boundary. -/

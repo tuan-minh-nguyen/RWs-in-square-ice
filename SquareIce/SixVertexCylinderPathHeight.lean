@@ -129,16 +129,11 @@ theorem pathHeightDifference_periodic (hω : ω.IceRule) (a b : upwardPaths hω)
   unfold pathHeightDifference
   linarith
 
-private theorem cylinderColumn_natCast (i : Fin (N + 1)) : cylinderColumn (N + 1) i.val = i := by
-  change (↑(i.val : ℤ) : ZMod (N + 1)) = i
-  rw [Int.cast_natCast]
-  exact Fin.cast_val_eq_self i
-
 private theorem east_reverseUpwardPath_zero (hω : ω.IceRule) (a : upwardPaths hω)
     (i : Fin (N + 1)) :
     (reverseUpwardPath hω a).east i.val 0 = ω.east i.val 0 + if i = a.val.val then 2 else 0 := by
   have hs := pathEdges_vert_zero_of_upward hω a.val a.property
-  simp only [CylinderSectorConfig.east, cylinderColumn_natCast]
+  simp only [CylinderSectorConfig.east, cylinderColumn_cast]
   change 1 - 2 * toInt (decide (i ∈ (pathEdges hω
     (startHalfEdge_isStart ω (.inl a.val))).reverseVert ω 0)) = _
   rw [CylinderEdgeSet.reverseVert, hs]
@@ -197,7 +192,7 @@ theorem pathHeightDifference_sideValuesAgree (hω : ω.IceRule) (a b : upwardPat
     have hne {s : CylinderEdgeSet (N + 1) (m + 1)} (hs : s.Paired ω) :=
       CylinderEdgeSet.height_ne_eq_sw_of_leftTurn hs hω (i.val : ℤ) j
     have hturn := show CylinderPort.mate _ _ _ _ .west = .north from hmate
-    simp only [cylinderColumn_natCast] at hne
+    simp only [cylinderColumn_cast] at hne
     unfold pathHeightDifference reverseUpwardPath
     rw [hne ha hturn, hne hb hturn]
   · intro hmate
@@ -206,7 +201,7 @@ theorem pathHeightDifference_sideValuesAgree (hω : ω.IceRule) (a b : upwardPat
     have hnw {s : CylinderEdgeSet (N + 1) (m + 1)} (hs : s.Paired ω) :=
       CylinderEdgeSet.height_nw_eq_se_of_rightTurn hs hω (i.val : ℤ) j
     have hturn := show CylinderPort.mate _ _ _ _ .west = .south from hmate
-    simp only [cylinderColumn_natCast] at hnw
+    simp only [cylinderColumn_cast] at hnw
     unfold pathHeightDifference reverseUpwardPath
     rw [hnw ha hturn, hnw hb hturn]
 
@@ -311,7 +306,7 @@ private theorem reverseStrip_height_diff_bottom (hω : ω.IceRule) (a b : upward
     have hp' : p ∈ (stripEdges hω a b).vert 0 := by rwa [stripEdges_vert_zero hω a b hab]
     change (reverseStrip hω a b).east p.val 0 = _
     rw [reverseStrip, CylinderEdgeSet.east_reverse]
-    simp only [cylinderColumn_natCast, if_pos hp', CylinderSectorConfig.east]
+    simp only [cylinderColumn_cast, if_pos hp', CylinderSectorConfig.east]
     by_cases h : p ∈ (ω.1 0).1 <;> norm_num [h, toInt]
   simp_rw [Finset.sum_congr rfl hs]
   rw [Finset.sum_ite]
@@ -369,12 +364,12 @@ theorem exists_balanced_strip_levelCrossings (hω : ω.IceRule) {L : ℕ} (hL : 
       change H (nxt i).val j.succ = H i.val j.castSucc
       rw [periodic_height_next H hperiod]
       apply CylinderEdgeSet.height_ne_eq_sw_of_leftTurn (stripEdges_paired hω a b) hω
-      simpa only [cylinderColumn_natCast, pairedPort] using hmate
+      simpa only [cylinderColumn_cast, pairedPort] using hmate
     · intro hmate
       change H i.val j.succ = H (nxt i).val j.castSucc
       rw [periodic_height_next H hperiod]
       apply CylinderEdgeSet.height_nw_eq_se_of_rightTurn (stripEdges_paired hω a b) hω
-      simpa only [cylinderColumn_natCast, pairedPort] using hmate
+      simpa only [cylinderColumn_cast, pairedPort] using hmate
   have hb := exists_leftCompanion_levelCrossing hω hagree b
   have hvalue : H b.val.val.val 0 = H a.val.val.val 0 + L := by
     change H b.val.val.val 0 - H a.val.val.val 0 = L at hdifference
@@ -473,7 +468,7 @@ theorem strip_reconstruct_of_path_arrows_eq
       by_cases he : i ∈ (upwardEdges hω a).vert j ∨ i ∈ (upwardEdges hω b).vert j
       · simp only [hvert j i he]
       · have hi := pathHeightDifference_east hω a b (i.val : ℤ) j
-        simp only [cylinderColumn_natCast, if_neg (not_or.mp he).1, if_neg (not_or.mp he).2, sub_self] at hi
+        simp only [cylinderColumn_cast, if_neg (not_or.mp he).1, if_neg (not_or.mp he).2, sub_self] at hi
         have hval : pathHeightDifference hω a b (nxt i).val j = pathHeightDifference hω a b i.val j := by
           rw [periodic_height_next _ (pathHeightDifference_periodic hω a b)]
           exact sub_eq_zero.mp hi
@@ -485,7 +480,7 @@ theorem strip_reconstruct_of_path_arrows_eq
       · simp only [hhoriz j i he]
       · have hi := pathHeightDifference_north hω a b ((nxt i).val : ℤ) j
         have hcol : prv (cylinderColumn (N + 1) (nxt i).val) = i :=
-          (congrArg prv (cylinderColumn_natCast (nxt i))).trans ((finRotate (N + 1)).symm_apply_apply i)
+          (congrArg prv (cylinderColumn_cast (nxt i))).trans ((finRotate (N + 1)).symm_apply_apply i)
         simp only [hcol, if_neg (not_or.mp he).1, if_neg (not_or.mp he).2, sub_self] at hi
         simp only [sub_eq_zero.mp hi, ite_self]
   rw [← hs] at houtV houtH

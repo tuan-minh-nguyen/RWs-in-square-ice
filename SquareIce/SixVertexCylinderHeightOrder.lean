@@ -34,17 +34,6 @@ noncomputable section
 
 variable {N m k : ℕ}
 
-private theorem column_nat (i : Fin (N+1)) : cylinderColumn (N+1) i.val = i := by
-  change (↑(i.val : ℤ) : ZMod (N+1)) = i
-  rw [Int.cast_natCast]
-  exact Fin.cast_val_eq_self i
-
-private theorem column_succ (i : ℤ) :
-    cylinderColumn (N+1) (i+1) = nxt (cylinderColumn (N+1) i) := by
-  unfold cylinderColumn
-  rw [Int.cast_add,Int.cast_one,map_add,map_one]
-  exact (finRotate_apply ((ZMod.finEquiv (N+1)).symm (i : ZMod (N+1)))).symm
-
 private theorem height_next (ω : CylinderSectorConfig (N+1) m k) (hhalf : 2*k=N+1)
     (i : Fin (N+1)) (j : Fin (m+1)) :
     ω.height (nxt i).val j = ω.height ((i.val : ℤ)+1) j := by
@@ -69,7 +58,7 @@ theorem CylinderSectorConfig.heightFunction_east (ω : CylinderSectorConfig (N+1
       1-2*toInt (decide (i ∈ (ω.1 j).1)) := by
   dsimp only [CylinderSectorConfig.heightFunction]
   rw [height_next ω hhalf,ω.height_east]
-  simp only [CylinderSectorConfig.east,column_nat]
+  simp only [CylinderSectorConfig.east,cylinderColumn_cast]
 
 theorem CylinderSectorConfig.heightFunction_north {ω : CylinderSectorConfig (N+1) m k}
     (hω : ω.IceRule) (i : Fin (N+1)) (j : Fin m) :
@@ -77,7 +66,7 @@ theorem CylinderSectorConfig.heightFunction_north {ω : CylinderSectorConfig (N+
       2*toInt (ω.2 j (prv i))-1 := by
   dsimp only [CylinderSectorConfig.heightFunction]
   rw [CylinderSectorConfig.height_north hω]
-  simp only [CylinderSectorConfig.north,column_nat]
+  simp only [CylinderSectorConfig.north,cylinderColumn_cast]
 
 def IsCylinderHeight (f : Fin (N+1) → Fin (m+1) → ℤ) : Prop :=
   (∀ i j, |f (nxt i) j-f i j|=1) ∧
@@ -148,10 +137,10 @@ private theorem configOfHeight_height {f : Fin (N+1) → Fin (m+1) → ℤ}
     (configOfHeight hf hhalf).heightFunction = fun i j => f i j-f 0 0 := by
   let ω := configOfHeight hf hhalf
   let g (i : ℤ) (j : Fin (m+1)) := f (cylinderColumn (N+1) i) j-f 0 0
-  have h0 : g 0 0=0 := by simp only [g,←show ((0 : Fin (N+1)).val : ℤ)=0 from rfl,column_nat,sub_self]
+  have h0 : g 0 0=0 := by simp only [g,←show ((0 : Fin (N+1)).val : ℤ)=0 from rfl,cylinderColumn_cast,sub_self]
   have he (i : ℤ) (j : Fin (m+1)) : g (i+1) j-g i j=ω.east i j := by
     dsimp only [g]
-    rw [column_succ]
+    rw [cylinderColumn_succ]
     change _ = 1-2*toInt (decide (cylinderColumn (N+1) i ∈ heightRow f j))
     have h := heightRow_step hf (cylinderColumn (N+1) i) j
     omega
@@ -167,7 +156,7 @@ private theorem configOfHeight_height {f : Fin (N+1) → Fin (m+1) → ℤ}
   have h := ω.height_unique (configOfHeight_iceRule hf hhalf) h0 he hn
   funext i j
   have hi := congrFun (congrFun h (i.val : ℤ)) j
-  simpa only [g,column_nat,CylinderSectorConfig.heightFunction] using hi.symm
+  simpa only [g,cylinderColumn_cast,CylinderSectorConfig.heightFunction] using hi.symm
 
 theorem CylinderSectorConfig.heightFunction_injective (hhalf : 2*k=N+1)
     {ω ξ : CylinderSectorConfig (N+1) m k} (hω : ω.IceRule) (hξ : ξ.IceRule)

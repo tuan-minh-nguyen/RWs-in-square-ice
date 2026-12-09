@@ -156,7 +156,7 @@ private theorem card_le_of_equiv_cover {α ι : Type*} [Finite α] [Finite ι]
     exact Subtype.ext ((e (r x)).injective hvalue)
   simpa only [Nat.card_prod] using Nat.card_le_card_of_injective f hinj
 
-private def cylinderHeightEventEquiv (hhalf : 2*k=N+1)
+def cylinderHeightEventEquiv (hhalf : 2*k=N+1)
     (P : (Fin (N+1) → Fin (m+1) → ℤ) → Prop) :
     {ω : CylinderSectorConfig (N+1) m k // ω.IceRule ∧ P ω.heightFunction} ≃
       {f : cylinderHeightFinset N m k 0 // P f.1} := by

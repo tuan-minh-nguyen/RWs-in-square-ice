@@ -1,3 +1,4 @@
+import SquareIce.SixVertexCylinderAlternatingBethe
 import SquareIce.SixVertexCylinderClusterCrossings
 import SquareIce.SixVertexCylinderHeightOrder
 import SquareIce.SixVertexCylinderBetheFreeEnergy

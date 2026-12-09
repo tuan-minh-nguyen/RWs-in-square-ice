@@ -475,43 +475,62 @@ theorem pathEdges_paired {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRu
   rw [selected_pathEdges_iff, selected_pathEdges_iff]
   exact touches_turn hω he (.inl (j, i, p))
 
-/-- A bottom-to-top path uses exactly its entry edge in the bottom row. -/
-theorem pathEdges_vert_zero_of_upward {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
-    (i : (ω.1 0).1) (hi : i ∈ upwardPaths hω) :
-    (pathEdges hω (startHalfEdge_isStart ω (.inl i))).vert 0 = {i.val} := by
-  let e := startHalfEdge ω (.inl i)
-  let he := startHalfEdge_isStart ω (.inl i)
-  have htop : (exitMatching hω (.inl i)).isRight = true :=
-    (Finset.mem_filter.mp hi).2
-  have hnotBottom (a : Fin N) : exitEnd hω he ≠ .inr (.inl a) := by
-    rw [← exitHalfEdge_exitMatching hω (.inl i)]
-    rcases h : exitMatching hω (.inl i) with a' | a'
-    · simp [h] at htop
-    · simp [exitHalfEdge]
-  ext a
-  simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-  change touches hω he (.inr (.inl a)) ↔ a = i.val
+/-- A boundary path meets the boundary only at its start and its exit. -/
+theorem touches_boundary_iff {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (b : Fin N ⊕ Fin N) :
+    touches hω he (.inr b) ↔ .inr b = e ∨ .inr b = exitEnd hω he := by
   constructor
   · rintro ⟨n, hn, h | h⟩
     · cases n with
-      | zero => exact Sum.inl.inj (Sum.inr.inj h)
+      | zero => exact Or.inl h
       | succ n =>
-          have hstart : IsStart ω (.inr (.inl a)) :=
-            ⟨rfl, h ▸ outgoing_iterate_before_exit hω he hn⟩
-          exact (not_start_iterate hω he (by omega) hn.le (h ▸ hstart)).elim
-    · have hnext : (follow ω)^[n + 1] e = .inr (.inl a) := by
+        have hstart : IsStart ω (.inr b) :=
+          ⟨rfl, h ▸ outgoing_iterate_before_exit hω he hn⟩
+        exact (not_start_iterate hω he (by omega) hn.le (h ▸ hstart)).elim
+    · have hnext : (follow ω)^[n + 1] e = .inr b := by
         rw [Function.iterate_succ_apply', follow_apply, ← h]
         rfl
       have hno : outgoing ω ((follow ω)^[n + 1] e) = false := by
         rw [hnext, h, outgoing_otherEnd, outgoing_iterate_before_exit hω he hn]
         rfl
-      have hle : exitIndex hω he ≤ n + 1 := Nat.find_min' (exists_exit_index hω he) hno
+      have hle := Nat.find_min' (exists_exit_index hω he) hno
+      change exitIndex hω he ≤ n + 1 at hle
       have heq : exitIndex hω he = n + 1 := by omega
-      apply (hnotBottom a ?_).elim
-      rw [exitEnd, heq]
-      exact hnext
-  · rintro rfl
-    exact ⟨0, exitIndex_pos hω he, Or.inl rfl⟩
+      exact Or.inr (by rw [exitEnd, heq, hnext])
+  · rintro (h | h)
+    · exact ⟨0, exitIndex_pos hω he, Or.inl h⟩
+    · obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (exitIndex_pos hω he).ne'
+      have hnext := h
+      rw [exitEnd, hn, Function.iterate_succ_apply', follow_apply] at hnext
+      have hv := congrArg (turn ω) hnext
+      change .inr b = turn ω (turn ω (otherEnd ((follow ω)^[n] e))) at hv
+      rw [turn_involutive] at hv
+      exact ⟨n, by omega, Or.inr hv⟩
+
+theorem mem_pathEdges_vert_zero_iff {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (i : Fin N) :
+    i ∈ (pathEdges hω he).vert 0 ↔ .inr (.inl i) = e ∨ .inr (.inl i) = exitEnd hω he := by
+  simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact touches_boundary_iff hω he (.inl i)
+
+theorem mem_pathEdges_vert_last_iff {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (i : Fin N) :
+    i ∈ (pathEdges hω he).vert (Fin.last (m + 1)) ↔
+      .inr (.inr i) = e ∨ .inr (.inr i) = exitEnd hω he := by
+  simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [← touches_otherEnd hω he, otherEnd_lower, upper, Fin.lastCases_last]
+  exact touches_boundary_iff hω he (.inr i)
+
+/-- A bottom-to-top path uses exactly its entry edge in the bottom row. -/
+theorem pathEdges_vert_zero_of_upward {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    (i : (ω.1 0).1) (hi : i ∈ upwardPaths hω) :
+    (pathEdges hω (startHalfEdge_isStart ω (.inl i))).vert 0 = {i.val} := by
+  have htop : (exitMatching hω (.inl i)).isRight = true := (Finset.mem_filter.mp hi).2
+  ext a
+  rw [mem_pathEdges_vert_zero_iff, ← exitHalfEdge_exitMatching]
+  rcases h : exitMatching hω (.inl i) with b | b
+  · simp [h] at htop
+  · simp [startHalfEdge, exitHalfEdge]
 
 /-- Reversing a bottom-to-top path lowers the up-arrow count by one. -/
 theorem card_reverseVert_zero_of_upward {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
@@ -767,6 +786,22 @@ private theorem selected_sideValueEdges {α : Type*} (ω : CylinderSectorConfig 
   · rfl
   · exact Iff.of_eq (congrArg P (edgeSideValues_otherEnd ω F (.inl (j, i, .south))))
 
+/-- Selecting a boundary path by its side values selects all of its edges. -/
+theorem pathEdges_subset_sideValueEdges {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F)
+    (P : α × α → Prop) (b : BoundaryStarts ω) (hb : P (edgeSideValues ω F (startHalfEdge ω b))) :
+    (∀ j, (pathEdges hω (startHalfEdge_isStart ω b)).vert j ⊆ (sideValueEdges ω F P).vert j) ∧
+    (∀ j, (pathEdges hω (startHalfEdge_isStart ω b)).horiz j ⊆ (sideValueEdges ω F P).horiz j) := by
+  constructor
+  · intro j i hi
+    simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+    simpa only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and,
+      edgeSideValues_eq_of_touches hω hF (startHalfEdge_isStart ω b) hi] using hb
+  · intro j i hi
+    simp only [pathEdges, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+    simpa only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and,
+      edgeSideValues_eq_of_touches hω hF (startHalfEdge_isStart ω b) hi] using hb
+
 /-- Selection by the two side values is preserved by the paired turns. -/
 theorem sideValueEdges_paired {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
     (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F) (P : α × α → Prop) :
@@ -907,6 +942,10 @@ private theorem localSideValues_mate_rel {α : Type*} {l r d u : Bool} (R : α �
 def leftCompanion (ω : CylinderSectorConfig N (m + 1) k) (p : CylinderHalfEdge N (m + 1)) :
     Fin N × Fin (m + 2) := (edgeSideValues ω Prod.mk p).1
 
+theorem leftCompanion_bottom (ω : CylinderSectorConfig N (m + 1) k) (i : Fin N) :
+    leftCompanion ω (.inr (.inl i)) = (if i ∈ (ω.1 0).1 then i else nxt i, 0) := by
+  by_cases hi : i ∈ (ω.1 0).1 <;> simp [leftCompanion, edgeSideValues, orderedSides, hi]
+
 private theorem leftCompanion_turn {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
     (e : CylinderHalfEdge N (m + 1)) : meetAtVertex (leftCompanion ω e) (leftCompanion ω (turn ω e)) := by
   rcases e with ⟨j, i, p⟩ | b
@@ -940,34 +979,81 @@ def HasVerticalLevelCrossing (F : Fin N → Fin (m + 2) → ℤ) (H : ℤ) : Pro
   ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)), (v 0).2 = 0 ∧ (v (Fin.last n)).2 = Fin.last (m + 1) ∧
     (∀ i, F (v i).1 (v i).2 = H) ∧ (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ))
 
-/-- The faces to the left of an upward path form a vertical crossing at the
-value of the face just to the left of the entry edge. -/
-theorem exists_leftCompanion_levelCrossing {ω : CylinderSectorConfig N (m + 1) k}
-    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F) (a : upwardPaths hω) :
-    HasVerticalLevelCrossing F (F a.val.val 0) := by
-  let e := startHalfEdge ω (.inl a.val)
-  let he := startHalfEdge_isStart ω (.inl a.val)
+private theorem leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F)
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) :
+    ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)),
+      v 0 = leftCompanion ω e ∧ v (Fin.last n) = leftCompanion ω (exitEnd hω he) ∧
+      (∀ i, F (v i).1 (v i).2 = (edgeSideValues ω F e).1) ∧
+      (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ)) := by
   let n := exitIndex hω he
   let v (i : Fin (n + 1)) := leftCompanion ω ((follow ω)^[i.val] e)
-  have h₀ : leftCompanion ω e = (a.val.val, 0) := by
-    simp [e, leftCompanion, edgeSideValues, startHalfEdge, orderedSides, a.val.property]
-  refine ⟨n, v, ?_, ?_, ?_, ?_⟩
-  · exact congrArg Prod.snd h₀
-  · change (leftCompanion ω (exitEnd hω he)).2 = _
-    rw [← exitHalfEdge_exitMatching hω (.inl a.val)]
-    have htop := (Finset.mem_filter.mp a.property).2
-    rcases h : exitMatching hω (.inl a.val) with b | b
-    · simp [h] at htop
-    · simp [leftCompanion, exitHalfEdge, edgeSideValues, orderedSides, b.property]
+  refine ⟨n, v, rfl, rfl, ?_, ?_⟩
   · intro i
     rw [show v i = leftCompanion ω ((follow ω)^[i.val] e) from rfl,
-      eval_leftCompanion ω F ((follow ω)^[i.val] e), edgeSideValues_iterate hω hF,
-      ← eval_leftCompanion ω F e, h₀]
+      eval_leftCompanion ω F ((follow ω)^[i.val] e), edgeSideValues_iterate hω hF]
   · intro i
     change meetAtVertex (leftCompanion ω ((follow ω)^[i.val] e))
       (leftCompanion ω ((follow ω)^[i.val + 1] e))
     rw [Function.iterate_succ_apply', follow_apply, ← leftCompanion_otherEnd ω ((follow ω)^[i.val] e)]
     exact leftCompanion_turn hω _
+
+/-- The faces to the left of any through path form a constant-value crossing,
+read from bottom to top. -/
+theorem exists_throughPath_leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F)
+    (p : ThroughPaths hω) :
+    ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)),
+      v 0 = leftCompanion ω (.inr (.inl (bottomColumn hω p))) ∧
+      (v (Fin.last n)).2 = Fin.last (m + 1) ∧
+      (∀ i, F (v i).1 (v i).2 = (edgeSideValues ω F (.inr (.inl (bottomColumn hω p)))).1) ∧
+      (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ)) := by
+  obtain ⟨n, v, hstart, hexit, hlevel, hwalk⟩ :=
+    leftCompanion_levelWalk hω hF (startHalfEdge_isStart ω (throughStart p))
+  rw [← exitHalfEdge_exitMatching] at hexit
+  rcases p with a | a
+  · have htop := (Finset.mem_filter.mp a.property).2
+    change v (Fin.last n) = leftCompanion ω (exitHalfEdge ω (exitMatching hω (.inl a.val))) at hexit
+    rcases h : exitMatching hω (.inl a.val) with b | b
+    · simp [h] at htop
+    · rw [h] at hexit
+      exact ⟨n, v, hstart, by rw [hexit]; simp [leftCompanion, exitHalfEdge,
+        edgeSideValues, orderedSides, b.property], hlevel, hwalk⟩
+  · obtain ⟨b, hb⟩ := downward_exit_at_bottom hω a
+    change v (Fin.last n) = leftCompanion ω (exitHalfEdge ω (exitMatching hω (.inr a.val))) at hexit
+    rw [hb] at hexit
+    have hval := edgeSideValues_exitMatching hω hF (.inr a.val)
+    rw [hb] at hval
+    refine ⟨n, fun i => v i.rev, ?_, ?_, ?_, ?_⟩
+    · dsimp only
+      rw [Fin.rev_zero, hexit]
+      simp [bottomColumn, hb, exitHalfEdge]
+    · dsimp only
+      rw [Fin.rev_last, hstart]
+      have ha := Finset.mem_compl.mp a.val.property
+      simp [throughStart, startHalfEdge, leftCompanion, edgeSideValues, orderedSides, ha]
+    · intro i
+      rw [hlevel]
+      change (edgeSideValues ω F (startHalfEdge ω (.inr a.val))).1 = _
+      rw [← hval]
+      simp [bottomColumn, hb, exitHalfEdge]
+    · intro i
+      dsimp only
+      rw [Fin.rev_castSucc, Fin.rev_succ]
+      exact meetAtVertex_symm (hwalk i.rev)
+
+ /-- The faces to the left of an upward path form a vertical crossing at the
+value of the face just to the left of the entry edge. -/
+theorem exists_leftCompanion_levelCrossing {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F) (a : upwardPaths hω) :
+    HasVerticalLevelCrossing F (F a.val.val 0) := by
+  obtain ⟨n, v, hstart, hexit, hlevel, hwalk⟩ :=
+    exists_throughPath_leftCompanion_levelWalk hω hF (.inl a)
+  have hstart' : v 0 = (a.val.val, 0) := by
+    simpa [bottomColumn, leftCompanion, edgeSideValues, orderedSides, a.val.property] using hstart
+  refine ⟨n, v, congrArg Prod.snd hstart', hexit, ?_, hwalk⟩
+  intro i
+  simpa [bottomColumn, edgeSideValues, orderedSides, a.val.property] using hlevel i
 
 /-- The directed ends of the edges in a boundary path, in order. -/
 noncomputable def pathSteps {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
