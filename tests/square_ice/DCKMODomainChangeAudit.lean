@@ -1,4 +1,5 @@
 import SquareIce.Probability.DCKMODomainChange
+import SquareIce.Probability.DCKMOCylinderComponentLaw
 import Lean
 
 set_option warningAsError true
@@ -43,3 +44,4 @@ elab "audit_module_axioms " mod:ident : command => do
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.NonnegativeExactBoundary.minimalBoundaryCrossingProbability_le_outer_of_boundary_contact
 
 audit_module_axioms SquareIce.Probability.DCKMODomainChange
+audit_module_axioms SquareIce.Probability.DCKMOCylinderComponentLaw

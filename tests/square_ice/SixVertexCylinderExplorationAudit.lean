@@ -64,6 +64,8 @@ example {N m k : ℕ} (hhalf : 2 * k = N + 1)
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderAlternatingZeroStarts
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_alternating_cluster_revelation_probability_ge
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.HasComponentVerticalLevelCrossing
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.HasComponentVerticalLevelCrossing.exists_slice
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_intermediate_unrevealed_face
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderAlternatingComponentEvent
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.alternatingCrossingsAt_iff_componentEvents
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.alternatingClusterRevelation_probability_eq_prod
@@ -83,3 +85,5 @@ example {N m k : ℕ} (hhalf : 2 * k = N + 1)
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_outside_cylinderLowerCluster
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_alternatingExterior
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.mem_cylinderRevealedComponentHeights_iff
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.unit_height_parity
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderClosedLowerCluster_of_adjacent

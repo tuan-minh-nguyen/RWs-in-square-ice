@@ -538,7 +538,7 @@ heights reversed. We recover the original configuration from the
 reflected configuration and the chosen subset of bottom faces.
 
 Let $W$ be the cylinder width, $n$ the number of pairs of crossings,
-and $Kgeq2$ the level spacing. At each of the $n-1$ steps the possible
+and $K\geq2$ the level spacing. At each of the $n-1$ steps the possible
 subsets of bottom faces contribute a factor at most $2^W$. Fixing the
 $2n$ starting faces contributes a factor at most $W^{2n}$. We cyclically
 order these faces with a zero crossing first and prove that they are
@@ -547,25 +547,22 @@ $2^{W(n-1)}W^{2n}$ times the largest count of the prescribed-start
 alternating events. The comparison holds on actual ice configurations
 by `exists_card_cylinderAlternatingCrossingsAt_lower_config`.
 
-For $4mid W$, even $K$, and $2Lleq W$, write $p_M$ for the largest
+For $4\mid W$, even $K$, and $2L\leq W$, write $p_M$ for the largest
 probability of such an alternating event on the balanced cylinder with
-$M=m+2$ face rows. For every $arepsilon>0$ and all sufficiently large
+$M=m+2$ face rows. For every $\varepsilon>0$ and all sufficiently large
 $M$, we prove
 
 $$
-p_Mgeq
-expleft{-WMleft[
-Cleft(rac{L}{W}
-ight)^2+2E_W+rac{2log 2}{L}
-+arepsilon
-ight]
-ight}.
+p_M\geq\exp\left\{-WM\left[
+C\left(\frac{L}{W}\right)^2+2E_W+\frac{2\log2}{L}
++\varepsilon
+\right]\right\}.
 $$
 
 Here $C$ is the proved positive quadratic constant and $E_W$ is the
 explicit logarithmic approximation error above. Using the fixed-root
-two-level bound with error $arepsilon/2$, we absorb the counting
-factor in the remaining $arepsilon/2$ at fixed width. The export
+two-level bound with error $\varepsilon/2$, we absorb the counting
+factor in the remaining $\varepsilon/2$ at fixed width. The export
 `eventually_cylinder_alternating_bethe_lower` has only the displayed
 arithmetic hypotheses. The audit also proves positivity for an actual
 four-crossing event with $W=8$ and $K=2$.
@@ -573,7 +570,7 @@ four-crossing event with $W=8$ and $K=2$.
 ### Conditional product after revealing the zero-crossing clusters
 
 Fix prescribed alternating starts with $n$ crossings at height zero and
-$n$ crossings at height $Kgeq4$. We reveal the components of height at
+$n$ crossings at height $K\geq4$. We reveal the components of height at
 most one containing the zero starts and the heights on these components.
 Using finite averaging, we choose a realized observation for which the
 conditional alternating-event probability is at least its original
@@ -616,9 +613,7 @@ the covering strip is zero. We lift the face in column $i$ and row $j$ to
 the planar face with row $j$ and column
 
 $$
-i-Wleftlfloorrac{d(i,j)}2
-ight
-floor.
+i-W\left\lfloor\frac{d(i,j)}{2}\right\rfloor.
 $$
 
 At the cylinder seam the change of $d$ is exactly two between the chosen
@@ -636,9 +631,30 @@ other components at the reference height function. For the revealed
 zero-crossing clusters, every exterior face adjacent by an edge has
 height two. The export
 `mem_cylinderRevealedComponentHeights_iff` states the resulting exact
-component ensemble. The planar lift and this characterization identify
-the model on the embedded face sets. The uniform planar crossing and
-circuit estimates are still required.
+component ensemble.
+
+### Planar height law and crossings between rows
+
+We adjoin the fixed faces sharing an edge with the component and take
+the image under the planar lift. The fixed exterior faces have height
+two. If the component contains the original anchor, we fix its height
+at zero. Using the even cylinder width, we verify that the parity of
+the height agrees with the planar checkerboard parity. We extend each
+component restriction to this planar domain and recover it by
+restriction. The two maps are inverse, so the normalized component
+count of every event is its probability under the finite uniform
+planar height law.
+
+For a crossing at a constant height at least four, a pair of faces
+sharing a corner can be joined through an intermediate face in the same
+component. We lift these edge steps and use equality of the crossing
+heights to obtain a diagonal step or a repeated face. Using the first
+visit to the upper row and the last earlier visit to the lower row, we
+obtain a planar crossing inside each prescribed interval of rows.
+The theorem `exists_planar_component_laws` contains the probability
+identity and these actual planar crossings. We use the cylinder
+exploration in Duminil-Copin, Karrila, Manolescu and Oulamara,
+Section 4.2, DOI 10.4171/JEMS/1436.
 
 ### Import and proof maintenance
 
@@ -672,20 +688,27 @@ lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderClust
 lake build SquareIce.SixVertexCylinderAlternatingBethe
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderAlternatingAudit.lean
 lake env lean -j 1 -DwarningAsError=true tests/square_ice/SixVertexCylinderExplorationAudit.lean
+lake build SquareIce.Probability.DCKMOCylinderComponentLaw
+lake env lean -j 1 -DwarningAsError=true tests/square_ice/DCKMODomainChangeAudit.lean
 ```
 
-The six focused audits check 307 axiom reports and 40 explicit signatures.
-Only `propext`, `Classical.choice`, and `Quot.sound` occur. We checked all
-78 modules in the current cylinder import closure for proof placeholders,
-custom axioms, unsafe declarations, draft imports and resource-limit
-overrides. The new audit is registered in
-`scripts/verify_square_ice_additions.py`. The builds and repeated cylinder checks are recorded in
+The seven focused audits check 410 declaration reports, including all
+75 declarations generated by the planar component module. Only
+`propext`, `Classical.choice`, and `Quot.sound` occur. The earlier closure
+scan covers the cylinder imports. We check the amended Lean files for
+proof placeholders, custom axioms, unsafe declarations, draft imports
+and resource-limit overrides. The audits are registered in
+`scripts/verify_square_ice_additions.py`. The builds and focused checks are recorded in
 `verification/prop34-cylinder-alternating-20261210.log`,
-`verification/prop34-cylinder-exploration-20261210.log`, and
-`verification/prop34-cylinder-planar-lift-20261210.log`.
+`verification/prop34-cylinder-exploration-20261210.log`,
+`verification/prop34-cylinder-planar-lift-20261210.log`, and
+`verification/prop34-planar-component-law-20261210.log`.
 The earlier weighted and row-trace compatibility checks are recorded in
 `verification/prop34-cylinder-height-order-20261209.log`.
-The checks cover the cylinder closure and the named audits.
+The builds cover the cylinder and planar component modules and their
+147-module combined import closure. We used the repository warning
+settings for inherited planar dependencies and checked the amended
+proofs and the named audits with warnings treated as errors.
 
 ```
 DRAFT_ANCHORS: 0
@@ -703,16 +726,8 @@ files were recovered.
 
 ## Remaining obligations for Proposition 3.4
 
-We have proved the square-ice cylinder estimate, the conditioning on the
-zero-crossing clusters, the product over distinct high-crossing components,
-the width count on prescribed rows, and the planar lift and exact local
-boundary law. We still need the following steps.
-
-- Transfer the cylinder estimate to the uniform planar high-height circuit
-  estimate. This requires constructing the planar slice domains and proving
-  their crossing comparisons in DCKMO Theorem 1.7 and Theorem 1.4, as used in
-  DKKLM (295).
-- Prove the buffered, exterior-conditioned rectangle estimate of DKKLM
-  Lemma 19.1 and apply it in the quadratic arm estimate.
-
-Proposition 3.4 remains open.
+- Select the traversing planar quadrilaterals in each group of three
+  slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
+  and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).
+- Prove the buffered, exterior-conditioned rectangle estimate of
+  DKKLM Lemma 19.1 and apply it in the quadratic arm estimate.

@@ -77,7 +77,8 @@ theorem cylinderLowerCluster_subset_closed (f : Fin (N+1) → Fin (m+1) → ℤ)
     cylinderLowerCluster f t R ⊆ cylinderClosedLowerCluster f t R :=
   fun _ h => mem_closed.mpr (Or.inl h)
 
-private theorem adjacent_mem_closed {f : Fin (N+1) → Fin (m+1) → ℤ} {t : ℤ}
+/-- Every face sharing an edge with the lower cluster is in its closure. -/
+theorem cylinderClosedLowerCluster_of_adjacent {f : Fin (N+1) → Fin (m+1) → ℤ} {t : ℤ}
     {R : Finset (Fin (N+1) × Fin (m+1))} {u v : Fin (N+1) × Fin (m+1)}
     (hu : u ∈ cylinderLowerCluster f t R) (huv : CylinderFaceAdjacent u v) :
     v ∈ cylinderClosedLowerCluster f t R := mem_closed.mpr (Or.inr ⟨u,hu,huv⟩)
@@ -95,7 +96,7 @@ theorem cylinderLowerCluster_eq_of_agree_closed
     induction hpath with
     | refl => exact cylinderLowerCluster_root hr (hR r hr)
     | @tail u v hpre hstep ih =>
-      have hvclosed := adjacent_mem_closed ih hstep.1
+      have hvclosed := cylinderClosedLowerCluster_of_adjacent ih hstep.1
       have hvlow : f v.1 v.2 ≤ t := by rw [←hagree v hvclosed];exact hstep.2.2
       exact cylinderLowerCluster_step ih hstep.1 hvlow
   · intro v hv
@@ -180,7 +181,7 @@ theorem cylinderClosedLowerCluster_exterior_height
     (huv : CylinderFaceAdjacent u v) : f u.1 u.2=t+1 := by
   apply cylinderClosedLowerCluster_boundary_height hf t R hu
   intro hu'
-  exact hv (adjacent_mem_closed hu' huv)
+  exact hv (cylinderClosedLowerCluster_of_adjacent hu' huv)
 
 /-- The exact finite ensemble after observing the explored domain and its heights. -/
 def cylinderClusterRevelation (N m k : ℕ) (ξ : Fin (N+1) → Fin (m+1) → ℤ) (t : ℤ)

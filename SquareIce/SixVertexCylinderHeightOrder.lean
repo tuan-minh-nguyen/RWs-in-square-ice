@@ -247,7 +247,8 @@ def cylinderHeightEquiv (hhalf : 2*k=N+1) (a : ℤ) :
     (cylinderHeightEquiv hhalf a ω).1 i j=a+ω.1.heightFunction i j := rfl
 
 
-private theorem unit_height_parity {f : Fin (N+1) → Fin (m+1) → ℤ}
+/-- Unit height increments determine the parity from the value at the anchor. -/
+theorem unit_height_parity {f : Fin (N+1) → Fin (m+1) → ℤ}
     (hf : IsCylinderHeight f) (i : Fin (N+1)) (j : Fin (m+1)) :
     f i j ≡ f 0 0+(i.val : ℤ)+(j.val : ℤ) [ZMOD 2] := by
   have hb (j : Fin (m+1)) : f 0 j ≡ f 0 0+(j.val : ℤ) [ZMOD 2] := by

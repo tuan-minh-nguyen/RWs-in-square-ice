@@ -157,13 +157,18 @@ theorem exists_alternating_cluster_revelation_probability_ge
   exact hprob
 
 
-private theorem component_eq_of_meeting_high_faces
+/-- Two faces sharing a corner can be joined by a horizontal step followed
+by a vertical step. If the first height exceeds three and every fixed face
+has height at most two, the intermediate face is unrevealed. -/
+theorem exists_intermediate_unrevealed_face
     {D : Finset (Fin (N + 1) × Fin (m + 2))}
     {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
     (hbound : ∀ v : Fin (N + 1) × Fin (m + 2), v ∉ D → f v.1 v.2 ≤ 2)
-    {K : ℤ} (hK : 3 < K) {u v : D} (hu : f u.1.1 u.1.2 = K)
+    {u v : D} (hu : 3 < f u.1.1 u.1.2)
     (hm : meetAtVertex u.1 v.1) :
-    (cylinderFaceGraph D).connectedComponentMk u = (cylinderFaceGraph D).connectedComponentMk v := by
+    ∃ w : D, w.1 = (v.1.1, u.1.2) ∧
+      (u.1 = w.1 ∨ CylinderFaceAdjacent u.1 w.1) ∧
+      (w.1 = v.1 ∨ CylinderFaceAdjacent w.1 v.1) := by
   let w := (v.1.1, u.1.2)
   have hleft : u.1 = w ∨ CylinderFaceAdjacent u.1 w := by
     rcases hm.1 with hcol | hcol | hcol
@@ -177,21 +182,30 @@ private theorem component_eq_of_meeting_high_faces
     · by_contra hnot
       have hm := cylinderHeight_adjacent_unit hf h
       have hb := hbound w hnot
-      rw [hu] at hm
       rcases (abs_eq (by decide : (0 : ℤ) ≤ 1)).mp hm with h | h <;> omega
-  let z : D := ⟨w, hw⟩
   have hright : w = v.1 ∨ CylinderFaceAdjacent w v.1 := by
     by_cases hr : u.1.2 = v.1.2
     · exact Or.inl (Prod.ext rfl hr)
     · have hn : u.1.2.val ≠ v.1.2.val := fun h => hr (Fin.ext h)
       obtain ⟨_, h1, h2⟩ := hm
       exact Or.inr (Or.inr ⟨rfl, by change u.1.2.val + 1 = v.1.2.val ∨ v.1.2.val + 1 = u.1.2.val; omega⟩)
-  have hu' : (cylinderFaceGraph D).connectedComponentMk u = (cylinderFaceGraph D).connectedComponentMk z :=
+  exact ⟨⟨w, hw⟩, rfl, hleft, hright⟩
+
+private theorem component_eq_of_meeting_high_faces
+    {D : Finset (Fin (N + 1) × Fin (m + 2))}
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
+    (hbound : ∀ v : Fin (N + 1) × Fin (m + 2), v ∉ D → f v.1 v.2 ≤ 2)
+    {K : ℤ} (hK : 3 < K) {u v : D} (hu : f u.1.1 u.1.2 = K)
+    (hm : meetAtVertex u.1 v.1) :
+    (cylinderFaceGraph D).connectedComponentMk u = (cylinderFaceGraph D).connectedComponentMk v := by
+  obtain ⟨w, _, hleft, hright⟩ :=
+    exists_intermediate_unrevealed_face hf hbound (by rwa [hu]) hm
+  have hu' : (cylinderFaceGraph D).connectedComponentMk u = (cylinderFaceGraph D).connectedComponentMk w :=
     hleft.elim (fun h => congrArg _ (Subtype.ext h))
-      (fun h => cylinderFaceGraph_component_eq_of_adjacent (u := u) (v := z) h)
-  have hv' : (cylinderFaceGraph D).connectedComponentMk z = (cylinderFaceGraph D).connectedComponentMk v :=
+      (fun h => cylinderFaceGraph_component_eq_of_adjacent (u := u) (v := w) h)
+  have hv' : (cylinderFaceGraph D).connectedComponentMk w = (cylinderFaceGraph D).connectedComponentMk v :=
     hright.elim (fun h => congrArg _ (Subtype.ext h))
-      (fun h => cylinderFaceGraph_component_eq_of_adjacent (u := z) (v := v) h)
+      (fun h => cylinderFaceGraph_component_eq_of_adjacent (u := w) (v := v) h)
   exact hu'.trans hv'
 
 /-- A vertical level crossing contained in a connected component of the
@@ -202,6 +216,103 @@ def HasComponentVerticalLevelCrossing
   ∃ (l : ℕ) (v : Fin (l + 1) → c.supp), (v 0).1.1 = (r, 0) ∧
     (v (Fin.last l)).1.1.2 = Fin.last (m + 1) ∧ (∀ i, f (v i) = K) ∧
     ∀ i : Fin l, meetAtVertex (v i.castSucc).1.1 (v i.succ).1.1
+
+/-- A component crossing contains a crossing of every interval of rows.
+The selected path starts at the last visit to the lower row before the
+first visit to the upper row. All its faces stay in that interval. -/
+theorem HasComponentVerticalLevelCrossing.exists_slice
+    {D : Finset (Fin (N + 1) × Fin (m + 2))}
+    {c : (cylinderFaceGraph D).ConnectedComponent} {f : c.supp → ℤ}
+    {r : Fin (N + 1)} {K : ℤ} (h : HasComponentVerticalLevelCrossing c f r K)
+    {a b : Fin (m + 2)} (hab : a ≤ b) :
+    ∃ (l : ℕ) (v : Fin (l + 1) → c.supp), (v 0).1.1.2 = a ∧
+      (v (Fin.last l)).1.1.2 = b ∧
+      (∀ i, a ≤ (v i).1.1.2 ∧ (v i).1.1.2 ≤ b ∧ f (v i) = K) ∧
+      ∀ i : Fin l, meetAtVertex (v i.castSucc).1.1 (v i.succ).1.1 := by
+  obtain ⟨l, v, hbottom, htop, hlevel, hstep⟩ := h
+  let row (i : Fin (l + 1)) := (v i).1.1.2
+  have h0 : row 0 = 0 := congrArg Prod.snd hbottom
+  have hlast : row (Fin.last l) = Fin.last (m + 1) := htop
+  have hstep_row (i j : Fin (l + 1)) (hij : i.val + 1 = j.val) :
+      (row j).val ≤ (row i).val + 1 := by
+    let t : Fin l := ⟨i.val, by omega⟩
+    have hi : t.castSucc = i := Fin.ext rfl
+    have hj : t.succ = j := Fin.ext hij
+    exact (by simpa only [hi, hj] using (hstep t).2.2)
+  let B := univ.filter fun i => b ≤ row i
+  have hB : B.Nonempty := ⟨Fin.last l, mem_filter.mpr
+    ⟨mem_univ _, by rw [hlast]; exact Fin.le_last _⟩⟩
+  let j := B.min' hB
+  have hj : b ≤ row j := (mem_filter.mp (Finset.min'_mem B hB)).2
+  have hj_min (i : Fin (l + 1)) (hi : i < j) : row i < b := by
+    by_contra! hbi
+    exact hi.not_ge (Finset.min'_le B i (mem_filter.mpr ⟨mem_univ _, hbi⟩))
+  have hjrow : row j = b := by
+    apply le_antisymm _ hj
+    by_cases hz : j = 0
+    · rw [hz, h0]
+      exact Fin.zero_le _
+    · have hpos : 0 < j.val := Nat.pos_of_ne_zero (fun hz' => hz (Fin.ext hz'))
+      let i : Fin (l + 1) := ⟨j.val - 1, by omega⟩
+      have hij : i < j := by change j.val - 1 < j.val; omega
+      have hp := hj_min i hij
+      have hs := hstep_row i j (by change j.val - 1 + 1 = j.val; omega)
+      change (row j).val ≤ b.val
+      change (row i).val < b.val at hp
+      omega
+  let A := univ.filter fun i => i ≤ j ∧ row i ≤ a
+  have hA : A.Nonempty := ⟨0, mem_filter.mpr
+    ⟨mem_univ _, Fin.zero_le _, by rw [h0]; exact Fin.zero_le _⟩⟩
+  let i := A.max' hA
+  obtain ⟨hij, hi⟩ := (mem_filter.mp (Finset.max'_mem A hA)).2
+  have hi_max (t : Fin (l + 1)) (hit : i < t) (htj : t ≤ j) : a < row t := by
+    by_contra! hat
+    exact hit.not_ge (Finset.le_max' A t (mem_filter.mpr ⟨mem_univ _, htj, hat⟩))
+  have hirow : row i = a := by
+    apply le_antisymm hi
+    rcases hij.lt_or_eq with hlt | he
+    · let t : Fin (l + 1) := ⟨i.val + 1, by omega⟩
+      have hit : i < t := Nat.lt_succ_self _
+      have htj : t ≤ j := hlt
+      have hp := hi_max t hit htj
+      have hs := hstep_row i t rfl
+      change a.val < (row t).val at hp
+      change a.val ≤ (row i).val
+      omega
+    · simpa only [he, hjrow] using hab
+  let q := j.val - i.val
+  have hle : i.val ≤ j.val := hij
+  let idx (s : Fin (q + 1)) : Fin (l + 1) := ⟨i.val + s.val, by
+    have hs := s.isLt
+    dsimp [q] at hs
+    omega⟩
+  have hidx0 : idx 0 = i := Fin.ext (Nat.add_zero _)
+  have hidx1 : idx (Fin.last q) = j := Fin.ext (by change i.val + (j.val - i.val) = j.val; omega)
+  refine ⟨q, v ∘ idx, by simpa only [Function.comp_apply, hidx0] using hirow,
+    by simpa only [Function.comp_apply, hidx1] using hjrow, ?_, ?_⟩
+  · intro s
+    have hs := s.isLt
+    dsimp [q] at hs
+    have his : i ≤ idx s := Nat.le_add_right _ _
+    have hsj : idx s ≤ j := by change i.val + s.val ≤ j.val; omega
+    refine ⟨?_, ?_, hlevel _⟩
+    · rcases his.lt_or_eq with hlt | he
+      · exact (hi_max _ hlt hsj).le
+      · change a ≤ row (idx s)
+        rw [← he, hirow]
+    · rcases hsj.lt_or_eq with hlt | he
+      · exact (hj_min _ hlt).le
+      · change row (idx s) ≤ b
+        rw [he, hjrow]
+  · intro s
+    have hs := s.isLt
+    dsimp [q] at hs
+    let t : Fin l := ⟨i.val + s.val, by omega⟩
+    have ht : t.castSucc = idx s.castSucc := Fin.ext rfl
+    have ht' : t.succ = idx s.succ := Fin.ext (by
+      change i.val + s.val + 1 = i.val + (s.val + 1)
+      omega)
+    simpa only [Function.comp_apply, ht, ht'] using hstep t
 
 private theorem rootedVerticalLevelCrossing_iff_component
     {D : Finset (Fin (N + 1) × Fin (m + 2))} {f : Fin (N + 1) → Fin (m + 2) → ℤ}
