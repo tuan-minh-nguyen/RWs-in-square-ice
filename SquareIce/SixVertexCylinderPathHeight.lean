@@ -170,6 +170,217 @@ theorem pathHeightDifference_bottom (hω : ω.IceRule) (a b : upwardPaths hω)
       have hab' : a.val.val.val < b.val.val.val := hab
       split_ifs at hinc ⊢ <;> omega
 
+private theorem periodic_height_next (F : ℤ → Fin (m + 2) → ℤ)
+    (hF : Function.Periodic F (N + 1 : ℕ)) (i : Fin (N + 1)) (j : Fin (m + 2)) :
+    F (nxt i).val j = F ((i.val : ℤ) + 1) j := by
+  by_cases hi : i = Fin.last N
+  · subst i
+    have hp := congrFun (hF 0) j
+    simpa only [nxt, finRotate_last, Fin.val_zero, Fin.val_last, Nat.cast_zero,
+      Nat.cast_add, Nat.cast_one, zero_add] using hp.symm
+  · have hi' : ((nxt i).val : ℤ) = (i.val : ℤ) + 1 := by
+      exact_mod_cast (coe_finRotate_of_ne_last hi)
+    rw [hi']
+
+/-- The periodic difference of the two reversed heights is constant on the
+companion faces at every paired turn of the original cylinder. -/
+theorem pathHeightDifference_sideValuesAgree (hω : ω.IceRule) (a b : upwardPaths hω) :
+    SideValuesAgree ω (fun i j => pathHeightDifference hω a b i.val j) := by
+  intro j i
+  have ha := pathEdges_paired hω (startHalfEdge_isStart ω (.inl a.val))
+  have hb := pathEdges_paired hω (startHalfEdge_isStart ω (.inl b.val))
+  constructor
+  · intro hmate
+    change pathHeightDifference hω a b (nxt i).val j.succ = pathHeightDifference hω a b i.val j.castSucc
+    rw [periodic_height_next _ (pathHeightDifference_periodic hω a b)]
+    have hne {s : CylinderEdgeSet (N + 1) (m + 1)} (hs : s.Paired ω) :=
+      CylinderEdgeSet.height_ne_eq_sw_of_leftTurn hs hω (i.val : ℤ) j
+    have hturn := show CylinderPort.mate _ _ _ _ .west = .north from hmate
+    simp only [cylinderColumn_natCast] at hne
+    unfold pathHeightDifference reverseUpwardPath
+    rw [hne ha hturn, hne hb hturn]
+  · intro hmate
+    change pathHeightDifference hω a b i.val j.succ = pathHeightDifference hω a b (nxt i).val j.castSucc
+    rw [periodic_height_next _ (pathHeightDifference_periodic hω a b)]
+    have hnw {s : CylinderEdgeSet (N + 1) (m + 1)} (hs : s.Paired ω) :=
+      CylinderEdgeSet.height_nw_eq_se_of_rightTurn hs hω (i.val : ℤ) j
+    have hturn := show CylinderPort.mate _ _ _ _ .west = .south from hmate
+    simp only [cylinderColumn_natCast] at hnw
+    unfold pathHeightDifference reverseUpwardPath
+    rw [hnw ha hturn, hnw hb hturn]
+
+/-- Select all edges whose right-hand face has the value `-2` in the difference
+of the two reversed heights. -/
+def stripEdges (hω : ω.IceRule) (a b : upwardPaths hω) : CylinderEdgeSet (N + 1) (m + 1) :=
+  sideValueEdges ω (fun i j => pathHeightDifference hω a b i.val j) (fun x => x.2 = -2)
+
+/-- Selection by the height difference preserves the paired turns. -/
+theorem stripEdges_paired (hω : ω.IceRule) (a b : upwardPaths hω) : (stripEdges hω a b).Paired ω :=
+  sideValueEdges_paired hω (pathHeightDifference_sideValuesAgree hω a b) _
+
+/-- The selected bottom edges are the interval from the first path to the
+second path, including the first entry edge. -/
+theorem stripEdges_vert_zero (hω : ω.IceRule) (a b : upwardPaths hω) (hab : a.val.val < b.val.val) :
+    (stripEdges hω a b).vert 0 = Finset.Ico a.val.val b.val.val := by
+  ext i
+  rw [stripEdges, mem_sideValueEdges_vert_zero, Finset.mem_Ico]
+  have ht (p : Fin (N + 1)) : pathHeightDifference hω a b p.val 0 = -2 ↔ a.val.val < p ∧ p ≤ b.val.val := by
+    rw [pathHeightDifference_bottom hω a b hab]
+    split <;> simp_all
+  have hnxt : (a.val.val < nxt i ∧ nxt i ≤ b.val.val) ↔ a.val.val ≤ i ∧ i < b.val.val := by
+    by_cases hi : i = Fin.last N
+    · subst i
+      simp only [nxt, finRotate_last, Fin.lt_def, Fin.le_def, Fin.val_zero, Fin.val_last]
+      have hb := b.val.val.isLt
+      omega
+    · have hi' := coe_finRotate_of_ne_last hi
+      simp only [Fin.lt_def, Fin.le_def] at *
+      change ((nxt i : Fin (N + 1)).val : ℕ) = i.val + 1 at hi'
+      omega
+  split_ifs with hi
+  · exact (ht _).trans hnxt
+  · have hia : i ≠ a.val.val := fun h => hi (h.symm ▸ a.val.property)
+    have hib : i ≠ b.val.val := fun h => hi (h.symm ▸ b.val.property)
+    rw [ht]
+    simp only [Fin.lt_def, Fin.le_def] at *
+    omega
+
+/-- The selected strip includes the edges of the first path and excludes
+those of the second path. -/
+theorem stripEdges_on_boundary_paths (hω : ω.IceRule) (a b : upwardPaths hω)
+    (hab : a.val.val < b.val.val) (p : CylinderHalfEdge (N + 1) (m + 1)) :
+    let F (i : Fin (N + 1)) (j : Fin (m + 2)) := pathHeightDifference hω a b i.val j
+    (touches hω (startHalfEdge_isStart ω (.inl a.val)) p → (edgeSideValues ω F p).2 = -2) ∧
+      (touches hω (startHalfEdge_isStart ω (.inl b.val)) p → (edgeSideValues ω F p).2 ≠ -2) := by
+  let F (i : Fin (N + 1)) (j : Fin (m + 2)) := pathHeightDifference hω a b i.val j
+  have hF : SideValuesAgree ω F := pathHeightDifference_sideValuesAgree hω a b
+  have he (i : Fin (N + 1)) : i ∈ (stripEdges hω a b).vert 0 ↔
+      (edgeSideValues ω F (.inr (.inl i))).2 = -2 :=
+    mem_sideValueEdges_bottom_iff ω F (fun x => x.2 = -2) i
+  have ha := (he a.val.val).1 (by
+    rw [stripEdges_vert_zero hω a b hab]
+    exact Finset.mem_Ico.mpr ⟨le_rfl, hab⟩)
+  have hb : (edgeSideValues ω F (.inr (.inl b.val.val))).2 ≠ -2 := by
+    intro hb
+    have hs := (he b.val.val).2 hb
+    rw [stripEdges_vert_zero hω a b hab] at hs
+    exact (lt_irrefl _) (Finset.mem_Ico.mp hs).2
+  constructor
+  · intro hp
+    rw [edgeSideValues_eq_of_touches hω hF _ hp]
+    exact ha
+  · intro hp
+    rw [edgeSideValues_eq_of_touches hω hF _ hp]
+    exact hb
+
+/-- Reverse the selected strip in the original cylinder. -/
+def reverseStrip (hω : ω.IceRule) (a b : upwardPaths hω) :=
+  CylinderEdgeSet.reverse (stripEdges_paired hω a b) hω
+
+theorem reverseStrip_iceRule (hω : ω.IceRule) (a b : upwardPaths hω) :
+    (reverseStrip hω a b).IceRule := CylinderEdgeSet.reverse_iceRule _ _
+
+private theorem reverseStrip_height_diff_bottom (hω : ω.IceRule) (a b : upwardPaths hω)
+    (hab : a.val.val < b.val.val) :
+    let R := Finset.Ico a.val.val b.val.val
+    (reverseStrip hω a b).height b.val.val.val 0 - (reverseStrip hω a b).height a.val.val.val 0 =
+      ((R ∩ (ω.1 0).1).card : ℤ) - ((R \ (ω.1 0).1).card : ℤ) := by
+  let R := Finset.Ico a.val.val b.val.val
+  let ω' := reverseStrip hω a b
+  let v (i : ℕ) := ω'.east (i : ℤ) 0
+  have htel : ω'.height b.val.val.val 0 - ω'.height a.val.val.val 0 =
+      ∑ i ∈ Finset.Ico a.val.val.val b.val.val.val, v i := by
+    simp only [CylinderSectorConfig.height, Fin.val_zero, Finset.range_zero, Finset.sum_empty, zero_add]
+    exact (Finset.sum_Ico_eq_sub v hab.le).symm
+  let e : Fin (N + 1) ↪ ℕ := ⟨Fin.val, Fin.val_injective⟩
+  have hmap : R.map e = Finset.Ico a.val.val.val b.val.val.val := by
+    ext i
+    constructor
+    · rintro hi
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_map.mp hi
+      have hFin : a.val.val ≤ j ∧ j < b.val.val := Finset.mem_Ico.mp hj
+      exact Finset.mem_Ico.mpr hFin
+    · intro hi
+      obtain ⟨hai, hib⟩ := Finset.mem_Ico.mp hi
+      exact Finset.mem_map.mpr ⟨⟨i, hib.trans b.val.val.isLt⟩, Finset.mem_Ico.mpr ⟨hai, hib⟩, rfl⟩
+  rw [← hmap, Finset.sum_map] at htel
+  change ω'.height b.val.val.val 0 - ω'.height a.val.val.val 0 = _
+  rw [htel]
+  have hs (p : Fin (N + 1)) (hp : p ∈ R) : v (e p) = if p ∈ (ω.1 0).1 then 1 else -1 := by
+    have hp' : p ∈ (stripEdges hω a b).vert 0 := by rwa [stripEdges_vert_zero hω a b hab]
+    change (reverseStrip hω a b).east p.val 0 = _
+    rw [reverseStrip, CylinderEdgeSet.east_reverse]
+    simp only [cylinderColumn_natCast, if_pos hp', CylinderSectorConfig.east]
+    by_cases h : p ∈ (ω.1 0).1 <;> norm_num [h, toInt]
+  simp_rw [Finset.sum_congr rfl hs]
+  rw [Finset.sum_ite]
+  simp only [Finset.filter_mem_eq_inter, Finset.filter_notMem_eq_sdiff, Finset.sum_const, nsmul_eq_mul,
+    mul_one, mul_neg_one, sub_eq_add_neg]
+  rfl
+
+/-- There are two short upward paths such that reversing the selected strip
+between them gives zero excess of upward arrows. -/
+theorem exists_balancing_strip (hω : ω.IceRule) {L : ℕ} (hL : 0 < L)
+    (hflux : (2 * k : ℤ) - (N + 1 : ℕ) = 2 * L) :
+    ∃ a b : upwardPaths hω, a.val.val < b.val.val ∧
+      L * (throughLength (.inl a) + throughLength (.inl b)) ≤ 2 * (m + 2) * (N + 1) ∧
+      2 * ((stripEdges hω a b).reverseVert ω 0).card = N + 1 ∧
+      (reverseStrip hω a b).height b.val.val.val 0 - (reverseStrip hω a b).height a.val.val.val 0 = L := by
+  obtain ⟨p, q, hp, hq, hord, hsum, hlength⟩ := exists_short_balancing_cylinder_paths hω hL hflux
+  rcases p with a | a
+  swap
+  · simp at hp
+  rcases q with b | b
+  swap
+  · simp at hq
+  have ht := signed_bottom_of_sideValueEdges hω (pathHeightDifference_sideValuesAgree hω a b)
+    (fun x => x.2 = -2)
+  change (((stripEdges hω a b).vert 0 ∩ (ω.1 0).1).card : ℤ) -
+    (((stripEdges hω a b).vert 0 \ (ω.1 0).1).card : ℤ) =
+      ∑ p : ThroughPaths hω, if bottomColumn hω p ∈ (stripEdges hω a b).vert 0 then throughSign p else 0 at ht
+  rw [stripEdges_vert_zero hω a b hord] at ht
+  simp only [Finset.mem_Ico] at ht
+  have ht' := ht.trans ((Finset.sum_congr rfl (fun _ _ => if_congr Iff.rfl rfl rfl)).trans hsum)
+  refine ⟨a, b, hord, hlength, ?_, (reverseStrip_height_diff_bottom hω a b hord).trans ht'⟩
+  have hc := (stripEdges hω a b).card_reverseVert ω 0
+  rw [stripEdges_vert_zero hω a b hord] at hc
+  omega
+
+/-- The two paths bounding the balanced strip yield vertical height crossings
+separated by exactly half the original excess of upward arrows. -/
+theorem exists_balanced_strip_levelCrossings (hω : ω.IceRule) {L : ℕ} (hL : 0 < L)
+    (hflux : (2 * k : ℤ) - (N + 1 : ℕ) = 2 * L) :
+    ∃ a b : upwardPaths hω, a.val.val < b.val.val ∧
+      L * (throughLength (.inl a) + throughLength (.inl b)) ≤ 2 * (m + 2) * (N + 1) ∧
+      2 * ((stripEdges hω a b).reverseVert ω 0).card = N + 1 ∧
+      let F (i : Fin (N + 1)) (j : Fin (m + 2)) := (reverseStrip hω a b).height i.val j
+      let H := F a.val.val 0
+      HasVerticalLevelCrossing F H ∧ HasVerticalLevelCrossing F (H + L) := by
+  obtain ⟨a, b, hab, hlength, hcount, hdifference⟩ := exists_balancing_strip hω hL hflux
+  refine ⟨a, b, hab, hlength, hcount, ?_⟩
+  let H := (reverseStrip hω a b).height
+  have hperiod : Function.Periodic H (N + 1 : ℕ) :=
+    ((reverseStrip hω a b).height_periodic_iff).2 hcount.symm
+  have hagree : SideValuesAgree ω (fun i j => H i.val j) := by
+    intro j i
+    constructor
+    · intro hmate
+      change H (nxt i).val j.succ = H i.val j.castSucc
+      rw [periodic_height_next H hperiod]
+      apply CylinderEdgeSet.height_ne_eq_sw_of_leftTurn (stripEdges_paired hω a b) hω
+      simpa only [cylinderColumn_natCast, pairedPort] using hmate
+    · intro hmate
+      change H i.val j.succ = H (nxt i).val j.castSucc
+      rw [periodic_height_next H hperiod]
+      apply CylinderEdgeSet.height_nw_eq_se_of_rightTurn (stripEdges_paired hω a b) hω
+      simpa only [cylinderColumn_natCast, pairedPort] using hmate
+  have hb := exists_leftCompanion_levelCrossing hω hagree b
+  have hvalue : H b.val.val.val 0 = H a.val.val.val 0 + L := by
+    change H b.val.val.val 0 - H a.val.val.val 0 = L at hdifference
+    omega
+  rw [hvalue] at hb
+  exact ⟨exists_leftCompanion_levelCrossing hω hagree a, hb⟩
+
 end CylinderHalfEdge
 
 end

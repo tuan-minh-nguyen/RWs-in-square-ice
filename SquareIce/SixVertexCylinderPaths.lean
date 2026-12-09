@@ -82,8 +82,8 @@ theorem otherEnd_involutive : Function.Involutive (otherEnd (N := N) (m := m)) :
   · change upper (Fin.last (m + 1)) i = _
     simp [upper]
 
-/-- The four arrows at an interior vertex, read with the row convention. -/
-private def pairedPort (ω : CylinderSectorConfig N (m + 1) k)
+/-- The paired edge at an interior vertex. -/
+def pairedPort (ω : CylinderSectorConfig N (m + 1) k)
     (j : Fin (m + 1)) (i : Fin N) : CylinderPort → CylinderPort :=
   CylinderPort.mate (ω.2 j (prv i)) (ω.2 j i)
     (decide (i ∈ (ω.1 j.castSucc).1)) (decide (i ∈ (ω.1 j.succ).1))
@@ -454,7 +454,7 @@ noncomputable def pathEdges {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.Ic
   exact ⟨fun j => Finset.univ.filter (fun i => touches hω he (lower j i)),
     fun j => Finset.univ.filter (fun i => touches hω he (.inl (j, i, .east)))⟩
 
-private theorem selected_pathEdges_iff {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+theorem selected_pathEdges_iff {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
     {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (j : Fin (m + 1))
     (i : Fin N) (p : CylinderPort) :
     (pathEdges hω he).selected j i p = true ↔ touches hω he (.inl (j, i, p)) := by
@@ -653,6 +653,302 @@ theorem exists_short_balancing_cylinder_paths {ω : CylinderSectorConfig N (m + 
       simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
       omega
     _ = L := hsum
+
+private def orderedSides {α : Type*} (positive : Bool) (left right : α) : α × α :=
+  if positive then (left, right) else (right, left)
+
+private def localSideValues {α : Type*} (l r d u : Bool) (sw nw se ne : α) : CylinderPort → α × α
+  | .west => orderedSides l nw sw
+  | .east => orderedSides r ne se
+  | .south => orderedSides d sw se
+  | .north => orderedSides u nw ne
+
+private theorem localSideValues_mate {α : Type*} {l r d u : Bool} (sw nw se ne : α)
+    (h : inDegree l r d u = 2)
+    (hne : CylinderPort.mate l r d u .west = .north → ne = sw)
+    (hnw : CylinderPort.mate l r d u .west = .south → nw = se) (p : CylinderPort) :
+    localSideValues l r d u sw nw se ne (CylinderPort.mate l r d u p) =
+      localSideValues l r d u sw nw se ne p := by
+  cases l <;> cases r <;> cases d <;> cases u <;> cases p <;>
+    simp_all [inDegree, CylinderPort.mate, CylinderPort.incoming, CylinderPort.leftTurn,
+      CylinderPort.rightTurn, localSideValues, orderedSides]
+
+/-- Values on the faces to the left and right of the oriented edge. -/
+def edgeSideValues {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) : CylinderHalfEdge N (m + 1) → α × α
+  | .inl (j, i, p) => localSideValues (ω.2 j (prv i)) (ω.2 j i)
+      (decide (i ∈ (ω.1 j.castSucc).1)) (decide (i ∈ (ω.1 j.succ).1))
+      (F i j.castSucc) (F i j.succ) (F (nxt i) j.castSucc) (F (nxt i) j.succ) p
+  | .inr (.inl i) => orderedSides (decide (i ∈ (ω.1 0).1)) (F i 0) (F (nxt i) 0)
+  | .inr (.inr i) => orderedSides (decide (i ∈ (ω.1 (Fin.last (m + 1))).1))
+      (F i (Fin.last (m + 1))) (F (nxt i) (Fin.last (m + 1)))
+
+private theorem edgeSideValues_lower {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (j : Fin (m + 2)) (i : Fin N) :
+    edgeSideValues ω F (lower j i) = orderedSides (decide (i ∈ (ω.1 j).1)) (F i j) (F (nxt i) j) := by
+  induction j using Fin.cases <;> rfl
+
+private theorem edgeSideValues_upper {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (j : Fin (m + 2)) (i : Fin N) :
+    edgeSideValues ω F (upper j i) = orderedSides (decide (i ∈ (ω.1 j).1)) (F i j) (F (nxt i) j) := by
+  induction j using Fin.lastCases <;> simp only [upper, Fin.lastCases_last, Fin.lastCases_castSucc,
+    edgeSideValues, localSideValues]
+
+theorem edgeSideValues_otherEnd {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (e : CylinderHalfEdge N (m + 1)) :
+    edgeSideValues ω F (otherEnd e) = edgeSideValues ω F e := by
+  rcases e with ⟨j, i, p⟩ | (i | i)
+  · cases p
+    · simp only [otherEnd, edgeSideValues, localSideValues, nxt, prv, Equiv.apply_symm_apply]
+    · exact edgeSideValues_upper ω F j.succ i
+    · simp only [otherEnd, edgeSideValues, localSideValues, nxt, prv, Equiv.symm_apply_apply]
+    · exact edgeSideValues_lower ω F j.castSucc i
+  · rfl
+  · rfl
+
+/-- At a turning pair, the two distinct faces on one side of the turn carry
+an equal value. The two edges share the face on the other side. -/
+def SideValuesAgree {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) : Prop :=
+  ∀ j i, (pairedPort ω j i .west = .north → F (nxt i) j.succ = F i j.castSucc) ∧
+    (pairedPort ω j i .west = .south → F i j.succ = F (nxt i) j.castSucc)
+
+theorem edgeSideValues_turn {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F)
+    (e : CylinderHalfEdge N (m + 1)) : edgeSideValues ω F (turn ω e) = edgeSideValues ω F e := by
+  rcases e with ⟨j, i, p⟩ | b
+  · exact localSideValues_mate _ _ _ _ ((inDegree_eq_two_iff ..).2 (hω j i))
+      (hF j i).1 (hF j i).2 p
+  · rfl
+
+private theorem edgeSideValues_iterate {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F)
+    (e : CylinderHalfEdge N (m + 1)) (n : ℕ) :
+    edgeSideValues ω F ((follow ω)^[n] e) = edgeSideValues ω F e := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [Function.iterate_succ_apply', follow_apply, edgeSideValues_turn hω hF, edgeSideValues_otherEnd]
+      exact ih
+
+/-- Two values attached to the sides of a path are preserved from its entry
+to each of its edges. -/
+theorem edgeSideValues_eq_of_touches {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F)
+    {e p : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) (hp : touches hω he p) :
+    edgeSideValues ω F p = edgeSideValues ω F e := by
+  obtain ⟨n, _, hn | hn⟩ := hp
+  · exact hn ▸ edgeSideValues_iterate hω hF e n
+  · rw [hn, edgeSideValues_otherEnd, edgeSideValues_iterate hω hF]
+
+/-- The side values at the exit of a boundary path equal those at its entry. -/
+theorem edgeSideValues_exitMatching {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F)
+    (e : BoundaryStarts ω) :
+    edgeSideValues ω F (exitHalfEdge ω (exitMatching hω e)) = edgeSideValues ω F (startHalfEdge ω e) := by
+  rw [exitHalfEdge_exitMatching, exitEnd, edgeSideValues_iterate hω hF]
+
+/-- Select an edge using the values on its two sides. -/
+noncomputable def sideValueEdges {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) : CylinderEdgeSet N (m + 1) := by
+  classical
+  exact ⟨fun j => Finset.univ.filter (fun i => P (edgeSideValues ω F (lower j i))),
+    fun j => Finset.univ.filter (fun i => P (edgeSideValues ω F (.inl (j, i, .east))))⟩
+
+private theorem selected_sideValueEdges {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (j : Fin (m + 1))
+    (i : Fin N) (p : CylinderPort) : (sideValueEdges ω F P).selected j i p = true ↔
+      P (edgeSideValues ω F (.inl (j, i, p))) := by
+  cases p <;> simp only [CylinderEdgeSet.selected]
+  all_goals
+    refine decide_eq_true_iff.trans ?_
+    simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and]
+  · exact Iff.of_eq (congrArg P (edgeSideValues_otherEnd ω F (.inl (j, i, .west))))
+  · rfl
+  · exact Iff.of_eq (congrArg P (edgeSideValues_otherEnd ω F (.inl (j, i, .south))))
+
+/-- Selection by the two side values is preserved by the paired turns. -/
+theorem sideValueEdges_paired {α : Type*} {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F) (P : α × α → Prop) :
+    (sideValueEdges ω F P).Paired ω := by
+  intro j i p
+  apply Bool.eq_iff_iff.mpr
+  rw [selected_sideValueEdges, selected_sideValueEdges]
+  exact Iff.of_eq (congrArg P (edgeSideValues_turn hω hF (.inl (j, i, p))))
+
+/-- At the bottom, selection from the two side values uses the right face
+in the next column for an up arrow and the current column for a down arrow. -/
+theorem mem_sideValueEdges_vert_zero {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (i : Fin N) :
+    i ∈ (sideValueEdges ω F P).vert 0 ↔
+      if i ∈ (ω.1 0).1 then P (F i 0, F (nxt i) 0) else P (F (nxt i) 0, F i 0) := by
+  simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and, edgeSideValues_lower]
+  by_cases hi : i ∈ (ω.1 0).1 <;> simp [hi, orderedSides]
+
+theorem mem_sideValueEdges_bottom_iff {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (P : α × α → Prop) (i : Fin N) :
+    i ∈ (sideValueEdges ω F P).vert 0 ↔ P (edgeSideValues ω F (.inr (.inl i))) := by
+  simp only [sideValueEdges, Finset.mem_filter, Finset.mem_univ, true_and]
+  rfl
+
+private theorem sum_indicator_on_subtype (R S : Finset (Fin N)) :
+    (∑ i : S, if i.val ∈ R then (1 : ℤ) else 0) = ((R ∩ S).card : ℤ) := by
+  refine (Finset.sum_subtype S (fun _ => Iff.rfl) (fun i => if i ∈ R then (1 : ℤ) else 0)).symm.trans ?_
+  rw [← Finset.sum_filter]
+  simp [Finset.filter_mem_eq_inter, Finset.inter_comm R S]
+
+/-- The signed number of selected bottom arrows is the signed number of
+selected through paths. The two bottom ends of a returning path cancel. -/
+theorem signed_bottom_of_sideValueEdges {α : Type*}
+    {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    {F : Fin N → Fin (m + 2) → α} (hF : SideValuesAgree ω F) (P : α × α → Prop) :
+    let R := (sideValueEdges ω F P).vert 0
+    ((R ∩ (ω.1 0).1).card : ℤ) - ((R \ (ω.1 0).1).card : ℤ) =
+      ∑ p : ThroughPaths hω, if bottomColumn hω p ∈ R then throughSign p else 0 := by
+  classical
+  let R := (sideValueEdges ω F P).vert 0
+  let χ (i : Fin N) : ℤ := if i ∈ R then 1 else 0
+  let start : BoundaryStarts ω → ℤ := Sum.elim (fun i => χ i.val) (fun _ => 0)
+  let exit : BoundaryExits ω → ℤ := Sum.elim (fun i => χ i.val) (fun _ => 0)
+  have hmem (i : Fin N) : i ∈ R ↔ P (edgeSideValues ω F (.inr (.inl i))) :=
+    mem_sideValueEdges_bottom_iff ω F P i
+  have hstart : (∑ e, start e) = ((R ∩ (ω.1 0).1).card : ℤ) := by
+    rw [Fintype.sum_sum_type]
+    simpa only [start, Sum.elim_inl, Sum.elim_inr, Finset.sum_const_zero, add_zero] using
+      sum_indicator_on_subtype R (ω.1 0).1
+  have hexit : (∑ e, exit e) = ((R \ (ω.1 0).1).card : ℤ) := by
+    rw [Fintype.sum_sum_type]
+    simpa only [exit, Sum.elim_inl, Sum.elim_inr, Finset.sum_const_zero, add_zero, ← Finset.sdiff_eq_inter_compl] using
+      sum_indicator_on_subtype R ((ω.1 0).1ᶜ)
+  have hret (i : (ω.1 0).1) (j : ((ω.1 0).1ᶜ : Finset (Fin N)))
+      (hm : exitMatching hω (.inl i) = .inl j) : χ i.val = χ j.val := by
+    have h := edgeSideValues_exitMatching hω hF (.inl i)
+    rw [hm] at h
+    change edgeSideValues ω F (.inr (.inl j.val)) = edgeSideValues ω F (.inr (.inl i.val)) at h
+    simp only [χ, hmem, h]
+  have hup (i : (ω.1 0).1) : start (.inl i) - exit (exitMatching hω (.inl i)) =
+      if (exitMatching hω (.inl i)).isRight then χ i.val else 0 := by
+    rcases he : exitMatching hω (.inl i) with j | j
+    · simp [start, exit, hret i j he]
+    · simp [start, exit]
+  have hdown (i : ((ω.1 (Fin.last (m + 1))).1ᶜ : Finset (Fin N))) :
+      start (.inr i) - exit (exitMatching hω (.inr i)) =
+        if (exitMatching hω (.inr i)).isLeft then -(χ ((exitMatching hω (.inr i)).elim Subtype.val Subtype.val))
+        else 0 := by
+    rcases exitMatching hω (.inr i) with j | j <;> simp [start, exit]
+  have hu : (∑ i : ↥(ω.1 0).1, if (exitMatching hω (.inl i)).isRight then χ i.val else 0) =
+      ∑ i : upwardPaths hω, χ i.val.val := by
+    rw [← Finset.sum_filter]
+    exact Finset.sum_subtype (upwardPaths hω) (fun _ => Iff.rfl) (fun i => χ i.val)
+  have hd : (∑ i : ↥((ω.1 (Fin.last (m + 1))).1ᶜ),
+      if (exitMatching hω (.inr i)).isLeft then -(χ ((exitMatching hω (.inr i)).elim Subtype.val Subtype.val))
+      else 0) = ∑ i : downwardPaths hω, -(χ ((exitMatching hω (.inr i.val)).elim Subtype.val Subtype.val)) := by
+    rw [← Finset.sum_filter]
+    exact Finset.sum_subtype (downwardPaths hω) (fun _ => Iff.rfl)
+      (fun i => -(χ ((exitMatching hω (.inr i)).elim Subtype.val Subtype.val)))
+  change _ = ∑ p : ThroughPaths hω, _
+  calc
+    _ = ∑ e : BoundaryStarts ω, (start e - exit (exitMatching hω e)) := by
+      rw [Finset.sum_sub_distrib, hstart, (exitMatching hω).sum_comp, hexit]
+    _ = _ := by
+      rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+      simp_rw [hup, hdown, hu, hd]
+      apply congrArg₂ (· + ·)
+      · exact Finset.sum_congr rfl (fun _ _ => rfl)
+      · apply Finset.sum_congr rfl
+        intro i _
+        change -(if (exitMatching hω (.inr i.val)).elim Subtype.val Subtype.val ∈ R then 1 else 0) =
+          if (exitMatching hω (.inr i.val)).elim Subtype.val Subtype.val ∈ R then -1 else 0
+        split <;> simp
+
+/-- Two faces share a vertex, allowing equality and the horizontal seam. -/
+def meetAtVertex (x y : Fin N × Fin (m + 2)) : Prop :=
+  (x.1 = y.1 ∨ nxt x.1 = y.1 ∨ nxt y.1 = x.1) ∧
+    x.2.val ≤ y.2.val + 1 ∧ y.2.val ≤ x.2.val + 1
+
+private theorem meetAtVertex_refl (x : Fin N × Fin (m + 2)) : meetAtVertex x x :=
+  ⟨Or.inl rfl, Nat.le_succ _, Nat.le_succ _⟩
+
+private theorem meetAtVertex_symm {x y : Fin N × Fin (m + 2)} (h : meetAtVertex x y) :
+    meetAtVertex y x :=
+  ⟨h.1.elim (fun hxy => Or.inl hxy.symm) (fun hxy => Or.inr hxy.symm), h.2.2, h.2.1⟩
+
+private theorem localSideValues_mate_rel {α : Type*} {l r d u : Bool} (R : α → α → Prop)
+    (hR : ∀ x, R x x) (hRs : ∀ {x y}, R x y → R y x) (sw nw se ne : α) (h : inDegree l r d u = 2)
+    (hne : R ne sw) (hnw : R nw se) (p : CylinderPort) :
+    R (localSideValues l r d u sw nw se ne p).1
+      (localSideValues l r d u sw nw se ne (CylinderPort.mate l r d u p)).1 := by
+  have hsw := hRs hne
+  have hse := hRs hnw
+  cases l <;> cases r <;> cases d <;> cases u <;> cases p <;>
+    simp_all [inDegree, CylinderPort.mate, CylinderPort.incoming, CylinderPort.leftTurn,
+      CylinderPort.rightTurn, localSideValues, orderedSides]
+
+/-- The face on the left of the directed edge. -/
+def leftCompanion (ω : CylinderSectorConfig N (m + 1) k) (p : CylinderHalfEdge N (m + 1)) :
+    Fin N × Fin (m + 2) := (edgeSideValues ω Prod.mk p).1
+
+private theorem leftCompanion_turn {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+    (e : CylinderHalfEdge N (m + 1)) : meetAtVertex (leftCompanion ω e) (leftCompanion ω (turn ω e)) := by
+  rcases e with ⟨j, i, p⟩ | b
+  · apply localSideValues_mate_rel meetAtVertex meetAtVertex_refl meetAtVertex_symm _ _ _ _
+      ((inDegree_eq_two_iff ..).2 (hω j i))
+    · refine ⟨Or.inr (Or.inr rfl), by simp, ?_⟩
+      change j.val ≤ (j.val + 1) + 1
+      omega
+    · refine ⟨Or.inr (Or.inl rfl), by simp, ?_⟩
+      change j.val ≤ (j.val + 1) + 1
+      omega
+  · exact meetAtVertex_refl _
+
+private theorem leftCompanion_otherEnd (ω : CylinderSectorConfig N (m + 1) k)
+    (e : CylinderHalfEdge N (m + 1)) : leftCompanion ω (otherEnd e) = leftCompanion ω e :=
+  congrArg Prod.fst (edgeSideValues_otherEnd ω Prod.mk e)
+
+private theorem eval_leftCompanion {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (e : CylinderHalfEdge N (m + 1)) :
+    F (leftCompanion ω e).1 (leftCompanion ω e).2 = (edgeSideValues ω F e).1 := by
+  rcases e with ⟨j, i, p⟩ | (i | i)
+  · cases p <;> simp only [leftCompanion, edgeSideValues, localSideValues, orderedSides] <;>
+      split <;> rfl
+  · simp only [leftCompanion, edgeSideValues, orderedSides]
+    split <;> rfl
+  · simp only [leftCompanion, edgeSideValues, orderedSides]
+    split <;> rfl
+
+/-- A constant-height crossing by faces that share vertices consecutively. -/
+def HasVerticalLevelCrossing (F : Fin N → Fin (m + 2) → ℤ) (H : ℤ) : Prop :=
+  ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)), (v 0).2 = 0 ∧ (v (Fin.last n)).2 = Fin.last (m + 1) ∧
+    (∀ i, F (v i).1 (v i).2 = H) ∧ (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ))
+
+/-- The faces to the left of an upward path form a vertical crossing at the
+value of the face just to the left of the entry edge. -/
+theorem exists_leftCompanion_levelCrossing {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F) (a : upwardPaths hω) :
+    HasVerticalLevelCrossing F (F a.val.val 0) := by
+  let e := startHalfEdge ω (.inl a.val)
+  let he := startHalfEdge_isStart ω (.inl a.val)
+  let n := exitIndex hω he
+  let v (i : Fin (n + 1)) := leftCompanion ω ((follow ω)^[i.val] e)
+  have h₀ : leftCompanion ω e = (a.val.val, 0) := by
+    simp [e, leftCompanion, edgeSideValues, startHalfEdge, orderedSides, a.val.property]
+  refine ⟨n, v, ?_, ?_, ?_, ?_⟩
+  · exact congrArg Prod.snd h₀
+  · change (leftCompanion ω (exitEnd hω he)).2 = _
+    rw [← exitHalfEdge_exitMatching hω (.inl a.val)]
+    have htop := (Finset.mem_filter.mp a.property).2
+    rcases h : exitMatching hω (.inl a.val) with b | b
+    · simp [h] at htop
+    · simp [leftCompanion, exitHalfEdge, edgeSideValues, orderedSides, b.property]
+  · intro i
+    rw [show v i = leftCompanion ω ((follow ω)^[i.val] e) from rfl,
+      eval_leftCompanion ω F ((follow ω)^[i.val] e), edgeSideValues_iterate hω hF,
+      ← eval_leftCompanion ω F e, h₀]
+  · intro i
+    change meetAtVertex (leftCompanion ω ((follow ω)^[i.val] e))
+      (leftCompanion ω ((follow ω)^[i.val + 1] e))
+    rw [Function.iterate_succ_apply', follow_apply, ← leftCompanion_otherEnd ω ((follow ω)^[i.val] e)]
+    exact leftCompanion_turn hω _
 
 end CylinderHalfEdge
 
