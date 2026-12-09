@@ -1,5 +1,6 @@
 import SquareIce.Probability.DKKLMAnnulusSpinSupport
 import SquareIce.Probability.DKKLMAnnulusCircuitBlocking
+import SquareIce.Probability.DKKLMAnnulusLocalArmCount
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -103,17 +104,16 @@ private theorem exists_pow_four_scale {r R : ℝ} (hr : 0 < r) (hR : 8 * r ≤ R
           pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 8) (show 1 ≤ n by omega)
       _ = 32 ^ n := by rw [← mul_pow]; norm_num
 
-private theorem decay_after_pow_four_scale {r R q : ℝ} (hr : 0 < r) (hR : 8 * r ≤ R)
+private theorem decay_after_pow_four_scale {r R q : ℝ} (hr : 0 < r) (hR : 0 < R)
     (hq0 : 0 < q) (hq1 : q < 1) {n : ℕ} (hn : R / r ≤ 32 ^ n) :
     q ^ n ≤ (r / R) ^ (-Real.log q / Real.log 32) := by
   let β := -Real.log q / Real.log 32
   have hβ : 0 < β := div_pos (neg_pos.mpr (Real.log_neg hq0 hq1)) (Real.log_pos (by norm_num))
   have hβlog : β * Real.log 32 = -Real.log q :=
     div_mul_cancel₀ _ (Real.log_pos (by norm_num)).ne'
-  have hR0 : 0 < R := by linarith
   have hbase : (1 / (32 : ℝ)) ^ n ≤ r / R := by
     rw [one_div_pow]
-    exact (div_le_div_iff₀ (by positivity) hR0).2 (by simpa [mul_comm] using (div_le_iff₀ hr).1 hn)
+    exact (div_le_div_iff₀ (by positivity) hR).2 (by simpa [mul_comm] using (div_le_iff₀ hr).1 hn)
   have hq : (1 / (32 : ℝ)) ^ β = q := by
     rw [Real.rpow_def_of_pos (by norm_num), Real.log_div (by norm_num) (by norm_num),
       Real.log_one, zero_sub, neg_mul, mul_comm (Real.log 32) β, hβlog, neg_neg,
@@ -124,18 +124,16 @@ private theorem decay_after_pow_four_scale {r R q : ℝ} (hr : 0 < r) (hR : 8 * 
         mul_comm, Real.rpow_mul_natCast (by norm_num : 0 ≤ 1 / (32 : ℝ)), hq]
     _ ≤ (r / R) ^ β := Real.rpow_le_rpow (by positivity) hbase hβ.le
 
-/-- A conditional estimate for the first defect at ratios two gives
-decay in the ratio of the radii. We retain every other doubled annulus. -/
-theorem measure_first_signedK_le_of_doubling
+private theorem measure_signedK_le_of_doubling_of_large_ratio
     (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q : ℝ}
     (hr : 4 ≤ r) (hR : 8 * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
-    (hshift : r + 1 ≤ R - 1) {E : Set PlaneSpinState}
+    (hshift : r + 1 ≤ R - 1) (s t : ℤ) (k : ℕ) {E : Set PlaneSpinState}
     (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E)
     (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1) (F : Set PlaneSpinState),
       MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
-      μ (F ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha 1 (-1)}) ≤
+      μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha s t}) ≤
         ENNReal.ofReal q * μ F) :
-    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+    μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ≤
       ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log 32)) * μ E := by
   have hr0 : 0 < r := by linarith
   obtain ⟨n, _, hlow, hhigh⟩ := exists_pow_four_scale hr0 hR
@@ -144,9 +142,10 @@ theorem measure_first_signedK_le_of_doubling
   have ha (i : ℕ) : 2 * r ≤ a i := by
     have hpow : 1 ≤ (4 : ℝ) ^ i := one_le_pow₀ (by norm_num)
     simpa only [a, mul_one] using mul_le_mul_of_nonneg_left hpow (by positivity : 0 ≤ 2 * r)
-  have hshift' (i : ℕ) : a i + 1 ≤ b i - 1 := by
+  have hsh (i : ℕ) : a i + 1 < b i - 1 := by
     dsimp only [b]
     linarith [ha i]
+  let hshift' (i : ℕ) := (hsh i).le
   have hbform (i : ℕ) : b i = r * (4 : ℝ) ^ (i + 1) := by
     simp only [a, b, pow_succ]
     ring
@@ -164,36 +163,79 @@ theorem measure_first_signedK_le_of_doubling
         (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 4) hij) hr0.le
     have hpos : 0 < r * (4 : ℝ) ^ j := by positivity
     linarith
-  have hsub : (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ⊆
+  have hsub : (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ⊆
       E ∩ {ω | ∀ i ∈ Finset.range n,
-        1 ≤ continuousSignedK (planeHeight ω) x (a i) (b i) (hshift' i) 1 (-1)} := by
+        k ≤ continuousSignedK (planeHeight ω) x (a i) (b i) (hshift' i) s t} := by
     rintro ω ⟨hω, hcount⟩
     refine ⟨hω, fun i hi => ?_⟩
-    change 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1) at hcount
-    by_contra hzero
-    have hEq : continuousSignedK (planeHeight ω) x (a i) (b i) (hshift' i) 1 (-1) = 0 := by
-      omega
-    have hC : continuousNestedCircuit (planeHeight ω) x (a i) (b i) 1 (-1) := by
-      classical
-      by_contra hno
-      simp only [continuousSignedK, if_neg hno] at hEq
-      have hc := le_max_left 1 (2 * continuousAgreementArmPairCount (planeHeight ω) x
-        (a i + 1) (b i - 1) (hshift' i))
-      omega
-    have hout := continuousSignedK_eq_zero_of_nestedCircuit_in_subannulus hshift
-      (show r + 1 ≤ a i by linarith [ha i]) (show b i < R - 1 by linarith [hb i hi]) hC
-    omega
+    change k ≤ continuousSignedK (planeHeight ω) x r R hshift s t at hcount
+    exact hcount.trans (continuousSignedK_le_of_concentric_subannulus (planeHeight ω) x
+      hr0.le hshift (show r ≤ a i by linarith [ha i])
+      (show b i < R by linarith [hb i hi]) (hsh i) s t)
   calc
     _ ≤ μ (E ∩ {ω | ∀ i ∈ Finset.range n,
-        1 ≤ continuousSignedK (planeHeight ω) x (a i) (b i) (hshift' i) 1 (-1)}) := measure_mono hsub
+        k ≤ continuousSignedK (planeHeight ω) x (a i) (b i) (hshift' i) s t}) := measure_mono hsub
     _ ≤ ENNReal.ofReal q ^ n * μ E := by
       simpa only [Finset.card_range] using measure_inter_finset_signedK_thresholds_le μ x a b hshift'
-        1 (-1) 1 (ENNReal.ofReal q) (Finset.range n) hE
+        s t k (ENNReal.ofReal q) (Finset.range n) hE
         (fun i hi => (hb i hi).trans (by linarith)) hsep
         (fun i _ F hF => hlocal (a i) (by linarith [ha i]) (hshift' i) F hF)
     _ ≤ _ := by
       rw [← ENNReal.ofReal_pow hq0.le]
       gcongr
-      exact decay_after_pow_four_scale hr0 hR hq0 hq1 hhigh
+      exact decay_after_pow_four_scale hr0 (by linarith) hq0 hq1 hhigh
+
+/-- A uniform conditional bound on a fixed threshold at doubling scales
+gives power-law decay in the ratio of the radii. -/
+theorem measure_signedK_le_of_doubling
+    (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q : ℝ}
+    (hr : 4 ≤ r) (hR : 2 * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
+    (hshift : r + 1 ≤ R - 1) (s t : ℤ) (k : ℕ) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E)
+    (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1) (F : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
+      μ (F ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha s t}) ≤
+        ENNReal.ofReal q * μ F) :
+    μ (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ≤
+      ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log 32)) * μ E := by
+  by_cases hlarge : 8 * r ≤ R
+  · exact measure_signedK_le_of_doubling_of_large_ratio μ x hr hlarge hq0 hq1 hshift s t k hE hlocal
+  have hr0 : 0 < r := by linarith
+  have hR0 : 0 < R := by linarith
+  have hρ : R / r ≤ (32 : ℝ) ^ (1 : ℕ) :=
+    (div_le_iff₀ hr0).mpr (by simp only [pow_one]; linarith)
+  have hdecay : q ≤ (r / R) ^ (-Real.log q / Real.log 32) := by
+    simpa only [pow_one] using decay_after_pow_four_scale hr0 hR0 hq0 hq1 hρ
+  have hshr : r + 1 < 2 * r - 1 := by linarith
+  have hE' : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E := by
+    refine annulusExteriorSigma_antitone ?_ E hE
+    intro z hz
+    rw [mem_annulusEvenFaces] at hz ⊢
+    exact ⟨hz.1, hz.2.1, hz.2.2.trans hR⟩
+  have hsub : (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift s t}) ⊆
+      E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshr.le s t} := by
+    rintro ω ⟨hω, hcount⟩
+    refine ⟨hω, ?_⟩
+    rcases hR.eq_or_lt with hEq | hlt
+    · subst R
+      exact hcount
+    · exact hcount.trans (continuousSignedK_le_of_concentric_subannulus (planeHeight ω) x
+        hr0.le hshift le_rfl hlt hshr s t)
+  apply (measure_mono hsub).trans ((hlocal r hr hshr.le E hE').trans ?_)
+  gcongr
+
+/-- The first-defect bound across separated doubled annuli. -/
+theorem measure_first_signedK_le_of_doubling
+    (μ : Measure PlaneSpinState) (x : ℝ × ℝ) {r R q : ℝ}
+    (hr : 4 ≤ r) (hR : 8 * r ≤ R) (hq0 : 0 < q) (hq1 : q < 1)
+    (hshift : r + 1 ≤ R - 1) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E)
+    (hlocal : ∀ (a : ℝ), 4 ≤ a → ∀ (ha : a + 1 ≤ 2 * a - 1) (F : Set PlaneSpinState),
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] F →
+      μ (F ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x a (2 * a) ha 1 (-1)}) ≤
+        ENNReal.ofReal q * μ F) :
+    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+      ENNReal.ofReal ((r / R) ^ (-Real.log q / Real.log 32)) * μ E :=
+  measure_signedK_le_of_doubling_of_large_ratio μ x hr hR hq0 hq1 hshift 1 (-1) 1 hE hlocal
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
