@@ -1,4 +1,5 @@
-import SquareIce.SixVertexBetheNormalization
+import SquareIce.SixVertexBetheLogWeight
+import SquareIce.SixVertexBetheCriticalMoment
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -63,3 +64,19 @@ example (m : ℝ) (hm : 0 ≤ m) (hm' : m < 1 / 2) :
 #print axioms SquareIce.SixVertexBethe.continuous_iceBetheWeight
 #print axioms SquareIce.SixVertexBethe.integrable_iceBetheWeight
 #print axioms SquareIce.SixVertexBethe.integral_iceBetheWeight
+
+example : (∫ x : ℝ, iceBetheWeight x * Real.exp ((3 / 2) * x)) = 1 :=
+  integral_iceBetheWeight_mul_exp
+
+example : Integrable (fun x : ℝ => Real.exp ((3 / 2) * |x|) *
+    ((1 / 2) * Real.log (1 + (3 / 4) / Real.sinh x ^ 2))) :=
+  integrable_exp_mul_iceBethe_logWeight
+
+#print axioms SquareIce.SixVertexBethe.intervalIntegrable_iceBethe_logWeight
+#print axioms SquareIce.SixVertexBethe.integrable_iceBethe_logWeight
+#print axioms SquareIce.SixVertexBethe.integrable_iceBetheDensity_mul_logWeight
+#print axioms SquareIce.SixVertexBethe.integrable_exp_mul_iceBethe_logWeight
+#print axioms SquareIce.SixVertexBethe.integrable_iceBetheWeight_mul_cosh
+#print axioms SquareIce.SixVertexBethe.integral_iceBetheWeight_mul_cosh
+#print axioms SquareIce.SixVertexBethe.integrable_iceBetheWeight_mul_exp
+#print axioms SquareIce.SixVertexBethe.integral_iceBetheWeight_mul_exp

@@ -1,3 +1,5 @@
+import SquareIce.SixVertexBetheLogWeight
+import SquareIce.SixVertexBetheCriticalMoment
 import SquareIce.SixVertexBetheNormalization
 import SquareIce.Height
 
