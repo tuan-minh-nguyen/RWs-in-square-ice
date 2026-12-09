@@ -2804,6 +2804,8 @@ import SquareIce.TorusLimit.DKKLMPlaneExteriorClopen
 
 import SquareIce.TorusLimit.DKKLMPlaneExteriorClopenClient
 
+import SquareIce.TorusLimit.RectangularLimitOddComponentFiniteness
+
 import SquareIce.TorusLimit.DKKLMAdaptiveRandomSetFiniteEnergy
 
 import SquareIce.TorusLimit.DKKLMAdaptiveRandomSetFiniteEnergyClient
