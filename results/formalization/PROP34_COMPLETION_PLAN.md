@@ -433,7 +433,7 @@ is the least admissible nonnegative trace with the shared values.
 In particular these traces meet the boundary hypotheses of the
 comparison in Corollary 2.7.
 
-## The right excursion in (3.8)
+## The three excursion comparisons in (3.8)
 
 `exists_slit_pushed_high_comparison` compares the exact law on a
 realised trace to the raised law and then to the enlarged law. A
@@ -458,11 +458,34 @@ the high threshold $\lceil 3k/4\rceil$.
 
 `mem_generatedFaceDomain_stripBetweenCycle_of_avoiding` places any
 walk starting between the two low paths and avoiding them in the
-generated faces between the paths. The left excursion uses spatial
-reflection, and the bounded excursion uses the square enlargement
-and its low horizontal crossing. To conclude (3.7), we still have
-to apply the finite-domain bounds to the realised trace fibres and
-average over those fibres.
+generated faces between the paths. For the bounded excursion,
+`slit_bounded_excursion_probability_le_half` applies when both low
+paths stay strictly between the vertical sides of the comparison
+square. Reflection in the descending diagonal preserves parity and
+exchanges the vertical and horizontal sides. Using the low horizontal
+crossing, we exclude the high vertical crossing under the enlarged
+law. The square and reflected slit use the same boundary comparison
+and the same even height translation.
+
+`slit_left_excursion_probability_le_half` reflects the domain and
+its exact height law to the right-excursion case. The four witnesses
+give the required column hit or square containment, and an ambient
+high path starting between the low paths stays in their generated
+region. `strip_high_probability_on_trace_le_half` applies the finite
+bound to the spatial Markov law. We obtain the boundary cap from the
+fixed heights on the strip rows and the low heights on the two paths.
+`strip_high_probability_given_selected_crossings_le_half` averages
+over the countable set of realised traces for fixed selected paths.
+
+To conclude (3.7), we must sum over the selected crossings of the
+original strip event. This requires choosing the clipped portions
+from the extremal paths and proving that the resulting events cover
+the configurations with the central high crossing. Using the two
+low paths up to a common face, we obtain a walk joining their
+bottom endpoints. The central high crossing would have to meet
+this walk, so `ClippedStripCrossing.disjoint_of_crossing_between`
+excludes the intersecting case. The later gluing and tail estimates
+remain open.
 
 ## Verification
 

@@ -246,7 +246,9 @@ theorem stripBetweenCycleInterior_subset_leftmost {a b c d : Lattice}
   exact (stripBetweenCycleInterior_subset_stripCrossingClosure hlr hn p q hac hbd ha hc hb hd har hbr
     hP' hQ hγ hclose.isCycle).trans (hw.2 _ hclose)
 
-private theorem stripBetweenCycle_rayParity {a b c d : Lattice}
+/-- Only the two strip crossings contribute to the ray parity of the
+cycle. The connecting paths lie on horizontal rows. -/
+theorem stripBetweenCycle_rayParity {a b c d : Lattice}
     (p : latticeGraph.Walk a b) (q : latticeGraph.Walk c d)
     (hac : a.1 ≤ c.1) (hbd : b.1 ≤ d.1) (ha : a.2 = c.2) (hb : b.2 = d.2) (x : Lattice) :
     latticeCycleInteriorParity (stripBetweenCycle p q hac hbd ha hb) x =

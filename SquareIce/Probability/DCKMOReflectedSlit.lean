@@ -168,18 +168,20 @@ private theorem mem_lifted_support_iff {V : Set Lattice} {a b : generatedFaceDom
 /-- The symmetric quad comparison applies to ambient arcs that bound
 a generated domain. We lift the four arcs without changing their
 vertices or their order along the boundary. -/
-private theorem generatedFaceQuad_one_half_le_low_crossing_of_ambient
+theorem generatedFaceQuad_one_half_le_low_crossing_of_ambient
     {V : Set Lattice} [Fintype V] {a b c d : Lattice}
     (ab : latticeGraph.Walk a b) (bc : latticeGraph.Walk b c)
     (cd : latticeGraph.Walk c d) (da : latticeGraph.Walk d a)
     (had : a ≠ d) (hcb : c ≠ b)
     (hγ : (ab.append (bc.append (cd.append da))).IsCycle)
     (hE : (ab.append (bc.append (cd.append da))).edges.toFinset = ambientGeneratedFaceBoundaryEdges V)
-    (m : ℤ) (hV : ∀ u, verticalPrimalReflection m u ∈ V ↔ u ∈ V)
-    (hab : ∀ x, verticalFaceReflection m x ∈ bc.support ↔ x ∈ ab.support)
-    (hcd : ∀ x, verticalFaceReflection m x ∈ da.support ↔ x ∈ cd.support)
+    (R : generatedFaceGraph V ≃g generatedFaceGraph V)
+    (hab : ∀ x, (R x).1 ∈ bc.support ↔ x.1 ∈ ab.support)
+    (hcd : ∀ x, (R x).1 ∈ da.support ↔ x.1 ∈ cd.support)
+    (hparity : ∀ x, ((R x).1.1 + (R x).1.2) % 2 = (x.1.1 + x.1.2) % 2)
+    (hboundary : ∀ x, R x ∈ generatedFaceBoundary V ↔ x ∈ generatedFaceBoundary V)
     (ξ : generatedFaceDomain V → ℤ) (t : ℤ)
-    (hξ : ∀ x ∈ generatedFaceBoundary V, ξ x + ξ (generatedFaceVerticalReflection m hV x) ≤ 2 * t)
+    (hξ : ∀ x ∈ generatedFaceBoundary V, ξ x + ξ (R x) ≤ 2 * t)
     [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
       (generatedFaceBoundary V) ξ)]
     [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
@@ -228,13 +230,12 @@ private theorem generatedFaceQuad_one_half_le_low_crossing_of_ambient
       hm.symm ▸ (show γ.IsCycle from hγ))
   have hΓE := edges_toFinset_eq_generatedFaceBoundaryEdges_of_map Γ
     ((congrArg (fun w : latticeGraph.Walk a a => w.edges.toFinset) hm).trans hE)
-  let R := generatedFaceVerticalReflection m hV
   have hRAB (x : generatedFaceDomain V) : R x ∈ BC.support ↔ x ∈ AB.support :=
     (mem_lifted_support_iff BC bc hBCmap (R x)).trans
-      ((hab x.1).trans (mem_lifted_support_iff AB ab hABmap x).symm)
+      ((hab x).trans (mem_lifted_support_iff AB ab hABmap x).symm)
   have hRCD (x : generatedFaceDomain V) : R x ∈ DA.support ↔ x ∈ CD.support :=
     (mem_lifted_support_iff DA da hDAmap (R x)).trans
-      ((hcd x.1).trans (mem_lifted_support_iff CD cd hCDmap x).symm)
+      ((hcd x).trans (mem_lifted_support_iff CD cd hCDmap x).symm)
   have hA : {x | x ∈ AB.support} = {x | x.1 ∈ ab.support} :=
     Set.ext (mem_lifted_support_iff AB ab hABmap)
   have hC : {x | x ∈ CD.support} = {x | x.1 ∈ cd.support} :=
@@ -242,7 +243,7 @@ private theorem generatedFaceQuad_one_half_le_low_crossing_of_ambient
   have h := generatedFaceQuad_one_half_le_low_crossing AB BC CD DA
     (fun heq => had (congrArg Subtype.val heq)) (fun heq => hcb (congrArg Subtype.val heq))
     hΓ hΓE R hRAB hRCD (generatedFaceBoundary V) ξ (fun x => x.1.1 + x.1.2)
-    (generatedFaceVerticalReflection_parity m hV) (generatedFaceVerticalReflection_boundary m hV) t hξ
+    hparity hboundary t hξ
   rwa [hA, hC] at h
 
 private theorem mem_reflectedSlitBottom_support {a : Lattice} {m : ℤ} (ha : a.1 ≤ m) (x : Lattice) :
@@ -408,7 +409,8 @@ theorem reflectedSlit_one_half_le_low_crossing_of_bounds {a b : Lattice} {m k s 
     omega
   have hE := (ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail).symm
   have h := generatedFaceQuad_one_half_le_low_crossing_of_ambient p P C B.reverse had hcb
-    hγ hE m hV hpR hcR ξ (t) hξ
+    hγ hE R (fun x => hpR x.1) (fun x => hcR x.1)
+    (generatedFaceVerticalReflection_parity m hV) (generatedFaceVerticalReflection_boundary m hV) ξ t hξ
   have hC : {x : generatedFaceDomain V | x.1 ∈ C.support} =
       {x | x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1} :=
     Set.ext (fun x => mem_reflectedSlitBottom_support ha.le x.1)

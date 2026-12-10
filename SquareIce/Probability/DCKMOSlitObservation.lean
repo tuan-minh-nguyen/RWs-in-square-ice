@@ -292,6 +292,50 @@ theorem exists_measurable_exterior (A : SlitCrossingFamilies p q) (hn : 0 < n) {
       ((q.measurableSet_heightsIn hH measurableSet_Iic).inter (A.measurableSet_occurs lo hi hH))
 
 
+/-- The observed event with the prescribed boundary trace, the two
+extremal paths, the two low sides and the four crossing witnesses. -/
+def traceObservation {ref : stripFaces n → ℤ}
+    (A : SlitCrossingFamilies p q) {l r lo hi : ℤ} (I J I' J' : Set ℤ)
+    (L : latticeGraph.Walk (r, 0) (r, (n : ℤ))) (R : latticeGraph.Walk (-l, 0) (-l, (n : ℤ)))
+    {V : Set Lattice} (hDS : generatedFaceDomain V ⊆ stripFaces n)
+    (ξ : generatedFaceDomain V → ℤ) : Set (StripHeights ref) :=
+  {g | (∀ x ∈ generatedFaceBoundary V, restrictToSubset hDS g.1 x = ξ x) ∧
+    ((IsLeftmostStripCrossing l r n I J (stripHeightExtension g.1) lo L ∧
+      IsRightmostStripCrossing l r n I' J' (stripHeightExtension g.1) lo R) ∧
+      (p.heightsIn (stripHeightExtension g.1) (Set.Iic lo) ∧
+       q.heightsIn (stripHeightExtension g.1) (Set.Iic lo) ∧ A.occurs lo hi (stripHeightExtension g.1)))}
+
+/-- Prescribing the trace and the selected crossings gives a
+measurable event for the countable decomposition by realised traces. -/
+theorem measurableSet_traceObservation {ref : stripFaces n → ℤ}
+    (A : SlitCrossingFamilies p q) {l r lo hi : ℤ} (I J I' J' : Set ℤ)
+    (L : latticeGraph.Walk (r, 0) (r, (n : ℤ))) (R : latticeGraph.Walk (-l, 0) (-l, (n : ℤ)))
+    {V : Set Lattice} (hDS : generatedFaceDomain V ⊆ stripFaces n)
+    (ξ : generatedFaceDomain V → ℤ) :
+    MeasurableSet (A.traceObservation (lo := lo) (hi := hi) I J I' J' L R hDS ξ : Set (StripHeights ref)) := by
+  classical
+  let H (g : StripHeights ref) := stripHeightExtension g.1
+  have hEval (x : stripFaces n) : Measurable (fun g : StripHeights ref => g.1 x) :=
+    (measurable_pi_apply x).comp measurable_subtype_coe
+  have hH (x : Lattice) : Measurable (fun g => H g x) := by
+    by_cases hx : x ∈ stripFaces n
+    · simpa only [H, stripHeightExtension, dif_pos hx] using hEval ⟨x, hx⟩
+    · simp only [H, stripHeightExtension, dif_neg hx]
+      exact measurable_const
+  have hξ : MeasurableSet {g : StripHeights ref | ∀ x ∈ generatedFaceBoundary V,
+      restrictToSubset hDS g.1 x = ξ x} := by
+    rw [show {g : StripHeights ref | ∀ x ∈ generatedFaceBoundary V, restrictToSubset hDS g.1 x = ξ x} =
+      ⋂ x : generatedFaceBoundary V, {g : StripHeights ref | restrictToSubset hDS g.1 x.1 = ξ x.1} by
+        ext g
+        simp only [Set.mem_iInter, Set.mem_ofPred_eq, Subtype.forall]]
+    exact MeasurableSet.iInter fun x => (measurableSet_singleton (ξ x.1)).preimage (hEval (Set.inclusion hDS x.1))
+  exact hξ.inter (((measurableSet_isLeftmostStripCrossing (I := I) (J := J) (k := lo) H hH L).inter
+      (measurableSet_isLeftmostStripCrossing (I := (fun x : ℤ => -x) ⁻¹' I')
+        (J := (fun x : ℤ => -x) ⁻¹' J') (k := lo) (fun g => H g ∘ verticalFaceReflection 0)
+        (fun x => hH (verticalFaceReflection 0 x)) R)).inter
+    ((p.measurableSet_heightsIn hH measurableSet_Iic).inter
+      ((q.measurableSet_heightsIn hH measurableSet_Iic).inter (A.measurableSet_occurs lo hi hH))))
+
 /-- Fixing the two extremal paths, their trace and the four witnesses
 leaves the exact uniform height law between the clipped paths. -/
 theorem spatialMarkov_with_extrema {M : ℕ}
@@ -318,13 +362,7 @@ theorem spatialMarkov_with_extrema {M : ℕ}
     let _ : Finite C := (finite_nonempty_generatedFaceTrace_of_stripHeight hbound hD f).1
     let _ : Nonempty C := (finite_nonempty_generatedFaceTrace_of_stripHeight hbound hD f).2
     let μ : Measure (StripHeights ref) := ν
-    let Obs := {g : StripHeights ref |
-      (∀ x ∈ generatedFaceBoundary V, restrictToSubset hDS g.1 x = ξ x) ∧
-      ((IsLeftmostStripCrossing l r n I J (stripHeightExtension g.1) lo L ∧
-        IsRightmostStripCrossing l r n I' J' (stripHeightExtension g.1) lo R) ∧
-        (p.heightsIn (stripHeightExtension g.1) (Set.Iic lo) ∧
-         q.heightsIn (stripHeightExtension g.1) (Set.Iic lo) ∧
-          A.occurs lo hi (stripHeightExtension g.1)))}
+    let Obs := A.traceObservation (ref := ref) (lo := lo) (hi := hi) I J I' J' L R hDS ξ
     μ.real (Obs ∩ {g | P (restrictToSubset hDS g.1)}) =
       finiteUniformMass (fun g : C => P g.1) * μ.real Obs := by
   subst V

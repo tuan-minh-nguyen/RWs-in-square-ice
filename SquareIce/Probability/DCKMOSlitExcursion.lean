@@ -193,6 +193,71 @@ private def exactBoundaryHeight_addEvenEquiv {X : Type*} (G : SimpleGraph X)
   · intro g
     exact Subtype.ext (funext fun x => neg_add_cancel_right (g.1 x) d)
 
+/-- Verify a slit comparison at the original thresholds by an even
+translation of the exact height law. The normalized bounds give
+enough room for the two domain comparisons. -/
+theorem slit_high_probability_le_half_of_even_translation {V : Set Lattice}
+    (g : PlanarHeight (generatedFaceDomain V)) (lowSides : Set (generatedFaceDomain V))
+    {k : ℤ} (hk : 44 ≤ k) (hlo : ∀ x ∈ lowSides, g.1 x ≤ k / 4)
+    (hcap : ∀ x ∈ generatedFaceBoundary V, g.1 x ≤ k)
+    [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) g.1)]
+    [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) g.1)]
+    (S A B : Set (generatedFaceDomain V))
+    (hcompare : ∀ (g' : PlanarHeight (generatedFaceDomain V)) (K t : ℤ), Even K →
+      1 ≤ K → 4 ≤ t → t - 3 < K → K + 1 ≤ 2 * (t - 5) →
+      (∀ x ∈ lowSides, g'.1 x ≤ 1) → (∀ x ∈ generatedFaceBoundary V, g'.1 x ≤ K) →
+      ∀ [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+          (generatedFaceBoundary V) g'.1)]
+        [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+          (generatedFaceBoundary V) g'.1)],
+        finiteUniformMass (fun f : ExactBoundaryHeight (generatedFaceGraph V)
+            (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) g'.1 =>
+          Crossing S A B (planarGraph (generatedFaceDomain V)).Adj (fun u => t ≤ f.1 u)) ≤ 1 / 2) :
+    finiteUniformMass (fun f : ExactBoundaryHeight (generatedFaceGraph V)
+        (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) g.1 =>
+      Crossing S A B (planarGraph (generatedFaceDomain V)).Adj
+        (fun u => (3 * k + 3) / 4 ≤ f.1 u)) ≤ 1 / 2 := by
+  let a := 2 * (k / 8)
+  let K := 2 * ((k + 1) / 2) - a
+  let t := (3 * k + 3) / 4 - a
+  have hlevels : Even a ∧ Even K ∧ k / 4 - a ≤ 1 ∧ k - a ≤ K ∧
+      1 ≤ K ∧ 1 < t - 2 ∧ t - 3 < K ∧ K + 1 ≤ 2 * (t - 5) := slit_even_levels hk
+  obtain ⟨ha, hKe, hl, hKcap, hK, ht, htK, hmargin⟩ := hlevels
+  let D := generatedFaceDomain V
+  let g' := heightTranslate (-a) ha.neg g
+  let F := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+    (generatedFaceBoundary V) g.1
+  let F' := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+    (generatedFaceBoundary V) g'.1
+  let e : F ≃ F' := exactBoundaryHeight_addEvenEquiv (generatedFaceGraph V) _
+    (generatedFaceBoundary V) g.1 (-a) ha.neg
+  let _ : Finite F' := Finite.of_equiv F e
+  let _ : Nonempty F' := Nonempty.map e inferInstance
+  have hlo' (x : D) (hx : x ∈ lowSides) : g'.1 x ≤ 1 := by
+    change g.1 x + -a ≤ 1
+    have := hlo x hx
+    omega
+  have hcap' (x : D) (hx : x ∈ generatedFaceBoundary V) : g'.1 x ≤ K := by
+    change g.1 x + -a ≤ K
+    have := hcap x hx
+    omega
+  have hb := hcompare g' K t hKe hK (by omega : 4 ≤ t) htK hmargin hlo' hcap'
+  let P (f : F) := Crossing S A B (planarGraph D).Adj (fun x => (3 * k + 3) / 4 ≤ f.1 x)
+  let P' (f : F') := Crossing S A B (planarGraph D).Adj (fun x => t ≤ f.1 x)
+  have eP : {f : F // P f} ≃ {f : F' // P' f} := e.subtypeEquiv (fun f => by
+    have he : (fun x : D => (3 * k + 3) / 4 ≤ f.1 x) = fun x => t ≤ (e f).1 x := by
+      funext x
+      change ((3 * k + 3) / 4 ≤ f.1 x) = ((3 * k + 3) / 4 - a ≤ f.1 x + -a)
+      exact propext (by omega)
+    change (Crossing S A B (planarGraph D).Adj _) ↔ Crossing S A B (planarGraph D).Adj _
+    rw [he])
+  change finiteUniformMass P ≤ 1 / 2
+  unfold finiteUniformMass
+  rw [Nat.card_congr eP, Nat.card_congr e]
+  exact hb
+
 /-- The right-excursion comparison at the original integer levels of
 DCKMO (3.8). A low side has height at most `⌊k/4⌋`; the high
 crossing is at level `⌈3k/4⌉`. -/
@@ -216,44 +281,10 @@ theorem slit_right_excursion_probability_le_half {n : ℕ} {L R : ClippedStripCr
         (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) g.1 =>
       Crossing S A B (planarGraph (generatedFaceDomain V)).Adj
         (fun u => (3 * k + 3) / 4 ≤ f.1 u)) ≤ 1 / 2 := by
-  let a := 2 * (k / 8)
-  let K := 2 * ((k + 1) / 2) - a
-  let t := (3 * k + 3) / 4 - a
-  have hlevels : Even a ∧ Even K ∧ k / 4 - a ≤ 1 ∧ k - a ≤ K ∧
-      1 ≤ K ∧ 1 < t - 2 ∧ t - 3 < K ∧ K + 1 ≤ 2 * (t - 5) := slit_even_levels hk
-  obtain ⟨ha, hKe, hl, hKcap, hK, ht, htK, hmargin⟩ := hlevels
-  let D := generatedFaceDomain V
-  let g' := heightTranslate (-a) ha.neg g
-  let F := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
-    (generatedFaceBoundary V) g.1
-  let F' := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
-    (generatedFaceBoundary V) g'.1
-  let e : F ≃ F' := exactBoundaryHeight_addEvenEquiv (generatedFaceGraph V) _
-    (generatedFaceBoundary V) g.1 (-a) ha.neg
-  let _ : Finite F' := Finite.of_equiv F e
-  let _ : Nonempty F' := Nonempty.map e inferInstance
-  have hlo' (x : D) (hx : x.1 ∈ L.walk.support ∨ x.1 ∈ R.walk.support) : g'.1 x ≤ 1 := by
-    change g.1 x + -a ≤ 1
-    have := hlo x hx
-    omega
-  have hcap' (x : D) (hx : x ∈ generatedFaceBoundary V) : g'.1 x ≤ K := by
-    change g.1 x + -a ≤ K
-    have := hcap x hx
-    omega
-  have hb := slit_right_excursion_high_probability_le_half hn h₀ h₁ hLR hm hHit hV
-    g' hlo' hKe hK hcap' (by omega : 4 ≤ t) htK hmargin S A B hA hB
-  let P (f : F) := Crossing S A B (planarGraph D).Adj (fun x => (3 * k + 3) / 4 ≤ f.1 x)
-  let P' (f : F') := Crossing S A B (planarGraph D).Adj (fun x => t ≤ f.1 x)
-  have eP : {f : F // P f} ≃ {f : F' // P' f} := e.subtypeEquiv (fun f => by
-    have he : (fun x : D => (3 * k + 3) / 4 ≤ f.1 x) = fun x => t ≤ (e f).1 x := by
-      funext x
-      change ((3 * k + 3) / 4 ≤ f.1 x) = ((3 * k + 3) / 4 - a ≤ f.1 x + -a)
-      exact propext (by omega)
-    change (Crossing S A B (planarGraph D).Adj _) ↔ Crossing S A B (planarGraph D).Adj _
-    rw [he])
-  change finiteUniformMass P ≤ 1 / 2
-  unfold finiteUniformMass
-  rw [Nat.card_congr eP, Nat.card_congr e]
-  exact hb
+  apply slit_high_probability_le_half_of_even_translation g
+    {x | x.1 ∈ L.walk.support ∨ x.1 ∈ R.walk.support} hk hlo hcap S A B
+  intro g' K t hKe hK ht htK hmargin hlo' hcap' _ _
+  exact slit_right_excursion_high_probability_le_half hn h₀ h₁ hLR hm hHit hV
+    g' hlo' hKe hK hcap' ht htK hmargin S A B hA hB
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

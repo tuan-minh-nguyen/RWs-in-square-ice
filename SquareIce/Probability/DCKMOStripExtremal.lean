@@ -91,7 +91,8 @@ rectangle. -/
 def stripRightClosingArc (r : ℤ) (n : ℕ) : latticeGraph.Walk (r, (n : ℤ)) (r, 0) :=
   ((lineWalk true r 0 n).copy (by simp [lineFace]) (by simp [lineFace])).reverse
 
-private theorem mem_stripRightClosingArc_support {r : ℤ} {n : ℕ} (x : Lattice) :
+/-- The support of the closing path is the entire column in the strip. -/
+theorem mem_stripRightClosingArc_support {r : ℤ} {n : ℕ} (x : Lattice) :
     x ∈ (stripRightClosingArc r n).support ↔ x.1 = r ∧ x.2 ∈ Set.Icc (0 : ℤ) n := by
   rw [stripRightClosingArc, Walk.support_reverse, List.mem_reverse, Walk.support_copy, mem_lineWalk_support]
   simp only [lineFace, if_true, zero_add]

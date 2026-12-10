@@ -11,6 +11,10 @@ import SquareIce.Probability.DCKMOSlitTrace
 import SquareIce.Probability.DCKMOSlitDomainComparison
 import SquareIce.Probability.DCKMOSlitHalfBound
 import SquareIce.Probability.DCKMOSlitExcursion
+import SquareIce.Probability.DCKMOSlitSquare
+import SquareIce.Probability.DCKMOSlitReflection
+import SquareIce.Probability.DCKMOSlitWitnessComparison
+import SquareIce.Probability.DCKMOSlitConditional
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -103,6 +107,15 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_even_levels
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.reflectedSlit_outer_high_probability_le_half
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_right_excursion_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_square_high_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_bounded_excursion_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_left_excursion_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.ClippedStripCrossing.crossing_between_of_avoiding
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.ClippedStripCrossing.disjoint_of_crossing_between
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.trace_high_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.measurableSet_traceObservation
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.strip_high_probability_on_trace_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.strip_high_probability_given_selected_crossings_le_half
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
@@ -129,4 +142,8 @@ audit_module_axioms SquareIce.Probability.DCKMOSlitTrace
 audit_module_axioms SquareIce.Probability.DCKMOSlitDomainComparison
 audit_module_axioms SquareIce.Probability.DCKMOSlitHalfBound
 audit_module_axioms SquareIce.Probability.DCKMOSlitExcursion
+audit_module_axioms SquareIce.Probability.DCKMOSlitSquare
+audit_module_axioms SquareIce.Probability.DCKMOSlitReflection
+audit_module_axioms SquareIce.Probability.DCKMOSlitWitnessComparison
+audit_module_axioms SquareIce.Probability.DCKMOSlitConditional
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

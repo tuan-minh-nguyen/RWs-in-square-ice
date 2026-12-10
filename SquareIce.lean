@@ -2007,6 +2007,10 @@ import SquareIce.Probability.DCKMOSlitTrace
 import SquareIce.Probability.DCKMOSlitDomainComparison
 import SquareIce.Probability.DCKMOSlitHalfBound
 import SquareIce.Probability.DCKMOSlitExcursion
+import SquareIce.Probability.DCKMOSlitSquare
+import SquareIce.Probability.DCKMOSlitReflection
+import SquareIce.Probability.DCKMOSlitWitnessComparison
+import SquareIce.Probability.DCKMOSlitConditional
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion

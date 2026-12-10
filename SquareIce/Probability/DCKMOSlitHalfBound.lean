@@ -151,7 +151,9 @@ theorem reflectedSlit_outer_low_probability_ge_half {a b : Lattice} {m K t : ℤ
     (hpull Set.univ A B t ht (fun u hu => (hcommon u (.inl hu)).1)))
 
 
-private theorem exists_lattice_walk_of_planarCrossing {D : Set Lattice} {S A B : Set D}
+/-- A crossing list on a planar graph gives an ambient lattice walk
+with the same endpoints and the same face restrictions. -/
+theorem exists_lattice_walk_of_planarCrossing {D : Set Lattice} {S A B : Set D}
     {P : D → Prop} (h : Crossing S A B (planarGraph D).Adj P) :
     ∃ u ∈ A, ∃ v ∈ B, ∃ p : latticeGraph.Walk u.1 v.1,
       ∀ x ∈ p.support, ∃ y : D, y.1 = x ∧ y ∈ S ∧ P y := by
