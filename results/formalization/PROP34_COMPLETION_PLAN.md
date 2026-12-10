@@ -433,15 +433,36 @@ is the least admissible nonnegative trace with the shared values.
 In particular these traces meet the boundary hypotheses of the
 comparison in Corollary 2.7.
 
-We still need to assemble the two comparisons in (3.8).
-For the bounded excursion we use the square enlargement and its
-symmetric low horizontal crossing. For the right excursion we push
-to the union, then pull to the reflected domain by applying the
-comparison to the reflected heights. For the latter step we need
-the largest admissible capped trace on the reflected domain with the
-common boundary values. The left excursion follows by reflection.
-To conclude (3.7), we must identify the event with the relevant
-union of trace fibres and average the finite-domain probability bound.
+## The right excursion in (3.8)
+
+`exists_slit_pushed_high_comparison` compares the exact law on a
+realised trace to the raised law and then to the enlarged law. A
+crossing that starts on the bottom row touches the outer boundary,
+so the latter comparison has factor one and costs two height units.
+For `exists_slit_pulled_low_comparison` we reflect the heights about
+an even cap. The clipped height configurations agreeing with the
+common boundary form a nonempty finite sublattice, whose pointwise
+infimum realises the least required trace. Applying the same
+boundary comparison in the reflected heights costs two height units
+in the low crossing level.
+
+`slit_right_excursion_probability_le_half` proves the conditional
+bound for the right excursion once the selected left path reaches
+the comparison line. The stopped path and the opposite bottom
+segment are low under the enlarged law. The reflected quad supplies
+a low crossing with probability at least one half, which excludes
+the high crossing in the enlarged law. We use the even translation
+$2\lfloor k/8\rfloor$ and the least even cap above $k$ before the
+translation. The margin holds for every integer $k\ge 44$, with
+the high threshold $\lceil 3k/4\rceil$.
+
+`mem_generatedFaceDomain_stripBetweenCycle_of_avoiding` places any
+walk starting between the two low paths and avoiding them in the
+generated faces between the paths. The left excursion uses spatial
+reflection, and the bounded excursion uses the square enlargement
+and its low horizontal crossing. To conclude (3.7), we still have
+to apply the finite-domain bounds to the realised trace fibres and
+average over those fibres.
 
 ## Verification
 

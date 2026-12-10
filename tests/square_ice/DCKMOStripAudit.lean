@@ -8,6 +8,9 @@ import SquareIce.Probability.DCKMOStripJointObservation
 import SquareIce.Probability.DCKMOSlitObservation
 import SquareIce.Probability.DCKMOSlitBoundary
 import SquareIce.Probability.DCKMOSlitTrace
+import SquareIce.Probability.DCKMOSlitDomainComparison
+import SquareIce.Probability.DCKMOSlitHalfBound
+import SquareIce.Probability.DCKMOSlitExcursion
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -94,6 +97,12 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_stripBetween_paths_of_adjacent_outside
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_exactBoundary_admissible
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_slit_raised_exactBoundaries
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceDomain_stripBetweenCycle_of_avoiding
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_slit_pulled_low_comparison
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_slit_pushed_high_comparison
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_even_levels
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.reflectedSlit_outer_high_probability_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_right_excursion_probability_le_half
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
@@ -117,4 +126,7 @@ audit_module_axioms SquareIce.Probability.DCKMOStripJointObservation
 audit_module_axioms SquareIce.Probability.DCKMOSlitObservation
 audit_module_axioms SquareIce.Probability.DCKMOSlitBoundary
 audit_module_axioms SquareIce.Probability.DCKMOSlitTrace
+audit_module_axioms SquareIce.Probability.DCKMOSlitDomainComparison
+audit_module_axioms SquareIce.Probability.DCKMOSlitHalfBound
+audit_module_axioms SquareIce.Probability.DCKMOSlitExcursion
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

@@ -332,6 +332,89 @@ theorem not_high_stripCrossing_of_low_reflectedSlit_crossing
     r ha₀ (hy.1.trans ha₀) ⟨hstart.1, hstart.2.trans_le hy.2.1⟩ (fun z hz => (hs z hz).1)
   exact (not_le_of_gt hlt) ((hqHigh z hz).trans (hs z hz').2)
 
+/-- The reflected domain has a low crossing with probability at
+least one half when the trace is bounded by `k`, the two indicated
+arcs are bounded by `s`, and `k + s ≤ 2 * t`. -/
+theorem reflectedSlit_one_half_le_low_crossing_of_bounds {a b : Lattice} {m k s t : ℤ}
+    (p : latticeGraph.Walk a b) (ha : a.1 < m) (hb : b.1 = m) (hp : p.IsPath)
+    (hbot : ∀ x ∈ p.support, x.2 = a.2 → x = a)
+    (hleft : ∀ x ∈ p.support, x ≠ b → x.1 < m) (hks : k + s ≤ 2 * t)
+    [Fintype (latticeCycleInterior (reflectedSlitCycle p ha.le hb))]
+    (ξ : generatedFaceDomain (latticeCycleInterior (reflectedSlitCycle p ha.le hb)) → ℤ)
+    (hmax : ∀ x ∈ generatedFaceBoundary (latticeCycleInterior (reflectedSlitCycle p ha.le hb)), ξ x ≤ k)
+    (hsmall : ∀ x, (x.1 ∈ p.support ∨ x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1) →
+      ξ x ≤ s) :
+    let V := latticeCycleInterior (reflectedSlitCycle p ha.le hb)
+    ∀ [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+        (generatedFaceBoundary V) ξ)]
+      [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+        (generatedFaceBoundary V) ξ)],
+      (1 / 2 : ℝ) ≤ finiteUniformMass
+        (fun h : ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+          (generatedFaceBoundary V) ξ =>
+          Crossing Set.univ {x | x.1 ∈ p.support}
+            {x | x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1}
+            (generatedFaceGraph V).Adj (fun x => h.1 x ≤ t)) := by
+  classical
+  intro V _ _
+  let B := slitBottomPath ha.le
+  let C := reflectSlitPath B rfl
+  let P := (reflectSlitPath p hb).reverse
+  let γ := reflectedSlitCycle p ha.le hb
+  have hγ := reflectedSlitCycle_isCycle p ha hb hp hbot hleft
+  have hV := latticeCycleInterior_reflectedSlitCycle_invariant p ha.le hb hγ.isTrail
+  let R := generatedFaceVerticalReflection m hV
+  have hR (x : generatedFaceDomain V) : (R x).1 = verticalFaceReflection m x.1 := rfl
+  have hpR (x : Lattice) : verticalFaceReflection m x ∈ P.support ↔ x ∈ p.support := by
+    simp only [P, Walk.support_reverse, List.mem_reverse, mem_reflectSlitPath_support,
+      verticalFaceReflection_involutive]
+  have hcR (x : Lattice) : verticalFaceReflection m x ∈ B.reverse.support ↔ x ∈ C.support := by
+    simp only [C, Walk.support_reverse, List.mem_reverse, mem_reflectSlitPath_support]
+  have hξ (x : generatedFaceDomain V) (hx : x ∈ generatedFaceBoundary V) :
+      ξ x + ξ (R x) ≤ 2 * (t) := by
+    have hs := (mem_generatedFaceBoundary_latticeCycleInterior_iff γ hγ x).mp hx
+    simp only [γ, reflectedSlitCycle, Walk.mem_support_append_iff] at hs
+    change x.1 ∈ p.support ∨ x.1 ∈ P.support ∨ x.1 ∈ C.support ∨ x.1 ∈ B.reverse.support at hs
+    have small_C (y : generatedFaceDomain V) (hy : y.1 ∈ C.support) : ξ y ≤ s :=
+      hsmall y (Or.inr ((mem_reflectedSlitBottom_support ha.le y.1).mp hy))
+    have small : ξ x ≤ s ∨ ξ (R x) ≤ s := by
+      rcases hs with h | h | h | h
+      · exact Or.inl (hsmall x (Or.inl h))
+      · apply Or.inr
+        apply hsmall (R x)
+        apply Or.inl
+        rw [hR]
+        exact (hpR (verticalFaceReflection m x.1)).mp (by simpa only [verticalFaceReflection_involutive] using h)
+      · exact Or.inl (small_C x h)
+      · apply Or.inr
+        apply small_C (R x)
+        rw [hR]
+        exact (hcR (verticalFaceReflection m x.1)).mp (by simpa only [verticalFaceReflection_involutive] using h)
+    have hxr := hmax (R x) ((generatedFaceVerticalReflection_boundary m hV x).mpr hx)
+    rcases small with h | h
+    · have hxx := hmax x hx
+      omega
+    · have hxx := hmax x hx
+      omega
+  have had : a ≠ (m, a.2) := by
+    intro he
+    have hx := congrArg Prod.fst he
+    change a.1 = m at hx
+    omega
+  have hcb : verticalFaceReflection m a ≠ b := by
+    intro he
+    have hx := congrArg Prod.fst he
+    change 2 * m - a.1 = b.1 at hx
+    omega
+  have hE := (ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail).symm
+  have h := generatedFaceQuad_one_half_le_low_crossing_of_ambient p P C B.reverse had hcb
+    hγ hE m hV hpR hcR ξ (t) hξ
+  have hC : {x : generatedFaceDomain V | x.1 ∈ C.support} =
+      {x | x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1} :=
+    Set.ext (fun x => mem_reflectedSlitBottom_support ha.le x.1)
+  rwa [hC] at h
+
+
 /-- The reflected domain has a low crossing from the stopped path to
 the opposite bottom segment with probability at least one half. The
 trace on these two arcs is at most `k / 4` and the full trace is at
@@ -357,59 +440,9 @@ theorem reflectedSlit_one_half_le_low_crossing {a b : Lattice} {m k : ℤ}
           Crossing Set.univ {x | x.1 ∈ p.support}
             {x | x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1}
             (generatedFaceGraph V).Adj (fun x => h.1 x ≤ (3 * k) / 4 - 5)) := by
-  classical
   intro V _ _
-  let B := slitBottomPath ha.le
-  let C := reflectSlitPath B rfl
-  let P := (reflectSlitPath p hb).reverse
-  let γ := reflectedSlitCycle p ha.le hb
-  have hγ := reflectedSlitCycle_isCycle p ha hb hp hbot hleft
-  have hV := latticeCycleInterior_reflectedSlitCycle_invariant p ha.le hb hγ.isTrail
-  let R := generatedFaceVerticalReflection m hV
-  have hR (x : generatedFaceDomain V) : (R x).1 = verticalFaceReflection m x.1 := rfl
-  have hpR (x : Lattice) : verticalFaceReflection m x ∈ P.support ↔ x ∈ p.support := by
-    simp only [P, Walk.support_reverse, List.mem_reverse, mem_reflectSlitPath_support,
-      verticalFaceReflection_involutive]
-  have hcR (x : Lattice) : verticalFaceReflection m x ∈ B.reverse.support ↔ x ∈ C.support := by
-    simp only [C, Walk.support_reverse, List.mem_reverse, mem_reflectSlitPath_support]
-  have hξ (x : generatedFaceDomain V) (hx : x ∈ generatedFaceBoundary V) :
-      ξ x + ξ (R x) ≤ 2 * ((3 * k) / 4 - 5) := by
-    have hs := (mem_generatedFaceBoundary_latticeCycleInterior_iff γ hγ x).mp hx
-    simp only [γ, reflectedSlitCycle, Walk.mem_support_append_iff] at hs
-    change x.1 ∈ p.support ∨ x.1 ∈ P.support ∨ x.1 ∈ C.support ∨ x.1 ∈ B.reverse.support at hs
-    have small_C (y : generatedFaceDomain V) (hy : y.1 ∈ C.support) : ξ y ≤ k / 4 :=
-      hsmall y (Or.inr ((mem_reflectedSlitBottom_support ha.le y.1).mp hy))
-    have small : ξ x ≤ k / 4 ∨ ξ (R x) ≤ k / 4 := by
-      rcases hs with h | h | h | h
-      · exact Or.inl (hsmall x (Or.inl h))
-      · apply Or.inr
-        apply hsmall (R x)
-        apply Or.inl
-        rw [hR]
-        exact (hpR (verticalFaceReflection m x.1)).mp (by simpa only [verticalFaceReflection_involutive] using h)
-      · exact Or.inl (small_C x h)
-      · apply Or.inr
-        apply small_C (R x)
-        rw [hR]
-        exact (hcR (verticalFaceReflection m x.1)).mp (by simpa only [verticalFaceReflection_involutive] using h)
-    exact slit_trace_pair_sum_le hk (hmax x hx)
-      (hmax (R x) ((generatedFaceVerticalReflection_boundary m hV x).mpr hx)) small
-  have had : a ≠ (m, a.2) := by
-    intro he
-    have hx := congrArg Prod.fst he
-    change a.1 = m at hx
-    omega
-  have hcb : verticalFaceReflection m a ≠ b := by
-    intro he
-    have hx := congrArg Prod.fst he
-    change 2 * m - a.1 = b.1 at hx
-    omega
-  have hE := (ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail).symm
-  have h := generatedFaceQuad_one_half_le_low_crossing_of_ambient p P C B.reverse had hcb
-    hγ hE m hV hpR hcR ξ ((3 * k) / 4 - 5) hξ
-  have hC : {x : generatedFaceDomain V | x.1 ∈ C.support} =
-      {x | x.1.2 = a.2 ∧ m ≤ x.1.1 ∧ x.1.1 ≤ 2 * m - a.1} :=
-    Set.ext (fun x => mem_reflectedSlitBottom_support ha.le x.1)
-  rwa [hC] at h
+  have hsum : k + k / 4 ≤ 2 * ((3 * k) / 4 - 5) :=
+    slit_trace_pair_sum_le hk le_rfl (by omega) (Or.inr le_rfl)
+  exact reflectedSlit_one_half_le_low_crossing_of_bounds p ha hb hp hbot hleft hsum ξ hmax hsmall
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

@@ -260,6 +260,35 @@ private theorem stripBetweenCycle_rayParity {a b c d : Lattice}
   simp only [stripBetweenCycle, latticeWalkRayParity_append, latticeWalkRayParity_reverse,
     hbottom, htop, add_zero]
 
+private theorem stripBetween_face_corner {t : ℤ} {x : Lattice} (hx : x.2 ≤ t) :
+    (x.1, min (x.2 + 1) t) ∈ faceCorners x := by
+  by_cases h : x.2 < t
+  · have he : (x.1, min (x.2 + 1) t) = north x := Prod.ext rfl (min_eq_left (by omega))
+    simp [he, faceCorners]
+  · have he : (x.1, min (x.2 + 1) t) = x := by
+      exact Prod.ext rfl (by omega)
+    simp [he, faceCorners]
+
+private theorem stripBetween_face_corner_parity
+    {a b c d u v : Lattice} (p : latticeGraph.Walk a b) (q : latticeGraph.Walk c d)
+    (hac : a.1 ≤ c.1) (hbd : b.1 ≤ d.1) (ha : a.2 = c.2) (hb : b.2 = d.2)
+    (hab : a.2 < b.2) (hp : p.IsPath) (hq : q.IsPath)
+    (hp₀ : ∀ x ∈ p.support, a.2 ≤ x.2) (hq₀ : ∀ x ∈ q.support, c.2 ≤ x.2)
+    (hp₁ : ∀ x ∈ p.support, x.2 = a.2 → x = a) (hq₁ : ∀ x ∈ q.support, x.2 = c.2 → x = c)
+    (w : latticeGraph.Walk u v) (hu : u.2 = a.2)
+    (hw : ∀ x ∈ w.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2)
+    (hwp : ∀ x ∈ w.support, x ∉ p.support) (hwq : ∀ x ∈ w.support, x ∉ q.support)
+    {x : Lattice} (hx : x ∈ w.support) :
+    latticeCycleInteriorParity (stripBetweenCycle p q hac hbd ha hb) (x.1, min (x.2 + 1) b.2) =
+      (if a.1 < u.1 then 1 else 0) + (if c.1 < u.1 then 1 else 0) := by
+  have hp' := faceRayParity_of_disjoint_stripCrossings p hp hab hp₀ hp₁ w hu hw hwp x hx
+  have hq' := faceRayParity_of_disjoint_stripCrossings q hq (ha.symm.trans_lt (hab.trans_le hb.le))
+    hq₀ hq₁ w (hu.trans ha) (fun z hz => ⟨ha.symm ▸ (hw z hz).1, hb ▸ (hw z hz).2⟩) hwq x hx
+  rw [← hb] at hq'
+  rw [stripBetweenCycle_rayParity]
+  change faceRayParity p b.2 x + faceRayParity q b.2 x = _
+  rw [hp', hq']
+
 /-- A walk starting on the same side of both crossings and avoiding
 them only visits faces observed from the exterior and boundary of
 their between-crossings region. -/
@@ -275,30 +304,31 @@ theorem not_faceCorners_subset_stripBetweenCycleInterior_of_avoiding
     (hwp : ∀ x ∈ w.support, x ∉ p.support) (hwq : ∀ x ∈ w.support, x ∉ q.support)
     {x : Lattice} (hx : x ∈ w.support) :
     ¬ faceCorners x ⊆ latticeCycleInterior (stripBetweenCycle p q hac hbd ha hb) := by
-  have hp' := faceRayParity_of_disjoint_stripCrossings p hp hab hp₀ hp₁ w hu hw hwp x hx
-  have hq' := faceRayParity_of_disjoint_stripCrossings q hq (ha.symm.trans_lt (hab.trans_le hb.le))
-    hq₀ hq₁ w (hu.trans ha) (fun z hz => ⟨ha.symm ▸ (hw z hz).1, hb ▸ (hw z hz).2⟩) hwq x hx
-  rw [← hb] at hq'
-  have hpq : faceRayParity p b.2 x = faceRayParity q b.2 x := by
-    rw [hp', hq']
-    rcases horder with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
-    · rw [if_neg (not_lt_of_ge h₁), if_neg (not_lt_of_ge h₂)]
-    · rw [if_pos h₁, if_pos h₂]
-  let z : Lattice := (x.1, min (x.2 + 1) b.2)
-  have hz : z ∈ faceCorners x := by
-    by_cases h : x.2 < b.2
-    · have he : z = north x := Prod.ext rfl (min_eq_left (by omega))
-      simp [he, faceCorners]
-    · have he : z = x := Prod.ext rfl (by
-        have htop := (hw x hx).2
-        change min (x.2 + 1) b.2 = x.2
-        rw [min_eq_right (by omega), show b.2 = x.2 by omega])
-      simp [he, faceCorners]
   intro h
-  have hm : latticeCycleInteriorParity (stripBetweenCycle p q hac hbd ha hb) z = 1 := h hz
-  rw [stripBetweenCycle_rayParity] at hm
-  change latticeWalkRayParity p z = latticeWalkRayParity q z at hpq
-  rw [hpq, DCKMOQuadParity.add_self_eq_zero] at hm
-  exact zero_ne_one hm
+  have hm := stripBetween_face_corner_parity p q hac hbd ha hb hab hp hq hp₀ hq₀ hp₁ hq₁ w hu hw hwp hwq hx
+  rw [show latticeCycleInteriorParity _ _ = 1 from h (stripBetween_face_corner (hw x hx).2)] at hm
+  rcases horder with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
+  · simp only [if_neg (not_lt_of_ge h₁), if_neg (not_lt_of_ge h₂), add_zero] at hm
+    exact one_ne_zero hm
+  · rw [if_pos h₁, if_pos h₂, DCKMOQuadParity.add_self_eq_zero] at hm
+    exact one_ne_zero hm
+
+/-- A walk starting between the two low crossings, with support disjoint
+from both, stays in the generated faces of the intervening region. -/
+theorem mem_generatedFaceDomain_stripBetweenCycle_of_avoiding
+    {a b c d u v : Lattice} (p : latticeGraph.Walk a b) (q : latticeGraph.Walk c d)
+    (hac : a.1 ≤ c.1) (hbd : b.1 ≤ d.1) (ha : a.2 = c.2) (hb : b.2 = d.2)
+    (hab : a.2 < b.2) (hp : p.IsPath) (hq : q.IsPath)
+    (hp₀ : ∀ x ∈ p.support, a.2 ≤ x.2) (hq₀ : ∀ x ∈ q.support, c.2 ≤ x.2)
+    (hp₁ : ∀ x ∈ p.support, x.2 = a.2 → x = a) (hq₁ : ∀ x ∈ q.support, x.2 = c.2 → x = c)
+    (w : latticeGraph.Walk u v) (hu : u.2 = a.2) (horder : a.1 < u.1 ∧ u.1 ≤ c.1)
+    (hw : ∀ x ∈ w.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2)
+    (hwp : ∀ x ∈ w.support, x ∉ p.support) (hwq : ∀ x ∈ w.support, x ∉ q.support)
+    {x : Lattice} (hx : x ∈ w.support) :
+    x ∈ generatedFaceDomain (latticeCycleInterior (stripBetweenCycle p q hac hbd ha hb)) := by
+  refine ⟨(x.1, min (x.2 + 1) b.2), stripBetween_face_corner (hw x hx).2, ?_⟩
+  have h := stripBetween_face_corner_parity p q hac hbd ha hb hab hp hq hp₀ hq₀ hp₁ hq₁ w hu hw hwp hwq hx
+  simpa only [latticeCycleInterior, Set.mem_ofPred_eq, if_pos horder.1,
+    if_neg (not_lt_of_ge horder.2), add_zero] using h
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

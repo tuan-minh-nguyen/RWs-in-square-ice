@@ -2004,6 +2004,9 @@ import SquareIce.Probability.DCKMOStripJointObservation
 import SquareIce.Probability.DCKMOSlitObservation
 import SquareIce.Probability.DCKMOSlitBoundary
 import SquareIce.Probability.DCKMOSlitTrace
+import SquareIce.Probability.DCKMOSlitDomainComparison
+import SquareIce.Probability.DCKMOSlitHalfBound
+import SquareIce.Probability.DCKMOSlitExcursion
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
