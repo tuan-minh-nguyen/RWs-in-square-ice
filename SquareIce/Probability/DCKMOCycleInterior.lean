@@ -30,7 +30,7 @@ def upperDualSide (p : Lattice) : Sym2 Lattice := s((p.1 - 1, p.2), p)
 
 /-- The vertical edges hit by the horizontal ray to the left of a primal
 vertex. The ray lies between the two rows of dual vertices of the cell. -/
-private noncomputable def verticalRayWeight (p : Lattice) : Sym2 Lattice → ZMod 2 := by
+noncomputable def verticalRayWeight (p : Lattice) : Sym2 Lattice → ZMod 2 := by
   classical
   refine Sym2.lift ⟨fun u v => if u.1 = v.1 ∧ u.1 < p.1 ∧
     (u.2 = p.2 - 1 ∧ v.2 = p.2 ∨ v.2 = p.2 - 1 ∧ u.2 = p.2) then 1 else 0, ?_⟩
@@ -258,7 +258,9 @@ theorem latticeCycleInteriorParity_north {a : Lattice} (γ : latticeGraph.Walk a
   rw [add_self_eq_zero] at h
   exact (eq_neg_of_add_eq_zero_left h).trans (ZMod.neg_eq_self_mod_two _)
 
-private theorem verticalRayWeight_right_of_edge (p : Lattice) (e : Sym2 Lattice)
+/-- If the entire edge lies left of the ray's origin, its contribution
+is the sum modulo two of its endpoint indicators below the ray. -/
+theorem verticalRayWeight_right_of_edge (p : Lattice) (e : Sym2 Lattice)
     (he : e ∈ latticeGraph.edgeSet) (hx : ∀ u ∈ e, u.1 < p.1) :
     verticalRayWeight p e = endpointSum (fun u => if u.2 < p.2 then 1 else 0) e := by
   have hh (u : Lattice) :

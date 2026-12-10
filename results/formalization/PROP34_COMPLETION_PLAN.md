@@ -648,26 +648,41 @@ for the event of a simple cycle at height $2m-3-c$ with odd ray parity
 about the centre. The faces of the cycle have $\ell^\infty$ distance
 between $6n$ and $9n$ from the centre in the integer face indices.
 
-To compare this lattice event to the source annulus event, use the
-walk polygon and the translated winding comparison already proved
-in `DKKLMSquareEnclosure`. The integer vertices of the walk polygon
-are the face centres translated by $-(1/2,1/2)$. At a primal vertex
-the translated horizontal ray misses every vertex of this polygon.
-The winding contribution of each vertical step crossed by the
-rightward ray is $1$ or $-1$, and all other contributions vanish.
-Modulo two, the total count of intersections of the whole horizontal
-line is zero by telescoping the indicators that a vertex lies below
-that line. Thus the winding number has the same parity as the
-leftward ray count in `latticeCycleInterior`. Using the nonzero winding
-comparison, we place the primal vertex in the bounded component.
-The whole inner square belongs to the same component because it is
-connected and disjoint from the trace. On a horizontal or vertical
-unit step the entire segment stays outside the inner square after
-allowing for the half-unit translation. If the face rectangle and
-the source square differ on their boundary rows, embed the rectangle
-in a slightly larger source square and apply the flat-boundary law
-comparison. Then use the cylinder estimate of Section 2 and the law
-transfers of Sections 3–4 to obtain the tails under $\pi$.
+In `latticeWalkPolygon_winding_ne_zero_of_mem_interior`, we prove
+that the integer winding number has the same parity as the
+leftward ray count in `latticeCycleInterior`. The vertices of the
+walk polygon are the face centres translated by $-(1/2,1/2)$. The
+translated horizontal ray from a primal vertex misses every vertex
+of this polygon. We compare the signed contributions on the right
+with the unsigned contributions on the left by telescoping the
+indicators that a vertex lies below the line. Then we transfer
+nonzero winding to the bounded component of the face-centre trace.
+Using the segment bounds and connectedness of the closed inner
+square, `centredAnnulusCircuit_of_rayParity` places the whole square
+in this component.
+
+In `flatStripSquareHighAnnulusProbability_ge_middleStrip`, the same
+probability lower bound holds for a real annulus circuit with inner
+radius $6n-1$ and outer radius $9n+1$, centred at the centre of the
+flat square. With $K=3359232$ we obtain a circuit at height at least
+$102$ for every even $n\ge K$ with the lower bound expressed through
+the middle-strip crossing probability at height $K-1$.
+
+For the exact source square of radius $2r$, take an even strip scale
+$n=2\lfloor(r-1)/12\rfloor$ and put $d=r-6n$. Then $1\le d\le12$.
+Use the long rectangle with half-width $R=2r-3n$ and height $3n$.
+Its width $18n+4d$ is at most $18n+48$, which lies below the existing
+chain length $4000w$ for the scales in the strip estimate. Retain
+this width in the restriction at the end of the long-crossing proof.
+The two side squares still have side length $3n$. The full outer
+square has radius $R+3n=2r$, and the real inner and outer circuit
+radii after the half-unit comparison are $R-3n-1=r+d-1$ and
+$R+1\le2r$. Translate the square to the origin. The translating
+vector has even sum, so the translation preserves the checkerboard
+boundary values. This supplies the exact radii and finite-law carrier
+required by the source application. The cylinder estimate of Section
+2 and the law transfers of Sections 3–4 remain to obtain the tails
+under $\pi$.
 
 ## Verification
 

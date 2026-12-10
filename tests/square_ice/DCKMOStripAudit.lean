@@ -19,7 +19,7 @@ import SquareIce.Probability.DCKMOSlitBound
 import SquareIce.Probability.DCKMOAbsoluteStripFKG
 import SquareIce.Probability.DCKMOBridgeSigns
 import SquareIce.Probability.DCKMOUntrimmedCrossing
-import SquareIce.Probability.DCKMOFlatStripCircuit
+import SquareIce.Probability.DCKMOFlatStripAnnulus
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -71,6 +71,10 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareNorthCrossingProbability_ge_middleStrip
 #check @SquareIce.DCKMOQuadParity.exists_cycle_of_four_rectangle_crossings
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatStripSquareHighCircuitProbability_ge_middleStrip
+#check @SquareIce.DCKMOQuadParity.latticeWalkPolygon_winding_ne_zero_of_mem_interior
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.centredAnnulusCircuit_of_rayParity
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatStripSquareHighAnnulusProbability_ge_middleStrip
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatStripSquareHighAnnulusProbability_height102_ge_middleStrip
 #check @exists_greatest_capped_height_on_rectangle
 #check @exists_strip_height_with_reference_column
 #check @stripBlock_reference_column_probability_lower
@@ -228,4 +232,7 @@ audit_module_axioms SquareIce.Probability.DCKMOCycleExtraction
 audit_module_axioms SquareIce.Probability.DCKMORectangleIntersections
 audit_module_axioms SquareIce.Probability.DCKMOFourRectangleCircuit
 audit_module_axioms SquareIce.Probability.DCKMOFlatStripCircuit
+audit_module_axioms SquareIce.Probability.DCKMOCycleWinding
+audit_module_axioms SquareIce.Probability.DCKMOContinuousCycle
+audit_module_axioms SquareIce.Probability.DCKMOFlatStripAnnulus
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

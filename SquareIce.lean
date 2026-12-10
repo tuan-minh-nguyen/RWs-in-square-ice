@@ -2053,6 +2053,9 @@ import SquareIce.Probability.DCKMOCycleExtraction
 import SquareIce.Probability.DCKMORectangleIntersections
 import SquareIce.Probability.DCKMOFourRectangleCircuit
 import SquareIce.Probability.DCKMOFlatStripCircuit
+import SquareIce.Probability.DCKMOCycleWinding
+import SquareIce.Probability.DCKMOContinuousCycle
+import SquareIce.Probability.DCKMOFlatStripAnnulus
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
