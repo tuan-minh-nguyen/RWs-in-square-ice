@@ -18,6 +18,7 @@ import SquareIce.Probability.DCKMOSlitConditional
 import SquareIce.Probability.DCKMOSlitBound
 import SquareIce.Probability.DCKMOAbsoluteStripFKG
 import SquareIce.Probability.DCKMOBridgeSigns
+import SquareIce.Probability.DCKMOUntrimmedCrossing
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -132,6 +133,19 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.signedFibre_card_le_four_mul_card_positive_pair
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.absoluteTrace_probability_le_of_le
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.stripBetween_bridge_on_absoluteTrace_ge
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.bridge_probability_ge_two_highWindowCrossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleWindow_bridge_probability_ge
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_bridge_probability_ge_two_crossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_bridge_at_divided_height
+#check @SquareIce.DCKMOQuadParity.bottomWalks_intersect_of_interlaced
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_longCrossing_probability_ge
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_aligned_slit_probability_ge_topRow_sq
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_longCrossing_probability_ge_topRow
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_longCrossing_probability_ge_vertical
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.middleStrip_eighteen_crossing_probability_ge
+
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
 audit_module_axioms SquareIce.Probability.DCKMOStripBlock
 audit_module_axioms SquareIce.Probability.DCKMOStripExchange
@@ -170,4 +184,23 @@ audit_module_axioms SquareIce.Probability.DCKMOSlitBound
 audit_module_axioms SquareIce.Probability.DCKMOStripFKG
 audit_module_axioms SquareIce.Probability.DCKMOAbsoluteStripFKG
 audit_module_axioms SquareIce.Probability.DCKMOBridgeSigns
+audit_module_axioms SquareIce.Probability.DCKMODomainChange
+audit_module_axioms SquareIce.Probability.DCKMOAbsoluteTrace
+audit_module_axioms SquareIce.Probability.DCKMOBridgeHeight
+audit_module_axioms SquareIce.Probability.DCKMOBridgeSlit
+audit_module_axioms SquareIce.Probability.DCKMOBridgeGeometry
+audit_module_axioms SquareIce.Probability.DCKMOBridgeStripComparison
+audit_module_axioms SquareIce.Probability.DCKMOBridgeInner
+audit_module_axioms SquareIce.Probability.DCKMOBridgeExteriorLaw
+audit_module_axioms SquareIce.Probability.DCKMOBridgeConditional
+audit_module_axioms SquareIce.Probability.DCKMOBridgeSelection
+audit_module_axioms SquareIce.Probability.DCKMOBridgeFinite
+audit_module_axioms SquareIce.Probability.DCKMOHeightTransport
+audit_module_axioms SquareIce.Probability.DCKMOBridgeStripLimit
+audit_module_axioms SquareIce.Probability.DCKMOBridge
+audit_module_axioms SquareIce.Probability.DCKMOMiddleStripReflection
+audit_module_axioms SquareIce.Probability.DCKMOMiddleStripEndpoints
+audit_module_axioms SquareIce.Probability.DCKMOLongCrossingGeometry
+audit_module_axioms SquareIce.Probability.DCKMOLongCrossing
+audit_module_axioms SquareIce.Probability.DCKMOUntrimmedCrossing
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

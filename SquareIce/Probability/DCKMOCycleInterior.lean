@@ -299,6 +299,30 @@ theorem latticeWalkRayParity_at_right {a b : Lattice} (γ : latticeGraph.Walk a 
   exact verticalRayWeight_right_of_edge p e (γ.edges_subset_edgeSet he)
     (fun x hx => h x (γ.mem_support_of_mem_edges he hx))
 
+/-- At a bottom face outside the trail, the parity of the ray just
+above it records the bottom endpoints to its left. -/
+theorem latticeWalkRayParity_above_row {a b : Lattice} (p : latticeGraph.Walk a b)
+    (hp : p.IsTrail) (x : Lattice) (hlo : ∀ u ∈ p.support, x.2 ≤ u.2)
+    (havoid : x ∉ p.support) :
+    latticeWalkRayParity p (north x) =
+      (if a.1 < x.1 ∧ a.2 = x.2 then 1 else 0) +
+        (if b.1 < x.1 ∧ b.2 = x.2 then 1 else 0) := by
+  classical
+  have hz : latticeWalkRayParity p x = 0 := by
+    rw [latticeWalkRayParity, sum_map_edges_congr p (g := fun _ => 0)]
+    · simp
+    · intro e he
+      induction e using Sym2.inductionOn with
+      | hf u v =>
+        have hu := hlo u (p.fst_mem_support_of_mem_edges he)
+        have hv := hlo v (p.snd_mem_support_of_mem_edges he)
+        simp only [verticalRayWeight, Sym2.lift_mk]
+        apply if_neg
+        omega
+  have hne : upperDualSide x ∉ p.edges := fun he =>
+    havoid (p.mem_support_of_mem_edges he (Sym2.mem_iff.mpr (Or.inr rfl)))
+  simpa only [hz, if_neg hne, zero_add, add_zero, rayRowIndicator] using latticeWalkRayParity_north_sum p hp x
+
 /-- At the first row crossed by a path whose lower endpoint is its
 only contact with that row, ray parity records the horizontal order
 relative to that endpoint. -/

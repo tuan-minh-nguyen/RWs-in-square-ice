@@ -219,10 +219,12 @@ theorem minimalRestrictedBoundary_le_shiftedRaised (hE : OddParityPropagating E)
   have hlower := raisedValue_lower X (Set.inclusion hDE v)
   exact max_le (by omega) (by omega)
 
-private theorem minimalBoundaryCrossingProbability_le_raisedOuter [Fintype D]
-    (hE : OddParityPropagating E) (hDE : D ⊆ E)
+/-- Compare a trace bounded by the restriction of the shifted raised
+height to the law conditioned on that height in the exterior. -/
+theorem boundaryCrossingProbability_le_raisedOuter_of_le [Fintype D]
+    (hDE : D ⊆ E)
     (Y : NonnegativeExactBoundary D) [Admissible Y.data]
-    (hmin : IsMinimalRestrictedBoundary X hDE Y)
+    (horder : ∀ v ∈ Y.B, Y.ξ v ≤ (shiftedRaisedRestrictedBoundary X hDE Y.B).ξ v)
     (hsep : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ Y.B)
     (hB : X.B ⊆ fixedExteriorFaces hDE Y.B) (S A T : Set D) (k : ℤ) :
     (planarSignedUniformMeasure Y.data).real
@@ -238,9 +240,38 @@ private theorem minimalBoundaryCrossingProbability_le_raisedOuter [Fintype D]
   let G := posCrossingEvent S A T (planarGraph D).Adj
     (fun (g : PlanarHeight D) (v : D) => g.1 v) (k + 2)
   exact signedHom_cbc Y.data Z.data
-    (Y.data_mono rfl (minimalRestrictedBoundary_le_shiftedRaised X hE hDE Y hmin))
+    (Y.data_mono rfl horder)
     (eventIndicator G)
     (monotone_eventIndicator (increasing_posCrossingEvent_planarHeight S A T _ (k + 2)))
+
+/-- Boundary pushing when a path touches the original boundary and
+the trace lies below the shifted raised height. -/
+theorem boundaryCrossingProbability_le_outer_of_contact_of_le [Fintype D]
+    (hE : OddParityPropagating E) (hDE : D ⊆ E)
+    (Y : NonnegativeExactBoundary D) [Admissible Y.data]
+    (horder : ∀ v ∈ Y.B, Y.ξ v ≤ (shiftedRaisedRestrictedBoundary X hDE Y.B).ξ v)
+    (hsep : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ Y.B)
+    (hshared : ∀ u : D, Set.inclusion hDE u ∈ X.B → u ∈ Y.B)
+    (S A T : Set D) (k : ℤ) (hk : 0 < k)
+    (hcontact : ∀ γ : List D, IsCrossingPath S A T (planarGraph D).Adj (fun _ => True) γ →
+      ∃ v ∈ γ, Set.inclusion hDE v ∈ X.B) :
+    (planarSignedUniformMeasure Y.data).real
+      (posCrossingEvent S A T (planarGraph D).Adj (fun (g : SignedHom Y.data) v => g.1.1 v) (k + 2)) ≤
+    (planarSignedUniformMeasure X.data).real
+      (posCrossingEvent (Set.inclusion hDE '' S) (Set.inclusion hDE '' A)
+        (Set.inclusion hDE '' T) (planarGraph E).Adj (fun (g : SignedHom X.data) v => g.1.1 v) k) := by
+  let hB := subset_fixedExteriorFaces X hDE Y.B hshared
+  refine (boundaryCrossingProbability_le_raisedOuter_of_le X hDE Y horder hsep hB
+    S A T k).trans ?_
+  apply raisedBoundaryAdjacentCrossingProbability_le_pos_of_boundary_contact X hE _ hB _ _ _ k hk
+  intro γ hγ
+  let f := Set.inclusion hDE
+  obtain ⟨δ, rfl⟩ := exists_list_map_eq_of_mem_image f S γ
+    (fun v hv => (hγ.choose_spec.2.2.1 v hv).1)
+  have hδ := (isCrossingPath_map_iff f (Set.inclusion_injective hDE) S A T
+    (planarGraph E).Adj (fun _ => True) δ).mp hγ
+  obtain ⟨v, hv, hvB⟩ := hcontact δ hδ
+  exact ⟨f v, List.mem_map.mpr ⟨v, hv, rfl⟩, hvB⟩
 
 /-- The ordinary-crossing comparison of Corollary 2.7 on induced face
 graphs, for uniform square-ice weights and reference level zero. The inner boundary is the least admissible
@@ -260,7 +291,8 @@ theorem minimalBoundaryCrossingProbability_le_two_mul_outer [Fintype D]
         (Set.inclusion hDE '' T) (planarGraph E).Adj (fun (g : SignedHom X.data) v => g.1.1 v)
         k) := by
   let hB := subset_fixedExteriorFaces X hDE Y.B hshared
-  exact (minimalBoundaryCrossingProbability_le_raisedOuter X hE hDE Y hmin hsep hB
+  exact (boundaryCrossingProbability_le_raisedOuter_of_le X hDE Y
+    (minimalRestrictedBoundary_le_shiftedRaised X hE hDE Y hmin) hsep hB
     S A T k).trans (raisedBoundaryAdjacentCrossingProbability_le_two_mul_pos X hE _ hB _ _ _ k hk)
 
 /-- The domain-change comparison has factor one if every crossing path
@@ -281,18 +313,8 @@ theorem minimalBoundaryCrossingProbability_le_outer_of_boundary_contact [Fintype
       (posCrossingEvent (Set.inclusion hDE '' S) (Set.inclusion hDE '' A)
         (Set.inclusion hDE '' T) (planarGraph E).Adj (fun (g : SignedHom X.data) v => g.1.1 v)
         k) := by
-  let hB := subset_fixedExteriorFaces X hDE Y.B hshared
-  refine (minimalBoundaryCrossingProbability_le_raisedOuter X hE hDE Y hmin hsep hB
-    S A T k).trans ?_
-  apply raisedBoundaryAdjacentCrossingProbability_le_pos_of_boundary_contact X hE _ hB _ _ _ k hk
-  intro γ hγ
-  let f := Set.inclusion hDE
-  obtain ⟨δ, rfl⟩ := exists_list_map_eq_of_mem_image f S γ
-    (fun v hv => (hγ.choose_spec.2.2.1 v hv).1)
-  have hδ := (isCrossingPath_map_iff f (Set.inclusion_injective hDE) S A T
-    (planarGraph E).Adj (fun _ => True) δ).mp hγ
-  obtain ⟨v, hv, hvB⟩ := hcontact δ hδ
-  exact ⟨f v, List.mem_map.mpr ⟨v, hv, rfl⟩, hvB⟩
+  exact boundaryCrossingProbability_le_outer_of_contact_of_le X hE hDE Y
+    (minimalRestrictedBoundary_le_shiftedRaised X hE hDE Y hmin) hsep hshared S A T k hk hcontact
 
 end NonnegativeExactBoundary
 

@@ -203,10 +203,9 @@ private theorem le_parityCap {k a : ℤ} {x : Face}
   simp only [Int.ModEq] at hp hm
   omega
 
-/-- Among admissible heights with the prescribed values, the capped
-extension is pointwise greatest wherever a competing height is at most
-the cap. The competing height may exceed the cap at other faces. -/
-theorem exists_greatest_capped_height_on_rectangle {X Y : Set ℤ} [X.OrdConnected] [Y.OrdConnected]
+/-- The capped extension dominates every value of the correct parity
+that lies below the cap and every upper cone from the prescribed set. -/
+theorem exists_capped_height_ge_of_cones {X Y : Set ℤ}
     (B : Set (ℤ × ℤ)) (hB : B.Nonempty) (hBXY : B ⊆ X ×ˢ Y)
     (ξ : B → ℤ) (k : ℤ) (hξ : ∀ b : B, ξ b ≤ k)
     (hpar : ∀ b : B, ξ b ≡ b.1.1 + b.1.2 [ZMOD 2])
@@ -214,10 +213,8 @@ theorem exists_greatest_capped_height_on_rectangle {X Y : Set ℤ} [X.OrdConnect
     ∃ h : (X ×ˢ Y) → ℤ, IsHeightOn (X ×ˢ Y) h ∧
       (∀ x, h x ≡ x.1.1 + x.1.2 [ZMOD 2]) ∧
       (∀ b : B, h ⟨b.1, hBXY b.2⟩ = ξ b) ∧ (∀ x, h x ≤ k) ∧
-      ∀ g : (X ×ˢ Y) → ℤ, IsHeightOn (X ×ˢ Y) g →
-        (∀ x, g x ≡ x.1.1 + x.1.2 [ZMOD 2]) →
-        (∀ b : B, g ⟨b.1, hBXY b.2⟩ = ξ b) →
-        ∀ x, g x ≤ k → g x ≤ h x := by
+      ∀ (x : X ×ˢ Y) (a : ℤ), a ≤ k → (a ≡ x.1.1 + x.1.2 [ZMOD 2]) →
+        (∀ b : B, a ≤ ξ b + (|x.1.1 - b.1.1| + |x.1.2 - b.1.2|)) → a ≤ h x := by
   obtain ⟨H, ⟨hH, hHpar, hHfix, hHmin⟩, _⟩ :=
     existsUnique_maximal_height_extension B hB ξ hpar hlen
   let F (x : Face) := min (H x) (parityCap k x)
@@ -252,14 +249,33 @@ theorem exists_greatest_capped_height_on_rectangle {X Y : Set ℤ} [X.OrdConnect
     rw [hHfix, min_eq_left (le_parityCap (hξ b) (hpar b))]
   · intro x
     exact (min_le_right _ _).trans (parityCap_bounds k x.1).2
-  · intro g hg hgpar hgfix x hx
+  · intro x a ha hap hac
     obtain ⟨b, hb⟩ := (hHmin x.1).1
-    have hd := (abs_le.mp
-      (abs_height_sub_le_latticeDistance hg x ⟨b.1, hBXY b.2⟩)).2
-    rw [hgfix b] at hd
-    change g x - ξ b ≤ |x.1.1 - b.1.1| + |x.1.2 - b.1.2| at hd
-    change ξ b + (|x.1.1 - b.1.1| + |x.1.2 - b.1.2|) = H x.1 at hb
-    exact le_min (by omega) (le_parityCap hx (hgpar x))
+    exact le_min (hb ▸ hac b) (le_parityCap ha hap)
+
+/-- Among admissible heights with the prescribed values, the capped
+extension is pointwise greatest wherever a competing height is at most
+the cap. The competing height may exceed the cap at other faces. -/
+theorem exists_greatest_capped_height_on_rectangle {X Y : Set ℤ} [X.OrdConnected] [Y.OrdConnected]
+    (B : Set (ℤ × ℤ)) (hB : B.Nonempty) (hBXY : B ⊆ X ×ˢ Y)
+    (ξ : B → ℤ) (k : ℤ) (hξ : ∀ b : B, ξ b ≤ k)
+    (hpar : ∀ b : B, ξ b ≡ b.1.1 + b.1.2 [ZMOD 2])
+    (hlen : ∀ a b : B, |ξ a - ξ b| ≤ |a.1.1 - b.1.1| + |a.1.2 - b.1.2|) :
+    ∃ h : (X ×ˢ Y) → ℤ, IsHeightOn (X ×ˢ Y) h ∧
+      (∀ x, h x ≡ x.1.1 + x.1.2 [ZMOD 2]) ∧
+      (∀ b : B, h ⟨b.1, hBXY b.2⟩ = ξ b) ∧ (∀ x, h x ≤ k) ∧
+      ∀ g : (X ×ˢ Y) → ℤ, IsHeightOn (X ×ˢ Y) g →
+        (∀ x, g x ≡ x.1.1 + x.1.2 [ZMOD 2]) →
+        (∀ b : B, g ⟨b.1, hBXY b.2⟩ = ξ b) →
+        ∀ x, g x ≤ k → g x ≤ h x := by
+  obtain ⟨h, hh, hhp, hfix, hcap, hmax⟩ :=
+    exists_capped_height_ge_of_cones B hB hBXY ξ k hξ hpar hlen
+  refine ⟨h, hh, hhp, hfix, hcap, fun g hg hgpar hgfix x hx => hmax x (g x) hx (hgpar x) ?_⟩
+  intro b
+  have hd := (abs_le.mp (abs_height_sub_le_latticeDistance hg x ⟨b.1, hBXY b.2⟩)).2
+  rw [hgfix b] at hd
+  change g x - ξ b ≤ |x.1.1 - b.1.1| + |x.1.2 - b.1.2| at hd
+  omega
 
 /-- The horizontal strip with face rows from zero through n. -/
 def stripFaces (n : ℕ) : Set (ℤ × ℤ) := Set.univ ×ˢ Set.Icc 0 (n : ℤ)

@@ -508,35 +508,98 @@ has height at most two at both endpoints. Using the next even cap
 and the exclusion of off-slit row contacts from high crossings, we
 obtain `highSlitCrossing_probability_le` with the constants
 $\delta=1/68$ and $c=1/7776$. The integer threshold is
-$\lceil(1-c)k
-ceil$. In
+$\lceil(1-c)k\rceil$. In
 `exists_greatestSlitProbability_high_crossing_le`, we construct
 the greatest boundary and its strip law and prove the crossing
 estimate directly for this law.
 
-## From the slit estimate to a bridge
+## From the slit estimate to long crossings
 
-We have proved absolute-height association for the strip with a
-nonnegative reference height in
-`referenceStripProbability_limit_absolute_fkg_iUnion`. Using the
-equivalence of the actual height sets, we apply finite association
-to the absolute values before sending the rectangle widths to
-infinity. Using the component signs in each absolute fibre, we
-prove `signedFibre_card_le_four_mul_card_positive_pair`. This proves
-the factor $1/4$ in DCKMO Lemma 3.7 for fixed roots of the selected
-crossings. The same component sign applies along each crossing
-of positive absolute heights.
+Using `absoluteTrace_probability_le_of_le`, we compare two ordered
+exact observations of the absolute height on the same set of faces.
+Using `signedMeasure_preimage_le_four_mul_positive_pair`, we control
+the probability of the two positive path signs throughout an
+absolute-height observation.
 
-For Lemma 3.7, we still need to select the two extremal absolute-height
-crossings in the central strip inside the taller strip and prove
-the conditional comparison on the actual exposed exterior. The
-least absolute exterior must realize the two prescribed high paths,
-and the reflected heights on the boundary of the region between them
-must satisfy the hypotheses for pushing the boundary to the strip.
-This will let us apply the slit estimate to the opposite crossing
-in that region. The gluing and circuit estimates in Sections 1 and 2,
-and the law identification and tail estimates in Sections 3 and 4,
-remain to be closed for the manuscript proposition.
+Let $A$ be the faces on the two clipped crossings, let $K$ be even,
+and let $\varepsilon(x)$ be the checkerboard height in $\{0,1\}$.
+Using the lattice distance $d_1$, we realise the least nonnegative
+height consistent with the two crossings at level $K-1$.
+
+$$
+\zeta(x)=\max\left\{\varepsilon(x),
+    \max_{a\in A}\bigl(K-\varepsilon(a)-d_1(x,a)\bigr)\right\}.
+$$
+
+On the positive sign event, the signed exterior with absolute
+heights $\zeta$ is bounded below by $\zeta-2$. Using reflection and
+the boundary comparison, we bound the probability of the complementary
+vertical crossing by the slit estimate. In
+`stripBetween_bridge_on_absoluteTrace_ge`, we obtain
+$(1/31104)\mathbb P(O)\leq\mathbb P(O\cap G)$ for an exact exterior
+observation $O$ with the two high paths and the absolute bridge $G$
+between them. Using the two selected extremal paths and the partition
+by their realised observations, we prove the finite rectangle estimate
+`bridge_probability_ge_two_highWindowCrossings`.
+
+Exhausting the width, we obtain
+`middleStrip_bridge_probability_ge_two_crossings` under the flat
+strip limit. Using absolute-height association and translation of
+the two slits, and comparing absolute and signed bridge probabilities,
+we obtain `middleStrip_bridge_at_divided_height`. The result is the
+signed estimate of DCKMO Lemma 3.7 at even strip heights. We take
+$K\geq124416$ and obtain the bridge at height
+$\lfloor K/15552\rfloor$ with probability at least $1/62208$
+times the square of the aligned slit-crossing probability at height
+$K-1$.
+
+Using ray parity, we prove that consecutive bridges with interlaced
+bottom endpoints meet, including when two endpoints coincide.
+Using the probability of each translated bridge and signed
+association, we obtain `middleStrip_longCrossing_probability_ge`.
+The resulting crossing lies inside its target rectangle.
+Using row reflection and gluing pairs of clipped crossings with
+opposite endpoint orders, we compare the aligned slit-crossing
+probability with the probability of reaching the whole top row
+by a clipped crossing. The verified lower bound is the square
+of one third of the latter probability. In
+`middleStrip_longCrossing_probability_ge_topRow`, let $p$ be the
+probability of a clipped crossing at height at least $K-1$ from
+$[0,w]$ on the bottom to the top row. For even $n,w,K$ with
+$w>0$, $204w\leq n$ and
+$124416\leq K\leq n$, and for $m\geq0$, we obtain
+
+$$
+\mathbb P\left(
+  \text{horizontal crossing of }[w,(m+2)w]\times[0,n]
+      \text{ at height at least }\lfloor K/15552\rfloor
+\right)
+\geq
+\left(\frac{1}{62208}\left(\frac{p}{3}\right)^4\right)^{m+1}.
+$$
+
+In `middleStrip_longCrossing_probability_ge_vertical`, we allow
+repeated contacts with both rows in the vertical event. If the clipped
+portion starts outside $[-(m+1)w,(m+2)w]$, the original walk already
+crosses a long rectangle to the left or to the right. Otherwise the
+clipped portion starts in one of $2(m+2)$ slits of width $w$. Using
+translation and the union bound, we compare the unrestricted vertical
+probability to these two alternatives. Writing $p$ for the unrestricted
+probability, we obtain the same horizontal estimate with lower bound
+
+$$
+\left(\frac{1}{62208}\left(\frac{p}{12(m+2)}\right)^4\right)^{m+1}.
+$$
+
+In `middleStrip_eighteen_crossing_probability_ge`, we take
+$w=2\lfloor n/408\rfloor$ and $m=3999$, then restrict the translated
+crossing to $[0,18n]\times[0,n]$. This is the long rectangle in
+DCKMO Theorem 3.1. The next estimate is the joint probability of
+that horizontal crossing and the two low vertical crossings in
+its side squares. Using the resulting domain comparison and the
+four rotated rectangles, we would obtain the annulus estimate.
+Sections 2–4 above give the subsequent steps to the crossing
+and arm tails under $\pi$.
 
 ## Verification
 

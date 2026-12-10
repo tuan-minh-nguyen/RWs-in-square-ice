@@ -217,6 +217,79 @@ theorem stripCrossing_intersects_bottomWalk {a b u v : Lattice}
     if_pos huv.2, if_neg (not_lt_of_ge huv.1.le)] at hz
   exact one_ne_zero hz
 
+private theorem rayParity_above_eq_along_bottom_avoiding {a b u v : Lattice} {s : ℤ}
+    (p : latticeGraph.Walk a b) (hp : p.IsTrail) (ha : a.2 = s) (hb : b.2 = s)
+    (q : latticeGraph.Walk u v) (hQ : ∀ x ∈ q.support, s ≤ x.2)
+    (havoid : ∀ x ∈ q.support, x ∉ p.support) :
+    latticeWalkRayParity p (north u) = latticeWalkRayParity p (north v) := by
+  classical
+  have hE (x : Lattice) (hx : x ∉ p.support) :
+      latticeWalkRayParity p (north x) = latticeWalkRayParity p (north (east x)) := by
+    have hne : rightDualSide (north x) ∉ p.edges := fun h =>
+      hx (p.mem_support_of_mem_edges h (Sym2.mem_iff.mpr (Or.inl (by simp [north]))))
+    have h := latticeWalkRayParity_east p hp (north x)
+    rw [if_neg hne] at h
+    have he : east (north x) = north (east x) := rfl
+    exact (eq_neg_of_add_eq_zero_left h).trans ((ZMod.neg_eq_self_mod_two _).trans
+      (congrArg (latticeWalkRayParity p) he))
+  have hN (x : Lattice) (hx : s ≤ x.2) (hx' : north x ∉ p.support) :
+      latticeWalkRayParity p (north x) = latticeWalkRayParity p (north (north x)) := by
+    have hne : upperDualSide (north x) ∉ p.edges := fun h =>
+      hx' (p.mem_support_of_mem_edges h (Sym2.mem_iff.mpr (Or.inr rfl)))
+    have h := latticeWalkRayParity_north p hp (north x)
+      (by change a.2 ≠ x.2 + 1; omega) (by change b.2 ≠ x.2 + 1; omega)
+    rw [if_neg hne] at h
+    exact (eq_neg_of_add_eq_zero_left h).trans (ZMod.neg_eq_self_mod_two _)
+  induction q with
+  | nil => rfl
+  | @cons x y z hxy q ih =>
+    have hx : x ∈ (Walk.cons hxy q).support := Walk.start_mem_support _
+    have hy : y ∈ (Walk.cons hxy q).support := by simp
+    have he : latticeWalkRayParity p (north x) = latticeWalkRayParity p (north y) := by
+      rcases (show ColoringAdjacent x y from hxy) with h | h | h | h
+      · rw [h]
+        exact hE x (havoid _ hx)
+      · rw [← h]
+        exact (hE y (havoid _ hy)).symm
+      · rw [h]
+        exact hN x (hQ _ hx) (h ▸ havoid _ hy)
+      · rw [← h]
+        exact (hN y (hQ _ hy) (h.symm ▸ havoid _ hx)).symm
+    exact he.trans (ih (fun _ hx => hQ _ (List.mem_cons_of_mem _ hx))
+      (fun _ hx => havoid _ (List.mem_cons_of_mem _ hx)))
+
+/-- Two walks above a common row intersect when their endpoints on
+that row are interlaced. Both walks may return to the row. -/
+theorem bottomWalks_intersect_of_interlaced {a b u v : Lattice} {s : ℤ}
+    (p : latticeGraph.Walk a b) (q : latticeGraph.Walk u v)
+    (ha : a.2 = s) (hb : b.2 = s) (hu : u.2 = s) (hv : v.2 = s)
+    (hP : ∀ x ∈ p.support, s ≤ x.2) (hQ : ∀ x ∈ q.support, s ≤ x.2)
+    (h₁ : a.1 ≤ u.1) (h₂ : u.1 ≤ b.1) (h₃ : b.1 ≤ v.1) :
+    ∃ x ∈ p.support, x ∈ q.support := by
+  classical
+  by_contra hnone
+  have hne (x : Lattice) (hx : x ∈ q.support) : x ∉ p.support := fun h => hnone ⟨x, h, hx⟩
+  have hau : a.1 < u.1 := lt_of_le_of_ne h₁ fun he =>
+    hne u q.start_mem_support (Prod.ext he (ha.trans hu.symm) ▸ p.start_mem_support)
+  have hub : u.1 < b.1 := lt_of_le_of_ne h₂ fun he =>
+    hne u q.start_mem_support (Prod.ext he.symm (hb.trans hu.symm) ▸ p.end_mem_support)
+  have hbv : b.1 < v.1 := lt_of_le_of_ne h₃ fun he =>
+    hne v q.end_mem_support (Prod.ext he (hb.trans hv.symm) ▸ p.end_mem_support)
+  let w := p.bypass
+  have hlo (x : Lattice) (hx : x ∈ w.support) : s ≤ x.2 := hP x (p.support_bypass_subset_support hx)
+  have hwavoid (x : Lattice) (hx : x ∈ q.support) : x ∉ w.support :=
+    fun hm => hne x hx (p.support_bypass_subset_support hm)
+  have h := rayParity_above_eq_along_bottom_avoiding w p.bypass_isPath.isTrail ha hb q hQ hwavoid
+  rw [latticeWalkRayParity_above_row w p.bypass_isPath.isTrail u
+      (fun x hx => hu.symm ▸ hlo x hx) (hwavoid u q.start_mem_support),
+    latticeWalkRayParity_above_row w p.bypass_isPath.isTrail v
+      (fun x hx => hv.symm ▸ hlo x hx) (hwavoid v q.end_mem_support)] at h
+  rw [if_pos ⟨hau, ha.trans hu.symm⟩,
+    if_neg (fun h₁ => not_lt_of_ge hub.le h₁.1),
+    if_pos ⟨hau.trans (hub.trans hbv), ha.trans hv.symm⟩,
+    if_pos ⟨hbv, hb.trans hv.symm⟩, add_zero, add_self_eq_zero] at h
+  exact one_ne_zero h
+
 /-- For two disjoint strip crossings ordered from left to right at
 the lower row, the left path cannot extend farther to the right
 than the right path. -/

@@ -20,7 +20,7 @@ open SquareIce.RaySpinka.DCKMOBoundaryPushing
 
 namespace SquareIce.DCKMOStripBoundary
 
-private theorem oddParityPropagating_stripRectangle {l r : ℤ} {n : ℕ} (hn : 0 < n) :
+theorem oddParityPropagating_stripRectangle {l r : ℤ} {n : ℕ} (hn : 0 < n) :
     OddParityPropagating (stripRectangle l r n) := by
   intro x hx
   have hpar : (x.1.1 + x.1.2) % 2 ≠ 0 := fun h => hx (Int.even_iff.mpr h)
@@ -41,7 +41,9 @@ private theorem oddParityPropagating_stripRectangle {l r : ℤ} {n : ℕ} (hn : 
       omega
     · exact Prod.ext rfl (by change x.1.2 - 1 + 1 = x.1.2; omega)
 
-private noncomputable def stripExactBoundaryEquivSigned {l r : ℤ} {n : ℕ} (hn : 0 < n)
+/-- On a strip rectangle of positive height, the two representations
+of the exact nonnegative boundary law have the same signed heights. -/
+noncomputable def stripExactBoundaryEquivSigned {l r : ℤ} {n : ℕ} (hn : 0 < n)
     (X : NonnegativeExactBoundary (stripRectangle l r n)) :
     heightsWithTrace X.B X.ξ ≃ SignedHom X.data where
   toFun f := by

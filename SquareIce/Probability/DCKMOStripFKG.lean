@@ -85,6 +85,31 @@ theorem referenceStripProbability_limit_antitone_fkg {n M : ℕ}
   have hv : v ≤ (φ j : ℤ) := by omega
   exact referenceStripProbability_window_antitone_fkg href hpar hbound hu hv P Q hP hQ
 
+/-- Increasing window events are positively associated as well, by
+applying the decreasing-event inequality to their complements. -/
+theorem referenceStripProbability_limit_monotone_fkg {n M : ℕ}
+    {ref : stripFaces n → ℤ} (href : IsHeightOn (stripFaces n) ref)
+    (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
+    (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ))
+    {ν : ProbabilityMeasure (StripHeights ref)} {φ : ℕ → ℕ} (hφ : StrictMono φ)
+    (hν : Tendsto (fun j => referenceStripProbability href hpar hbound
+      (-(φ j : ℤ)) (φ j : ℤ)) atTop (𝓝 ν))
+    {u v : ℤ} (P Q : (stripRectangle u v n → ℤ) → Prop) (hP : Monotone P) (hQ : Monotone Q) :
+    let μ : Measure (StripHeights ref) := ν
+    let A := {h | P (restrictToStripRectangle h.1)}
+    let B := {h | Q (restrictToStripRectangle h.1)}
+    μ.real A * μ.real B ≤ μ.real (A ∩ B) := by
+  intro μ A B
+  have hmA : MeasurableSet A := (isClopen_strip_window P).1.measurableSet
+  have hmB : MeasurableSet B := (isClopen_strip_window Q).1.measurableSet
+  have h := referenceStripProbability_limit_antitone_fkg href hpar hbound hφ hν
+    (fun f => ¬ P f) (fun f => ¬ Q f) (fun _ _ hle hp h => hp (hP hle h)) (fun _ _ hle hq h => hq (hQ hle h))
+  change μ.real Aᶜ * μ.real Bᶜ ≤ μ.real (Aᶜ ∩ Bᶜ) at h
+  rw [← compl_union, measureReal_compl hmA, measureReal_compl hmB, measureReal_compl (hmA.union hmB),
+    probReal_univ] at h
+  have hu := measureReal_union_add_inter (μ := μ) (s := A) hmB (measure_ne_top μ _) (measure_ne_top μ _)
+  nlinarith only [h, hu]
+
 /-- Positive association for an increasing exhaustion of two events
 passes to their unions. -/
 theorem measureReal_mul_iUnion_le_inter_of_monotone {Ω : Type*} [MeasurableSpace Ω]

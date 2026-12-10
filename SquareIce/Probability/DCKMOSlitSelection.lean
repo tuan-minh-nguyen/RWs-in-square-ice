@@ -20,6 +20,57 @@ namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
 
 /-- A clipped portion of the augmented walk depends only on its vertices
 and edges. The same portion works for every height with that extremal walk. -/
+theorem exists_clipped_portion_of_leftmost_for_any_entrances {l r : ℤ} {n : ℕ} (hn : 1 < n)
+    {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
+    {w : latticeGraph.Walk (r, 0) (r, (n : ℤ))}
+    (hw : IsLeftmostStripCrossing l r n I J h k w) :
+    ∃ p : ClippedStripCrossing n, ∀ (I' J' : Set ℤ) (g : Lattice → ℤ),
+      (∀ x ∈ I', x < r ∧ g (x, 0) ≤ k) →
+      (∀ x ∈ J', x < r ∧ g (x, (n : ℤ)) ≤ k) →
+      IsLeftmostStripCrossing l r n I' J' g k w →
+      p.start.1 ∈ I' ∧ p.finish.1 ∈ J' ∧
+        ∀ x ∈ p.walk.support, x.1 ∈ Set.Ico l r ∧ g x ≤ k := by
+  have hCn : ¬ (stripRightClosingArc r n).Nil := by
+    intro h
+    have hh : (n : ℤ) = 0 := congrArg Prod.snd h.eq
+    omega
+  have hwpath := Walk.IsCycle.isPath_of_append_left hCn hw.1.isCycle
+  obtain ⟨a, b, q, ha, hb, hpath, hS, hE, h₀, h₁⟩ := exists_clipped_stripCrossing w hwpath rfl rfl
+  let p : ClippedStripCrossing n :=
+    ⟨a, b, q, ha, hb, hpath, fun _ hx => (hw.1.support_mem _ (hS hx)).1.2, h₀, h₁⟩
+  refine ⟨p, fun I' J' g hI hJ hg => ?_⟩
+  obtain ⟨haI, hbJ, hbox⟩ := clipped_stripCrossing_of_boundaryCrossing hn hI hJ hg.1 q ha hb hS hE h₀ h₁
+  exact ⟨haI, hbJ, fun x hx => ⟨(hbox x hx).1.1, (hbox x hx).2⟩⟩
+
+theorem exists_clipped_portion_of_rightmost_for_any_entrances {l r : ℤ} {n : ℕ} (hn : 1 < n)
+    {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
+    {w : latticeGraph.Walk (-l, 0) (-l, (n : ℤ))}
+    (hw : IsRightmostStripCrossing l r n I J h k w) :
+    ∃ p : ClippedStripCrossing n, ∀ (I' J' : Set ℤ) (g : Lattice → ℤ),
+      (∀ x ∈ I', l < x ∧ g (x, 0) ≤ k) →
+      (∀ x ∈ J', l < x ∧ g (x, (n : ℤ)) ≤ k) →
+      IsRightmostStripCrossing l r n I' J' g k w →
+      p.start.1 ∈ I' ∧ p.finish.1 ∈ J' ∧
+        ∀ x ∈ p.walk.support, x.1 ∈ Set.Ioc l r ∧ g x ≤ k := by
+  obtain ⟨q, hq⟩ := exists_clipped_portion_of_leftmost_for_any_entrances hn hw
+  refine ⟨q.reflectVertical, fun I' J' g hI hJ hg => ?_⟩
+  obtain ⟨ha, hb, hbox⟩ := hq ((fun x : ℤ => -x) ⁻¹' I') ((fun x : ℤ => -x) ⁻¹' J') (g ∘ verticalFaceReflection 0)
+    (fun x hx => ⟨by have := (hI (-x) hx).1; omega, by
+      simpa [Function.comp_def, verticalFaceReflection] using (hI (-x) hx).2⟩)
+    (fun x hx => ⟨by have := (hJ (-x) hx).1; omega, by
+      simpa [Function.comp_def, verticalFaceReflection] using (hJ (-x) hx).2⟩) hg
+  refine ⟨?_, ?_, fun x hx => ?_⟩
+  · change 2 * 0 - q.start.1 ∈ I'
+    simpa using ha
+  · change 2 * 0 - q.finish.1 ∈ J'
+    simpa using hb
+  obtain ⟨⟨hlo, hhi⟩, hh⟩ := hbox _ ((mem_walk_map_verticalReflection_support q.walk 0 x).mp hx)
+  change -r ≤ 2 * 0 - x.1 at hlo
+  change 2 * 0 - x.1 < -l at hhi
+  exact ⟨⟨by omega, by omega⟩, by simpa [Function.comp_def] using hh⟩
+
+/-- A clipped portion of the augmented walk depends only on its vertices
+and edges. The same portion works for every height with that extremal walk. -/
 theorem exists_clipped_portion_of_leftmost {l r : ℤ} {n : ℕ} (hn : 1 < n)
     {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
     {w : latticeGraph.Walk (r, 0) (r, (n : ℤ))}
@@ -30,17 +81,8 @@ theorem exists_clipped_portion_of_leftmost {l r : ℤ} {n : ℕ} (hn : 1 < n)
       IsLeftmostStripCrossing l r n I J g k w →
       p.start.1 ∈ I ∧ p.finish.1 ∈ J ∧
         ∀ x ∈ p.walk.support, x.1 ∈ Set.Ico l r ∧ g x ≤ k := by
-  have hCn : ¬ (stripRightClosingArc r n).Nil := by
-    intro h
-    have hh : (n : ℤ) = 0 := congrArg Prod.snd h.eq
-    omega
-  have hwpath := Walk.IsCycle.isPath_of_append_left hCn hw.1.isCycle
-  obtain ⟨a, b, q, ha, hb, hpath, hS, hE, h₀, h₁⟩ := exists_clipped_stripCrossing w hwpath rfl rfl
-  let p : ClippedStripCrossing n :=
-    ⟨a, b, q, ha, hb, hpath, fun _ hx => (hw.1.support_mem _ (hS hx)).1.2, h₀, h₁⟩
-  refine ⟨p, fun g hI hJ hg => ?_⟩
-  obtain ⟨haI, hbJ, hbox⟩ := clipped_stripCrossing_of_boundaryCrossing hn hI hJ hg.1 q ha hb hS hE h₀ h₁
-  exact ⟨haI, hbJ, fun x hx => ⟨(hbox x hx).1.1, (hbox x hx).2⟩⟩
+  obtain ⟨p, hp⟩ := exists_clipped_portion_of_leftmost_for_any_entrances hn hw
+  exact ⟨p, hp I J⟩
 
 theorem exists_clipped_portion_of_rightmost {l r : ℤ} {n : ℕ} (hn : 1 < n)
     {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
@@ -52,22 +94,8 @@ theorem exists_clipped_portion_of_rightmost {l r : ℤ} {n : ℕ} (hn : 1 < n)
       IsRightmostStripCrossing l r n I J g k w →
       p.start.1 ∈ I ∧ p.finish.1 ∈ J ∧
         ∀ x ∈ p.walk.support, x.1 ∈ Set.Ioc l r ∧ g x ≤ k := by
-  obtain ⟨q, hq⟩ := exists_clipped_portion_of_leftmost hn hw
-  refine ⟨q.reflectVertical, fun g hI hJ hg => ?_⟩
-  obtain ⟨ha, hb, hbox⟩ := hq (g ∘ verticalFaceReflection 0)
-    (fun x hx => ⟨by have := (hI (-x) hx).1; omega, by
-      simpa [Function.comp_def, verticalFaceReflection] using (hI (-x) hx).2⟩)
-    (fun x hx => ⟨by have := (hJ (-x) hx).1; omega, by
-      simpa [Function.comp_def, verticalFaceReflection] using (hJ (-x) hx).2⟩) hg
-  refine ⟨?_, ?_, fun x hx => ?_⟩
-  · change 2 * 0 - q.start.1 ∈ I
-    simpa using ha
-  · change 2 * 0 - q.finish.1 ∈ J
-    simpa using hb
-  obtain ⟨⟨hlo, hhi⟩, hh⟩ := hbox _ ((mem_walk_map_verticalReflection_support q.walk 0 x).mp hx)
-  change -r ≤ 2 * 0 - x.1 at hlo
-  change 2 * 0 - x.1 < -l at hhi
-  exact ⟨⟨by omega, by omega⟩, by simpa [Function.comp_def] using hh⟩
+  obtain ⟨p, hp⟩ := exists_clipped_portion_of_rightmost_for_any_entrances hn hw
+  exact ⟨p, hp I J⟩
 
 theorem isLeftmostStripCrossing_unique {l r : ℤ} {n : ℕ} (hlr : l < r) (hn : 1 < n)
     {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
