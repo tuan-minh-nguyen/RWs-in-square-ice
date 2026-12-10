@@ -19,7 +19,7 @@ import SquareIce.Probability.DCKMOSlitBound
 import SquareIce.Probability.DCKMOAbsoluteStripFKG
 import SquareIce.Probability.DCKMOBridgeSigns
 import SquareIce.Probability.DCKMOUntrimmedCrossing
-import SquareIce.Probability.DCKMOFlatStripAnnulus
+import SquareIce.Probability.DCKMOStripSquareLaw
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -235,4 +235,6 @@ audit_module_axioms SquareIce.Probability.DCKMOFlatStripCircuit
 audit_module_axioms SquareIce.Probability.DCKMOCycleWinding
 audit_module_axioms SquareIce.Probability.DCKMOContinuousCycle
 audit_module_axioms SquareIce.Probability.DCKMOFlatStripAnnulus
+audit_module_axioms SquareIce.Probability.DCKMOSquareScaleComparison
+audit_module_axioms SquareIce.Probability.DCKMOStripSquareLaw
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

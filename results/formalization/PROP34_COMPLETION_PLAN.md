@@ -133,15 +133,15 @@ conditioning event.
 
 Start from `eventually_cylinder_alternating_exploration_bethe_lower`
 and `exists_planar_component_laws`. The latter gives a uniform planar
-law for each component and actual high diagonal crossings between
-two prescribed rows. To build the domains of DCKMO Section 4.2, extract the
-left and right boundary paths from the lifted component, including
-the source faces adjoining it at a corner. Lift such a face using
-the two edge steps around the common corner. Check agreement of the
-two lifts and distinguish the faces in the already revealed set from
-any faces in other unrevealed components. If extra values must be
-exposed, use the component product law and verify that those
-values meet the boundary comparison. Construct the lowest
+law for each component and a high diagonal crossing between any
+two prescribed rows. Using `exists_intermediate_unrevealed_face`
+at each corner step before lifting, we can retain the ordinary
+walk in the same unrevealed component and in the same interval of
+rows. The intermediate face has the row of the first face of the
+step and height at least $k-1$. To obtain the boundary paths, we
+must also lift the fixed faces adjoining the component at a corner
+and verify consistency with the existing lifts of edge neighbours.
+Construct the lowest
 traversing component in each triple of slices and the three
 subregions cut out there. Prove the separation statements by
 boundary order and first and last hits along the two boundary paths.
@@ -668,35 +668,47 @@ flat square. With $K=3359232$ we obtain a circuit at height at least
 $102$ for every even $n\ge K$ with the lower bound expressed through
 the middle-strip crossing probability at height $K-1$.
 
-For the exact source square of radius $2r$, take an even strip scale
-$n=2\lfloor(r-1)/12\rfloor$ and put $d=r-6n$. Then $1\le d\le12$.
-Use the long rectangle with half-width $R=2r-3n$ and height $3n$.
-Its width $18n+4d$ is at most $18n+48$, which lies below the existing
-chain length $4000w$ for the scales in the strip estimate. Retain
-this width in the restriction at the end of the long-crossing proof.
-The two side squares still have side length $3n$. The full outer
-square has radius $R+3n=2r$, and the real inner and outer circuit
-radii after the half-unit comparison are $R-3n-1=r+d-1$ and
-$R+1\le2r$. Translate the square to the origin. The translating
-vector has even sum, so the translation preserves the checkerboard
-boundary values. This supplies the exact radii and finite-law carrier
-required by the source application. The cylinder estimate of Section
-2 and the law transfers of Sections 3–4 remain to obtain the tails
-under $\pi$.
+### Exact finite-square probability
 
-## Verification
+Using one intermediate face for each diagonal step, we obtain an
+ordinary walk inside the middle strip. The intermediate face is
+adjacent to a face of the diagonal crossing, so its height is at
+least the prescribed height minus one. Repeated successive faces
+require no step. See `middleStripVerticalEvent_of_diagonalCrossing`.
 
-We can check the strip geometry and the finite probability transfers
-independently. Keep the probability transfer modules downstream of
-the geometric definitions and retain the current source-facing
-carriers. For each added result, check the boundary and parity
-conventions in a direct application, build its import closure with
-the pinned toolchain, and inspect its axiom dependencies. The status
-fields below apply to the declarations of this batch.
+Using the translation by $-(9n,12n)$ at even $n$, we preserve adjacency,
+ray parity and the prescribed heights $0,1$. The bijection of compatible
+heights preserves the normalized uniform probability. The circuit
+then surrounds the origin on the centred square of radius $12n$.
+See `flatStripSquareHighCircuitProbability_le_flatSquare`.
 
-```text
-DRAFT_ANCHORS: 0
-UNREGISTERED_SORRIES: 0
-DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 0
-```
+For the DKKLM square at radius $r$, take
+$n=2\lfloor(r+12)/12\rfloor$. Then $r+1\le6n\le r+12$.
+For $r\ge38$, the real annulus of radii $6n-1$ and $9n+1$ lies inside
+the annulus of radii $r-1/2$ and $2r$, and the circuit surrounds the
+smaller inner square. The DKKLM face domain is
+`squareFaces (-2*r-1) (4*r+1)`. Every face on its perimeter is at
+lattice distance at most $24$ from the perimeter of the centred
+square of radius $12n$. Unit height increments therefore bound the
+absolute value of the smaller perimeter trace by $25$.
+
+Using the exact conditional law given the perimeter and the signed
+boundary comparison with an even shift of $26$, we compare the two
+flat laws. With $K=4167936$ in the strip estimate we obtain a circuit
+at height $129$ on the larger square. The comparison then gives a
+circuit at height $103$ on the DKKLM square, and hence the required
+height-$102$ probability. See
+`flatSquareCircuitProbability_le_of_nested_squares` and
+`flatSquareCircuitProbability_height102_ge_middleStrip`.
+
+### Remaining probability estimates
+
+The cylinder estimate has a finite-width error and a quadratic Bethe
+bound. For the uniform middle-strip estimate we still need the
+traversing quads and the conditional comparisons in DCKMO Lemmas
+4.3–4.5. On the plane we still need the uniform conditioned circuit
+bound and the buffered rectangle exploration of DKKLM Lemma 19.1.
+Using these two plane estimates, the existing theorem
+`exists_rectangularLimit_crossing_and_arm_tails_of_large_scale_estimates`
+proves the two manuscript bounds on the arrow law under the existing
+torus-limit and colour-law inputs.

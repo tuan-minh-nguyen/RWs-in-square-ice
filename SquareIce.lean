@@ -2061,6 +2061,8 @@ import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
 import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
+import SquareIce.Probability.DCKMOSquareScaleComparison
+import SquareIce.Probability.DCKMOStripSquareLaw
 import SquareIce.Probability.DKKLMSquareIntermediateCircuits
 import SquareIce.Probability.DKKLMSquarePolarWindow
 import SquareIce.Probability.DKKLMSquarePeriodicCircuitLaw

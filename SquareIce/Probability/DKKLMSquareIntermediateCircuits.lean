@@ -1,4 +1,5 @@
 import SquareIce.Probability.DKKLMSquareCircuitLaw
+import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.TorusLimit.DKKLMIntermediateLevelSeparation
 import SquareIce.Analysis.ReversibleHeightSource
 import SquareIce.Components.ActualContinuousCircuitDefect

@@ -1,4 +1,4 @@
-import SquareIce.Probability.DKKLMSquareEnclosure
+import SquareIce.Probability.DKKLMSquareRegion
 
 set_option warningAsError true
 
@@ -136,7 +136,8 @@ private theorem squareTrace_shift_ge_flat (a m : ℤ)
   change levelFloorValue 0 u ≤ _
   omega
 
-private theorem planarSignedUniformMeasure_real_mono_boundary {D : Set Lattice} [Fintype D]
+/-- Signed boundary monotonicity for the probability of an increasing event. -/
+theorem planarSignedUniformMeasure_real_mono_boundary {D : Set Lattice} [Fintype D]
     (C C' : PlanarBoundaryData D) [Admissible C] [Admissible C']
     (hCC' : SignedBoundaryOrder C C') (A : Set (PlanarHeight D)) (hA : IncreasingEvent A) :
     (planarSignedUniformMeasure C).real ((fun g => g.1) ⁻¹' A) ≤
@@ -151,6 +152,17 @@ def flatSquareCircuitProbability (a m : ℤ) (hm : 0 ≤ m) (r R : ℝ) (k : ℤ
   let : Admissible (squareFlatBoundary a m).data := squareFlatBoundary_admissible a m hm
   (planarSignedUniformMeasure (squareFlatBoundary a m).data).real
     ((fun g => g.1) ⁻¹' positiveSquareAnnulusCircuitEvent (squareFaces a m) r R k)
+
+/-- Raising the circuit height decreases the flat-square probability. -/
+theorem flatSquareCircuitProbability_antitone (a m : ℤ) (hm : 0 ≤ m) (r R : ℝ) :
+    Antitone (flatSquareCircuitProbability a m hm r R) := by
+  intro s t hst
+  unfold flatSquareCircuitProbability
+  refine measureReal_mono ?_ (measure_ne_top _ _)
+  rintro g ⟨v, p, hp, h⟩
+  refine ⟨v, p, hp, fun w hw => ?_⟩
+  obtain ⟨hd, ht⟩ := h w hw
+  exact ⟨hd, hst.trans ht⟩
 
 /-- Under the outer zero even boundary, every realized perimeter trace
 gives a conditional circuit probability at least the flat-square probability
