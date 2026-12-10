@@ -15,6 +15,9 @@ import SquareIce.Probability.DCKMOSlitSquare
 import SquareIce.Probability.DCKMOSlitReflection
 import SquareIce.Probability.DCKMOSlitWitnessComparison
 import SquareIce.Probability.DCKMOSlitConditional
+import SquareIce.Probability.DCKMOSlitBound
+import SquareIce.Probability.DCKMOAbsoluteStripFKG
+import SquareIce.Probability.DCKMOBridgeSigns
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -116,6 +119,17 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.measurableSet_traceObservation
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.strip_high_probability_on_trace_le_half
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.strip_high_probability_given_selected_crossings_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_high_probability_on_six_witnesses_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_high_probability_on_witnesses_le_half
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_slitHighEvent_le_one_sub_sixth
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.clippedStripCrossingEvent_limit_cbc
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.clippedStripCrossingEvents_low_fkg
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.aligned_even_slit_probability_le
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.offset_even_slit_probability_le
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.highSlitCrossing_probability_le
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_greatestSlitProbability_high_crossing_le
+#check @referenceStripProbability_limit_absolute_fkg_iUnion
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.signedFibre_card_le_four_mul_card_positive_pair
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
@@ -146,4 +160,14 @@ audit_module_axioms SquareIce.Probability.DCKMOSlitSquare
 audit_module_axioms SquareIce.Probability.DCKMOSlitReflection
 audit_module_axioms SquareIce.Probability.DCKMOSlitWitnessComparison
 audit_module_axioms SquareIce.Probability.DCKMOSlitConditional
+audit_module_axioms SquareIce.Probability.DCKMOSlitSelection
+audit_module_axioms SquareIce.Probability.DCKMOSlitEstimate
+audit_module_axioms SquareIce.Probability.DCKMOStripOrder
+audit_module_axioms SquareIce.Probability.DCKMOSlitFKG
+audit_module_axioms SquareIce.Probability.DCKMOStripTransport
+audit_module_axioms SquareIce.Probability.DCKMOSlitAligned
+audit_module_axioms SquareIce.Probability.DCKMOSlitBound
+audit_module_axioms SquareIce.Probability.DCKMOStripFKG
+audit_module_axioms SquareIce.Probability.DCKMOAbsoluteStripFKG
+audit_module_axioms SquareIce.Probability.DCKMOBridgeSigns
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

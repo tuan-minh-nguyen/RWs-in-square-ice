@@ -342,6 +342,62 @@ theorem latticeWalkRayParity_at_bottom_of_clipped {a b : Lattice} (p : latticeGr
       he, verticalRayWeight_vertical]
     simp
 
+private theorem latticeWalkRayParity_at_top_of_reverseClipped {a b : Lattice} (p : latticeGraph.Walk b a)
+    (hp : p.IsPath) (hab : a.2 < b.2) (hhi : ∀ x ∈ p.support, x.2 ≤ b.2)
+    (hcontact : ∀ x ∈ p.support, x.2 = b.2 → x = b) (i : ℤ) :
+    latticeWalkRayParity p (i, b.2) = if b.1 < i then 1 else 0 := by
+  cases p with
+  | nil => exact (lt_irrefl _ hab).elim
+  | @cons _ v _ hbv q =>
+    have hn : b ∉ q.support := (List.nodup_cons.mp hp.support_nodup).1
+    have hv : v ∈ (Walk.cons hbv q).support := by simp
+    have hrel : v.2 < b.2 :=
+      lt_of_le_of_ne (hhi v hv) (fun h => hbv.ne (hcontact v hv h).symm)
+    have he : north v = b := by
+      rcases (show ColoringAdjacent b v from hbv) with h | h | h | h
+      · have h' := congrArg (fun x : Lattice => x.2) h
+        change v.2 = b.2 at h'
+        omega
+      · have h' := congrArg (fun x : Lattice => x.2) h
+        change v.2 = b.2 at h'
+        omega
+      · have h' : v.2 = b.2 + 1 := congrArg Prod.snd h
+        omega
+      · exact h
+    have hcol := congrArg (fun x : Lattice => x.1) he
+    change v.1 = b.1 at hcol
+    have hrow : v.2 + 1 = b.2 := congrArg Prod.snd he
+    have htail (x : Lattice) (hx : x ∈ q.support) : x.2 ≠ b.2 :=
+      fun h => hn (hcontact x (List.mem_cons.mpr (Or.inr hx)) h ▸ hx)
+    have hz : (q.edges.map (verticalRayWeight (i, b.2))).sum = 0 := by
+      rw [sum_map_edges_congr q (g := fun _ => 0)]
+      · simp
+      · intro e he'
+        induction e using Sym2.inductionOn with
+        | hf x y =>
+          have hx := htail x (q.fst_mem_support_of_mem_edges he')
+          have hy := htail y (q.snd_mem_support_of_mem_edges he')
+          simp only [verticalRayWeight, Sym2.lift_mk]
+          apply if_neg
+          omega
+    have hw : verticalRayWeight (i, b.2) s(b, v) = if b.1 < i then 1 else 0 := by
+      calc
+        verticalRayWeight (i, b.2) s(b, v) = verticalRayWeight (i, b.2) s(v, north v) :=
+          congrArg (verticalRayWeight (i, b.2)) (Sym2.eq_swap.trans (congrArg (fun z => s(v, z)) he.symm))
+        _ = _ := by rw [verticalRayWeight_vertical, hcol, hrow]; simp
+    rw [latticeWalkRayParity, Walk.edges_cons, List.map_cons, List.sum_cons, hz, add_zero, hw]
+
+/-- At its final row a path meeting that row only at the endpoint
+has ray parity determined by the order relative to the endpoint. -/
+theorem latticeWalkRayParity_at_top_of_clipped {a b : Lattice} (p : latticeGraph.Walk a b)
+    (hp : p.IsPath) (hab : a.2 < b.2) (hhi : ∀ x ∈ p.support, x.2 ≤ b.2)
+    (hcontact : ∀ x ∈ p.support, x.2 = b.2 → x = b) (i : ℤ) :
+    latticeWalkRayParity p (i, b.2) = if b.1 < i then 1 else 0 := by
+  rw [← latticeWalkRayParity_reverse]
+  exact latticeWalkRayParity_at_top_of_reverseClipped p.reverse hp.reverse hab
+    (fun x hx => hhi x (by simpa only [Walk.support_reverse, List.mem_reverse] using hx))
+    (fun x hx => hcontact x (by simpa only [Walk.support_reverse, List.mem_reverse] using hx)) i
+
 /-- The primal vertices between the faces of a closed lattice walk,
 defined by the parity of the number of edges hit by a ray. -/
 def latticeCycleInterior {a : Lattice} (γ : latticeGraph.Walk a a) : Set Lattice :=

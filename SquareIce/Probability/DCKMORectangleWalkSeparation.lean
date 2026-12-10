@@ -165,6 +165,36 @@ theorem faceRayParity_of_disjoint_stripCrossings {a b u v : Lattice}
   rw [← h, faceRayParity, hcell]
   exact latticeWalkRayParity_at_bottom_of_clipped p hp hab hP hcontact u.1
 
+/-- Two clipped strip crossings whose endpoints have opposite
+horizontal orders on the two rows must meet. -/
+theorem stripCrossings_intersect_of_reversed_order {a b u v : Lattice}
+    (p : latticeGraph.Walk a b) (hp : p.IsPath) (hab : a.2 < b.2)
+    (hP : ∀ x ∈ p.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2)
+    (hbot : ∀ x ∈ p.support, x.2 = a.2 → x = a)
+    (htop : ∀ x ∈ p.support, x.2 = b.2 → x = b)
+    (q : latticeGraph.Walk u v) (hu : u.2 = a.2) (hv : v.2 = b.2)
+    (hQ : ∀ x ∈ q.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2)
+    (hord : (a.1 ≤ u.1 ∧ v.1 ≤ b.1) ∨ (u.1 ≤ a.1 ∧ b.1 ≤ v.1)) :
+    ∃ x ∈ p.support, x ∈ q.support := by
+  by_contra hnone
+  have havoid (x : Lattice) (hx : x ∈ q.support) : x ∉ p.support :=
+    fun h => hnone ⟨x, h, hx⟩
+  have ha : a.1 ≠ u.1 := fun h =>
+    havoid u q.start_mem_support (Prod.ext h hu.symm ▸ p.start_mem_support)
+  have hb : b.1 ≠ v.1 := fun h =>
+    havoid v q.end_mem_support (Prod.ext h hv.symm ▸ p.end_mem_support)
+  have h := faceRayParity_of_disjoint_stripCrossings p hp hab (fun x hx => (hP x hx).1)
+    hbot q hu hQ havoid v q.end_mem_support
+  have hv' : faceRayCell b.2 v = (v.1, b.2) :=
+    Prod.ext rfl (by change min (v.2 + 1) b.2 = b.2; rw [hv]; omega)
+  rw [faceRayParity, hv', latticeWalkRayParity_at_top_of_clipped p hp hab
+    (fun x hx => (hP x hx).2) htop] at h
+  rcases hord with h₁ | h₁
+  · rw [if_neg (by omega : ¬ b.1 < v.1), if_pos (by omega : a.1 < u.1)] at h
+    exact zero_ne_one h
+  · rw [if_pos (by omega : b.1 < v.1), if_neg (by omega : ¬ a.1 < u.1)] at h
+    exact one_ne_zero h
+
 /-- A walk joining two bottom faces on opposite sides of a vertical
 crossing meets that crossing. The bottom-to-bottom walk may return
 to the bottom row between its endpoints. -/

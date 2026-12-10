@@ -85,6 +85,28 @@ theorem referenceStripProbability_limit_antitone_fkg {n M : ℕ}
   have hv : v ≤ (φ j : ℤ) := by omega
   exact referenceStripProbability_window_antitone_fkg href hpar hbound hu hv P Q hP hQ
 
+/-- Positive association for an increasing exhaustion of two events
+passes to their unions. -/
+theorem measureReal_mul_iUnion_le_inter_of_monotone {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] {A C : ℕ → Set Ω}
+    (hA : Monotone A) (hC : Monotone C) (h : ∀ j, μ.real (A j) * μ.real (C j) ≤ μ.real (A j ∩ C j)) :
+    μ.real (⋃ j, A j) * μ.real (⋃ j, C j) ≤ μ.real ((⋃ j, A j) ∩ ⋃ j, C j) := by
+  have hinter : ((⋃ j, A j) ∩ ⋃ j, C j) = ⋃ j, A j ∩ C j := by
+    ext h
+    simp only [Set.mem_inter_iff, Set.mem_iUnion]
+    constructor
+    · rintro ⟨⟨i, hi⟩, ⟨j, hj⟩⟩
+      exact ⟨max i j, hA (le_max_left _ _) hi, hC (le_max_right _ _) hj⟩
+    · rintro ⟨j, hj, hj'⟩
+      exact ⟨⟨j, hj⟩, ⟨j, hj'⟩⟩
+  have ht {S : ℕ → Set Ω} (hs : Monotone S) :
+      Tendsto (fun j => μ.real (S j)) atTop (𝓝 (μ.real (⋃ j, S j))) :=
+    (ENNReal.tendsto_toReal (measure_ne_top μ _)).comp (tendsto_measure_iUnion_atTop hs)
+  rw [hinter]
+  exact le_of_tendsto_of_tendsto' ((ht hA).mul (ht hC))
+    (ht (fun _ _ hij => Set.inter_subset_inter (hA hij) (hC hij)))
+    h
+
 /-- Positive association also holds for increasing unions of decreasing
 window events. In particular, bounded-width approximations may be taken
 before passing to a crossing event in the whole strip. -/
@@ -105,20 +127,7 @@ theorem referenceStripProbability_limit_antitone_fkg_iUnion {n M : ℕ}
       (ν : Measure (StripHeights ref)).real ((⋃ j, A j) ∩ ⋃ j, C j) := by
   intro A C hA hC
   let μ : Measure (StripHeights ref) := ν
-  have hinter : ((⋃ j, A j) ∩ ⋃ j, C j) = ⋃ j, A j ∩ C j := by
-    ext h
-    simp only [Set.mem_inter_iff, Set.mem_iUnion]
-    constructor
-    · rintro ⟨⟨i, hi⟩, ⟨j, hj⟩⟩
-      exact ⟨max i j, hA (le_max_left _ _) hi, hC (le_max_right _ _) hj⟩
-    · rintro ⟨j, hj, hj'⟩
-      exact ⟨⟨j, hj⟩, ⟨j, hj'⟩⟩
-  have ht {S : ℕ → Set (StripHeights ref)} (hs : Monotone S) :
-      Tendsto (fun j => μ.real (S j)) atTop (𝓝 (μ.real (⋃ j, S j))) :=
-    (ENNReal.tendsto_toReal (measure_ne_top μ _)).comp (tendsto_measure_iUnion_atTop hs)
-  rw [hinter]
-  exact le_of_tendsto_of_tendsto' ((ht hA).mul (ht hC))
-    (ht (fun _ _ hij => Set.inter_subset_inter (hA hij) (hC hij)))
+  exact measureReal_mul_iUnion_le_inter_of_monotone μ hA hC
     (fun j => referenceStripProbability_limit_antitone_fkg href hpar hbound hφ hν
       (P j) (Q j) (hP j) (hQ j))
 

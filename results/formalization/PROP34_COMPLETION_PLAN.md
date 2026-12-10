@@ -477,15 +477,66 @@ fixed heights on the strip rows and the low heights on the two paths.
 `strip_high_probability_given_selected_crossings_le_half` averages
 over the countable set of realised traces for fixed selected paths.
 
-To conclude (3.7), we must sum over the selected crossings of the
-original strip event. This requires choosing the clipped portions
-from the extremal paths and proving that the resulting events cover
-the configurations with the central high crossing. Using the two
-low paths up to a common face, we obtain a walk joining their
-bottom endpoints. The central high crossing would have to meet
-this walk, so `ClippedStripCrossing.disjoint_of_crossing_between`
-excludes the intersecting case. The later gluing and tail estimates
-remain open.
+## The uniform slit estimate
+
+Using the two selected extremal paths, we choose their clipped portions
+from their walks. The choices depend only on the paths. When the
+central high crossing occurs, the two low crossings are disjoint.
+Otherwise the two low crossings joined up to a common face would
+connect opposite sides of the central crossing on the bottom row
+without meeting it. We sum over the disjoint events of each extremal
+pair in `slit_high_probability_on_six_witnesses_le_half`. We then send
+the artificial left and right sides to infinity and obtain
+`exists_slitHighEvent_le_one_sub_sixth`, the probability deficit for one of the
+three high crossings in the clipped version of DCKMO (3.6).
+
+Using the strip comparison for signed heights, horizontal translation
+and height reflection, we compare each of the three high crossings
+and each of the four low excursions to the single-slit law. Using
+association for the four low events, we obtain
+`aligned_even_slit_probability_le`. If the single-slit high event
+has probability greater than $1/2$, some excursion has probability
+greater than $1/6$, so the four low events in the auxiliary law have
+joint probability at least $(1/6)^4$.
+
+We obtain `offset_even_slit_probability_le` by comparing nearby slits
+to an aligned slit of width $4w$. For distant slits we reflect the
+strip horizontally and the heights about half the cap. The resulting
+low crossing and the original high crossing have opposite endpoint
+orders, so they cannot coexist. A bottom slit of width at most one
+has height at most two at both endpoints. Using the next even cap
+and the exclusion of off-slit row contacts from high crossings, we
+obtain `highSlitCrossing_probability_le` with the constants
+$\delta=1/68$ and $c=1/7776$. The integer threshold is
+$\lceil(1-c)k
+ceil$. In
+`exists_greatestSlitProbability_high_crossing_le`, we construct
+the greatest boundary and its strip law and prove the crossing
+estimate directly for this law.
+
+## From the slit estimate to a bridge
+
+We have proved absolute-height association for the strip with a
+nonnegative reference height in
+`referenceStripProbability_limit_absolute_fkg_iUnion`. Using the
+equivalence of the actual height sets, we apply finite association
+to the absolute values before sending the rectangle widths to
+infinity. Using the component signs in each absolute fibre, we
+prove `signedFibre_card_le_four_mul_card_positive_pair`. This proves
+the factor $1/4$ in DCKMO Lemma 3.7 for fixed roots of the selected
+crossings. The same component sign applies along each crossing
+of positive absolute heights.
+
+For Lemma 3.7, we still need to select the two extremal absolute-height
+crossings in the central strip inside the taller strip and prove
+the conditional comparison on the actual exposed exterior. The
+least absolute exterior must realize the two prescribed high paths,
+and the reflected heights on the boundary of the region between them
+must satisfy the hypotheses for pushing the boundary to the strip.
+This will let us apply the slit estimate to the opposite crossing
+in that region. The gluing and circuit estimates in Sections 1 and 2,
+and the law identification and tail estimates in Sections 3 and 4,
+remain to be closed for the manuscript proposition.
 
 ## Verification
 

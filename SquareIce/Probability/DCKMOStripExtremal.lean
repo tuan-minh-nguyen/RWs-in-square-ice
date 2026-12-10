@@ -382,22 +382,22 @@ theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr :
   have hbr := (hbox b p.end_mem_support).1.1.2.le
   exact ⟨_, boundaryCrossing_stripCrossingClosure hlr hn p har hbr ha hb hI hJ hp hbox hbot htop⟩
 
-/-- An admissible augmented crossing contains an ordinary low crossing
-between the two prescribed intervals. The prescribed boundary values
-on these intervals must satisfy the height cutoff. -/
-theorem stripLowCrossing_of_boundaryCrossing {l r : ℤ} {n : ℕ} (hn : 1 < n)
+/-- Every clipped path of an admissible augmented crossing has the required
+entrance and exit and satisfies the height cutoff. This applies to a clipping
+chosen from the walk before observing any heights. -/
+theorem clipped_stripCrossing_of_boundaryCrossing {l r : ℤ} {n : ℕ} (hn : 1 < n)
     {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
     (hI : ∀ x ∈ I, x < r ∧ h (x, 0) ≤ k)
     (hJ : ∀ x ∈ J, x < r ∧ h (x, (n : ℤ)) ≤ k)
     {w : latticeGraph.Walk (r, 0) (r, (n : ℤ))}
     (hw : BoundaryCrossing (stripRightClosingArc r n) (stripExtremalVertices l r n h k)
-      (stripEntranceEdges n I J) w) : StripLowCrossing l r n I J h k := by
-  have hCn : ¬ (stripRightClosingArc r n).Nil := by
-    intro h
-    have hh : (n : ℤ) = 0 := congrArg Prod.snd h.eq
-    omega
-  have hwpath := Walk.IsCycle.isPath_of_append_left hCn hw.isCycle
-  obtain ⟨a, b, p, ha, hb, hp, hS, hE, h₀, h₁⟩ := exists_clipped_stripCrossing w hwpath rfl rfl
+      (stripEntranceEdges n I J) w)
+    {a b : Lattice} (p : latticeGraph.Walk a b) (ha : a.2 = 0) (hb : b.2 = n)
+    (hS : p.support ⊆ w.support) (hE : p.edges ⊆ w.edges)
+    (h₀ : ∀ x ∈ p.support, x.2 = 0 → x = a)
+    (h₁ : ∀ x ∈ p.support, x.2 = n → x = b) :
+    a.1 ∈ I ∧ b.1 ∈ J ∧
+      ∀ x ∈ p.support, x ∈ Set.Ico l r ×ˢ Set.Icc (0 : ℤ) n ∧ h x ≤ k := by
   have hpn : ¬ p.Nil := by
     intro h
     have he : a.2 = b.2 := congrArg Prod.snd h.eq
@@ -418,7 +418,7 @@ theorem stripLowCrossing_of_boundaryCrossing {l r : ℤ} {n : ℕ} (hn : 1 < n)
     (Sym2.mem_iff.mpr (Or.inl rfl)) ha ⟨_, Sym2.mem_iff.mpr (Or.inr rfl), hy₀⟩
   have htJ : b.1 ∈ J := (hw.edges_mem _ (hE he₁)).2 _
     (Sym2.mem_iff.mpr (Or.inr rfl)) hb ⟨_, Sym2.mem_iff.mpr (Or.inl rfl), hy₁⟩
-  refine ⟨a, b, p, ha, hbI, hb, htJ, hp, ?_, h₀, h₁⟩
+  refine ⟨hbI, htJ, ?_⟩
   intro x hx
   obtain ⟨hbox, hcases⟩ := hw.support_mem x (hS hx)
   have hlow : x.1 < r ∧ h x ≤ k := by
@@ -431,6 +431,25 @@ theorem stripLowCrossing_of_boundaryCrossing {l r : ℤ} {n : ℕ} (hn : 1 < n)
       exact heq ▸ hJ _ htJ
     · exact hinner
   exact ⟨⟨⟨hbox.1.1, hlow.1⟩, hbox.2⟩, hlow.2⟩
+
+/-- An admissible augmented crossing contains an ordinary low crossing
+between the two prescribed intervals. The prescribed boundary values
+on these intervals must satisfy the height cutoff. -/
+theorem stripLowCrossing_of_boundaryCrossing {l r : ℤ} {n : ℕ} (hn : 1 < n)
+    {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
+    (hI : ∀ x ∈ I, x < r ∧ h (x, 0) ≤ k)
+    (hJ : ∀ x ∈ J, x < r ∧ h (x, (n : ℤ)) ≤ k)
+    {w : latticeGraph.Walk (r, 0) (r, (n : ℤ))}
+    (hw : BoundaryCrossing (stripRightClosingArc r n) (stripExtremalVertices l r n h k)
+      (stripEntranceEdges n I J) w) : StripLowCrossing l r n I J h k := by
+  have hCn : ¬ (stripRightClosingArc r n).Nil := by
+    intro h
+    have hh : (n : ℤ) = 0 := congrArg Prod.snd h.eq
+    omega
+  have hwpath := Walk.IsCycle.isPath_of_append_left hCn hw.isCycle
+  obtain ⟨a, b, p, ha, hb, hp, hS, hE, h₀, h₁⟩ := exists_clipped_stripCrossing w hwpath rfl rfl
+  obtain ⟨hbI, htJ, hbox⟩ := clipped_stripCrossing_of_boundaryCrossing hn hI hJ hw p ha hb hS hE h₀ h₁
+  exact ⟨a, b, p, ha, hbI, hb, htJ, hp, hbox, h₀, h₁⟩
 
 /-- The left extremal crossing, with its two closing segments on the
 fixed rows. Its enclosed region contains the enclosed region of

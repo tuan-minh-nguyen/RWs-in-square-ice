@@ -18,7 +18,9 @@ open SquareIce.RaySpinkaPlanarFKG SquareIce.DCKMOQuadParity SquareIce.DCKMOStrip
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
 
-private def ClippedStripCrossing.reflectVertical {n : ℕ} (p : ClippedStripCrossing n) :
+/-- Reflection in the vertical axis preserves the two endpoint rows and the
+clipping condition. -/
+def ClippedStripCrossing.reflectVertical {n : ℕ} (p : ClippedStripCrossing n) :
     ClippedStripCrossing n where
   start := verticalFaceReflection 0 p.start
   finish := verticalFaceReflection 0 p.finish

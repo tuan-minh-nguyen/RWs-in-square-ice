@@ -2011,6 +2011,15 @@ import SquareIce.Probability.DCKMOSlitSquare
 import SquareIce.Probability.DCKMOSlitReflection
 import SquareIce.Probability.DCKMOSlitWitnessComparison
 import SquareIce.Probability.DCKMOSlitConditional
+import SquareIce.Probability.DCKMOSlitSelection
+import SquareIce.Probability.DCKMOSlitEstimate
+import SquareIce.Probability.DCKMOStripOrder
+import SquareIce.Probability.DCKMOSlitFKG
+import SquareIce.Probability.DCKMOStripTransport
+import SquareIce.Probability.DCKMOSlitAligned
+import SquareIce.Probability.DCKMOSlitBound
+import SquareIce.Probability.DCKMOAbsoluteStripFKG
+import SquareIce.Probability.DCKMOBridgeSigns
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion

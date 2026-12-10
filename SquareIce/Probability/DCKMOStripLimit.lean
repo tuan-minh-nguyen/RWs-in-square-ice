@@ -231,6 +231,123 @@ private theorem stripGeometricBound_tendsto_zero (n M : ℕ) :
   have h₁ : 1 - stripReferenceMass n M ^ 2 < 1 := sub_lt_self 1 (pow_pos hp 2)
   simpa only [mul_zero] using (tendsto_pow_atTop_nhds_zero_of_lt_one h₀ h₁).const_mul 2
 
+/-- A weak strip limit approximates every exact finite filling with the
+same row trace whenever the observation lies inside the specified buffer. -/
+theorem referenceStripProbability_limit_window_comparison {n M : ℕ} {ref : stripFaces n → ℤ}
+    (href : IsHeightOn (stripFaces n) ref) (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
+    (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ))
+    {μ : ProbabilityMeasure (StripHeights ref)} {φ : ℕ → ℕ} (hφ : StrictMono φ)
+    (hlim : Tendsto (fun j => referenceStripProbability href hpar hbound
+      (-(φ j : ℤ)) (φ j : ℤ)) atTop (𝓝 μ)) :
+      ∀ (u v : ℤ), u ≤ v → ∀ (k : ℕ) (E : (stripRectangle u v n → ℤ) → Prop),
+        let s := u - stripBlockSpacing n M * (k : ℤ)
+        let t := v + stripBlockSpacing n M * (k : ℤ)
+        ∀ (l r : ℤ) (hls : l ≤ s) (htr : t ≤ r)
+          (S : Set (stripRectangle l r n)) (f : stripRectangle l r n → ℤ),
+          (∀ x, x.1 ∈ stripBoundary n → x ∈ S ∧ f x = restrictToStripRectangle ref x) →
+          (∀ x ∈ S, x.1.1 ∈ Set.Icc s t → x.1 ∈ stripBoundary n) →
+          Nonempty (heightsWithTrace S f) →
+          let hl : l ≤ u := hls.trans (sub_le_self _ (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity)))
+          let hr : v ≤ r := (le_add_of_nonneg_right (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))).trans htr
+          let i := Set.inclusion (stripRectangle_subset n hl hr)
+          let A := heightsWithTrace S f
+          |(Nat.card {p : A // E (p.1 ∘ i)} : ℝ) / (Nat.card A : ℝ) -
+            (μ : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)}| ≤
+            2 * (1 - stripReferenceMass n M ^ 2) ^ k := by
+  let μs (j : ℕ) := referenceStripProbability href hpar hbound (-(j : ℤ)) (j : ℤ)
+  intro u v huv k E s t l r hls htr S f hrows hfixed hne hl hr i A
+  have hsu : s ≤ u := sub_le_self _ (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
+  have hvt : v ≤ t := le_add_of_nonneg_right (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
+  let _ : Nonempty A := hne
+  let _ : Finite A := finite_heightsWithTrace_strip (fun x hx => (hrows x (Or.inl hx)).1)
+    (fun x hx => by rw [(hrows x (Or.inl hx)).2]; exact hbound _ hx)
+  let C : Set (StripHeights ref) := {h | E (restrictToStripRectangle h.1)}
+  have hC : IsClopen C := isClopen_strip_window E
+  have htend : Tendsto (fun j => (μs (φ j) : Measure (StripHeights ref)).real C) atTop
+      (𝓝 ((μ : Measure (StripHeights ref)).real C)) := by
+    have h := ProbabilityMeasure.tendsto_measure_of_isClopen_of_tendsto hlim hC
+    simpa only [Function.comp_def, measureReal_def,
+      ← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure, ENNReal.coe_toReal] using
+      (NNReal.continuous_coe.tendsto _).comp h
+  apply le_of_tendsto (tendsto_const_nhds.sub htend).abs
+  filter_upwards [eventually_gt_atTop (s.natAbs + t.natAbs)] with j hj
+  let m := φ j
+  have hm : s.natAbs + t.natAbs < m := hj.trans_le hφ.le_apply
+  have hsl : -(m : ℤ) < s := by
+    have h := (abs_le.mp (le_of_eq (Int.abs_eq_natAbs s))).1
+    omega
+  have hrt : t < (m : ℤ) := by have h : t ≤ (t.natAbs : ℤ) := Int.le_natAbs; omega
+  let T := stripRectangleBoundary (-(m : ℤ)) (m : ℤ) n
+  let g := restrictToStripRectangle (l := -(m : ℤ)) (r := (m : ℤ)) ref
+  let _ : Nonempty (heightsWithTrace T g) := ⟨⟨g, restrictToStripRectangle_mem href hpar⟩⟩
+  let _ : Finite (heightsWithTrace T g) := finite_heightsWithTrace_strip (fun _ hx => Or.inl (Or.inl hx))
+    (fun x hx => hbound (Set.inclusion (stripRectangle_subset_stripFaces (-(m : ℤ)) (m : ℤ) n) x) hx)
+  have hb := abs_sub_finiteUniformMass_strip_of_clearance (S := S) (T := T) (f := f) (g := g)
+    href hpar hbound hrows (fun _ hx => ⟨Or.inl hx, rfl⟩) huv k E
+    hls htr hsl.le hrt.le hsu hvt hfixed
+    (fun x hx hst => hx.resolve_right (by have := hst.1; have := hst.2; omega))
+  change |(Nat.card {p : A // E (p.1 ∘ i)} : ℝ) / (Nat.card A : ℝ) -
+    (μs m : Measure (StripHeights ref)).real C| ≤ _
+  rw [referenceStripProbability_window href hpar hbound (hsl.le.trans hsu) (hvt.trans hrt.le) E]
+  exact hb
+
+/-- Any exhausting sequence of rectangles with the same two fixed
+rows has the same limiting probabilities for events on a fixed
+rectangle, even when its vertical sides are read from a different
+reference height. -/
+theorem referenceStripProbability_tendsto_window_of_rows {n M : ℕ}
+    {ref g : stripFaces n → ℤ} (href : IsHeightOn (stripFaces n) ref)
+    (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
+    (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ))
+    {ν : ProbabilityMeasure (StripHeights ref)} {φ : ℕ → ℕ} (hφ : StrictMono φ)
+    (hν : Tendsto (fun j => referenceStripProbability href hpar hbound
+      (-(φ j : ℤ)) (φ j : ℤ)) atTop (𝓝 ν))
+    (hg : IsHeightOn (stripFaces n) g) (hgpar : ∀ x, g x ≡ x.1.1 + x.1.2 [ZMOD 2])
+    (hrows : ∀ x : stripFaces n, x.1 ∈ stripBoundary n → g x = ref x)
+    (l r : ℕ → ℤ) (hl : Tendsto l atTop atBot) (hr : Tendsto r atTop atTop)
+    {u v : ℤ} (huv : u ≤ v) (E : (stripRectangle u v n → ℤ) → Prop) :
+    let hgb (x : stripFaces n) (hx : x.1.2 = 0) : |g x| ≤ (M : ℤ) := by
+      rw [hrows x (Or.inl hx)]
+      exact hbound x hx
+    Tendsto (fun j => (referenceStripProbability hg hgpar hgb (l j) (r j) :
+      Measure (StripHeights g)).real {p | E (restrictToStripRectangle p.1)})
+      atTop (𝓝 ((ν : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)})) := by
+  intro hgb
+  apply Metric.tendsto_nhds.2
+  intro ε hε
+  obtain ⟨k, hk⟩ := ((Metric.tendsto_nhds.1 (stripGeometricBound_tendsto_zero n M)) ε hε).exists
+  let s := u - stripBlockSpacing n M * (k : ℤ)
+  let t := v + stripBlockSpacing n M * (k : ℤ)
+  filter_upwards [tendsto_atBot.1 hl (s - 1), tendsto_atTop.1 hr (t + 1)] with j hlj hrj
+  have hls : l j ≤ s := hlj.trans (by omega)
+  have htr : t ≤ r j := (by omega : t ≤ t + 1).trans hrj
+  have hsu : s ≤ u := sub_le_self _ (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
+  have hvt : v ≤ t := le_add_of_nonneg_right (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
+  let S := stripRectangleBoundary (l j) (r j) n
+  let f := restrictToStripRectangle (l := l j) (r := r j) g
+  have hrow (x : stripRectangle (l j) (r j) n) (hx : x.1 ∈ stripBoundary n) :
+      x ∈ S ∧ f x = restrictToStripRectangle ref x :=
+    ⟨Or.inl hx, hrows (Set.inclusion (stripRectangle_subset_stripFaces (l j) (r j) n) x) hx⟩
+  have hfix (x : stripRectangle (l j) (r j) n) (hx : x ∈ S) (hxt : x.1.1 ∈ Set.Icc s t) :
+      x.1 ∈ stripBoundary n :=
+    hx.resolve_right (by have := hxt.1; have := hxt.2; omega)
+  have hnonempty : Nonempty (heightsWithTrace S f) :=
+    ⟨⟨f, restrictToStripRectangle_mem hg hgpar⟩⟩
+  have h := referenceStripProbability_limit_window_comparison href hpar hbound hφ hν
+    u v huv k E (l j) (r j) hls htr S f hrow hfix hnonempty
+  have h' := referenceStripProbability_window hg hgpar hgb (hls.trans hsu) (hvt.trans htr) E
+  change dist ((referenceStripProbability hg hgpar hgb (l j) (r j) : Measure (StripHeights g)).real
+    {p | E (restrictToStripRectangle p.1)}) ((ν : Measure (StripHeights ref)).real
+    {p | E (restrictToStripRectangle p.1)}) < ε
+  rw [Real.dist_eq, h']
+  have hnonneg : 0 ≤ 2 * (1 - stripReferenceMass n M ^ 2) ^ k := by
+    have hp := stripReferenceMass_pos n M
+    have hm := stripReferenceMass_le_one n M
+    exact mul_nonneg (by norm_num) (pow_nonneg
+      (sub_nonneg.mpr (by simpa using pow_le_pow_left₀ hp.le hm 2)) _)
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg] at hk
+  exact h.trans_lt hk
+
 /-- The strip law exists and is uniquely determined by the finite-volume
 laws. The estimate holds for every local event, for every admissible fixed
 trace that prescribes the same rows, and uniformly over the heights fixed
@@ -254,73 +371,36 @@ theorem existsUnique_stripProbability {n M : ℕ} {ref : stripFaces n → ℤ}
           |(Nat.card {p : A // E (p.1 ∘ i)} : ℝ) / (Nat.card A : ℝ) -
             (μ : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)}| ≤
             2 * (1 - stripReferenceMass n M ^ 2) ^ k := by
-  let μs (j : ℕ) := referenceStripProbability href hpar hbound (-(j : ℤ)) (j : ℤ)
   obtain ⟨μ, φ, hφ, hlim⟩ := exists_referenceStripProbability_subseq href hpar hbound
-  refine (fun hμ => ⟨μ, hμ, ?uniq⟩) ?convergence
-  case convergence =>
-    intro u v huv k E s t l r hls htr S f hrows hfixed hne hl hr i A
-    have hsu : s ≤ u := sub_le_self _ (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
-    have hvt : v ≤ t := le_add_of_nonneg_right (mul_nonneg (stripBlockSpacing_pos n M).le (by positivity))
-    let _ : Nonempty A := hne
-    let _ : Finite A := finite_heightsWithTrace_strip (fun x hx => (hrows x (Or.inl hx)).1)
-      (fun x hx => by rw [(hrows x (Or.inl hx)).2]; exact hbound _ hx)
-    let C : Set (StripHeights ref) := {h | E (restrictToStripRectangle h.1)}
-    have hC : IsClopen C := isClopen_strip_window E
-    have htend : Tendsto (fun j => (μs (φ j) : Measure (StripHeights ref)).real C) atTop
-        (𝓝 ((μ : Measure (StripHeights ref)).real C)) := by
-      have h := ProbabilityMeasure.tendsto_measure_of_isClopen_of_tendsto hlim hC
-      simpa only [Function.comp_def, measureReal_def,
-        ← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure, ENNReal.coe_toReal] using
-        (NNReal.continuous_coe.tendsto _).comp h
-    apply le_of_tendsto (tendsto_const_nhds.sub htend).abs
-    filter_upwards [eventually_gt_atTop (s.natAbs + t.natAbs)] with j hj
-    let m := φ j
-    have hm : s.natAbs + t.natAbs < m := hj.trans_le hφ.le_apply
-    have hsl : -(m : ℤ) < s := by
-      have h := (abs_le.mp (le_of_eq (Int.abs_eq_natAbs s))).1
-      omega
-    have hrt : t < (m : ℤ) := by have h : t ≤ (t.natAbs : ℤ) := Int.le_natAbs; omega
-    let T := stripRectangleBoundary (-(m : ℤ)) (m : ℤ) n
-    let g := restrictToStripRectangle (l := -(m : ℤ)) (r := (m : ℤ)) ref
-    let _ : Nonempty (heightsWithTrace T g) := ⟨⟨g, restrictToStripRectangle_mem href hpar⟩⟩
-    let _ : Finite (heightsWithTrace T g) := finite_heightsWithTrace_strip (fun _ hx => Or.inl (Or.inl hx))
-      (fun x hx => hbound (Set.inclusion (stripRectangle_subset_stripFaces (-(m : ℤ)) (m : ℤ) n) x) hx)
-    have hb := abs_sub_finiteUniformMass_strip_of_clearance (S := S) (T := T) (f := f) (g := g)
-      href hpar hbound hrows (fun _ hx => ⟨Or.inl hx, rfl⟩) huv k E
-      hls htr hsl.le hrt.le hsu hvt hfixed
-      (fun x hx hst => hx.resolve_right (by have := hst.1; have := hst.2; omega))
-    change |(Nat.card {p : A // E (p.1 ∘ i)} : ℝ) / (Nat.card A : ℝ) -
-      (μs m : Measure (StripHeights ref)).real C| ≤ _
-    rw [referenceStripProbability_window href hpar hbound (hsl.le.trans hsu) (hvt.trans hrt.le) E]
-    exact hb
-  case uniq =>
-    intro ν hν
-    apply stripProbability_ext
-    intro u v huv E
-    have hδlim := stripGeometricBound_tendsto_zero n M
-    have hzero : |(ν : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)} -
-        (μ : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)}| ≤ 0 := by
-      apply le_of_tendsto_of_tendsto' (f := fun _ : ℕ => _) tendsto_const_nhds
-        (by simpa only [add_zero] using hδlim.add hδlim)
-      intro k
-      let d := stripBlockSpacing n M
-      let s := u - d * (k : ℤ)
-      let t := v + d * (k : ℤ)
-      have hs : s - 1 ≤ s := by omega
-      have ht : t ≤ t + 1 := by omega
-      let S := stripRectangleBoundary (s - 1) (t + 1) n
-      let f := restrictToStripRectangle (l := s - 1) (r := t + 1) ref
-      have hrows (x : stripRectangle (s - 1) (t + 1) n) (hx : x.1 ∈ stripBoundary n) :
-          x ∈ S ∧ f x = restrictToStripRectangle ref x := ⟨Or.inl hx, rfl⟩
-      have hfix (x : stripRectangle (s - 1) (t + 1) n) (hx : x ∈ S)
-          (hxt : x.1.1 ∈ Set.Icc s t) : x.1 ∈ stripBoundary n := by
-        exact hx.resolve_right (by have := hxt.1; have := hxt.2; omega)
-      have hne : Nonempty (heightsWithTrace S f) := ⟨⟨f, restrictToStripRectangle_mem href hpar⟩⟩
-      have h₂ := hν u v huv k E (s - 1) (t + 1) hs ht S f hrows hfix hne
-      have h₁ := hμ u v huv k E (s - 1) (t + 1) hs ht S f hrows hfix hne
-      dsimp only at h₁ h₂
-      exact (abs_sub_le _ _ _).trans (add_le_add (by rwa [abs_sub_comm]) h₁)
-    exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm hzero (abs_nonneg _)))
+  have hμ := referenceStripProbability_limit_window_comparison href hpar hbound hφ hlim
+  refine ⟨μ, hμ, ?_⟩
+  intro ν hν
+  apply stripProbability_ext
+  intro u v huv E
+  have hδlim := stripGeometricBound_tendsto_zero n M
+  have hzero : |(ν : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)} -
+      (μ : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)}| ≤ 0 := by
+    apply le_of_tendsto_of_tendsto' (f := fun _ : ℕ => _) tendsto_const_nhds
+      (by simpa only [add_zero] using hδlim.add hδlim)
+    intro k
+    let d := stripBlockSpacing n M
+    let s := u - d * (k : ℤ)
+    let t := v + d * (k : ℤ)
+    have hs : s - 1 ≤ s := by omega
+    have ht : t ≤ t + 1 := by omega
+    let S := stripRectangleBoundary (s - 1) (t + 1) n
+    let f := restrictToStripRectangle (l := s - 1) (r := t + 1) ref
+    have hrows (x : stripRectangle (s - 1) (t + 1) n) (hx : x.1 ∈ stripBoundary n) :
+        x ∈ S ∧ f x = restrictToStripRectangle ref x := ⟨Or.inl hx, rfl⟩
+    have hfix (x : stripRectangle (s - 1) (t + 1) n) (hx : x ∈ S)
+        (hxt : x.1.1 ∈ Set.Icc s t) : x.1 ∈ stripBoundary n := by
+      exact hx.resolve_right (by have := hxt.1; have := hxt.2; omega)
+    have hne : Nonempty (heightsWithTrace S f) := ⟨⟨f, restrictToStripRectangle_mem href hpar⟩⟩
+    have h₂ := hν u v huv k E (s - 1) (t + 1) hs ht S f hrows hfix hne
+    have h₁ := hμ u v huv k E (s - 1) (t + 1) hs ht S f hrows hfix hne
+    dsimp only at h₁ h₂
+    exact (abs_sub_le _ _ _).trans (add_le_add (by rwa [abs_sub_comm]) h₁)
+  exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm hzero (abs_nonneg _)))
 
 /-- The same strip law approximates any finite uniform height law in the
 strip that contains the buffered rectangle. Interior trace values are
