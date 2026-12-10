@@ -753,10 +753,17 @@ cutoffs for the low-crossing comparisons in DCKMO Lemma 3.5. The
 [strip conditioning verification log](verification/prop34-strip-markov-20261210.log)
 records the checks.
 
-- Construct the extremal paths and their generated domains in DCKMO
-  Lemma 3.5. Verify the exterior measurability of the selection and the
-  geometry of the three comparisons. Establish the slit estimate and
-  the remaining gluing estimates of Section 3.
+Using the parity of ray intersections, we construct the finite set of
+primal vertices bounded by any simple lattice cycle. We identify the
+exact boundary edges of its generated face graph and lift the original
+cycle to that graph in the original order. The construction respects
+the vertical reflection when the ambient edges are invariant. See the
+[cycle domain verification log](verification/prop34-cycle-domains-20261210.log).
+
+- Construct the extremal paths in DCKMO Lemma 3.5 and prove the required
+  simple boundaries. Verify the exterior measurability of the selection
+  and the crossing exclusions in the three comparisons. Establish the
+  slit estimate and the remaining gluing estimates of Section 3.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).

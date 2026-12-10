@@ -55,6 +55,9 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @referenceStripProbability_limit_spatialMarkov
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_referenceStripProbability_limit_spatialMarkov
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceVerticalReflection_parity
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.ambientGeneratedFaceBoundaryEdges_latticeCycleInterior
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceBoundaryCycle
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.latticeCycleInterior_verticalReflection
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_one_half_le_low_crossing
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_trace_pair_sum_le
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
@@ -67,5 +70,6 @@ audit_module_axioms SquareIce.Probability.DCKMOHeightRestriction
 audit_module_axioms SquareIce.Probability.DCKMOStripLimit
 audit_module_axioms SquareIce.Probability.DCKMOStripMarkov
 audit_module_axioms SquareIce.Probability.DCKMOGeneratedStrip
+audit_module_axioms SquareIce.Probability.DCKMOCycleInterior
 audit_module_axioms SquareIce.Probability.DCKMOSlitComparison
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

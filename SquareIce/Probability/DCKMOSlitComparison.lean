@@ -1,4 +1,5 @@
 import SquareIce.Probability.DCKMOQuadProbability
+import SquareIce.Probability.DCKMOCycleInterior
 
 /-!
 # Low crossings in the comparison quads for the slit estimate
@@ -15,6 +16,8 @@ set_option warningAsError true
 
 open SquareIce Environment InfiniteVolume
 open SquareIce.RaySpinka.HeightRSW
+open SquareIce.RaySpinkaGeneralHeight
+open SquareIce.DCKMOQuadParity
 open SquareIce.DCKMOStripBoundary
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
@@ -101,6 +104,40 @@ theorem generatedFaceVerticalReflection_boundary {V : Set Lattice} (m : ℤ)
       (verticalReflection_mem_faceCorners_iff m _ _).mp
         (by simpa only [verticalPrimalReflection_involutive] using hp)
     exact (hV p).mp (h hq)
+
+/-- An ambient cycle invariant under vertical reflection bounds a
+primal domain invariant under the corresponding reflection. -/
+theorem latticeCycleInterior_verticalReflection {a : Lattice} (γ : latticeGraph.Walk a a)
+    (hγ : γ.IsTrail) (m : ℤ)
+    (he : ∀ e, Sym2.map (verticalFaceReflection m) e ∈ γ.edges ↔ e ∈ γ.edges)
+    (p : Lattice) :
+    verticalPrimalReflection m p ∈ latticeCycleInterior γ ↔ p ∈ latticeCycleInterior γ := by
+  let V := latticeCycleInterior γ
+  let W := verticalPrimalReflection m ⁻¹' V
+  have hV : V.Finite := latticeCycleInterior_finite γ
+  have hi : Function.Injective (verticalPrimalReflection m) :=
+    (show Function.Involutive (verticalPrimalReflection m) from verticalPrimalReflection_involutive m).injective
+  have hW : W.Finite := Set.Finite.preimage hi.injOn hV
+  have hside (q : Lattice) : Sym2.map (verticalFaceReflection m) (rightDualSide q) =
+      rightDualSide (verticalPrimalReflection m (east q)) := by
+    change s((2 * m - q.1, q.2 - 1), (2 * m - q.1, q.2)) =
+      s((2 * m + 1 - (q.1 + 1), q.2 - 1), (2 * m + 1 - (q.1 + 1), q.2))
+    rw [show 2 * m + 1 - (q.1 + 1) = 2 * m - q.1 by omega]
+  have hswap (q : Lattice) :
+      east (verticalPrimalReflection m (east q)) = verticalPrimalReflection m q := by
+    exact Prod.ext (by dsimp only [verticalPrimalReflection, east]; omega) rfl
+  have hEq : V = W := by
+    apply eq_of_finite_rightDualSides hV hW
+    intro q
+    rw [latticeCycleInterior_rightSide_iff γ hγ, ← he, hside,
+      ← latticeCycleInterior_rightSide_iff γ hγ, hswap]
+    change ((verticalPrimalReflection m (east q) ∈ V ∧ verticalPrimalReflection m q ∉ V) ∨
+      (verticalPrimalReflection m (east q) ∉ V ∧ verticalPrimalReflection m q ∈ V)) ↔
+        ((verticalPrimalReflection m q ∈ V ∧ verticalPrimalReflection m (east q) ∉ V) ∨
+         (verticalPrimalReflection m q ∉ V ∧ verticalPrimalReflection m (east q) ∈ V))
+    tauto
+  change p ∈ W ↔ p ∈ V
+  rw [hEq]
 
 private def exactBoundaryHeight_subEquiv {X : Type*} (G : SimpleGraph X) (p : X → ℤ)
     (B : Set X) (ξ : X → ℤ) (t : ℤ) :

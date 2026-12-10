@@ -339,6 +339,13 @@ statement.
   `generatedFaceQuad_one_half_le_low_crossing` applies the symmetric
   estimate at an integer level. The reflected pair bound is proved for
   both losses in `slit_trace_pair_sum_le`.
+- `latticeCycleInterior` constructs the finite primal set bounded by a
+  lattice cycle by counting ray intersections modulo two.
+  `exists_generatedFaceBoundaryCycle` lifts the same cycle to its
+  generated face graph, with the order of the vertices and the exact
+  boundary edge set. If the boundary edges are invariant under
+  reflection, `latticeCycleInterior_verticalReflection` proves that the
+  constructed primal set is invariant as well.
 
 For the remaining geometry of Lemma 3.5, first select the leftmost low
 crossing to the right of the high crossing in the left slit, and the
@@ -356,12 +363,14 @@ In the bounded excursion case, enclose the selected domain in the square
 of side length $n$. Compare in the square after enlarging the domain
 using the low heights on its two side boundaries. In the right excursion
 case, stop the left path at its first hit of the comparison line, reflect
-this stopped path and the bottom arc, and prove that the resulting
-simple boundary encloses the reflected quad. Compare across the union
+this stopped path and the bottom arc, and prove that their
+concatenation is simple. Apply `exists_generatedFaceBoundaryCycle`
+and `latticeCycleInterior_verticalReflection` to construct the
+reflected quad. Compare across the union
 of this quad and the selected domain, then restrict to the reflected
 quad. The left excursion case follows by reflecting the construction.
-For each comparison prove that every reflected pair of boundary values
-is at most $k$ and contains a value at most $\lfloor k/4\rfloor$.
+For each comparison prove that both values in every reflected pair
+are at most $k$ and at least one is at most $\lfloor k/4\rfloor$.
 Use `slit_trace_pair_sum_le` at the levels
 $\lfloor 3k/4\rfloor-3$ and $\lfloor 3k/4\rfloor-5$.
 Prove the crossing exclusions in the square and in the union of the
