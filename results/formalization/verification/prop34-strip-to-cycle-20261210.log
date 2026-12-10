@@ -1,0 +1,37 @@
+Strip-to-cycle comparison for manuscript Proposition 3.4
+10 December 2026
+Lean 4.33.1, Lean commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 664f08ffced9ad0bae8bc6691de5ab90894c0122
+DCKMO Section 3.5, including the flat-domain comparison of (3.15)
+DOI 10.4171/JEMS/1436
+
+Targeted Lean build
+tests/square_ice/DCKMOStripAudit.lean elaborated successfully.
+149 project modules in the target dependency graph.
+2639 declarations audited across 74 imported modules.
+The audit found only propext, Classical.choice and Quot.sound.
+
+Checked results
+finite_strip_joint_side_crossings
+strip_eighteen_joint_side_crossings
+exists_flat_domain_crossing_ge_strip_joint
+exists_flat_domain_crossing_ge_middleStrip
+flatSquareNorthCrossingProbability_ge_middleStrip
+exists_cycle_of_four_rectangle_crossings
+flatStripSquareHighCircuitProbability_ge_middleStrip
+
+Lean replay
+SquareIce.Probability.DCKMOCycleInterior
+SquareIce.Probability.DCKMOCycleExtraction
+SquareIce.Probability.DCKMORectangleIntersections
+SquareIce.Probability.DCKMOFourRectangleCircuit
+SquareIce.Probability.DCKMOFiniteSideComparison
+SquareIce.Probability.DCKMOStripSideComparison
+SquareIce.Probability.DCKMOStripSideDomainLaw
+SquareIce.Probability.DCKMOCappedTraceComparison
+SquareIce.Probability.DCKMOStripFlatSquare
+SquareIce.Probability.DCKMOFlatStripCircuit
+
+The circuit estimate is for the lattice ray-parity event at even scales.
+The continuous annulus comparison and the uniform strip lower bound remain open in the formalisation.

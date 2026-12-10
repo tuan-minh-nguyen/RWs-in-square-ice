@@ -150,6 +150,22 @@ theorem latticeWalkRayParity_reverse {a b : Lattice} (p : latticeGraph.Walk a b)
     latticeWalkRayParity p.reverse x = latticeWalkRayParity p x := by
   simp only [latticeWalkRayParity, Walk.edges_reverse, List.map_reverse, List.sum_reverse]
 
+/-- The horizontal ray can intersect a walk only if it visits both
+of the rows adjacent to the ray. -/
+theorem latticeWalkRayParity_eq_zero_of_missing_row {a b : Lattice} (p : latticeGraph.Walk a b)
+    (x : Lattice) {j : ℤ} (hj : j = x.2 - 1 ∨ j = x.2)
+    (h : ∀ u ∈ p.support, u.2 ≠ j) : latticeWalkRayParity p x = 0 := by
+  classical
+  rw [latticeWalkRayParity, sum_map_edges_congr p (g := fun _ => 0)]
+  · simp
+  · intro e he
+    induction e using Sym2.inductionOn with
+    | hf u v =>
+      have hu := h u (p.fst_mem_support_of_mem_edges he)
+      have hv := h v (p.snd_mem_support_of_mem_edges he)
+      simp only [verticalRayWeight, Sym2.lift_mk]
+      split_ifs <;> first | rfl | omega
+
 /-- A walk confined to one row contributes no intersections to a
 horizontal ray between rows. -/
 theorem latticeWalkRayParity_eq_zero_of_row {a b : Lattice} (p : latticeGraph.Walk a b) (x : Lattice)

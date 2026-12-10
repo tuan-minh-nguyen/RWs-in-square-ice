@@ -1,5 +1,6 @@
 import SquareIce.Probability.DCKMOBridgeSelection
 import SquareIce.Probability.DCKMOBridgeConditional
+import SquareIce.Probability.DCKMOFiniteObservation
 
 /-!
 # Averaging the conditional bridge estimate
@@ -23,44 +24,6 @@ open SquareIce.DCKMOStripBoundary SquareIce.DCKMOQuadParity
 open SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
-
-private theorem real_mul_le_inter_of_disjoint_cover {Ω ι : Type*} [MeasurableSpace Ω]
-    [DiscreteMeasurableSpace Ω] [Fintype ι] (μ : Measure Ω) [IsFiniteMeasure μ]
-    (F G : Set Ω) (A : ι → Set Ω)
-    (hcover : (⋃ i, A i) = F) (hdisj : Pairwise (Disjoint on A)) {c : ℝ}
-    (h : ∀ i, c * μ.real (A i) ≤ μ.real (A i ∩ G)) :
-    c * μ.real F ≤ μ.real (F ∩ G) := by
-  rw [← hcover, Set.iUnion_inter, measureReal_iUnion_fintype hdisj (fun _ => MeasurableSet.of_discrete),
-    Finset.mul_sum, measureReal_iUnion_fintype
-      (fun i j hij => (hdisj hij).mono Set.inter_subset_left Set.inter_subset_left)
-      (fun _ => MeasurableSet.of_discrete)]
-  exact Finset.sum_le_sum (fun i _ => h i)
-
-private theorem real_mul_le_inter_of_fibres {Ω ι : Type*} [MeasurableSpace Ω]
-    [DiscreteMeasurableSpace Ω] [Finite Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
-    (F G : Set Ω) (f : Ω → ι) {c : ℝ}
-    (h : ∀ x ∈ F, c * μ.real (F ∩ f ⁻¹' {f x}) ≤ μ.real ((F ∩ f ⁻¹' {f x}) ∩ G)) :
-    c * μ.real F ≤ μ.real (F ∩ G) := by
-  classical
-  let I := Set.range (fun x : F => f x.1)
-  let _ : Fintype I := Fintype.ofFinite I
-  let A (i : I) : Set Ω := F ∩ f ⁻¹' {i.1}
-  apply real_mul_le_inter_of_disjoint_cover μ F G A
-  · ext x
-    constructor
-    · intro hx
-      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
-      exact hi.1
-    · intro hx
-      exact Set.mem_iUnion.mpr ⟨⟨f x, ⟨⟨x, hx⟩, rfl⟩⟩, hx, rfl⟩
-  · intro i j hne
-    apply Set.disjoint_left.mpr
-    intro x hi hj
-    exact hne (Subtype.ext ((show f x = i.1 from hi.2).symm.trans hj.2))
-  · intro i
-    obtain ⟨x, hx⟩ := i.2
-    change f x.1 = i.1 at hx
-    simpa only [A, hx] using h x.1 x.2
 
 /-- Restricting an exterior height to the observation window gives its
 values on every supported face. The value outside the ambient domain

@@ -1,4 +1,6 @@
 import SquareIce.Probability.DCKMOSlitExcursion
+import SquareIce.Probability.DCKMORectangularQuad
+import SquareIce.Probability.DCKMOHeightTransport
 
 /-!
 # The square comparison in DCKMO Lemma 3.5
@@ -19,76 +21,6 @@ open SquareIce.RaySpinka.SignedCrossingSign SquareIce.RaySpinkaPlanarFKG
 open SquareIce.DCKMOQuadParity SquareIce.DCKMOStripBoundary
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
-
-private def squareColumnCrossing (l : ℤ) {n : ℕ} (hn : 1 < n) : ClippedStripCrossing n where
-  start := (l, 0)
-  finish := (l, n)
-  walk := (stripRightClosingArc l n).reverse
-  start_row := rfl
-  finish_row := rfl
-  isPath := ((Walk.isPath_reverse_iff _).mpr
-    (stripRightClosingArc_rectangular (show l - 1 < l by omega) hn).isPath)
-  rows x hx := ((mem_stripRightClosingArc_support x).mp (by simpa using hx)).2
-  bottom x hx hrow := Prod.ext ((mem_stripRightClosingArc_support x).mp (by simpa using hx)).1 hrow
-  top x hx hrow := Prod.ext ((mem_stripRightClosingArc_support x).mp (by simpa using hx)).1 hrow
-
-private theorem squareColumnCrossing_support (l : ℤ) {n : ℕ} (hn : 1 < n) (x : Lattice) :
-    x ∈ (squareColumnCrossing l hn).walk.support ↔ x.1 = l ∧ x.2 ∈ Set.Icc (0 : ℤ) n := by
-  rw [squareColumnCrossing, Walk.support_reverse, List.mem_reverse, mem_stripRightClosingArc_support]
-
-private theorem squareColumnCrossing_rayParity (l : ℤ) {n : ℕ} (hn : 1 < n) (x : Lattice) :
-    latticeWalkRayParity (squareColumnCrossing l hn).walk x =
-      if l < x.1 ∧ 0 < x.2 ∧ x.2 ≤ n then 1 else 0 := by
-  by_cases hx : l < x.1
-  · rw [latticeWalkRayParity_at_right _ _ (fun u hu => ((squareColumnCrossing_support l hn u).mp hu).1 ▸ hx)]
-    change ((if (0 : ℤ) < x.2 then 1 else 0) + (if (n : ℤ) < x.2 then 1 else 0) : ZMod 2) = _
-    by_cases hy : 0 < x.2
-    · by_cases hz : (n : ℤ) < x.2
-      · rw [if_pos hy, if_pos hz, if_neg (fun h => not_le_of_gt hz h.2.2), add_self_eq_zero]
-      · rw [if_pos hy, if_neg hz, if_pos ⟨hx, hy, le_of_not_gt hz⟩, add_zero]
-    · have hny : ¬ (n : ℤ) < x.2 := by omega
-      rw [if_neg hy, if_neg hny, if_neg (fun h => hy h.2.1), add_zero]
-  · rw [latticeWalkRayParity_eq_zero_of_left _ _
-      (fun u hu => ((squareColumnCrossing_support l hn u).mp hu).1 ▸ le_of_not_gt hx),
-      if_neg (fun h => hx h.1)]
-
-private def squareBoundaryWalk (l : ℤ) {n : ℕ} (hn : 1 < n) : latticeGraph.Walk (l, 0) (l, 0) :=
-  (squareColumnCrossing l hn).betweenCycle (squareColumnCrossing (l + n) hn)
-    (by change l ≤ l + n; omega) (by change l ≤ l + n; omega)
-
-private theorem squareBoundaryWalk_isCycle (l : ℤ) {n : ℕ} (hn : 1 < n) :
-    (squareBoundaryWalk l hn).IsCycle := by
-  unfold squareBoundaryWalk
-  apply ClippedStripCrossing.betweenCycle_isCycle (by omega : 0 < n) (by change l < l + n; omega)
-  rw [List.disjoint_left]
-  intro x hL hR
-  have hl := ((squareColumnCrossing_support l hn x).mp hL).1
-  have hr := ((squareColumnCrossing_support (l + n) hn x).mp hR).1
-  omega
-
-private theorem squareBoundaryWalk_interior (l : ℤ) {n : ℕ} (hn : 1 < n) :
-    latticeCycleInterior (squareBoundaryWalk l hn) = rectangularPrimalCells l (l + n) 0 n := by
-  ext x
-  let p : latticeGraph.Walk (l, 0) (l, (n : ℤ)) := (squareColumnCrossing l hn).walk
-  let q : latticeGraph.Walk (l + (n : ℤ), 0) (l + (n : ℤ), (n : ℤ)) :=
-    (squareColumnCrossing (l + n) hn).walk
-  have hpar := stripBetweenCycle_rayParity p q (by change l ≤ l + n; omega)
-    (by change l ≤ l + n; omega) rfl rfl x
-  change latticeCycleInteriorParity (squareBoundaryWalk l hn) x = _ at hpar
-  simp only [latticeCycleInterior, rectangularPrimalCells, Set.mem_ofPred_eq,
-    Set.mem_prod, Set.mem_Ioc, and_assoc]
-  rw [hpar, show latticeWalkRayParity p x = _ from squareColumnCrossing_rayParity l hn x,
-    show latticeWalkRayParity q x = _ from squareColumnCrossing_rayParity (l + n) hn x]
-  by_cases hL : l < x.1 ∧ 0 < x.2 ∧ x.2 ≤ n
-  · by_cases hR : l + (n : ℤ) < x.1 ∧ 0 < x.2 ∧ x.2 ≤ n
-    · rw [if_pos hL, if_pos hR, add_self_eq_zero]
-      exact iff_of_false zero_ne_one (fun h => not_le_of_gt hR.1 h.2.1)
-    · rw [if_pos hL, if_neg hR, add_zero]
-      exact iff_of_true rfl ⟨hL.1, le_of_not_gt (fun h => hR ⟨h, hL.2⟩), hL.2⟩
-  · have hR : ¬ (l + (n : ℤ) < x.1 ∧ 0 < x.2 ∧ x.2 ≤ n) := fun h =>
-      hL ⟨by omega, h.2⟩
-    rw [if_neg hL, if_neg hR, add_zero]
-    exact iff_of_false zero_ne_one (fun h => hL ⟨h.1, h.2.2⟩)
 
 private def squareDiagonalReflection (r : ℤ) (x : Lattice) : Lattice :=
   (r - x.2, r - x.1)
@@ -193,13 +125,13 @@ private theorem square_horizontal_low_bound (l : ℤ) {n : ℕ} (hn : 1 < n)
   let r : ℤ := l + n
   let W := rectangularPrimalCells l r 0 n
   let D := generatedFaceDomain W
-  let ab : latticeGraph.Walk (l, 0) (l, (n : ℤ)) := (squareColumnCrossing l hn).walk
+  let ab : latticeGraph.Walk (l, 0) (l, (n : ℤ)) := (stripColumnCrossing l hn).walk
   let bc := stripRowPath (a := (l, (n : ℤ))) (b := (r, (n : ℤ))) (by omega : l ≤ r) rfl
-  let cd : latticeGraph.Walk (r, (n : ℤ)) (r, 0) := (squareColumnCrossing r hn).walk.reverse
+  let cd : latticeGraph.Walk (r, (n : ℤ)) (r, 0) := (stripColumnCrossing r hn).walk.reverse
   let da := (stripRowPath (a := (l, (0 : ℤ))) (b := (r, (0 : ℤ))) (by omega : l ≤ r) rfl).reverse
-  let γ := squareBoundaryWalk l hn
-  have hγ := squareBoundaryWalk_isCycle l hn
-  have hγW : latticeCycleInterior γ = W := squareBoundaryWalk_interior l hn
+  let γ := rectangleBoundaryWalk l r hn (by dsimp only [r]; omega)
+  have hγ := rectangleBoundaryWalk_isCycle l r hn (by dsimp only [r]; omega)
+  have hγW : latticeCycleInterior γ = W := rectangleBoundaryWalk_interior l r hn (by dsimp only [r]; omega)
   have heq : ab.append (bc.append (cd.append da)) = γ :=
     Walk.append_assoc ab bc (cd.append da)
   let _ : Fintype (latticeCycleInterior γ) := (latticeCycleInterior_finite γ).fintype
@@ -211,12 +143,12 @@ private theorem square_horizontal_low_bound (l : ℤ) {n : ℕ} (hn : 1 < n)
     have h := generatedFaceDomain_square_subset l n x.2
     exact ⟨h.1.1, h.1.2, h.2⟩
   have hab' (x : Lattice) : x ∈ ab.support ↔ x.1 = l ∧ x.2 ∈ Set.Icc (0 : ℤ) n :=
-    squareColumnCrossing_support l hn x
+    stripColumnCrossing_support l hn x
   have hcd' (x : Lattice) : x ∈ cd.support ↔ x.1 = r ∧ x.2 ∈ Set.Icc (0 : ℤ) n := by
-    let p : latticeGraph.Walk (r, 0) (r, (n : ℤ)) := (squareColumnCrossing r hn).walk
+    let p : latticeGraph.Walk (r, 0) (r, (n : ℤ)) := (stripColumnCrossing r hn).walk
     change x ∈ p.reverse.support ↔ _
     rw [Walk.support_reverse, List.mem_reverse]
-    exact squareColumnCrossing_support r hn x
+    exact stripColumnCrossing_support r hn x
   have hbc' (x : Lattice) : x ∈ bc.support ↔ x.1 ∈ Set.Icc l r ∧ x.2 = n :=
     mem_stripRowPath_support (a := (l, (n : ℤ))) (b := (r, (n : ℤ))) (by omega : l ≤ r) rfl x
   have hda' (x : Lattice) : x ∈ da.support ↔ x.1 ∈ Set.Icc l r ∧ x.2 = 0 := by
@@ -281,6 +213,109 @@ private theorem square_horizontal_low_bound (l : ℤ) {n : ℕ} (hn : 1 < n)
     (fun g => Crossing Set.univ {x | x.1.1 = l} {x | x.1.1 = r}
       (generatedFaceGraph W).Adj (fun x => g x ≤ t))] at hs
   exact hs
+
+/-- A capped boundary with low values on the two fixed rows gives
+a low crossing between those rows with probability at least one half. -/
+theorem square_vertical_low_probability_ge_half (l : ℤ) {n : ℕ} (hn : 1 < n)
+    {W : Set Lattice} (hW : W = rectangularPrimalCells l (l + n) 0 n)
+    [Fintype (generatedFaceDomain W)]
+    (X : NonnegativeExactBoundary (generatedFaceDomain W)) [Admissible X.data]
+    (hXB : X.B = generatedFaceBoundary W) {K t : ℤ}
+    (hcap : ∀ x ∈ X.B, X.ξ x ≤ K)
+    (hsmall : ∀ x : generatedFaceDomain W, x.1.2 = 0 ∨ x.1.2 = (n : ℤ) → X.ξ x ≤ 1)
+    (ht : K + 1 ≤ 2 * t) :
+    (1 / 2 : ℝ) ≤ (planarSignedUniformMeasure X.data).real
+      {g | Crossing Set.univ {x | x.1.2 = (n : ℤ)} {x | x.1.2 = 0}
+        (planarGraph (generatedFaceDomain W)).Adj (fun x => g.1.1 x ≤ t)} := by
+  classical
+  subst W
+  let D := generatedFaceDomain (rectangularPrimalCells l (l + n) 0 n)
+  let R := squareDiagonalIso l n
+  let Y : NonnegativeExactBoundary D :=
+    ⟨X.B, X.ξ ∘ R, fun x hx => X.nonneg (R x) (by
+      rw [hXB] at hx ⊢
+      exact (squareDiagonalIso_boundary l n x).2 hx)⟩
+  have hadj (x y : D) : ColoringAdjacent x.1 y.1 ↔ ColoringAdjacent (R x).1 (R y).1 :=
+    (squareDiagonalReflection_adj (l + n) x.1 y.1).symm
+  have hpar (x : D) : EvenVertex x.1 ↔ EvenVertex (R x).1 := by
+    change Even (x.1.1 + x.1.2) ↔ Even ((l + (n : ℤ) - x.1.2) + (l + (n : ℤ) - x.1.1))
+    constructor <;> rintro ⟨m, hm⟩ <;> exact ⟨l + (n : ℤ) - m, by omega⟩
+  have hB (x : D) : x ∈ Y.B ↔ R x ∈ X.B := by
+    change x ∈ X.B ↔ R x ∈ X.B
+    rw [hXB]
+    exact (squareDiagonalIso_boundary l n x).symm
+  let e := GeneratedApplication.signedHomTransport R.toEquiv Y X hadj hpar hB (fun _ => rfl)
+  let _ : Admissible Y.data :=
+    ⟨Finite.of_equiv (SignedHom X.data) e.symm, Nonempty.map e.symm inferInstance⟩
+  let P : Set (SignedHom X.data) :=
+    {g | Crossing Set.univ {x | x.1.2 = (n : ℤ)} {x | x.1.2 = 0}
+      (planarGraph D).Adj (fun x => g.1.1 x ≤ t)}
+  change (1 / 2 : ℝ) ≤ (planarSignedUniformMeasure X.data).real P
+  rw [← planarSignedUniformMeasure_real_preimage_equiv e P]
+  refine (square_horizontal_low_bound l hn rfl Y (show Y.B = generatedFaceBoundary _ from hXB)
+    (fun x hx => hcap (R x) ((hB x).mp hx)) (fun x hx => hsmall (R x) ?_) ht).trans ?_
+  · change x.1.1 = l ∨ x.1.1 = l + (n : ℤ) at hx
+    change (l + (n : ℤ) - x.1.1 = 0 ∨ l + (n : ℤ) - x.1.1 = (n : ℤ))
+    omega
+  · refine measureReal_mono ?_ (measure_ne_top _ _)
+    rintro g ⟨γ, hnγ, hfirst, hlast, hs, hchain⟩
+    have hnmap : γ.map R.toEquiv ≠ [] := fun he => hnγ (List.map_eq_nil_iff.mp he)
+    refine ⟨γ.map R.toEquiv, hnmap, ?_, ?_, ?_, ?_⟩
+    · rw [List.head_map]
+      have hfirst' : (γ.head hnγ).1.1 = l := hfirst
+      change l + (n : ℤ) - (γ.head hnγ).1.1 = (n : ℤ)
+      omega
+    · rw [List.getLast_map]
+      have hlast' : (γ.getLast hnγ).1.1 = l + (n : ℤ) := hlast
+      change l + (n : ℤ) - (γ.getLast hnγ).1.1 = 0
+      omega
+    · intro x hx
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+      exact ⟨Set.mem_univ _, by
+        change (e g).1.1 (R.toEquiv y) ≤ t
+        rw [GeneratedApplication.signedHomTransport_apply]
+        exact (hs y hy).2⟩
+    · apply (List.isChain_map _).mpr
+      exact hchain.imp (fun x y hx => (hadj x y).mp hx.1)
+
+/-- The reflected form of the side-square comparison. The top and bottom
+boundary values lie within one unit of the even upper bound. -/
+theorem square_vertical_high_probability_ge_half (l : ℤ) {n : ℕ} (hn : 1 < n)
+    {W : Set Lattice} (hW : W = rectangularPrimalCells l (l + n) 0 n)
+    [Fintype (generatedFaceDomain W)]
+    (X : NonnegativeExactBoundary (generatedFaceDomain W)) [Admissible X.data]
+    (hXB : X.B = generatedFaceBoundary W) {K t b : ℤ} (hKe : Even K)
+    (hcap : ∀ x ∈ X.B, X.ξ x ≤ K)
+    (hrows : ∀ x : generatedFaceDomain W, x.1.2 = 0 ∨ x.1.2 = (n : ℤ) → K - 1 ≤ X.ξ x)
+    (ht : K + 1 ≤ 2 * t) (hb : b ≤ K - t) :
+    (1 / 2 : ℝ) ≤ (planarSignedUniformMeasure X.data).real
+      (posCrossingEvent Set.univ {x | x.1.2 = (n : ℤ)} {x | x.1.2 = 0}
+        (planarGraph (generatedFaceDomain W)).Adj (fun (g : SignedHom X.data) x => g.1.1 x) b) := by
+  let Y := X.reflect K hcap
+  let _ : Admissible Y.data := reflectAdmissible X K hcap hKe
+  let e := reflectEquiv X K hcap hKe
+  let P : Set (SignedHom Y.data) := {g | Crossing Set.univ {x | x.1.2 = (n : ℤ)} {x | x.1.2 = 0}
+    (planarGraph (generatedFaceDomain W)).Adj (fun x => g.1.1 x ≤ t)}
+  have h := square_vertical_low_probability_ge_half l hn hW Y
+    (show Y.B = generatedFaceBoundary W from hXB)
+    (K := K) (t := t)
+    (fun x hx => by
+      have hnn := X.nonneg x hx
+      change K - X.ξ x ≤ K
+      omega)
+    (fun x hx => by
+      have h := hrows x hx
+      change K - X.ξ x ≤ 1
+      omega) ht
+  change (1 / 2 : ℝ) ≤ (planarSignedUniformMeasure Y.data).real P at h
+  rw [← planarSignedUniformMeasure_real_preimage_equiv e P] at h
+  refine h.trans (measureReal_mono ?_)
+  rintro g ⟨γ, hnγ, ha, hz, hs, hc⟩
+  refine ⟨γ, hnγ, ha, hz, fun x hx => ⟨(hs x hx).1, ?_⟩, hc⟩
+  have hxt := (hs x hx).2
+  change K - g.1.1 x ≤ t at hxt
+  change b ≤ g.1.1 x
+  omega
 
 /-- A capped law on the comparison square has at most one half
 probability of a high vertical crossing if its left and right

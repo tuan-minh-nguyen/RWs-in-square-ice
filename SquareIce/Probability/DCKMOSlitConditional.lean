@@ -1,4 +1,5 @@
 import SquareIce.Probability.DCKMOSlitWitnessComparison
+import SquareIce.Probability.DCKMOFiniteObservation
 
 /-!
 # Conditional slit estimate on a realised trace
@@ -150,24 +151,8 @@ theorem strip_high_probability_le_half_of_trace_partition
     (Obs : T → Set Ω) (High : Set Ω)
     (hObs : ∀ i, MeasurableSet (Obs i)) (hdisj : Pairwise (Disjoint on Obs))
     (hhalf : ∀ i, μ.real (Obs i ∩ High) ≤ (1 / 2 : ℝ) * μ.real (Obs i)) :
-    μ.real ((⋃ i, Obs i) ∩ High) ≤ (1 / 2 : ℝ) * μ.real (⋃ i, Obs i) := by
-  have hf (i : T) : μ (Obs i ∩ High) ≤ ENNReal.ofReal (1 / 2) * μ (Obs i) := by
-    have h := ENNReal.ofReal_le_ofReal (hhalf i)
-    change ENNReal.ofReal ((μ (Obs i ∩ High)).toReal) ≤
-      ENNReal.ofReal ((1 / 2) * (μ (Obs i)).toReal) at h
-    rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 2),
-      ENNReal.ofReal_toReal (measure_ne_top μ _), ENNReal.ofReal_toReal (measure_ne_top μ _)] at h
-    exact h
-  have hm : μ ((⋃ i, Obs i) ∩ High) ≤ ENNReal.ofReal (1 / 2) * μ (⋃ i, Obs i) := by
-    rw [iUnion_inter, measure_iUnion hdisj hObs]
-    calc
-      μ (⋃ i, Obs i ∩ High) ≤ ∑' i, μ (Obs i ∩ High) := measure_iUnion_le _
-      _ ≤ ∑' i, ENNReal.ofReal (1 / 2) * μ (Obs i) := ENNReal.tsum_le_tsum hf
-      _ = ENNReal.ofReal (1 / 2) * ∑' i, μ (Obs i) := ENNReal.tsum_mul_left
-  have hfin : ENNReal.ofReal (1 / 2) * μ (⋃ i, Obs i) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μ _)
-  have h := ENNReal.toReal_mono hfin hm
-  simpa only [measureReal_def, ENNReal.toReal_ofReal_mul _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2)] using h
+    μ.real ((⋃ i, Obs i) ∩ High) ≤ (1 / 2 : ℝ) * μ.real (⋃ i, Obs i) :=
+  measureReal_iUnion_inter_le_mul μ Obs High (by norm_num) hObs hdisj hhalf
 
 /-- Averaging over the realised traces removes the trace restriction
 for fixed selected crossings and the same four witnesses. -/

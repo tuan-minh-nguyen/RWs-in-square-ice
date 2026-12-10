@@ -19,6 +19,7 @@ import SquareIce.Probability.DCKMOSlitBound
 import SquareIce.Probability.DCKMOAbsoluteStripFKG
 import SquareIce.Probability.DCKMOBridgeSigns
 import SquareIce.Probability.DCKMOUntrimmedCrossing
+import SquareIce.Probability.DCKMOFlatStripCircuit
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -62,6 +63,14 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
   simpa only [Nat.card_prod] using Nat.card_congr (stripHeightEquiv_of_fixed_column hl hr S f hc)
 
 #check @existsUnique_maximal_height_extension
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.finite_strip_joint_side_crossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.strip_eighteen_joint_side_crossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_domain_of_extremal_sideCrossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.cappedStripTrace_mass_le_flat
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_flat_domain_crossing_ge_middleStrip
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareNorthCrossingProbability_ge_middleStrip
+#check @SquareIce.DCKMOQuadParity.exists_cycle_of_four_rectangle_crossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatStripSquareHighCircuitProbability_ge_middleStrip
 #check @exists_greatest_capped_height_on_rectangle
 #check @exists_strip_height_with_reference_column
 #check @stripBlock_reference_column_probability_lower
@@ -203,4 +212,20 @@ audit_module_axioms SquareIce.Probability.DCKMOMiddleStripEndpoints
 audit_module_axioms SquareIce.Probability.DCKMOLongCrossingGeometry
 audit_module_axioms SquareIce.Probability.DCKMOLongCrossing
 audit_module_axioms SquareIce.Probability.DCKMOUntrimmedCrossing
+audit_module_axioms SquareIce.Probability.DCKMOQuadCrossings
+audit_module_axioms SquareIce.Probability.DCKMOSublevelObservation
+audit_module_axioms SquareIce.Probability.DCKMOFiniteObservation
+audit_module_axioms SquareIce.Probability.DCKMORectangularQuad
+audit_module_axioms SquareIce.Probability.DCKMOSideSquareBound
+audit_module_axioms SquareIce.Probability.DCKMOFiniteSideComparison
+audit_module_axioms SquareIce.Probability.DCKMOStripSideComparison
+audit_module_axioms SquareIce.Probability.DCKMOSideCrossingDomain
+audit_module_axioms SquareIce.Probability.DCKMOSideCrossingSelection
+audit_module_axioms SquareIce.Probability.DCKMOCappedTraceComparison
+audit_module_axioms SquareIce.Probability.DCKMOStripSideDomainLaw
+audit_module_axioms SquareIce.Probability.DCKMOStripFlatSquare
+audit_module_axioms SquareIce.Probability.DCKMOCycleExtraction
+audit_module_axioms SquareIce.Probability.DCKMORectangleIntersections
+audit_module_axioms SquareIce.Probability.DCKMOFourRectangleCircuit
+audit_module_axioms SquareIce.Probability.DCKMOFlatStripCircuit
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

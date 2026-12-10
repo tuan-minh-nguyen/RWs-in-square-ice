@@ -596,10 +596,78 @@ $w=2\lfloor n/408\rfloor$ and $m=3999$, then restrict the translated
 crossing to $[0,18n]\times[0,n]$. This is the long rectangle in
 DCKMO Theorem 3.1. The next estimate is the joint probability of
 that horizontal crossing and the two low vertical crossings in
-its side squares. Using the resulting domain comparison and the
-four rotated rectangles, we would obtain the annulus estimate.
-Sections 2–4 above give the subsequent steps to the crossing
-and arm tails under $\pi$.
+its side squares.
+
+## From the side squares to a high cycle
+
+In `finite_strip_joint_side_crossings`, we explore the faces of
+height at most $2m-1$ connected to the top row of the middle
+rectangle, and expose those faces and their neighbours in the
+rectangle. The revealed heights are at most $2m$. This observation
+determines whether a low vertical crossing exists. The absence of
+such a crossing is necessary for a horizontal crossing at level $2m$
+and sufficient at level $2m-1$. Using reflection in the height cap,
+the square comparison and association, we obtain both side crossings
+at height at most $m+2$ on each realised observation with probability
+at least $1/4$. We pass to the infinite strip using finite-window
+convergence in `strip_joint_side_crossings`.
+
+In `exists_flat_domain_crossing_ge_strip_joint`, we select the
+extremal low paths using the two side squares. The primal cells of
+the central rectangle lie between the paths by ray parity. After
+fixing the two selections and the exact boundary values, we apply
+the uniform spatial Markov law. We subtract the least even integer
+$c$ with $c\ge m+2$ and compare the resulting boundary values to the
+flat trace. Averaging the estimates and maximizing over the finitely
+many generated domains gives a deterministic domain and a high
+crossing at height $2m-1-c$. This proves the flat-domain comparison
+of DCKMO (3.15).
+
+In `flatSquareNorthCrossingProbability_ge_middleStrip`, we translate
+the domain into the north of the flat square. We apply boundary
+pushing with the factor two and two more units of height loss. At
+even scales, for even $K$ with $186624\le K\le n$, put
+$m=\lfloor K/31104\rfloor$ and $c=2\lfloor(m+3)/2\rfloor$. Write $p$
+for the probability of the middle-strip vertical event in
+`strip_eighteen_joint_side_crossings`. The probability of the north
+crossing at height $2m-3-c$ is at least
+
+$$
+\frac{1}{8}\left(\frac{1}{62208}\left(\frac{p}{48012}\right)^4\right)^{4000}.
+$$
+
+We clip perpendicular walks inside each corner overlap. In
+`exists_cycle_of_four_rectangle_crossings`, we concatenate portions
+of the four paths and compute odd ray parity at the centre. We
+remove closed portions of even parity and extract a simple cycle
+of odd parity from the support of the four crossings. In
+`flatStripSquareHighCircuitProbability_ge_middleStrip`, rotation
+preserves the flat square law. Using association for the four
+crossings, we obtain the fourth power of the displayed lower bound
+for the event of a simple cycle at height $2m-3-c$ with odd ray parity
+about the centre. The faces of the cycle have $\ell^\infty$ distance
+between $6n$ and $9n$ from the centre in the integer face indices.
+
+To compare this lattice event to the source annulus event, use the
+walk polygon and the translated winding comparison already proved
+in `DKKLMSquareEnclosure`. The integer vertices of the walk polygon
+are the face centres translated by $-(1/2,1/2)$. At a primal vertex
+the translated horizontal ray misses every vertex of this polygon.
+The winding contribution of each vertical step crossed by the
+rightward ray is $1$ or $-1$, and all other contributions vanish.
+Modulo two, the total count of intersections of the whole horizontal
+line is zero by telescoping the indicators that a vertex lies below
+that line. Thus the winding number has the same parity as the
+leftward ray count in `latticeCycleInterior`. Using the nonzero winding
+comparison, we place the primal vertex in the bounded component.
+The whole inner square belongs to the same component because it is
+connected and disjoint from the trace. On a horizontal or vertical
+unit step the entire segment stays outside the inner square after
+allowing for the half-unit translation. If the face rectangle and
+the source square differ on their boundary rows, embed the rectangle
+in a slightly larger source square and apply the flat-boundary law
+comparison. Then use the cylinder estimate of Section 2 and the law
+transfers of Sections 3–4 to obtain the tails under $\pi$.
 
 ## Verification
 
