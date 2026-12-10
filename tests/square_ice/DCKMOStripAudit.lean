@@ -5,6 +5,9 @@ import SquareIce.Probability.DCKMORectangleWalkSeparation
 import SquareIce.Probability.DCKMOStripBetween
 import SquareIce.Probability.DCKMOReflectedSlit
 import SquareIce.Probability.DCKMOStripJointObservation
+import SquareIce.Probability.DCKMOSlitObservation
+import SquareIce.Probability.DCKMOSlitBoundary
+import SquareIce.Probability.DCKMOSlitTrace
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -86,6 +89,11 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_measurable_strip_extrema_exterior
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_stripProbability_extrema_spatialMarkov
 #check @SquareIce.DCKMOQuadParity.stripWalk_support_between_outerCrossings
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.SlitCrossingFamilies.spatialMarkov_with_extrema
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.reflectedSlit_arcs_on_common_boundary
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_stripBetween_paths_of_adjacent_outside
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_exactBoundary_admissible
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_slit_raised_exactBoundaries
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
@@ -106,4 +114,7 @@ audit_module_axioms SquareIce.Probability.DCKMORectangleWalkSeparation
 audit_module_axioms SquareIce.Probability.DCKMOStripBetween
 audit_module_axioms SquareIce.Probability.DCKMOReflectedSlit
 audit_module_axioms SquareIce.Probability.DCKMOStripJointObservation
+audit_module_axioms SquareIce.Probability.DCKMOSlitObservation
+audit_module_axioms SquareIce.Probability.DCKMOSlitBoundary
+audit_module_axioms SquareIce.Probability.DCKMOSlitTrace
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

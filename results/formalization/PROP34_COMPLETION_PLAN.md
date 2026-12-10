@@ -403,34 +403,45 @@ statement.
   region, this gives the geometric enclosure used in the bounded
   excursion case.
 
-For the bound in (3.6), we may enlarge the conditioning event used in
-(3.7) by dropping the excursion requirement on the two inner low
-crossings. Their existence is then verified on the selected paths. We
-retain the excursion requirements on the two outer low crossings,
-together with the two high crossings beside the central slit. We still
-need to combine the path separation and the exterior observation
-results for these four events and to sum the conditional bound over
-the realised traces.
+## Witnesses and boundary traces for Lemma 3.5
 
-For the bounded excursion case, enclose the selected domain in a square
-of side length $n$. Raise its low-side trace to the checkerboard values
-at level at most $\lfloor k/4\rfloor$ and apply boundary pushing. For the
-excursion to the right, apply the same trace raising and compare across
-the union of the reflected quad and the selected domain. Then restrict
-to the reflected quad. We must verify that the stopped path and the
-opposite bottom segment lie on the common boundary in this restriction
-and have the required trace values. Along the shared stopped path,
-the two exposed sides at each intermediate face determine the changes
-of the four corner memberships. Agreement at one corner therefore
-fixes the other three, and consecutive faces have a common corner.
-The shared bottom edge supplies an initial agreement. We can then
-retain the exposed sides of the stopped path in the union. The
-opposite bottom segment meets the bottom row of the strip, where a
-primal corner below the interior of the union remains absent. The
-excursion to the left follows
-by reflection. These comparisons, followed by taking complements and
-averaging over the exterior observations, are needed for the
-conditional probability bound in the slit argument.
+Using the order of the two high side crossings and the outer low
+crossings, we prove that all four witnesses are supported on the
+observed faces. The path families can retain the prescribed interval
+and excursion restrictions. In
+`SlitCrossingFamilies.spatialMarkov_with_extrema` we condition jointly
+on the selected paths, a realised trace, and the four witnesses.
+For the bound in (3.6), we can drop the excursion restrictions on
+the two inner low crossings, whose existence is verified on the
+selected paths.
+
+Using the common first bottom edge and a common missing corner, we
+propagate corner agreement along the stopped path.
+`reflectedSlit_arcs_on_common_boundary` proves that the stopped path
+and the opposite bottom segment remain on the boundary of the union
+with the reflected domain. We also prove that an edge out of the
+between-crossings domain that stays within the strip must start on
+one of the two paths.
+
+`exists_slit_raised_exactBoundaries` constructs the traces for the
+square enlargement and the union enlargement in the normalization
+with low paths at height at most one. We raise the inner height to the
+two-valued floor at zero and paste this height to the same floor
+outside. The two traces are admissible. Both agree on their common
+boundary, the outer trace retains the cap, and the raised inner trace
+is the least admissible nonnegative trace with the shared values.
+In particular these traces meet the boundary hypotheses of the
+comparison in Corollary 2.7.
+
+We still need to assemble the two comparisons in (3.8).
+For the bounded excursion we use the square enlargement and its
+symmetric low horizontal crossing. For the right excursion we push
+to the union, then pull to the reflected domain by applying the
+comparison to the reflected heights. For the latter step we need
+the largest admissible capped trace on the reflected domain with the
+common boundary values. The left excursion follows by reflection.
+To conclude (3.7), we must identify the event with the relevant
+union of trace fibres and average the finite-domain probability bound.
 
 ## Verification
 

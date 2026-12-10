@@ -253,6 +253,15 @@ private theorem mem_reflectedSlitBottom_support {a : Lattice} {m : ℤ} (ha : a.
   change ((a.1 ≤ 2 * m - x.1 ∧ 2 * m - x.1 ≤ m) ∧ x.2 = a.2) ↔ _
   omega
 
+/-- Every face of the opposite bottom segment belongs to the reflected
+boundary walk. -/
+theorem mem_reflectedSlitCycle_support_of_bottom {a b x : Lattice} {m : ℤ}
+    (p : latticeGraph.Walk a b) (ha : a.1 ≤ m) (hb : b.1 = m)
+    (hx : x.2 = a.2 ∧ m ≤ x.1 ∧ x.1 ≤ 2 * m - a.1) :
+    x ∈ (reflectedSlitCycle p ha hb).support := by
+  simp only [reflectedSlitCycle, Walk.mem_support_append_iff]
+  exact Or.inr (Or.inr (Or.inl ((mem_reflectedSlitBottom_support ha x).mpr hx)))
+
 /-- The reflected domain lies between the same rows as the stopped
 path, with its two sides contained in the reflected width bounds. -/
 theorem generatedFaceDomain_reflectedSlitCycle_subset_rectangle {a b : Lattice} {l m s t : ℤ}
