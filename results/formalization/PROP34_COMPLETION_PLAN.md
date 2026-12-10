@@ -391,15 +391,26 @@ statement.
   exclusion by joining the stopped path and the low crossing into a
   walk between bottom faces on opposite sides of the high starting face.
 
-To complete the conditioning, apply the extremal selection on both
-sides of the central slit. For the bound in (3.6), we may enlarge the
-conditioning event used in (3.7) by dropping the excursion requirement
-on the two inner low crossings. Their existence is then verified on the
-selected paths. We retain the excursion requirements on the two outer
-low crossings, together with the two high crossings beside the central
-slit. Using the exterior observation lemma, we check that all four of
-these witnesses remain in the observed region. The outer low crossings
-supply the excursion geometry needed for the comparisons.
+- `existsUnique_rightmostStripCrossing` selects the rightmost path by
+  reflection. Using the reflected boundary edges, we prove that the
+  region between the paths lies on its resampling side.
+  `generatedFace_stripProbability_extrema_spatialMarkov` conditions on
+  the two selections and a realised trace. Its interior law is the
+  exact uniform height law.
+- `stripWalk_support_between_outerCrossings` bounds the horizontal
+  extent of a walk which starts between two outer crossings and avoids
+  both. Together with the rectangle containment of the between-crossings
+  region, this gives the geometric enclosure used in the bounded
+  excursion case.
+
+For the bound in (3.6), we may enlarge the conditioning event used in
+(3.7) by dropping the excursion requirement on the two inner low
+crossings. Their existence is then verified on the selected paths. We
+retain the excursion requirements on the two outer low crossings,
+together with the two high crossings beside the central slit. We still
+need to combine the path separation and the exterior observation
+results for these four events and to sum the conditional bound over
+the realised traces.
 
 For the bounded excursion case, enclose the selected domain in a square
 of side length $n$. Raise its low-side trace to the checkerboard values
@@ -408,7 +419,15 @@ excursion to the right, apply the same trace raising and compare across
 the union of the reflected quad and the selected domain. Then restrict
 to the reflected quad. We must verify that the stopped path and the
 opposite bottom segment lie on the common boundary in this restriction
-and have the required trace values. The excursion to the left follows
+and have the required trace values. Along the shared stopped path,
+the two exposed sides at each intermediate face determine the changes
+of the four corner memberships. Agreement at one corner therefore
+fixes the other three, and consecutive faces have a common corner.
+The shared bottom edge supplies an initial agreement. We can then
+retain the exposed sides of the stopped path in the union. The
+opposite bottom segment meets the bottom row of the strip, where a
+primal corner below the interior of the union remains absent. The
+excursion to the left follows
 by reflection. These comparisons, followed by taking complements and
 averaging over the exterior observations, are needed for the
 conditional probability bound in the slit argument.

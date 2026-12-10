@@ -72,17 +72,16 @@ noncomputable def stripHeightExtension {n : ℕ} (h : stripFaces n → ℤ) (x :
   classical
   exact if hx : x ∈ stripFaces n then h ⟨x, hx⟩ else 0
 
-/-- The exterior and boundary heights of a generated region contained
-on the right of the selected path determine a measurable event of
-the leftmost strip crossing. -/
-theorem exists_measurable_isLeftmostStripCrossing_exterior {l r : ℤ} {n : ℕ} (hlr : l < r) (hn : 1 < n)
-    (I J : Set ℤ) (k : ℤ) (p : latticeGraph.Walk (r, 0) (r, (n : ℤ)))
-    {V : Set Lattice} (hDS : generatedFaceDomain V ⊆ stripFaces n)
-    (hV : V ⊆ latticeCycleInterior (p.append (stripRightClosingArc r n))) :
+/-- Every measurable predicate invariant under changes strictly
+inside a generated domain is an event of the observed strip heights. -/
+theorem exists_measurable_observedStripPredicate {n : ℕ} {V : Set Lattice}
+    (hDS : generatedFaceDomain V ⊆ stripFaces n) (P : (Lattice → ℤ) → Prop)
+    (hstable : ∀ f g, (∀ x, ¬ faceCorners x ⊆ V → f x = g x) → (P f ↔ P g))
+    (hP : ∀ (H : (heightTraceExterior hDS (generatedFaceBoundary V) → ℤ) → Lattice → ℤ),
+      (∀ x, Measurable (fun g => H g x)) → MeasurableSet {g | P (H g)}) :
     let X := heightTraceExterior hDS (generatedFaceBoundary V)
     ∃ F : Set (X → ℤ), MeasurableSet F ∧
-      ∀ h : stripFaces n → ℤ,
-        IsLeftmostStripCrossing l r n I J (stripHeightExtension h) k p ↔ X.domRestrict h ∈ F := by
+      ∀ h : stripFaces n → ℤ, P (stripHeightExtension h) ↔ X.domRestrict h ∈ F := by
   classical
   intro X
   let fill (g : X → ℤ) (x : stripFaces n) : ℤ := if hx : x ∈ X then g ⟨x, hx⟩ else 0
@@ -96,12 +95,10 @@ theorem exists_measurable_isLeftmostStripCrossing_exterior {l r : ℤ} {n : ℕ}
           (measurable_const : Measurable (fun _ : X → ℤ => (0 : ℤ)))
     · simpa only [H, stripHeightExtension, dif_neg hx] using
         (measurable_const : Measurable (fun _ : X → ℤ => (0 : ℤ)))
-  refine ⟨{g | IsLeftmostStripCrossing l r n I J (H g) k p},
-    measurableSet_isLeftmostStripCrossing H hH p, ?_⟩
+  refine ⟨{g | P (H g)}, hP H hH, ?_⟩
   intro h
-  change IsLeftmostStripCrossing l r n I J (stripHeightExtension h) k p ↔
-    IsLeftmostStripCrossing l r n I J (H (X.domRestrict h)) k p
-  apply isLeftmostStripCrossing_congr_of_agree hlr hn hV
+  change P (stripHeightExtension h) ↔ P (H (X.domRestrict h))
+  apply hstable
   intro x hx
   by_cases hxS : x ∈ stripFaces n
   · have hxX : (⟨x, hxS⟩ : stripFaces n) ∈ X := by
@@ -111,6 +108,22 @@ theorem exists_measurable_isLeftmostStripCrossing_exterior {l r : ℤ} {n : ℕ}
     simp only [H, stripHeightExtension, dif_pos hxS, fill, dif_pos hxX]
     rfl
   · simp only [H, stripHeightExtension, dif_neg hxS]
+
+/-- The exterior and boundary heights of a generated region contained
+on the right of the selected path determine a measurable event of
+the leftmost strip crossing. -/
+theorem exists_measurable_isLeftmostStripCrossing_exterior {l r : ℤ} {n : ℕ} (hlr : l < r) (hn : 1 < n)
+    (I J : Set ℤ) (k : ℤ) (p : latticeGraph.Walk (r, 0) (r, (n : ℤ)))
+    {V : Set Lattice} (hDS : generatedFaceDomain V ⊆ stripFaces n)
+    (hV : V ⊆ latticeCycleInterior (p.append (stripRightClosingArc r n))) :
+    let X := heightTraceExterior hDS (generatedFaceBoundary V)
+    ∃ F : Set (X → ℤ), MeasurableSet F ∧
+      ∀ h : stripFaces n → ℤ,
+        IsLeftmostStripCrossing l r n I J (stripHeightExtension h) k p ↔ X.domRestrict h ∈ F := by
+  apply exists_measurable_observedStripPredicate hDS
+    (fun h => IsLeftmostStripCrossing l r n I J h k p)
+  · exact fun _ _ => isLeftmostStripCrossing_congr_of_agree hlr hn hV
+  · exact fun H hH => measurableSet_isLeftmostStripCrossing H hH p
 
 /-- With the domain trace fixed to a realised strip trace, conditioning
 on the leftmost path leaves the uniform height law in any generated

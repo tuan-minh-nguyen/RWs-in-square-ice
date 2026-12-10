@@ -230,6 +230,27 @@ theorem exists_vertex_to_left_of_disjoint_stripCrossing {a b u v : Lattice}
   exact zero_ne_one h₁
 
 
+/-- A walk starting between two disjoint outer crossings and avoiding
+both stays within their outermost columns. -/
+theorem stripWalk_support_between_outerCrossings {a b c d u v : Lattice} {l r : ℤ}
+    (p : latticeGraph.Walk a b) (q : latticeGraph.Walk c d) (w : latticeGraph.Walk u v)
+    (hp : p.IsPath) (hq : q.IsPath) (hab : a.2 < b.2) (ha : a.2 = c.2) (hb : b.2 = d.2)
+    (hp₀ : ∀ x ∈ p.support, l ≤ x.1 ∧ a.2 ≤ x.2)
+    (hq₀ : ∀ x ∈ q.support, x.1 ≤ r ∧ c.2 ≤ x.2)
+    (hp₁ : ∀ x ∈ p.support, x.2 = a.2 → x = a) (hq₁ : ∀ x ∈ q.support, x.2 = c.2 → x = c)
+    (hu : u.2 = a.2) (hu₁ : a.1 < u.1 ∧ u.1 ≤ c.1)
+    (hw : ∀ x ∈ w.support, x.2 ∈ Set.Icc a.2 b.2)
+    (hwp : ∀ x ∈ w.support, x ∉ p.support) (hwq : ∀ x ∈ w.support, x ∉ q.support) :
+    ∀ x ∈ w.support, x ∈ Set.Icc l r ×ˢ Set.Icc a.2 b.2 := by
+  have hcd : c.2 < d.2 := ha.symm.trans_lt (hab.trans_le hb.le)
+  intro x hx
+  obtain ⟨xl, hxl, hle⟩ := exists_vertex_to_left_of_disjoint_stripCrossing p hp hab
+    (fun z hz => (hp₀ z hz).2) hp₁ w hu hu₁.1 hw hwp x hx
+  obtain ⟨xr, hxr, hge⟩ := exists_vertex_to_right_of_disjoint_stripCrossing q hq hcd
+    (fun z hz => (hq₀ z hz).2) hq₁ w (hu.trans ha) hu₁.2
+    (fun z hz => ⟨ha.symm.le.trans (hw z hz).1, (hw z hz).2.trans hb.le⟩) hwq x hx
+  exact ⟨⟨(hp₀ xl hxl).1.trans hle.le, hge.trans (hq₀ xr hxr).1⟩, hw x hx⟩
+
 /-- Two paths that avoid a third clipped strip crossing and start on
 opposite sides of it cannot intersect. -/
 theorem stripCrossings_disjoint_of_between {a b u v x y : Lattice}

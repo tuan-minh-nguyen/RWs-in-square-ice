@@ -14,7 +14,7 @@ cutoffs in the square and reflected cases of DCKMO Lemma 3.5
 set_option autoImplicit false
 set_option warningAsError true
 
-open SquareIce Environment InfiniteVolume
+open SquareIce Environment InfiniteVolume SimpleGraph
 open SquareIce.RaySpinka.HeightRSW
 open SquareIce.RaySpinkaGeneralHeight
 open SquareIce.DCKMOQuadParity
@@ -39,7 +39,7 @@ def verticalFaceReflection (m : ℤ) (u : Lattice) : Lattice :=
     verticalFaceReflection m (verticalFaceReflection m u) = u := by
   ext <;> simp [verticalFaceReflection]
 
-private theorem verticalReflection_mem_faceCorners_iff (m : ℤ) (p u : Lattice) :
+theorem verticalReflection_mem_faceCorners_iff (m : ℤ) (p u : Lattice) :
     verticalPrimalReflection m p ∈ faceCorners (verticalFaceReflection m u) ↔
       p ∈ faceCorners u := by
   simp only [verticalPrimalReflection, verticalFaceReflection, faceCorners, east, north,
@@ -57,6 +57,35 @@ def latticeGraphVerticalReflection (m : ℤ) : latticeGraph ≃g latticeGraph wh
   toEquiv := ⟨verticalFaceReflection m, verticalFaceReflection m,
     verticalFaceReflection_involutive m, verticalFaceReflection_involutive m⟩
   map_rel_iff' := verticalFaceReflection_adjacent_iff m _ _
+
+theorem verticalFaceReflection_map_edge_involutive (m : ℤ) (e : Sym2 Lattice) :
+    Sym2.map (verticalFaceReflection m) (Sym2.map (verticalFaceReflection m) e) = e := by
+  induction e using Sym2.inductionOn with
+  | hf u v => simp only [Sym2.map_mk, verticalFaceReflection_involutive]
+
+theorem mem_walk_map_verticalReflection_support {a b : Lattice} (p : latticeGraph.Walk a b)
+    (m : ℤ) (x : Lattice) :
+    x ∈ (p.map (latticeGraphVerticalReflection m).toHom).support ↔
+      verticalFaceReflection m x ∈ p.support := by
+  rw [Walk.support_map, List.mem_map]
+  change (∃ y ∈ p.support, verticalFaceReflection m y = x) ↔ _
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    simpa only [verticalFaceReflection_involutive] using hy
+  · intro hx
+    exact ⟨_, hx, verticalFaceReflection_involutive m x⟩
+
+theorem mem_walk_map_verticalReflection_edges {a b : Lattice} (p : latticeGraph.Walk a b)
+    (m : ℤ) (e : Sym2 Lattice) :
+    e ∈ (p.map (latticeGraphVerticalReflection m).toHom).edges ↔
+      Sym2.map (verticalFaceReflection m) e ∈ p.edges := by
+  rw [Walk.edges_map, List.mem_map]
+  change (∃ f ∈ p.edges, Sym2.map (verticalFaceReflection m) f = e) ↔ _
+  constructor
+  · rintro ⟨f, hf, rfl⟩
+    rwa [verticalFaceReflection_map_edge_involutive]
+  · intro he
+    exact ⟨_, he, verticalFaceReflection_map_edge_involutive m e⟩
 
 /-- The reflection used for the excursion cases of DCKMO Lemma 3.5
 acts on the exact generated graph when the primal set is invariant. -/
@@ -111,19 +140,19 @@ theorem generatedFaceVerticalReflection_boundary {V : Set Lattice} (m : ℤ)
         (by simpa only [verticalPrimalReflection_involutive] using hp)
     exact (hV p).mp (h hq)
 
-/-- An ambient cycle invariant under vertical reflection bounds a
-primal domain invariant under the corresponding reflection. -/
-theorem latticeCycleInterior_verticalReflection {a : Lattice} (γ : latticeGraph.Walk a a)
-    (hγ : γ.IsTrail) (m : ℤ)
-    (he : ∀ e, Sym2.map (verticalFaceReflection m) e ∈ γ.edges ↔ e ∈ γ.edges)
+/-- Reflecting the boundary edges reflects the enclosed primal set. -/
+theorem latticeCycleInterior_verticalReflection_of_edges {a b : Lattice}
+    (γ : latticeGraph.Walk a a) (δ : latticeGraph.Walk b b) (hγ : γ.IsTrail) (hδ : δ.IsTrail)
+    (m : ℤ) (he : ∀ e, Sym2.map (verticalFaceReflection m) e ∈ δ.edges ↔ e ∈ γ.edges)
     (p : Lattice) :
-    verticalPrimalReflection m p ∈ latticeCycleInterior γ ↔ p ∈ latticeCycleInterior γ := by
+    verticalPrimalReflection m p ∈ latticeCycleInterior δ ↔ p ∈ latticeCycleInterior γ := by
   let V := latticeCycleInterior γ
-  let W := verticalPrimalReflection m ⁻¹' V
+  let D := latticeCycleInterior δ
+  let W := verticalPrimalReflection m ⁻¹' D
   have hV : V.Finite := latticeCycleInterior_finite γ
   have hi : Function.Injective (verticalPrimalReflection m) :=
     (show Function.Involutive (verticalPrimalReflection m) from verticalPrimalReflection_involutive m).injective
-  have hW : W.Finite := Set.Finite.preimage hi.injOn hV
+  have hW : W.Finite := Set.Finite.preimage hi.injOn (latticeCycleInterior_finite δ)
   have hside (q : Lattice) : Sym2.map (verticalFaceReflection m) (rightDualSide q) =
       rightDualSide (verticalPrimalReflection m (east q)) := by
     change s((2 * m - q.1, q.2 - 1), (2 * m - q.1, q.2)) =
@@ -136,14 +165,23 @@ theorem latticeCycleInterior_verticalReflection {a : Lattice} (γ : latticeGraph
     apply eq_of_finite_rightDualSides hV hW
     intro q
     rw [latticeCycleInterior_rightSide_iff γ hγ, ← he, hside,
-      ← latticeCycleInterior_rightSide_iff γ hγ, hswap]
-    change ((verticalPrimalReflection m (east q) ∈ V ∧ verticalPrimalReflection m q ∉ V) ∨
-      (verticalPrimalReflection m (east q) ∉ V ∧ verticalPrimalReflection m q ∈ V)) ↔
-        ((verticalPrimalReflection m q ∈ V ∧ verticalPrimalReflection m (east q) ∉ V) ∨
-         (verticalPrimalReflection m q ∉ V ∧ verticalPrimalReflection m (east q) ∈ V))
+      ← latticeCycleInterior_rightSide_iff δ hδ, hswap]
+    change ((verticalPrimalReflection m (east q) ∈ D ∧ verticalPrimalReflection m q ∉ D) ∨
+      (verticalPrimalReflection m (east q) ∉ D ∧ verticalPrimalReflection m q ∈ D)) ↔
+        ((verticalPrimalReflection m q ∈ D ∧ verticalPrimalReflection m (east q) ∉ D) ∨
+         (verticalPrimalReflection m q ∉ D ∧ verticalPrimalReflection m (east q) ∈ D))
     tauto
   change p ∈ W ↔ p ∈ V
   rw [hEq]
+
+/-- An ambient cycle invariant under vertical reflection bounds a
+primal domain invariant under the corresponding reflection. -/
+theorem latticeCycleInterior_verticalReflection {a : Lattice} (γ : latticeGraph.Walk a a)
+    (hγ : γ.IsTrail) (m : ℤ)
+    (he : ∀ e, Sym2.map (verticalFaceReflection m) e ∈ γ.edges ↔ e ∈ γ.edges)
+    (p : Lattice) :
+    verticalPrimalReflection m p ∈ latticeCycleInterior γ ↔ p ∈ latticeCycleInterior γ :=
+  latticeCycleInterior_verticalReflection_of_edges γ γ hγ hγ m he p
 
 private def exactBoundaryHeight_subEquiv {X : Type*} (G : SimpleGraph X) (p : X → ℤ)
     (B : Set X) (ξ : X → ℤ) (t : ℤ) :

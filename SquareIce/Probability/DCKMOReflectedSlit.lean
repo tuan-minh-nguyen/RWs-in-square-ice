@@ -32,36 +32,19 @@ private theorem mem_reflectSlitPath_support {a b : Lattice} {m : ℤ}
     (p : latticeGraph.Walk a b) (hb : b.1 = m) (x : Lattice) :
     x ∈ (reflectSlitPath p hb).support ↔ verticalFaceReflection m x ∈ p.support := by
   let f := (latticeGraphVerticalReflection m).toHom
-  have hs : (reflectSlitPath p hb).support = p.support.map (verticalFaceReflection m) :=
-    (Walk.support_copy (p.map f)
-      (show f a = verticalFaceReflection m a from rfl)
-      (show f b = b from verticalFaceReflection_fixed hb)).trans (Walk.support_map f p)
-  rw [hs, List.mem_map]
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    simpa only [verticalFaceReflection_involutive] using hy
-  · intro hx
-    exact ⟨_, hx, verticalFaceReflection_involutive m x⟩
-
-private theorem verticalFaceReflection_map_edge_involutive (m : ℤ) (e : Sym2 Lattice) :
-    Sym2.map (verticalFaceReflection m) (Sym2.map (verticalFaceReflection m) e) = e := by
-  induction e using Sym2.inductionOn with
-  | hf u v => simp only [Sym2.map_mk, verticalFaceReflection_involutive]
+  have hs : (reflectSlitPath p hb).support = (p.map f).support :=
+    Walk.support_copy (p.map f) (show f a = verticalFaceReflection m a from rfl)
+      (show f b = b from verticalFaceReflection_fixed hb)
+  exact hs.symm ▸ mem_walk_map_verticalReflection_support p m x
 
 private theorem mem_reflectSlitPath_edges {a b : Lattice} {m : ℤ}
     (p : latticeGraph.Walk a b) (hb : b.1 = m) (e : Sym2 Lattice) :
     e ∈ (reflectSlitPath p hb).edges ↔ Sym2.map (verticalFaceReflection m) e ∈ p.edges := by
   let f := (latticeGraphVerticalReflection m).toHom
-  have he : (reflectSlitPath p hb).edges = p.edges.map (Sym2.map (verticalFaceReflection m)) :=
-    (Walk.edges_copy (p.map f)
-      (show f a = verticalFaceReflection m a from rfl)
-      (show f b = b from verticalFaceReflection_fixed hb)).trans (Walk.edges_map f p)
-  rw [he, List.mem_map]
-  constructor
-  · rintro ⟨f, hf, rfl⟩
-    rwa [verticalFaceReflection_map_edge_involutive]
-  · intro he
-    exact ⟨_, he, verticalFaceReflection_map_edge_involutive m e⟩
+  have he : (reflectSlitPath p hb).edges = (p.map f).edges :=
+    Walk.edges_copy (p.map f) (show f a = verticalFaceReflection m a from rfl)
+      (show f b = b from verticalFaceReflection_fixed hb)
+  exact he.symm ▸ mem_walk_map_verticalReflection_edges p m e
 
 private theorem reflectSlitPath_isPath {a b : Lattice} {m : ℤ} {p : latticeGraph.Walk a b}
     (hp : p.IsPath) (hb : b.1 = m) : (reflectSlitPath p hb).IsPath := by

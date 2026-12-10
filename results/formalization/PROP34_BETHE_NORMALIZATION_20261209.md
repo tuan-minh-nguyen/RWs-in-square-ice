@@ -778,8 +778,13 @@ under the prescribed trace bounds. The low crossing excludes the high
 crossing starting between the original path and the reflection line.
 See the [slit domain verification log](verification/prop34-slit-domains-20261210.log).
 
-- Verify the joint observation of the two selected paths and the
-  crossing witnesses in the conditioning argument. Construct the
+The rightmost path is selected by reflection, and the reflected
+between-crossings region lies on its resampling side. We also verify
+the exact spatial Markov identity at a realised trace under the joint
+selection. See the [joint strip verification log](verification/prop34-joint-strip-20261210.log).
+
+- Combine the observations of the selected paths with the four
+  remaining crossing witnesses in the conditioning argument. Construct the
   traces for the square enlargement and for the union with the
   reflected domain. Apply boundary pushing and pulling, then prove
   the remaining strip gluing estimates.

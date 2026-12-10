@@ -42,6 +42,14 @@ def stripBetweenCycle {a b c d : Lattice} (p : latticeGraph.Walk a b) (q : latti
     latticeGraph.Walk a a :=
   (p.append (stripRowPath hbd hb)).append (q.reverse.append (stripRowPath hac ha).reverse)
 
+theorem mem_stripBetweenCycle_edges {a b c d : Lattice}
+    (p : latticeGraph.Walk a b) (q : latticeGraph.Walk c d)
+    (hac : a.1 ≤ c.1) (hbd : b.1 ≤ d.1) (ha : a.2 = c.2) (hb : b.2 = d.2) (e : Sym2 Lattice) :
+    e ∈ (stripBetweenCycle p q hac hbd ha hb).edges ↔
+      (e ∈ p.edges ∨ e ∈ (stripRowPath (a := b) (b := d) hbd hb).edges) ∨
+        e ∈ q.edges ∨ e ∈ (stripRowPath (a := a) (b := c) hac ha).edges := by
+  simp only [stripBetweenCycle, Walk.edges_append, Walk.edges_reverse, List.mem_append, List.mem_reverse]
+
 /-- The two clipped crossings and their row segments form a simple
 cycle. The paths may share the upper endpoint if each meets
 its upper row only there. -/
