@@ -1,5 +1,7 @@
 import SquareIce.Probability.DCKMOGeneratedStrip
 import SquareIce.Probability.DCKMOSlitComparison
+import SquareIce.Probability.DCKMOStripExtremalObservation
+import SquareIce.Probability.DCKMORectangleWalkSeparation
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -58,6 +60,15 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.ambientGeneratedFaceBoundaryEdges_latticeCycleInterior
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_generatedFaceBoundaryCycle
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.latticeCycleInterior_verticalReflection
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.latticeCycleInterior_preconnected
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.existsUnique_leftmostStripCrossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.stripLowCrossing_of_boundaryCrossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_measurable_isLeftmostStripCrossing_exterior
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_stripProbability_leftmost_spatialMarkov
+#check @SquareIce.DCKMOQuadParity.rectCrossings_intersect
+#check @SquareIce.DCKMOQuadParity.stripCrossings_disjoint_of_between
+#check @SquareIce.DCKMOQuadParity.innerStripCrossing_hits_line_of_outer_excursion
+#check @SquareIce.DCKMOQuadParity.exists_first_vertical_line_prefix
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_one_half_le_low_crossing
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_trace_pair_sum_le
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
@@ -72,4 +83,9 @@ audit_module_axioms SquareIce.Probability.DCKMOStripMarkov
 audit_module_axioms SquareIce.Probability.DCKMOGeneratedStrip
 audit_module_axioms SquareIce.Probability.DCKMOCycleInterior
 audit_module_axioms SquareIce.Probability.DCKMOSlitComparison
+audit_module_axioms SquareIce.Probability.DCKMOCycleConnectivity
+audit_module_axioms SquareIce.Probability.DCKMOExtremalCrossing
+audit_module_axioms SquareIce.Probability.DCKMOStripExtremal
+audit_module_axioms SquareIce.Probability.DCKMOStripExtremalObservation
+audit_module_axioms SquareIce.Probability.DCKMORectangleWalkSeparation
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

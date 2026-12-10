@@ -760,10 +760,18 @@ cycle to that graph in the original order. The construction respects
 the vertical reflection when the ambient edges are invariant. See the
 [cycle domain verification log](verification/prop34-cycle-domains-20261210.log).
 
-- Construct the extremal paths in DCKMO Lemma 3.5 and prove the required
-  simple boundaries. Verify the exterior measurability of the selection
-  and the crossing exclusions in the three comparisons. Establish the
-  slit estimate and the remaining gluing estimates of Section 3.
+The leftmost strip crossing between prescribed intervals is now unique.
+We prove its exterior stability by constructing the path on the
+boundary of the union of two enclosed regions. The resulting measurable
+exterior event admits the exact generated-domain spatial Markov law at
+a realised trace. We have also verified intersection of perpendicular
+ordinary crossings and the first visit to the excursion line forced
+by the intervening crossing. See the
+[extremal strip verification log](verification/prop34-extremal-strip-20261210.log).
+
+- Construct the domain between the two selected paths in DCKMO Lemma 3.5
+  and verify the remaining exterior events in (3.7). Establish the
+  three domain comparisons and the remaining gluing estimates.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).

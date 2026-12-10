@@ -58,6 +58,54 @@ private theorem mem_generatedFaceBoundary_of_stripRow {n : ℕ}
       omega
     · exact Or.inr (Or.inr (Or.inl rfl))
 
+/-- A trace realised by a strip height has a finite nonempty completion
+set on the generated face graph. Each completion pastes into the strip,
+so the uniform height bound from the bottom row applies. -/
+theorem finite_nonempty_generatedFaceTrace_of_stripHeight {n M : ℕ}
+    {ref : stripFaces n → ℤ} (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ))
+    {u v : ℤ} (hD : generatedFaceDomain V ⊆ stripRectangle u v n) (f : StripHeights ref) :
+    let hDS := hD.trans (stripRectangle_subset_stripFaces u v n)
+    let ξ := restrictToSubset hDS f.1
+    let A := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ
+    Finite A ∧ Nonempty A := by
+  intro hDS ξ A
+  let D := generatedFaceDomain V
+  let B := generatedFaceBoundary V
+  let H := heightsWithTrace B ξ
+  let Z := Set.Icc (-(M : ℤ) - n) ((M : ℤ) + n)
+  let _ : Finite D := ((Set.finite_Icc u v).prod (Set.finite_Icc (0 : ℤ) n)).subset hD
+  let _ : Finite Z := Set.finite_Icc _ _
+  have hξ : ∀ x y : D, ColoringAdjacent x.1 y.1 →
+      ¬ generatedFaceAdjacent V x.1 y.1 → |ξ x - ξ y| = 1 := fun _ _ h _ => f.2.1 h
+  let e := generatedFaceTraceEquiv ξ hξ
+  have hpaste (g : H) := pasteHeight_valid hDS B
+    (fun x _ h hxy => mem_generatedFaceBoundary_of_adjacent_outside x h hxy)
+    f.2.1 g.2.1 f.2.2.1 g.2.2.1 g.2.2.2
+  have hbox (g : H) (x : D) : g.1 x ∈ Z := by
+    have hb (y : stripFaces n) (hy : y.1.2 = 0) : |pasteHeight f.1 g.1 y| ≤ (M : ℤ) := by
+      have hfy : f.1 y = ref y := f.2.2.2 y (Or.inl hy)
+      by_cases hyD : y.1 ∈ D
+      · let z : D := ⟨y.1, hyD⟩
+        have hz : z ∈ B := mem_generatedFaceBoundary_of_stripRow hDS z (Or.inl hy)
+        have he : Set.inclusion hDS z = y := rfl
+        rw [← he, pasteHeight_apply_inside, g.2.2.2 z hz]
+        change |f.1 (Set.inclusion hDS z)| ≤ (M : ℤ)
+        rw [he, hfy]
+        exact hbound y hy
+      · rw [pasteHeight_apply_outside _ _ _ hyD, hfy]
+        exact hbound y hy
+    have hm := abs_height_le_of_bounded_bottom (hpaste g).1 hb (Set.inclusion hDS x)
+    have hval := pasteHeight_apply_inside hDS f.1 g.1 x
+    have hlt : |g.1 x| ≤ (M : ℤ) + n := hval ▸ hm
+    have hLo := (abs_le.mp hlt).1
+    exact ⟨by omega, (abs_le.mp hlt).2⟩
+  let _ : Finite H := Finite.of_injective (fun g : H => fun x : D => (⟨g.1 x, hbox g x⟩ : Z))
+    (fun _ _ h => Subtype.ext (funext fun x => congrArg Subtype.val (congrFun h x)))
+  have hH : Nonempty H :=
+    ⟨⟨ξ, fun {_ _} h => f.2.1 h, fun x => f.2.2.1 (Set.inclusion hDS x), fun _ _ => rfl⟩⟩
+  exact ⟨Finite.of_equiv H e, Nonempty.map e hH⟩
+
 /-- Conditioning the strip law on a generated domain's trace and any
 measurable observation of its exterior gives the exact normalized
 count on its generated face graph. -/

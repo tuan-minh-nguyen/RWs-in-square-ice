@@ -347,17 +347,39 @@ statement.
   reflection, `latticeCycleInterior_verticalReflection` proves that the
   constructed primal set is invariant as well.
 
-For the remaining geometry of Lemma 3.5, first select the leftmost low
-crossing to the right of the high crossing in the left slit, and the
-rightmost low crossing to the left of the high crossing in the right
-slit. Prove the path selection by switching paths at their intersections
-and comparing the regions to the left or right. The selected paths and
-the portions of the fixed rows between them must enclose the exact
-generated domain. Verify that retaining the exterior and these boundary
-values preserves the selection and the defining events of (3.7).
-The prescribed row values near the endpoints must be kept separately
-from the height bounds on the interior portions of the low paths, as
-in footnote 10 of DCKMO.
+## Verified extremal strip crossings
+
+- `latticeCycleInterior_preconnected` proves that the primal cells of a
+  simple cycle are connected. A component has an even family of exposed
+  sides contained in the original cycle, so a nonempty component has
+  the entire boundary.
+- `exists_boundaryCrossing_envelope` constructs a crossing along the
+  exposed sides of the union of two enclosed regions. Its enclosed
+  region contains both. Using this construction, we obtain the unique
+  extremal path in `existsUnique_leftmostStripCrossing`. The two segments
+  on the fixed rows are permitted separately from the steps into the
+  strip. `stripLowCrossing_of_boundaryCrossing` recovers the ordinary low
+  crossing with the prescribed endpoints.
+- `exists_measurable_isLeftmostStripCrossing_exterior` identifies the event
+  of a prescribed selection on the exterior and trace. In
+  `generatedFace_stripProbability_leftmost_spatialMarkov` we condition
+  on this event and a realised trace. The strip height bound supplies
+  finiteness of the set of interior completions.
+- `rectCrossings_intersect` proves that perpendicular ordinary crossings
+  of a rectangle meet. `stripCrossings_disjoint_of_between` proves the
+  order exclusion with an intervening clipped crossing.
+  `innerStripCrossing_hits_line_of_outer_excursion` proves the comparison
+  line hit from two successive disjoint crossing comparisons, and
+  `exists_first_vertical_line_prefix` provides the stopped path.
+
+To complete the conditioning in Lemma 3.5, apply the extremal selection
+to the crossings on both sides of the central slit. Join the two paths
+and the required portions of the fixed rows to form the generated
+domain. Verify that its exterior determines all the defining events
+in (3.7), including the side crossings. Retain the explicit boundary
+values at the endpoints. For the comparisons use the maximum of the
+trace and the admissible checkerboard values at level at most
+$\lfloor k/4\rfloor$ on the low paths.
 
 In the bounded excursion case, enclose the selected domain in the square
 of side length $n$. Compare in the square after enlarging the domain

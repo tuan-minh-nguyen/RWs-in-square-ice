@@ -135,10 +135,15 @@ private theorem rayWeight_north (p : Lattice) (e : Sym2 Lattice) (he : e ∈ lat
     · rw [h]; exact hvert u
     · rw [← h, Sym2.eq_swap]; exact hvert v
 
-/-- Parity of the ray intersections with a closed lattice walk. -/
-noncomputable def latticeCycleInteriorParity {a : Lattice} (γ : latticeGraph.Walk a a)
+/-- Parity of intersections of a horizontal ray with a lattice walk. -/
+noncomputable def latticeWalkRayParity {a b : Lattice} (γ : latticeGraph.Walk a b)
     (p : Lattice) : ZMod 2 :=
   (γ.edges.map (verticalRayWeight p)).sum
+
+/-- Parity of the ray intersections with a closed lattice walk. -/
+noncomputable abbrev latticeCycleInteriorParity {a : Lattice} (γ : latticeGraph.Walk a a)
+    (p : Lattice) : ZMod 2 :=
+  latticeWalkRayParity γ p
 
 private theorem sum_edgeIndicator {a b : Lattice} (γ : latticeGraph.Walk a b)
     (hγ : γ.IsTrail) (s : Sym2 Lattice) :
@@ -160,36 +165,57 @@ private theorem sum_edgeIndicator {a b : Lattice} (γ : latticeGraph.Walk a b)
     rw [h]
     simp [hs]
 
-/-- Across a vertical side, the two primal cells have different ray
-parities precisely when the trail uses that side. -/
-theorem latticeCycleInteriorParity_east {a : Lattice} (γ : latticeGraph.Walk a a)
+/-- Across a vertical side, ray parity changes precisely when the
+trail uses that side. -/
+theorem latticeWalkRayParity_east {a b : Lattice} (γ : latticeGraph.Walk a b)
     (hγ : γ.IsTrail) (p : Lattice) :
-    latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (east p) =
+    latticeWalkRayParity γ p + latticeWalkRayParity γ (east p) =
       if rightDualSide p ∈ γ.edges then 1 else 0 := by
   classical
-  rw [latticeCycleInteriorParity, latticeCycleInteriorParity, ← List.sum_map_add]
+  rw [latticeWalkRayParity, latticeWalkRayParity, ← List.sum_map_add]
   rw [sum_map_edges_congr γ (fun _ he => rayWeight_east p _ (γ.edges_subset_edgeSet he)),
     sum_edgeIndicator γ hγ]
 
+private theorem latticeWalkRayParity_north_sum {a b : Lattice} (γ : latticeGraph.Walk a b)
+    (hγ : γ.IsTrail) (p : Lattice) :
+    latticeWalkRayParity γ p + latticeWalkRayParity γ (north p) +
+      (if upperDualSide p ∈ γ.edges then 1 else 0) =
+        rayRowIndicator p a + rayRowIndicator p b := by
+  classical
+  rw [latticeWalkRayParity, latticeWalkRayParity, ← sum_edgeIndicator γ hγ,
+    ← List.sum_map_add, ← List.sum_map_add]
+  rw [sum_map_edges_congr γ (fun _ he => rayWeight_north p _ (γ.edges_subset_edgeSet he)),
+    sum_endpointSum_walk]
+
+/-- Across a horizontal side away from the endpoint rows, ray parity
+changes precisely when the trail uses that side. -/
+theorem latticeWalkRayParity_north {a b : Lattice} (γ : latticeGraph.Walk a b)
+    (hγ : γ.IsTrail) (p : Lattice) (ha : a.2 ≠ p.2) (hb : b.2 ≠ p.2) :
+    latticeWalkRayParity γ p + latticeWalkRayParity γ (north p) =
+      if upperDualSide p ∈ γ.edges then 1 else 0 := by
+  classical
+  have h := latticeWalkRayParity_north_sum γ hγ p
+  simp only [rayRowIndicator, ha, hb, and_false, if_false, add_zero] at h
+  exact (eq_neg_of_add_eq_zero_left h).trans (ZMod.neg_eq_self_mod_two _)
+
+/-- Across a vertical side, the two primal cells have different ray
+parities precisely when the closed trail uses that side. -/
+theorem latticeCycleInteriorParity_east {a : Lattice} (γ : latticeGraph.Walk a a)
+    (hγ : γ.IsTrail) (p : Lattice) :
+    latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (east p) =
+      if rightDualSide p ∈ γ.edges then 1 else 0 :=
+  latticeWalkRayParity_east γ hγ p
+
 /-- Across a horizontal side, the two primal cells have different ray
-parities precisely when the trail uses that side. -/
+parities precisely when the closed trail uses that side. -/
 theorem latticeCycleInteriorParity_north {a : Lattice} (γ : latticeGraph.Walk a a)
     (hγ : γ.IsTrail) (p : Lattice) :
     latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (north p) =
       if upperDualSide p ∈ γ.edges then 1 else 0 := by
   classical
-  have h : latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (north p) +
-      (if upperDualSide p ∈ γ.edges then 1 else 0) = 0 := by
-    rw [latticeCycleInteriorParity, latticeCycleInteriorParity, ← sum_edgeIndicator γ hγ,
-      ← List.sum_map_add, ← List.sum_map_add]
-    rw [sum_map_edges_congr γ (fun _ he => rayWeight_north p _ (γ.edges_subset_edgeSet he)),
-      sum_endpointSum_walk, add_self_eq_zero]
-  have hc := add_self_eq_zero (if upperDualSide p ∈ γ.edges then 1 else 0)
-  calc
-    _ = (latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (north p) +
-        (if upperDualSide p ∈ γ.edges then 1 else 0)) +
-        (if upperDualSide p ∈ γ.edges then 1 else 0) := by rw [add_assoc, hc, add_zero]
-    _ = _ := by rw [h, zero_add]
+  have h := latticeWalkRayParity_north_sum γ hγ p
+  rw [add_self_eq_zero] at h
+  exact (eq_neg_of_add_eq_zero_left h).trans (ZMod.neg_eq_self_mod_two _)
 
 private theorem verticalRayWeight_right_of_edge (p : Lattice) (e : Sym2 Lattice)
     (he : e ∈ latticeGraph.edgeSet) (hx : ∀ u ∈ e, u.1 < p.1) :
@@ -224,6 +250,73 @@ private theorem verticalRayWeight_right_of_edge (p : Lattice) (e : Sym2 Lattice)
     · rw [h]; exact hv u hu
     · rw [← h, Sym2.eq_swap]; exact hv v hw
 
+/-- A ray to the left of all the vertices meets no edge of the walk. -/
+theorem latticeWalkRayParity_eq_zero_of_left {a b : Lattice} (γ : latticeGraph.Walk a b)
+    (p : Lattice) (h : ∀ u ∈ γ.support, p.1 ≤ u.1) : latticeWalkRayParity γ p = 0 := by
+  unfold latticeWalkRayParity
+  rw [sum_map_edges_congr γ (g := fun _ => 0)]
+  · simp
+  · intro e he
+    induction e using Sym2.inductionOn with
+    | hf u v =>
+      have hu := h u (γ.fst_mem_support_of_mem_edges he)
+      simp only [verticalRayWeight, Sym2.lift_mk, not_lt_of_ge hu, false_and, and_false, if_false]
+
+/-- To the right of the walk the ray parity is the parity of the
+endpoints below the row of the ray. -/
+theorem latticeWalkRayParity_at_right {a b : Lattice} (γ : latticeGraph.Walk a b)
+    (p : Lattice) (h : ∀ u ∈ γ.support, u.1 < p.1) :
+    latticeWalkRayParity γ p = (if a.2 < p.2 then 1 else 0) + (if b.2 < p.2 then 1 else 0) := by
+  unfold latticeWalkRayParity
+  rw [sum_map_edges_congr γ (g := endpointSum fun u => if u.2 < p.2 then 1 else 0),
+    sum_endpointSum_walk]
+  intro e he
+  exact verticalRayWeight_right_of_edge p e (γ.edges_subset_edgeSet he)
+    (fun x hx => h x (γ.mem_support_of_mem_edges he hx))
+
+/-- At the first row crossed by a path whose lower endpoint is its
+only contact with that row, ray parity records the horizontal order
+relative to that endpoint. -/
+theorem latticeWalkRayParity_at_bottom_of_clipped {a b : Lattice} (p : latticeGraph.Walk a b)
+    (hp : p.IsPath) (hab : a.2 < b.2) (hlo : ∀ x ∈ p.support, a.2 ≤ x.2)
+    (hcontact : ∀ x ∈ p.support, x.2 = a.2 → x = a) (i : ℤ) :
+    latticeWalkRayParity p (i, a.2 + 1) = if a.1 < i then 1 else 0 := by
+  cases p with
+  | nil => exact (lt_irrefl _ hab).elim
+  | @cons _ v _ huv q =>
+    have hn : a ∉ q.support := (List.nodup_cons.mp hp.support_nodup).1
+    have hv : v ∈ (Walk.cons huv q).support := by simp
+    have hrel : a.2 < v.2 :=
+      lt_of_le_of_ne (hlo v hv) (fun h => huv.ne (hcontact v hv h.symm).symm)
+    have he : v = north a := by
+      have h : ColoringAdjacent a v := huv
+      rcases h with h | h | h | h
+      · have he' := congrArg Prod.snd h
+        simp only [east] at he'
+        omega
+      · have he' := congrArg Prod.snd h
+        simp only [east] at he'
+        omega
+      · exact h
+      · have he' : v.2 + 1 = a.2 := congrArg Prod.snd h
+        omega
+    have htail (x : Lattice) (hx : x ∈ q.support) : x.2 ≠ a.2 :=
+      fun h => hn (hcontact x (List.mem_cons.mpr (Or.inr hx)) h ▸ hx)
+    have hz : (q.edges.map (verticalRayWeight (i, a.2 + 1))).sum = 0 := by
+      rw [sum_map_edges_congr q (g := fun _ => 0)]
+      · simp
+      · intro e he'
+        induction e using Sym2.inductionOn with
+        | hf x y =>
+          have hx := htail x (q.fst_mem_support_of_mem_edges he')
+          have hy := htail y (q.snd_mem_support_of_mem_edges he')
+          simp only [verticalRayWeight, Sym2.lift_mk]
+          apply if_neg
+          omega
+    rw [latticeWalkRayParity, Walk.edges_cons, List.map_cons, List.sum_cons, hz, add_zero,
+      he, verticalRayWeight_vertical]
+    simp
+
 /-- The primal vertices between the faces of a closed lattice walk,
 defined by the parity of the number of edges hit by a ray. -/
 def latticeCycleInterior {a : Lattice} (γ : latticeGraph.Walk a a) : Set Lattice :=
@@ -239,7 +332,7 @@ theorem latticeCycleInterior_subset_rectangle {a : Lattice} (γ : latticeGraph.W
   have hx : p.1 ≤ r := by
     by_contra! hr
     have hz : latticeCycleInteriorParity γ p = 0 := by
-      unfold latticeCycleInteriorParity
+      unfold latticeCycleInteriorParity latticeWalkRayParity
       rw [sum_map_edges_congr γ (g := endpointSum fun u => if u.2 < p.2 then 1 else 0),
         sum_endpointSum_walk, add_self_eq_zero]
       intro e he
@@ -250,7 +343,7 @@ theorem latticeCycleInterior_subset_rectangle {a : Lattice} (γ : latticeGraph.W
   have hy : l < p.1 ∧ s < p.2 ∧ p.2 ≤ t := by
     by_contra h
     have hz : latticeCycleInteriorParity γ p = 0 := by
-      unfold latticeCycleInteriorParity
+      unfold latticeCycleInteriorParity latticeWalkRayParity
       rw [sum_map_edges_congr γ (g := fun _ => 0)]
       · simp
       · intro e he
@@ -423,7 +516,9 @@ private theorem card_subtype_pair_eq_one {V : Set Lattice} [Fintype V]
     · refine ⟨⟨y, hy⟩, Or.inr rfl, fun p hp => Subtype.ext ?_⟩
       exact hp.resolve_left (fun h => hx (h ▸ p.2))
 
-private theorem ambient_boundary_rightSide_iff {V : Set Lattice} [Fintype V] (p : Lattice) :
+/-- A vertical side is exposed precisely when one incident primal
+cell is in the domain. -/
+theorem ambient_boundary_rightSide_iff {V : Set Lattice} [Fintype V] (p : Lattice) :
     rightDualSide p ∈ ambientGeneratedFaceBoundaryEdges V ↔
       ((p ∈ V ∧ east p ∉ V) ∨ (p ∉ V ∧ east p ∈ V)) := by
   have he (q : V) : rightDualSide p ∈ ambientCellSides q.1 ↔ q.1 = p ∨ q.1 = east p := by
@@ -434,7 +529,9 @@ private theorem ambient_boundary_rightSide_iff {V : Set Lattice} [Fintype V] (p 
   simp only [he]
   exact card_subtype_pair_eq_one p (east p) (by intro h; have h' := congrArg Prod.fst h; simp [east] at h')
 
-private theorem ambient_boundary_upperSide_iff {V : Set Lattice} [Fintype V] (p : Lattice) :
+/-- A horizontal side is exposed precisely when one incident primal
+cell is in the domain. -/
+theorem ambient_boundary_upperSide_iff {V : Set Lattice} [Fintype V] (p : Lattice) :
     upperDualSide p ∈ ambientGeneratedFaceBoundaryEdges V ↔
       ((p ∈ V ∧ north p ∉ V) ∨ (p ∉ V ∧ north p ∈ V)) := by
   have he (q : V) : upperDualSide p ∈ ambientCellSides q.1 ↔ q.1 = p ∨ q.1 = north p := by
@@ -445,7 +542,8 @@ private theorem ambient_boundary_upperSide_iff {V : Set Lattice} [Fintype V] (p 
   simp only [he]
   exact card_subtype_pair_eq_one p (north p) (by intro h; have h' := congrArg Prod.snd h; simp [north] at h')
 
-private theorem ambient_boundary_subset_edgeSet {V : Set Lattice} [Fintype V]
+/-- Every exposed side is an edge of the ambient lattice graph. -/
+theorem ambient_boundary_subset_edgeSet {V : Set Lattice} [Fintype V]
     {e : Sym2 Lattice} (he : e ∈ ambientGeneratedFaceBoundaryEdges V) :
     e ∈ latticeGraph.edgeSet := by
   classical
