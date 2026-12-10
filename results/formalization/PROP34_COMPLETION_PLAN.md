@@ -50,22 +50,39 @@ $$
 \delta_{n,M}=(2(M+n)+1)^{-(4(M+n)+1)(n+1)} .
 $$
 
-To pass from a complete exterior trace to previously exposed columns,
-partition the finite height space by the full trace and average this
-bound over the realized values. Fixing a column gives an exact product
-of the uniform height laws on its two sides. Reveal columns at the
-block spacing from each end. Each row of the finite transition matrix
-dominates mass $\delta_{n,M}$ at the common reference column. Subtract
-this common mass before measuring the $\ell^1$ distance of two
-probability vectors. This gives the factor $1-\delta_{n,M}$ at each
-step. First compare the left boundary traces with the right trace
-fixed, then compare the right traces. The intermediate boundary
-assignment with one trace from each law is admissible once the sides
-are separated by more than $2(M+n)$, by the same distance-bound
-extension. Iteration gives convergence on finite sets, uniform over
-the vertical side traces. Use first-hit restrictions to widths
-increasing to infinity for strip crossing events. Keep estimates for
-finite sets in joint mass form while passing to the limit.
+Take two independent uniform heights with the same prescribed rows, each
+with its own fixed side values. At each selected column, condition on the
+exterior of its resampling block in both samples. The two exact height
+sets in that conditioning event form a product. The conditional
+probability that both heights agree with the reference column is at
+least $\delta_{n,M}^2$. If the selected columns are separated by at least
+$2(M+n)+1$, failure at every previously tested column is determined by
+these two exteriors. Averaging over the realized exterior values and
+iterating bounds the probability of no common reference trace at $j$
+columns by $(1-\delta_{n,M}^2)^j$.
+
+Select $j$ columns on either side of the observed rectangle. When there
+is a common reference trace on each side, take the least such column
+from each set and exchange the two heights between them. The exchange
+fixes each prescribed trace and preserves the set of common reference
+columns. It is an involution and exchanges the two restrictions to
+the observed rectangle. The absolute difference of the probabilities
+of any event on that rectangle is therefore at most
+$2(1-\delta_{n,M}^2)^j$.
+
+Using the uniform absolute height bound and the closed height constraints,
+we obtain compactness of the space of admissible infinite strip heights.
+The finite laws with the reference height fixed outside their rectangles
+have a weakly convergent subsequence. Events on a fixed finite set are
+clopen, so their probabilities converge along this subsequence. The
+finite comparison estimate holds for this limit with the same error.
+Letting $j$ tend to infinity proves uniqueness, since finite
+restrictions determine a probability measure on the strip. The same
+estimate applies to a larger induced domain by conditioning on the
+exterior and full boundary of a rectangle containing the selected
+columns. The conditional law is exactly the uniform law of its
+admissible fillings. Use widths increasing to infinity for unbounded
+crossing events in the slit argument.
 
 **Planar comparison.** Build the source quadrilateral from its simple
 boundary and four ordered arcs. Use the component of faces reachable
@@ -277,10 +294,20 @@ statement.
 - `stripHeightEquiv_of_fixed_column` proves the exact product of the
   conditional height supports. `pushForward_l1Dist_le_of_common_atom`
   proves the single-step contraction for the common column mass.
+- `exists_strip_exchange` exchanges the restrictions on the observed
+  rectangle by an involution on the pairs with common left and right
+  reference columns. `abs_sub_finiteUniformMass_strip_of_clearance`
+  bounds the difference of the two probabilities.
+- `existsUnique_stripProbability` proves existence and uniqueness of
+  the limit with quantitative convergence on finite sets.
+  `exists_stripProbability_finite_domain_approximation` gives the same
+  estimate for induced domains containing the buffered rectangle.
 
-The first strip step still to verify is the iteration on actual finite
-strip marginals and their limit. The planar complementary crossing
-argument for the source quadrilaterals is a separate proof obligation.
+The remaining steps in Section 3 are the complementary crossing for the
+source quadrilaterals and the transfer of the finite crossing comparisons
+and gluing estimates to the strip. For generated domains, we still need
+the correspondence between the source edge constraints and the induced
+height constraints used in the strip exhaustion.
 
 ## Verification
 

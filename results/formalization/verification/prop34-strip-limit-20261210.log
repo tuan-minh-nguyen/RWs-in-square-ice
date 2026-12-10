@@ -1,0 +1,46 @@
+Proposition 3.4 strip limit verification
+10 December 2026
+Lean 4.33.1, Lean commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+Fresh local build of the strip law and finite heat-bath import closures
+Lean SquareIce/DiscretePrimitive.lean: exit 0, 5.17s
+Lean SquareIce/Height.lean: exit 0, 12.65s
+Lean SquareIce/HeightColoring.lean: exit 0, 7.20s
+Lean SquareIce/Probability/RaySpinkaGeneralHeight.lean: exit 0, 9.07s
+Lean SquareIce/Probability/DCKMOStripBoundary.lean: exit 0, 7.10s
+Lean SquareIce/Probability/DCKMOStripBlock.lean: exit 0, 5.93s
+Lean SquareIce/Probability/DCKMOStripExchange.lean: exit 0, 6.00s
+Lean SquareIce/Probability/DCKMOStripComparison.lean: exit 0, 9.32s
+Lean SquareIce/Probability/DCKMOStripLimit.lean: exit 0, 8.37s
+Lean SquareIce/TorusLimit/AbsoluteProfileCouplingInduction.lean: exit 0, 6.71s
+Lean SquareIce/TorusLimit/AbsoluteProfileHeatBathConvergence.lean: exit 0, 7.64s
+Checked 11 of 11 project modules.
+
+Strict elaboration and audit of tests/square_ice/DCKMOStripAudit.lean
+Audited 62 declarations in SquareIce.Probability.DCKMOStripBoundary
+Audited 49 declarations in SquareIce.Probability.DCKMOStripBlock
+Audited 22 declarations in SquareIce.Probability.DCKMOStripExchange
+Audited 72 declarations in SquareIce.Probability.DCKMOStripComparison
+Audited 78 declarations in SquareIce.Probability.DCKMOStripLimit
+Audited 72 declarations in SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
+355 declaration reports. Only propext, Classical.choice and Quot.sound occur.
+The existing examples for the capped slit boundary and exact product pass.
+All changed proof modules treat warnings as errors.
+
+leanchecker --verbose, exit 0
+replaying SquareIce.Probability.DCKMOStripBlock
+replaying SquareIce.Probability.DCKMOStripExchange
+replaying SquareIce.Probability.DCKMOStripComparison
+replaying SquareIce.Probability.DCKMOStripLimit
+
+Source SHA-256
+f45d165dd7b7565212926b58403c0831706a883f4036229583c717acc3b363c0  SquareIce/Probability/DCKMOStripBlock.lean
+8b472f0b8316f5f1f933b138156594476f67a33fc96d90e54088f9dba5a14b1f  SquareIce/Probability/DCKMOStripExchange.lean
+7debb0fafad5fba33e9930922a9241d5abca24a68e1101fa86cd530a66c637e1  SquareIce/Probability/DCKMOStripComparison.lean
+0fba9cfcbac43d30d99ecd290a48ce5efda72650a4793303f7d7e623915923b9  SquareIce/Probability/DCKMOStripLimit.lean
+
+DRAFT_ANCHORS: 0
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0

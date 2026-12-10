@@ -21,6 +21,14 @@ namespace SquareIce.DCKMOStripBoundary
 abbrev stripRectangle (l r : ℤ) (n : ℕ) : Set (ℤ × ℤ) :=
   Set.Icc l r ×ˢ Set.Icc 0 (n : ℤ)
 
+theorem stripRectangle_subset {l a b r : ℤ} (n : ℕ) (hl : l ≤ a) (hr : b ≤ r) :
+    stripRectangle a b n ⊆ stripRectangle l r n :=
+  fun _ hx => ⟨⟨hl.trans hx.1.1, hx.1.2.trans hr⟩, hx.2⟩
+
+theorem stripRectangle_subset_stripFaces (l r : ℤ) (n : ℕ) :
+    stripRectangle l r n ⊆ stripFaces n :=
+  fun _ hx => ⟨Set.mem_univ _, hx.2⟩
+
 /-- The rows and exterior faces fixed during resampling around column a. -/
 def fixedStripBlockFaces {l r : ℤ} (n M : ℕ) (a : ℤ) : Set (stripRectangle l r n) :=
   {x | x.1 ∈ stripBoundary n ∨ 2 * ((M : ℤ) + n) + 1 ≤ |x.1.1 - a|}
@@ -28,6 +36,25 @@ def fixedStripBlockFaces {l r : ℤ} (n M : ℕ) (a : ℤ) : Set (stripRectangle
 /-- Heights agreeing with the exact values prescribed on the fixed faces. -/
 def heightsWithTrace {D : Set (ℤ × ℤ)} (S : Set D) (f : D → ℤ) : Set (D → ℤ) :=
   {h | IsHeightOn D h ∧ (∀ x, h x ≡ x.1.1 + x.1.2 [ZMOD 2]) ∧ ∀ x ∈ S, h x = f x}
+
+/-- With a bounded bottom row fixed, the admissible height set is finite. -/
+theorem finite_heightsWithTrace_strip {l r : ℤ} {n M : ℕ}
+    {S : Set (stripRectangle l r n)} {f : stripRectangle l r n → ℤ}
+    (hfix : ∀ x, x.1.2 = 0 → x ∈ S)
+    (hbottom : ∀ x, x.1.2 = 0 → |f x| ≤ (M : ℤ)) :
+    Finite (heightsWithTrace S f) := by
+  let D := stripRectangle l r n
+  let V := Set.Icc (-((M : ℤ) + n)) ((M : ℤ) + n)
+  let _ : Finite D := (Set.finite_Icc l r).prod (Set.finite_Icc (0 : ℤ) n)
+  let _ : Finite V := Set.finite_Icc _ _
+  have hb (h : heightsWithTrace S f) (x : D) : h.1 x ∈ V := by
+    apply abs_le.mp
+    apply abs_height_le_of_bounded_bottom h.2.1
+    intro y hy
+    rw [h.2.2.2 y (hfix y hy)]
+    exact hbottom y hy
+  exact Finite.of_injective (fun (h : heightsWithTrace S f) (x : D) => ⟨h.1 x, hb h x⟩)
+    (fun _ _ e => Subtype.ext (funext fun x => congrArg Subtype.val (congrFun e x)))
 
 /-- The height set with the boundary rows and the block exterior fixed.
 All these heights have equal weight at square ice. -/
@@ -129,11 +156,11 @@ theorem stripBlock_reference_column_probability_lower {l r a : ℤ} {n M : ℕ}
 
 theorem stripRectangle_left_subset {l a r : ℤ} (n : ℕ) (ha : a ≤ r) :
     stripRectangle l a n ⊆ stripRectangle l r n :=
-  fun _ hx => ⟨⟨hx.1.1, hx.1.2.trans ha⟩, hx.2⟩
+  stripRectangle_subset n le_rfl ha
 
 theorem stripRectangle_right_subset {l a r : ℤ} (n : ℕ) (ha : l ≤ a) :
     stripRectangle a r n ⊆ stripRectangle l r n :=
-  fun _ hx => ⟨⟨ha.trans hx.1.1, hx.1.2⟩, hx.2⟩
+  stripRectangle_subset n ha le_rfl
 
 /-- Fixing a column identifies the exact uniform height support with
 the product of the two supports on its sides. All fixed faces on each

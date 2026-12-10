@@ -1,4 +1,4 @@
-import SquareIce.Probability.DCKMOStripBlock
+import SquareIce.Probability.DCKMOStripLimit
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -46,8 +46,15 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @exists_strip_height_with_reference_column
 #check @stripBlock_reference_column_probability_lower
 #check @stripHeightEquiv_of_fixed_column
+#check @exists_strip_exchange
+#check @abs_sub_finiteUniformMass_strip_of_clearance
+#check @existsUnique_stripProbability
+#check @exists_stripProbability_finite_domain_approximation
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
 audit_module_axioms SquareIce.Probability.DCKMOStripBlock
+audit_module_axioms SquareIce.Probability.DCKMOStripExchange
+audit_module_axioms SquareIce.Probability.DCKMOStripComparison
+audit_module_axioms SquareIce.Probability.DCKMOStripLimit
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

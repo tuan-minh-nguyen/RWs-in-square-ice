@@ -729,12 +729,16 @@ files were recovered.
 We track the proof from the strip laws through the planar circuits to
 both manuscript estimates in [the completion strategy](PROP34_COMPLETION_PLAN.md).
 The capped strip boundary, the reference-column probability, the
-product after fixing a column and the finite contraction are now
-verified. The [strip verification log](verification/prop34-strip-foundations-20261210.log)
-records the build, the declaration audit and the replay.
+product after fixing a column and the finite contraction are verified.
+The strip law now exists uniquely, with a geometric estimate for the
+probability of each event on a fixed finite rectangle. Conditioning on
+the exact exterior extends the comparison to larger induced domains.
+The [strip boundary log](verification/prop34-strip-foundations-20261210.log)
+and [strip limit log](verification/prop34-strip-limit-20261210.log)
+record the build, the declaration audit and the replay.
 
-- Prove convergence of the finite strip marginals using the reference
-  columns. Establish the slit and gluing estimates of DCKMO Section 3.
+- Prove the complementary crossing in DCKMO Remark 3.2 for the source
+  quadrilaterals. Establish the slit and gluing estimates of Section 3.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).
