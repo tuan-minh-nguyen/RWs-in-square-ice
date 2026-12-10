@@ -67,6 +67,7 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.strip_eighteen_joint_side_crossings
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_domain_of_extremal_sideCrossings
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.cappedStripTrace_mass_le_flat
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.cappedExactBoundary_crossing_le_two_mul_outer
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exists_flat_domain_crossing_ge_middleStrip
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.flatSquareNorthCrossingProbability_ge_middleStrip
 #check @SquareIce.DCKMOQuadParity.exists_cycle_of_four_rectangle_crossings

@@ -1,4 +1,5 @@
 import SquareIce.SixVertexCylinderAlternatingBethe
+import SquareIce.Probability.DCKMOCylinderComponentLaw
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -78,6 +79,12 @@ example {N m k : ℕ} (hhalf : 2 * k = N + 1)
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderComponentRow
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_half_alternatingHighComponents_narrow_rows
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_alternating_exploration_bethe_lower
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.eventually_cylinder_alternating_exploration_power_lower
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.cylinderClosedLowerCluster_corner_height
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.HasCylinderAlternatingCrossingsAt.exists_fixedLevelTwoCrossings_bracketing
+#print axioms SquareIce.Environment.Torus.SixVertexRowTrace.HasRevealedVerticalLevelTwoCrossing.exists_path
+#print axioms SquareIce.RaySpinka.DCKMOCylinderComponentLaw.exists_planar_ordinary_crossing_slice
+#print axioms SquareIce.RaySpinka.DCKMOCylinderComponentLaw.exists_planar_revealedWalks_bracketing
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderEdgeSet.east_reverse
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.CylinderEdgeSet.north_reverse
 #print axioms SquareIce.Environment.Torus.SixVertexRowTrace.exists_planarEmbedding_above_levelInterface

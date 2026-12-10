@@ -131,23 +131,25 @@ conditioning event.
 
 ## 2. Cylinder probabilities to a high circuit on a flat square
 
-Start from `eventually_cylinder_alternating_exploration_bethe_lower`
-and `exists_planar_component_laws`. The latter gives a uniform planar
-law for each component and a high diagonal crossing between any
-two prescribed rows. Using `exists_intermediate_unrevealed_face`
-at each corner step before lifting, we can retain the ordinary
-walk in the same unrevealed component and in the same interval of
-rows. The intermediate face has the row of the first face of the
-step and height at least $k-1$. To obtain the boundary paths, we
-must also lift the fixed faces adjoining the component at a corner
-and verify consistency with the existing lifts of edge neighbours.
-Construct the lowest
-traversing component in each triple of slices and the three
-subregions cut out there. Prove the separation statements by
-boundary order and first and last hits along the two boundary paths.
-In particular, a high cylinder crossing visits the middle
-traversing component, and any path from it to either extreme row
-crosses the corresponding outer slice region.
+Using `exists_planar_component_laws` and
+`exists_planar_ordinary_crossing_slice`, we obtain the uniform planar
+law of an unrevealed component and an ordinary path between any two
+prescribed rows in its high crossing. The intermediate face of each
+corner step stays in the component and retains height at least $k-1$.
+Using `cylinderClosedLowerCluster_corner_height`, we identify the
+revealed faces incident at corners as height one or two. Using
+`exists_planar_revealedWalks_bracketing`, we obtain ordinary vertical
+walks of revealed height-one and height-two faces between each high
+start and its adjacent zero starts on both sides. The lifts preserve
+their order at the bottom, including across the seam.
+
+For the remaining slice geometry we need the two boundary paths of
+each corner-enlarged component. We need to lift the incident fixed
+faces consistently, select the lowest traversing component in each
+triple of slices, and construct its three subregions. Using the
+boundary order and first and last hits, we must prove that a high
+cylinder crossing visits the chosen middle region and that a path
+from it to either extreme row crosses the corresponding outer region.
 
 Prove that the filled comparison quadrilaterals have disjoint row
 traces across different components as in Lemma 4.3. Apply the
@@ -163,11 +165,13 @@ The slit comparison of section 1 gives a uniform lower bound for a
 low crossing in each outer slice after the explored values are
 fixed. Apply association to impose all such crossings. In Lemma 4.5
 use the chosen extremal low crossings as the new boundary. Reveal
-both paths and the exterior. The remaining middle domains have
-independent uniform height laws, with height bounded above on their
-boundary. Use the flat-boundary comparison and shift to bound the
-conditional high-crossing probability by twice the reference strip
-probability for an entrance of the prescribed length.
+both paths and the exterior. We must verify the product law and the
+boundary cap on the resulting middle domains. The local upper bound
+`cappedExactBoundary_crossing_le_two_mul_outer` already compares a
+realized capped trace to the larger flat domain. After subtracting an
+even cap and losing two units of height, its probability costs a
+factor of two. We still need the actual domains and entrance intervals
+to apply this bound in the reference strip.
 
 Write $p$ for that strip probability, $a$ for the constant in the low
 crossing bound and $A$ for the alternating cylinder event. For $m$
@@ -177,20 +181,27 @@ $$
 p \ge \frac{a^6}{2}\,\mathbb P(A)^{6/(nm)} .
 $$
 
-Choose a small rational $\eta>0$ with $12\eta$ allowed by the strip
-comparison. Take $n=N/(\eta r)$, where $r$ is the slice height, and
-choose admissible multiples for the width and for the number of
-rows. The Bethe bound is used first with cylinder height tending to
-infinity at each fixed width. Then let the width tend to infinity.
-After taking the $6/(nm)$-th power the quadratic term is bounded by
-a multiple of $k^2/\eta$, and the explicit width errors vanish at
-fixed $r$. Take the error parameter to zero after this bound. Combine
-with Theorem 3.1. Choose the fixed even height parameter large enough
-that the final circuit has height at least $102$. Extend the estimate
-to all sufficiently large integer radii by the bounded-annulus
-adjustment and boundary shift in Section 4.3. Work at first with radii that
-make all slice parameters integers. The spacing of these radii is
-bounded, so the final adjustment costs a fixed height shift.
+The normalization in (4.9) is proved in
+`eventually_cylinder_alternating_exploration_power_lower`. For slice
+height $r\ge39168k$ and even spacing $k\ge4$, we set
+$B=4\lfloor r/39168\rfloor$. With $n$ high crossings and $t$ triples of
+slices, the circumference is $nB$ and the vertical extent is $3rt$.
+The entrance length cutoff satisfies $12B+1\le2\lfloor r/408\rfloor$.
+For all sufficiently large $n$ and then for all sufficiently large
+$t$, a realized exploration has conditional alternating-crossing
+probability $P$ satisfying
+
+$$
+P^{2/(nt)}\ge\exp\left(-156672\bigl(\kappa k^2+1\bigr)\right),
+$$
+
+where $\kappa$ is the quadratic coefficient in the square-ice Bethe
+bound. Using the strip probability estimate once it is available and
+`flatSquareCircuitProbability_height102_ge_middleStrip`, we obtain the
+flat-square circuit lower bound at every sufficiently large integer
+radius. The latter theorem already includes the radius adjustment and
+height shift. The spacing $k$ must give the required middle-strip
+height after the low-path comparison.
 
 The needed output is the exact flat-square estimate currently
 produced by

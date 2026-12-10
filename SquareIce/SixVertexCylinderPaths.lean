@@ -923,7 +923,7 @@ def meetAtVertex (x y : Fin N × Fin (m + 2)) : Prop :=
 private theorem meetAtVertex_refl (x : Fin N × Fin (m + 2)) : meetAtVertex x x :=
   ⟨Or.inl rfl, Nat.le_succ _, Nat.le_succ _⟩
 
-private theorem meetAtVertex_symm {x y : Fin N × Fin (m + 2)} (h : meetAtVertex x y) :
+theorem meetAtVertex_symm {x y : Fin N × Fin (m + 2)} (h : meetAtVertex x y) :
     meetAtVertex y x :=
   ⟨h.1.elim (fun hxy => Or.inl hxy.symm) (fun hxy => Or.inr hxy.symm), h.2.2, h.2.1⟩
 
@@ -946,7 +946,8 @@ theorem leftCompanion_bottom (ω : CylinderSectorConfig N (m + 1) k) (i : Fin N)
     leftCompanion ω (.inr (.inl i)) = (if i ∈ (ω.1 0).1 then i else nxt i, 0) := by
   by_cases hi : i ∈ (ω.1 0).1 <;> simp [leftCompanion, edgeSideValues, orderedSides, hi]
 
-private theorem leftCompanion_turn {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
+/-- The two left faces of a turn share a vertex. -/
+theorem leftCompanion_turn {ω : CylinderSectorConfig N (m + 1) k} (hω : ω.IceRule)
     (e : CylinderHalfEdge N (m + 1)) : meetAtVertex (leftCompanion ω e) (leftCompanion ω (turn ω e)) := by
   rcases e with ⟨j, i, p⟩ | b
   · apply localSideValues_mate_rel meetAtVertex meetAtVertex_refl meetAtVertex_symm _ _ _ _
@@ -958,6 +959,49 @@ private theorem leftCompanion_turn {ω : CylinderSectorConfig N (m + 1) k} (hω 
       change j.val ≤ (j.val + 1) + 1
       omega
   · exact meetAtVertex_refl _
+
+private theorem localSideValues_mate_common_face {α : Type*} {l r d u : Bool}
+    (sw nw se ne : α) (h : inDegree l r d u = 2) (p : CylinderPort) :
+    (localSideValues l r d u sw nw se ne p).1 =
+        (localSideValues l r d u sw nw se ne (CylinderPort.mate l r d u p)).1 ∨
+    (localSideValues l r d u sw nw se ne p).2 =
+        (localSideValues l r d u sw nw se ne (CylinderPort.mate l r d u p)).2 := by
+  cases l <;> cases r <;> cases d <;> cases u <;> cases p <;>
+    simp_all [inDegree, CylinderPort.mate, CylinderPort.incoming, CylinderPort.leftTurn,
+      CylinderPort.rightTurn, localSideValues, orderedSides]
+
+/-- The two edges of a turn share either their left face or their right face. -/
+theorem edgeSideFaces_turn_common {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) (e : CylinderHalfEdge N (m + 1)) :
+    leftCompanion ω e = leftCompanion ω (turn ω e) ∨
+      (edgeSideValues ω Prod.mk e).2 = (edgeSideValues ω Prod.mk (turn ω e)).2 := by
+  rcases e with ⟨j, i, p⟩ | b
+  · exact localSideValues_mate_common_face _ _ _ _ ((inDegree_eq_two_iff ..).2 (hω j i)) p
+  · exact Or.inl rfl
+
+private theorem orderedSides_rel {α : Type*} {R : α → α → Prop}
+    (hs : ∀ ⦃a c⦄, R a c → R c a) (b : Bool) {a c : α} (h : R a c) :
+    R (orderedSides b a c).1 (orderedSides b a c).2 := by
+  cases b
+  · exact hs h
+  · exact h
+
+/-- The faces on the two sides of a cylinder edge are ordinary neighbours. -/
+theorem edgeSideFaces_rel (ω : CylinderSectorConfig N (m + 1) k)
+    {R : (Fin N × Fin (m + 2)) → (Fin N × Fin (m + 2)) → Prop}
+    (hs : ∀ ⦃a b⦄, R a b → R b a)
+    (hh : ∀ i j, R (i, j) (nxt i, j))
+    (hv : ∀ i (j : Fin (m + 1)), R (i, j.castSucc) (i, j.succ))
+    (e : CylinderHalfEdge N (m + 1)) :
+    R (edgeSideValues ω Prod.mk e).1 (edgeSideValues ω Prod.mk e).2 := by
+  rcases e with ⟨j, i, p⟩ | (i | i)
+  · cases p
+    · exact orderedSides_rel hs _ (hs (hv i j))
+    · exact orderedSides_rel hs _ (hh i j.succ)
+    · exact orderedSides_rel hs _ (hs (hv (nxt i) j))
+    · exact orderedSides_rel hs _ (hh i j.castSucc)
+  · exact orderedSides_rel hs _ (hh i 0)
+  · exact orderedSides_rel hs _ (hh i (Fin.last (m + 1)))
 
 private theorem leftCompanion_otherEnd (ω : CylinderSectorConfig N (m + 1) k)
     (e : CylinderHalfEdge N (m + 1)) : leftCompanion ω (otherEnd e) = leftCompanion ω e :=
@@ -974,6 +1018,18 @@ private theorem eval_leftCompanion {α : Type*} (ω : CylinderSectorConfig N (m 
   · simp only [leftCompanion, edgeSideValues, orderedSides]
     split <;> rfl
 
+/-- Evaluation at the right face of an edge. -/
+theorem eval_rightSideFace {α : Type*} (ω : CylinderSectorConfig N (m + 1) k)
+    (F : Fin N → Fin (m + 2) → α) (e : CylinderHalfEdge N (m + 1)) :
+    F (edgeSideValues ω Prod.mk e).2.1 (edgeSideValues ω Prod.mk e).2.2 =
+      (edgeSideValues ω F e).2 := by
+  rcases e with ⟨j, i, p⟩ | (i | i)
+  · cases p <;> simp only [edgeSideValues, localSideValues, orderedSides] <;> split <;> rfl
+  · simp only [edgeSideValues, orderedSides]
+    split <;> rfl
+  · simp only [edgeSideValues, orderedSides]
+    split <;> rfl
+
 /-- A constant-height crossing by faces that share vertices consecutively. -/
 def HasVerticalLevelCrossing (F : Fin N → Fin (m + 2) → ℤ) (H : ℤ) : Prop :=
   ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)), (v 0).2 = 0 ∧ (v (Fin.last n)).2 = Fin.last (m + 1) ∧
@@ -981,11 +1037,14 @@ def HasVerticalLevelCrossing (F : Fin N → Fin (m + 2) → ℤ) (H : ℤ) : Pro
 
 private theorem leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
     (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F)
-    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e) :
+    {e : CylinderHalfEdge N (m + 1)} (he : IsStart ω e)
+    {R : (Fin N × Fin (m + 2)) → (Fin N × Fin (m + 2)) → Prop}
+    (hturn : ∀ q, edgeSideValues ω F q = edgeSideValues ω F e →
+      R (leftCompanion ω q) (leftCompanion ω (turn ω q))) :
     ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)),
       v 0 = leftCompanion ω e ∧ v (Fin.last n) = leftCompanion ω (exitEnd hω he) ∧
       (∀ i, F (v i).1 (v i).2 = (edgeSideValues ω F e).1) ∧
-      (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ)) := by
+      (∀ i : Fin n, R (v i.castSucc) (v i.succ)) := by
   let n := exitIndex hω he
   let v (i : Fin (n + 1)) := leftCompanion ω ((follow ω)^[i.val] e)
   refine ⟨n, v, rfl, rfl, ?_, ?_⟩
@@ -993,23 +1052,37 @@ private theorem leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
     rw [show v i = leftCompanion ω ((follow ω)^[i.val] e) from rfl,
       eval_leftCompanion ω F ((follow ω)^[i.val] e), edgeSideValues_iterate hω hF]
   · intro i
-    change meetAtVertex (leftCompanion ω ((follow ω)^[i.val] e))
+    change R (leftCompanion ω ((follow ω)^[i.val] e))
       (leftCompanion ω ((follow ω)^[i.val + 1] e))
     rw [Function.iterate_succ_apply', follow_apply, ← leftCompanion_otherEnd ω ((follow ω)^[i.val] e)]
-    exact leftCompanion_turn hω _
+    exact hturn _ ((edgeSideValues_otherEnd ω F _).trans (edgeSideValues_iterate hω hF e i.val))
 
-/-- The faces to the left of any through path form a constant-value crossing,
-read from bottom to top. -/
-theorem exists_throughPath_leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
+/-- A symmetric relation established at each turn with the given pair
+of side values holds along the bottom-to-top companion walk. -/
+theorem exists_throughPath_leftCompanion_levelWalk_of_turn {ω : CylinderSectorConfig N (m + 1) k}
     (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F)
-    (p : ThroughPaths hω) :
+    (p : ThroughPaths hω)
+    {R : (Fin N × Fin (m + 2)) → (Fin N × Fin (m + 2)) → Prop}
+    (hs : ∀ ⦃a b⦄, R a b → R b a)
+    (hturn : ∀ q, edgeSideValues ω F q =
+      edgeSideValues ω F (.inr (.inl (bottomColumn hω p))) →
+      R (leftCompanion ω q) (leftCompanion ω (turn ω q))) :
     ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)),
       v 0 = leftCompanion ω (.inr (.inl (bottomColumn hω p))) ∧
       (v (Fin.last n)).2 = Fin.last (m + 1) ∧
       (∀ i, F (v i).1 (v i).2 = (edgeSideValues ω F (.inr (.inl (bottomColumn hω p)))).1) ∧
-      (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ)) := by
+      (∀ i : Fin n, R (v i.castSucc) (v i.succ)) := by
+  have hstartSide : edgeSideValues ω F (startHalfEdge ω (throughStart p)) =
+      edgeSideValues ω F (.inr (.inl (bottomColumn hω p))) := by
+    rcases p with a | a
+    · rfl
+    · obtain ⟨b, hb⟩ := downward_exit_at_bottom hω a
+      have hval := edgeSideValues_exitMatching hω hF (.inr a.val)
+      rw [hb] at hval
+      simpa [throughStart, bottomColumn, hb, exitHalfEdge] using hval.symm
   obtain ⟨n, v, hstart, hexit, hlevel, hwalk⟩ :=
     leftCompanion_levelWalk hω hF (startHalfEdge_isStart ω (throughStart p))
+      (fun q hq => hturn q (hq.trans hstartSide))
   rw [← exitHalfEdge_exitMatching] at hexit
   rcases p with a | a
   · have htop := (Finset.mem_filter.mp a.property).2
@@ -1040,7 +1113,20 @@ theorem exists_throughPath_leftCompanion_levelWalk {ω : CylinderSectorConfig N 
     · intro i
       dsimp only
       rw [Fin.rev_castSucc, Fin.rev_succ]
-      exact meetAtVertex_symm (hwalk i.rev)
+      exact hs (hwalk i.rev)
+
+/-- The faces to the left of any through path form a constant-value crossing,
+read from bottom to top. -/
+theorem exists_throughPath_leftCompanion_levelWalk {ω : CylinderSectorConfig N (m + 1) k}
+    (hω : ω.IceRule) {F : Fin N → Fin (m + 2) → ℤ} (hF : SideValuesAgree ω F)
+    (p : ThroughPaths hω) :
+    ∃ (n : ℕ) (v : Fin (n + 1) → Fin N × Fin (m + 2)),
+      v 0 = leftCompanion ω (.inr (.inl (bottomColumn hω p))) ∧
+      (v (Fin.last n)).2 = Fin.last (m + 1) ∧
+      (∀ i, F (v i).1 (v i).2 = (edgeSideValues ω F (.inr (.inl (bottomColumn hω p)))).1) ∧
+      (∀ i : Fin n, meetAtVertex (v i.castSucc) (v i.succ)) :=
+  exists_throughPath_leftCompanion_levelWalk_of_turn hω hF p (R := meetAtVertex) (fun {_ _} h => meetAtVertex_symm h)
+    (fun q _ => leftCompanion_turn hω q)
 
  /-- The faces to the left of an upward path form a vertical crossing at the
 value of the face just to the left of the entry edge. -/

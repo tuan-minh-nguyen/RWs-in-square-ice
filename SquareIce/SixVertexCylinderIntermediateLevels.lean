@@ -436,16 +436,21 @@ theorem exists_throughPath_on_levelInterface (hω : ω.IceRule)
     by_cases hA : A < t <;> by_cases hi : c z ∈ (ω.1 0).1 <;>
       simp [σ, hA, hi, toInt] at hσ ⊢
 
-/-- In every bottom interval between the starts of two crossings on opposite
-sides of the two interface heights, a crossing at the upper interface height
-starts strictly inside the interval. The interval is read on the covering strip. -/
-theorem exists_intermediate_rootedVerticalLevelCrossing (hω : ω.IceRule)
+/-- The companion walk on an intermediate interface preserves any
+symmetric relation verified at every turn on that interface. -/
+theorem exists_intermediate_levelWalk_of_turn (hω : ω.IceRule)
     (hhalf : 2 * k = N + 1) (t : ℤ) {a b A B : ℤ} (hab : a < b)
     (hlevels : (A < t ∧ t + 1 < B) ∨ (B < t ∧ t + 1 < A))
     (ha : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) a) A)
-    (hb : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) b) B) :
-    ∃ z : ℤ, a < z ∧ z < b ∧
-      HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) z) (t + 1) := by
+    (hb : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) b) B)
+    {R : (Fin (N + 1) × Fin (m + 2)) → (Fin (N + 1) × Fin (m + 2)) → Prop}
+    (hs : ∀ ⦃u v⦄, R u v → R v u)
+    (hturn : ∀ e, edgeSideValues ω ω.heightFunction e = (t + 1, t) →
+      R (leftCompanion ω e) (leftCompanion ω (turn ω e))) :
+    ∃ z : ℤ, a < z ∧ z < b ∧ ∃ (l : ℕ) (v : Fin (l + 1) → Fin (N + 1) × Fin (m + 2)),
+      v 0 = (cylinderColumn (N + 1) z, 0) ∧ (v (Fin.last l)).2 = Fin.last (m + 1) ∧
+      (∀ i, ω.heightFunction (v i).1 (v i).2 = t + 1) ∧
+      ∀ i : Fin l, R (v i.castSucc) (v i.succ) := by
   let c := cylinderColumn (N + 1)
   let f := ω.heightFunction
   have ha0 : f (c a) 0 = A := ha.height_bottom
@@ -458,7 +463,8 @@ theorem exists_intermediate_rootedVerticalLevelCrossing (hω : ω.IceRule)
     change (edgeSideValues ω ω.heightFunction (.inr (.inl (cylinderColumn (N + 1) z)))).1 = _
     rw [← hp, hside]
   obtain ⟨n, v, hstart, hexit, hlevel, hwalk⟩ :=
-    exists_throughPath_leftCompanion_levelWalk hω (ω.heightFunction_sideValuesAgree hω hhalf) p
+    exists_throughPath_leftCompanion_levelWalk_of_turn hω (ω.heightFunction_sideValuesAgree hω hhalf)
+      p hs (fun q hq => hturn q (hq.trans hside))
   rw [hp, leftCompanion_bottom] at hstart
   rw [hp] at hlevel
   have hlevel' (i : Fin (n + 1)) : f (v i).1 (v i).2 = t + 1 := (hlevel i).trans hside'
@@ -475,6 +481,19 @@ theorem exists_intermediate_rootedVerticalLevelCrossing (hω : ω.IceRule)
   · rw [if_neg hi, ← show c (z + 1) = nxt (c z) from cylinderColumn_succ z] at hstart
     obtain ⟨h1, h2⟩ := hwithin (by omega) (by omega) hstart
     exact ⟨z + 1, h1, h2, n, v, hstart, hexit, hlevel', hwalk⟩
+
+/-- In every bottom interval between the starts of two crossings on opposite
+sides of the two interface heights, a crossing at the upper interface height
+starts strictly inside the interval. The interval is read on the covering strip. -/
+theorem exists_intermediate_rootedVerticalLevelCrossing (hω : ω.IceRule)
+    (hhalf : 2 * k = N + 1) (t : ℤ) {a b A B : ℤ} (hab : a < b)
+    (hlevels : (A < t ∧ t + 1 < B) ∨ (B < t ∧ t + 1 < A))
+    (ha : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) a) A)
+    (hb : HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) b) B) :
+    ∃ z : ℤ, a < z ∧ z < b ∧
+      HasRootedVerticalLevelCrossing ω.heightFunction (cylinderColumn (N + 1) z) (t + 1) :=
+  exists_intermediate_levelWalk_of_turn hω hhalf t hab hlevels ha hb
+    (R := meetAtVertex) (fun {_ _} h => meetAtVertex_symm h) (fun e _ => leftCompanion_turn hω e)
 
 /-- The same intermediate crossing statement for the actual normalized height
 ensemble, using its exact correspondence with balanced ice configurations. -/

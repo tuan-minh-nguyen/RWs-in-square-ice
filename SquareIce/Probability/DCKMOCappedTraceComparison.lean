@@ -16,8 +16,10 @@ set_option warningAsError true
 open Set MeasureTheory SimpleGraph SquareIce Environment InfiniteVolume
 open SquareIce.RaySpinkaGeneralHeight SquareIce.RaySpinkaPlanarFKG
 open SquareIce.RaySpinka.SignedCrossingSign SquareIce.DCKMOQuadParity SquareIce.DCKMOStripBoundary
+open SquareIce.RaySpinka.HeightRSW SquareIce.RaySpinka.AbsoluteCrossingSelection
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
+open NonnegativeExactBoundary
 
 private def exactBoundaryHeight_sub_even {A : Type*} (G : SimpleGraph A) (parity : A → ℤ)
     (B : Set A) (ξ : A → ℤ) {c : ℤ} (hc : Even c) :
@@ -53,33 +55,56 @@ def flatGeneratedBoundary (V : Set Lattice) : NonnegativeExactBoundary (generate
 theorem flatGeneratedBoundary_admissible {V : Set Lattice} {u v : ℤ} {n : ℕ}
     (hD : generatedFaceDomain V ⊆ stripRectangle u v n) :
     Admissible (flatGeneratedBoundary V).data := by
-  let f : StripHeights (flatStripReference n) := ⟨flatStripReference n,
-    flatStripReference_isHeight n, flatStripReference_parity n, fun _ _ => rfl⟩
-  let X := flatGeneratedBoundary V
-  have hf := finite_nonempty_generatedFaceTrace_of_stripHeight (flatStripReference_bound n) hD f
-  let C := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2) X.B X.ξ
-  let _ : Finite C := hf.1
-  let fromSigned (g : SignedHom X.data) : C :=
-    ⟨g.1.1, fun _ _ h => g.1.2.1 h.1, fun x => by
-      change g.1.1 x % 2 = (x.1.1 + x.1.2) % 2
-      by_cases hx : SquareIce.RaySpinka.EvenVertex x.1
-      · rw [Int.even_iff.mp (g.1.2.2 x hx), Int.even_iff.mp hx]
-      · have ho : ¬ Even (x.1.1 + x.1.2) := hx
-        rw [Int.odd_iff.mp (odd_height_value_of_oddParityPropagating
-          (oddParityPropagating_generatedFaceDomain V) g.1 x hx), Int.odd_iff.mp (Int.not_even_iff_odd.mp ho)],
-      (X.signedCondition_data_iff _).mp g.2⟩
-  let f₀ : PlanarHeight (generatedFaceDomain V) := ⟨X.ξ,
+  let _ : Fintype (generatedFaceDomain V) :=
+    (((Set.finite_Icc u v).prod (Set.finite_Icc (0 : ℤ) n)).subset hD).fintype
+  let f₀ : PlanarHeight (generatedFaceDomain V) := ⟨fun x => flatFaceHeight x.1,
     (fun {x y} h => (isHeight_iff_adjacent _).mp flatFaceHeight_isHeight x.1 y.1 h),
     fun x hx => Int.even_iff.mpr ((flatFaceHeight_modEq x.1).eq.trans (Int.even_iff.mp hx))⟩
-  refine ⟨Finite.of_injective fromSigned ?_, ⟨⟨f₀, (X.signedCondition_data_iff _).mpr (fun _ _ => rfl)⟩⟩⟩
-  intro g h he
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg (fun q : C => q.1) he
+  exact generatedFace_exactBoundary_admissible f₀ (fun x _ => (flatFaceHeight_bounds x.1).1)
 
-/-- On a realised strip trace bounded by an even cap, the probability
-of an increasing event after subtracting that cap is at most its
-probability under the flat boundary on the same domain. -/
+/-- For any realized boundary trace bounded above by an even cap, the
+height after subtracting the cap is dominated by the flat law on the
+same generated domain. -/
+theorem cappedExactBoundary_mass_le_flat {V : Set Lattice} {u v : ℤ} {n : ℕ}
+    (hD : generatedFaceDomain V ⊆ stripRectangle u v n) [Fintype (generatedFaceDomain V)]
+    (ξ : generatedFaceDomain V → ℤ)
+    [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    {c : ℤ} (hc : Even c) (hcap : ∀ x ∈ generatedFaceBoundary V, ξ x ≤ c)
+    (P : (generatedFaceDomain V → ℤ) → Prop)
+    (hP : ∀ h g, h ≤ g → P h → P g) :
+    let A := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) ξ
+    let X := flatGeneratedBoundary V
+    let _ : Admissible X.data := flatGeneratedBoundary_admissible hD
+    finiteUniformMass (fun g : A => P (fun x => g.1 x - c)) ≤
+      (planarSignedUniformMeasure X.data).real {g | P g.1.1} := by
+  intro A X hX
+  let _ : Admissible X.data := hX
+  let B := generatedFaceBoundary V
+  let G := generatedFaceGraph V
+  let p : generatedFaceDomain V → ℤ := fun x => x.1.1 + x.1.2
+  let C := ExactBoundaryHeight G p B (fun x => ξ x - c)
+  let e : A ≃ C := exactBoundaryHeight_sub_even G p B ξ hc
+  let _ : Finite C := Finite.of_equiv A e
+  let _ : Nonempty C := Nonempty.map e (inferInstance : Nonempty A)
+  let Q := ExactBoundaryHeight G p B X.ξ
+  let eFlat : Q ≃ SignedHom X.data := generatedFaceExactBoundaryEquivSigned X rfl
+  let _ : Finite Q := Finite.of_equiv _ eFlat.symm
+  let _ : Nonempty Q := Nonempty.map eFlat.symm hX.nonempty
+  have hmass : finiteUniformMass (fun g : A => P (fun x => g.1 x - c)) =
+      finiteUniformMass (fun g : C => P g.1) := by
+    let eP : {g : A // P (fun x => g.1 x - c)} ≃ {g : C // P g.1} :=
+      e.subtypeEquiv (fun _ => Iff.rfl)
+    unfold finiteUniformMass
+    rw [Nat.card_congr e, Nat.card_congr eP]
+  rw [hmass, ← generatedFace_exactBoundary_mass_eq_measureReal X rfl P]
+  exact exactBoundaryHeight_cbc G p B (fun x => ξ x - c) X.ξ
+    (fun x hx => (sub_nonpos.mpr (hcap x hx)).trans (X.nonneg x hx)) P hP
+
+/-- A capped observation of a height sampled on the full strip has
+the same comparison with the flat law. -/
 theorem cappedStripTrace_mass_le_flat {V : Set Lattice} {u v : ℤ} {n : ℕ}
     (hD : generatedFaceDomain V ⊆ stripRectangle u v n) [Fintype (generatedFaceDomain V)]
     (f : StripHeights (flatStripReference n)) {c : ℤ} (hc : Even c)
@@ -96,32 +121,65 @@ theorem cappedStripTrace_mass_le_flat {V : Set Lattice} {u v : ℤ} {n : ℕ}
     let _ : Admissible X.data := flatGeneratedBoundary_admissible hD
     finiteUniformMass (fun g : A => P (fun x => g.1 x - c)) ≤
       (planarSignedUniformMeasure X.data).real {g | P g.1.1} := by
-  intro hDS ξ A hAf hAn X hX
+  intro _ ξ A hAf hAn _ _
   let _ : Finite A := hAf
   let _ : Nonempty A := hAn
+  exact cappedExactBoundary_mass_le_flat hD ξ hc hcap P hP
+
+/-- The crossing comparison used for a domain between low crossings
+in DCKMO Lemma 4.5. Subtracting an even upper bound on the trace and
+enlarging the domain costs two units in the height and a factor of two
+in the probability. -/
+theorem cappedExactBoundary_crossing_le_two_mul_outer {V W : Set Lattice} {u v : ℤ} {n : ℕ}
+    (hVW : V ⊆ W) (hW : generatedFaceDomain W ⊆ stripRectangle u v n)
+    [Fintype (generatedFaceDomain V)] [Fintype (generatedFaceDomain W)]
+    (ξ : generatedFaceDomain V → ℤ)
+    [Finite (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    [Nonempty (ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    {c k : ℤ} (hc : Even c) (hk : 0 < k) (hcap : ∀ x ∈ generatedFaceBoundary V, ξ x ≤ c)
+    (S A T : Set (generatedFaceDomain V)) :
+    let C := ExactBoundaryHeight (generatedFaceGraph V) (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) ξ
+    let X := flatGeneratedBoundary W
+    let _ : Admissible X.data := flatGeneratedBoundary_admissible hW
+    let i := Set.inclusion (generatedFaceDomain_mono hVW)
+    finiteUniformMass (fun g : C => Crossing S A T (planarGraph (generatedFaceDomain V)).Adj
+      (fun x => k + 2 + c ≤ g.1 x)) ≤
+      2 * (planarSignedUniformMeasure X.data).real
+        (posCrossingEvent (i '' S) (i '' A) (i '' T) (planarGraph (generatedFaceDomain W)).Adj
+          (fun g x => g.1.1 x) k) := by
+  intro C X hX i
   let _ : Admissible X.data := hX
-  let B := generatedFaceBoundary V
-  let G := generatedFaceGraph V
-  let p : generatedFaceDomain V → ℤ := fun x => x.1.1 + x.1.2
-  let C := ExactBoundaryHeight G p B (fun x => ξ x - c)
-  let e : A ≃ C := exactBoundaryHeight_sub_even G p B ξ hc
-  let _ : Finite C := Finite.of_equiv A e
-  let _ : Nonempty C := Nonempty.map e hAn
-  let Q := ExactBoundaryHeight G p B X.ξ
-  let eFlat : Q ≃ SignedHom X.data := generatedFaceExactBoundaryEquivSigned X rfl
-  let _ : Finite Q := Finite.of_equiv _ eFlat.symm
-  let _ : Nonempty Q := Nonempty.map eFlat.symm hX.nonempty
-  have hmass : finiteUniformMass (fun g : A => P (fun x => g.1 x - c)) =
-      finiteUniformMass (fun g : C => P g.1) := by
-    let eP : {g : A // P (fun x => g.1 x - c)} ≃ {g : C // P g.1} :=
-      e.subtypeEquiv (fun _ => Iff.rfl)
-    unfold finiteUniformMass
-    rw [Nat.card_congr e, Nat.card_congr eP]
-  rw [hmass, ← generatedFace_exactBoundary_mass_eq_measureReal X rfl P]
-  exact exactBoundaryHeight_cbc G p B (fun x => ξ x - c) X.ξ
-    (fun x hx => by
-      have hh := hcap x hx
-      change ξ x ≤ c at hh
-      exact (sub_nonpos.mpr hh).trans (X.nonneg x hx)) P hP
+  let hDE := generatedFaceDomain_mono hVW
+  let hD := hDE.trans hW
+  let Y := flatGeneratedBoundary V
+  let _ : Admissible Y.data := flatGeneratedBoundary_admissible hD
+  let P (g : generatedFaceDomain V → ℤ) :=
+    Crossing S A T (planarGraph (generatedFaceDomain V)).Adj (fun x => k + 2 ≤ g x)
+  have hP (f g : generatedFaceDomain V → ℤ) (hle : f ≤ g) : P f → P g := by
+    rintro ⟨γ, hne, ha, ht, hmem, hstep⟩
+    exact ⟨γ, hne, ha, ht, fun x hx => ⟨(hmem x hx).1, (hmem x hx).2.trans (hle x)⟩, hstep⟩
+  have he : (fun g : C => Crossing S A T (planarGraph (generatedFaceDomain V)).Adj
+      (fun x => k + 2 + c ≤ g.1 x)) = (fun g : C => P (fun x => g.1 x - c)) := by
+    funext g
+    dsimp only [P]
+    congr 1
+    exact funext fun x => propext (le_sub_iff_add_le.symm)
+  have hbound (x : generatedFaceDomain V) (_ : x ∈ Y.B) :
+      Y.ξ x ≤ (shiftedRaisedRestrictedBoundary X hDE Y.B).ξ x :=
+    (flatFaceHeight_bounds x.1).2.trans (by
+      change 1 ≤ X.raisedValue (i x) + 2
+      have := X.raisedValue_lower (i x)
+      omega)
+  have hshared (x : generatedFaceDomain V) (hx : i x ∈ X.B) : x ∈ Y.B :=
+    mem_generatedFaceBoundary_of_outer_boundary hVW x hx
+  let hB := subset_fixedExteriorFaces X hDE Y.B hshared
+  rw [he]
+  refine (cappedExactBoundary_mass_le_flat hD ξ hc hcap P hP).trans ?_
+  refine (boundaryCrossingProbability_le_raisedOuter_of_le X hDE Y hbound
+    (fun x _ hy hxy => mem_generatedFaceBoundary_of_adjacent_outside x hy hxy) hB S A T k).trans ?_
+  exact raisedBoundaryAdjacentCrossingProbability_le_two_mul_pos X
+    (oddParityPropagating_generatedFaceDomain W) _ hB _ _ _ k hk
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

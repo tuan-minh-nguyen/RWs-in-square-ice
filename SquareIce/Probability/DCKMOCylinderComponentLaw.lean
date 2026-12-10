@@ -22,10 +22,12 @@ open SquareIce.Environment.Torus.SixVertexBridge
 open SquareIce.Environment.Torus.SixVertexRowTrace
 open SquareIce.Environment.Torus.SixVertexRowTrace.CylinderHalfEdge
 open SquareIce.RaySpinka FiniteColoringModel
+open SquareIce.RaySpinkaGeneralHeight
 open SquareIce.RaySpinkaPlanarFKG
 open SquareIce.RaySpinka.DCKMOBoundaryPushing
 open SquareIce.RaySpinka.AbsoluteCrossingSelection
 open SquareIce.RaySpinka.SignedCrossingSign
+open SimpleGraph
 
 namespace SquareIce.RaySpinka.DCKMOCylinderComponentLaw
 
@@ -42,6 +44,74 @@ private theorem coloringAdjacent_iff (u v : Lattice) :
       (u.1 = v.1 ∧ (u.2 + 1 = v.2 ∨ v.2 + 1 = u.2)) := by
   simp only [ColoringAdjacent, east, north, Prod.ext_iff]
   grind
+
+/-- An ordinary cylinder walk lifts to the covering lattice with any
+chosen representative of its first column. Its lifted faces project
+to faces of the original walk. -/
+theorem exists_planarWalk_of_cylinderWalk {D : Finset (Face N m)} {u v : D}
+    (p : (cylinderFaceGraph D).Walk u v) {x : ℤ} (hx : cylinderColumn (N + 1) x = u.1.1) :
+    ∃ z : ℤ, ∃ q : latticeGraph.Walk (x, (u.1.2.val : ℤ)) (z, (v.1.2.val : ℤ)),
+      cylinderColumn (N + 1) z = v.1.1 ∧
+      ∀ y ∈ q.support, ∃ w ∈ p.support,
+        cylinderColumn (N + 1) y.1 = w.1.1 ∧ y.2 = (w.1.2.val : ℤ) := by
+  induction p generalizing x with
+  | nil =>
+    refine ⟨x, .nil, hx, ?_⟩
+    intro y hy
+    simp only [Walk.support_nil, List.mem_singleton] at hy
+    subst y
+    exact ⟨_, by simp, hx, rfl⟩
+  | @cons a b c h p ih =>
+    obtain ⟨x', hx', hadj⟩ : ∃ x' : ℤ, cylinderColumn (N + 1) x' = b.1.1 ∧
+        ColoringAdjacent (x, (a.1.2.val : ℤ)) (x', (b.1.2.val : ℤ)) := by
+      rcases h.2 with ⟨hrow, hcol | hcol⟩ | ⟨hcol, hrow⟩
+      · refine ⟨x - 1, ?_, (coloringAdjacent_iff _ _).mpr (Or.inl ⟨by rw [hrow], Or.inl (by omega)⟩)⟩
+        apply (finRotate (N + 1)).injective
+        change nxt (cylinderColumn (N + 1) (x - 1)) = nxt b.1.1
+        rw [← cylinderColumn_succ, sub_add_cancel, hx, hcol]
+      · refine ⟨x + 1, ?_, (coloringAdjacent_iff _ _).mpr (Or.inl ⟨by rw [hrow], Or.inr rfl⟩)⟩
+        rw [cylinderColumn_succ, hx, hcol]
+      · refine ⟨x, hx.trans hcol, (coloringAdjacent_iff _ _).mpr (Or.inr ⟨rfl, ?_⟩)⟩
+        change (a.1.2.val : ℤ) + 1 = (b.1.2.val : ℤ) ∨
+          (b.1.2.val : ℤ) + 1 = (a.1.2.val : ℤ)
+        exact_mod_cast hrow
+    obtain ⟨z, q, hz, hq⟩ := ih hx'
+    refine ⟨z, .cons (show latticeGraph.Adj _ _ from hadj) q, hz, ?_⟩
+    intro y hy
+    rw [Walk.support_cons, List.mem_cons] at hy
+    rcases hy with rfl | hy
+    · exact ⟨a, by simp, hx, rfl⟩
+    · obtain ⟨w, hw, hwcol, hwrow⟩ := hq y hy
+      exact ⟨w, by simp only [Walk.support_cons, List.mem_cons]; exact Or.inr hw, hwcol, hwrow⟩
+
+/-- The fixed walks bracketing a high start lift to ordinary walks of
+height one and two on the covering strip, with the ordered starts
+unchanged. -/
+theorem exists_planar_revealedWalks_bracketing (hhalf : 2 * k = N + 1)
+    {n : ℕ} {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ}
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
+    (hA : HasCylinderAlternatingCrossingsAt f K n S) (hK : 2 < K)
+    (i : Fin (2 * n)) (hi : i.val % 2 ≠ 0) :
+    ∃ p : ℤ, cylinderColumn (N + 1) p = S i ∧ ∃ zₗ zᵣ : ℤ,
+      zₗ < p ∧ p < zᵣ ∧ zᵣ < zₗ + (N + 1 : ℕ) ∧
+      ∀ z ∈ ({zₗ, zᵣ} : Finset ℤ), ∃ t : ℤ, ∃ q : latticeGraph.Walk (z, 0) (t, (m + 1 : ℕ)),
+        ∀ y ∈ q.support, ∃ w ∈ cylinderClosedLowerCluster f 1 (cylinderAlternatingZeroStarts S),
+          cylinderColumn (N + 1) y.1 = w.1 ∧ y.2 = (w.2.val : ℤ) ∧ (f w.1 w.2 = 1 ∨ f w.1 w.2 = 2) := by
+  obtain ⟨p, hp, zₗ, zᵣ, hzₗ, hzᵣ, hwidth, hpaths⟩ :=
+    hA.exists_fixedLevelTwoCrossings_bracketing hhalf hf hK i hi
+  refine ⟨p, hp, zₗ, zᵣ, hzₗ, hzᵣ, hwidth, ?_⟩
+  intro z hz
+  obtain ⟨a, b, ha, hb, ⟨q⟩⟩ := (hpaths z hz).exists_path
+  have hza : cylinderColumn (N + 1) z = a.1.1 := (congrArg (fun x : Face N m => x.1) ha).symm
+  have haRow : (a.1.2.val : ℤ) = 0 := congrArg (fun x : Face N m => (x.2.val : ℤ)) ha
+  have hbRow : (b.1.2.val : ℤ) = (m + 1 : ℕ) := by rw [hb, Fin.val_last]
+  obtain ⟨t, q', _, hq'⟩ := exists_planarWalk_of_cylinderWalk q.1 hza
+  refine ⟨t, q'.copy (Prod.ext rfl haRow) (Prod.ext rfl hbRow), ?_⟩
+  intro y hy
+  rw [Walk.support_copy] at hy
+  obtain ⟨w, _, hwcol, hwrow⟩ := hq' y hy
+  obtain ⟨hw, hval⟩ := Finset.mem_filter.mp w.2
+  exact ⟨w.1, hw, hwcol, hwrow, hval⟩
 
 private theorem cylinderColumn_modEq (hhalf : 2 * k = N + 1)
     (i : ℤ) (c : Fin (N + 1)) (h : cylinderColumn (N + 1) i = c) :
@@ -298,15 +368,13 @@ private theorem signedMeasure_real_equiv_count {α : Type*} [Finite α]
   simp only [eventIndicator, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
   rw [Fintype.card_subtype]
 
-private theorem lifted_corner_step_le_one (hhalf : 2 * k = N + 1)
+private theorem exists_component_corner_face (hhalf : 2 * k = N + 1)
     (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
-    {D : Set Lattice} (ι : c.supp ↪ D)
-    (hrow : ∀ w : c.supp, (ι w).1.2 = (w.1.1.2.val : ℤ))
-    (hadj : ∀ x y : c.supp, CylinderFaceAdjacent x.1.1 y.1.1 →
-      ColoringAdjacent (ι x).1 (ι y).1)
     (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
     {u v : c.supp} (hu : 3 < g.1 u) (huv : meetAtVertex u.1.1 v.1.1) :
-    |(ι u).1.1 - (ι v).1.1| ≤ 1 ∧ |(ι u).1.2 - (ι v).1.2| ≤ 1 := by
+    ∃ p : c.supp, p.1.1 = (v.1.1.1, u.1.1.2) ∧ g.1 u - 1 ≤ g.1 p ∧
+      (u.1.1 = p.1.1 ∨ CylinderFaceAdjacent u.1.1 p.1.1) ∧
+      (p.1.1 = v.1.1 ∨ CylinderFaceAdjacent p.1.1 v.1.1) := by
   obtain ⟨H, hH, he⟩ := componentHeight_extension f R c g
   simp only [conditionedCylinderHeights, Finset.mem_filter] at hH
   have hvalid := ((mem_cylinderHeightFinset_iff hhalf 0).mp hH.1).2
@@ -322,7 +390,27 @@ private theorem lifted_corner_step_le_one (hhalf : 2 * k = N + 1)
       exact h ▸ u.2
     · exact (cylinderFaceGraph_component_eq_of_adjacent (u := u.1) (v := w) huw).symm.trans u.2
   let p : c.supp := ⟨w, hwc⟩
-  have hp : p.1.1 = (v.1.1.1, u.1.1.2) := hw
+  refine ⟨p, hw, ?_, huw, hwv⟩
+  rw [← congrFun he u, ← congrFun he p]
+  change H u.1.1.1 u.1.1.2 - 1 ≤ H w.1.1 w.1.2
+  rcases huw with h | h
+  · rw [h]
+    omega
+  · have hstep := cylinderHeight_adjacent_unit hvalid h
+    have hle := le_abs_self (H u.1.1.1 u.1.1.2 - H w.1.1 w.1.2)
+    rw [hstep] at hle
+    omega
+
+private theorem lifted_corner_step_le_one (hhalf : 2 * k = N + 1)
+    (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    {D : Set Lattice} (ι : c.supp ↪ D)
+    (hrow : ∀ w : c.supp, (ι w).1.2 = (w.1.1.2.val : ℤ))
+    (hadj : ∀ x y : c.supp, CylinderFaceAdjacent x.1.1 y.1.1 →
+      ColoringAdjacent (ι x).1 (ι y).1)
+    (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
+    {u v : c.supp} (hu : 3 < g.1 u) (huv : meetAtVertex u.1.1 v.1.1) :
+    |(ι u).1.1 - (ι v).1.1| ≤ 1 ∧ |(ι u).1.2 - (ι v).1.2| ≤ 1 := by
+  obtain ⟨p, hp, _, huw, hwv⟩ := exists_component_corner_face f R c hhalf hf g hu huv
   have hhor : |(ι u).1.1 - (ι p).1.1| ≤ 1 := by
     rcases huw with huw | huw
     · rw [show u = p from Subtype.ext (Subtype.ext huw), sub_self, abs_zero]
@@ -343,6 +431,60 @@ private theorem lifted_corner_step_le_one (hhalf : 2 * k = N + 1)
   rw [hrow u, hrow v]
   obtain ⟨_, hr, hr'⟩ := huv
   exact abs_le.mpr (by omega)
+
+/-- A high cylinder crossing yields an ordinary planar path across each
+interval of rows. The path stays in the lifted unrevealed component,
+and every face has height at least one below the original level. -/
+theorem exists_planar_ordinary_crossing_slice (hhalf : 2 * k = N + 1)
+    (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    {D : Set Lattice} (ι : c.supp ↪ D)
+    (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 →
+      ColoringAdjacent (ι u).1 (ι v).1)
+    (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
+    {r : Fin (N + 1)} {L : ℤ} (hL : 3 < L)
+    (hc : HasComponentVerticalLevelCrossing c g.1 r L) {a b : Fin (m + 2)} (hab : a ≤ b) :
+    ∃ u v : c.supp, u.1.1.2 = a ∧ v.1.1.2 = b ∧ g.1 u = L ∧ g.1 v = L ∧
+      ∃ p : (planarGraph D).Path (ι u) (ι v),
+        ∀ x ∈ (p : (planarGraph D).Walk (ι u) (ι v)).support,
+          ∃ z : c.supp, ι z = x ∧ a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z := by
+  obtain ⟨l, v, hstart, hend, hval, hstep⟩ := hc.exists_slice hab
+  let E : Set D := {x | ∃ z : c.supp, ι z = x ∧
+    a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z}
+  let G := (planarGraph D).induce E
+  let w (i : Fin (l + 1)) : E :=
+    ⟨ι (v i), v i, rfl, (hval i).1, (hval i).2.1, by rw [(hval i).2.2]; omega⟩
+  have hnext (i : Fin l) : G.Reachable (w i.castSucc) (w i.succ) := by
+    let u := v i.castSucc
+    let v' := v i.succ
+    have hu : g.1 u = L := (hval i.castSucc).2.2
+    obtain ⟨p, hp, hheight, hleft, hright⟩ :=
+      exists_component_corner_face f R c hhalf hf g (u := u) (v := v') (hu ▸ hL) (hstep i)
+    have hrow : p.1.1.2 = u.1.1.2 := by
+      have he := congrArg (fun x : Face N m => x.2) hp
+      exact he
+    let z : E := ⟨ι p, p, rfl, hrow.symm ▸ (hval i.castSucc).1,
+      hrow.symm ▸ (hval i.castSucc).2.1, hu ▸ hheight⟩
+    have hleft' : G.Reachable (w i.castSucc) z := by
+      rcases hleft with h | h
+      · have he : u = p := Subtype.ext (Subtype.ext h)
+        rw [show w i.castSucc = z from Subtype.ext (congrArg ι he)]
+      · exact (show G.Adj (w i.castSucc) z from hadj u p h).reachable
+    have hright' : G.Reachable z (w i.succ) := by
+      rcases hright with h | h
+      · have he : p = v' := Subtype.ext (Subtype.ext h)
+        rw [show z = w i.succ from Subtype.ext (congrArg ι he)]
+      · exact (show G.Adj z (w i.succ) from hadj p v' h).reachable
+    exact hleft'.trans hright'
+  obtain ⟨p⟩ := Fin.induction (motive := fun i => G.Reachable (w 0) (w i))
+    (Reachable.refl (w 0)) (fun i h => h.trans (hnext i)) (Fin.last l)
+  let j : G →g planarGraph D := ⟨Subtype.val, fun h => h⟩
+  let q := p.map j
+  refine ⟨v 0, v (Fin.last l), hstart, hend, (hval 0).2.2, (hval (Fin.last l)).2.2, q.toPath,
+    fun x hx => ?_⟩
+  have hx' := q.support_toPath_subset_support hx
+  rw [Walk.support_map, List.mem_map] at hx'
+  obtain ⟨y, _, rfl⟩ := hx'
+  exact y.2
 
 private theorem diagonal_or_eq_of_equal_height {D : Set Lattice} (g : PlanarHeight D)
     {u v : D} (he : g.1 u = g.1 v)

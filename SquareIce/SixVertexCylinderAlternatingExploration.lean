@@ -157,9 +157,63 @@ theorem exists_alternating_cluster_revelation_probability_ge
   exact hprob
 
 
-/-- Two faces sharing a corner can be joined by a horizontal step followed
-by a vertical step. If the first height exceeds three and every fixed face
-has height at most two, the intermediate face is unrevealed. -/
+/-- Faces meeting at a corner admit a horizontal step followed by a
+vertical step, with a step omitted when the corresponding entries agree. -/
+theorem meetAtVertex_horizontal_vertical {u v : Fin (N + 1) × Fin (m + 2)}
+    (hm : meetAtVertex u v) :
+    let w := (v.1, u.2)
+    (u = w ∨ CylinderFaceAdjacent u w) ∧ (w = v ∨ CylinderFaceAdjacent w v) := by
+  let w := (v.1, u.2)
+  refine ⟨?_, ?_⟩
+  · change u = w ∨ CylinderFaceAdjacent u w
+    rcases hm.1 with hcol | hcol | hcol
+    · exact Or.inl (Prod.ext hcol rfl)
+    · exact Or.inr (Or.inl ⟨rfl, Or.inr hcol.symm⟩)
+    · exact Or.inr (Or.inl ⟨rfl, Or.inl hcol.symm⟩)
+  · change w = v ∨ CylinderFaceAdjacent w v
+    by_cases hr : u.2 = v.2
+    · exact Or.inl (Prod.ext rfl hr)
+    · have hn : u.2.val ≠ v.2.val := fun h => hr (Fin.ext h)
+      obtain ⟨_, h₁, h₂⟩ := hm
+      exact Or.inr (Or.inr ⟨rfl, by
+        change u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val
+        omega⟩)
+
+/-- A revealed face meeting an unrevealed face at a corner is at the
+exploration level or one above it. If it lies in the low cluster itself,
+the intervening face is fixed at the upper of these two levels. -/
+theorem cylinderClosedLowerCluster_corner_height
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f) (t : ℤ)
+    (R : Finset (Fin (N + 1) × Fin (m + 2))) {u v : Fin (N + 1) × Fin (m + 2)}
+    (hu : u ∉ cylinderClosedLowerCluster f t R) (hv : v ∈ cylinderClosedLowerCluster f t R)
+    (huv : meetAtVertex u v) :
+    (v ∈ cylinderLowerCluster f t R ∧ f v.1 v.2 = t ∧
+      f v.1 u.2 = t + 1) ∨
+    (v ∉ cylinderLowerCluster f t R ∧ f v.1 v.2 = t + 1) := by
+  by_cases hlow : v ∈ cylinderLowerCluster f t R
+  · let w := (v.1, u.2)
+    obtain ⟨huw, hwv⟩ := meetAtVertex_horizontal_vertical huv
+    have hnot (h : u = v ∨ CylinderFaceAdjacent u v) : False := by
+      rcases h with rfl | h
+      · exact hu hv
+      · exact hu (cylinderClosedLowerCluster_of_adjacent hlow (cylinderFaceAdjacent_symm h))
+    have hl : CylinderFaceAdjacent u w := huw.resolve_left (fun h => hnot (h ▸ hwv))
+    have hr : CylinderFaceAdjacent w v := hwv.resolve_left (fun h => hnot (h ▸ huw))
+    have hw := cylinderClosedLowerCluster_of_adjacent hlow (cylinderFaceAdjacent_symm hr)
+    have hval := cylinderClosedLowerCluster_exterior_height hf t R hw hu (cylinderFaceAdjacent_symm hl)
+    have hvt := cylinderLowerCluster_height_le hlow
+    have hunit := cylinderHeight_adjacent_unit hf hr
+    change f v.1 u.2 = t + 1 at hval
+    change |f v.1 u.2 - f v.1 v.2| = 1 at hunit
+    have heq : f v.1 v.2 = t := by
+      rw [abs_of_nonneg (by omega)] at hunit
+      omega
+    exact Or.inl ⟨hlow, heq, hval⟩
+  · exact Or.inr ⟨hlow, cylinderClosedLowerCluster_boundary_height hf t R hv hlow⟩
+
+/-- A high face and a corner neighbour in the unrevealed set can be
+joined by two edges within that set. The intermediate face stays on
+the row of the high face. -/
 theorem exists_intermediate_unrevealed_face
     {D : Finset (Fin (N + 1) × Fin (m + 2))}
     {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : IsCylinderHeight f)
@@ -170,11 +224,8 @@ theorem exists_intermediate_unrevealed_face
       (u.1 = w.1 ∨ CylinderFaceAdjacent u.1 w.1) ∧
       (w.1 = v.1 ∨ CylinderFaceAdjacent w.1 v.1) := by
   let w := (v.1.1, u.1.2)
-  have hleft : u.1 = w ∨ CylinderFaceAdjacent u.1 w := by
-    rcases hm.1 with hcol | hcol | hcol
-    · exact Or.inl (Prod.ext hcol rfl)
-    · exact Or.inr (Or.inl ⟨rfl, Or.inr hcol.symm⟩)
-    · exact Or.inr (Or.inl ⟨rfl, Or.inl hcol.symm⟩)
+  have hleft : u.1 = w ∨ CylinderFaceAdjacent u.1 w := (meetAtVertex_horizontal_vertical hm).1
+  have hright : w = v.1 ∨ CylinderFaceAdjacent w v.1 := (meetAtVertex_horizontal_vertical hm).2
   have hw : w ∈ D := by
     rcases hleft with h | h
     · rw [← h]
@@ -183,12 +234,6 @@ theorem exists_intermediate_unrevealed_face
       have hm := cylinderHeight_adjacent_unit hf h
       have hb := hbound w hnot
       rcases (abs_eq (by decide : (0 : ℤ) ≤ 1)).mp hm with h | h <;> omega
-  have hright : w = v.1 ∨ CylinderFaceAdjacent w v.1 := by
-    by_cases hr : u.1.2 = v.1.2
-    · exact Or.inl (Prod.ext rfl hr)
-    · have hn : u.1.2.val ≠ v.1.2.val := fun h => hr (Fin.ext h)
-      obtain ⟨_, h1, h2⟩ := hm
-      exact Or.inr (Or.inr ⟨rfl, by change u.1.2.val + 1 = v.1.2.val ∨ v.1.2.val + 1 = u.1.2.val; omega⟩)
   exact ⟨⟨w, hw⟩, rfl, hleft, hright⟩
 
 private theorem component_eq_of_meeting_high_faces

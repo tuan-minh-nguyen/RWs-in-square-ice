@@ -711,13 +711,16 @@ block of the transfer matrix. The normalized log partition function
 and normalized log partition ratios now have limits as the length
 tends to infinity at fixed width. At width $N$, the log partition limit is $N^{-1}\log\rho$,
 where $\rho$ is the largest eigenvalue of the block.
-A native proof of DCKMO Theorem 1.6 still requires the width limit
-and its quadratic estimate in the up-arrow density. A native proof
-of Theorem 1.7 still requires the probability comparison from the
-cylinder to the flat square. Defer those proofs for the active
-milestone. Use the cited circuit bound only on domains and boundary
-laws satisfying its hypotheses, and retain the work needed to
-apply DKKLM Theorem 16.4 and Corollary 16.6 at (331).
+At $\mathsf c=1$ the normalized Bethe bound for the cylinder
+exploration is proved with a lower bound uniform in the slice
+height. The strip-to-square circuit comparison is also proved.
+The remaining part of DCKMO Theorem 1.7 at this weight is the
+cylinder-to-strip comparison in Lemmas 4.3–4.5. This requires the
+three regions of each selected triple of slices, the disjointness
+of the filled row arcs, and the two conditional probability
+estimates on these regions. DKKLM Theorem 16.4 and Corollary 16.6
+at (331) then require the corresponding comparison under the
+spin law. See [the Proposition 3.4 plan](PROP34_COMPLETION_PLAN.md).
 
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1) ·
 [DCKMO Theorems 1.6 and 1.7 and Section 4.3](https://doi.org/10.4171/jems/1436)
