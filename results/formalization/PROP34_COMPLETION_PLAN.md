@@ -372,32 +372,46 @@ statement.
   line hit from two successive disjoint crossing comparisons, and
   `exists_first_vertical_line_prefix` provides the stopped path.
 
-To complete the conditioning in Lemma 3.5, apply the extremal selection
-to the crossings on both sides of the central slit. Join the two paths
-and the required portions of the fixed rows to form the generated
-domain. Verify that its exterior determines all the defining events
-in (3.7), including the side crossings. Retain the explicit boundary
-values at the endpoints. For the comparisons use the maximum of the
-trace and the admissible checkerboard values at level at most
-$\lfloor k/4\rfloor$ on the low paths.
+- `stripBetweenCycle_isCycle` constructs the boundary formed by the two
+  clipped paths and the two segments on the fixed rows.
+  `stripBetweenCycleInterior_subset_leftmost` places the enclosed primal
+  cells inside the region on the resampling side of the leftmost
+  crossing. Using the sum of the two ray parities,
+  `not_faceCorners_subset_stripBetweenCycleInterior_of_avoiding` shows
+  that a walk starting on the same side of both paths and avoiding them
+  is determined by exterior and boundary values.
+- `reflectedSlitCycle_isCycle` constructs the four boundary arcs in
+  DCKMO Figure 8 from the stopped path, its reflection and the two
+  bottom segments. The exact generated graph has this boundary, and
+  the primal interior is invariant under reflection.
+  `reflectedSlit_one_half_le_low_crossing` proves the probability bound
+  at level $\lfloor 3k/4\rfloor-5$ for traces at most $k$ with values at
+  most $\lfloor k/4\rfloor$ on the stopped path and the opposite segment.
+  `not_high_stripCrossing_of_low_reflectedSlit_crossing` proves the
+  exclusion by joining the stopped path and the low crossing into a
+  walk between bottom faces on opposite sides of the high starting face.
 
-In the bounded excursion case, enclose the selected domain in the square
-of side length $n$. Compare in the square after enlarging the domain
-using the low heights on its two side boundaries. In the right excursion
-case, stop the left path at its first hit of the comparison line, reflect
-this stopped path and the bottom arc, and prove that their
-concatenation is simple. Apply `exists_generatedFaceBoundaryCycle`
-and `latticeCycleInterior_verticalReflection` to construct the
-reflected quad. Compare across the union
-of this quad and the selected domain, then restrict to the reflected
-quad. The left excursion case follows by reflecting the construction.
-For each comparison prove that both values in every reflected pair
-are at most $k$ and at least one is at most $\lfloor k/4\rfloor$.
-Use `slit_trace_pair_sum_le` at the levels
-$\lfloor 3k/4\rfloor-3$ and $\lfloor 3k/4\rfloor-5$.
-Prove the crossing exclusions in the square and in the union of the
-two domains before taking complements and averaging the conditional
-probabilities.
+To complete the conditioning, apply the extremal selection on both
+sides of the central slit. For the bound in (3.6), we may enlarge the
+conditioning event used in (3.7) by dropping the excursion requirement
+on the two inner low crossings. Their existence is then verified on the
+selected paths. We retain the excursion requirements on the two outer
+low crossings, together with the two high crossings beside the central
+slit. Using the exterior observation lemma, we check that all four of
+these witnesses remain in the observed region. The outer low crossings
+supply the excursion geometry needed for the comparisons.
+
+For the bounded excursion case, enclose the selected domain in a square
+of side length $n$. Raise its low-side trace to the checkerboard values
+at level at most $\lfloor k/4\rfloor$ and apply boundary pushing. For the
+excursion to the right, apply the same trace raising and compare across
+the union of the reflected quad and the selected domain. Then restrict
+to the reflected quad. We must verify that the stopped path and the
+opposite bottom segment lie on the common boundary in this restriction
+and have the required trace values. The excursion to the left follows
+by reflection. These comparisons, followed by taking complements and
+averaging over the exterior observations, are needed for the
+conditional probability bound in the slit argument.
 
 ## Verification
 

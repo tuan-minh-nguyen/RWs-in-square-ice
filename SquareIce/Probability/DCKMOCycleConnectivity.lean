@@ -197,34 +197,28 @@ theorem inter_nonempty_of_shared_outer_side {A B T : Set Lattice}
   · simp only [ambient_boundary_upperSide_iff] at ha hb ht
     exact hside _ _ ha hb ht
 
-/-- Membership in a primal set is constant on a connected subset of a
-domain whose interior contains no exposed side of that set. -/
-theorem subset_of_preconnected_of_ambient_boundary_subset {A B V : Set Lattice}
-    [Fintype B] [Fintype V] (hA : A ⊆ V) (hc : (latticeGraph.induce A).Preconnected)
-    (hi : (A ∩ B).Nonempty) (hB : ambientGeneratedFaceBoundaryEdges B ⊆ ambientGeneratedFaceBoundaryEdges V) :
+private theorem subset_of_preconnected_of_no_interior_side {A B : Set Lattice}
+    [Fintype B] (hc : (latticeGraph.induce A).Preconnected) (hi : (A ∩ B).Nonempty)
+    (he : ∀ p ∈ A, east p ∈ A → rightDualSide p ∉ ambientGeneratedFaceBoundaryEdges B)
+    (hn : ∀ p ∈ A, north p ∈ A → upperDualSide p ∉ ambientGeneratedFaceBoundaryEdges B) :
     A ⊆ B := by
   have hstep {x y : A} (h : (latticeGraph.induce A).Adj x y) : x.1 ∈ B ↔ y.1 ∈ B := by
-    have hs (u v : Lattice) (hu : u ∈ V) (hv : v ∈ V)
-        (hn : ((u ∈ B ∧ v ∉ B) ∨ (u ∉ B ∧ v ∈ B)) →
-          ((u ∈ V ∧ v ∉ V) ∨ (u ∉ V ∧ v ∈ V))) : u ∈ B ↔ v ∈ B := by tauto
-    have he (p : Lattice) : p ∈ V → east p ∈ V → (p ∈ B ↔ east p ∈ B) := by
+    have hEast (p : Lattice) : p ∈ A → east p ∈ A → (p ∈ B ↔ east p ∈ B) := by
       intro hp hq
-      apply hs p (east p) hp hq
-      simpa only [← ambient_boundary_rightSide_iff] using
-        (fun hm : rightDualSide p ∈ ambientGeneratedFaceBoundaryEdges B => hB hm)
-    have hn (p : Lattice) : p ∈ V → north p ∈ V → (p ∈ B ↔ north p ∈ B) := by
+      have hs := he p hp hq
+      rw [ambient_boundary_rightSide_iff] at hs
+      tauto
+    have hNorth (p : Lattice) : p ∈ A → north p ∈ A → (p ∈ B ↔ north p ∈ B) := by
       intro hp hq
-      apply hs p (north p) hp hq
-      simpa only [← ambient_boundary_upperSide_iff] using
-        (fun hm : upperDualSide p ∈ ambientGeneratedFaceBoundaryEdges B => hB hm)
-    have hx := hA x.2
-    have hy := hA y.2
+      have hs := hn p hp hq
+      rw [ambient_boundary_upperSide_iff] at hs
+      tauto
     have hxy : ColoringAdjacent x.1 y.1 := h
     rcases hxy with hxy | hxy | hxy | hxy
-    · exact hxy.symm ▸ he x.1 hx (hxy ▸ hy)
-    · exact hxy ▸ (he y.1 hy (hxy.symm ▸ hx)).symm
-    · exact hxy.symm ▸ hn x.1 hx (hxy ▸ hy)
-    · exact hxy ▸ (hn y.1 hy (hxy.symm ▸ hx)).symm
+    · exact hxy.symm ▸ hEast x.1 x.2 (hxy ▸ y.2)
+    · exact hxy ▸ (hEast y.1 y.2 (hxy.symm ▸ x.2)).symm
+    · exact hxy.symm ▸ hNorth x.1 x.2 (hxy ▸ y.2)
+    · exact hxy ▸ (hNorth y.1 y.2 (hxy.symm ▸ x.2)).symm
   have hwalk {x y : A} (p : (latticeGraph.induce A).Walk x y) : x.1 ∈ B → y.1 ∈ B := by
     induction p with
     | nil => exact id
@@ -233,6 +227,44 @@ theorem subset_of_preconnected_of_ambient_boundary_subset {A B V : Set Lattice}
   intro x hx
   obtain ⟨p⟩ := hc ⟨z, hzA⟩ ⟨x, hx⟩
   exact hwalk p hzB
+
+/-- Membership in a primal set is constant on a connected subset of a
+domain whose interior contains no exposed side of that set. -/
+theorem subset_of_preconnected_of_ambient_boundary_subset {A B V : Set Lattice}
+    [Fintype B] [Fintype V] (hA : A ⊆ V) (hc : (latticeGraph.induce A).Preconnected)
+    (hi : (A ∩ B).Nonempty) (hB : ambientGeneratedFaceBoundaryEdges B ⊆ ambientGeneratedFaceBoundaryEdges V) :
+    A ⊆ B := by
+  apply subset_of_preconnected_of_no_interior_side hc hi
+  · intro p hp hq he
+    rcases (ambient_boundary_rightSide_iff p).mp (hB he) with h | h
+    · exact h.2 (hA hq)
+    · exact h.1 (hA hp)
+  · intro p hp hq he
+    rcases (ambient_boundary_upperSide_iff p).mp (hB he) with h | h
+    · exact h.2 (hA hq)
+    · exact h.1 (hA hp)
+
+/-- Even if the exposed sides of `B` run along the boundary of `A`,
+membership in `B` is constant throughout `A` as long as the remaining
+exposed sides lie on its outer rectangle. -/
+theorem subset_of_preconnected_of_ambient_boundary_subset_union {A B T : Set Lattice}
+    [Fintype A] [Fintype B] [Fintype T] (hA : A ⊆ T) (hc : (latticeGraph.induce A).Preconnected)
+    (hi : (A ∩ B).Nonempty)
+    (hB : ambientGeneratedFaceBoundaryEdges B ⊆
+      ambientGeneratedFaceBoundaryEdges A ∪ ambientGeneratedFaceBoundaryEdges T) : A ⊆ B := by
+  apply subset_of_preconnected_of_no_interior_side hc hi
+  · intro p hp hq he
+    have h := hB he
+    rw [Finset.mem_union, ambient_boundary_rightSide_iff, ambient_boundary_rightSide_iff] at h
+    have hpT := hA hp
+    have hqT := hA hq
+    tauto
+  · intro p hp hq he
+    have h := hB he
+    rw [Finset.mem_union, ambient_boundary_upperSide_iff, ambient_boundary_upperSide_iff] at h
+    have hpT := hA hp
+    have hqT := hA hq
+    tauto
 
 /-- Each endpoint of an exposed side has a primal corner outside the
 domain, so it is observed when the domain's interior is resampled. -/
@@ -250,6 +282,60 @@ theorem not_faceCorners_subset_of_ambient_boundary {V : Set Lattice} [Fintype V]
         simp [faceCorners, east, north]
     have hside := (ambient_boundary_upperSide_iff p).mp he
     exact fun h => hside.elim (fun h' => h'.2 (h hm.2)) (fun h' => h'.1 (h hm.1))
+
+/-- A boundary face is incident to an exposed side of the primal set. -/
+theorem exists_ambient_boundary_side_of_mem_generatedFaceBoundary {V : Set Lattice} [Fintype V]
+    (v : generatedFaceDomain V) (hv : v ∈ generatedFaceBoundary V) :
+    ∃ e ∈ ambientGeneratedFaceBoundaryEdges V, v.1 ∈ e := by
+  let x := v.1
+  obtain ⟨p, hp, hpV⟩ := v.2
+  change p ∈ faceCorners x at hp
+  have hsome : x ∈ V ∨ east x ∈ V ∨ north x ∈ V ∨ north (east x) ∈ V := by
+    simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    rcases hp with rfl | rfl | rfl | rfl
+    · exact Or.inl hpV
+    · exact Or.inr (Or.inl hpV)
+    · exact Or.inr (Or.inr (Or.inl hpV))
+    · exact Or.inr (Or.inr (Or.inr hpV))
+  have hnot : ¬ (x ∈ V ∧ east x ∈ V ∧ north x ∈ V ∧ north (east x) ∈ V) := by
+    intro h
+    apply hv
+    intro q hq
+    change q ∈ faceCorners x at hq
+    simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff] at hq
+    rcases hq with rfl | rfl | rfl | rfl
+    · exact h.1
+    · exact h.2.1
+    · exact h.2.2.1
+    · exact h.2.2.2
+  have hcomm : east (north x) = north (east x) := rfl
+  have he : rightDualSide x ∈ ambientGeneratedFaceBoundaryEdges V ∨
+      upperDualSide x ∈ ambientGeneratedFaceBoundaryEdges V ∨
+      rightDualSide (north x) ∈ ambientGeneratedFaceBoundaryEdges V ∨
+      upperDualSide (east x) ∈ ambientGeneratedFaceBoundaryEdges V := by
+    simp only [ambient_boundary_rightSide_iff, ambient_boundary_upperSide_iff, hcomm]
+    tauto
+  rcases he with he | he | he | he
+  · exact ⟨_, he, Sym2.mem_iff.mpr (Or.inr rfl)⟩
+  · exact ⟨_, he, Sym2.mem_iff.mpr (Or.inr rfl)⟩
+  · exact ⟨_, he, Sym2.mem_iff.mpr (Or.inl (by change x = (x.1, x.2 + 1 - 1); simp))⟩
+  · exact ⟨_, he, Sym2.mem_iff.mpr (Or.inl (by change x = (x.1 + 1 - 1, x.2); simp))⟩
+
+/-- The boundary faces of the region enclosed by a simple lattice
+cycle are exactly the faces visited by that cycle. -/
+theorem mem_generatedFaceBoundary_latticeCycleInterior_iff {a : Lattice}
+    (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle) [Fintype (latticeCycleInterior γ)]
+    (v : generatedFaceDomain (latticeCycleInterior γ)) :
+    v ∈ generatedFaceBoundary (latticeCycleInterior γ) ↔ v.1 ∈ γ.support := by
+  classical
+  have he := ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail
+  constructor
+  · intro hv
+    obtain ⟨e, he', hv'⟩ := exists_ambient_boundary_side_of_mem_generatedFaceBoundary v hv
+    exact γ.mem_support_of_mem_edges (List.mem_toFinset.mp (he ▸ he')) hv'
+  · intro hv
+    obtain ⟨e, he', hv'⟩ := (Walk.mem_support_iff_exists_mem_edges_of_not_nil hγ.not_nil).mp hv
+    exact not_faceCorners_subset_of_ambient_boundary (he.symm ▸ List.mem_toFinset.mpr he') hv'
 
 /-- The exposed sides determine the finite set of primal cells. -/
 theorem eq_of_ambientGeneratedFaceBoundaryEdges_eq {A V : Set Lattice} [Fintype A] [Fintype V]

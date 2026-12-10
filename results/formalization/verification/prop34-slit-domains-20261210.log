@@ -1,0 +1,65 @@
+Proposition 3.4 strip domain verification
+10 December 2026
+Lean 4.33.1, Lean commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 932b777f36d89b1b836882805ccbe949bde2e69e
+DCKMO Lemma 3.5, DOI 10.4171/JEMS/1436
+
+Strict elaboration of the affected 87-module dependency closure
+Lean SquareIce/Probability/DCKMOCycleInterior.lean: exit 0, 21.35s
+Lean SquareIce/Probability/DCKMOSlitComparison.lean: exit 0, 10.52s
+Lean SquareIce/Probability/DCKMOCycleConnectivity.lean: exit 0, 15.41s
+Lean SquareIce/Probability/DCKMOExtremalCrossing.lean: exit 0, 6.99s
+Lean SquareIce/Probability/DCKMOStripExtremal.lean: exit 0, 7.18s
+Lean SquareIce/Probability/DCKMORectangleWalkSeparation.lean: exit 0, 6.95s
+Lean SquareIce/Probability/DCKMOReflectedSlit.lean: exit 0, 8.65s
+Lean SquareIce/Probability/DCKMOStripBetween.lean: exit 0, 6.73s
+Lean SquareIce/Probability/DCKMOStripExtremalObservation.lean: exit 0, 5.85s
+Checked 9 of 87 project modules.
+
+Strict elaboration and declaration audit of tests/square_ice/DCKMOStripAudit.lean
+Audited 62 declarations in SquareIce.Probability.DCKMOStripBoundary
+Audited 49 declarations in SquareIce.Probability.DCKMOStripBlock
+Audited 22 declarations in SquareIce.Probability.DCKMOStripExchange
+Audited 72 declarations in SquareIce.Probability.DCKMOStripComparison
+Audited 18 declarations in SquareIce.Probability.DCKMOHeightRestriction
+Audited 53 declarations in SquareIce.Probability.DCKMOStripLimit
+Audited 12 declarations in SquareIce.Probability.DCKMOStripMarkov
+Audited 17 declarations in SquareIce.Probability.DCKMOGeneratedStrip
+Audited 123 declarations in SquareIce.Probability.DCKMOCycleInterior
+Audited 57 declarations in SquareIce.Probability.DCKMOSlitComparison
+Audited 33 declarations in SquareIce.Probability.DCKMOCycleConnectivity
+Audited 37 declarations in SquareIce.Probability.DCKMOExtremalCrossing
+Audited 108 declarations in SquareIce.Probability.DCKMOStripExtremal
+Audited 8 declarations in SquareIce.Probability.DCKMOStripExtremalObservation
+Audited 35 declarations in SquareIce.Probability.DCKMORectangleWalkSeparation
+Audited 31 declarations in SquareIce.Probability.DCKMOStripBetween
+Audited 51 declarations in SquareIce.Probability.DCKMOReflectedSlit
+Audited 72 declarations in SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
+Lean tests/square_ice/DCKMOStripAudit.lean: exit 0, 60.53s
+860 declaration reports. Only propext, Classical.choice and Quot.sound occur.
+
+leanchecker --verbose
+Lean replay DCKMOCycleInterior: exit 0, 7.69s
+Lean replay DCKMOCycleConnectivity: exit 0, 15.42s
+Lean replay DCKMOSlitComparison: exit 0, 9.56s
+Lean replay DCKMOExtremalCrossing: exit 0, 5.64s
+Lean replay DCKMOStripExtremal: exit 0, 5.17s
+Lean replay DCKMORectangleWalkSeparation: exit 0, 4.80s
+Lean replay DCKMOStripBetween: exit 0, 5.58s
+Lean replay DCKMOReflectedSlit: exit 0, 5.94s
+Lean replay DCKMOStripExtremalObservation: exit 0, 6.89s
+
+Source SHA-256
+786dc3a7d4c569a4ef89133ab4dfed486938d82bbba5cf7fab02cd503ec1556c  SquareIce/Probability/DCKMOCycleInterior.lean
+e9f40e2a46f441ce74bd829fb10731a683573f66a5477e186c8055bfce84068f  SquareIce/Probability/DCKMOCycleConnectivity.lean
+04dcaef5c093a2deb5d4bdc9d0acf732ae89949481b299dc61e64ff8357b62fd  SquareIce/Probability/DCKMOSlitComparison.lean
+73f4e298571a99b6603e4560a282a9e0f5aaa8b0616d0f0a8d6144a2cf909d2b  SquareIce/Probability/DCKMOStripExtremal.lean
+71fa00924847dd3f529951d79d16eb5b4cd7c9afcc14bc7c376fa8ed45e738ec  SquareIce/Probability/DCKMORectangleWalkSeparation.lean
+f8af55ccde3a9c85983d7b0e27e95561f110379906103a8cfbb7fae144bce700  SquareIce/Probability/DCKMOStripBetween.lean
+9ad4c883fc1370fc5266b724144182239a5a14e9775d8c28bb0b04d5e3d2dc2e  SquareIce/Probability/DCKMOReflectedSlit.lean
+
+DRAFT_ANCHORS: 0
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0

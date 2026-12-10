@@ -140,6 +140,31 @@ noncomputable def latticeWalkRayParity {a b : Lattice} (γ : latticeGraph.Walk a
     (p : Lattice) : ZMod 2 :=
   (γ.edges.map (verticalRayWeight p)).sum
 
+theorem latticeWalkRayParity_append {a b c : Lattice} (p : latticeGraph.Walk a b)
+    (q : latticeGraph.Walk b c) (x : Lattice) :
+    latticeWalkRayParity (p.append q) x =
+      latticeWalkRayParity p x + latticeWalkRayParity q x := by
+  simp only [latticeWalkRayParity, Walk.edges_append, List.map_append, List.sum_append]
+
+theorem latticeWalkRayParity_reverse {a b : Lattice} (p : latticeGraph.Walk a b) (x : Lattice) :
+    latticeWalkRayParity p.reverse x = latticeWalkRayParity p x := by
+  simp only [latticeWalkRayParity, Walk.edges_reverse, List.map_reverse, List.sum_reverse]
+
+/-- A walk confined to one row contributes no intersections to a
+horizontal ray between rows. -/
+theorem latticeWalkRayParity_eq_zero_of_row {a b : Lattice} (p : latticeGraph.Walk a b) (x : Lattice)
+    {s : ℤ} (hp : ∀ u ∈ p.support, u.2 = s) : latticeWalkRayParity p x = 0 := by
+  rw [latticeWalkRayParity, sum_map_edges_congr p (g := fun _ => 0)]
+  · simp
+  · intro e he
+    induction e using Sym2.inductionOn with
+    | hf u v =>
+      have hu := hp u (p.fst_mem_support_of_mem_edges he)
+      have hv := hp v (p.snd_mem_support_of_mem_edges he)
+      simp only [verticalRayWeight, Sym2.lift_mk]
+      apply if_neg
+      omega
+
 /-- Parity of the ray intersections with a closed lattice walk. -/
 noncomputable abbrev latticeCycleInteriorParity {a : Lattice} (γ : latticeGraph.Walk a a)
     (p : Lattice) : ZMod 2 :=
@@ -594,6 +619,59 @@ theorem generatedFaceDomain_latticeCycleInterior_subset_rectangle {a : Lattice}
   simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff, east, north, Prod.ext_iff] at hp
   exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
 
+/-- The inclusion of the generated graph into the ambient lattice. -/
+def generatedFaceGraphInclusion (V : Set Lattice) : generatedFaceGraph V →g latticeGraph :=
+  ⟨Subtype.val, fun h => h.1⟩
+
+theorem mem_generatedFaceDomain_of_ambient_boundary {V : Set Lattice} [Fintype V]
+    {e : Sym2 Lattice} (he : e ∈ ambientGeneratedFaceBoundaryEdges V) {x : Lattice}
+    (hx : x ∈ e) : x ∈ generatedFaceDomain V := by
+  classical
+  obtain ⟨f, _, rfl⟩ := Finset.mem_image.mp he
+  obtain ⟨y, _, rfl⟩ := Sym2.mem_map.mp hx
+  exact y.2
+
+/-- A boundary walk lifts to the generated graph with the same ordered
+vertices and edges. -/
+theorem exists_lift_generatedFaceBoundaryWalk {V : Set Lattice} [Fintype V]
+    {a b : Lattice} (p : latticeGraph.Walk a b)
+    (hS : ∀ x ∈ p.support, x ∈ generatedFaceDomain V)
+    (hE : ∀ e ∈ p.edges, e ∈ ambientGeneratedFaceBoundaryEdges V) :
+    ∃ q : (generatedFaceGraph V).Walk ⟨a, hS a p.start_mem_support⟩ ⟨b, hS b p.end_mem_support⟩,
+      q.map (generatedFaceGraphInclusion V) = p := by
+  classical
+  let D := generatedFaceDomain V
+  let pD := p.induce D hS
+  have hme : pD.edges.map (Sym2.map Subtype.val) = p.edges := by
+    exact (Walk.edges_map (Embedding.induce D).toHom pD).symm.trans
+      (congrArg Walk.edges (Walk.map_induce p hS))
+  have hside (f : Sym2 D) (hf : f ∈ pD.edges) : f ∈ (generatedFaceGraph V).edgeSet := by
+    have hf' : Sym2.map Subtype.val f ∈ p.edges := by
+      rw [← hme]
+      exact List.mem_map.mpr ⟨f, hf, rfl⟩
+    obtain ⟨g, hg, hgf⟩ := Finset.mem_image.mp (hE _ hf')
+    have hgf' : g = f := Sym2.map.injective Subtype.val_injective hgf
+    obtain ⟨v, _, hv⟩ := Finset.mem_biUnion.mp (Finset.mem_filter.mp hg).1
+    exact hgf' ▸ (generatedFaceCell V v).2.edges_subset_edgeSet (List.mem_toFinset.mp hv)
+  refine ⟨pD.transfer _ hside, Walk.edges_injective ?_⟩
+  rw [Walk.edges_map, Walk.edges_transfer]
+  exact hme
+
+/-- A walk which projects to an ambient boundary trail has exactly
+the generated boundary edges. -/
+theorem edges_toFinset_eq_generatedFaceBoundaryEdges_of_map {V : Set Lattice} [Fintype V]
+    {a b : generatedFaceDomain V} (p : (generatedFaceGraph V).Walk a b)
+    (he : (p.map (generatedFaceGraphInclusion V)).edges.toFinset = ambientGeneratedFaceBoundaryEdges V) :
+    p.edges.toFinset = generatedFaceBoundaryEdges V := by
+  classical
+  apply Finset.image_injective (Sym2.map.injective Subtype.val_injective)
+  have hL : p.edges.toFinset.image (Sym2.map Subtype.val) =
+      (p.map (generatedFaceGraphInclusion V)).edges.toFinset := by
+    ext e
+    simp only [Walk.edges_map, Finset.mem_image, List.mem_toFinset, List.mem_map]
+    rfl
+  exact hL.trans he
+
 /-- A simple ambient lattice cycle lifts to the exact boundary cycle
 on the generated graph of its primal interior. The lifted walk retains
 the ordered boundary vertices. -/
@@ -606,50 +684,18 @@ theorem exists_generatedFaceBoundaryCycle {a : Lattice}
       p.support.map Subtype.val = γ.support := by
   classical
   intro V D
-  let i : generatedFaceGraph V →g latticeGraph := ⟨Subtype.val, fun h => h.1⟩
-  have hinj : Function.Injective (Sym2.map (Subtype.val : D → Lattice)) :=
-    Sym2.map.injective Subtype.val_injective
   have hboundary : ambientGeneratedFaceBoundaryEdges V = γ.edges.toFinset :=
     ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail
-  have hedge (e : Sym2 Lattice) (he : e ∈ γ.edges) :
-      ∃ f ∈ generatedFaceBoundaryEdges V, Sym2.map Subtype.val f = e := by
-    apply Finset.mem_image.mp
-    change e ∈ ambientGeneratedFaceBoundaryEdges V
+  have he (e : Sym2 Lattice) (he : e ∈ γ.edges) : e ∈ ambientGeneratedFaceBoundaryEdges V := by
     rw [hboundary]
     exact List.mem_toFinset.mpr he
   have hD (u : Lattice) (hu : u ∈ γ.support) : u ∈ D := by
-    obtain ⟨e, he, hue⟩ := (Walk.mem_support_iff_exists_mem_edges_of_not_nil hγ.not_nil).mp hu
-    obtain ⟨f, _, hfe⟩ := hedge e he
-    obtain ⟨v, _, rfl⟩ := Sym2.mem_map.mp (hfe ▸ hue : u ∈ Sym2.map Subtype.val f)
-    exact v.2
-  let γD := γ.induce D hD
-  let q : D := ⟨a, hD a γ.start_mem_support⟩
-  have hm : γD.map (Embedding.induce D).toHom = γ := Walk.map_induce γ hD
-  have hme : γD.edges.map (Sym2.map Subtype.val) = γ.edges :=
-    (Walk.edges_map (Embedding.induce D).toHom γD).symm.trans
-      (congrArg (fun w : latticeGraph.Walk a a => w.edges) hm)
-  have hside (f : Sym2 D) (hf : f ∈ γD.edges) : f ∈ (generatedFaceGraph V).edgeSet := by
-    have hf' : Sym2.map Subtype.val f ∈ γ.edges := by
-      rw [← hme]
-      exact List.mem_map.mpr ⟨f, hf, rfl⟩
-    obtain ⟨g, hg, heq⟩ := hedge _ hf'
-    obtain ⟨p, _, hp⟩ := Finset.mem_biUnion.mp (Finset.mem_filter.mp hg).1
-    rw [← hinj heq]
-    exact (generatedFaceCell V p).2.edges_subset_edgeSet (List.mem_toFinset.mp hp)
-  let p : (generatedFaceGraph V).Walk q q := γD.transfer _ hside
-  have he : p.edges.map (Sym2.map Subtype.val) = γ.edges := by
-    change ((γD.transfer _ hside).edges.map (Sym2.map Subtype.val)) = γ.edges
-    rw [Walk.edges_transfer]
-    exact hme
-  have hmap : p.map i = γ := Walk.edges_injective (by rw [Walk.edges_map]; exact he)
-  refine ⟨q, p, rfl, Walk.IsCycle.of_map (hmap.symm ▸ hγ), ?_, ?_⟩
-  · apply Finset.image_injective hinj
-    have hL : p.edges.toFinset.image (Sym2.map Subtype.val) =
-        (p.edges.map (Sym2.map Subtype.val)).toFinset := by
-      ext e
-      simp only [Finset.mem_image, List.mem_toFinset, List.mem_map]
-    rw [hL, he]
-    exact hboundary.symm
+    obtain ⟨e, he', hue⟩ := (Walk.mem_support_iff_exists_mem_edges_of_not_nil hγ.not_nil).mp hu
+    exact mem_generatedFaceDomain_of_ambient_boundary (he _ he') hue
+  obtain ⟨p, hmap⟩ := exists_lift_generatedFaceBoundaryWalk γ hD he
+  refine ⟨⟨a, hD a γ.start_mem_support⟩, p, rfl, Walk.IsCycle.of_map (hmap.symm ▸ hγ), ?_, ?_⟩
+  · exact edges_toFinset_eq_generatedFaceBoundaryEdges_of_map p
+      ((congrArg (fun w : latticeGraph.Walk a a => w.edges.toFinset) hmap).trans hboundary.symm)
   · have h := congrArg Walk.support hmap
     rwa [Walk.support_map] at h
 

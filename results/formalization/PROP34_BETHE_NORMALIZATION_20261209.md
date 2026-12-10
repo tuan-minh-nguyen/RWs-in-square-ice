@@ -769,9 +769,20 @@ ordinary crossings and the first visit to the excursion line forced
 by the intervening crossing. See the
 [extremal strip verification log](verification/prop34-extremal-strip-20261210.log).
 
-- Construct the domain between the two selected paths in DCKMO Lemma 3.5
-  and verify the remaining exterior events in (3.7). Establish the
-  three domain comparisons and the remaining gluing estimates.
+We construct the region between two disjoint clipped crossings and
+prove that it lies on the resampling side of the leftmost path. Walks
+starting on the same side of both paths and avoiding both remain
+observable from the exterior and boundary. For the excursion case we
+construct the reflected domain and prove its low-crossing estimate
+under the prescribed trace bounds. The low crossing excludes the high
+crossing starting between the original path and the reflection line.
+See the [slit domain verification log](verification/prop34-slit-domains-20261210.log).
+
+- Verify the joint observation of the two selected paths and the
+  crossing witnesses in the conditioning argument. Construct the
+  traces for the square enlargement and for the union with the
+  reflected domain. Apply boundary pushing and pulling, then prove
+  the remaining strip gluing estimates.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).

@@ -165,6 +165,28 @@ theorem faceRayParity_of_disjoint_stripCrossings {a b u v : Lattice}
   rw [← h, faceRayParity, hcell]
   exact latticeWalkRayParity_at_bottom_of_clipped p hp hab hP hcontact u.1
 
+/-- A walk joining two bottom faces on opposite sides of a vertical
+crossing meets that crossing. The bottom-to-bottom walk may return
+to the bottom row between its endpoints. -/
+theorem stripCrossing_intersects_bottomWalk {a b u v : Lattice}
+    (p : latticeGraph.Walk a b) (hp : p.IsPath) (hab : a.2 < b.2)
+    (hP : ∀ x ∈ p.support, a.2 ≤ x.2)
+    (hcontact : ∀ x ∈ p.support, x.2 = a.2 → x = a)
+    (q : latticeGraph.Walk u v) (hu : u.2 = a.2) (hv : v.2 = a.2)
+    (huv : u.1 < a.1 ∧ a.1 < v.1)
+    (hQ : ∀ x ∈ q.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2) :
+    ∃ x ∈ p.support, x ∈ q.support := by
+  by_contra hnone
+  have havoid (x : Lattice) (hx : x ∈ q.support) : x ∉ p.support :=
+    fun h => hnone ⟨x, h, hx⟩
+  have hz := faceRayParity_of_disjoint_stripCrossings p hp hab hP hcontact q hu hQ havoid
+    v q.end_mem_support
+  have hcell : faceRayCell b.2 v = (v.1, a.2 + 1) :=
+    Prod.ext rfl (by change min (v.2 + 1) b.2 = a.2 + 1; rw [hv, min_eq_left (by omega)])
+  rw [faceRayParity, hcell, latticeWalkRayParity_at_bottom_of_clipped p hp hab hP hcontact,
+    if_pos huv.2, if_neg (not_lt_of_ge huv.1.le)] at hz
+  exact one_ne_zero hz
+
 /-- For two disjoint strip crossings ordered from left to right at
 the lower row, the left path cannot extend farther to the right
 than the right path. -/

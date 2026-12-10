@@ -52,6 +52,12 @@ private theorem verticalFaceReflection_adjacent_iff (m : ℤ) (u v : Lattice) :
   simp only [ColoringAdjacent, verticalFaceReflection, east, north, Prod.ext_iff]
   omega
 
+/-- Reflection of the ambient lattice through a column of faces. -/
+def latticeGraphVerticalReflection (m : ℤ) : latticeGraph ≃g latticeGraph where
+  toEquiv := ⟨verticalFaceReflection m, verticalFaceReflection m,
+    verticalFaceReflection_involutive m, verticalFaceReflection_involutive m⟩
+  map_rel_iff' := verticalFaceReflection_adjacent_iff m _ _
+
 /-- The reflection used for the excursion cases of DCKMO Lemma 3.5
 acts on the exact generated graph when the primal set is invariant. -/
 def generatedFaceVerticalReflection {V : Set Lattice} (m : ℤ)

@@ -1998,6 +1998,8 @@ import SquareIce.Probability.DCKMOGeneratedStrip
 import SquareIce.Probability.DCKMOSlitComparison
 import SquareIce.Probability.DCKMOStripExtremalObservation
 import SquareIce.Probability.DCKMORectangleWalkSeparation
+import SquareIce.Probability.DCKMOStripBetween
+import SquareIce.Probability.DCKMOReflectedSlit
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion

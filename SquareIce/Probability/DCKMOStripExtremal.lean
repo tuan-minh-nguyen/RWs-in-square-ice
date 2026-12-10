@@ -223,13 +223,54 @@ private theorem rowWalk_isPath {y a b : ℤ} (h : a ≤ b) : (rowWalk y a b h).I
   rw [rowWalk, Walk.isPath_copy]
   exact lineWalk_isPath false y a _
 
-private theorem start_notMem_tail_of_path {a b : Lattice} (p : latticeGraph.Walk a b)
+/-- The straight path along a row between ordered faces. -/
+def stripRowPath {a b : Lattice} (h : a.1 ≤ b.1) (hy : a.2 = b.2) : latticeGraph.Walk a b :=
+  (rowWalk a.2 a.1 b.1 h).copy (Prod.ext rfl rfl) (Prod.ext rfl hy)
+
+theorem stripRowPath_isPath {a b : Lattice} (h : a.1 ≤ b.1) (hy : a.2 = b.2) :
+    (stripRowPath h hy).IsPath := by
+  rw [stripRowPath, Walk.isPath_copy]
+  exact rowWalk_isPath h
+
+theorem mem_stripRowPath_support {a b : Lattice} (h : a.1 ≤ b.1) (hy : a.2 = b.2) (x : Lattice) :
+    x ∈ (stripRowPath h hy).support ↔ x.1 ∈ Set.Icc a.1 b.1 ∧ x.2 = a.2 := by
+  rw [stripRowPath, Walk.support_copy, mem_rowWalk_support]
+
+private theorem mem_horizontal_lineWalk_edges (y x : ℤ) (n : ℕ) (e : Sym2 Lattice) :
+    e ∈ (lineWalk false y x n).edges ↔
+      ∃ i : ℤ, x ≤ i ∧ i < x + (n : ℤ) ∧ e = s((i, y), (i + 1, y)) := by
+  induction n generalizing x with
+  | zero =>
+    simp only [lineWalk, Walk.edges_copy, Walk.edges_nil, List.not_mem_nil, Nat.cast_zero,
+      add_zero, false_iff, not_exists]
+    intro i hi
+    omega
+  | succ n ih =>
+    rw [lineWalk, Walk.edges_copy, Walk.edges_cons, List.mem_cons, ih (x + 1), Nat.cast_succ]
+    change (e = s((x, y), (x + 1, y)) ∨ _) ↔ _
+    constructor
+    · rintro (rfl | ⟨i, hlo, hhi, rfl⟩)
+      · exact ⟨x, le_rfl, by omega, rfl⟩
+      · exact ⟨i, by omega, by omega, rfl⟩
+    · rintro ⟨i, hlo, hhi, rfl⟩
+      by_cases hx : i = x
+      · exact Or.inl (by rw [hx])
+      · exact Or.inr ⟨i, by omega, by omega, rfl⟩
+
+theorem mem_stripRowPath_edges {a b : Lattice} (h : a.1 ≤ b.1) (hy : a.2 = b.2)
+    (e : Sym2 Lattice) :
+    e ∈ (stripRowPath h hy).edges ↔
+      ∃ i : ℤ, a.1 ≤ i ∧ i < b.1 ∧ e = s((i, a.2), (i + 1, a.2)) := by
+  rw [stripRowPath, rowWalk, Walk.edges_copy, Walk.edges_copy, mem_horizontal_lineWalk_edges,
+    Int.toNat_of_nonneg (sub_nonneg.mpr h), show a.1 + (b.1 - a.1) = b.1 by omega]
+
+theorem latticeWalk_start_notMem_tail_of_path {a b : Lattice} (p : latticeGraph.Walk a b)
     (hp : p.IsPath) : a ∉ p.support.tail := by
   have h := hp.support_nodup
   rw [← p.cons_tail_support, List.nodup_cons] at h
   exact h.1
 
-private theorem isPath_append_of_support_intersection {a b c : Lattice}
+theorem latticeWalk_isPath_append_of_support_intersection {a b c : Lattice}
     (p : latticeGraph.Walk a b) (q : latticeGraph.Walk b c) (hp : p.IsPath) (hq : q.IsPath)
     (h : ∀ x ∈ p.support, x ∈ q.support → x = b) : (p.append q).IsPath := by
   apply Walk.IsPath.mk'
@@ -237,7 +278,7 @@ private theorem isPath_append_of_support_intersection {a b c : Lattice}
   refine ⟨hp.support_nodup, hq.support_nodup.tail, List.disjoint_left.mpr ?_⟩
   intro x hx hx'
   have hb := h x hx (List.mem_of_mem_tail hx')
-  exact start_notMem_tail_of_path q hq (hb ▸ hx')
+  exact latticeWalk_start_notMem_tail_of_path q hq (hb ▸ hx')
 
 private theorem mem_stripEntranceEdges_of_row {n : ℕ} {I J : Set ℤ}
     {e : Sym2 Lattice} {y : ℤ} (h : ∀ x ∈ e, x.2 = y) :
@@ -252,46 +293,40 @@ private theorem mem_stripEntranceEdges_of_row {n : ℕ} {I J : Set ℤ}
     have hz' := h z hz
     omega
 
+/-- Close a clipped crossing on the right by joining its endpoints to
+the right side along the two fixed rows. -/
+def stripCrossingClosure {a b : Lattice} {r : ℤ} {n : ℕ}
+    (p : latticeGraph.Walk a b) (har : a.1 ≤ r) (hbr : b.1 ≤ r)
+    (ha : a.2 = 0) (hb : b.2 = n) :
+    latticeGraph.Walk (r, 0) (r, (n : ℤ)) :=
+  (stripRowPath har ha).reverse.append (p.append (stripRowPath hbr hb))
+
 /-- Closing a clipped low crossing along the two fixed rows and the
 right side gives an admissible path for the extremal construction. -/
-theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr : l < r)
-    (hn : 1 < n) {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
-    (hcross : StripLowCrossing l r n I J h k) :
-    ∃ w, BoundaryCrossing (stripRightClosingArc r n) (stripExtremalVertices l r n h k)
-      (stripEntranceEdges n I J) w := by
-  classical
-  obtain ⟨a, b, p, ha, hI, hb, hJ, hp, hbox, hbot, htop⟩ := hcross
-  let a₀ : Lattice := (r, 0)
-  let b₀ : Lattice := (r, (n : ℤ))
-  have har := (hbox a p.start_mem_support).1.1.2.le
-  have hbr := (hbox b p.end_mem_support).1.1.2.le
-  let bottom : latticeGraph.Walk a₀ a :=
-    (rowWalk 0 a.1 r har).reverse.copy rfl (Prod.ext rfl ha.symm)
-  let top : latticeGraph.Walk b b₀ :=
-    (rowWalk (n : ℤ) b.1 r hbr).copy (Prod.ext rfl hb.symm) rfl
+theorem boundaryCrossing_stripCrossingClosure {l r : ℤ} {n : ℕ} (hlr : l < r)
+    (hn : 1 < n) {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ} {a b : Lattice}
+    (p : latticeGraph.Walk a b) (har : a.1 ≤ r) (hbr : b.1 ≤ r)
+    (ha : a.2 = 0) (hb : b.2 = n) (hI : a.1 ∈ I) (hJ : b.1 ∈ J) (hp : p.IsPath)
+    (hbox : ∀ x ∈ p.support, x ∈ Set.Ico l r ×ˢ Set.Icc (0 : ℤ) n ∧ h x ≤ k)
+    (hbot : ∀ x ∈ p.support, x.2 = 0 → x = a)
+    (htop : ∀ x ∈ p.support, x.2 = n → x = b) :
+    BoundaryCrossing (stripRightClosingArc r n) (stripExtremalVertices l r n h k)
+      (stripEntranceEdges n I J) (stripCrossingClosure p har hbr ha hb) := by
+  let bottom : latticeGraph.Walk (r, 0) a := (stripRowPath har ha).reverse
+  let top : latticeGraph.Walk b (r, (n : ℤ)) := stripRowPath hbr hb
   have h_bottom (x : Lattice) (hx : x ∈ bottom.support) : x.1 ∈ Set.Icc a.1 r ∧ x.2 = 0 := by
-    have hx' := hx
-    dsimp only [bottom] at hx'
-    rw [Walk.support_copy, Walk.support_reverse, List.mem_reverse] at hx'
-    exact (mem_rowWalk_support har x).mp hx'
-  have h_top (x : Lattice) (hx : x ∈ top.support) : x.1 ∈ Set.Icc b.1 r ∧ x.2 = n := by
-    have hx' := hx
-    dsimp only [top] at hx'
-    rw [Walk.support_copy] at hx'
-    exact (mem_rowWalk_support hbr x).mp hx'
-  have hbpath : bottom.IsPath := by
-    dsimp only [bottom]
-    rw [Walk.isPath_copy, Walk.isPath_reverse_iff]
-    exact rowWalk_isPath har
-  have htpath : top.IsPath := by
-    dsimp only [top]
-    rw [Walk.isPath_copy]
-    exact rowWalk_isPath hbr
+    dsimp only [bottom] at hx
+    rw [Walk.support_reverse, List.mem_reverse] at hx
+    exact (mem_stripRowPath_support har ha x).mp hx |>.imp_right (·.trans ha)
+  have h_top (x : Lattice) (hx : x ∈ top.support) : x.1 ∈ Set.Icc b.1 r ∧ x.2 = n :=
+    (mem_stripRowPath_support hbr hb x).mp hx |>.imp_right (·.trans hb)
+  have hbpath : bottom.IsPath := (Walk.isPath_reverse_iff _).mpr (stripRowPath_isPath har ha)
+  have htpath : top.IsPath := stripRowPath_isPath hbr hb
   have hm : (p.append top).IsPath :=
-    isPath_append_of_support_intersection p top hp htpath (fun x hx hxt => htop x hx (h_top x hxt).2)
-  let w := bottom.append (p.append top)
+    latticeWalk_isPath_append_of_support_intersection p top hp htpath (fun x hx hxt => htop x hx (h_top x hxt).2)
+  let w := stripCrossingClosure p har hbr ha hb
   have hw : w.IsPath := by
-    apply isPath_append_of_support_intersection bottom (p.append top) hbpath hm
+    apply latticeWalk_isPath_append_of_support_intersection bottom (p.append top) hbpath hm
     intro x hx hxp
     rcases (Walk.mem_support_append_iff p top).mp hxp with hxp | hxt
     · exact hbot x hxp (h_bottom x hx).2
@@ -300,7 +335,7 @@ theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr :
       omega
   have hsupport (x : Lattice) (hx : x ∈ w.support) :
       x ∈ bottom.support ∨ x ∈ p.support ∨ x ∈ top.support := by
-    dsimp only [w] at hx
+    change x ∈ (bottom.append (p.append top)).support at hx
     rw [Walk.mem_support_append_iff, Walk.mem_support_append_iff] at hx
     exact hx
   let C := stripRightClosingArc r n
@@ -310,12 +345,12 @@ theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr :
     intro x hx hxC
     have hr := ((mem_stripRightClosingArc_support x).mp (List.mem_of_mem_tail hxC)).1
     rcases hsupport x (List.mem_of_mem_tail hx) with hb | hp | ht
-    · have heq : x = a₀ := Prod.ext hr (h_bottom x hb).2
-      exact start_notMem_tail_of_path w hw (heq ▸ hx)
+    · have heq : x = (r, 0) := Prod.ext hr (h_bottom x hb).2
+      exact latticeWalk_start_notMem_tail_of_path w hw (heq ▸ hx)
     · exact (hbox x hp).1.1.2.not_ge hr.ge
     · have heq : x = (r, (n : ℤ)) := Prod.ext hr (h_top x ht).2
-      exact start_notMem_tail_of_path C hC.isPath (heq ▸ hxC)
-  refine ⟨w, hw.isCycle_append hC.isPath hdisj (Or.inr hC.one_lt_length), ?_, ?_⟩
+      exact latticeWalk_start_notMem_tail_of_path C hC.isPath (heq ▸ hxC)
+  refine ⟨hw.isCycle_append hC.isPath hdisj (Or.inr hC.one_lt_length), ?_, ?_⟩
   · intro x hx
     rcases hsupport x hx with h | h | h
     · obtain ⟨⟨hx₁, hx₂⟩, h₀⟩ := h_bottom x h
@@ -326,7 +361,7 @@ theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr :
       exact ⟨⟨⟨(hbox b p.end_mem_support).1.1.1.trans hx₁, hx₂⟩, ⟨by omega, hn'.le⟩⟩,
         Or.inr (Or.inl hn')⟩
   · intro e he
-    dsimp only [w] at he
+    change e ∈ (bottom.append (p.append top)).edges at he
     rw [Walk.edges_append, Walk.edges_append, List.mem_append, List.mem_append] at he
     rcases he with h | h | h
     · exact mem_stripEntranceEdges_of_row
@@ -335,6 +370,16 @@ theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr :
         fun x hx hx' _ => by rwa [htop _ (p.mem_support_of_mem_edges h hx) hx']⟩
     · exact mem_stripEntranceEdges_of_row
         (fun x hx => (h_top x (top.mem_support_of_mem_edges h hx)).2)
+
+theorem exists_boundaryCrossing_of_stripLowCrossing {l r : ℤ} {n : ℕ} (hlr : l < r)
+    (hn : 1 < n) {I J : Set ℤ} {h : Lattice → ℤ} {k : ℤ}
+    (hcross : StripLowCrossing l r n I J h k) :
+    ∃ w, BoundaryCrossing (stripRightClosingArc r n) (stripExtremalVertices l r n h k)
+      (stripEntranceEdges n I J) w := by
+  obtain ⟨a, b, p, ha, hI, hb, hJ, hp, hbox, hbot, htop⟩ := hcross
+  have har := (hbox a p.start_mem_support).1.1.2.le
+  have hbr := (hbox b p.end_mem_support).1.1.2.le
+  exact ⟨_, boundaryCrossing_stripCrossingClosure hlr hn p har hbr ha hb hI hJ hp hbox hbot htop⟩
 
 /-- An admissible augmented crossing contains an ordinary low crossing
 between the two prescribed intervals. The prescribed boundary values
