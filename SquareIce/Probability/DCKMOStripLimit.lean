@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Constructions.Projective
 import Mathlib.Probability.Distributions.Uniform
 import SquareIce.Probability.DCKMOStripComparison
+import SquareIce.Probability.DCKMOHeightRestriction
 
 /-!
 # The infinite strip at square ice
@@ -82,73 +83,37 @@ theorem isClopen_strip_window {n : ℕ} {ref : stripFaces n → ℤ} {u v : ℤ}
       (continuous_apply (Set.inclusion (stripRectangle_subset_stripFaces u v n) x)).comp continuous_subtype_val
   exact (isClopen_discrete {g | E g}).preimage hc
 
-private noncomputable def pasteStripRectangle {l r : ℤ} {n : ℕ} {U : Set (ℤ × ℤ)}
-    (hU : U ⊆ stripFaces n) (f : U → ℤ) (g : stripRectangle l r n → ℤ) (x : U) : ℤ :=
-  if hx : x.1.1 ∈ Set.Icc l r then g ⟨x.1, hx, (hU x.2).2⟩ else f x
-
-private theorem pasteStripRectangle_height {l r : ℤ} {n : ℕ} {U : Set (ℤ × ℤ)}
-    (hU : U ⊆ stripFaces n) (hD : stripRectangle l r n ⊆ U)
-    {f : U → ℤ} {g : stripRectangle l r n → ℤ}
-    (hf : IsHeightOn U f) (hg : IsHeightOn (stripRectangle l r n) g)
-    (hfp : ∀ x, f x ≡ x.1.1 + x.1.2 [ZMOD 2]) (hgp : ∀ x, g x ≡ x.1.1 + x.1.2 [ZMOD 2])
-    (hfix : ∀ x : stripRectangle l r n, x.1.1 = l ∨ x.1.1 = r → g x = f (Set.inclusion hD x)) :
-    IsHeightOn U (pasteStripRectangle hU f g) ∧
-    ∀ x, pasteStripRectangle hU f g x ≡ x.1.1 + x.1.2 [ZMOD 2] := by
-  let p := pasteStripRectangle hU f g
-  have hp_cut (x : U) (hx : x.1.1 ∈ Set.Icc l r)
-      (hcut : x.1.1 = l ∨ x.1.1 = r) : p x = f x :=
-    (dif_pos hx).trans (hfix ⟨x.1, hx, (hU x.2).2⟩ hcut)
-  constructor
-  · intro x y hxy
-    have hd : |x.1.1 - y.1.1| ≤ 1 := by
-      simp only [ColoringAdjacent, east, north, Prod.ext_iff] at hxy
-      rw [abs_le]
-      rcases hxy with h | h | h | h <;> omega
-    have hEdge {a b : ℤ} (ha : a ∈ Set.Icc l r) (hb : b ∉ Set.Icc l r) (h : |a - b| ≤ 1) :
-        a = l ∨ a = r := by
-      obtain ⟨_, _⟩ := ha
-      have := abs_le.mp h
-      simp only [Set.mem_Icc, not_and_or, not_le] at hb
-      omega
-    change |p x - p y| = 1
-    by_cases hx : x.1.1 ∈ Set.Icc l r <;> by_cases hy : y.1.1 ∈ Set.Icc l r
-    · dsimp only [p, pasteStripRectangle]
-      rw [dif_pos hx, dif_pos hy]
-      exact hg (v := ⟨x.1, hx, (hU x.2).2⟩) (w := ⟨y.1, hy, (hU y.2).2⟩) hxy
-    · rw [hp_cut x hx (hEdge hx hy hd), show p y = f y from dif_neg hy]
-      exact hf hxy
-    · rw [abs_sub_comm] at hd
-      rw [show p x = f x from dif_neg hx, hp_cut y hy (hEdge hy hx hd)]
-      exact hf hxy
-    · rw [show p x = f x from dif_neg hx, show p y = f y from dif_neg hy]
-      exact hf hxy
-  · intro x
-    unfold pasteStripRectangle
-    split
-    · exact hgp _
-    · exact hfp x
+private theorem stripRectangle_side_of_adjacent_outside {l r : ℤ} {n : ℕ}
+    {U : Set (ℤ × ℤ)} (hU : U ⊆ stripFaces n)
+    (x : stripRectangle l r n) (y : U) (hy : y.1 ∉ stripRectangle l r n)
+    (hxy : ColoringAdjacent x.1 y.1) : x.1.1 = l ∨ x.1.1 = r := by
+  have hy' : y.1.1 ∉ Set.Icc l r := fun hy' => hy ⟨hy', (hU y.2).2⟩
+  have hx := x.2.1
+  simp only [ColoringAdjacent, east, north, Prod.ext_iff] at hxy
+  simp only [Set.mem_Icc, not_and_or, not_le] at hx hy'
+  rcases hxy with h | h | h | h <;> omega
 
 private noncomputable def extendStripRectangle {l r : ℤ} {n : ℕ} {ref : stripFaces n → ℤ}
     (href : IsHeightOn (stripFaces n) ref) (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
     (p : heightsWithTrace (stripRectangleBoundary l r n) (restrictToStripRectangle ref)) :
     StripHeights ref := by
-  let f := pasteStripRectangle (Set.Subset.rfl (s := stripFaces n)) ref p.1
-  have h := pasteStripRectangle_height (Set.Subset.rfl (s := stripFaces n))
-    (stripRectangle_subset_stripFaces l r n) href p.2.1 hpar p.2.2.1
-    (fun x hx => p.2.2.2 x (Or.inr hx))
-  refine ⟨f, h.1, h.2, ?_⟩
+  have h := pasteHeight_valid (stripRectangle_subset_stripFaces l r n) (stripRectangleBoundary l r n)
+    (fun x y hy hxy => Or.inr (stripRectangle_side_of_adjacent_outside Set.Subset.rfl x y hy hxy))
+    href p.2.1 hpar p.2.2.1 p.2.2.2
+  refine ⟨pasteHeight ref p.1, h.1, h.2, ?_⟩
   intro x hx
-  dsimp only [f, pasteStripRectangle]
-  split
-  · exact p.2.2.2 _ (Or.inl hx)
-  · rfl
+  by_cases hD : x.1 ∈ stripRectangle l r n
+  · rw [show x = Set.inclusion (stripRectangle_subset_stripFaces l r n) ⟨x.1, hD⟩ from rfl,
+      pasteHeight_apply_inside]
+    exact p.2.2.2 _ (Or.inl hx)
+  · exact pasteHeight_apply_outside ref p.1 x hD
 
 private theorem extendStripRectangle_apply {l r : ℤ} {n : ℕ} {ref : stripFaces n → ℤ}
     (href : IsHeightOn (stripFaces n) ref) (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
     (p : heightsWithTrace (stripRectangleBoundary l r n) (restrictToStripRectangle ref))
     (x : stripRectangle l r n) : (extendStripRectangle href hpar p).1
       (Set.inclusion (stripRectangle_subset_stripFaces l r n) x) = p.1 x :=
-  dif_pos x.2.1
+  pasteHeight_apply_inside (stripRectangle_subset_stripFaces l r n) ref p.1 x
 
 private noncomputable def finiteUniformProbability (α : Type*) [MeasurableSpace α]
     [Finite α] [Nonempty α] : ProbabilityMeasure α :=
@@ -357,66 +322,6 @@ theorem existsUnique_stripProbability {n M : ℕ} {ref : stripFaces n → ℤ}
       exact (abs_sub_le _ _ _).trans (add_le_add (by rwa [abs_sub_comm]) h₁)
     exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm hzero (abs_nonneg _)))
 
-
-
-private def fixedOutsideStripRectangle (U : Set (ℤ × ℤ)) (l r : ℤ) (n : ℕ) : Set U :=
-  {x | x.1 ∈ stripBoundary n ∨ x.1.1 ≤ l ∨ r ≤ x.1.1}
-
-/-- Prescribing the exterior and both vertical sides of a strip rectangle
-leaves exactly the fillings of the rectangle with its full boundary and
-any originally fixed faces retained. -/
-private noncomputable def stripRectangleFibreEquiv {l r : ℤ} {n : ℕ}
-    {U : Set (ℤ × ℤ)} (hU : U ⊆ stripFaces n) (hD : stripRectangle l r n ⊆ U)
-    {S : Set U} {f : U → ℤ} (p : heightsWithTrace S f) :
-    let X := fixedOutsideStripRectangle U l r n
-    let A := heightsWithTrace S f
-    let i := Set.inclusion hD
-    {q : A // X.domRestrict q.1 = X.domRestrict p.1} ≃
-      heightsWithTrace (stripRectangleBoundary l r n ∪ i ⁻¹' S) (p.1 ∘ i) := by
-  intro X A i
-  let T := stripRectangleBoundary l r n ∪ i ⁻¹' S
-  let B := heightsWithTrace T (p.1 ∘ i)
-  let P := {q : A // X.domRestrict q.1 = X.domRestrict p.1}
-  have hside (x : stripRectangle l r n) (hx : x ∈ stripRectangleBoundary l r n) : i x ∈ X :=
-    hx.elim Or.inl (fun h => Or.inr (h.elim (fun hh => Or.inl hh.le) (fun hh => Or.inr hh.ge)))
-  let read (q : P) : B := ⟨q.1.1 ∘ i, fun {_ _} h => q.1.2.1 h, fun x => q.1.2.2.1 (i x),
-    fun x hx => hx.elim (fun he => congrFun q.2 ⟨i x, hside x he⟩)
-      (fun he => (q.1.2.2.2 (i x) he).trans (p.2.2.2 (i x) he).symm)⟩
-  let patch (q : B) := pasteStripRectangle hU p.1 q.1
-  have hInside (q : B) (x : stripRectangle l r n) : patch q (i x) = q.1 x := dif_pos x.2.1
-  have hOutside (q : B) (x : U) (hx : x.1.1 ∉ Set.Icc l r) : patch q x = p.1 x := dif_neg hx
-  have hX (q : B) (x : U) (hx : x ∈ X) : patch q x = p.1 x := by
-    by_cases hy : x.1.1 ∈ Set.Icc l r
-    · let y : stripRectangle l r n := ⟨x.1, hy, (hU x.2).2⟩
-      have hz : y ∈ stripRectangleBoundary l r n := by
-        rcases hx with hx | hx | hx
-        · exact Or.inl hx
-        · exact Or.inr (Or.inl (le_antisymm hx hy.1))
-        · exact Or.inr (Or.inr (le_antisymm hy.2 hx))
-      exact (hInside q y).trans (q.2.2.2 y (Or.inl hz))
-    · exact hOutside q x hy
-  have hS (q : B) (x : U) (hx : x ∈ S) : patch q x = f x := by
-    by_cases hy : x.1.1 ∈ Set.Icc l r
-    · let y : stripRectangle l r n := ⟨x.1, hy, (hU x.2).2⟩
-      exact (hInside q y).trans ((q.2.2.2 y (Or.inr hx)).trans (p.2.2.2 x hx))
-    · exact (hOutside q x hy).trans (p.2.2.2 x hx)
-  let write (q : B) : P := by
-    have h := pasteStripRectangle_height hU hD p.2.1 q.2.1 p.2.2.1 q.2.2.1
-      (fun x hx => q.2.2.2 x (Or.inl (Or.inr hx)))
-    exact ⟨⟨patch q, h.1, h.2, hS q⟩, funext fun x => hX q x.1 x.2⟩
-  refine ⟨read, write, ?_, ?_⟩
-  · intro q
-    apply Subtype.ext (Subtype.ext (funext fun x => ?_))
-    by_cases hx : x.1.1 ∈ Set.Icc l r
-    · exact hInside (read q) ⟨x.1, hx, (hU x.2).2⟩
-    · have hside' : x ∈ X := by
-        right
-        simp only [Set.mem_Icc, not_and_or, not_le] at hx
-        exact hx.imp le_of_lt le_of_lt
-      exact (hOutside (read q) x hx).trans (congrFun q.2 ⟨x, hside'⟩).symm
-  · intro q
-    exact Subtype.ext (funext (hInside q))
-
 /-- The same strip law approximates any finite uniform height law in the
 strip that contains the buffered rectangle. Interior trace values are
 free except for the two prescribed rows. We condition on the actual
@@ -448,17 +353,20 @@ theorem exists_stripProbability_finite_domain_approximation {n M : ℕ} {ref : s
   intro u v huv k E s t U hU hD S f _ _ hrows hfixed hsu hvt j
   let i := Set.inclusion hD
   let T := stripRectangleBoundary (s - 1) (t + 1) n ∪ i ⁻¹' S
-  let X := fixedOutsideStripRectangle U (s - 1) (t + 1) n
+  let X := heightTraceExterior hD T
   let τ (p : heightsWithTrace S f) := X.domRestrict p.1
   apply abs_sub_finiteUniformMass_le_of_fibres τ
   intro p
   let g := p.1 ∘ i
-  let eqv : {q // τ q = τ p} ≃ heightsWithTrace T g := stripRectangleFibreEquiv hU hD p
+  let e : {q // τ q = τ p} ≃ heightsWithTrace T g :=
+    heightTraceFibreEquiv hD T (fun x y hy hxy =>
+      Or.inl (Or.inr (stripRectangle_side_of_adjacent_outside hU x y hy hxy)))
+      (fun _ hx => Or.inr hx) p
   let B := heightsWithTrace T g
   let w := Set.inclusion (stripRectangle_subset n hsu hvt)
   have eqv' : {q // τ q = τ p ∧ E (q.1 ∘ j)} ≃ {q : B // E (q.1 ∘ w)} :=
     (Equiv.subtypeSubtypeEquivSubtypeInter (fun q => τ q = τ p) (fun q => E (q.1 ∘ j))).symm.trans
-      (eqv.subtypeEquiv fun _ => Iff.rfl)
+      (e.subtypeEquiv fun _ => Iff.rfl)
   have hp : Nonempty B :=
     ⟨⟨g, fun {_ _} hh => p.2.1 hh, fun x => p.2.2.1 (i x), fun _ _ => rfl⟩⟩
   have hrow (x : stripRectangle (s - 1) (t + 1) n) (hx : x.1 ∈ stripBoundary n) :
@@ -469,7 +377,7 @@ theorem exists_stripProbability_finite_domain_approximation {n M : ℕ} {ref : s
     rcases hx with hx | hx
     · exact hx.resolve_right (by have := hxt.1; have := hxt.2; omega)
     · exact hfixed (i x) hx hxt
-  rw [Nat.card_congr eqv, Nat.card_congr eqv']
+  rw [Nat.card_congr e, Nat.card_congr eqv']
   exact hμ u v huv k E (s - 1) (t + 1) (by omega) (by omega) T g hrow hfix hp
 
 

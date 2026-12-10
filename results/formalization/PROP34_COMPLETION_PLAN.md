@@ -323,9 +323,50 @@ statement.
   association to the strip law for decreasing events obtained as
   increasing unions of the finite-window events.
 
-The next step is to construct the extremal paths and the conditional
-domain of DCKMO Lemma 3.5. Verify the boundary order and the geometry in
-each of its three cases.
+## Verified conditioning and reflection for the slit argument
+
+- `heightTraceFibreEquiv` gives the exact restriction on a fixed exterior
+  and boundary. The same bijection is used in the strip exhaustion.
+- `referenceStripProbability_limit_spatialMarkov` gives the joint identity
+  for any measurable observation of the exterior and retained boundary.
+  After checking finite-window observations, we identify the two measures
+  on the exterior values by their finite restrictions.
+- `generatedFace_referenceStripProbability_limit_spatialMarkov` identifies
+  the interior law on the generated face graph. The two endpoints of every
+  absent induced edge lie in the prescribed trace.
+- `generatedFaceVerticalReflection` acts on the generated graph across
+  a vertical line of face centres and preserves its parity and boundary.
+  `generatedFaceQuad_one_half_le_low_crossing` applies the symmetric
+  estimate at an integer level. The reflected pair bound is proved for
+  both losses in `slit_trace_pair_sum_le`.
+
+For the remaining geometry of Lemma 3.5, first select the leftmost low
+crossing to the right of the high crossing in the left slit, and the
+rightmost low crossing to the left of the high crossing in the right
+slit. Prove the path selection by switching paths at their intersections
+and comparing the regions to the left or right. The selected paths and
+the portions of the fixed rows between them must enclose the exact
+generated domain. Verify that retaining the exterior and these boundary
+values preserves the selection and the defining events of (3.7).
+The prescribed row values near the endpoints must be kept separately
+from the height bounds on the interior portions of the low paths, as
+in footnote 10 of DCKMO.
+
+In the bounded excursion case, enclose the selected domain in the square
+of side length $n$. Compare in the square after enlarging the domain
+using the low heights on its two side boundaries. In the right excursion
+case, stop the left path at its first hit of the comparison line, reflect
+this stopped path and the bottom arc, and prove that the resulting
+simple boundary encloses the reflected quad. Compare across the union
+of this quad and the selected domain, then restrict to the reflected
+quad. The left excursion case follows by reflecting the construction.
+For each comparison prove that every reflected pair of boundary values
+is at most $k$ and contains a value at most $\lfloor k/4\rfloor$.
+Use `slit_trace_pair_sum_le` at the levels
+$\lfloor 3k/4\rfloor-3$ and $\lfloor 3k/4\rfloor-5$.
+Prove the crossing exclusions in the square and in the union of the
+two domains before taking complements and averaging the conditional
+probabilities.
 
 ## Verification
 

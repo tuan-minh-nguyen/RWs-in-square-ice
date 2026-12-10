@@ -1,4 +1,5 @@
-import SquareIce.Probability.DCKMOStripLimit
+import SquareIce.Probability.DCKMOGeneratedStrip
+import SquareIce.Probability.DCKMOSlitComparison
 import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
 import Lean
 
@@ -50,11 +51,21 @@ example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRec
 #check @abs_sub_finiteUniformMass_strip_of_clearance
 #check @existsUnique_stripProbability
 #check @exists_stripProbability_finite_domain_approximation
+#check @heightTraceFibreEquiv
+#check @referenceStripProbability_limit_spatialMarkov
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFace_referenceStripProbability_limit_spatialMarkov
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceVerticalReflection_parity
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_one_half_le_low_crossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.slit_trace_pair_sum_le
 #check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
 
 audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
 audit_module_axioms SquareIce.Probability.DCKMOStripBlock
 audit_module_axioms SquareIce.Probability.DCKMOStripExchange
 audit_module_axioms SquareIce.Probability.DCKMOStripComparison
+audit_module_axioms SquareIce.Probability.DCKMOHeightRestriction
 audit_module_axioms SquareIce.Probability.DCKMOStripLimit
+audit_module_axioms SquareIce.Probability.DCKMOStripMarkov
+audit_module_axioms SquareIce.Probability.DCKMOGeneratedStrip
+audit_module_axioms SquareIce.Probability.DCKMOSlitComparison
 audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

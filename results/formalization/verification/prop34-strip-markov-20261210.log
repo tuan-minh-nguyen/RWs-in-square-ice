@@ -1,0 +1,51 @@
+Proposition 3.4 strip conditioning and reflection verification
+10 December 2026
+Lean 4.33.1, Lean commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 2b93c5d3e1c6e4ee90fad554864c40dc30502fd1
+Source: DCKMO, DOI 10.4171/JEMS/1436, Proposition 2.1 and Lemma 3.5.
+
+Strict rebuild of all new and edited proof modules and the strip FKG client
+Lean SquareIce/Probability/DCKMOHeightRestriction.lean: exit 0, 9.66s
+Lean SquareIce/Probability/DCKMOStripLimit.lean: exit 0, 9.44s
+Lean SquareIce/Probability/DCKMOStripMarkov.lean: exit 0, 7.48s
+Lean SquareIce/Probability/DCKMOGeneratedStrip.lean: exit 0, 5.85s
+Lean SquareIce/Probability/DCKMOSlitComparison.lean: exit 0, 8.03s
+Lean SquareIce/Probability/DCKMOStripFKG.lean: exit 0, 6.70s
+Checked 6 of 80 project modules.
+Unchanged dependencies were reused. The repository-wide build was outside
+the scope of this local checkout.
+
+Strict elaboration and audit of tests/square_ice/DCKMOStripAudit.lean
+Audited 62 declarations in SquareIce.Probability.DCKMOStripBoundary
+Audited 49 declarations in SquareIce.Probability.DCKMOStripBlock
+Audited 22 declarations in SquareIce.Probability.DCKMOStripExchange
+Audited 72 declarations in SquareIce.Probability.DCKMOStripComparison
+Audited 18 declarations in SquareIce.Probability.DCKMOHeightRestriction
+Audited 53 declarations in SquareIce.Probability.DCKMOStripLimit
+Audited 12 declarations in SquareIce.Probability.DCKMOStripMarkov
+Audited 15 declarations in SquareIce.Probability.DCKMOGeneratedStrip
+Audited 53 declarations in SquareIce.Probability.DCKMOSlitComparison
+Audited 72 declarations in SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
+Lean tests/square_ice/DCKMOStripAudit.lean: exit 0, 44.26s
+428 declaration reports. Only propext, Classical.choice and Quot.sound occur.
+
+leanchecker --verbose
+Lean replay DCKMOHeightRestriction: exit 0, 30.67s
+Lean replay DCKMOStripLimit: exit 0, 7.81s
+Lean replay DCKMOStripMarkov: exit 0, 5.28s
+Lean replay DCKMOGeneratedStrip: exit 0, 4.83s
+Lean replay DCKMOSlitComparison: exit 0, 5.58s
+Lean replay DCKMOStripFKG: exit 0, 4.57s
+
+Source SHA-256
+99318ba949c13bd471a2e24b7e5714a1191b6318a3c52c4919de677ab0a5a130  SquareIce/Probability/DCKMOHeightRestriction.lean
+19915949be3634def428654332415e90a82c3dc847b933d26bdeaa3b4d1980fa  SquareIce/Probability/DCKMOStripLimit.lean
+85ed82a314f0b7c95d45d4a4272a2df7924b98d870deedff4ea9b626e70486ed  SquareIce/Probability/DCKMOStripMarkov.lean
+fd1bd69dab5f51952463ce828cd5088fc24ff662f9014f35d250fa091e59ecd6  SquareIce/Probability/DCKMOGeneratedStrip.lean
+dbb9ee904364eb22a82b738bd5778013dced2e24f60fc23c33a3c1a79c12a2c2  SquareIce/Probability/DCKMOSlitComparison.lean
+
+DRAFT_ANCHORS: 0
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0

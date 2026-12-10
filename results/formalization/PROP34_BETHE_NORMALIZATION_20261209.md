@@ -745,8 +745,18 @@ transfer the FKG inequality to the strip law. The
 [quad verification log](verification/prop34-quad-20261210.log) records
 the build and declaration checks.
 
-- Complete the extremal paths, domain comparison and slit estimate of
-  DCKMO Lemma 3.5. Establish the remaining gluing estimates of Section 3.
+The strip spatial Markov identity now applies to arbitrary measurable
+exterior observations at a fixed trace. Its restriction to a generated
+domain is the same exact uniform law used in the symmetric-quad bound.
+We have also verified the vertical face reflection and the integer
+cutoffs for the low-crossing comparisons in DCKMO Lemma 3.5. The
+[strip conditioning verification log](verification/prop34-strip-markov-20261210.log)
+records the checks.
+
+- Construct the extremal paths and their generated domains in DCKMO
+  Lemma 3.5. Verify the exterior measurability of the selection and the
+  geometry of the three comparisons. Establish the slit estimate and
+  the remaining gluing estimates of Section 3.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).
