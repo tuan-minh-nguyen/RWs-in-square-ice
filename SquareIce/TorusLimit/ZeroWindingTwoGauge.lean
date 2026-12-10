@@ -1,6 +1,7 @@
 import SquareIce.TorusLimit.OrderedRectangleCrossings
 import SquareIce.TorusLimit.TorusHeightFKG
 import SquareIce.TorusLimit.HeightCylinderIdentification
+import SquareIce.TorusLimit.DKKLMPlaneSpinFlip
 
 /-!
 # The two spin gauges on the both-zero-winding torus
@@ -34,13 +35,6 @@ noncomputable section
 
 local instance twoGaugePropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
-
-/-- The additive representative of the unpinned Boolean gauge. -/
-def twoGaugeOffset (g : Bool) : ℤ := if g then 2 else 0
-
-@[simp] lemma twoGaugeOffset_false : twoGaugeOffset false = 0 := rfl
-
-@[simp] lemma twoGaugeOffset_true : twoGaugeOffset true = 2 := rfl
 
 /-- A representative of an unpinned state on the actual both-zero-winding
 state space.  `false` is the origin-pinned gauge and `true` adds two. -/
@@ -93,11 +87,6 @@ lemma twoGaugeHeight_vertical_period {n : ℕ} [NeZero n]
     twoGaugeHeight a (x + (0, (n : ℤ))) = twoGaugeHeight a x := by
   simp only [twoGaugeHeight]
   rw [(zeroWindingHeight a.1).2 x |>.2]
-
-lemma evenSpin_add_two (h : Lattice → ℤ) (x : Lattice) :
-    evenSpin (fun z => h z + 2) x = -evenSpin h x := by
-  unfold evenSpin
-  rw [show (h x + 2) / 2 = h x / 2 + 1 by omega, signPow_succ]
 
 lemma oddSpin_add_two (h : Lattice → ℤ) (x : Lattice) :
     oddSpin (fun z => h z + 2) x = -oddSpin h x := by

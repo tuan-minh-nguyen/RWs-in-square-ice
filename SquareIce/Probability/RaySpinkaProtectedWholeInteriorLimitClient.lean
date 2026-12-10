@@ -3,6 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Probability.RaySpinkaWholeInteriorPower
+import SquareIce.Probability.RaySpinkaProperLimitIdentification
 
 /-!
 # Protected finite power through the second resampling and plane limit

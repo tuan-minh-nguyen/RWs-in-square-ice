@@ -1,4 +1,5 @@
 import SquareIce.Probability.TiledCorrectorQbrackResidual
+import SquareIce.Probability.RaySpinkaNativeArrowCoupling
 
 /-!
 # Finite-horizon residual occupation for `qbrsum`
@@ -19,62 +20,6 @@ namespace SquareIce.InfiniteVolume.StationaryCellTrial
 open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
 
 noncomputable section
-
-/-- Cauchy--Schwarz for a scalar observable dominated by a product of square
-roots. The hypotheses are explicitly ae hypotheses, so the result also applies
-on a good path-space event represented by a restricted measure. -/
-theorem abs_integral_le_sqrt_integral_mul_sqrt_integral
-    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {e A B : Ω → ℝ}
-    (hA : Integrable A μ) (hB : Integrable B μ)
-    (hA0 : 0 ≤ᵐ[μ] A) (hB0 : 0 ≤ᵐ[μ] B)
-    (he : ∀ᵐ x ∂μ, |e x| ≤ Real.sqrt (A x) * Real.sqrt (B x)) :
-    |∫ x, e x ∂μ| ≤
-      Real.sqrt (∫ x, A x ∂μ) * Real.sqrt (∫ x, B x ∂μ) := by
-  let X : Ω → ℝ := fun x => Real.sqrt (A x)
-  let Y : Ω → ℝ := fun x => Real.sqrt (B x)
-  have hXmeas : AEStronglyMeasurable X μ :=
-    hA.aemeasurable.sqrt.aestronglyMeasurable
-  have hYmeas : AEStronglyMeasurable Y μ :=
-    hB.aemeasurable.sqrt.aestronglyMeasurable
-  have hXsq : (fun x => X x ^ 2) =ᵐ[μ] A := by
-    filter_upwards [hA0] with x hx
-    exact Real.sq_sqrt hx
-  have hYsq : (fun x => Y x ^ 2) =ᵐ[μ] B := by
-    filter_upwards [hB0] with x hx
-    exact Real.sq_sqrt hx
-  have hXi : Integrable (fun x => X x ^ 2) μ := hA.congr hXsq.symm
-  have hYi : Integrable (fun x => Y x ^ 2) μ := hB.congr hYsq.symm
-  have hX : MemLp X 2 μ := (memLp_two_iff_integrable_sq hXmeas).2 hXi
-  have hY : MemLp Y 2 μ := (memLp_two_iff_integrable_sq hYmeas).2 hYi
-  have hprod : Integrable (X * Y) μ := hX.integrable_mul hY
-  have hmajor0 : ‖∫ x, e x ∂μ‖ ≤ ∫ x, (X * Y) x ∂μ := by
-    apply norm_integral_le_of_norm_le (f := e) (g := X * Y) hprod
-    simpa only [Pi.mul_apply, Real.norm_eq_abs, X, Y] using he
-  have hmajor : |∫ x, e x ∂μ| ≤ ∫ x, X x * Y x ∂μ := by
-    simpa only [Real.norm_eq_abs, Pi.mul_apply] using hmajor0
-  have hpq : (2 : ℝ).HolderConjugate 2 := by
-    rw [Real.holderConjugate_iff]
-    norm_num
-  have hcs := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) hpq
-    (f := X) (g := Y)
-    (ae_of_all _ (fun x => Real.sqrt_nonneg _))
-    (ae_of_all _ (fun x => Real.sqrt_nonneg _))
-    (by simpa only [ENNReal.ofReal_ofNat] using hX)
-    (by simpa only [ENNReal.ofReal_ofNat] using hY)
-  have hXpow : (fun x => X x ^ (2 : ℝ)) =ᵐ[μ] A := by
-    filter_upwards [hA0] with x hx
-    rw [Real.rpow_two]
-    exact Real.sq_sqrt hx
-  have hYpow : (fun x => Y x ^ (2 : ℝ)) =ᵐ[μ] B := by
-    filter_upwards [hB0] with x hx
-    rw [Real.rpow_two]
-    exact Real.sq_sqrt hx
-  have hXint : (∫ x, X x ^ (2 : ℝ) ∂μ) = ∫ x, A x ∂μ :=
-    integral_congr_ae hXpow
-  have hYint : (∫ x, Y x ^ (2 : ℝ) ∂μ) = ∫ x, B x ∂μ :=
-    integral_congr_ae hYpow
-  rw [hXint, hYint] at hcs
-  exact hmajor.trans (by simpa only [Real.sqrt_eq_rpow] using hcs)
 
 /-- **Finite-horizon cell-residual occupation bound.** At each time/path,
 `F` and `R` are arbitrary representatives of the same cell's minimizing and

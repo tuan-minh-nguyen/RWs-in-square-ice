@@ -134,15 +134,6 @@ private lemma twoStepVerticalReach {C : List (ℤ × ℤ)} (z : ℤ × ℤ) (y :
     rw [hn] at p
     exact twoStepAvoidingReach_symm p
 
-/-- Membership in a diamond is equivalent to its defining Manhattan-radius bound. -/
-lemma mem_diamond_iff_radius {n : ℕ} {z : ℤ × ℤ} :
-    z ∈ diamond n ↔ z.1.natAbs + z.2.natAbs ≤ n := by
-  rw [mem_diamond]
-  constructor
-  · exact fun h => h.2
-  · intro hr
-    exact ⟨⟨by omega, by omega, by omega, by omega⟩, hr⟩
-
 lemma not_mem_diamond_of_radius_lt {n : ℕ} {z : ℤ × ℤ}
     (hr : n < z.1.natAbs + z.2.natAbs) : z ∉ diamond n := by
   exact fun hz => (Nat.not_lt.mpr ((mem_diamond_iff_radius).mp hz)) hr

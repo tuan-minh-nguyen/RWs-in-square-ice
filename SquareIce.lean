@@ -2677,6 +2677,7 @@ import SquareIce.Probability.DKKLMAnnulusBlockingPattern
 import SquareIce.Probability.DKKLMAnnulusCircuitTail
 import SquareIce.TorusLimit.DKKLMPlaneBoundedRadiusArms
 import SquareIce.Probability.DKKLMAnnulusTailFromCircuits
+import SquareIce.Probability.Section3ComponentEstimates
 import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.Probability.RaySpinkaStoppedProposition41
 import SquareIce.Components.O1PhysicalCrossingInterface
@@ -2696,6 +2697,7 @@ import SquareIce.Probability.RaySpinkaCoherentProtectedObstruction
 import SquareIce.Probability.RaySpinkaCoherentProtectedObstructionClient
 import SquareIce.Probability.RaySpinkaProtectedHistoryPhase
 import SquareIce.Probability.RaySpinkaProtectedHistoryPhaseClient
+import SquareIce.Probability.Section3ColoringLimit
 import SquareIce.Probability.RaySpinkaProtectedLaterRecursion
 import SquareIce.Probability.RaySpinkaRawStoppedGeometry
 import SquareIce.Probability.RaySpinkaRawChildUniqueness

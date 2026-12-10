@@ -1,5 +1,5 @@
 import SquareIce.Components.ActualContinuousCircuitDefect
-import SquareIce.Components.HeightGauge
+import SquareIce.Components.SpinReanchoring
 
 set_option warningAsError true
 open Classical
@@ -111,11 +111,6 @@ theorem continuousTwoOrientationFailure_of_source {h g : ℤ × ℤ → ℤ}
   · exact Or.inl (continuousNestedCircuit_of_spin_eq hs x r R 1 (-1) hc)
   · exact Or.inr (by
       simpa only [neg_neg] using continuousNestedCircuit_of_spin_neg hs x r R 1 (-1) hc)
-
-def continuousSignedK (h : ℤ × ℤ → ℤ) (x : ℝ × ℝ) (r R : ℝ)
-    (hshift : r + 1 ≤ R - 1) (s t : ℤ) : ℕ :=
-  max (if continuousNestedCircuit h x r R s t then 0 else 1)
-    (2 * continuousAgreementArmPairCount h x (r + 1) (R - 1) hshift)
 
 theorem actualContinuousK_eq_source_orientation
     (ω : Environment) (h : ℤ × ℤ → ℤ)

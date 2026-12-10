@@ -1,10 +1,11 @@
 import SquareIce.Components.ContinuousArmLocalSupport
-import SquareIce.Components.ActualBandMeasurability
+import SquareIce.Components.HeightCylinderMeasurability
+import SquareIce.Components.AgreementComponents
 
 set_option warningAsError true
 open MeasureTheory Classical
 namespace SquareIce
-open Components ComponentBandBridge InfiniteVolume
+open ComponentBandBridge InfiniteVolume
 noncomputable section
 
 def signedContinuousAgreementEdges (h : ℤ × ℤ → ℤ) (s : ℤ) :

@@ -1,5 +1,5 @@
 import SquareIce.Components.ActualContinuousArmStatistics
-import SquareIce.Components.ActualProtectiveCircuitOrientation
+import SquareIce.Components.CircuitGeometry
 import SquareIce.Components.ContinuousSquareAnnulusPolygon
 
 set_option warningAsError true
@@ -69,6 +69,11 @@ def actualContinuousK (ω : Environment) (x : ℝ × ℝ) (r R : ℝ)
     (hshift : r + 1 ≤ R - 1) : ℕ :=
   max (if actualContinuousNestedCircuit ω x r R 1 (-1) then 0 else 1)
     (actualContinuousArmCount ω x (r + 1) (R - 1) hshift)
+
+def continuousSignedK (h : ℤ × ℤ → ℤ) (x : ℝ × ℝ) (r R : ℝ)
+    (hshift : r + 1 ≤ R - 1) (s t : ℤ) : ℕ :=
+  max (if continuousNestedCircuit h x r R s t then 0 else 1)
+    (2 * continuousAgreementArmPairCount h x (r + 1) (R - 1) hshift)
 
 theorem measurable_actualContinuousK (x : ℝ × ℝ) {r R : ℝ}
     (hshift : r + 1 ≤ R - 1) :

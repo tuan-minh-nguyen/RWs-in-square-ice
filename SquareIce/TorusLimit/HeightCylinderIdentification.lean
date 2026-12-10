@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.CylinderUniquenessTransfer
-import SquareIce.Components.ActualBandMeasurability
+import SquareIce.Components.HeightCylinderMeasurability
 import Mathlib.MeasureTheory.Constructions.Projective
 
 /-!

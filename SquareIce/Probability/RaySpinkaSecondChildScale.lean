@@ -27,12 +27,6 @@ noncomputable section
 local instance secondChildPropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
 
-/-- Manhattan distance to the origin, as a natural number. -/
-def latticeRadius (z : ℤ × ℤ) : ℕ := z.1.natAbs + z.2.natAbs
-
-lemma mem_diamond_iff_latticeRadius {n : ℕ} {z : ℤ × ℤ} :
-    z ∈ diamond n ↔ latticeRadius z ≤ n := mem_diamond_iff_radius
-
 private lemma secondChildColoringAdjacent_symm {z w : ℤ × ℤ}
     (h : ColoringAdjacent z w) : ColoringAdjacent w z := by
   rcases h with h | h | h | h
@@ -203,55 +197,6 @@ lemma mem_diamond_six_of_mem_outerSixCircuit {z : ℤ × ℤ}
 lemma not_mem_outerSixCircuit_of_not_mem_diamond_six {z : ℤ × ℤ}
     (hz : z ∉ diamond 6) : z ∉ outerSixCircuit :=
   fun hc => hz (mem_diamond_six_of_mem_outerSixCircuit hc)
-
-/-- Adjacent lattice steps change Manhattan radius by exactly one. -/
-lemma latticeRadius_adjacent {z w : ℤ × ℤ} (h : ColoringAdjacent z w) :
-    latticeRadius w + 1 = latticeRadius z ∨
-      latticeRadius z + 1 = latticeRadius w := by
-  rcases z with ⟨x, y⟩
-  rcases h with h | h | h | h
-  · subst w
-    simp only [latticeRadius, east]
-    by_cases hx : 0 ≤ x
-    · right
-      omega
-    · left
-      omega
-  · have hw : w = (x - 1, y) := by
-      apply Prod.ext <;> simp [east, Prod.ext_iff] at h ⊢ <;> omega
-    subst w
-    simp only [latticeRadius, east]
-    by_cases hx : 0 < x
-    · left
-      omega
-    by_cases hx' : x < 0
-    · right
-      omega
-    have hx0 : x = 0 := by omega
-    subst x
-    right
-    omega
-  · subst w
-    simp only [latticeRadius, north]
-    by_cases hy : 0 ≤ y
-    · right
-      omega
-    · left
-      omega
-  · have hw : w = (x, y - 1) := by
-      apply Prod.ext <;> simp [north, Prod.ext_iff] at h ⊢ <;> omega
-    subst w
-    simp only [latticeRadius, north]
-    by_cases hy : 0 < y
-    · left
-      omega
-    by_cases hy' : y < 0
-    · right
-      omega
-    have hy0 : y = 0 := by omega
-    subst y
-    right
-    omega
 
 /-- A nearest-neighbour edge crossing out of the radius-six diamond starts on
 its complete Manhattan boundary. -/

@@ -1,5 +1,6 @@
 import SquareIce.TorusLimit.DKKLMGeneralExteriorFiniteEnergy
 import SquareIce.Probability.ExternalFiniteCoordinateClopenClient
+import SquareIce.TorusLimit.DKKLMPlaneSpinLaw
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -40,14 +41,6 @@ open SquareIce.TorusLimit.DKKLMAuxiliary.SignedOpenFiniteEnergy.SpinRaise.Rectan
 open SquareIce.TorusLimit.DKKLMAuxiliary.SignedOpenFiniteEnergy.SpinRaise.RectangleExterior.General
 
 noncomputable section
-
-/-- The full-plane arrow configuration together with its retained DKKLM gauge. -/
-abbrev PlaneSpinState := Environment × Bool
-
-/-- The unpinned plane height.  The gauge is part of the carrier and is not
-normalized away. -/
-def planeHeight (s : PlaneSpinState) : Lattice → ℤ :=
-  fun z => normalizedHeight s.1 z + twoGaugeOffset s.2
 
 /-- The canonical periodic plane representative of an original E8 state. -/
 def planeOfState {L : ℕ} [NeZero L] (a : State L) : PlaneSpinState :=

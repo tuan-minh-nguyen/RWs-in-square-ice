@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.Entropy.FiniteBox
 import SquareIce.TorusLimit.CommonLimit.FiniteEntropy
-import SquareIce.TorusLimit.SquareIceNativeColoringTransferM7
+import SquareIce.TorusLimit.SquareIceNativeColoringTranslation
 
 /-!
 # Finite-box entropy of shifted square-ice colourings

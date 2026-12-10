@@ -5,6 +5,25 @@ set_option warningAsError true
 
 namespace SquareIce
 
+/-- Embed a nonempty integer-vertex list as a cyclic lattice polygon. -/
+def closedListPolygon (γ : List (ℤ × ℤ)) (hγ : 0 < γ.length) : Pick.LatticePolygon := by
+  letI : NeZero γ.length := ⟨Nat.ne_of_gt hγ⟩
+  exact
+    { n := γ.length
+      pos := hγ
+      vert := fun i => γ.get ⟨i.val, i.val_lt⟩ }
+
+lemma closedListPolygon_vert (γ : List (ℤ × ℤ)) (hγ : 0 < γ.length)
+    [NeZero γ.length] (i : ZMod γ.length) :
+    (closedListPolygon γ hγ).vert i = γ.get ⟨i.val, i.val_lt⟩ := by
+  rfl
+
+/-- The bounded-side Jordan interior of a polygon: off its boundary, the whole
+complementary connected component is bounded. -/
+def boundedComplementInterior (P : Pick.LatticePolygon) : Set (ℝ × ℝ) :=
+  {q | q ∉ P.boundary ∧ Bornology.IsBounded (connectedComponentIn P.boundaryᶜ q)}
+
+
 /-- The actual polygon trace has the prescribed annular support precisely
 when its vertices and the nearest point on each edge have that support. -/
 theorem diagonal_polygon_boundary_subset_realSquareAnnulus_iff

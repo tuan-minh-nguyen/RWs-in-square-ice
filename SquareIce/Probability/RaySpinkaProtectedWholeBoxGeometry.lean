@@ -1,17 +1,13 @@
-import SquareIce.Probability.RaySpinkaProtectedEvents
-import SquareIce.Probability.RaySpinkaWholeRegionCovariance
+import SquareIce.Probability.RaySpinkaEssentialLoops
+import SquareIce.Probability.RaySpinkaWholeArrowCovariance
 
 set_option warningAsError true
 
 /-!
 # Protected dyadic gates and the complete arrow-observation box
 
-Deterministic protected-stop geometry. A scale gate is evaluated on the actual
-optional current domain: failure is not given a fictitious radius-one
-enclosure. On a successful domain the gate supplies the same witness as
-`ReturnDyadicGate`. The second group proves the exact colour-support
-enlargement from arrows in `Q_R` to colours in `Q_{R+1}`. No probability bound
-or Corollary-4.3 enclosure claim is made here.
+We identify the two definitions of a lattice box and prove that the arrows in
+`Q_R` depend on colours in `Q_{R+1}`.
 -/
 
 open scoped BigOperators ENNReal
@@ -21,7 +17,6 @@ namespace SquareIce.RaySpinka.ProtectedIteration
 
 open SquareIce SquareIce.Environment InfiniteVolume TorusLimit
 open SquareIce.RaySpinka
-open SquareIce.RaySpinka.Cor43SourceGeometry
 open SquareIce.RaySpinka.NativeCellCovariance
 open SquareIce.RaySpinka.NativeColoringCoupling
 open SquareIce.RaySpinka.WholeRegionCovariance

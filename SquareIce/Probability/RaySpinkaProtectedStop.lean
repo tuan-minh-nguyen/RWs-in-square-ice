@@ -1,4 +1,5 @@
 import SquareIce.Probability.RaySpinkaProtectedWholeBoxGeometry
+import SquareIce.Probability.RaySpinkaProtectedEvents
 
 set_option warningAsError true
 

@@ -1,4 +1,5 @@
 import SquareIce.Components.DualFill
+import SquareIce.Components.SpinReanchoring
 
 /-!
 # Translation of actual agreement components
@@ -76,30 +77,6 @@ lemma diagonalAdjacent_add (z : ℤ × ℤ) {x y : ℤ × ℤ}
   · exact Or.inr (Or.inl (by rw [h]; abel))
   · exact Or.inr (Or.inr (Or.inl (by rw [h]; abel)))
   · exact Or.inr (Or.inr (Or.inr (by rw [h]; abel)))
-
-/-- `signPow` is multiplicative under subtraction of exponents. -/
-lemma signPow_sub (a b : ℤ) : signPow (a - b) = signPow a * signPow b := by
-  rcases Int.even_or_odd a with ha | ha <;> rcases Int.even_or_odd b with hb | hb
-  · have hab : Even (a - b) := by
-      obtain ⟨k, hk⟩ := ha; obtain ⟨l, hl⟩ := hb
-      exact ⟨k - l, by omega⟩
-    rw [signPow_of_even hab, signPow_of_even ha, signPow_of_even hb]
-    norm_num
-  · have hab : Odd (a - b) := by
-      obtain ⟨k, hk⟩ := ha; obtain ⟨l, hl⟩ := hb
-      exact ⟨k - l - 1, by omega⟩
-    rw [signPow_of_odd hab, signPow_of_even ha, signPow_of_odd hb]
-    norm_num
-  · have hab : Odd (a - b) := by
-      obtain ⟨k, hk⟩ := ha; obtain ⟨l, hl⟩ := hb
-      exact ⟨k - l, by omega⟩
-    rw [signPow_of_odd hab, signPow_of_odd ha, signPow_of_even hb]
-    norm_num
-  · have hab : Even (a - b) := by
-      obtain ⟨k, hk⟩ := ha; obtain ⟨l, hl⟩ := hb
-      exact ⟨k - l, by omega⟩
-    rw [signPow_of_even hab, signPow_of_odd ha, signPow_of_odd hb]
-    norm_num
 
 /-- The selected spin after an even translation is the shifted selected spin
 multiplied by the gauge at the new origin. -/

@@ -1,4 +1,5 @@
 import SquareIce.TorusLimit.DKKLMPlaneExteriorClopen
+import SquareIce.TorusLimit.DKKLMPlaneSpinFlip
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -20,24 +21,9 @@ open InfiniteVolume OddSpinCompletion SignedEdgeLaws ProjectedSignedLaw
 
 noncomputable section
 
-/-- Flip the retained DKKLM gauge without changing the arrows. -/
-def planeGaugeFlip : PlaneSpinState → PlaneSpinState := fun s => (s.1, !s.2)
-
-lemma planeGaugeFlip_involutive : Function.Involutive planeGaugeFlip := by
-  rintro ⟨ω, g⟩
-  cases g <;> rfl
-
 lemma continuous_planeGaugeFlip : Continuous planeGaugeFlip := by
   have hg : Continuous (fun g : Bool => !g) := continuous_of_discreteTopology
   exact continuous_fst.prodMk (hg.comp continuous_snd)
-
-lemma evenSpin_planeGaugeFlip (s : PlaneSpinState) (z : Lattice) :
-    evenSpin (planeHeight (planeGaugeFlip s)) z = -evenSpin (planeHeight s) z := by
-  rcases s with ⟨ω, g⟩
-  cases g <;>
-    unfold planeGaugeFlip SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.planeHeight
-      SquareIce.TorusLimit.twoGaugeOffset <;>
-    simp [evenSpin_add_two]
 
 lemma planeSpin_planeGaugeFlip (s : PlaneSpinState) (z : Lattice) :
     planeSpin (planeGaugeFlip s) z = !planeSpin s z := by

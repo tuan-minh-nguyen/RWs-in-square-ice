@@ -3,6 +3,7 @@ import SquareIce.Probability.DKKLMAnnulusArmCapacity
 import SquareIce.Probability.DKKLMAnnulusScaleProduct
 import SquareIce.TorusLimit.DKKLMPlaneSpinLimit
 import SquareIce.Components.O1SpinFlipSourceInput
+import SquareIce.Components.ContinuousArmSourceProbability
 
 set_option autoImplicit false
 set_option warningAsError true

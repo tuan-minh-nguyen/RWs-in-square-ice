@@ -1,4 +1,5 @@
 import PicksTheorem.Pick
+import SquareIce.Components.ContinuousSquareAnnulusPolygon
 import SquareIce.TorusLimit.WiredAlternatingArm
 
 
@@ -328,19 +329,6 @@ end SquareIce
 open SquareIce SquareIce.Components Pick
 namespace SquareIce
 
-/-- Embed a nonempty integer-vertex list as a cyclic lattice polygon. -/
-def closedListPolygon (γ : List (ℤ × ℤ)) (hγ : 0 < γ.length) : Pick.LatticePolygon := by
-  letI : NeZero γ.length := ⟨Nat.ne_of_gt hγ⟩
-  exact
-    { n := γ.length
-      pos := hγ
-      vert := fun i => γ.get ⟨i.val, i.val_lt⟩ }
-
-lemma closedListPolygon_vert (γ : List (ℤ × ℤ)) (hγ : 0 < γ.length)
-    [NeZero γ.length] (i : ZMod γ.length) :
-    (closedListPolygon γ hγ).vert i = γ.get ⟨i.val, i.val_lt⟩ := by
-  rfl
-
 /-- The embedded polygon of an actual circuit, without the repeated closing vertex. -/
 def agreementCircuitPolygon {h : ℤ × ℤ → ℤ} {κ : ℤ} {γ : List (ℤ × ℤ)}
     (C : SignedAgreementCircuit h κ γ) : Pick.LatticePolygon :=
@@ -612,11 +600,6 @@ end SquareIce
 
 open SquareIce SquareIce.Components Pick
 namespace SquareIce
-
-/-- The bounded-side Jordan interior of a polygon: off its boundary, the whole
-complementary connected component is bounded. -/
-def boundedComplementInterior (P : Pick.LatticePolygon) : Set (ℝ × ℝ) :=
-  {q | q ∉ P.boundary ∧ Bornology.IsBounded (connectedComponentIn P.boundaryᶜ q)}
 
 /-- For a simple polygon, the topological bounded side is exactly the nonzero
 winding class (with boundary points excluded). -/

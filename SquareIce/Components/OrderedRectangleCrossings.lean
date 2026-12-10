@@ -184,6 +184,47 @@ def HasOrderedCrossingsInRectangle (h : (ℤ × ℤ) → ℤ) (d : Fin 4)
         (crossingOrder d u : ℝ) ∈ Set.Icc b (b + ℓ)) ∧
       SignedAgreementPath h (if (i : ℕ) % 2 = 0 then sign else -sign) path
 
+/-- The four lattice rectangles used to count nested interfaces have width
+`n` and starting-side length `48 * n` in the real-rectangle convention. -/
+theorem HasOrderedCrossings.in_realRectangle {h : (ℤ × ℤ) → ℤ} {x : ℤ × ℤ}
+    {n : ℕ} {d : Fin 4} {sign : ℤ} {m : ℕ} (H : HasOrderedCrossings h x n d sign m) :
+    HasOrderedCrossingsInRectangle h d (↑(crossingProgress d x + crossingStart n d) : ℝ)
+      (↑(crossingOrder d x - 24 * (n : ℤ)) : ℝ) n (48 * (n : ℝ)) sign m := by
+  obtain ⟨z, hz, hpaths⟩ := H
+  have hp (u : ℤ × ℤ) : crossingProgress d (u - x) =
+      crossingProgress d u - crossingProgress d x := by
+    unfold crossingProgress
+    split <;> simp <;> omega
+  have ho (u : ℤ × ℤ) : crossingOrder d (u - x) =
+      crossingOrder d u - crossingOrder d x := by
+    unfold crossingOrder
+    split <;> simp <;> omega
+  refine ⟨z, fun i j hij => ?_, fun i => ?_⟩
+  · have hij' := hz hij
+    change crossingOrder d (z i - x) < crossingOrder d (z j - x) at hij'
+    simpa only [ho, sub_lt_sub_iff_right] using hij'
+  · obtain ⟨path, w, hhead, hlast, hstart, hend, hsupp, hpath⟩ := hpaths i
+    refine ⟨path, w, hhead, hlast, ?_, ?_, ?_, hpath⟩
+    · have hi : crossingProgress d (z i) = crossingProgress d x + crossingStart n d := by
+        rw [hp] at hstart
+        omega
+      exact_mod_cast hi
+    · have he : crossingProgress d w = crossingProgress d x + crossingStart n d + (n : ℤ) := by
+        rw [hp] at hend
+        omega
+      exact_mod_cast he
+    · intro u hu
+      have hm := (mem_crossingRectangle_iff d).mp (hsupp u hu)
+      rw [hp, ho] at hm
+      have hm' :
+          (crossingProgress d x + crossingStart n d ≤ crossingProgress d u ∧
+            crossingProgress d u ≤ crossingProgress d x + crossingStart n d + (n : ℤ)) ∧
+          (crossingOrder d x - 24 * (n : ℤ) ≤ crossingOrder d u ∧
+            crossingOrder d u ≤ crossingOrder d x - 24 * (n : ℤ) + 48 * (n : ℤ)) := by
+        omega
+      simp only [Set.mem_Icc]
+      exact_mod_cast hm'
+
 /-- Centre of an aspect-48 rectangle containing all the lattice paths of
 the real rectangle of width `w` and aspect ratio at most 48. -/
 noncomputable def rectangleComparisonCenter (d : Fin 4) (a b w : ℝ) : ℤ × ℤ :=

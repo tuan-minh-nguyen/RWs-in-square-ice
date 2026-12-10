@@ -12,20 +12,6 @@ namespace SquareIce
 
 open ComponentTranslation
 
-theorem evenSpin_sub_even (h : ℤ × ℤ → ℤ) (a : ℤ) (ha : Even a) (u : ℤ × ℤ) :
-    evenSpin (fun z => h z - a) u = signPow (a / 2) * evenSpin h u := by
-  obtain ⟨k, hk⟩ := ha
-  have hdiv : (h u - a) / 2 = h u / 2 - a / 2 := by omega
-  unfold evenSpin
-  rw [hdiv, signPow_sub, mul_comm]
-
-theorem oddSpin_sub_even (h : ℤ × ℤ → ℤ) (a : ℤ) (ha : Even a) (v : ℤ × ℤ) :
-    oddSpin (fun z => h z - a) v = signPow (a / 2) * oddSpin h v := by
-  obtain ⟨k, hk⟩ := ha
-  have hdiv : (h v - a - 1) / 2 = (h v - 1) / 2 - a / 2 := by omega
-  unfold oddSpin
-  rw [hdiv, signPow_sub, mul_comm]
-
 private theorem signPow_ne_zero (k : ℤ) : signPow k ≠ 0 := by
   rcases signPow_eq_or k with hk | hk <;> simp [hk]
 
@@ -47,19 +33,6 @@ theorem complementComponent_sub_even {h : ℤ × ℤ → ℤ} {a : ℤ}
     exact propext (oddOpenStep_sub_even_iff ha u v)
   unfold complementComponent
   rw [hstep]
-
-/-- The height representative of an arrow field becomes its actual
-origin-normalized height after subtracting its value at zero. -/
-theorem normalizedHeight_eq_sub_origin {ω : Environment} {h : ℤ × ℤ → ℤ}
-    (hh : HeightRep ω h) :
-    normalizedHeight ω = fun z => h z - h 0 := by
-  symm
-  apply normalizedHeight_unique
-  · simp
-  · intro x
-    obtain ⟨h₁, h₂⟩ := hh x
-    exact ⟨by simpa only [sub_sub_sub_cancel_right] using h₁,
-      by simpa only [sub_sub_sub_cancel_right] using h₂⟩
 
 /-- The odd faces of each complementary component survive reanchoring the
 height of a square-ice arrow field. -/

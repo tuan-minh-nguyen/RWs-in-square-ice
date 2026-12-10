@@ -1,4 +1,5 @@
 import SquareIce.Probability.RaySpinkaGenuineTrace
+import SquareIce.Probability.RaySpinkaLatticeDiamonds
 import SquareIce.Probability.RaySpinkaLevelFiber
 
 set_option maxHeartbeats 400000
@@ -24,23 +25,6 @@ noncomputable section
 
 local instance adaptiveConcretePropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
-
-/-- Lattice points of Manhattan radius at most `n`. -/
-def diamond (n : ℕ) : Finset (ℤ × ℤ) :=
-  ((Finset.Icc (-(n : ℤ)) (n : ℤ)) ×ˢ
-    (Finset.Icc (-(n : ℤ)) (n : ℤ))).filter fun z =>
-      z.1.natAbs + z.2.natAbs ≤ n
-
-lemma mem_diamond {n : ℕ} {z : ℤ × ℤ} :
-    z ∈ diamond n ↔
-      (-(n : ℤ) ≤ z.1 ∧ z.1 ≤ n ∧ -(n : ℤ) ≤ z.2 ∧ z.2 ≤ n) ∧
-        z.1.natAbs + z.2.natAbs ≤ n := by
-  simp [diamond, and_assoc]
-
-lemma diamond_mono {m n : ℕ} (hmn : m ≤ n) : diamond m ⊆ diamond n := by
-  intro z hz
-  rw [mem_diamond] at hz ⊢
-  exact ⟨⟨by omega, by omega, by omega, by omega⟩, hz.2.trans (by omega)⟩
 
 /-- The alternating outside colouring. -/
 noncomputable def diamondOutside : ℤ × ℤ → ZMod 3 := alternatingColor 0 1

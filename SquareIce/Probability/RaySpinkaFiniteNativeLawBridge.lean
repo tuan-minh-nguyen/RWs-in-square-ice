@@ -1,5 +1,5 @@
 import SquareIce.Probability.RaySpinkaFiniteHeight
-import SquareIce.TorusLimit.SquareIceNativeColoringTransferM7
+import SquareIce.TorusLimit.ShiftedColoringLawM7
 
 /-!
 # Finite alternating-boundary Ray--Spinka/native square-ice law bridge
