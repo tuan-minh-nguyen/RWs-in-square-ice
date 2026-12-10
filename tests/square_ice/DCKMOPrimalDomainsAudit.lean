@@ -1,4 +1,4 @@
-import SquareIce.Probability.DCKMOPrimalDomains
+import SquareIce.Probability.DCKMOStripFKG
 import Lean
 
 set_option warningAsError true
@@ -41,5 +41,21 @@ elab "audit_module_axioms " mod:ident : command => do
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.mem_generatedFaceBoundary_of_missing_edge
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.isPlanarHeight_iff_generatedFaceSteps
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceAdjacent_ne_induced_example
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceDiagonalGraph_adj_iff
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_low_diagonal_crossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_low_ordinary_crossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.generatedFaceQuad_one_half_le_nonnegative_crossing
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.exactBoundaryHeight_antitone_fkg
+#check @SquareIce.DCKMOStripBoundary.referenceStripProbability_limit_antitone_fkg
+#check @SquareIce.DCKMOStripBoundary.referenceStripProbability_limit_antitone_fkg_iUnion
+
+#print axioms SquareIce.RaySpinkaPlanarFKG.normalized_sum_le_of_cross_holley
+#print axioms SquareIce.DCKMOStripBoundary.exists_referenceStripProbability_subseq
 
 audit_module_axioms SquareIce.Probability.DCKMOPrimalDomains
+audit_module_axioms SquareIce.Probability.DCKMOQuadParity
+audit_module_axioms SquareIce.Probability.DCKMOQuadSeparation
+audit_module_axioms SquareIce.Probability.DCKMOQuadCells
+audit_module_axioms SquareIce.Probability.DCKMOQuadCrossings
+audit_module_axioms SquareIce.Probability.DCKMOQuadProbability
+audit_module_axioms SquareIce.Probability.DCKMOStripFKG

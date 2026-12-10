@@ -84,20 +84,25 @@ columns. The conditional law is exactly the uniform law of its
 admissible fillings. Use widths increasing to infinity for unbounded
 crossing events in the slit argument.
 
-**Planar comparison.** Build the source quadrilateral from its simple
-boundary and four ordered arcs. Use the component of faces reachable
-along ordinary paths above the height threshold and trace the edges
-between this component and its complement. Pair the incident contour
-edges at each interior corner in cyclic order. The endpoints along the
-boundary and planar path order give the complementary crossing in
-Remark 3.2. Check corner adjacency through a common primal vertex in
-the domain, and prove the height changes when replacing a diagonal
-step by two edge steps. Existing path normalization and intersection
-lemmas give simple paths and their order. The source-generated graph
-uses the edges incident to its generating primal set. Apply the
-induced-graph equivalence only after checking the prescribed values on
-any extra induced edges. Lemma 3.3 then uses reflection, boundary
-comparison and the complementary crossing on the resulting quad.
+**Planar comparison.** We work on the generated graph of a quad whose
+four ordered arcs form a simple circuit of the singly incident sides.
+In the absence of the ordinary high crossing, start with all faces
+reachable from the first arc at height at least $k$. Add the faces of
+height parity $k$ on the first arc. Each edge between this set and its
+complement has a low endpoint of parity $k-1$. Within a square, all
+such low endpoints therefore coincide or are joined by a diagonal.
+
+To find a low crossing, consider the low diagonal paths from the second
+arc. Count the edges whose low endpoint is reachable by one of these
+paths. The count in each square is even, and interior edges occur
+twice. If the fourth arc cannot be reached, the boundary count is odd.
+Thus a low diagonal crossing reaches the fourth arc. Inserting a face
+at each diagonal step gives an ordinary crossing at height at most $k$.
+For Lemma 3.3 use $k=0$, transport the latter crossing by the symmetry
+and height negation, and compare the two exact boundary traces. The
+ordinary nonnegative crossing then has probability at least $1/2$.
+In the subsequent slit construction, verify the simple boundary and
+the separation by the selected paths on each generated domain.
 
 **Slit bound and gluing.** In DCKMO Lemma 3.5, classify the path by its
 excursion relative to the two specified vertical lines. Expose the
@@ -303,11 +308,24 @@ statement.
   `exists_stripProbability_finite_domain_approximation` gives the same
   estimate for induced domains containing the buffered rectangle.
 
-The remaining steps in Section 3 are the complementary crossing for the
-source quadrilaterals and the transfer of the finite crossing comparisons
-and gluing estimates to the strip. For generated domains, we still need
-the correspondence between the source edge constraints and the induced
-height constraints used in the strip exhaustion.
+## Verified quad results
+
+- `generatedFaceDiagonalGraph_adj_iff` identifies the diagonal steps by
+  distance two in the source graph and a shared corner.
+- `generatedFaceQuad_low_diagonal_crossing` proves the existence direction
+  of DCKMO Remark 3.2. `generatedFaceQuad_low_ordinary_crossing` inserts
+  the intermediate faces with the required height bound.
+- `generatedFaceQuad_one_half_le_nonnegative_crossing` proves the
+  estimate of Lemma 3.3 at unit weights. The exact uniform law also
+  satisfies `exactBoundaryHeight_cbc` and
+  `exactBoundaryHeight_antitone_fkg`.
+- `referenceStripProbability_limit_antitone_fkg_iUnion` transfers
+  association to the strip law for decreasing events obtained as
+  increasing unions of the finite-window events.
+
+The next step is to construct the extremal paths and the conditional
+domain of DCKMO Lemma 3.5. Verify the boundary order and the geometry in
+each of its three cases.
 
 ## Verification
 

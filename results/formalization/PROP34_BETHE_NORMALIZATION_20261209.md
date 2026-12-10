@@ -737,8 +737,16 @@ The [strip boundary log](verification/prop34-strip-foundations-20261210.log)
 and [strip limit log](verification/prop34-strip-limit-20261210.log)
 record the build, the declaration audit and the replay.
 
-- Prove the complementary crossing in DCKMO Remark 3.2 for the source
-  quadrilaterals. Establish the slit and gluing estimates of Section 3.
+The generated-quad proof now gives a complementary low diagonal crossing
+whenever the ordinary high crossing is absent. We also obtain the
+half-probability estimate of DCKMO Lemma 3.3 with the actual exact-boundary
+uniform counts. For decreasing events exhausted by finite windows, we
+transfer the FKG inequality to the strip law. The
+[quad verification log](verification/prop34-quad-20261210.log) records
+the build and declaration checks.
+
+- Complete the extremal paths, domain comparison and slit estimate of
+  DCKMO Lemma 3.5. Establish the remaining gluing estimates of Section 3.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).

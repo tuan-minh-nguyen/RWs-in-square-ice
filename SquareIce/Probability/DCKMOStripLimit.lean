@@ -58,7 +58,8 @@ private theorem compactSpace_stripHeights {n M : ℕ} {ref : stripFaces n → �
   rw [hf.2.2 y (Or.inl hy)]
   exact hbound y hy
 
-private abbrev restrictToStripRectangle {l r : ℤ} {n : ℕ} (f : stripFaces n → ℤ) :
+/-- Restrict the strip height to a finite rectangle. -/
+abbrev restrictToStripRectangle {l r : ℤ} {n : ℕ} (f : stripFaces n → ℤ) :
     stripRectangle l r n → ℤ :=
   f ∘ Set.inclusion (stripRectangle_subset_stripFaces l r n)
 
@@ -69,7 +70,8 @@ private theorem restrictToStripRectangle_mem {l r : ℤ} {n : ℕ} {f : stripFac
   ⟨fun {_ _} h => hf h, fun x => hp (Set.inclusion (stripRectangle_subset_stripFaces l r n) x),
     fun _ _ => rfl⟩
 
-private theorem isClopen_strip_window {n : ℕ} {ref : stripFaces n → ℤ} {u v : ℤ}
+/-- Every event on a finite strip rectangle is clopen in the product topology. -/
+theorem isClopen_strip_window {n : ℕ} {ref : stripFaces n → ℤ} {u v : ℤ}
     (E : (stripRectangle u v n → ℤ) → Prop) :
     IsClopen {h : StripHeights ref | E (restrictToStripRectangle h.1)} := by
   have _ : Finite (stripRectangle u v n) :=
@@ -164,7 +166,9 @@ private theorem finiteUniformProbability_real {α : Type*} [MeasurableSpace α] 
     ENNReal.toReal_natCast, Fintype.card_eq_nat_card, Fintype.card_eq_nat_card]
   rfl
 
-private noncomputable def referenceStripProbability {n M : ℕ} {ref : stripFaces n → ℤ}
+/-- Uniform height law on the rectangle with the reference trace, extended
+by the same reference height outside the rectangle. -/
+noncomputable def referenceStripProbability {n M : ℕ} {ref : stripFaces n → ℤ}
     (href : IsHeightOn (stripFaces n) ref) (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
     (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ)) (l r : ℤ) :
     ProbabilityMeasure (StripHeights ref) := by
@@ -177,7 +181,9 @@ private noncomputable def referenceStripProbability {n M : ℕ} {ref : stripFace
   exact (finiteUniformProbability A).map
     (continuous_of_discreteTopology (f := extendStripRectangle href hpar)).measurable.aemeasurable
 
-private theorem referenceStripProbability_window {n M : ℕ} {ref : stripFaces n → ℤ}
+/-- On every contained window the reference law is the exact normalized
+count of admissible finite heights satisfying the event. -/
+theorem referenceStripProbability_window {n M : ℕ} {ref : stripFaces n → ℤ}
     (href : IsHeightOn (stripFaces n) ref) (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
     (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ))
     {l r u v : ℤ} (hl : l ≤ u) (hr : v ≤ r) (E : (stripRectangle u v n → ℤ) → Prop) :
@@ -202,6 +208,19 @@ private theorem referenceStripProbability_window {n M : ℕ} {ref : stripFaces n
       p.1 ∘ i := funext fun x => extendStripRectangle_apply href hpar p (i x)
   simp only [finiteUniformMass, Set.mem_preimage, Set.mem_ofPred_eq, h]
   rfl
+
+/-- Compactness gives a subsequential weak limit of the exact finite
+reference-boundary laws on the centred rectangles. -/
+theorem exists_referenceStripProbability_subseq {n M : ℕ} {ref : stripFaces n → ℤ}
+    (href : IsHeightOn (stripFaces n) ref)
+    (hpar : ∀ x, ref x ≡ x.1.1 + x.1.2 [ZMOD 2])
+    (hbound : ∀ x, x.1.2 = 0 → |ref x| ≤ (M : ℤ)) :
+    ∃ (μ : ProbabilityMeasure (StripHeights ref)) (φ : ℕ → ℕ), StrictMono φ ∧
+      Tendsto (fun j => referenceStripProbability href hpar hbound
+        (-(φ j : ℤ)) (φ j : ℤ)) atTop (𝓝 μ) := by
+  let _ := compactSpace_stripHeights hbound
+  exact SeqCompactSpace.tendsto_subseq
+    (fun j : ℕ => referenceStripProbability href hpar hbound (-(j : ℤ)) (j : ℤ))
 
 
 private theorem stripProbability_ext {n : ℕ} {ref : stripFaces n → ℤ}
@@ -270,9 +289,8 @@ theorem existsUnique_stripProbability {n M : ℕ} {ref : stripFaces n → ℤ}
           |(Nat.card {p : A // E (p.1 ∘ i)} : ℝ) / (Nat.card A : ℝ) -
             (μ : Measure (StripHeights ref)).real {p | E (restrictToStripRectangle p.1)}| ≤
             2 * (1 - stripReferenceMass n M ^ 2) ^ k := by
-  let _ := compactSpace_stripHeights hbound
   let μs (j : ℕ) := referenceStripProbability href hpar hbound (-(j : ℤ)) (j : ℤ)
-  obtain ⟨μ, φ, hφ, hlim⟩ := SeqCompactSpace.tendsto_subseq μs
+  obtain ⟨μ, φ, hφ, hlim⟩ := exists_referenceStripProbability_subseq href hpar hbound
   refine (fun hμ => ⟨μ, hμ, ?uniq⟩) ?convergence
   case convergence =>
     intro u v huv k E s t l r hls htr S f hrows hfixed hne hl hr i A

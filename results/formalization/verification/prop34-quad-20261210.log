@@ -1,0 +1,75 @@
+Proposition 3.4 quad and strip association verification
+10 December 2026
+Lean 4.33.1, Lean commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 12cd595f5ed814df167cfb035aa877ad9b6ea7a9
+
+Source: DCKMO, DOI 10.4171/JEMS/1436, Remark 3.2 and Lemma 3.3, p. 4147.
+Source PDF SHA-256 1e35f9dc3be3c7c3a7eaea922fd37d4f4e5f297f683f2bbf3de09b0ed725c5be
+
+Targeted quad build, with 10 modules rebuilt from a 74-module closure
+Lean SquareIce/Probability/RaySpinkaPlanarFKG.lean: exit 0, 43.42s
+Lean SquareIce/Probability/RaySpinkaAbsoluteCrossingSelection.lean: exit 0, 11.99s
+Lean SquareIce/Probability/RaySpinkaSignedCrossingSign.lean: exit 0, 6.74s
+Lean SquareIce/Probability/DCKMOBoundaryPushing.lean: exit 0, 8.67s
+Lean SquareIce/Probability/DCKMOPrimalDomains.lean: exit 0, 7.18s
+Lean SquareIce/Probability/DCKMOQuadParity.lean: exit 0, 2.69s
+Lean SquareIce/Probability/DCKMOQuadSeparation.lean: exit 0, 10.54s
+Lean SquareIce/Probability/DCKMOQuadCells.lean: exit 0, 17.62s
+Lean SquareIce/Probability/DCKMOQuadCrossings.lean: exit 0, 5.39s
+Lean SquareIce/Probability/DCKMOQuadProbability.lean: exit 0, 6.80s
+Checked 10 of 74 project modules.
+
+Checked the revised strip limit and the new strip association module.
+Lean SquareIce/Probability/DCKMOStripFKG.lean: exit 0, 7.27s
+Checked 1 of 76 project modules.
+The 76-module closure uses previously built unchanged dependencies.
+The repository-wide build was outside the scope of this local checkout.
+New modules and the revised strip limit treat warnings as errors.
+RaySpinkaPlanarFKG retains its existing warnings.
+
+Strict elaboration and audit of tests/square_ice/DCKMOPrimalDomainsAudit.lean
+Audited 18 declarations in SquareIce.Probability.DCKMOPrimalDomains
+Audited 24 declarations in SquareIce.Probability.DCKMOQuadParity
+Audited 16 declarations in SquareIce.Probability.DCKMOQuadSeparation
+Audited 104 declarations in SquareIce.Probability.DCKMOQuadCells
+Audited 6 declarations in SquareIce.Probability.DCKMOQuadCrossings
+Audited 29 declarations in SquareIce.Probability.DCKMOQuadProbability
+Audited 10 declarations in SquareIce.Probability.DCKMOStripFKG
+Lean tests/square_ice/DCKMOPrimalDomainsAudit.lean: exit 0, 31.86s
+
+Strict elaboration and audit of tests/square_ice/DCKMOStripAudit.lean
+Audited 62 declarations in SquareIce.Probability.DCKMOStripBoundary
+Audited 49 declarations in SquareIce.Probability.DCKMOStripBlock
+Audited 22 declarations in SquareIce.Probability.DCKMOStripExchange
+Audited 72 declarations in SquareIce.Probability.DCKMOStripComparison
+Audited 80 declarations in SquareIce.Probability.DCKMOStripLimit
+Audited 72 declarations in SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
+Lean tests/square_ice/DCKMOStripAudit.lean: exit 0, 25.04s
+
+564 declaration reports. Only propext, Classical.choice and Quot.sound occur.
+
+leanchecker --verbose on the eight new or edited proof modules
+Lean replay DCKMOQuadParity: exit 0, 3.46s
+Lean replay DCKMOQuadSeparation: exit 0, 4.08s
+Lean replay DCKMOQuadCells: exit 0, 19.35s
+Lean replay DCKMOQuadCrossings: exit 0, 9.22s
+Lean replay DCKMOQuadProbability: exit 0, 18.01s
+Lean replay DCKMOStripLimit: exit 0, 8.17s
+Lean replay DCKMOStripFKG: exit 0, 4.76s
+Lean replay RaySpinkaPlanarFKG: exit 0, 4.98s
+
+Source SHA-256
+b509034a46a1c43bf3e2c317b950537904c8b8099299f947919cd22aa8a6b889  SquareIce/Probability/DCKMOQuadParity.lean
+4a0367d72cf567befd99ea5cc53a31e7038882ffffb47af4b5ede0ab635e6800  SquareIce/Probability/DCKMOQuadSeparation.lean
+4d0f9efaf6777367afd66545c5a17116c201ac4a31c2f58ad69f8ced37f02003  SquareIce/Probability/DCKMOQuadCells.lean
+519fa73b864c32b5544ca5ce6f85a72eefa0e04413b51f1e1bd51af0e25a01a7  SquareIce/Probability/DCKMOQuadCrossings.lean
+caefa092b641e352141c31827de11e8a1cec0d791ffa6c4a3f5fb5f55a8e4faa  SquareIce/Probability/DCKMOQuadProbability.lean
+1276a8f5c03a280b9eda9a12f3e42c2fc74b96d1d54bb818bba354547c350087  SquareIce/Probability/DCKMOStripFKG.lean
+7611261e4f8b2ea0c8d37c34c7d801e2f57a1c2180d2d020a2d55f579647e201  SquareIce/Probability/DCKMOStripLimit.lean
+7e083d84aee8e49fc2fa96f253240d9e76f27aa810ee3d568232d1204e0c58f6  SquareIce/Probability/RaySpinkaPlanarFKG.lean
+
+DRAFT_ANCHORS: 0
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0

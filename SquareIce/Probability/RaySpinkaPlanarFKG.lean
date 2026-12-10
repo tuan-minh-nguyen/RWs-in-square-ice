@@ -1046,7 +1046,9 @@ private lemma normalized_sum_add_const_left {α : Type*} (p : α → Prop)
   have hZn : Z ≠ 0 := ne_of_gt (by simpa [Z] using hZ)
   field_simp [hZn]
 
-private theorem normalized_sum_le_of_cross_holley_real_aux
+/-- Finite Holley comparison for real increasing observables on two
+finite supports of a distributive lattice. -/
+theorem normalized_sum_le_of_cross_holley
     {α : Type*} [DistribLattice α] (p q : α → Prop)
     [Fintype (Subtype p)] [Fintype (Subtype q)]
     (hp : ∀ {a b}, p a → p b → p (a ⊓ b) ∧ p (a ⊔ b))
@@ -1271,7 +1273,7 @@ theorem signedHom_cbc {D : Set Lattice} [Fintype D]
   have hpp' : ∀ {a b : PlanarHeight D}, SignedCondition C a → SignedCondition C' b →
       SignedCondition C (a ⊓ b) ∧ SignedCondition C' (a ⊔ b) :=
     fun ha hb => signed_condition_inf_sup hCC' ha hb
-  have h := normalized_sum_le_of_cross_holley_real_aux
+  have h := normalized_sum_le_of_cross_holley
     (SignedCondition C) (SignedCondition C') hp hp' hpp'
     (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ => zero_le_one) (fun _ => zero_le_one)
     (fun _ _ => le_rfl) F hF (signedUniform_sum_pos C) (signedUniform_sum_pos C')
@@ -1307,7 +1309,7 @@ theorem absoluteHom_cbc {D : Set Lattice} [Fintype D]
     simpa only [absoluteRawWeight_eq_profileWeight] using profileWeight_sum_pos C
   have hZq : 0 < ∑ x : AbsoluteHom C', absoluteRawWeight C' x.1 := by
     simpa only [absoluteRawWeight_eq_profileWeight] using profileWeight_sum_pos C'
-  have h := normalized_sum_le_of_cross_holley_real_aux
+  have h := normalized_sum_le_of_cross_holley
     (AbsoluteCondition C) (AbsoluteCondition C') hp hp' hpp'
     (absoluteRawWeight C) (absoluteRawWeight C')
     (absoluteRawWeight_nonneg C) (absoluteRawWeight_nonneg C')
@@ -2256,7 +2258,7 @@ private lemma local_cdf_neg_comparison {D : Set Lattice} [Fintype D]
     · have ha : crossCentre v a ≤ z := (hab v).trans hb
       simp [ha, hb]
     · by_cases ha : crossCentre v a ≤ z <;> simp [ha, hb]
-  exact normalized_sum_le_of_cross_holley_real_aux
+  exact normalized_sum_le_of_cross_holley
     (SameOutside v s) (SameOutside v t) hp hq hpq
     μ.weight ν.weight μ.weight_nonneg ν.weight_nonneg
     (fun a b => absoluteRawWeight_cross_holley hCC' a.1 b.1) _ hmono hZp hZq

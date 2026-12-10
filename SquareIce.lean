@@ -1993,6 +1993,7 @@ import SquareIce.Probability.DCKMODomainChangeClient
 import SquareIce.Probability.DCKMOCylinderComponentLaw
 import SquareIce.Probability.DCKMOStripLimit
 import SquareIce.Probability.DCKMOPrimalDomains
+import SquareIce.Probability.DCKMOStripFKG
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
