@@ -1384,6 +1384,7 @@ AUDITS = [
     "DCKMOCrossingComparisonAudit.lean",
     "DCKMOFixedExteriorRestrictionAudit.lean",
     "DCKMODomainChangeAudit.lean",
+    "DCKMOStripAudit.lean",
     "M2PlanarAudit.lean",
     "M6AssignedDeclarationsAudit.lean",
     "DCKMODomainChangeClientAudit.lean",

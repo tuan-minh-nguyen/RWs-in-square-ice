@@ -726,6 +726,15 @@ files were recovered.
 
 ## Remaining obligations for Proposition 3.4
 
+We track the proof from the strip laws through the planar circuits to
+both manuscript estimates in [the completion strategy](PROP34_COMPLETION_PLAN.md).
+The capped strip boundary, the reference-column probability, the
+product after fixing a column and the finite contraction are now
+verified. The [strip verification log](verification/prop34-strip-foundations-20261210.log)
+records the build, the declaration audit and the replay.
+
+- Prove convergence of the finite strip marginals using the reference
+  columns. Establish the slit and gluing estimates of DCKMO Section 3.
 - Select the traversing planar quadrilaterals in each group of three
   slices. Prove the crossing comparisons used in DCKMO Lemmas 4.4 and 4.5
   and the uniform circuit lower bound in Theorem 1.4, as used in DKKLM (295).

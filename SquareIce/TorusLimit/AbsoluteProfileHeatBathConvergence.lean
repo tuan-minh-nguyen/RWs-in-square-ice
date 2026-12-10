@@ -231,26 +231,25 @@ lemma pushForward_l1Dist_le {K : Ω → Ω → ℝ}
       intro x _
       rw [← Finset.mul_sum, hK.sum, mul_one]
 
-/-- Doeblin contraction for a stochastic matrix whose entries have a common
-strictly positive lower bound.  Only equality of total masses is used. -/
-lemma pushForward_l1Dist_le_of_minorization {K : Ω → Ω → ℝ}
-    (hK : FiniteStochasticKernel K) {δ : ℝ} (hδ : ∀ x y, δ ≤ K x y)
+/-- Doeblin contraction when every row dominates the same measure.
+The common mass cancels in the difference of two probability laws. -/
+lemma pushForward_l1Dist_le_of_common_lower_bound {K : Ω → Ω → ℝ}
+    (hK : FiniteStochasticKernel K) {ν : Ω → ℝ} (hν : ∀ x y, ν y ≤ K x y)
     {p q : Ω → ℝ} (hp : ∑ x, p x = 1) (hq : ∑ x, q x = 1) :
     l1Dist (pushForward K p) (pushForward K q) ≤
-      (1 - (Fintype.card Ω : ℝ) * δ) * l1Dist p q := by
+      (1 - ∑ y, ν y) * l1Dist p q := by
   have hzero : ∑ x, (p x - q x) = 0 := by
     rw [Finset.sum_sub_distrib, hp, hq, sub_self]
-  have hrow (x : Ω) : (∑ y, (K x y - δ)) =
-      1 - (Fintype.card Ω : ℝ) * δ := by
-    simp [Finset.sum_sub_distrib, hK.sum, nsmul_eq_mul]
+  have hrow (x : Ω) : (∑ y, (K x y - ν y)) = 1 - ∑ y, ν y := by
+    rw [Finset.sum_sub_distrib, hK.sum]
   have hdiff (y : Ω) : pushForward K p y - pushForward K q y =
-      ∑ x, (p x - q x) * (K x y - δ) := by
+      ∑ x, (p x - q x) * (K x y - ν y) := by
     rw [pushForward_sub]
     unfold pushForward
     symm
     calc
-      (∑ x, (p x - q x) * (K x y - δ)) =
-          (∑ x, (p x - q x) * K x y) - δ * ∑ x, (p x - q x) := by
+      (∑ x, (p x - q x) * (K x y - ν y)) =
+          (∑ x, (p x - q x) * K x y) - ν y * ∑ x, (p x - q x) := by
         rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
         apply Finset.sum_congr rfl
         intro x _
@@ -259,30 +258,51 @@ lemma pushForward_l1Dist_le_of_minorization {K : Ω → Ω → ℝ}
   unfold l1Dist
   calc
     (∑ y, |pushForward K p y - pushForward K q y|) =
-        ∑ y, |∑ x, (p x - q x) * (K x y - δ)| := by
+        ∑ y, |∑ x, (p x - q x) * (K x y - ν y)| := by
       apply Finset.sum_congr rfl
       intro y _
       rw [hdiff]
-    _ ≤ ∑ y, ∑ x, |(p x - q x) * (K x y - δ)| := by
+    _ ≤ ∑ y, ∑ x, |(p x - q x) * (K x y - ν y)| := by
       apply Finset.sum_le_sum
       intro y _
       exact Finset.abs_sum_le_sum_abs _ _
-    _ = ∑ y, ∑ x, |p x - q x| * (K x y - δ) := by
+    _ = ∑ y, ∑ x, |p x - q x| * (K x y - ν y) := by
       apply Finset.sum_congr rfl
       intro y _
       apply Finset.sum_congr rfl
       intro x _
-      rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hδ x y))]
-    _ = ∑ x, ∑ y, |p x - q x| * (K x y - δ) := Finset.sum_comm
-    _ = ∑ x, |p x - q x| * (1 - (Fintype.card Ω : ℝ) * δ) := by
+      rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hν x y))]
+    _ = ∑ x, ∑ y, |p x - q x| * (K x y - ν y) := Finset.sum_comm
+    _ = ∑ x, |p x - q x| * (1 - ∑ y, ν y) := by
       apply Finset.sum_congr rfl
       intro x _
       rw [← Finset.mul_sum, hrow]
-    _ = (1 - (Fintype.card Ω : ℝ) * δ) * ∑ x, |p x - q x| := by
+    _ = (1 - ∑ y, ν y) * ∑ x, |p x - q x| := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x _
       ring
+
+/-- Doeblin contraction for a uniform lower bound on every entry. -/
+lemma pushForward_l1Dist_le_of_minorization {K : Ω → Ω → ℝ}
+    (hK : FiniteStochasticKernel K) {δ : ℝ} (hδ : ∀ x y, δ ≤ K x y)
+    {p q : Ω → ℝ} (hp : ∑ x, p x = 1) (hq : ∑ x, q x = 1) :
+    l1Dist (pushForward K p) (pushForward K q) ≤
+      (1 - (Fintype.card Ω : ℝ) * δ) * l1Dist p q := by
+  simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using
+    (pushForward_l1Dist_le_of_common_lower_bound hK (ν := fun _ => δ) hδ hp hq)
+
+/-- A lower bound at a single common state gives the contraction used
+when two strip laws can realize the same reference column. -/
+lemma pushForward_l1Dist_le_of_common_atom {K : Ω → Ω → ℝ}
+    (hK : FiniteStochasticKernel K) (a : Ω) {δ : ℝ} (hδ : ∀ x, δ ≤ K x a)
+    {p q : Ω → ℝ} (hp : ∑ x, p x = 1) (hq : ∑ x, q x = 1) :
+    l1Dist (pushForward K p) (pushForward K q) ≤ (1 - δ) * l1Dist p q := by
+  have hbound (x y : Ω) : (if y = a then δ else 0) ≤ K x y := by
+    by_cases h : y = a
+    · simpa [h] using hδ x
+    · simpa [h] using hK.nonneg x y
+  simpa using pushForward_l1Dist_le_of_common_lower_bound hK hbound hp hq
 
 lemma one_sub_card_mul_nonneg {K : Ω → Ω → ℝ} [Nonempty Ω]
     (hK : FiniteStochasticKernel K) {δ : ℝ} (hδ : ∀ x y, δ ≤ K x y) :

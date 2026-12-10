@@ -1,0 +1,53 @@
+import SquareIce.Probability.DCKMOStripBlock
+import SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence
+import Lean
+
+set_option autoImplicit false
+set_option warningAsError true
+
+open Lean Elab Command Set SquareIce.DCKMOStripBoundary
+
+elab "audit_module_axioms " mod:ident : command => do
+  let env ← getEnv
+  let some index := env.getModuleIdx? mod.getId
+    | throwError "Module is not imported: {mod.getId}"
+  let declarations := (env.const2ModIdx.toArray.filterMap fun (name, source) =>
+    if source == index then some name else none).qsort (fun a b => a.toString < b.toString)
+  if declarations.isEmpty then throwError "Module has no declarations: {mod.getId}"
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for declaration in declarations do
+    let axioms ← collectAxioms declaration
+    unless axioms.all allowed.contains do
+      throwError "{declaration} depends on axioms: {axioms.toList}"
+    logInfo m!"{declaration} depends on axioms: {axioms.toList}"
+  logInfo m!"Audited {declarations.size} declarations in {mod.getId}"
+
+-- The admissible strip boundary is unique for the two intervals in the
+-- slit estimate, with an arbitrary displacement on the top row.
+example (n w : ℕ) (i k : ℤ) (hk : 1 ≤ k) :
+    ∃! ξ : stripBoundary n → ℤ,
+      IsGreatest (cappedSlitBoundaries n (Finset.Icc 0 (w : ℤ))
+        (Finset.Icc i (i + w)) k) ξ :=
+  existsUnique_greatest_slit_boundary n _ _ k hk
+
+-- The column restriction gives the exact product of the two counts.
+example {l a r : ℤ} {n : ℕ} (hl : l ≤ a) (hr : a ≤ r) (S : Set (stripRectangle l r n))
+    (f : stripRectangle l r n → ℤ)
+    (hc : ∀ x : stripRectangle l r n, x.1.1 = a → x ∈ S) :
+    let left := Set.inclusion (stripRectangle_left_subset n hr)
+    let right := Set.inclusion (stripRectangle_right_subset n hl)
+    Nat.card (heightsWithTrace S f) =
+      Nat.card (heightsWithTrace (left ⁻¹' S) (f ∘ left)) *
+        Nat.card (heightsWithTrace (right ⁻¹' S) (f ∘ right)) := by
+  simpa only [Nat.card_prod] using Nat.card_congr (stripHeightEquiv_of_fixed_column hl hr S f hc)
+
+#check @existsUnique_maximal_height_extension
+#check @exists_greatest_capped_height_on_rectangle
+#check @exists_strip_height_with_reference_column
+#check @stripBlock_reference_column_probability_lower
+#check @stripHeightEquiv_of_fixed_column
+#check @SquareIce.TorusLimit.PositiveFiniteLaw.pushForward_l1Dist_le_of_common_atom
+
+audit_module_axioms SquareIce.Probability.DCKMOStripBoundary
+audit_module_axioms SquareIce.Probability.DCKMOStripBlock
+audit_module_axioms SquareIce.TorusLimit.AbsoluteProfileHeatBathConvergence

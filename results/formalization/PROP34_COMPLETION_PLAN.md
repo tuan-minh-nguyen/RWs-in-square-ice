@@ -1,0 +1,300 @@
+# Completion strategy for Proposition 3.4
+
+The target is the joint proposition in Section 3 of `paper/main.tex` over the
+square-ice law $\pi$ at $\mathsf c=1$. We need $q_{\rm cr}\in(0,1)$ and
+$\beta>0$ before quantifying over rectangles, centres, scales and thresholds.
+We retain the factor two, the aspect ratio range $[1,48]$, and the inner and
+outer radius shifts in $K_{R,r,x}$. The manuscript references are
+Duminil-Copin, Karrila, Manolescu and Oulamara (DCKMO), DOI
+[10.4171/JEMS/1436](https://doi.org/10.4171/JEMS/1436), and Duminil-Copin,
+Kozlowski, Lammers and Manolescu (DKKLM),
+[arXiv:2603.06268v1](https://arxiv.org/pdf/2603.06268v1).
+
+## 1. Strip measures and crossings in DCKMO Section 3
+
+Work with face heights of fixed checkerboard parity and unit nearest-neighbour
+increments. In each strip, fix the top and bottom rows. For the raised
+boundary in DCKMO Proposition 3.4, prescribe heights $0,1$ off the two
+slits and cap the whole boundary at $k$. For a prescribed set $B$ with
+values $\xi$, and $d_1$ the lattice distance, use the following extension
+when the prescribed values satisfy the pairwise lattice distance bounds
+and the checkerboard parity condition.
+
+$$
+H_k(x)=\min\left\{ k-((k-x_1-x_2)\bmod 2),\
+                    \min_{b\in B}\bigl(\xi(b)+d_1(x,b)\bigr)\right\}.
+$$
+
+The second minimum is attained because the set of integers is nonempty
+and bounded below. Use the triangle inequality for the Lipschitz bound
+and the common parity of the terms for unit increments. Comparing along
+lattice paths of length $d_1(x,b)$ inside the strip proves maximality of
+the capped boundary values. Also construct the uncapped extension with
+the second minimum alone. We use these two results for fixed boundaries,
+for bounded strip exhaustion and for the reference configurations in
+the comparisons of domains.
+
+**Strip exhaustion.** Let the prescribed row heights be bounded by $M$
+in absolute value and let the strip have height $n$. Vertical paths bound
+the absolute height by $M+n$ in any finite truncation. Prescribe a
+column from one reference height with the same two row traces. Place it
+at distance greater than $2(M+n)$ from the finite block's vertical sides.
+The prescribed values on the sides and the reference column satisfy the
+distance bounds by this separation. Bounds involving the two fixed rows
+follow from the old and reference heights on the strip. Using the
+uncapped extension, we can therefore realize the prescribed column
+for every admissible side trace. Uniform counting bounds its probability
+conditionally on the fixed rows and the block exterior below by
+
+$$
+\delta_{n,M}=(2(M+n)+1)^{-(4(M+n)+1)(n+1)} .
+$$
+
+To pass from a complete exterior trace to previously exposed columns,
+partition the finite height space by the full trace and average this
+bound over the realized values. Fixing a column gives an exact product
+of the uniform height laws on its two sides. Reveal columns at the
+block spacing from each end. Each row of the finite transition matrix
+dominates mass $\delta_{n,M}$ at the common reference column. Subtract
+this common mass before measuring the $\ell^1$ distance of two
+probability vectors. This gives the factor $1-\delta_{n,M}$ at each
+step. First compare the left boundary traces with the right trace
+fixed, then compare the right traces. The intermediate boundary
+assignment with one trace from each law is admissible once the sides
+are separated by more than $2(M+n)$, by the same distance-bound
+extension. Iteration gives convergence on finite sets, uniform over
+the vertical side traces. Use first-hit restrictions to widths
+increasing to infinity for strip crossing events. Keep estimates for
+finite sets in joint mass form while passing to the limit.
+
+**Planar comparison.** Build the source quadrilateral from its simple
+boundary and four ordered arcs. Use the component of faces reachable
+along ordinary paths above the height threshold and trace the edges
+between this component and its complement. Pair the incident contour
+edges at each interior corner in cyclic order. The endpoints along the
+boundary and planar path order give the complementary crossing in
+Remark 3.2. Check corner adjacency through a common primal vertex in
+the domain, and prove the height changes when replacing a diagonal
+step by two edge steps. Existing path normalization and intersection
+lemmas give simple paths and their order. The source-generated graph
+uses the edges incident to its generating primal set. Apply the
+induced-graph equivalence only after checking the prescribed values on
+any extra induced edges. Lemma 3.3 then uses reflection, boundary
+comparison and the complementary crossing on the resulting quad.
+
+**Slit bound and gluing.** In DCKMO Lemma 3.5, classify the path by its
+excursion relative to the two specified vertical lines. Expose the
+outermost low paths and restrict to the remaining domain, verifying
+that the choice is determined by the exposed values. The reflection
+and boundary comparison in (3.7)–(3.8) reduce the conditional
+probability to Lemma 3.3. Association for the four translated low
+crossings and the three excursion alternatives gives Proposition 3.4
+for aligned slits. Use inclusion for nearby offsets and the disjoint
+reflected crossing for distant offsets. Then follow Lemma 3.7 and
+Proposition 3.6 to join high crossings. For Lemma 3.7, condition on
+absolute heights at the leftmost and rightmost crossings and use
+boundary pushing before the sign comparison. In Theorem 3.1, restrict
+using the low paths beside the long rectangle, shift the flat
+boundary, and use four rotated rectangle crossings to make the
+circuit in $\Lambda_{12n}\setminus\Lambda_{6n}$.
+
+Use `RaySpinkaSourceQuadPathNormalization` and `RaySpinkaPlanarDualityM2`
+for path normalization and the local step comparisons.
+`RaySpinkaSymmetricQuadRSW` supplies probability comparison after
+blocking is proved. Reuse `DCKMOFixedExteriorRestriction`,
+`DCKMOCrossingComparison` and `DCKMODomainChange` for the finite laws.
+The restriction of a uniform height to a region will always be
+proved by a bijection of the actual height sets in the corresponding
+conditioning event.
+
+## 2. Cylinder probabilities to a high circuit on a flat square
+
+Start from `eventually_cylinder_alternating_exploration_bethe_lower`
+and `exists_planar_component_laws`. The latter gives a uniform planar
+law for each component and actual high diagonal crossings between
+two prescribed rows. To build the domains of DCKMO Section 4.2, extract the
+left and right boundary paths from the lifted component, including
+the source faces adjoining it at a corner. Lift such a face using
+the two edge steps around the common corner. Check agreement of the
+two lifts and distinguish the faces in the already revealed set from
+any faces in other unrevealed components. If extra values must be
+exposed, use the component product law and verify that those
+values meet the boundary comparison. Construct the lowest
+traversing component in each triple of slices and the three
+subregions cut out there. Prove the separation statements by
+boundary order and first and last hits along the two boundary paths.
+In particular, a high cylinder crossing visits the middle
+traversing component, and any path from it to either extreme row
+crosses the corresponding outer slice region.
+
+Prove that the filled comparison quadrilaterals have disjoint row
+traces across different components as in Lemma 4.3. Apply the
+width count to those traces on all six rows of a triple. Each row
+has $N$ faces and the width cutoff is $12N/n$, where $n$ counts the
+high components. At least $n/2$ triples in every horizontal group
+pass the cutoff. The earlier count for the unrevealed faces gives
+the required estimate once the geometry gives disjointness for
+the filled traces.
+
+In each good triple expose the height-$k$ exploration of Lemma 4.4.
+The slit comparison of section 1 gives a uniform lower bound for a
+low crossing in each outer slice after the explored values are
+fixed. Apply association to impose all such crossings. In Lemma 4.5
+use the chosen extremal low crossings as the new boundary. Reveal
+both paths and the exterior. The remaining middle domains have
+independent uniform height laws, with height bounded above on their
+boundary. Use the flat-boundary comparison and shift to bound the
+conditional high-crossing probability by twice the reference strip
+probability for an entrance of the prescribed length.
+
+Write $p$ for that strip probability, $a$ for the constant in the low
+crossing bound and $A$ for the alternating cylinder event. For $m$
+slices, with $3\mid m$, the two estimates and Bayes' rule give
+
+$$
+p \ge \frac{a^6}{2}\,\mathbb P(A)^{6/(nm)} .
+$$
+
+Choose a small rational $\eta>0$ with $12\eta$ allowed by the strip
+comparison. Take $n=N/(\eta r)$, where $r$ is the slice height, and
+choose admissible multiples for the width and for the number of
+rows. The Bethe bound is used first with cylinder height tending to
+infinity at each fixed width. Then let the width tend to infinity.
+After taking the $6/(nm)$-th power the quadratic term is bounded by
+a multiple of $k^2/\eta$, and the explicit width errors vanish at
+fixed $r$. Take the error parameter to zero after this bound. Combine
+with Theorem 3.1. Choose the fixed even height parameter large enough
+that the final circuit has height at least $102$. Extend the estimate
+to all sufficiently large integer radii by the bounded-annulus
+adjustment and boundary shift in Section 4.3. Work at first with radii that
+make all slice parameters integers. The spacing of these radii is
+bounded, so the final adjustment costs a fixed height shift.
+
+The needed output is the exact flat-square estimate currently
+produced by
+`exists_pos_flatSquareCircuitProbability_height102_of_dckmo`.
+Its caller only uses the flat square with boundary $0,1$. Prove the
+estimate there directly, then apply
+`flatSquareCircuitProbability_le_outer` and the existing height-$100$
+circuit inclusions. The general generated-domain theorem in
+`DCKMOGeneratedDomainApplication` gives a second route to the same
+estimate if its wider domain comparison is needed elsewhere.
+
+## 3. Circuits under the spin law and rectangle exploration
+
+Apply the verified conversion from the height-$100$ event to the
+ordered intermediate even levels in DKKLM Lemma 16.5. Count the
+configurations in the square enclosing the annulus, with its
+homogeneous boundary. Use the finite-energy construction on bounded
+radii and the large-radius estimate in (295)–(298).
+`DKKLMSquareIntermediateCircuits`,
+`DKKLMHighHeightCircuitTransport` and `DKKLMSmallScaleCircuitLaw`
+provide these steps. Transport the bound via the homogeneous
+boundary spatial Markov property and conditional association as in
+DKKLM Corollary 16.6.
+
+For the law identification, follow DKKLM Theorem 17.1 and Lemma 18.7.
+Compare finite even-domain laws of both boundary signs using the first
+surrounding homogeneous circuit and its inner Markov law. The
+conditional circuit lower bound at disjoint doubled annuli makes the
+probability of failure tend to zero. The same comparison on the
+periodic law yields equality of finite spin and edge marginals in the
+limit. At $\mathsf c=1$ identify the open edges with spin agreement
+edges. The unpinned lift is `planeSpinLaw π`, with uniform two-valued
+gauge. Its first marginal must be the arrow law of the proposition.
+
+For association, use DKKLM Proposition 15.4 on fixed observations of
+even spins and edges, and Lemma 18.5 on the periodic law used for the
+comparison. Identify the actual finite-law weights with the
+conditional spin and edge factors in (261)–(269) before applying the
+verified conditional tower. At $\mathsf c=1$ the equal-spin edge
+indicators are deterministic and increasing for the positive sign
+and decreasing for the negative sign in the spin order. Preserve the
+joint law in the limit by multiplying the conditional inequalities by
+the probabilities of the observed events. The four-point condition
+for the projected both-zero torus law fails in the example in
+`DKKLMCircuitConditionedFourPointObstruction`. Use the finite
+even-domain law, or the full periodic E8 law with its stated spin
+factors, for this argument. The equality of the projected
+normalized weight with the factorized law requires a proof on the
+carrier on which it is applied.
+
+For Lemma 19.4 use the enclosing circuit and the family of explored
+domains within it as distinct geometric data. Their inner exposed
+boundaries have homogeneous sign. Compare to the opposite-sign outer
+boundary using the domain comparison and association. Check
+compatibility and positive mass of each conditioning event in
+the comparison. Partition the observation into finite spin and edge
+assignments. On each positive-mass assignment, apply the ordinary
+and polar spatial Markov properties to remove the determined regions
+as in (329). Association and the uniform circuit bound give
+(330)–(331). The incompatible overlap in
+`DKKLMCrossingScarObstruction` identifies the condition that the
+support of the explored boundary must satisfy.
+
+For Lemma 19.1 choose the highest positive crossing and then the
+highest crossing of the opposite sign below it, continuing until no
+crossing exists. Prove equality with the ordered start-side event
+using endpoint order, including clipping segments to rectangles with
+real sides. On observing the paths down to a positive crossing,
+retain the spins and edges on and above it and the buffered exterior.
+Verify that the choice is determined by this observation. For
+$w\le 1000$ use the finite-energy estimate below the crossing. For
+larger $w$ place the chain of overlapping annuli from Figure 17 and
+apply Lemma 19.4 with the signs appropriate to the exposed boundary.
+A connected crossing from this path to the bottom blocks the next
+negative horizontal crossing. Association gives an exponential
+lower bound for that connection in the aspect ratio. Average over
+the retained observations and iterate (332). For $\rho\le48$, take
+$q_{\rm cr}=1-c_{\rm lin}^{48}$. The two-valued gauge transfers the
+bound to the normalized arrow height with the factor two.
+
+## 4. Quadratic arm bound and assembly
+
+Use the buffered rectangle estimate and the uniform signed circuit
+estimate on nested annuli. The existing
+`exists_actualContinuousK_quadratic_tail_of_crossings_and_single_circuits`
+combines them. Verify both premises on the same `planeSpinLaw π`,
+with exterior tests at the stated distances and with real centres.
+This gives the local geometric bound (340) and the threshold-one
+bound. The tiled annulus inclusion (343), the decomposition into
+25 disjoint families, and the exponential moment bound in the
+existing quadratic proof give the estimate at a doubled radius.
+Iterate the bound on disjoint annuli and use the radius shifts
+in `actualContinuousK`. Reuse the gauge comparison in
+`DKKLMAnnulusQuadraticTail` to obtain the factor two. Assemble the
+rectangle estimate with this result in the exact manuscript
+statement.
+
+## Verified strip results
+
+- `existsUnique_maximal_height_extension` and
+  `existsUnique_greatest_slit_boundary` prove the cone minimum and
+  the capped strip boundary construction.
+- `exists_strip_height_with_reference_column` preserves the two boundary
+  rows and the exterior of the resampling block. The corresponding
+  uniform count inequality is `stripBlock_reference_column_probability_lower`.
+- `stripHeightEquiv_of_fixed_column` proves the exact product of the
+  conditional height supports. `pushForward_l1Dist_le_of_common_atom`
+  proves the single-step contraction for the common column mass.
+
+The first strip step still to verify is the iteration on actual finite
+strip marginals and their limit. The planar complementary crossing
+argument for the source quadrilaterals is a separate proof obligation.
+
+## Verification
+
+We can check the strip geometry and the finite probability transfers
+independently. Keep the probability transfer modules downstream of
+the geometric definitions and retain the current source-facing
+carriers. For each added result, check the boundary and parity
+conventions in a direct application, build its import closure with
+the pinned toolchain, and inspect its axiom dependencies. The status
+fields below apply to the declarations of this batch.
+
+```text
+DRAFT_ANCHORS: 0
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0
+```
