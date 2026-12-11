@@ -168,6 +168,51 @@ theorem norm_mean_normalizedCellCoarse_sub_diagonalScale_le
     rw [real_inner_comm P (B P), real_inner_comm P (D P)]
     nlinarith only [hdual, h, hh]
 
+/-- The two-sided comparison for the integral of the actual normalized
+finite-cell operators. -/
+theorem norm_integral_normalizedCellCoarse_sub_diagonalScale_le
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (U : Rect) (g : Ω → Face U → ℝ) (ν : ℝ) (hν : 0 < ν)
+    {s a δ : ℝ} (hs : s ≠ 0) (ha : 1 ≤ a) (ha' : a ≤ 2) (hδ : 0 ≤ δ)
+    (hint : Integrable (fun ω => normalizedCellCoarse U (g ω) ν hν s) μ)
+    (hupper : ∀ P : Datum2,
+      (∫ ω, inner ℝ P (normalizedCellCoarse U (g ω) ν hν s P) ∂μ) ≤
+        inner ℝ P (datumDiagonalScale a P) + δ * ‖P‖ ^ 2) :
+    ‖(∫ ω, normalizedCellCoarse U (g ω) ν hν s ∂μ) -
+      Module.End.toContinuousLinearMap (𝕜 := ℝ) Datum2 (datumDiagonalScale a)‖ ≤ 4 * δ := by
+  let _ : CompleteSpace Datum2 :=
+    WithLp.instProdCompleteSpace 2 (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 2))
+  let A (ω : Ω) := normalizedCellCoarse U (g ω) ν hν s
+  let B : Datum2 →L[ℝ] Datum2 := ∫ ω, A ω ∂μ
+  have hA : Integrable A μ := hint
+  have hi (Q : Datum2) : Integrable (fun ω => A ω Q) μ :=
+    (ContinuousLinearMap.apply ℝ Datum2 Q).integrable_comp hA
+  have hentry (P Q : Datum2) :
+      inner ℝ P (B Q) = ∫ ω, inner ℝ P (A ω Q) ∂μ := by
+    have hBQ : B Q = ∫ ω, A ω Q ∂μ := ContinuousLinearMap.integral_apply hA Q
+    rw [hBQ]
+    exact ((innerSL ℝ P).integral_comp_comm (hi Q)).symm
+  have hsymm (ω : Ω) (P Q : Datum2) : inner ℝ Q (A ω P) = inner ℝ P (A ω Q) := by
+    change inner ℝ Q (datumDiagonalScale s (coarseOperator ν hν (streamOperator U (g ω))
+        (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale s P))) =
+      inner ℝ P (datumDiagonalScale s (coarseOperator ν hν (streamOperator U (g ω))
+        (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale s Q)))
+    rw [inner_datumDiagonalScale, inner_datumDiagonalScale]
+    exact (real_inner_comm _ _).trans (Response.coarseOperator_isSymmetric ν hν
+      (streamOperator U (g ω)) (datumConstant U) (potZero U) (solZero U)
+      (datumDiagonalScale s P) (datumDiagonalScale s Q))
+  have hB : B.toLinearMap.IsSymmetric := by
+    intro P Q
+    calc
+      inner ℝ (B P) Q = inner ℝ Q (B P) := real_inner_comm _ _
+      _ = ∫ ω, inner ℝ Q (A ω P) ∂μ := hentry Q P
+      _ = ∫ ω, inner ℝ P (A ω Q) ∂μ := integral_congr_ae (ae_of_all μ fun ω => hsymm ω P Q)
+      _ = inner ℝ P (B Q) := (hentry P Q).symm
+  exact norm_mean_normalizedCellCoarse_sub_diagonalScale_le μ U g ν hν hs ha ha' hδ
+    B hB (fun P => (innerSL ℝ P).integrable_comp (hi P)) (fun P => hentry P P)
+    (fun P => (hentry P P).trans_le (hupper P))
+
+
 end
 
 end SquareIce.FiniteCell.Grid

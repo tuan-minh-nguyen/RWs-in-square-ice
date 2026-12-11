@@ -1,0 +1,8 @@
+import SquareIce.Analysis.CellCutoffExpectation
+import SquareIce.Analysis.LocalRegularizationMoment
+
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_normalized_cutoff_quadratic_change_le
+#print axioms SquareIce.Analysis.LocalRadiusScales.exists_averaging_exponent
+#print axioms SquareIce.Analysis.LocalRadiusScales.eventually_averaging_radii
+#print axioms SquareIce.Analysis.integral_norm_pow_le_of_zero_on
+#print axioms SquareIce.Analysis.exists_norm_sum_averaged_sub_le

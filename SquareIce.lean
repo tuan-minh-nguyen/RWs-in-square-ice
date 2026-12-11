@@ -90,6 +90,8 @@ import SquareIce.Analysis.WeightedRect
 import SquareIce.Analysis.CellAveraging
 import SquareIce.Analysis.CellRegularization
 import SquareIce.Analysis.CellShortInterval
+import SquareIce.Analysis.CellCutoffExpectation
+import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse

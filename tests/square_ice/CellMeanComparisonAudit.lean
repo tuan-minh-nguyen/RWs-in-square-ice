@@ -3,4 +3,5 @@ import SquareIce.Analysis.CellMeanComparison
 #print axioms SquareIce.FiniteCell.Grid.normalizedCellCoarse_pairing_le
 #print axioms SquareIce.FiniteCell.Grid.mean_normalizedCellCoarse_pairing_le
 #print axioms SquareIce.FiniteCell.Grid.norm_mean_normalizedCellCoarse_sub_diagonalScale_le
+#print axioms SquareIce.FiniteCell.Grid.norm_integral_normalizedCellCoarse_sub_diagonalScale_le
 #print axioms SquareIce.FiniteCell.ShortInterval.short_comparison_of_symmetric_energy

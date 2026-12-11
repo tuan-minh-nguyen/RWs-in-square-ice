@@ -1178,6 +1178,7 @@ AUDITS = [
     "O3PrimalGapAudit.lean",
     "O3NormalizedFluxExpectationAudit.lean",
     "CellMeanComparisonAudit.lean",
+    "Section613Audit.lean",
     "O3SingleScaleContractionAudit.lean",
     "O3PolynomialCutoffAudit.lean",
     "O3CutoffEnergyComparisonAudit.lean",
