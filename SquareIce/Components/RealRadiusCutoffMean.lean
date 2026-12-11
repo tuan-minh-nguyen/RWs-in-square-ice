@@ -131,7 +131,7 @@ private theorem value_reverse {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ)
       (fun i => by simp [CelisoSymmetry.oddSpin_reverse ω i.2])
   simpa only [neg_one_mul] using h
 
-private theorem phaseValue_reflect {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
+theorem phaseValue_reflect {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
     (σ : Phase) (x : Lattice) (ω : Environment) :
     phaseValue I K σ (reflectPoint x) (reflectEnvironment ω) = phaseValue I K σ x ω := by
   let a := phaseAnchor σ
@@ -167,7 +167,7 @@ theorem phaseValue_transpose {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) 
   congr 2
   abel
 
-private theorem phaseValue_reverse {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
+theorem phaseValue_reverse {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
     (σ : Phase) (x : Lattice) (ω : Environment) :
     phaseValue I K σ x (SquareIce.reverse ω) = -phaseValue I K σ x ω := by
   unfold phaseValue

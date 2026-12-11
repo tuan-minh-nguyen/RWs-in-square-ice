@@ -41,15 +41,15 @@ private theorem logb_two_add_sq_le {x : ℝ} (hx : 1 ≤ x) :
 /-- Proposition 6.1 with the manuscript's dyadic radii and triadic sides,
 conditional on the old and new scalar mean-matrix identities and the
 crossing, sign and mixing inputs. -/
-theorem exists_planar_short_radius_comparison
+theorem exists_planar_short_radius_comparison_above
     {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput D μ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : O1AECount.AEInterface D E) (hS : CoherentE3Input D)
     (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
-    (hmix : ConditionalLocalMixing D) {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
-    ∃ (x M : ℕ) (C d₀ s₀ θ₁ : ℝ), 0 < C ∧ 0 < d₀ ∧ 1 ≤ s₀ ∧ 0 < θ₁ ∧ θ₁ < 1 ∧
+    (hmix : ConditionalLocalMixing D) {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) (x₀ : ℕ) :
+    ∃ x ≥ x₀, ∃ M ≥ (1 : ℕ), ∃ (C d₀ s₀ θ₁ : ℝ), 0 < C ∧ 0 < d₀ ∧ 1 ≤ s₀ ∧ 0 < θ₁ ∧ θ₁ < 1 ∧
       ∀ (k n k' n' : ℕ) {ν s d a b : ℝ} (hν : 1 ≤ ν), ν ≤ s → s₀ ≤ s → 0 ≤ d → d ≤ d₀ →
       let r : ℕ := 3 ^ k
       let R : ℝ := 2 ^ n
@@ -71,7 +71,9 @@ theorem exists_planar_short_radius_comparison
       2 * (a * b - 1) ≤ θ₁ * d + C * (Real.log s / s) ∧
         |b⁻¹ - s| ≤ C * (s * d + (Real.log s) ^ 2) := by
   let η := planarCellAveragingExponent D hmix
-  obtain ⟨x, hx⟩ := exists_nat_gt (max 1 (3296 / S.beta))
+  obtain ⟨x, hx⟩ := exists_nat_gt (max (x₀ : ℝ) (max 1 (3296 / S.beta)))
+  have hx₀ : x₀ ≤ x := by exact_mod_cast (le_max_left _ _).trans hx.le
+  replace hx := lt_of_le_of_lt (le_max_right _ _) hx
   have hx₁ : 1 ≤ x := by exact_mod_cast (le_max_left _ _).trans hx.le
   have hβ : 3296 ≤ (x : ℝ) * S.beta := (div_le_iff₀ S.beta_pos).1 ((le_max_right _ _).trans hx.le)
   let y := (x : ℝ) + 1
@@ -98,7 +100,7 @@ theorem exists_planar_short_radius_comparison
   let F := 1 + Real.log 10 + Real.log 4 + x
   have hF : 0 < F := by dsimp only [F]; positivity
   let s₀ := max 160 (max S₀ (max C (max (9 * (3 : ℝ) ^ b₀) ((F / c₁) ^ 2))))
-  refine ⟨x, J, C, d₀, s₀, θ, hC, hd₀, (by norm_num : (1 : ℝ) ≤ 160).trans (le_max_left _ _), hθ, hθ₁, ?_⟩
+  refine ⟨x, hx₀, J, by dsimp only [J]; omega, C, d₀, s₀, θ, hC, hd₀, (by norm_num : (1 : ℝ) ≤ 160).trans (le_max_left _ _), hθ, hθ₁, ?_⟩
   intro k n k' n' ν s d a b hν hνs hs₀ hd hd' r R r' L hlo hhi hRlo hRhi hrlo hrhi hLlo hLhi
     Q U hν₀ g g' hold hnew
   have hs160 : 160 ≤ s := (le_max_left _ _).trans hs₀
@@ -337,6 +339,41 @@ theorem exists_planar_short_radius_comparison
   have hbdiv : s / (s * b) = b⁻¹ := by
     rw [div_eq_mul_inv, mul_inv, ← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul]
   simpa only [hab, hbdiv] using hc
+
+/-- Proposition 6.1 with the manuscript's dyadic radii and triadic sides,
+conditional on the old and new scalar mean-matrix identities and the
+crossing, sign and mixing inputs. -/
+theorem exists_planar_short_radius_comparison
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : O1AECount.AEInterface D E) (hS : CoherentE3Input D)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    (hmix : ConditionalLocalMixing D) {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
+    ∃ (x M : ℕ) (C d₀ s₀ θ₁ : ℝ), 0 < C ∧ 0 < d₀ ∧ 1 ≤ s₀ ∧ 0 < θ₁ ∧ θ₁ < 1 ∧
+      ∀ (k n k' n' : ℕ) {ν s d a b : ℝ} (hν : 1 ≤ ν), ν ≤ s → s₀ ≤ s → 0 ≤ d → d ≤ d₀ →
+      let r : ℕ := 3 ^ k
+      let R : ℝ := 2 ^ n
+      let r' : ℕ := 3 ^ k'
+      let L : ℝ := 2 ^ n'
+      c₁ * s ^ (3 / 2 : ℝ) ≤ 1 + Real.log R → 1 + Real.log R ≤ C₁ * s ^ 2 →
+      s ^ x / 10 ≤ R / r → R / r ≤ 10 * s ^ x →
+      s ^ M ≤ (r' : ℝ) / r → (r' : ℝ) / r < 3 * s ^ M →
+      s ^ x ≤ L / r' → L / r' < 2 * s ^ x →
+      let Q := smallSquare r (by positivity)
+      let U := smallSquare r' (by positivity)
+      let hν₀ : 0 < ν := by linarith
+      let g := cellData (Iic (R - 2)) ⌈R⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil R])) Q 0
+      let g' := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) U 0
+      (fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) ν hν₀ i j ∂law D) =
+        Matrix.diagonal ![s * (1 + d / 2), s * (1 + d / 2), s⁻¹, s⁻¹] →
+      (fun i j => ∫ ω, rawCellMatrix4 U (g'.toFun ω) ν hν₀ i j ∂law D) =
+        Matrix.diagonal ![a, a, b, b] →
+      2 * (a * b - 1) ≤ θ₁ * d + C * (Real.log s / s) ∧
+        |b⁻¹ - s| ≤ C * (s * d + (Real.log s) ^ 2) := by
+  obtain ⟨x, _, M, _, h⟩ := exists_planar_short_radius_comparison_above S E hcross hS hf hmix hc₁ hC₁ 0
+  exact ⟨x, M, h⟩
 
 /-- Proposition 6.1 on the phase-augmented planar square-ice law. The
 scalar mean matrices and their positivity bounds follow from square symmetry

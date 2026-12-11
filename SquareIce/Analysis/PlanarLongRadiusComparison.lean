@@ -1,3 +1,4 @@
+import SquareIce.Analysis.PlanarLongLeading
 import SquareIce.Analysis.PlanarLongIntermediateScales
 import SquareIce.Analysis.PlanarLongTrialEdgeBounds
 import SquareIce.Analysis.PlanarLongTrialMeasurability
@@ -34,7 +35,7 @@ noncomputable section
 /-- Proposition 6.2 for the planar cutoff fields. The exponent can be
 chosen arbitrarily large. All constants precede the choice of the two
 squares, the dyadic radii and the microscopic coefficient. -/
-theorem exists_planar_long_radius_comparison_of_balanced_limit
+theorem exists_planar_long_radius_comparison_uniform
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
@@ -42,8 +43,8 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
-    {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
-    ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ c C M s₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧
+    : ∃ c₀ C₀ : ℝ, 0 < c₀ ∧ 0 < C₀ ∧ ∀ {c₁ C₁ : ℝ}, 0 < c₁ → 0 < C₁ →
+      ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ C M s₀ : ℝ, 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧
       ∀ (k n k' l : ℕ) {ν : ℝ} (hν : 1 ≤ ν),
         let r : ℕ := 3 ^ k
         let R : ℝ := 2 ^ n
@@ -65,7 +66,7 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
         s ^ x / 10 ≤ R / r → R / r ≤ 10 * s ^ x →
         s ^ x ≤ R' / L → R' / L < 2 * s ^ x →
         M * Real.log s ≤ h → h ≤ 2 * s ^ (7 / 4 : ℝ) →
-        ∃ V : ℝ, c * h ≤ V ∧ V ≤ C * h ∧
+        ∃ V : ℝ, c₀ * h ≤ V ∧ V ≤ C₀ * h ∧
           let t := V / s ^ 2
           ‖A' - Matrix.diagonal ![1 + t, 1 + t, (1 + t)⁻¹, (1 + t)⁻¹]‖ ≤
             C * (d + h ^ 2 / s ^ 4 + Real.log s / (ν * s)) := by
@@ -74,12 +75,17 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
   obtain ⟨a, ha⟩ := exists_nat_gt (max 1 (3296 / S.beta))
   have ha₁ : 1 ≤ a := by exact_mod_cast (le_max_left _ _).trans ha.le
   have haβ : 3296 ≤ (a : ℝ) * S.beta := (div_le_iff₀ S.beta_pos).1 ((le_max_right _ _).trans ha.le)
+  obtain ⟨c₀, C₀, hc₀, hC₀, hleading⟩ :=
+    exists_uniform_planar_leading_bounds S E hcross hS P a ha₁ (by linarith only [haβ])
+  refine ⟨c₀, C₀, hc₀, hC₀, ?_⟩
+  intro c₁ C₁ hc₁ hC₁
   refine ⟨2 * a + 9, ?_⟩
   intro x hx
   have hx₁ : 1 ≤ x := by omega
   have hxβ : 3296 ≤ (x : ℝ) * S.beta :=
     haβ.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast (show a ≤ x by omega)) S.beta_pos.le)
-  obtain ⟨c, C, s₁, M₁, hc, hC, hs₁, hM₁, hcmp⟩ :=
+  obtain ⟨s₅, M₂, _, _, hlead⟩ := hleading x 10 hc₁
+  obtain ⟨_, C, s₁, M₁, _, hC, hs₁, hM₁, hcmp⟩ :=
     exists_planar_long_matrix_estimate_with_insertion_errors plane S E hcross hS P a ha₁
       (by linarith only [haβ]) x 4 10 le_rfl (by norm_num) hc₁
   obtain ⟨_, H, M, s₂, hH, hM, hs₂, hmix'⟩ :=
@@ -95,9 +101,11 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
   let s₀ := max s₁ (max s₂ (max s₃ (max s₄ (Real.exp 1))))
   have hT : 0 ≤ T := by dsimp only [T]; positivity
   have hC' : C ≤ C' := by dsimp only [C']; linarith only [hT, hC]
-  refine ⟨c / 2, C', M, s₀, by positivity, hC.trans_le hC', hM,
-    (by norm_num : (1 : ℝ) ≤ 12).trans (hs₁.trans (le_max_left _ _)), ?_⟩
+  refine ⟨C', max M M₂, max s₀ s₅, hC.trans_le hC', hM.trans_le (le_max_left _ _),
+    (by norm_num : (1 : ℝ) ≤ 12).trans (hs₁.trans
+      ((le_max_left _ _).trans (le_max_left _ _))), ?_⟩
   intro k n k' l ν hν r R L R' h Q U hν₀ g g' A s d A' hs hd hlo hhi hr₀ hr₁ hL₀ hL₁ hh₀ hh₁
+  obtain ⟨hs, hs₅'⟩ := max_le_iff.mp hs
   simp only [s₀, max_le_iff] at hs
   have hr : 0 < r := by positivity
   have hL : 0 < (L : ℝ) := by positivity
@@ -108,9 +116,10 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
   have h₁ := hν.trans hνs
   have h₀ := zero_lt_one.trans_le h₁
   have hlog := (Real.le_log_iff_exp_le h₀).2 hs.2.2.2.2
-  have hh := (mul_nonneg hM.le (zero_le_one.trans hlog)).trans hh₀
+  have hh₀' := (mul_le_mul_of_nonneg_right (le_max_left M M₂) (zero_le_one.trans hlog)).trans hh₀
+  have hh := (mul_nonneg hM.le (zero_le_one.trans hlog)).trans hh₀'
   obtain ⟨i, j, n₁, hk', hn, hnl, hL', _, _, hlow, hupp, _, hhalf, hlen, hupper⟩ :=
-    hmix' k k' n l hν hνs hs.2.1 hd₀ hd hlo hhi hr₀ hr₁ hL₁ hh₀ hA
+    hmix' k k' n l hν hνs hs.2.1 hd₀ hd hlo hhi hr₀ hr₁ hL₁ hh₀' hA
   let N : ℕ := 3 ^ i
   let W : ℕ := 3 ^ j
   let R₁ : ℝ := 2 ^ n₁
@@ -125,7 +134,7 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
   have hRk : R₁ / ((3 : ℕ) ^ (k + i) : ℕ) ≤ 10 * s ^ x := by
     rw [hk]
     exact hupp.le.trans (mul_le_mul_of_nonneg_right (by norm_num) (by positivity))
-  obtain ⟨m, w, _, hnm, hml, _, hm, hw, hwidth, hV, hV', hmat⟩ :=
+  obtain ⟨m, w, _, hnm, hml, hm₀, hm, hw, hwidth, _, _, hmat⟩ :=
     hcmp (k + i) k' n₁ l hν₀ (by omega) hs.1 hd₀ (by linarith only [hd])
       hscale₁ hRk hL₀ hL₁ hlen (hh'.trans hh₁)
   let μ := (L : ℝ)⁻¹ ^ 2 * s ^ (4 * 4)
@@ -133,10 +142,9 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
     weights ⌊averagingRadius a p⌋₊ z • translateLp D 2 z (planarDyadicObservable D p)
   let V := transverseEnergy D ψ / 2
   have hh'₀ : 0 ≤ h' := (div_nonneg hh (by norm_num : (0 : ℝ) ≤ 2)).trans hhalf
-  refine ⟨V, ?_, ?_, ?_⟩
-  · rw [div_mul_eq_mul_div, mul_div_assoc]
-    exact (mul_le_mul_of_nonneg_left hhalf hc.le).trans hV
-  · exact hV'.trans (mul_le_mul hC' hh' hh'₀ (hC.trans_le hC').le)
+  obtain ⟨hV, hV'⟩ := hlead hs₅' hlog hL hscale₁ hnm hml hm₀ hL₁
+    ((mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans hlog)).trans hh₀) hhalf hh'
+  refine ⟨V, hV, hV', ?_⟩
   let Q' := largeSquare (W * N) r (Nat.mul_pos hW hN) hr
   let v := comparisonV D 2 μ ψ 1 0
   let u := comparisonW D 2 μ ψ 1 0
@@ -191,6 +199,57 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
   have hmean : A' = mean Q' := congrArg mean hU
   rw [hmean]
   exact hnorm.trans hfin
+
+/-- Proposition 6.2 with one upper constant for the two estimates. -/
+theorem exists_planar_long_radius_comparison_of_balanced_limit
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
+    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
+    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (hmix : RaySpinka.ConditionalLocalMixing plane.model)
+    {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
+    ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ c C M s₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧
+      ∀ (k n k' l : ℕ) {ν : ℝ} (hν : 1 ≤ ν),
+        let r : ℕ := 3 ^ k
+        let R : ℝ := 2 ^ n
+        let L : ℕ := 3 ^ k'
+        let R' : ℝ := 2 ^ l
+        let h := Real.log (R' / R)
+        let Q := smallSquare r (by positivity)
+        let U := smallSquare L (by positivity)
+        let hν₀ := zero_lt_one.trans_le hν
+        let g := cellData (Iic (R - 2)) ⌈R⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil R])) Q 0
+        let g' := cellData (Iic (R' - 2)) ⌈R'⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil R'])) U 0
+        let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) ν hν₀ i j ∂law plane.model
+        let s := (A 2 2)⁻¹
+        let d := 2 * (A 0 0 * A 2 2 - 1)
+        let A' : Mat := fun i j => ∫ ω, normalizedCellMatrix4 U (g'.toFun ω) ν hν₀
+          (Real.sqrt s)⁻¹ i j ∂law plane.model
+        s₀ ≤ s → d ≤ 1 / 4 →
+        c₁ * s ^ (3 / 2 : ℝ) ≤ 1 + Real.log R → 1 + Real.log R ≤ C₁ * s ^ 2 →
+        s ^ x / 10 ≤ R / r → R / r ≤ 10 * s ^ x →
+        s ^ x ≤ R' / L → R' / L < 2 * s ^ x →
+        M * Real.log s ≤ h → h ≤ 2 * s ^ (7 / 4 : ℝ) →
+        ∃ V : ℝ, c * h ≤ V ∧ V ≤ C * h ∧
+          let t := V / s ^ 2
+          ‖A' - Matrix.diagonal ![1 + t, 1 + t, (1 + t)⁻¹, (1 + t)⁻¹]‖ ≤
+            C * (d + h ^ 2 / s ^ 4 + Real.log s / (ν * s)) := by
+  obtain ⟨c, C₀, hc, hC₀, hu⟩ := exists_planar_long_radius_comparison_uniform plane S E hcross hS P hmix
+  obtain ⟨x₀, hx⟩ := hu hc₁ hC₁
+  refine ⟨x₀, fun x h => ?_⟩
+  obtain ⟨C, M, s₀, hC, hM, hs₀, hcmp⟩ := hx x h
+  refine ⟨c, max C₀ C, M, s₀, hc, lt_of_lt_of_le hC₀ (le_max_left _ _), hM, hs₀, ?_⟩
+  intro k n k' l ν hν r R L R' h Q U hν₀ g g' A s d A' hs hd hlo hhi hr₀ hr₁ hL₀ hL₁ hh₀ hh₁
+  obtain ⟨V, hV, hV', hmat⟩ := hcmp k n k' l hν hs hd hlo hhi hr₀ hr₁ hL₀ hL₁ hh₀ hh₁
+  have hl := Real.log_nonneg (hs₀.trans hs)
+  have hpos := (mul_nonneg hM.le hl).trans hh₀
+  have hd₀ : 0 ≤ d := (planar_long_old_mean plane (show 0 < r by positivity) R hν₀).2.1
+  have hs' := zero_lt_one.trans_le (hs₀.trans hs)
+  exact ⟨V, hV, hV'.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos),
+    hmat.trans (mul_le_mul_of_nonneg_right (le_max_right _ _)
+      (show 0 ≤ d + h ^ 2 / s ^ 4 + Real.log s / (ν * s) by positivity))⟩
 
 end
 end SquareIce.FiniteCell.ShortInterval

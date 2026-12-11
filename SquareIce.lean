@@ -117,6 +117,9 @@ import SquareIce.Analysis.PlanarLongIntermediateScales
 import SquareIce.Analysis.PlanarLongMatrixEstimate
 import SquareIce.Analysis.PlanarLongMeanReplacement
 import SquareIce.Analysis.PlanarLongRadiusComparison
+import SquareIce.Analysis.PlanarLongLeading
+import SquareIce.Analysis.PlanarLongInitial
+import SquareIce.Analysis.PlanarMassiveCellEnergy
 import SquareIce.Analysis.PlanarLongScalarBounds
 import SquareIce.Analysis.PlanarLongScalarScales
 import SquareIce.Analysis.PlanarLongTrialEdgeBounds

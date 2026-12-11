@@ -1,0 +1,11 @@
+import SquareIce.Analysis.PlanarShortRadiusComparison
+import SquareIce.Analysis.PlanarLongRadiusComparison
+import SquareIce.Analysis.PlanarLongInitial
+import SquareIce.Analysis.PlanarMassiveCellEnergy
+
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_short_radius_comparison_above
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_uniform_planar_leading_bounds
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_long_radius_comparison_uniform
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_initial_mean_le
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_eventually_cell_bounds_of_offset
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_massive_cell_energy

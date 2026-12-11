@@ -576,7 +576,8 @@ private lemma log_at_intermediate_scale {s k n j m : ℕ} {u : ℝ} (hu : 0 < u)
     (hh : (2 : ℝ) ^ m / (3 : ℝ) ^ j < 2 * u ^ s) :
     0 < log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) ∧
       log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) <
-        log ((3 : ℝ) ^ j / (3 : ℝ) ^ k) + log 4 := by
+        log ((3 : ℝ) ^ j / (3 : ℝ) ^ k) + log 4 ∧
+      log ((3 : ℝ) ^ j / (3 : ℝ) ^ k) - log (5 / 2) ≤ log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) := by
   have h0 := log_cutoff_bounds hu hlo hhi
   have h1 := log_le_log (show 0 < u ^ s by positivity) hl
   have h2 := log_lt_log (show 0 < (2 : ℝ) ^ m / (3 : ℝ) ^ j by positivity) hh
@@ -593,13 +594,14 @@ private lemma log_at_intermediate_scale {s k n j m : ℕ} {u : ℝ} (hu : 0 < u)
   have h₅ : log (5 / 2 : ℝ) < log 3 := log_lt_log (by norm_num) (by norm_num)
   rw [log_div (by positivity) (by positivity), log_div (by positivity) (by positivity)]
   simp only [log_pow] at h0 h1 h2 h3 ⊢
-  constructor <;> linarith [h0.1, h0.2]
+  refine ⟨?_, ?_, ?_⟩ <;> linarith [h0.1, h0.2]
 
 /-- Iterate the completed comparisons and choose a cutoff at every sufficiently
 large triadic side. The two comparison estimates are local in the indices.
 The hypothesis on the intermediate side is the consequence of comparing a
 single new mean matrix with the old normalization. -/
-theorem exists_eventually_cell_bounds
+theorem exists_eventually_cell_bounds_of_offset
+    (offset : ℝ → ℝ) (hoff : ∀ u, 1 ≤ u → 0 ≤ offset u)
     (coefficient defect : ℕ → ℕ → ℝ) (s k₀ n₀ : ℕ) {S A B c C D : ℝ}
     (hS : 2 ≤ S) (hA : 0 < A) (hD : 0 ≤ D)
     (hc : c ≤ 1 / 8) (hcA : c ≤ A / 2) (hC : max 1 B ≤ C)
@@ -616,7 +618,7 @@ theorem exists_eventually_cell_bounds
         k < k' ∧ u ≤ u' ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
         A * (u' ^ 2 - u ^ 2) ≤ log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ∧
         log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ≤ B * (u' ^ 2 - u ^ 2) ∧
-        log ((3 : ℝ) ^ k' / (3 : ℝ) ^ k) + log 4 ≤ 2 * u ^ (7 / 4 : ℝ) ∧
+        log ((3 : ℝ) ^ k' / (3 : ℝ) ^ k) + offset u' + log 4 ≤ 2 * u ^ (7 / 4 : ℝ) ∧
         ScaleBounds s k' n' u' (defect k' n'))
     (hbetween : ∀ k n j m,
       let u := coefficient k n
@@ -624,6 +626,7 @@ theorem exists_eventually_cell_bounds
       c * u ^ (3 / 2 : ℝ) ≤ 1 + log ((2 : ℝ) ^ n) →
       1 + log ((2 : ℝ) ^ n) ≤ C * u ^ 2 →
       k < j → 0 < log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
+      offset u - log (5 / 2) ≤ log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
       log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) ≤ 2 * u ^ (7 / 4 : ℝ) →
       u ^ s ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ j →
       (2 : ℝ) ^ m / (3 : ℝ) ^ j < 2 * u ^ s →
@@ -649,7 +652,7 @@ theorem exists_eventually_cell_bounds
     let u := coefficient p.1 p.2
     let u' := coefficient q.1 q.2
     p.1 < q.1 ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
-      log ((3 : ℝ) ^ q.1 / (3 : ℝ) ^ p.1) + log 4 ≤ 2 * u ^ (7 / 4 : ℝ)
+      log ((3 : ℝ) ^ q.1 / (3 : ℝ) ^ p.1) + offset u' + log 4 ≤ 2 * u ^ (7 / 4 : ℝ)
   have hgood₀ : Good (k₀, n₀) := by
     simp [Good, u₀, L₀, hbase]
   have hwindow {p} (hp : Good p) := log_window hu₀ hp.1 hA hc hcA hC
@@ -701,7 +704,8 @@ theorem exists_eventually_cell_bounds
   have hU : 0 < U := by
     dsimp [U]
     linarith [le_max_left 1 B, log_pos (by norm_num : (1 : ℝ) < 2)]
-  have hside {j l : ℕ} (hj : j₀ ≤ j) (hl : k j ≤ l) (hl' : l ≤ k (j + 1)) :
+  have hside {j l : ℕ} (hj : j₀ ≤ j) (hl : k j ≤ l) (hl' : log ((3 : ℝ) ^ l) ≤
+      log ((3 : ℝ) ^ k (j + 1)) + offset (u (j + 1))) :
       L * (u j) ^ 2 ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) ≤ U * (u j) ^ 2 := by
     have hu : 1 ≤ u j := hu₀.trans (hgood j).1
     have hu' : 0 < u j := by linarith
@@ -725,9 +729,7 @@ theorem exists_eventually_cell_bounds
       nlinarith only [hlog.2, hcomparison, hJ, hterm, hextra, hscaled, hL₀, hu]
     have h₁ := log_le_log (show 0 < (3 : ℝ) ^ k j by positivity)
       (pow_le_pow_right₀ (by norm_num) hl)
-    have h₂ := log_le_log (show 0 < (3 : ℝ) ^ l by positivity)
-      (pow_le_pow_right₀ (by norm_num) hl')
-    refine ⟨hlower.trans h₁, h₂.trans ?_⟩
+    refine ⟨hlower.trans h₁, hl'.trans ?_⟩
     have hup := (hwindow (hgood j)).2
     have hgap := (hsteps j).2.2
     rw [log_div (by positivity) (by positivity)] at hgap
@@ -738,22 +740,39 @@ theorem exists_eventually_cell_bounds
     have h2 := mul_le_mul_of_nonneg_left hu2 hlog2.le
     dsimp only [U]
     linarith [hlog.1, log_nonneg (by norm_num : (1 : ℝ) ≤ 4)]
-  have hcover {l : ℕ} (hl : k j₀ ≤ l) :
-      ∃ j ≥ j₀, k j ≤ l ∧ l < k (j + 1) := by
-    have h : ∃ j, l < k j := ⟨l + 1, (Nat.lt_succ_self l).trans_le (hku _)⟩
+  let side (j : ℕ) := log ((3 : ℝ) ^ k j) + offset (u j)
+  have hside_ge (j : ℕ) : log ((3 : ℝ) ^ j) ≤ side j :=
+    (log_le_log (by positivity) (pow_le_pow_right₀ (by norm_num) (hku j))).trans
+      (le_add_of_nonneg_right (hoff _ (hu₀.trans (hgood j).1)))
+  obtain ⟨l₀, hl₀⟩ := exists_nat_gt (side j₀ / log 3)
+  have hcover {l : ℕ} (hl : l₀ ≤ l) :
+      ∃ j ≥ j₀, side j ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) < side (j + 1) := by
+    have hl' : side j₀ ≤ log ((3 : ℝ) ^ l) := by
+      rw [log_pow]
+      exact (div_le_iff₀ (log_pos (by norm_num : (1 : ℝ) < 3))).mp
+        (hl₀.le.trans (by exact_mod_cast hl))
+    have h : ∃ j, log ((3 : ℝ) ^ l) < side (j₀ + j) := by
+      refine ⟨l + 1, lt_of_lt_of_le ?_ (hside_ge (j₀ + (l + 1)))⟩
+      exact log_lt_log (by positivity) (pow_lt_pow_right₀ (by norm_num) (by omega))
     have hmin := Nat.find_spec h
-    have hj₀' : j₀ < Nat.find h := by
-      by_contra! hle
-      exact (not_lt_of_ge ((hkmono.monotone hle).trans hl)) hmin
-    obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : Nat.find h ≠ 0)
-    refine ⟨j, by omega, le_of_not_gt (Nat.find_min h (by omega)), ?_⟩
-    simpa only [hj, Nat.succ_eq_add_one] using hmin
+    have hn : Nat.find h ≠ 0 := by
+      intro he
+      rw [he, Nat.add_zero] at hmin
+      exact (not_lt.mpr hl') hmin
+    obtain ⟨i, hi⟩ := Nat.exists_eq_succ_of_ne_zero hn
+    refine ⟨j₀ + i, by omega, le_of_not_gt (Nat.find_min h (show i < Nat.find h by omega)), ?_⟩
+    simpa only [hi, Nat.succ_eq_add_one, Nat.add_assoc] using hmin
   let K := 1 + 2 * sqrt U + 2 / sqrt L + 5 * (2 : ℝ) ^ s + 2 * (D + 1)
   have hK : 0 < K := by dsimp [K]; positivity
-  refine ⟨K, hK, k j₀, ?_⟩
+  refine ⟨K, hK, l₀, ?_⟩
   intro l hl
-  obtain ⟨j, hj, hlj, hlj'⟩ := hcover hl
+  obtain ⟨j, hj, hgap, hlj'⟩ := hcover hl
   have hu : 1 ≤ u j := hu₀.trans (hgood j).1
+  have hlj : k j ≤ l := by
+    by_contra! hk
+    have hlt := log_lt_log (by positivity : 0 < (3 : ℝ) ^ l)
+      (pow_lt_pow_right₀ (by norm_num) hk)
+    exact (not_lt.mpr hgap) (hlt.trans_le (le_add_of_nonneg_right (hoff _ hu)))
   have hs0 := hside hj hlj hlj'.le
   have hdata : ∃ m, let v := coefficient l m
       u j / 2 ≤ v ∧ v ≤ 2 * u j ∧
@@ -769,13 +788,19 @@ theorem exists_eventually_cell_bounds
     · obtain ⟨m, hrl, hrh⟩ := exists_dyadic_cutoff l s hu
       have hmc := log_at_intermediate_scale (show 0 < u j by linarith) hlt
         (hgood j).2.1.radius_lower (hgood j).2.1.radius_upper hrl hrh
-      have hlog_side : log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) ≤
-          log ((3 : ℝ) ^ k (j + 1) / (3 : ℝ) ^ k j) :=
-        log_le_log (by positivity) (div_le_div_of_nonneg_right
-          (pow_le_pow_right₀ (by norm_num) hlj'.le) (by positivity))
+      have hupp := (hsteps j).2.2
+      have hside' : log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) + log 4 ≤ 2 * u j ^ (7 / 4 : ℝ) := by
+        rw [log_div (by positivity) (by positivity)] at hupp ⊢
+        dsimp only [side] at hlj'
+        linarith only [hupp, hlj']
+      have hlow : offset (u j) ≤ log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) := by
+        rw [log_div (by positivity) (by positivity)]
+        dsimp only [side] at hgap
+        linarith only [hgap]
       have hwin := hwindow (hgood j)
       have h := hbetween (k j) (n j) l m (hstart.trans (hgood j).1) (hgood j).2.1
-        hwin.1 hwin.2 hlt hmc.1 (by linarith [hmc.2, (hsteps j).2.2]) hrl hrh
+        hwin.1 hwin.2 hlt hmc.1 (by linarith only [hlow, hmc.2.2])
+        (hmc.2.1.le.trans hside') hrl hrh
       refine ⟨m, h.1, h.2.1, ?_, ?_, h.2.2.1, h.2.2.2.trans ?_⟩
       · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
       · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
@@ -845,6 +870,53 @@ theorem exists_eventually_cell_bounds
       rw [← mul_assoc, mul_comm (D + 1)]
       exact mul_le_mul_of_nonneg_right hK4 (rpow_nonneg hv0.le _)))
 
+
+/-- Iterate the completed comparisons and choose a cutoff at every sufficiently
+large triadic side. The two comparison estimates are local in the indices.
+The hypothesis on the intermediate side is the consequence of comparing a
+single new mean matrix with the old normalization. -/
+theorem exists_eventually_cell_bounds
+    (coefficient defect : ℕ → ℕ → ℝ) (s k₀ n₀ : ℕ) {S A B c C D : ℝ}
+    (hS : 2 ≤ S) (hA : 0 < A) (hD : 0 ≤ D)
+    (hc : c ≤ 1 / 8) (hcA : c ≤ A / 2) (hC : max 1 B ≤ C)
+    (hstart : S ≤ coefficient k₀ n₀)
+    (hbase : ScaleBounds s k₀ n₀ (coefficient k₀ n₀) (defect k₀ n₀))
+    (hinitL : (coefficient k₀ n₀) ^ (3 / 2 : ℝ) / 2 ≤ 1 + log ((2 : ℝ) ^ n₀))
+    (hinitU : 1 + log ((2 : ℝ) ^ n₀) ≤ (coefficient k₀ n₀) ^ 2)
+    (hstep : ∀ k n,
+      let u := coefficient k n
+      S ≤ u → ScaleBounds s k n u (defect k n) →
+      c * u ^ (3 / 2 : ℝ) ≤ 1 + log ((2 : ℝ) ^ n) →
+      1 + log ((2 : ℝ) ^ n) ≤ C * u ^ 2 →
+      ∃ k' n', let u' := coefficient k' n'
+        k < k' ∧ u ≤ u' ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
+        A * (u' ^ 2 - u ^ 2) ≤ log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ∧
+        log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ≤ B * (u' ^ 2 - u ^ 2) ∧
+        log ((3 : ℝ) ^ k' / (3 : ℝ) ^ k) + log 4 ≤ 2 * u ^ (7 / 4 : ℝ) ∧
+        ScaleBounds s k' n' u' (defect k' n'))
+    (hbetween : ∀ k n j m,
+      let u := coefficient k n
+      S ≤ u → ScaleBounds s k n u (defect k n) →
+      c * u ^ (3 / 2 : ℝ) ≤ 1 + log ((2 : ℝ) ^ n) →
+      1 + log ((2 : ℝ) ^ n) ≤ C * u ^ 2 →
+      k < j → 0 < log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
+      log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) ≤ 2 * u ^ (7 / 4 : ℝ) →
+      u ^ s ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ j →
+      (2 : ℝ) ^ m / (3 : ℝ) ^ j < 2 * u ^ s →
+      u / 2 ≤ coefficient j m ∧ coefficient j m ≤ 2 * u ∧
+        0 ≤ defect j m ∧ defect j m ≤ D * u ^ (-(1 / 2) : ℝ)) :
+    ∃ K > (0 : ℝ), ∃ k₁ : ℕ, ∀ k ≥ k₁, ∃ n : ℕ,
+      let u := coefficient k n
+      K⁻¹ * sqrt (log ((3 : ℝ) ^ k)) ≤ u ∧
+      u ≤ K * sqrt (log ((3 : ℝ) ^ k)) ∧
+      K⁻¹ * u ^ s ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k ∧
+      (2 : ℝ) ^ n / (3 : ℝ) ^ k ≤ K * u ^ s ∧
+      0 ≤ defect k n ∧ defect k n ≤ K * u ^ (-(1 / 2) : ℝ) := by
+  apply exists_eventually_cell_bounds_of_offset (fun _ => 0) (fun _ _ => le_rfl)
+    coefficient defect s k₀ n₀ hS hA hD hc hcA hC hstart hbase hinitL hinitU
+  · simpa only [add_zero] using hstep
+  · intro k n j m u hu hb hl hh hj hlog _ hlog' hr hr'
+    exact hbetween k n j m hu hb hl hh hj hlog hlog' hr hr'
 
 /-- Choose the initial side and cutoff at symmetric rate ν. -/
 theorem exists_initial_triadic_dyadic (s : ℕ) {ν : ℝ}
