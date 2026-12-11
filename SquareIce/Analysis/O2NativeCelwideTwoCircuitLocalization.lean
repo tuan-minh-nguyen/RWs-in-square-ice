@@ -1,5 +1,4 @@
 import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
-import SquareIce.TorusLimit.GeometricHighestPathInterface
 import SquareIce.TorusLimit.PlanarExternalEnclosure
 import SquareIce.TorusLimit.PlanarExternalNoncrossing
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification

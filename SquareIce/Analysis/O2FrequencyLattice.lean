@@ -1,5 +1,5 @@
 import SquareIce.Analysis.O2FiniteSpectralDensity
-import SquareIce.InfiniteVolume.StreamResolventMultiplier
+import SquareIce.InfiniteVolume.Basic
 
 /-! Exact lattice and torus-frequency identifications, independent of the cutoff law. -/
 

@@ -1,4 +1,5 @@
 import SquareIce.Analysis.O2ForwardProjection
+import SquareIce.Analysis.O2ProjectionFatou
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 

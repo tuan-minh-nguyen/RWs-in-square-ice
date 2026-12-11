@@ -1,7 +1,6 @@
 import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.RealRadiusCutoffSignEvaluation
-import SquareIce.Components.CoherentE3Consumer
-import SquareIce.Components.MarkedComponentConditionalExpectation
+import SquareIce.Components.SelectedSpinMeasurability
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
 /-!
@@ -401,3 +400,106 @@ theorem planarCutoff_mul_eq_zero_of_dist_of_coherentSigns {D : StationaryModel}
 
 end
 end SquareIce.ComponentBandBridge.RealRadiusCutoff
+
+namespace SquareIce.Analysis.RealRadiusCutoffSpectral
+
+open SquareIce.Components SquareIce.InfiniteVolume PhaseAugmented
+open SquareIce.ComponentBandBridge SquareIce.ComponentBandBridge.RealRadiusCutoff
+open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
+open AugmentedCutoffSpectral
+open scoped InnerProduct ComplexConjugate
+open InnerProductSpace
+
+noncomputable section
+
+private lemma inner_translate_eq_zero (D : StationaryModel)
+    {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (x y : Lattice)
+    (hzero : ∀ u v : Lattice, lInfinityDist u v = lInfinityDist x y →
+      (∫ ω, value I M u ω * value J M v ω ∂D.π) = 0) :
+    ⟪translateLp D 2 x (observable D I M hI),
+      translateLp D 2 y (observable D J M hJ)⟫_ℂ = 0 := by
+  let V := translateLp D 2 x (observable D I M hI)
+  let W := translateLp D 2 y (observable D J M hJ)
+  let r : PhaseAugmented.Ω → ℝ := fun a => phaseValue I M a.2 x a.1 * phaseValue J M a.2 y a.1
+  have hrep : (fun a => ⟪V a, W a⟫_ℂ) =ᵐ[law D] fun a => (r a : ℂ) := by
+    filter_upwards [translateLp_observable D hI x, translateLp_observable D hJ y] with a hi hj
+    dsimp only [V, W]
+    rw [hi, hj]
+    simp only [RCLike.inner_apply, Complex.conj_ofReal, r]
+    norm_cast
+    ring
+  have hcomp := (L2.integrable_inner (𝕜 := ℂ) V W).congr hrep
+  change ⟪V, W⟫_ℂ = 0
+  rw [L2.inner_def, integral_congr_ae hrep, integral_prod_symm _ hcomp]
+  have hphase (σ : Phase) : (∫ ω, (r (ω, σ) : ℂ) ∂D.π) = 0 := by
+    let z := phaseAnchor σ
+    let f := fun ω => value I M (x - z) ω * value J M (y - z) ω
+    have hf : (∫ ω, f ω ∂D.π) = 0 :=
+      hzero (x - z) (y - z) (by simp [lInfinityDist, sub_eq_add_neg])
+    change (∫ ω, (f (translate z ω) : ℂ) ∂D.π) = 0
+    rw [integral_complex_ofReal]
+    have hshift : (∫ ω, f (translate z ω) ∂D.π) = ∫ ω, f ω ∂D.π :=
+      MeasurePreserving.integral_comp' (f := translateEquiv z) (D.stationary z) f
+    exact (congrArg Complex.ofReal (hshift.trans hf)).trans Complex.ofReal_zero
+  simp_rw [hphase, integral_zero]
+
+theorem inner_translate_eq_zero_of_dist {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    {x y : Lattice} (hxy : (M : ℝ) < lInfinityDist x y) :
+    ⟪translateLp D 2 x (observable D I M hI),
+      translateLp D 2 y (observable D I M hI)⟫_ℂ = 0 :=
+  inner_translate_eq_zero D hI hI x y (fun _ _ h =>
+    integral_value_mul_eq_zero_of_dist S hfinite hI (h.symm ▸ hxy))
+
+theorem inner_translate_eq_zero_of_disjoint {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : Disjoint I J) (x y : Lattice) :
+    ⟪translateLp D 2 x (observable D I M hI),
+      translateLp D 2 y (observable D J M hJ)⟫_ℂ = 0 :=
+  inner_translate_eq_zero D hI hJ x y (fun u v _ =>
+    integral_value_mul_eq_zero_of_disjoint S hfinite hI hJ hIJ u v)
+
+/-- The second moments add for disjoint selections of radii. -/
+theorem norm_observable_union_sq {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
+    (hU : I ∪ J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : Disjoint I J) :
+    ‖observable D (I ∪ J) M hU‖ ^ 2 =
+      ‖observable D I M hI‖ ^ 2 + ‖observable D J M hJ‖ ^ 2 := by
+  have h := inner_translate_eq_zero_of_disjoint S hfinite hI hJ hIJ 0 0
+  rw [translateLp_zero, translateLp_zero] at h
+  rw [observable_union D hI hJ hU hIJ]
+  simpa only [pow_two] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h
+
+theorem norm_observable_sq_le_of_subset {D : StationaryModel}
+    (S : CoherentE3Input D)
+    (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
+    (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : I ⊆ J) :
+    ‖observable D I M hI‖ ^ 2 ≤ ‖observable D J M hJ‖ ^ 2 := by
+  have hd : Disjoint I (J \ I) := Set.disjoint_left.mpr (fun _ hi hj => hj.2 hi)
+  have he : I ∪ (J \ I) = J := by
+    ext r
+    constructor
+    · rintro (hi | hj)
+      · exact hIJ hi
+      · exact hj.1
+    · intro hj
+      by_cases hi : r ∈ I
+      · exact Or.inl hi
+      · exact Or.inr ⟨hj, hi⟩
+  have h := norm_observable_union_sq S hfinite hI (fun _ h => hJ h.1)
+    (he.symm ▸ hJ) hd
+  simp only [he] at h
+  rw [h]
+  exact le_add_of_nonneg_right (sq_nonneg _)
+
+end
+end SquareIce.Analysis.RealRadiusCutoffSpectral

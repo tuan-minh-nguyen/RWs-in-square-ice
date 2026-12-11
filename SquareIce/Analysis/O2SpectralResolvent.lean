@@ -1,6 +1,6 @@
 import SquareIce.Analysis.O2FiniteSpectralDensity
 import SquareIce.Analysis.O2FrequencyLattice
-import SquareIce.Analysis.NonperiodicWalkEnergy
+import SquareIce.InfiniteVolume.PhaseStreamResolvent
 
 /-!
 # Fourier transform of the actual massive resolvent
@@ -23,7 +23,6 @@ open InfiniteVolume.PhaseAugmented.StreamResolvent
 open SquareIce.MassiveHeat
 open SquareIce.Analysis.O2FiniteSpectralDensity
 open SquareIce.Analysis.O2CutoffSpectralDensity
-open SquareIce.Analysis.NonperiodicWalkEnergy
 
 noncomputable section
 

@@ -599,3 +599,28 @@ theorem exists_cumulativeOriginalNormalizedValue_log_bound
 
 end
 end SquareIce.ComponentBandBridge.ActualNormalizedSourceEnergy
+
+namespace SquareIce.ComponentBandBridge.CompatibleO1.CoherentSomeChangingBand
+
+open Components InfiniteVolume ComponentNormalized ComponentConditionalOrthogonality
+open PhysicalComponentConditionalMoments
+
+noncomputable section
+
+/-- The conditional physical moment is nonnegative on every environment. -/
+theorem physicalSameScaleMoment_self_nonneg
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (n : ℕ) (x : Lattice) (ω : Environment) :
+    0 ≤ physicalSameScaleMoment D hfinite n x x ω := by
+  classical
+  by_cases hgood : GoodSeeds (commonDyadicCylinder D hfinite n n x x) ω
+  · rw [physicalSameScaleMoment_of_good D hfinite n x x hgood]
+    exact componentMoment_self_nonneg (dyadicScale n) _ hgood x
+  · unfold physicalSameScaleMoment
+    dsimp only
+    rw [dif_neg hgood]
+
+end
+
+end SquareIce.ComponentBandBridge.CompatibleO1.CoherentSomeChangingBand

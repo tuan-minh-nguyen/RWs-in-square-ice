@@ -6,7 +6,8 @@ import SquareIce.TorusLimit.PlanarExternalNoncrossing
 import SquareIce.TorusLimit.PlaneAgreementComponents
 import SquareIce.TorusLimit.DKKLMIntermediateLevelNesting
 import SquareIce.TorusLimit.ActualComponentPotentialValues
-import SquareIce.Components.EnclosingCircuitProbability
+import SquareIce.Components.EnclosingCircuitGeometry
+import SquareIce.TorusLimit.PartialCircuitBlocking
 
 /-!
 # Jordan enclosure by an actual exhaustive exterior circuit

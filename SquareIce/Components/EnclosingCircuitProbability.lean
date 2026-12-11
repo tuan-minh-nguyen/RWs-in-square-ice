@@ -1,3 +1,4 @@
+import SquareIce.Components.EnclosingCircuitGeometry
 import SquareIce.Components.ActualProtectiveCircuitOrientation
 import SquareIce.Components.ComponentNormalizedProtectiveTail
 import SquareIce.TorusLimit.PolarGeometry
@@ -25,45 +26,6 @@ open SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail
 namespace SquareIce.ComponentBandBridge.O1O3ProtectiveBatch
 
 noncomputable section
-
-/-- Two points in the same centered box are within twice its radius. -/
-theorem mem_centeredFaceBox_twice {a v z : Lattice} {R : ℕ}
-    (hv : v ∈ centeredFaceBox a R) (hz : z ∈ centeredFaceBox a R) :
-    z ∈ centeredFaceBox v (2 * R) := by
-  rw [mem_centeredFaceBox] at hv hz ⊢
-  push_cast
-  omega
-
-/-- An enclosing agreement circuit can be regarded as a circuit about
- each enclosed point, with no inner-radius requirement. -/
-theorem circuitInAnnulus_recenter_zero {a v : Lattice} {r R : ℕ}
-    {γ : List Lattice} (hann : CircuitInAnnulus a r R γ)
-    (hv : v ∈ centeredFaceBox a R) :
-    CircuitInAnnulus v 0 (2 * R) γ := by
-  apply List.forall_iff_forall_mem.mpr
-  intro z hz
-  exact ⟨mem_centeredFaceBox_twice hv
-    ((List.forall_iff_forall_mem.mp hann z hz).1), Nat.zero_le _⟩
-
-/-- A single enclosing circuit traps the native component at each
- enclosed lattice point, with radius at most `1 + 4R`. -/
-theorem dualRadius_le_of_enclosing_circuit
-    {h : Lattice → ℤ} {a v : Lattice} {κ : ℤ} {γ : List Lattice}
-    {r R : ℕ} (C : SignedAgreementCircuit h κ γ)
-    (hann : CircuitInAnnulus a r R γ)
-    (hv : v ∈ centeredFaceBox a R)
-    (hin : Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon C))
-    (hf : (complementComponent h v).Finite) :
-    dualRadius h v hf ≤ 1 + 4 * (R : ℝ) := by
-  have hsep := circuitSeparates_of_mem_boundedComplementInterior C
-    (circuitInAnnulus_recenter_zero hann hv) hin
-  have hfill := planeFill_subset_closedBall_of_complement_subset hf
-    (complementComponent_subset_centeredFaceBox_of_circuitSeparates hsep)
-  have hdiam := Metric.diam_le_of_subset_closedBall (by positivity :
-      0 ≤ ((2 * R : ℕ) : ℝ)) hfill
-  unfold dualRadius
-  push_cast at hdiam
-  linarith
 
 /-- Two seeds of one actual finite component have the same dual radius. -/
 theorem dualRadius_eq_of_mem
@@ -169,34 +131,6 @@ private theorem latticeRadius_le_of_mem_centeredFaceBox {a z : Lattice} {R : ℕ
   have h2 : |z.2 - a.2| ≤ (R : ℤ) := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
   rw [Int.abs_eq_natAbs] at h1 h2
   exact max_le (by exact_mod_cast h1) (by exact_mod_cast h2)
-
-/-- An ordinary step from the bounded Jordan side stays on that side unless
- it ends at a circuit vertex. -/
-theorem mem_boundedComplementInterior_of_adjacent_of_not_mem
-    {h : Lattice → ℤ} {κ : ℤ} {γ : List Lattice}
-    (C : SignedAgreementCircuit h κ γ) {x y : Lattice}
-    (hx : Pick.toReal x ∈ boundedComplementInterior (agreementCircuitPolygon C))
-    (hxy : Adjacent x y) (hy : y ∉ γ) :
-    Pick.toReal y ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
-  by_contra hy'
-  exact hy (TorusLimit.DKKLMAuxiliary.mem_circuit_of_adjacent_inside_outside
-    C hxy hx hy')
-
-/-- Jordan enclosure propagates along an ordinary path in a set disjoint
- from the actual signed circuit. -/
-theorem mem_boundedComplementInterior_of_path
-    {h : Lattice → ℤ} {κ : ℤ} {γ : List Lattice}
-    (C : SignedAgreementCircuit h κ γ) {a y : Lattice}
-    (ha : Pick.toReal a ∈ boundedComplementInterior (agreementCircuitPolygon C))
-    (S : Set Lattice) (hd : ∀ w ∈ S, w ∉ γ)
-    (hp : Relation.ReflTransGen
-      (fun u w : Lattice => Adjacent u w ∧ u ∈ S ∧ w ∈ S) a y) :
-    Pick.toReal y ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
-  induction hp with
-  | refl => exact ha
-  | @tail _ w _ hstep ih =>
-    exact mem_boundedComplementInterior_of_adjacent_of_not_mem C ih hstep.1
-      (hd w hstep.2.2)
 
 /-- The inner signed circuit of either nested orientation protects every
  ordinary path whose carrier lies strictly inside its inner box. -/

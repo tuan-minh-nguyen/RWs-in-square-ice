@@ -22,29 +22,6 @@ namespace SquareIce.PartialCircuitBlocking
 
 open SquareIce TorusLimit
 
-/-- The edge between two consecutive list entries is an existing polyline
-`Consecutive` witness. -/
-theorem consecutive_getElem {γ : List (ℤ × ℤ)} {k : ℕ} (hk : k + 1 < γ.length) :
-    Consecutive γ γ[k] γ[k + 1] := by
-  have hk0 : k < γ.length := by omega
-  refine ⟨γ.take k, γ.drop (k + 2), ?_⟩
-  calc
-    γ = γ.take k ++ γ.drop k := (List.take_append_drop k γ).symm
-    _ = γ.take k ++ (γ[k] :: γ.drop (k + 1)) := by
-      rw [List.drop_eq_getElem_cons hk0]
-    _ = γ.take k ++ γ[k] :: γ[k + 1] :: γ.drop (k + 2) := by
-      rw [List.drop_eq_getElem_cons hk]
-
-/-- Every boundary point of an actual signed circuit belongs to the polyline
-trace of its original closed list. -/
-theorem agreementCircuitPolygon_boundary_subset_pathTrace
-    {h : (ℤ × ℤ) → ℤ} {κ : ℤ} {γ : List (ℤ × ℤ)}
-    (C : SignedAgreementCircuit h κ γ) :
-    (agreementCircuitPolygon C).boundary ⊆ PathTrace γ := by
-  intro p hp
-  obtain ⟨k, hk, hpk⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hp
-  exact ⟨γ[k], γ[k + 1], consecutive_getElem hk, hpk⟩
-
 /-- Two signed diagonal paths whose polylines meet have a common vertex.
 This uses only their selected parity and diagonal adjacency, not their signs. -/
 theorem exists_common_vertex_of_signedAgreementPath_trace_intersection

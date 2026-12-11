@@ -176,3 +176,62 @@ theorem nonempty_inter_pathTrace_of_winding_ne_of_boundary_subset
   exact ⟨x, hxγ, hboundary hxP⟩
 
 end SquareIce.RaySpinka.PlanarDuality
+
+namespace SquareIce.PartialCircuitBlocking
+
+open SquareIce TorusLimit RaySpinka.PlanarDuality
+
+/-- The edge between two consecutive list entries is an existing polyline
+`Consecutive` witness. -/
+theorem consecutive_getElem {γ : List (ℤ × ℤ)} {k : ℕ} (hk : k + 1 < γ.length) :
+    Consecutive γ γ[k] γ[k + 1] := by
+  have hk0 : k < γ.length := by omega
+  refine ⟨γ.take k, γ.drop (k + 2), ?_⟩
+  calc
+    γ = γ.take k ++ γ.drop k := (List.take_append_drop k γ).symm
+    _ = γ.take k ++ (γ[k] :: γ.drop (k + 1)) := by
+      rw [List.drop_eq_getElem_cons hk0]
+    _ = γ.take k ++ γ[k] :: γ[k + 1] :: γ.drop (k + 2) := by
+      rw [List.drop_eq_getElem_cons hk]
+
+/-- Every boundary point of an actual signed circuit belongs to the polyline
+trace of its original closed list. -/
+theorem agreementCircuitPolygon_boundary_subset_pathTrace
+    {h : (ℤ × ℤ) → ℤ} {κ : ℤ} {γ : List (ℤ × ℤ)}
+    (C : SignedAgreementCircuit h κ γ) :
+    (agreementCircuitPolygon C).boundary ⊆ PathTrace γ := by
+  intro p hp
+  obtain ⟨k, hk, hpk⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hp
+  exact ⟨γ[k], γ[k + 1], consecutive_getElem hk, hpk⟩
+
+end SquareIce.PartialCircuitBlocking
+
+namespace SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope
+
+open InfiniteVolume
+
+private theorem consecutivePair_getElem_succ (γ : List Lattice) {i : ℕ}
+    (hi : i + 1 < γ.length) : ConsecutivePair γ γ[i] γ[i + 1] := by
+  have hi0 : i < γ.length := by omega
+  refine ⟨γ.take i, γ.drop (i + 2), ?_⟩
+  calc
+    γ = γ.take i ++ γ.drop i := (List.take_append_drop i γ).symm
+    _ = γ.take i ++ γ[i] :: γ.drop (i + 1) := by rw [List.drop_eq_getElem_cons hi0]
+    _ = γ.take i ++ γ[i] :: γ[i + 1] :: γ.drop (i + 2) := by rw [List.drop_eq_getElem_cons hi]
+
+/-- Every vertex of a list with at least two entries is incident to a
+consecutive pair. -/
+theorem exists_consecutivePair_of_mem_of_one_lt_length {γ : List Lattice}
+    (hγ : 1 < γ.length) {z : Lattice} (hz : z ∈ γ) :
+    ∃ u v : Lattice, (ConsecutivePair γ u v ∨ ConsecutivePair γ v u) ∧
+      (z = u ∨ z = v) := by
+  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hz
+  by_cases hsucc : i + 1 < γ.length
+  · exact ⟨γ[i], γ[i + 1], Or.inl (consecutivePair_getElem_succ γ hsucc), Or.inl rfl⟩
+  · have hipos : 0 < i := by omega
+    have hpred : i - 1 + 1 = i := Nat.sub_add_cancel hipos
+    have hprev : i - 1 + 1 < γ.length := by omega
+    refine ⟨γ[i - 1], γ[i], Or.inl ?_, Or.inr rfl⟩
+    simpa only [hpred] using consecutivePair_getElem_succ γ hprev
+
+end SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.HighestEnvelope

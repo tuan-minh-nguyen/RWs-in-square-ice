@@ -1,4 +1,5 @@
-import SquareIce.TorusLimit.NondegenerateSurroundingCircuitBridge
+import SquareIce.Components.EnclosingCircuitGeometry
+import SquareIce.Components.CircuitGeometry
 
 set_option warningAsError true
 

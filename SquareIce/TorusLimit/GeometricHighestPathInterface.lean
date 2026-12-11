@@ -22,30 +22,6 @@ private theorem mem_of_pair {γ : List Lattice} {u v : Lattice}
     (h : ConsecutivePair γ u v ∨ ConsecutivePair γ v u) : u ∈ γ ∧ v ∈ γ :=
   h.elim mem_of_consecutivePair (fun h => (mem_of_consecutivePair h).symm)
 
-private theorem consecutivePair_getElem_succ (γ : List Lattice) {i : ℕ}
-    (hi : i + 1 < γ.length) : ConsecutivePair γ γ[i] γ[i + 1] := by
-  have hi0 : i < γ.length := by omega
-  refine ⟨γ.take i, γ.drop (i + 2), ?_⟩
-  calc
-    γ = γ.take i ++ γ.drop i := (List.take_append_drop i γ).symm
-    _ = γ.take i ++ γ[i] :: γ.drop (i + 1) := by rw [List.drop_eq_getElem_cons hi0]
-    _ = γ.take i ++ γ[i] :: γ[i + 1] :: γ.drop (i + 2) := by rw [List.drop_eq_getElem_cons hi]
-
-/-- Every vertex of a list with at least two entries is incident to a
-consecutive pair. -/
-theorem exists_consecutivePair_of_mem_of_one_lt_length {γ : List Lattice}
-    (hγ : 1 < γ.length) {z : Lattice} (hz : z ∈ γ) :
-    ∃ u v : Lattice, (ConsecutivePair γ u v ∨ ConsecutivePair γ v u) ∧
-      (z = u ∨ z = v) := by
-  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hz
-  by_cases hsucc : i + 1 < γ.length
-  · exact ⟨γ[i], γ[i + 1], Or.inl (consecutivePair_getElem_succ γ hsucc), Or.inl rfl⟩
-  · have hipos : 0 < i := by omega
-    have hpred : i - 1 + 1 = i := Nat.sub_add_cancel hipos
-    have hprev : i - 1 + 1 < γ.length := by omega
-    refine ⟨γ[i - 1], γ[i], Or.inl ?_, Or.inr rfl⟩
-    simpa only [hpred] using consecutivePair_getElem_succ γ hprev
-
 /-- On the canonical square-ice auxiliary state, every signed agreement
 diagonal indexes an open edge with the same sign. -/
 theorem actualSignedOpen_of_agreementDiagonal (hL : Even L)

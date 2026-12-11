@@ -212,11 +212,11 @@ theorem setIntegral_mul_eq_zero_of_condExp_eq_zero
     _ = ∫ ω, (μ[(c * B) | m]) ω ∂μ := (integral_condExp hm).symm
     _ = 0 := by rw [integral_congr_ae hz]; simp
 
-/-- Expected change of the old normalized energy evaluated at a random datum.
-The conditioning may retain both the old matrix and the datum. -/
-theorem abs_integral_normalized_cutoff_quadratic_change_le
-    {Ω : Type*} {m₀ m : MeasurableSpace Ω} {μ : @Measure Ω m₀} [IsFiniteMeasure μ]
-    (hm : m ≤ m₀) {G : Set Ω} (hG : MeasurableSet[m] G)
+/-- The expected change of the normalized cell energy when the integrated
+linear term vanishes on the event of constant cutoff increment. -/
+theorem abs_integral_normalized_cutoff_quadratic_change_le_of_setIntegral_zero
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {G : Set Ω} (hG₀ : MeasurableSet G)
     (A A' : Ω → Mat) (c : Ω → ℝ) {ν s : ℝ} (hν : 0 < ν) (hs : 0 < s)
     (p q : Ω → Plane) :
     let x ω := datumCoord (normalizedDatum s (p ω) (q ω))
@@ -225,19 +225,17 @@ theorem abs_integral_normalized_cutoff_quadratic_change_le
     (∀ ω ∈ G, A' ω = (shearMatrix (c ω))ᴴ * A ω * shearMatrix (c ω)) →
     (∀ ω ∈ G, ∀ v : Plane, let E := star (fluxCoord v) ⬝ᵥ (A ω *ᵥ fluxCoord v)
       0 ≤ E ∧ E ≤ ν⁻¹ * planeNormSq v) →
-    StronglyMeasurable[m] L → IntegrableOn (fun ω => c ω * L ω) G μ →
-    Integrable c μ → μ[c | m] =ᵐ[μ] 0 →
+    IntegrableOn (fun ω => c ω * L ω) G μ →
+    (∫ ω in G, c ω * L ω ∂μ) = 0 →
     Integrable (fun ω => c ω ^ 2 * planeNormSq (p ω)) μ →
     MemLp Δ 2 μ →
     |∫ ω, Δ ω ∂μ| ≤ (4 * ν⁻¹ / s) * (∫ ω, c ω ^ 2 * planeNormSq (p ω) ∂μ) +
       Real.sqrt (∫ ω, Δ ω ^ 2 ∂μ) * Real.sqrt (μ.real Gᶜ) := by
-  intro x L Δ hA hqq hLm hLi hc hcenter hmoment hΔ
+  intro x L Δ hA hqq hLi hLzero hmoment hΔ
   let k := 4 * ν⁻¹ / s
   let f ω := c ω ^ 2 * planeNormSq (p ω)
   have hk : 0 ≤ k := by dsimp [k]; positivity
-  have hG₀ := hm G hG
   have hΔi := hΔ.integrable (by norm_num)
-  have hLzero := setIntegral_mul_eq_zero_of_condExp_eq_zero hm hG hLm hc hLi hcenter
   have hfx (ω : Ω) : 0 ≤ f ω := mul_nonneg (sq_nonneg _) (planeNormSq_nonneg _)
   have hbounds (ω : Ω) (hω : ω ∈ G) :
       c ω * L ω ≤ Δ ω ∧ Δ ω ≤ c ω * L ω + k * f ω := by
@@ -273,8 +271,33 @@ theorem abs_integral_normalized_cutoff_quadratic_change_le
     rw [← Real.norm_eq_abs]
     refine (norm_integral_le_integral_norm _).trans ?_
     simpa only [Real.norm_eq_abs, sq_abs] using
-      @integral_restrict_le_l2_mul_sqrt_measure Ω m₀ μ _ _ hΔ.norm Gᶜ hG₀.compl
+      @integral_restrict_le_l2_mul_sqrt_measure Ω _ μ _ _ hΔ.norm Gᶜ hG₀.compl
   rw [← integral_add_compl hG₀ hΔi]
   exact (abs_add_le _ _).trans (add_le_add ((abs_of_nonneg hGnon).trans_le hGle) hbad)
+
+/-- Expected change of the old normalized energy evaluated at a random datum.
+The conditioning may retain both the old matrix and the datum. -/
+theorem abs_integral_normalized_cutoff_quadratic_change_le
+    {Ω : Type*} {m₀ m : MeasurableSpace Ω} {μ : @Measure Ω m₀} [IsFiniteMeasure μ]
+    (hm : m ≤ m₀) {G : Set Ω} (hG : MeasurableSet[m] G)
+    (A A' : Ω → Mat) (c : Ω → ℝ) {ν s : ℝ} (hν : 0 < ν) (hs : 0 < s)
+    (p q : Ω → Plane) :
+    let x ω := datumCoord (normalizedDatum s (p ω) (q ω))
+    let L ω := star (x ω) ⬝ᵥ ((shearGeneratorᴴ * A ω + A ω * shearGenerator) *ᵥ x ω)
+    let Δ ω := star (x ω) ⬝ᵥ (A' ω *ᵥ x ω) - star (x ω) ⬝ᵥ (A ω *ᵥ x ω)
+    (∀ ω ∈ G, A' ω = (shearMatrix (c ω))ᴴ * A ω * shearMatrix (c ω)) →
+    (∀ ω ∈ G, ∀ v : Plane, let E := star (fluxCoord v) ⬝ᵥ (A ω *ᵥ fluxCoord v)
+      0 ≤ E ∧ E ≤ ν⁻¹ * planeNormSq v) →
+    StronglyMeasurable[m] L → IntegrableOn (fun ω => c ω * L ω) G μ →
+    Integrable c μ → μ[c | m] =ᵐ[μ] 0 →
+    Integrable (fun ω => c ω ^ 2 * planeNormSq (p ω)) μ →
+    MemLp Δ 2 μ →
+    |∫ ω, Δ ω ∂μ| ≤ (4 * ν⁻¹ / s) * (∫ ω, c ω ^ 2 * planeNormSq (p ω) ∂μ) +
+      Real.sqrt (∫ ω, Δ ω ^ 2 ∂μ) * Real.sqrt (μ.real Gᶜ) := by
+  intro x L Δ hA hqq hLm hLi hc hcenter hmoment hΔ
+  exact @abs_integral_normalized_cutoff_quadratic_change_le_of_setIntegral_zero
+    Ω m₀ μ _ G (hm G hG)
+    A A' c ν s hν hs p q hA hqq hLi
+    (setIntegral_mul_eq_zero_of_condExp_eq_zero hm hG hLm hc hLi hcenter) hmoment hΔ
 
 end SquareIce.FiniteCell.ShortInterval

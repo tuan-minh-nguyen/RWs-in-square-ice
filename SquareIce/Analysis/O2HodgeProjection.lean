@@ -1,4 +1,5 @@
 import SquareIce.Analysis.O2ForwardProjection
+import SquareIce.InfiniteVolume.AugmentedResolventDefect
 
 /-!
 # O2: forward gradient and backward discrete curl

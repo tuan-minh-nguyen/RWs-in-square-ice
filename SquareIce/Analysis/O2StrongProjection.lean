@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2ProjectionFatou
+import SquareIce.InfiniteVolume.PhaseStreamResolvent
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
@@ -142,7 +142,6 @@ namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2StrongProjec
 
 open SquareIce InfiniteVolume InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
-open InfiniteVolume.PhaseAugmented.StreamResolvent.ResolventDefect
 open SquareIce.Analysis.O2StrongProjection
 
 noncomputable section

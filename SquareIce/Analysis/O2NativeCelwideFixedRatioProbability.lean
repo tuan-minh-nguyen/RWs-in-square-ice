@@ -1,5 +1,6 @@
 import SquareIce.Analysis.O2NativeCelwideTwoCircuit
 import SquareIce.TorusLimit.DKKLMIntermediateLevelNesting
+import SquareIce.TorusLimit.PartialCircuitBlocking
 import SquareIce.TorusLimit.PlanarComponentRadius
 import SquareIce.Components.HeightGauge
 

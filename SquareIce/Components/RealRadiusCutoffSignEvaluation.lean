@@ -1,5 +1,5 @@
 import SquareIce.Components.RealRadiusCutoff
-import SquareIce.Components.CoherentE3
+import SquareIce.Components.CoherentComponentSigns
 
 /-!
 # Evaluation of a radius band with prescribed signs

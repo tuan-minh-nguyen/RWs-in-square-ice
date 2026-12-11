@@ -1,5 +1,7 @@
 import SquareIce.Analysis.O2FrequencyLattice
 import SquareIce.Analysis.O2SpectralExistence
+import SquareIce.Components.DualFill
+import SquareIce.InfiniteVolume.PhaseSectorBridge
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 set_option warningAsError true
@@ -76,6 +78,7 @@ namespace SquareIce.MassiveMultiplier.MassZeroSpectralStrong
 open SquareIce.InfiniteVolume InfiniteVolume.PhaseAugmented
 open SquareIce.Analysis.O2FiniteSpectralDensity SquareIce.Analysis.O2CutoffSpectralDensity
 open SquareIce.Analysis.O2ActualSpectralExistence SquareIce.Analysis.O2SpectralExistence
+open SquareIce.Components
 
 noncomputable section
 
@@ -122,6 +125,84 @@ theorem innerCovariance_neg (D : StationaryModel) (V : phaseH D) (z : Frequency)
   change ⟪translateLp D 2 (frequencyLattice z) V, V⟫_ℂ =
     conj (⟪V, translateLp D 2 (frequencyLattice z) V⟫_ℂ)
   rw [inner_conj_symm]
+
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+
+/-- A stationary observable with covariance range `M` has a continuous
+spectral density bounded by the covariance at zero times the number of
+lattice points in the covariance box. -/
+theorem exists_spectralDensity_of_innerCovariance_range (D : StationaryModel)
+    (V : phaseH D) (M : ℕ)
+    (hzero : ∀ z : Lattice, (M : ℝ) < lInfinityDist 0 z →
+      ⟪V, translateLp D 2 z V⟫_ℂ = 0) :
+    ∃ g : Torus → ℝ, Continuous g ∧ (∀ x, 0 ≤ g x) ∧
+      (∀ x, g x ≤ (2 * (M : ℝ) + 1) ^ 2 * ‖V‖ ^ 2) ∧
+      let ν := (volume : Measure Torus).withDensity fun x => ENNReal.ofReal (g x)
+      IsFiniteMeasure ν ∧ (∀ x, ν {x} = 0) ∧
+        ∀ z : Lattice, (∫ x, mFourier (latticeFrequency z) x ∂ν) = ⟪V, translateLp D 2 z V⟫_ℂ := by
+  classical
+  let s := (centeredFaceBox (0 : Lattice) M).image latticeFrequency
+  let c := innerCovariance D V
+  let P := covariancePolynomial s c
+  have hmem (z : Frequency) : z ∈ s ↔ frequencyLattice z ∈ centeredFaceBox 0 M := by
+    constructor
+    · intro hz
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hz
+      simpa only [frequencyLattice_latticeFrequency] using ha
+    · intro hz
+      exact Finset.mem_image.mpr ⟨_, hz, latticeFrequency_frequencyLattice z⟩
+  have hneg (z : Frequency) : -z ∈ s ↔ z ∈ s := by
+    rw [hmem, hmem]
+    change -(frequencyLattice z) ∈ centeredFaceBox 0 M ↔ _
+    simp only [mem_centeredFaceBox, Prod.fst_zero, Prod.snd_zero, sub_zero,
+      Prod.fst_neg, Prod.snd_neg]
+    omega
+  have hs : s.image Neg.neg = s := by
+    ext z
+    constructor
+    · rintro hz
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hz
+      exact (hneg a).2 ha
+    · intro hz
+      exact Finset.mem_image.mpr ⟨-z, (hneg z).2 hz, neg_neg z⟩
+  have hfar (z : Frequency) (hz : z ∉ s) : c z = 0 := by
+    apply hzero
+    apply lt_of_not_ge
+    intro hb
+    apply hz
+    apply (hmem z).2
+    have hsym : lInfinityDist 0 (frequencyLattice z) =
+        lInfinityDist (frequencyLattice z) 0 := by
+      rw [lInfinityDist_eq_dist, lInfinityDist_eq_dist, dist_comm]
+    rw [hsym, lInfinityDist, max_le_iff] at hb
+    simp only [Prod.fst_zero, Prod.snd_zero, sub_zero] at hb
+    rw [mem_centeredFaceBox]
+    simp only [Prod.fst_zero, Prod.snd_zero, sub_zero]
+    exact ⟨abs_le.mp (by exact_mod_cast hb.1), abs_le.mp (by exact_mod_cast hb.2)⟩
+  have hpos : PositiveCovariance c := positiveCovariance_innerCovariance D V
+  obtain ⟨ν, hν, hνeq, hcoef⟩ := exists_spectralMeasure_of_finiteCovariance
+    s c hfar hpos hs (innerCovariance_neg D V)
+  have hn (x : Torus) : 0 ≤ (P x).re :=
+    nonneg_covariancePolynomial_of_positiveCovariance s c hfar hpos x
+  have hcoefBound (z : Frequency) : ‖c z‖ ≤ ‖V‖ ^ 2 := by
+    refine (norm_inner_le_norm _ _).trans_eq ?_
+    simp [pow_two]
+  have hg (x : Torus) : (P x).re ≤ (2 * (M : ℝ) + 1) ^ 2 * ‖V‖ ^ 2 := by
+    calc
+      _ ≤ (s.card : ℝ) * ‖V‖ ^ 2 := re_covariancePolynomial_le s c _ (fun z _ => hcoefBound z) x
+      _ = _ := by
+        simp [s, Finset.card_image_of_injective _ latticeFrequency_injective]
+  refine ⟨fun x => (P x).re, Complex.continuous_re.comp P.continuous, hn, hg, ?_⟩
+  rw [← hνeq]
+  refine ⟨hν, ?_, ?_⟩
+  · intro x
+    rw [hνeq]
+    exact withDensity_absolutelyContinuous _ _ (torus_volume_singleton x)
+  · intro z
+    rw [hcoef]
+    simp only [c, innerCovariance, frequencyLattice_latticeFrequency]
 
 end
 end SquareIce.MassiveMultiplier.MassZeroSpectralStrong

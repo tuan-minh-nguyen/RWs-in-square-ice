@@ -1,7 +1,7 @@
-import SquareIce.Analysis.O2NativeCelwideVarianceClient
-import SquareIce.Analysis.NonperiodicSignedCovarianceBudgetClient
 import SquareIce.Components.ComponentNormalizedGlobalGradient
-import SquareIce.Components.EnclosingCircuitProbability
+import SquareIce.Components.EnclosingCircuitGeometry
+import SquareIce.Components.ActualProtectiveCircuitOrientation
+import SquareIce.TorusLimit.ActualComponentPotentialValues
 
 set_option autoImplicit false
 set_option warningAsError true

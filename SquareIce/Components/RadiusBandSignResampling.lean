@@ -141,31 +141,41 @@ theorem conditionalNormalizedBandBetween_flip_active (R L : ℝ)
     cases ε (componentIndex hgood i) <;> simp [ComponentSigns.spin]
   · simp [markedTermBetween, ha]
 
-/-- The same added-component flip fixes the complete lower-radius band `(0,R]`
-at every other face `y`.  A component common to the two activity sets would
-have both `R < radius` and `radius ≤ R`. -/
-theorem conditionalNormalizedLowerBand_flip_active (R L : ℝ)
+/-- Flipping an interval leaves each disjoint interval unchanged at every
+face. -/
+theorem conditionalNormalizedDisjointBand_flip_active (R L a b : ℝ)
+    (hd : Disjoint (Ioc R L) (Ioc a b))
     (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
     (x y : Lattice) (ε : physicalComponents s hgood → Bool) :
-    conditionalNormalizedBandBetween 0 R s hgood y
+    conditionalNormalizedBandBetween a b s hgood y
         (ComponentSigns.flip (activeComponentsBetween R L s hgood x) ε) =
-      conditionalNormalizedBandBetween 0 R s hgood y ε := by
+      conditionalNormalizedBandBetween a b s hgood y ε := by
   classical
   unfold conditionalNormalizedBandBetween
   apply Finset.sum_congr rfl
   intro i _hi
-  by_cases ha : RadiusActiveBetween 0 R i.1 y ω
+  by_cases ha : RadiusActiveBetween a b i.1 y ω
   · have hnot : componentIndex hgood i ∉ activeComponentsBetween R L s hgood x := by
       intro hmem
       obtain ⟨j, hji, hja⟩ := (mem_activeComponentsBetween R L s hgood x
         (componentIndex hgood i)).mp hmem
       have hia : RadiusActiveBetween R L i.1 x ω :=
         (radiusActiveBetween_eq_of_componentIndex_eq hgood hji).mp hja
-      obtain ⟨hC, _hp, _hpos, hle⟩ := ha
-      obtain ⟨hC', _hp', hlt, _hle⟩ := hia
-      exact (not_lt_of_ge hle) hlt
+      obtain ⟨hC, _hp, hlo, hhi⟩ := ha
+      obtain ⟨_hC', _hp', hlt, hle⟩ := hia
+      exact Set.disjoint_left.mp hd (mem_Ioc.mpr ⟨hlt, hle⟩) (mem_Ioc.mpr ⟨hlo, hhi⟩)
     simp [markedTermBetween, ha, ComponentSigns.flip, hnot]
   · simp [markedTermBetween, ha]
+
+/-- Flipping the added signs fixes the complete lower-radius band. -/
+theorem conditionalNormalizedLowerBand_flip_active (R L : ℝ)
+    (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
+    (x y : Lattice) (ε : physicalComponents s hgood → Bool) :
+    conditionalNormalizedBandBetween 0 R s hgood y
+        (ComponentSigns.flip (activeComponentsBetween R L s hgood x) ε) =
+      conditionalNormalizedBandBetween 0 R s hgood y ε :=
+  conditionalNormalizedDisjointBand_flip_active R L 0 R
+    (Ioc_disjoint_Ioc_of_le (le_refl R)).symm s hgood x y ε
 
 end
 end SquareIce.ComponentBandBridge.CumulativeChangingCellAddedSignResampling
@@ -199,6 +209,62 @@ private theorem normalizedBandBetween_zero_eq_cylinder_Iic (R : ℝ)
   · simp [hi, (h i).mp hi]
   · simp [hi, (h i).not.mp hi]
 
+/-- A radius band has zero integral against a function of disjoint bands
+observed at finitely many faces. We may restrict the integral to an event
+determined by the selected spins. -/
+theorem setIntegral_cylinder_Ioc_mul_eq_zero_of_disjoint {D : StationaryModel} (S : CoherentE3Input D)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {ι : Type*} (s : Finset OddFaceIndex) (R L : ℝ) (a b : ι → ℝ)
+    (hd : ∀ i, Disjoint (Ioc R L) (Ioc (a i) (b i))) (x : ι → Lattice) (y : Lattice)
+    (F : (ι → ℝ) → ℝ) {C : ℝ}
+    {A : Set Environment} (hA : MeasurableSet[selectedGeometrySigma] A)
+    (hbound : ∀ g, (∀ i, |g i| ≤ 2 * (s.card : ℝ)) → |F g| ≤ C)
+    (hi : Integrable (fun ω =>
+      F (fun i => cylinder (Ioc (a i) (b i)) s (x i) ω) * cylinder (Ioc R L) s y ω) (D.π.restrict A)) :
+    (∫ ω in A, F (fun i => cylinder (Ioc (a i) (b i)) s (x i) ω) *
+      cylinder (Ioc R L) s y ω ∂D.π) = 0 := by
+  classical
+  let other {ω : Environment} (h : GoodSeeds s ω) (ε : physicalComponents s h → Bool) (i : ι) :=
+    conditionalNormalizedBandBetween (a i) (b i) s h (x i) ε
+  let added {ω : Environment} (h : GoodSeeds s ω) (ε : physicalComponents s h → Bool) :=
+    conditionalNormalizedBandBetween R L s h y ε
+  let G : SelectedSignObservable s (C * (2 * (s.card : ℝ))) := {
+    apply := fun h ε => F (other h ε) * added h ε
+    bounded := by
+      intro ω h ε
+      rw [abs_mul]
+      exact mul_le_mul (hbound (other h ε) fun i =>
+        abs_conditionalNormalizedBandBetween_le (a i) (b i) s h (x i) ε)
+        (abs_conditionalNormalizedBandBetween_le R L s h y ε) (abs_nonneg _) (by
+          exact (abs_nonneg _).trans (hbound 0 fun _ => by simp))
+    coherent := by
+      intro ω η hω hη hgeom ε
+      have hother : other hω ε = other hη
+          (transportSigns (physicalComponents_eq_of_selectedField_eq hgeom hω hη) ε) :=
+        funext fun i => selectedFieldCoherent_conditionalNormalizedBandBetween (a i) (b i) s (x i)
+          hω hη hgeom ε
+      exact congrArg₂ (· * ·) (congrArg F hother)
+        (selectedFieldCoherent_conditionalNormalizedBandBetween R L s y hω hη hgeom ε)
+  }
+  have hzero {ω : Environment} (h : GoodSeeds s ω) :
+      (𝔼 ε : physicalComponents s h → Bool, G.apply h ε) = 0 := by
+    apply ComponentSigns.expect_mul_eq_zero_of_fixed_flip_of_neg (activeComponentsBetween R L s h y)
+    · intro ε
+      exact congrArg F (funext fun i =>
+        conditionalNormalizedDisjointBand_flip_active R L (a i) (b i) (hd i) s h y (x i) ε)
+    · exact conditionalNormalizedBandBetween_flip_active R L s h y
+  have heq : (fun ω => if h : GoodSeeds s ω then G.apply h (actualComponentSigns h) else 0)
+      =ᵐ[D.π.restrict A] fun ω =>
+        F (fun i => cylinder (Ioc (a i) (b i)) s (x i) ω) * cylinder (Ioc R L) s y ω := by
+    filter_upwards [ae_restrict_of_ae (ae_goodSeeds D hf s)] with ω h
+    rw [dif_pos h]
+    dsimp only [G, other, added]
+    simp_rw [conditionalNormalizedBandBetween_actualComponentSigns]
+    rfl
+  have hfair := S.fair_sign_observable s _ G A hA (hi.congr heq.symm)
+  simp_rw [hzero] at hfair
+  simpa only [integral_congr_ae heq, dite_eq_ite, ite_self, integral_zero] using hfair
+
 /-- The added height at one face has zero mean against a bounded observable
 of the old field at any finite collection of faces. -/
 theorem integral_cylinder_Ioc_mul_old_eq_zero {D : StationaryModel} (S : CoherentE3Input D)
@@ -208,47 +274,13 @@ theorem integral_cylinder_Ioc_mul_old_eq_zero {D : StationaryModel} (S : Coheren
     (hbound : ∀ g, (∀ i, |g i| ≤ 2 * (s.card : ℝ)) → |F g| ≤ C)
     (hi : Integrable (fun ω => F (fun i => cylinder (Iic R) s (x i) ω) * cylinder (Ioc R L) s y ω) D.π) :
     (∫ ω, F (fun i => cylinder (Iic R) s (x i) ω) * cylinder (Ioc R L) s y ω ∂D.π) = 0 := by
-  classical
-  let old {ω : Environment} (h : GoodSeeds s ω) (ε : physicalComponents s h → Bool) (i : ι) :=
-    conditionalNormalizedBandBetween 0 R s h (x i) ε
-  let added {ω : Environment} (h : GoodSeeds s ω) (ε : physicalComponents s h → Bool) :=
-    conditionalNormalizedBandBetween R L s h y ε
-  let G : SelectedSignObservable s (C * (2 * (s.card : ℝ))) := {
-    apply := fun h ε => F (old h ε) * added h ε
-    bounded := by
-      intro ω h ε
-      rw [abs_mul]
-      exact mul_le_mul (hbound (old h ε) fun i =>
-        abs_conditionalNormalizedBandBetween_le 0 R s h (x i) ε)
-        (abs_conditionalNormalizedBandBetween_le R L s h y ε) (abs_nonneg _) (by
-          exact (abs_nonneg _).trans (hbound 0 fun _ => by simp))
-    coherent := by
-      intro ω η hω hη hgeom ε
-      have hold : old hω ε = old hη
-          (transportSigns (physicalComponents_eq_of_selectedField_eq hgeom hω hη) ε) :=
-        funext fun i => selectedFieldCoherent_conditionalNormalizedBandBetween 0 R s (x i)
-          hω hη hgeom ε
-      exact congrArg₂ (· * ·) (congrArg F hold)
-        (selectedFieldCoherent_conditionalNormalizedBandBetween R L s y hω hη hgeom ε)
-  }
-  have hzero {ω : Environment} (h : GoodSeeds s ω) :
-      (𝔼 ε : physicalComponents s h → Bool, G.apply h ε) = 0 := by
-    apply ComponentSigns.expect_mul_eq_zero_of_fixed_flip_of_neg (activeComponentsBetween R L s h y)
-    · intro ε
-      exact congrArg F (funext fun i => conditionalNormalizedLowerBand_flip_active R L s h y (x i) ε)
-    · exact conditionalNormalizedBandBetween_flip_active R L s h y
-  have heq : (fun ω => if h : GoodSeeds s ω then G.apply h (actualComponentSigns h) else 0) =ᵐ[D.π]
-      fun ω => F (fun i => cylinder (Iic R) s (x i) ω) * cylinder (Ioc R L) s y ω := by
-    filter_upwards [ae_goodSeeds D hf s] with ω h
-    rw [dif_pos h]
-    dsimp only [G, old, added]
-    simp_rw [conditionalNormalizedBandBetween_actualComponentSigns, normalizedBandBetween_zero_eq_cylinder_Iic]
-    rfl
-  have hfair := S.fair_sign_observable s _ G univ MeasurableSet.univ
-    (by simpa only [Measure.restrict_univ] using hi.congr heq.symm)
-  rw [Measure.restrict_univ] at hfair
-  simp_rw [hzero] at hfair
-  simpa only [integral_congr_ae heq, dite_eq_ite, ite_self, integral_zero] using hfair
+  have hc (ω : Environment) (z : Lattice) :
+      cylinder (Ioc 0 R) s z ω = cylinder (Iic R) s z ω :=
+    rfl.trans (normalizedBandBetween_zero_eq_cylinder_Iic R s z ω)
+  simpa only [Measure.restrict_univ, hc] using
+    setIntegral_cylinder_Ioc_mul_eq_zero_of_disjoint S hf s R L (fun _ => 0) (fun _ => R)
+      (fun _ => (Ioc_disjoint_Ioc_of_le (le_refl R)).symm) x y F MeasurableSet.univ hbound
+      (by simpa only [Measure.restrict_univ, hc] using hi)
 
 end
 end SquareIce.ComponentBandBridge.RealRadiusCutoff

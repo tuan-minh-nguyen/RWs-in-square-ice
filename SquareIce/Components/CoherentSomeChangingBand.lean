@@ -106,20 +106,6 @@ theorem ae_exists_physicalSameScaleMoment_pos
   exact ⟨n, physicalSameScaleMoment_pos_of_good_of_isActiveAt
     D hfinite n i (hg n) hn⟩
 
-/-- The conditional physical moment is nonnegative on every environment. -/
-theorem physicalSameScaleMoment_self_nonneg
-    (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (n : ℕ) (x : Lattice) (ω : Environment) :
-    0 ≤ physicalSameScaleMoment D hfinite n x x ω := by
-  classical
-  by_cases hgood : GoodSeeds (commonDyadicCylinder D hfinite n n x x) ω
-  · rw [physicalSameScaleMoment_of_good D hfinite n x x hgood]
-    exact componentMoment_self_nonneg (dyadicScale n) _ hgood x
-  · unfold physicalSameScaleMoment
-    dsimp only
-    rw [dif_neg hgood]
-
 /-- The two presentations of the physical diagonal kernel coincide. -/
 theorem originalUnsignedCrossKernel_eq_physicalSameScaleMoment
     (D : StationaryModel)

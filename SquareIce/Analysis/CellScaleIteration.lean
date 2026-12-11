@@ -93,6 +93,94 @@ theorem exists_dyadic_cutoff (k s : ℕ) {u : ℝ} (hu : 1 ≤ u) :
   · simpa only [mul_comm] using hlo
   · linarith only [hhi]
 
+/-- The intermediate dyadic cutoff in the long comparison retains at least
+half of the logarithmic radius interval. -/
+theorem exists_long_comparison_core_cutoff (k k' n n' x D : ℕ) {u c₁ : ℝ}
+    (hc₁ : 0 < c₁) (hu : 2 ≤ u) (hk : k ≤ k')
+    (hlarge : (((x : ℝ) + (D : ℝ) + 1 + log 10) / c₁) ^ 2 ≤ u) :
+    let r : ℝ := 3 ^ k
+    let L : ℝ := 3 ^ k'
+    let R : ℝ := 2 ^ n
+    let R' : ℝ := 2 ^ n'
+    let h := log (R' / R)
+    c₁ * u ^ (3 / 2 : ℝ) ≤ 1 + log R →
+    R / r ≤ 10 * u ^ x →
+    u ^ x ≤ R' / L → R' / L < 2 * u ^ x →
+    2 * ((x : ℝ) + D + 2) * log u ≤ h →
+    ∃ m : ℕ, n ≤ m ∧ m ≤ n' ∧
+      L / u ^ D / 2 ≤ (2 : ℝ) ^ m ∧ (2 : ℝ) ^ m ≤ L / u ^ D ∧
+      h / 2 ≤ log ((2 : ℝ) ^ m / R) ∧ log ((2 : ℝ) ^ m / R) ≤ h ∧
+      0 ≤ log (R' / (2 : ℝ) ^ m) ∧ log (R' / (2 : ℝ) ^ m) ≤ ((x : ℝ) + D + 2) * log u := by
+  intro r L R R' h hlog hratio hLlo hLhi hlen
+  have hu₁ : 1 ≤ u := by linarith
+  have hu₀ : 0 < u := by linarith
+  have hr : 0 < r := by positivity
+  have hL : 0 < L := by positivity
+  have hR : 0 < R := by positivity
+  have hR' : 0 < R' := by positivity
+  have hlogu : 0 ≤ log u := log_nonneg hu₁
+  have hlarge' := sqrt_le_sqrt hlarge
+  rw [sqrt_sq (by positivity)] at hlarge'
+  have hsqrt : (x : ℝ) + D + 1 + log 10 ≤ c₁ * sqrt u := by
+    simpa only [mul_comm c₁] using (div_le_iff₀ hc₁).1 hlarge'
+  have hpow : u ^ (3 / 2 : ℝ) = sqrt u * u := by
+    rw [show (3 / 2 : ℝ) = 1 / 2 + 1 by norm_num, rpow_add hu₀, rpow_one, sqrt_eq_rpow]
+  rw [hpow] at hlog
+  have hRr := log_le_log (div_pos hR hr) hratio
+  rw [log_div hR.ne' hr.ne', log_mul (by norm_num) (by positivity), log_pow u] at hRr
+  have hrL : r ≤ L := pow_le_pow_right₀ (by norm_num) hk
+  have hlogrL := log_le_log hr hrL
+  have htmp : (D : ℝ) * log u ≤ log L := by
+    have he := mul_le_mul_of_nonneg_right hsqrt hu₀.le
+    have hxu := mul_le_mul_of_nonneg_left
+      ((log_le_sub_one_of_pos hu₀).trans (sub_le_self _ zero_le_one))
+      (show 0 ≤ (x : ℝ) + D by positivity)
+    have huconst := mul_le_mul_of_nonneg_left hu₁ (show 0 ≤ 1 + log 10 by positivity)
+    nlinarith only [hlog, hRr, hlogrL, he, hxu, huconst]
+  have hsize : 1 ≤ L / u ^ D := by
+    apply (log_nonneg_iff (by positivity)).mp
+    rw [log_div hL.ne' (by positivity), log_pow u]
+    linarith
+  obtain ⟨j, hjlo, hjhi⟩ := exists_pow_ge_lt_mul (b := 2) (by norm_num) hsize
+  obtain ⟨m, hmlo, hmhi⟩ : ∃ m : ℕ, L / u ^ D / 2 ≤ (2 : ℝ) ^ m ∧
+      (2 : ℝ) ^ m ≤ L / u ^ D := by
+    cases j with
+    | zero =>
+      simp only [pow_zero] at hjlo
+      exact ⟨0, by rw [pow_zero]; linarith, by simpa using hsize⟩
+    | succ j =>
+      rw [pow_succ] at hjlo hjhi
+      exact ⟨j, by linarith, by linarith⟩
+  have hρ : 0 < (2 : ℝ) ^ m := by positivity
+  have hρL : (2 : ℝ) ^ m ≤ L := hmhi.trans (div_le_self hL.le (one_le_pow₀ hu₁))
+  have hLR' : L ≤ R' := by
+    simpa only [one_mul] using (le_div_iff₀ hL).1 ((one_le_pow₀ hu₁).trans hLlo)
+  have hρR' := hρL.trans hLR'
+  have htail_nonneg := log_nonneg ((le_div_iff₀ hρ).2 (by simpa using hρR'))
+  have ht₁ := log_le_log (div_pos hR' hL) hLhi.le
+  rw [log_div hR'.ne' hL.ne', log_mul (by norm_num) (by positivity), log_pow u] at ht₁
+  have ht₂ := log_le_log (show 0 < L / u ^ D / 2 by positivity) hmlo
+  rw [log_div (by positivity) (by norm_num), log_div hL.ne' (by positivity), log_pow u] at ht₂
+  have htail : log (R' / (2 : ℝ) ^ m) ≤ ((x : ℝ) + D + 2) * log u := by
+    rw [log_div hR'.ne' hρ.ne']
+    have hlog₂ := log_le_log (by norm_num : (0 : ℝ) < 2) hu
+    linarith only [ht₁, ht₂, hlog₂]
+  have hsplit : log ((2 : ℝ) ^ m / R) + log (R' / (2 : ℝ) ^ m) = h := by
+    dsimp only [h]
+    rw [log_div hρ.ne' hR.ne', log_div hR'.ne' hρ.ne', log_div hR'.ne' hR.ne']
+    ring
+  have hnon : 0 ≤ h :=
+    (by positivity : 0 ≤ 2 * ((x : ℝ) + D + 2) * log u).trans hlen
+  have hcorelo : h / 2 ≤ log ((2 : ℝ) ^ m / R) := by linarith only [hsplit, hlen, htail]
+  have hRρ : R ≤ (2 : ℝ) ^ m := by
+    have h₀ : 0 ≤ log ((2 : ℝ) ^ m / R) := by linarith only [hcorelo, hnon]
+    have hw := (log_nonneg_iff (div_pos hρ hR)).mp h₀
+    simpa only [one_mul] using (le_div_iff₀ hR).mp hw
+  refine ⟨m, ?_, ?_, hmlo, hmhi, hcorelo, by linarith only [hsplit, htail_nonneg],
+    htail_nonneg, htail⟩
+  · exact (pow_le_pow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mp hRρ
+  · exact (pow_le_pow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mp hρR'
+
 private theorem log_cutoff_bounds {s k n : ℕ} {u : ℝ} (hu : 0 < u)
     (hlo : u ^ s / 2 ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k)
     (hhi : (2 : ℝ) ^ n / (3 : ℝ) ^ k < (5 / 2) * u ^ s) :

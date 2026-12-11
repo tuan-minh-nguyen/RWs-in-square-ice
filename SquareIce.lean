@@ -96,6 +96,9 @@ import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.RealPlanarBandRegularization
 import SquareIce.Analysis.PlanarShortRadiusComparison
+import SquareIce.Analysis.PlanarLongCellComparison
+import SquareIce.Analysis.PlanarLongTransverseEnergy
+import SquareIce.Analysis.PlanarLongBandMoment
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse
