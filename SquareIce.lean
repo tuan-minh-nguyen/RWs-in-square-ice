@@ -120,6 +120,11 @@ import SquareIce.Analysis.PlanarLongRadiusComparison
 import SquareIce.Analysis.PlanarLongLeading
 import SquareIce.Analysis.PlanarLongInitial
 import SquareIce.Analysis.PlanarMassiveCellEnergy
+import SquareIce.Analysis.PlanarTrialSymmetryScalar
+import SquareIce.Analysis.PlanarTrialOrthogonality
+import SquareIce.Analysis.PlanarMassiveScales
+import SquareIce.Analysis.PlanarMassiveBoundary
+import SquareIce.Analysis.PlanarMassiveStencil
 import SquareIce.Analysis.PlanarScaleReset
 import SquareIce.Analysis.PlanarScaleGrowth
 import SquareIce.Analysis.PlanarScaleIteration

@@ -1,3 +1,9 @@
+import SquareIce.Analysis.PlanarLongScalarScales
+import SquareIce.Analysis.PlanarTrialSymmetryScalar
+import SquareIce.Analysis.PlanarTrialOrthogonality
+import SquareIce.Analysis.PlanarMassiveScales
+import SquareIce.Analysis.PlanarMassiveBoundary
+import SquareIce.Analysis.PlanarMassiveStencil
 import SquareIce.Analysis.PlanarScaleReset
 import SquareIce.Analysis.PlanarScaleGrowth
 import SquareIce.Analysis.PlanarScaleIteration
@@ -30,3 +36,9 @@ import SquareIce.Analysis.PlanarMassiveCellEnergy
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_lpNorm_planar_massive_flux
 #print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.integral_planar_trial_eq_pure
 #print axioms SquareIce.FiniteCell.ShortInterval.lower_trials_centered
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_long_planar_scalar_comparison_all_data
+#print axioms SquareIce.FiniteCell.ShortInterval.UpperEdge.inner_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.UpperEdge.inner_low_operator_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_massive_scale_bounds
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_massiveTest_constant_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_integral_planar_massive_corner
