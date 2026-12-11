@@ -1,7 +1,5 @@
-import SquareIce.InfiniteVolume.MassiveSourceFaceL2
+import SquareIce.InfiniteVolume.PhaseFaceEnergy
 import SquareIce.InfiniteVolume.AugmentedResolventDefect
-import SquareIce.Analysis.CumulativeNonperiodicCesaro
-import SquareIce.Analysis.SpectralMassResponseWindow
 
 /-!
 # Nonperiodic walk-resolvent energy and covariance
@@ -17,12 +15,11 @@ open Classical
 
 namespace SquareIce.Analysis.NonperiodicWalkEnergy
 
-open SquareIce SquareIce.InfiniteVolume SquareIce.TorusLimit
+open SquareIce.InfiniteVolume
 open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
 open InfiniteVolume.PhaseAugmented.StreamResolvent.ResolventDefect
 open SquareIce.MassiveHeat
-open SquareIce.Analysis.AugmentedCutoffSpectral
 
 noncomputable section
 

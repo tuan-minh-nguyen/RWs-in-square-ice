@@ -8,7 +8,7 @@ open scoped ENNReal NNReal
 
 namespace SquareIce.FiniteCell.ShortInterval
 
-private theorem lpNorm_mul_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+theorem lpNorm_mul_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {f g : Ω → ℝ} {p q r : ℝ≥0∞} [ENNReal.HolderTriple p q r]
     (hf : MemLp f p μ) (hg : MemLp g q μ) :
     lpNorm (f * g) r μ ≤ lpNorm f p μ * lpNorm g q μ := by
@@ -23,7 +23,7 @@ private theorem lpNorm_mul_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
     _ = _ := by rw [ENNReal.toReal_mul, toReal_eLpNorm hf.aestronglyMeasurable,
       toReal_eLpNorm hg.aestronglyMeasurable]
 
-private theorem holderSame {p q : ℝ≥0} (hp : 0 < p) (h : q = p / 2) :
+theorem holderSame {p q : ℝ≥0} (hp : 0 < p) (h : q = p / 2) :
     ENNReal.HolderTriple (p : ℝ≥0∞) (p : ℝ≥0∞) (q : ℝ≥0∞) := by
   subst q
   constructor

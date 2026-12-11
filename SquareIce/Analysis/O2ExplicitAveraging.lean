@@ -19,7 +19,6 @@ namespace SquareIce.Analysis.O2ExplicitAveraging
 open SquareIce SquareIce.InfiniteVolume
 open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
-open InfiniteVolume.PhaseAugmented.StreamResolvent.O2LowFrequency
 open SquareIce.Analysis.NonperiodicWalkEnergy
 open SquareIce.MassiveHeat
 open SquareIce.Analysis.O2AveragingWeights
@@ -56,6 +55,20 @@ theorem averagingCoefficient_weights (r : ℕ) (z : Lattice) :
     have hz := weights_zero r h
     rw [weights_neg] at hz
     rw [hz, Complex.ofReal_zero]
+
+/-- The convolution with these symmetric weights is the finite average
+over the stated square. -/
+theorem convolution_explicit_average_apply (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (r : ℕ) (u : Lp ℂ p (law D)) :
+    convolutionOperator D p (averagingCoefficient (covarianceBox r) (weights r)) u =
+      ∑ z ∈ covarianceBox r, weights r z • translateLp D p z u := by
+  classical
+  rw [convolutionOperator_apply D p (summable_averagingCoefficient _ _)]
+  rw [tsum_eq_sum (s := covarianceBox r)]
+  · simp only [averagingCoefficient_weights, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+    rfl
+  · intro z hz
+    rw [averagingCoefficient_weights, weights_zero r hz, Complex.ofReal_zero, zero_smul]
 
 private lemma mem_box_add_step (r : ℕ) (z : Lattice) (i : Fin 2)
     (hz : z + step i ∈ covarianceBox r) : z ∈ covarianceBox (r+1) := by

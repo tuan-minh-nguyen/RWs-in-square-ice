@@ -21,28 +21,6 @@ open InfiniteVolume.PhaseAugmented.StreamResolvent.O2CellProjectionLp
 
 noncomputable section
 
-/-- The literal stationary current for an arbitrary constant two-vector. -/
-def streamCurrent (D : StationaryModel) (ψ : phaseH D) (a b : ℂ) :
-    PiLp 2 (fun _ : Fin 2 => phaseH D) :=
-  a • streamCurrentOne D ψ + b • streamCurrentTwo D ψ
-
-@[simp] theorem streamCurrent_zero (D : StationaryModel) (ψ : phaseH D) (a b : ℂ) :
-    streamCurrent D ψ a b 0 = b • (-ψ - phaseTranslate D (-step 1) ψ) := by
-  simp [streamCurrent, PiLp.add_apply, PiLp.smul_apply]
-
-@[simp] theorem streamCurrent_one (D : StationaryModel) (ψ : phaseH D) (a b : ℂ) :
-    streamCurrent D ψ a b 1 = a • (ψ + phaseTranslate D (-step 0) ψ) := by
-  simp [streamCurrent, PiLp.add_apply, PiLp.smul_apply]
-
-/-- The arbitrary-vector divergence is the corresponding linear combination
-of the two actual manuscript sources. -/
-theorem adjoint_forwardGradient_streamCurrent (D : StationaryModel)
-    (ψ : phaseH D) (a b : ℂ) :
-    (forwardGradient D).adjoint (streamCurrent D ψ a b) =
-      a • phaseForcingOne D 2 ψ + b • phaseForcingTwo D 2 ψ := by
-  simp only [streamCurrent, map_add, map_smul,
-    adjoint_forwardGradient_streamCurrentOne, adjoint_forwardGradient_streamCurrentTwo]
-
 /-- Addition of L2 classes agrees with pointwise addition almost everywhere. -/
 theorem forwardField_add_ae (D : StationaryModel)
     (Y Z : PiLp 2 (fun _ : Fin 2 => phaseH D)) :

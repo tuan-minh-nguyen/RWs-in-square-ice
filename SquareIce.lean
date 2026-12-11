@@ -99,6 +99,17 @@ import SquareIce.Analysis.PlanarShortRadiusComparison
 import SquareIce.Analysis.PlanarLongCellComparison
 import SquareIce.Analysis.PlanarLongTransverseEnergy
 import SquareIce.Analysis.PlanarLongBandMoment
+import SquareIce.Analysis.PlanarLongRegularization
+import SquareIce.Analysis.PlanarLongStationaryComparison
+import SquareIce.Analysis.PlanarLongCutoffComparison
+import SquareIce.Analysis.PlanarLongScalarEnergy
+import SquareIce.Analysis.PlanarLongTrialMoments
+import SquareIce.Analysis.PlanarLongOldCellAveraging
+import SquareIce.Analysis.CellScalarTrialEnergy
+import SquareIce.Analysis.CellCutoffBoundary
+import SquareIce.Analysis.CellFirstCurrentBoundary
+import SquareIce.Components.PlanarRadiusConditionalCentering
+import SquareIce.Components.ProtectiveEventSelectedSpin
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse

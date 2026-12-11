@@ -54,6 +54,42 @@ theorem integral_norm_pow_le_of_zero_on
   rw [integral_congr_ae hprod, hpowI, hint, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow] at h
   simpa only [F, Real.rpow_two, ← pow_mul, mul_comm p 2] using h
 
+/-- For a positive integer order, the power of the norm equals the
+corresponding integral. -/
+theorem norm_Lp_pow_eq_integral
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    {μ : Measure Ω} {p : ℕ} (hp : 0 < p) (f : Lp E (p : ℝ≥0∞) μ) :
+    ‖f‖ ^ p = ∫ ω, ‖f ω‖ ^ p ∂μ := by
+  have hp₀ : (p : ℝ≥0∞) ≠ 0 := by exact_mod_cast hp.ne'
+  have hpℝ : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  rw [Lp.norm_def, (Lp.memLp f).eLpNorm_eq_integral_rpow_norm hp₀ (by simp)]
+  simp only [ENNReal.toReal_natCast, Real.rpow_natCast]
+  let I := ∫ ω, ‖f ω‖ ^ p ∂μ
+  have hI : 0 ≤ I := integral_nonneg fun _ => by positivity
+  change (ENNReal.ofReal (I ^ (p : ℝ)⁻¹)).toReal ^ p = I
+  rw [ENNReal.toReal_ofReal (Real.rpow_nonneg hI _), ← Real.rpow_natCast,
+    ← Real.rpow_mul hI, inv_mul_cancel₀ hpℝ, Real.rpow_one]
+
+/-- A local error supported on the complement of a measurable event is
+bounded in the stated order by the doubled moment and the failure
+probability. -/
+theorem norm_Lp_le_of_zero_on
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    {μ : Measure Ω} [IsFiniteMeasure μ] {p : ℕ} (hp : 0 < p)
+    (f : Lp E (p : ℝ≥0∞) μ) {G : Set Ω} (hG : MeasurableSet G)
+    {M P : ℝ} (hf : MemLp (fun ω => f ω) ((2 * p : ℕ) : ℝ≥0∞) μ)
+    (hfM : (∫ ω, ‖f ω‖ ^ (2 * p) ∂μ) ≤ M)
+    (hP : μ.real Gᶜ ≤ P) (hzero : ∀ᵐ ω ∂μ, ω ∈ G → f ω = 0) :
+    ‖f‖ ≤ (Real.sqrt M * Real.sqrt P) ^ (p : ℝ)⁻¹ := by
+  letI : Fact (1 ≤ (p : ℝ≥0∞)) := ⟨by exact_mod_cast hp⟩
+  have hpℝ : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  apply (pow_le_pow_iff_left₀ (norm_nonneg f) (by positivity) hp.ne').mp
+  rw [norm_Lp_pow_eq_integral hp, ← Real.rpow_natCast, ← Real.rpow_mul (by positivity),
+    inv_mul_cancel₀ hpℝ, Real.rpow_one]
+  apply (integral_norm_pow_le_of_zero_on p hp hf hG hzero).trans
+  exact mul_le_mul (Real.sqrt_le_sqrt hfM) (Real.sqrt_le_sqrt hP)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+
 private theorem norm_Lp_two_eq_sqrt_integral
     {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     {μ : Measure Ω} (f : Lp E 2 μ) :

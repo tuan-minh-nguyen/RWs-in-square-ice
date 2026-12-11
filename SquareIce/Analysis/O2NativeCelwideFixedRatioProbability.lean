@@ -132,7 +132,7 @@ private lemma measurableSet_spinChain (γ : List Lattice) :
             ext σ; simp]
           exact (measurableSet_agreementDiagonalSpin z w).inter ih
 
-private lemma measurableSet_signedAgreementCircuitSpin (κ : ℤ) (γ : List Lattice) :
+lemma measurableSet_signedAgreementCircuitSpin (κ : ℤ) (γ : List Lattice) :
     MeasurableSet {σ : Lattice → ℤ | SignedAgreementCircuitSpin σ κ γ} := by
   rw [show {σ : Lattice → ℤ | SignedAgreementCircuitSpin σ κ γ} =
     if γ.head? = γ.getLast? ∧ γ.dropLast.Nodup ∧ 5 ≤ γ.length then

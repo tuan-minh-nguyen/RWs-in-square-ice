@@ -50,9 +50,10 @@ private theorem fourth_translate_sub_le
       rw [integral_const_mul, integral_add h₂ h₁, htr]
       linarith
 
-theorem memLp_planarDyadicObservable (D : StationaryModel) (j : ℕ) (p : ℝ≥0∞) :
-    MemLp (fun b => (planarDyadicObservable D j) b) p (law D) := by
-  let G := phaseField _ _ (planarDyadicRadius_preimage_subset j)
+theorem memLp_planarObservable (D : StationaryModel) (I : Set ℝ) (M : ℕ)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)) (p : ℝ≥0∞) :
+    MemLp (fun b => (planarObservable D I M hI) b) p (law D) := by
+  let G := phaseField I M hI
   have hcoe := AugmentedCutoffSpectral.translateLp_fieldObservable D G 0
   rw [translateLp_zero] at hcoe
   apply MemLp.of_bound (Lp.aestronglyMeasurable _) G.bound
@@ -61,39 +62,101 @@ theorem memLp_planarDyadicObservable (D : StationaryModel) (j : ℕ) (p : ℝ≥
   rw [hb, Complex.norm_real]
   exact G.norm_le b.2 b.1 0
 
-/-- A uniform fourth-moment bound for the original band transfers to the
-phase-augmented observable. -/
+theorem memLp_planarDyadicObservable (D : StationaryModel) (j : ℕ) (p : ℝ≥0∞) :
+    MemLp (fun b => (planarDyadicObservable D j) b) p (law D) :=
+  memLp_planarObservable D _ _ (planarDyadicRadius_preimage_subset j) p
+
+/-- Even moments of the planar field on the arrow law bound the same
+moments on the augmented law. -/
+theorem planarObservable_integral_norm_pow_le
+    (D : StationaryModel) (I : Set ℝ) (M k : ℕ)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)) {C : ℝ}
+    (hmom : ∀ x : Lattice,
+      (∫ ω, |cylinder I (RealRadiusCutoff.candidates M x) x ω| ^ (2 * k) ∂D.π) ≤ C) :
+    (∫ b, ‖(planarObservable D I M hI) b‖ ^ (2 * k) ∂law D) ≤ C := by
+  let F := phaseField I M hI
+  have hcoe := AugmentedCutoffSpectral.translateLp_fieldObservable D F 0
+  rw [translateLp_zero] at hcoe
+  have hp (z : ℝ) : |z| ^ (2 * k) = z ^ (2 * k) := by rw [pow_mul, sq_abs, ← pow_mul]
+  have he : (∫ b, ‖(planarObservable D I M hI) b‖ ^ (2 * k) ∂law D) =
+      ∫ b, F.toFun b.2 b.1 0 ^ (2 * k) ∂law D := by
+    apply integral_congr_ae
+    filter_upwards [hcoe] with b hb
+    change planarObservable D I M hI b = _ at hb
+    rw [hb, Complex.norm_real, Real.norm_eq_abs, hp]
+  rw [he]
+  apply integral_phaseField_pow_le D I M (2 * k) hI
+  intro x
+  simpa only [hp] using hmom x
+
+/-- The same radius interval represented in a different moment space. -/
+noncomputable def planarObservableLp (D : StationaryModel) (I : Set ℝ) (M : ℕ)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)) (p : ℝ≥0∞) :
+    Lp ℂ p (law D) :=
+  (memLp_planarObservable D I M hI p).toLp (planarObservable D I M hI)
+
+theorem coeFn_planarObservableLp (D : StationaryModel) (I : Set ℝ) (M : ℕ)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)) (p : ℝ≥0∞) :
+    planarObservableLp D I M hI p =ᵐ[law D] planarObservable D I M hI :=
+  MemLp.coeFn_toLp _
+
+/-- The dyadic band in the same moment space as its averaged field. -/
+noncomputable def planarDyadicObservableLp (D : StationaryModel) (j : ℕ) (p : ℝ≥0∞) :
+    Lp ℂ p (law D) :=
+  planarObservableLp D _ _ (planarDyadicRadius_preimage_subset j) p
+
+theorem coeFn_translate_planarDyadicObservableLp (D : StationaryModel) (j : ℕ)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (x : Lattice) :
+    translateLp D p x (planarDyadicObservableLp D j p) =ᵐ[law D]
+      translateLp D 2 x (planarDyadicObservable D j) := by
+  filter_upwards [coeFn_translateLp D p x (planarDyadicObservableLp D j p),
+    coeFn_translateLp D 2 x (planarDyadicObservable D j),
+    ae_comp (measurePreserving_augTranslate D x)
+      (coeFn_planarObservableLp D _ _ (planarDyadicRadius_preimage_subset j) p)] with b h₁ h₂ h₃
+  rw [h₁, h₂]
+  exact h₃
+
+theorem sum_planarDyadicObservableLp_eq_Ioc (D : StationaryModel) (p : ℝ≥0∞)
+    {n m M : ℕ} (hnm : n ≤ m) (hM : (2 : ℝ) ^ m - 2 ≤ (M : ℝ) + 1) :
+    (∑ j ∈ Finset.Ico n m, planarDyadicObservableLp D j p) =
+      planarObservableLp D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
+        (by rw [preimage_add_two_Ioc]; exact fun _ h => (mem_Ioc.mp h).2.trans hM) p := by
+  apply Lp.ext
+  have he := Lp.coeFn_finsetSum (Finset.Ico n m) (planarDyadicObservable D)
+  rw [sum_planarDyadicObservable_eq_Ioc D hnm hM] at he
+  have hm : ∀ᵐ b ∂law D, ∀ j : ℕ,
+      (planarDyadicObservableLp D j p) b = (planarDyadicObservable D j) b :=
+    ae_all_iff.mpr fun j =>
+      coeFn_planarObservableLp D _ _ (planarDyadicRadius_preimage_subset j) p
+  filter_upwards [Lp.coeFn_finsetSum (Finset.Ico n m) (fun j => planarDyadicObservableLp D j p),
+    he, hm, coeFn_planarObservableLp D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
+      (by rw [preimage_add_two_Ioc]; exact fun _ h => (mem_Ioc.mp h).2.trans hM) p]
+    with b h₁ h₂ h₃ h₄
+  rw [h₁, h₄, h₂, Finset.sum_apply, Finset.sum_apply]
+  exact Finset.sum_congr rfl fun j _ => h₃ j
+
+/-- A phase-augmented even moment is the corresponding power of the
+norm of the planar observable represented at that order. -/
+theorem norm_planarObservableLp_pow_le (D : StationaryModel) (I : Set ℝ) (M k : ℕ)
+    (hk : 0 < k) (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)) {C : ℝ}
+    (hmom : ∀ x : Lattice,
+      (∫ ω, |cylinder I (RealRadiusCutoff.candidates M x) x ω| ^ (2 * k) ∂D.π) ≤ C) :
+    ‖planarObservableLp D I M hI ((2 * k : ℕ) : ℝ≥0∞)‖ ^ (2 * k) ≤ C := by
+  rw [norm_Lp_pow_eq_integral (by omega : 0 < 2 * k)]
+  refine le_trans (le_of_eq (integral_congr_ae ?_))
+    (planarObservable_integral_norm_pow_le D I M k hI hmom)
+  filter_upwards [coeFn_planarObservableLp D I M hI ((2 * k : ℕ) : ℝ≥0∞)] with b hb
+  rw [hb]
+
+/-- The fourth moment of a dyadic band on the augmented law. -/
 theorem planarDyadicObservable_fourth_le
     (D : StationaryModel) (j : ℕ) {C : ℝ}
     (hband : ∀ x : Lattice, (∫ ω, |cylinder (Ioc ((2 : ℝ) ^ j) (2 ^ (j + 1)))
       (RealRadiusCutoff.candidates ⌈(2 : ℝ) ^ (j + 1)⌉₊ x) x ω| ^ 4 ∂D.π) ≤ C) :
-    (∫ b, ‖(planarDyadicObservable D j) b‖ ^ 4 ∂law D) ≤ C := by
-  let f (ω : Environment) (x : Lattice) :=
-    cylinder (Ioc ((2 : ℝ) ^ j) (2 ^ (j + 1)))
-      (RealRadiusCutoff.candidates ⌈(2 : ℝ) ^ (j + 1)⌉₊ x) x ω
-  have he := translateLp_planarObservable D (planarDyadicRadius_preimage_subset j) 0
-  rw [translateLp_zero] at he
-  let g (b : PhaseAugmented.Ω) :=
-    |f (translate (phaseAnchor b.2) b.1) (0 - phaseAnchor b.2)| ^ 4
-  have hg : (fun b => ‖(planarDyadicObservable D j) b‖ ^ 4) =ᵐ[law D] g := by
-    filter_upwards [he] with b hb
-    change (planarDyadicObservable D j) b = _ at hb
-    rw [hb, Complex.norm_real, Real.norm_eq_abs]
-  have hi := ((memLp_planarDyadicObservable D j 4).integrable_norm_pow' (p := 4)).congr hg
-  rw [integral_congr_ae hg, integral_prod_symm _ hi]
-  calc
-    _ ≤ ∫ _s : Phase, C ∂phaseLaw := by
-      apply integral_mono_of_nonneg (ae_of_all _ fun _ => integral_nonneg fun _ => by positivity)
-        (integrable_const _)
-      apply ae_of_all
-      intro σ
-      change (∫ ω, |f (translate (phaseAnchor σ) ω) (0 - phaseAnchor σ)| ^ 4 ∂D.π) ≤ _
-      exact (MeasurePreserving.integral_comp' (f := translateEquiv (phaseAnchor σ))
-        (D.stationary (phaseAnchor σ)) (fun ω => |f ω (0 - phaseAnchor σ)| ^ 4)).trans_le
-        (hband _)
-    _ = C := by simp
+    (∫ b, ‖(planarDyadicObservable D j) b‖ ^ 4 ∂law D) ≤ C :=
+  planarObservable_integral_norm_pow_le D _ _ 2 (planarDyadicRadius_preimage_subset j) hband
 
-private theorem bandJ_two_pow {n m : ℕ} (hnm : n ≤ m) :
+theorem bandJ_two_pow {n m : ℕ} (hnm : n ≤ m) :
     BandMoments.bandJ ((2 : ℝ) ^ n) (2 ^ m) = 2 + (m - n) := by
   have hp : (2 : ℝ) ^ m / 2 ^ n = 2 ^ (m - n) := by
     have he : (2 : ℝ) ^ m = 2 ^ (m - n) * 2 ^ n := by
@@ -102,6 +165,41 @@ private theorem bandJ_two_pow {n m : ℕ} (hnm : n ≤ m) :
   unfold BandMoments.bandJ
   rw [hp, Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one]
   simp
+
+/-- The moment bound for a dyadic planar interval in its original moment
+space. The square root of the number of levels retains the cancellation
+between distinct signs. -/
+theorem norm_planarIntervalLp_le (D : StationaryModel) {p : ℕ}
+    [Fact (1 ≤ ((2 * p : ℕ) : ℝ≥0∞))] (hp : 0 < p) {C : ℝ} (hC : 0 ≤ C)
+    (hband : ∀ (r R : ℝ), 1 ≤ r → r ≤ R → ∀ x : Lattice,
+      (∫ ω, |cylinder (Ioc r R) (RealRadiusCutoff.candidates ⌈R⌉₊ x) x ω| ^ (2 * p) ∂D.π) ≤
+        C * (BandMoments.bandJ r R : ℝ) ^ p)
+    {n m : ℕ} (hnm : n ≤ m) :
+    ‖planarObservableLp D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) ⌈(2 : ℝ) ^ m⌉₊
+        (by rw [preimage_add_two_Ioc]
+            exact fun _ h => (mem_Ioc.mp h).2.trans (by linarith [Nat.le_ceil ((2 : ℝ) ^ m)]))
+        ((2 * p : ℕ) : ℝ≥0∞)‖ ≤
+      C ^ ((2 * p : ℕ) : ℝ)⁻¹ * Real.sqrt (2 + ((m - n : ℕ) : ℝ)) := by
+  have hl : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
+  have hu : (2 : ℝ) ^ n ≤ 2 ^ m := pow_le_pow_right₀ (by norm_num) hnm
+  let u := planarObservableLp D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) ⌈(2 : ℝ) ^ m⌉₊
+    (by rw [preimage_add_two_Ioc]
+        exact fun _ h => (mem_Ioc.mp h).2.trans (by linarith [Nat.le_ceil ((2 : ℝ) ^ m)]))
+    ((2 * p : ℕ) : ℝ≥0∞)
+  have h := norm_planarObservableLp_pow_le D _ _ p hp
+    (by rw [preimage_add_two_Ioc]
+        exact fun _ h => (mem_Ioc.mp h).2.trans (by linarith [Nat.le_ceil ((2 : ℝ) ^ m)]))
+    (fun x => hband _ _ hl hu x)
+  change ‖u‖ ^ (2 * p) ≤ _ at h
+  change ‖u‖ ≤ _
+  apply (pow_le_pow_iff_left₀ (norm_nonneg u) (by positivity) (by omega : 2 * p ≠ 0)).mp
+  rw [bandJ_two_pow hnm] at h
+  refine h.trans_eq ?_
+  rw [mul_pow, pow_mul (Real.sqrt _), Real.sq_sqrt (by positivity),
+    ← Real.rpow_natCast (C ^ _), ← Real.rpow_mul hC,
+    inv_mul_cancel₀ (by positivity), Real.rpow_one]
+  push_cast
+  rfl
 
 /-- The fourth moments stated for real radius intervals give uniform
 fourth moments for the stationary dyadic observables. -/
@@ -190,6 +288,146 @@ theorem exists_norm_planarAverages_sub_le_of_uniform_fourth
   refine ⟨C, hC, N, hN, fun n hn m hm M hM => ?_⟩
   rw [← sum_planarDyadicObservable_eq_Ioc D hm hM]
   exact h n hn m hm
+
+/-- Local regularization in any positive integer order. The averaging
+radius is chosen using the doubled moment, so the error over all dyadic
+levels is summable at the required order. -/
+theorem exists_norm_planarAveragesLp_sub_le
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (p a : ℕ) [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 0 < p) (ha : 1 ≤ a)
+    (hpower : 4 * (p : ℝ) ≤ (a : ℝ) * S.beta)
+    (K : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (N₀ : ℕ)
+    (hη : ∀ j ≥ N₀, ∀ z ∈ K j, 0 ≤ η j z)
+    (hsum : ∀ j ≥ N₀, ∑ z ∈ K j, η j z = 1)
+    (hsupport : ∀ j ≥ N₀, ∀ z ∈ K j,
+      z ∈ centeredFaceBox 0 ⌊(2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a⌋₊)
+    {B : ℝ} (hB : 0 < B)
+    (hmom : ∀ j ≥ N₀, ‖planarDyadicObservableLp D j ((2 * p : ℕ) : ℝ≥0∞)‖ ≤ B) :
+    ∃ C > (0 : ℝ), ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, ∀ m ≥ n,
+      ∀ (M : ℕ) (hM : (2 : ℝ) ^ m - 2 ≤ (M : ℝ) + 1),
+      ‖(∑ j ∈ Finset.Ico n m, ∑ z ∈ K j, η j z • translateLp D (p : ℝ≥0∞) z
+          (planarDyadicObservableLp D j p)) -
+        planarObservableLp D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
+          (by rw [preimage_add_two_Ioc]; exact fun _ h => (mem_Ioc.mp h).2.trans hM) p‖ ≤
+        C / (n : ℝ) := by
+  let p' : ℝ≥0∞ := ((2 * p : ℕ) : ℝ≥0∞)
+  let _ : Fact (1 ≤ p') := ⟨by
+    dsimp only [p']
+    exact_mod_cast (show 1 ≤ 2 * p by omega)⟩
+  let b : ℝ := 2 * S.beta / (p : ℝ)
+  have hpR : 0 < (p : ℝ) := by exact_mod_cast hp
+  have hb : 0 < b := div_pos (mul_pos (by norm_num) S.beta_pos) hpR
+  have hba : 8 ≤ (a : ℝ) * b := by
+    dsimp only [b]
+    rw [← mul_div_assoc, le_div_iff₀ hpR]
+    linarith only [hpower]
+  obtain ⟨N₁, hN₁⟩ := LocalRadiusScales.eventually_averaging_radii a ha hb hba
+  let W := Real.sqrt ((2 * B) ^ (2 * p)) * Real.sqrt 2
+  let C := W ^ (p : ℝ)⁻¹ * (8 : ℝ) ^ (b / 4)
+  have hC : 0 < C := by dsimp only [C, W]; positivity
+  refine ⟨C, hC, max N₀ (max N₁ 1), by omega, fun n hn m hnm M hM => ?_⟩
+  rw [← sum_planarDyadicObservableLp_eq_Ioc D _ hnm hM, ← Finset.sum_sub_distrib]
+  have hlocal (j : ℕ) (hj : n ≤ j) (z : Lattice) (hz : z ∈ K j) :
+      ‖translateLp D (p : ℝ≥0∞) z (planarDyadicObservableLp D j p) -
+        planarDyadicObservableLp D j p‖ ≤ C / ((j : ℝ) + 1) ^ 2 := by
+    have hj₀ : N₀ ≤ j := by omega
+    let r := (2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a
+    let R := (2 : ℝ) ^ j / 8
+    let t := r / R
+    let G := TorusLimit.phaseProtectiveEvent 0 (⌊r⌋₊ : ℝ) R
+    obtain ⟨hr, hrR, hR, ht⟩ := hN₁ j (by omega)
+    change 4 ≤ r at hr
+    change r ≤ R / 2 at hrR
+    change 1 + 4 * R ≤ (2 : ℝ) ^ j - 2 at hR
+    change t ^ (b / 4) ≤ _ at ht
+    have hq : 4 ≤ (⌊r⌋₊ : ℝ) := by
+      exact_mod_cast (Nat.le_floor hr : 4 ≤ ⌊r⌋₊)
+    have hf := Nat.floor_le (show 0 ≤ r by positivity)
+    have ⟨hfail, hconst⟩ := planarObservable_const_on_phaseProtectiveEvent S
+      (a := (0 : Lattice)) hq (hf.trans hrR)
+        (show 1 + 2 * R ≤ (2 : ℝ) ^ j by linarith [show 0 ≤ R by positivity])
+        (planarDyadicRadius_preimage_subset j)
+    have hfail' : (law D).real Gᶜ ≤ 2 * t ^ S.beta := by
+      have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hfail
+      rw [ENNReal.toReal_ofReal (by positivity)] at h
+      exact h.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity)
+        (div_le_div_of_nonneg_right hf (by positivity)) S.beta_pos.le) (by norm_num))
+    let u := planarDyadicObservable D j
+    let v := planarDyadicObservableLp D j p
+    let w := planarDyadicObservableLp D j p'
+    let f := translateLp D (p : ℝ≥0∞) z v - v
+    let g := translateLp D p' z w - w
+    have hfv : (fun x => f x) =ᵐ[law D] fun x => (translateLp D 2 z u) x - u x :=
+      (Lp.coeFn_sub _ _).trans
+        ((coeFn_translate_planarDyadicObservableLp D j _ z).sub
+          (coeFn_planarObservableLp D _ _ (planarDyadicRadius_preimage_subset j) _))
+    have hgv : (fun x => g x) =ᵐ[law D] fun x => (translateLp D 2 z u) x - u x :=
+      (Lp.coeFn_sub _ _).trans
+        ((coeFn_translate_planarDyadicObservableLp D j _ z).sub
+          (coeFn_planarObservableLp D _ _ (planarDyadicRadius_preimage_subset j) _))
+    have hg : ‖g‖ ≤ 2 * B := by
+      apply (norm_sub_le _ _).trans
+      rw [norm_translateLp, two_mul]
+      exact add_le_add (hmom j hj₀) (hmom j hj₀)
+    have hfg := hfv.trans hgv.symm
+    have hm : (∫ x, ‖f x‖ ^ (2 * p) ∂law D) ≤ (2 * B) ^ (2 * p) := by
+      have he : (fun x => ‖f x‖ ^ (2 * p)) =ᵐ[law D] fun x => ‖g x‖ ^ (2 * p) := by
+        filter_upwards [hfg] with x hx
+        rw [hx]
+      rw [integral_congr_ae he, ← norm_Lp_pow_eq_integral (by omega : 0 < 2 * p) g]
+      exact pow_le_pow_left₀ (norm_nonneg _) hg _
+    have hzero : ∀ᵐ x ∂law D, x ∈ G → f x = 0 := by
+      specialize hconst z (hsupport j hj₀ z hz)
+      rw [translateLp_zero] at hconst
+      filter_upwards [hconst, hfv] with x h hx hG
+      rw [hx]
+      exact sub_eq_zero.mpr (h hG)
+    have hGn : MeasurableSet G := TorusLimit.measurableSet_phaseProtectiveEvent 0 _ _
+    have h := norm_Lp_le_of_zero_on hp f hGn ((Lp.memLp g).ae_eq hfg.symm) hm hfail' hzero
+    have ht₀ : 0 ≤ t := by dsimp only [t, r, R]; positivity
+    calc
+      ‖f‖ ≤ (Real.sqrt ((2 * B) ^ (2 * p)) * Real.sqrt (2 * t ^ S.beta)) ^ (p : ℝ)⁻¹ := h
+      _ = W ^ (p : ℝ)⁻¹ * t ^ (b / 4) := by
+        rw [Real.sqrt_mul (by norm_num : 0 ≤ (2 : ℝ)), ← mul_assoc,
+          Real.mul_rpow (by positivity) (Real.sqrt_nonneg _), Real.sqrt_eq_rpow (t ^ S.beta),
+          ← Real.rpow_mul ht₀, ← Real.rpow_mul ht₀]
+        have he : S.beta * (1 / 2) * (p : ℝ)⁻¹ = b / 4 := by
+          dsimp only [b]
+          ring
+        rw [he]
+      _ ≤ _ := by
+        dsimp only [C]
+        rw [mul_div_assoc]
+        exact mul_le_mul_of_nonneg_left ht (by positivity)
+  refine (norm_sum_le _ _).trans ?_
+  calc
+    _ ≤ ∑ j ∈ Finset.Ico n m, C / ((j : ℝ) + 1) ^ 2 := by
+      apply Finset.sum_le_sum
+      intro j hj
+      have hj' : n ≤ j := (Finset.mem_Ico.mp hj).1
+      have hj₀ : N₀ ≤ j := by omega
+      have hbase : ∑ z ∈ K j, η j z • planarDyadicObservableLp D j p =
+          planarDyadicObservableLp D j p := by rw [← Finset.sum_smul, hsum j hj₀, one_smul]
+      have he :
+          (∑ z ∈ K j, η j z • translateLp D (p : ℝ≥0∞) z (planarDyadicObservableLp D j p)) -
+            planarDyadicObservableLp D j p =
+          ∑ z ∈ K j, η j z • (translateLp D (p : ℝ≥0∞) z (planarDyadicObservableLp D j p) -
+            planarDyadicObservableLp D j p) := by
+        simp only [smul_sub, Finset.sum_sub_distrib, hbase]
+      rw [he]
+      refine (norm_sum_le _ _).trans ?_
+      calc
+        _ ≤ ∑ z ∈ K j, η j z * (C / ((j : ℝ) + 1) ^ 2) := by
+          apply Finset.sum_le_sum
+          intro z hz
+          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hη j hj₀ z hz)]
+          exact mul_le_mul_of_nonneg_left (hlocal j hj' z hz) (hη j hj₀ z hz)
+        _ = _ := by rw [← Finset.sum_mul, hsum j hj₀, one_mul]
+    _ ≤ C / (n : ℝ) := by
+      simp only [div_eq_mul_inv, ← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left (LocalRadiusScales.sum_Ico_inv_succ_sq_le (by omega) hnm) hC.le
 
 end SquareIce.Analysis.RealPlanarRadiusSpectral
 

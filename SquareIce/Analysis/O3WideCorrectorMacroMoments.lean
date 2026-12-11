@@ -82,16 +82,6 @@ theorem cellEdgeMaxSq_sq_le_sum (U : Rect) (F : EdgeField U) :
   exact Finset.single_le_sum
     (fun w _ => Even.pow_nonneg ⟨2, by omega⟩ (F w)) he
 
-/-- Orientation of a positive rectangular edge. -/
-def edgeDirection {U : Rect} : Edge U → Fin 2
-  | Sum.inl _ => 0
-  | Sum.inr _ => 1
-
-/-- Base lattice vertex of a positive rectangular edge. -/
-def edgeBase {U : Rect} : Edge U → Lattice
-  | Sum.inl e => (e.1.val, e.2.val)
-  | Sum.inr e => (e.1.val, e.2.val)
-
 /-- Exact evaluation of the native primal trial before using an `Lp`
 representative for the cutoff-gradient expression. -/
 theorem nativeTrialF_apply

@@ -93,6 +93,170 @@ theorem exists_dyadic_cutoff (k s : ℕ) {u : ℝ} (hu : 1 ≤ u) :
   · simpa only [mul_comm] using hlo
   · linarith only [hhi]
 
+/-- A dyadic old cutoff and a triadic tiling side between the old cell and
+the old radius. Writing the radius ratio as `u^4`, we choose the new cutoff
+at scale `r*u^2` and the tiling side at scale `r*u^3`. -/
+theorem exists_long_comparison_intermediate_tiling (k k' : ℕ) {u : ℝ}
+    (hu : 2 ≤ u) (hsize : 3 * ((3 : ℝ) ^ k * u ^ 3) ≤ (3 : ℝ) ^ k') :
+    ∃ n j : ℕ, k + j ≤ k' ∧
+      let r : ℝ := 3 ^ k
+      let R : ℝ := r * u ^ 4
+      let R₀ : ℝ := 2 ^ n
+      let L : ℝ := 3 ^ (k + j)
+      r ≤ R₀ ∧ R₀ ≤ R ∧ r * u ^ 2 ≤ R₀ ∧ R₀ < 2 * (r * u ^ 2) ∧
+      r * u ^ 3 ≤ L ∧ L < 3 * (r * u ^ 3) ∧
+      r / R₀ ≤ (u ^ 2)⁻¹ ∧ R₀ / L ≤ 2 / u ∧ L / R ≤ 3 / u := by
+  let r : ℝ := 3 ^ k
+  have hr : 0 < r := by dsimp only [r]; positivity
+  have hr₁ : 1 ≤ r := one_le_pow₀ (by norm_num)
+  have hu₁ : 1 ≤ u := by linarith
+  have hu₀ : 0 < u := by linarith
+  obtain ⟨n, hR₀, hR₁⟩ := exists_pow_ge_lt_mul (b := 2) (by norm_num)
+    (one_le_mul_of_one_le_of_one_le hr₁ (one_le_pow₀ hu₁ (n := 2)))
+  obtain ⟨j, hj₀, hj₁⟩ := exists_pow_ge_lt_mul (b := 3) (by norm_num)
+    (one_le_pow₀ hu₁ (n := 3))
+  have hL : r * u ^ 3 ≤ (3 : ℝ) ^ (k + j) := by
+    rw [pow_add]
+    exact mul_le_mul_of_nonneg_left hj₀ hr.le
+  have hL' : (3 : ℝ) ^ (k + j) < 3 * (r * u ^ 3) := by
+    rw [pow_add]
+    calc
+      _ < r * (3 * u ^ 3) := mul_lt_mul_of_pos_left hj₁ hr
+      _ = _ := by ring
+  have hk : k + j ≤ k' := (pow_le_pow_iff_right₀ (by norm_num : (1 : ℝ) < 3)).1
+    (hL'.le.trans hsize)
+  have hR : (2 : ℝ) ^ n ≤ r * u ^ 4 := by
+    refine hR₁.le.trans ?_
+    calc
+      _ = r * (2 * u ^ 2) := by ring
+      _ ≤ r * (u ^ 2 * u ^ 2) := by
+        have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hu 2
+        apply mul_le_mul_of_nonneg_left _ hr.le
+        exact mul_le_mul_of_nonneg_right (show 2 ≤ u ^ 2 by linarith) (sq_nonneg _)
+      _ = _ := by ring
+  refine ⟨n, j, hk,
+    (le_mul_of_one_le_right hr.le (one_le_pow₀ hu₁)).trans hR₀,
+    hR, hR₀, hR₁, hL, hL', ?_, ?_, ?_⟩
+  · rw [inv_eq_one_div, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    exact hR₀
+  · apply (div_le_div_iff₀ (by positivity) hu₀).2
+    calc
+      _ ≤ 2 * (r * u ^ 2) * u := mul_le_mul_of_nonneg_right hR₁.le hu₀.le
+      _ = 2 * (r * u ^ 3) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hL (by norm_num)
+  · apply (div_le_div_iff₀ (by positivity) hu₀).2
+    exact (mul_le_mul_of_nonneg_right hL'.le hu₀.le).trans_eq (by ring)
+
+/-- The mass at the cutoff-trial scale times the square of the core
+radius is bounded by the stated inverse power of the symmetric coefficient. -/
+theorem long_comparison_mass_mul_radius_sq_le
+    {s L ρ : ℝ} (hs : 1 ≤ s) (hL : 0 < L) (hρ : 0 ≤ ρ)
+    (B D q : ℕ) (hq : 4 * B + q ≤ 2 * D) (hcore : ρ ≤ L / s ^ D) :
+    (L⁻¹ ^ 2 * s ^ (4 * B)) * ρ ^ 2 ≤ (s ^ q)⁻¹ := by
+  have hs₀ : 0 < s := zero_lt_one.trans_le hs
+  have hsq := pow_le_pow_left₀ hρ hcore 2
+  calc
+    _ ≤ (L⁻¹ ^ 2 * s ^ (4 * B)) * (L / s ^ D) ^ 2 :=
+      mul_le_mul_of_nonneg_left hsq (by positivity)
+    _ = s ^ (4 * B) / s ^ (2 * D) := by
+      rw [show 2 * D = D * 2 by omega, pow_mul s D 2, div_pow, inv_pow]
+      field_simp
+    _ ≤ _ := by
+      apply (div_le_iff₀ (by positivity : 0 < s ^ (2 * D))).2
+      rw [← div_eq_inv_mul, le_div_iff₀ (by positivity : 0 < s ^ q), ← pow_add]
+      exact pow_le_pow_right₀ hs hq
+
+/-- An integer cutoff width at the long-comparison scale. The plateau
+margin and the inverse-mass contribution satisfy simultaneous bounds. -/
+theorem exists_long_comparison_cutoff_width {s L : ℝ} (hs : 1 ≤ s) (B : ℕ)
+    (hL : 12 * s ^ B ≤ L) :
+    ∃ a : ℕ, 0 < a ∧ ((3 * a + 3 : ℕ) : ℝ) ≤ L / s ^ B ∧
+      ((a : ℝ)⁻¹) ^ 2 * (L⁻¹ ^ 2 * s ^ (4 * B))⁻¹ ≤ 144 / s ^ (2 * B) := by
+  have hs₀ : 0 < s := zero_lt_one.trans_le hs
+  have hL₀ : 0 < L := lt_of_lt_of_le (by positivity) hL
+  let x := L / (6 * s ^ B)
+  have hx : 2 ≤ x := (le_div_iff₀ (by positivity)).2 (by linarith only [hL])
+  let a := ⌊x⌋₊
+  have ha : 0 < a := (Nat.one_le_floor_iff x).2 (by linarith)
+  have ha₀ : 0 < (a : ℝ) := by exact_mod_cast ha
+  have has : (a : ℝ) ≤ x := Nat.floor_le (by linarith)
+  have half : x / 2 ≤ (a : ℝ) := by
+    linarith only [Nat.lt_floor_add_one x, hx]
+  refine ⟨a, ha, ?_, ?_⟩
+  · push_cast
+    rw [show L / s ^ B = 6 * x by dsimp only [x]; field_simp]
+    linarith only [has, hx]
+  · have hax : L / (12 * s ^ B) ≤ (a : ℝ) := by
+      convert half using 1
+      dsimp only [x]
+      ring
+    have hb : (a : ℝ)⁻¹ ≤ 12 * s ^ B / L := by
+      rw [← one_div, div_le_div_iff₀ ha₀ hL₀]
+      simpa only [one_mul, mul_comm (12 * s ^ B)] using
+        (div_le_iff₀ (by positivity : 0 < 12 * s ^ B)).1 hax
+    calc
+      _ ≤ (12 * s ^ B / L) ^ 2 * (L⁻¹ ^ 2 * s ^ (4 * B))⁻¹ :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hb 2) (by positivity)
+      _ = _ := by
+        rw [show 4 * B = B * 4 by omega, show 2 * B = B * 2 by omega, pow_mul, pow_mul]
+        field_simp
+        ring
+
+/-- The scalar trial error after the logarithmic and inverse-scale
+bounds. In the second inequality, `A` is the sum of the norms paired with
+the gradient error. -/
+theorem long_scalar_trial_error_le
+    {C s V H e A Q h : ℝ} (hC : 1 ≤ C) (hs : 1 ≤ s) (hlog : 1 ≤ log s)
+    (hV : V ≤ 2 * C * s ^ 2) (hH : H ≤ C * log s)
+    (he : 0 ≤ e) (he' : e ≤ C / s) (hA : A ≤ 8 * C * s)
+    (hQ : Q ≤ C * h ^ 2) :
+    (H + 2 * e * sqrt (V + H) + e ^ 2) / s ^ 2 ≤
+      (20 * C ^ 2 + C) * (log s / s ^ 2 + h ^ 2 / s ^ 4) ∧
+    (e ^ 2 + 2 * e * A) / s ^ 2 + Q / s ^ 4 ≤
+      (20 * C ^ 2 + C) * (log s / s ^ 2 + h ^ 2 / s ^ 4) := by
+  have hs' : 0 < s := zero_lt_one.trans_le hs
+  have hC' : 0 ≤ C := zero_le_one.trans hC
+  have hlogs : log s ≤ s ^ 2 := by
+    have hl := log_le_sub_one_of_pos hs'
+    nlinarith only [hl, mul_nonneg hs'.le (sub_nonneg.mpr hs)]
+  have hroot : sqrt (V + H) ≤ 2 * C * s := by
+    apply Real.sqrt_le_iff.2
+    refine ⟨by positivity, ?_⟩
+    have hH' := mul_le_mul_of_nonneg_left hlogs hC'
+    have hcoef : 3 * C ≤ (2 * C) ^ 2 := by
+      nlinarith only [hC', mul_nonneg hC' (sub_nonneg.mpr hC)]
+    have hsq := mul_le_mul_of_nonneg_right hcoef (sq_nonneg s)
+    nlinarith only [hV, hH, hH', hsq]
+  have hes : e * s ≤ C := (le_div_iff₀ hs').1 he'
+  have heC : e ≤ C := by
+    exact he'.trans (div_le_self hC' hs)
+  have he₂ : e ^ 2 ≤ C ^ 2 := pow_le_pow_left₀ he heC 2
+  have hp₁ : 2 * e * sqrt (V + H) ≤ 4 * C ^ 2 := by
+    have h := mul_le_mul_of_nonneg_left hroot he
+    have h' := mul_le_mul_of_nonneg_left hes hC'
+    nlinarith only [h, h']
+  have hp₂ : 2 * e * A ≤ 16 * C ^ 2 := by
+    have h := mul_le_mul_of_nonneg_left hA he
+    have h' := mul_le_mul_of_nonneg_left hes hC'
+    nlinarith only [h, h']
+  have hlogs₂ := mul_le_mul_of_nonneg_left hlog (sq_nonneg C)
+  have h₁ : H + 2 * e * sqrt (V + H) + e ^ 2 ≤ (20 * C ^ 2 + C) * log s := by
+    nlinarith only [hH, hp₁, he₂, hlogs₂, sq_nonneg C]
+  have h₂ : e ^ 2 + 2 * e * A ≤ (20 * C ^ 2 + C) * log s := by
+    have hz := mul_nonneg hC' (zero_le_one.trans hlog)
+    nlinarith only [he₂, hp₂, hlogs₂, hz, sq_nonneg C]
+  have hq : Q ≤ (20 * C ^ 2 + C) * h ^ 2 := by
+    refine hQ.trans (mul_le_mul_of_nonneg_right ?_ (sq_nonneg h))
+    linarith only [sq_nonneg C]
+  have ht : 0 ≤ (20 * C ^ 2 + C) * (h ^ 2 / s ^ 4) := by positivity
+  constructor
+  · apply (div_le_div_of_nonneg_right h₁ (sq_nonneg s)).trans
+    rw [mul_add, ← mul_div_assoc]
+    exact le_add_of_nonneg_right ht
+  · have h₃ := add_le_add (div_le_div_of_nonneg_right h₂ (sq_nonneg s))
+      (div_le_div_of_nonneg_right hq (by positivity : 0 ≤ s ^ 4))
+    exact h₃.trans_eq (by ring)
+
 /-- The intermediate dyadic cutoff in the long comparison retains at least
 half of the logarithmic radius interval. -/
 theorem exists_long_comparison_core_cutoff (k k' n n' x D : ℕ) {u c₁ : ℝ}

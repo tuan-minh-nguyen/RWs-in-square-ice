@@ -8,9 +8,166 @@ open scoped BigOperators ENNReal InnerProductSpace
 
 namespace SquareIce.CellGrid.Rect
 
-open SquareIce.FiniteCell.ShortInterval
+open SquareIce SquareIce.FiniteCell.ShortInterval SquareIce.FiniteCell.Perturbation
 
 noncomputable section
+
+/-- The energy of the pure primal trial at the normalization of the long
+comparison. -/
+theorem streamEnergy_purePrimal (U : Rect) (g : Face U → ℝ) {s : ℝ} (hs : 0 < s)
+    (p j : EdgeField U) :
+    streamEnergy s (streamOperator U g)
+      ((Real.sqrt s)⁻¹ • p) ((Real.sqrt s)⁻¹ • j) =
+      ‖p‖ ^ 2 + s⁻¹ ^ 2 * ‖j - streamOperator U g p‖ ^ 2 := by
+  have hss : (Real.sqrt s)⁻¹ ^ 2 = s⁻¹ := by
+    rw [inv_pow, Real.sq_sqrt hs.le]
+  have hsi : 0 ≤ (Real.sqrt s)⁻¹ := inv_nonneg.mpr (Real.sqrt_nonneg _)
+  simp only [streamEnergy, map_smul, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hsi, mul_pow, hss]
+  field_simp
+
+/-- In the pure flux trial, only a quadratic pairing and a fourth-order
+stream term remain after expansion and skew-adjointness. -/
+theorem streamEnergy_pureFlux (U : Rect) (g : Face U → ℝ) {s : ℝ} (hs : 0 < s)
+    (q f : EdgeField U) :
+    streamEnergy s (streamOperator U g)
+      ((Real.sqrt s)⁻¹ • (s⁻¹ • f)) (Real.sqrt s • q) =
+      ‖q‖ ^ 2 + s⁻¹ ^ 2 * (‖f‖ ^ 2 + 2 * inner ℝ f (streamOperator U g q)) +
+        s⁻¹ ^ 4 * ‖streamOperator U g f‖ ^ 2 := by
+  have hss : (Real.sqrt s)⁻¹ ^ 2 = s⁻¹ := by rw [inv_pow, Real.sq_sqrt hs.le]
+  have hroot : 0 < Real.sqrt s := Real.sqrt_pos.mpr hs
+  have he : (Real.sqrt s)⁻¹ * s⁻¹ = Real.sqrt s * s⁻¹ ^ 2 := by
+    field_simp
+    rw [Real.sq_sqrt hs.le]
+  have hR : Real.sqrt s • q - streamOperator U g ((Real.sqrt s)⁻¹ • (s⁻¹ • f)) =
+      Real.sqrt s • (q - s⁻¹ ^ 2 • streamOperator U g f) := by
+    simp only [map_smul, smul_sub, smul_smul, he]
+  rw [streamEnergy, hR]
+  simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg hroot.le,
+    abs_of_nonneg (inv_nonneg.mpr hroot.le), abs_of_nonneg (inv_nonneg.mpr hs.le),
+    mul_pow, hss, Real.sq_sqrt hs.le]
+  rw [norm_sub_sq_real, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _),
+    real_inner_smul_right, streamOperator_skew U g q f]
+  field_simp
+  ring
+
+/-- Sum of the values at the adjacent faces along a row or column, using
+zero for the face outside the cell. -/
+def adjacentFaceSum {N : ℕ} (g : Fin N → ℝ) (i : Fin (N + 1)) : ℝ :=
+  (if hi : i.val < N then g ⟨i.val, hi⟩ else 0) +
+  (if hi : 0 < i.val then g ⟨i.val - 1, by omega⟩ else 0)
+
+private theorem sum_adjacentFaceSum_mul {N : ℕ} (g : Fin N → ℝ) (f : Fin (N + 1) → ℝ) :
+    ∑ i, adjacentFaceSum g i * f i = ∑ j, g j * (f j.castSucc + f j.succ) := by
+  simp only [adjacentFaceSum, add_mul, mul_add, Finset.sum_add_distrib]
+  congr 1
+  · rw [Fin.sum_univ_castSucc]
+    simp only [Fin.val_last, lt_self_iff_false, dite_false, zero_mul, add_zero,
+      Fin.val_castSucc, Fin.is_lt, dite_true]
+  · rw [Fin.sum_univ_succ]
+    simp [Fin.val_succ]
+
+/-- Each horizontal row of the finite-cell operator is the signed sum of
+the adjacent face contributions divided by the edge weight. The analogous
+vertical row has the opposite sign. -/
+theorem streamOperator_apply_adjacentFaces (U : Rect) (g : Face U → ℝ) (F : EdgeField U) :
+    (∀ e : HEdge U, streamOperator U g F (Sum.inl e) = -(coordWeight U.n e.2)⁻¹ *
+      adjacentFaceSum (fun j => g (e.1, j) * faceB U F (e.1, j)) e.2) ∧
+    (∀ e : VEdge U, streamOperator U g F (Sum.inr e) = (coordWeight U.m e.1)⁻¹ *
+      adjacentFaceSum (fun i => g (i, e.2) * faceA U F (i, e.2)) e.1) := by
+  let J : EdgeField U := fun e => match e with
+    | Sum.inl h => -(coordWeight U.n h.2)⁻¹ *
+        adjacentFaceSum (fun j => g (h.1, j) * faceB U F (h.1, j)) h.2
+    | Sum.inr v => (coordWeight U.m v.1)⁻¹ *
+        adjacentFaceSum (fun i => g (i, v.2) * faceA U F (i, v.2)) v.1
+  have hJ : streamOperator U g F = J := by
+    apply ext_inner_left ℝ
+    intro W
+    rw [streamOperator_inner, streamForm, inner_eq_edgeInner, edgeInner]
+    have hh (h : HEdge U) :
+        edgeWeight U (Sum.inl h) * W (Sum.inl h) * J (Sum.inl h) =
+          -(adjacentFaceSum (fun j => g (h.1, j) * faceB U F (h.1, j)) h.2 *
+            W (Sum.inl h)) := by
+      change coordWeight U.n h.2 * W (Sum.inl h) * (-(coordWeight U.n h.2)⁻¹ * _) = _
+      field_simp [coordWeight_ne_zero]
+    have hv (v : VEdge U) :
+        edgeWeight U (Sum.inr v) * W (Sum.inr v) * J (Sum.inr v) =
+          adjacentFaceSum (fun i => g (i, v.2) * faceA U F (i, v.2)) v.1 *
+            W (Sum.inr v) := by
+      change coordWeight U.m v.1 * W (Sum.inr v) * ((coordWeight U.m v.1)⁻¹ * _) = _
+      field_simp [coordWeight_ne_zero]
+    simp only [Fintype.sum_sum_type, hh, hv, Finset.sum_neg_distrib, Fintype.sum_prod_type,
+      HEdge, VEdge]
+    have h₁ :
+        (∑ i : Fin U.m, ∑ j : Fin (U.n + 1),
+          adjacentFaceSum (fun k => g (i, k) * faceB U F (i, k)) j * W (Sum.inl (i, j))) =
+        ∑ x : Face U, g x * faceB U F x *
+          (W (Sum.inl (x.1, x.2.castSucc)) + W (Sum.inl (x.1, x.2.succ))) := by
+      simp only [Face, Fintype.sum_prod_type]
+      exact Finset.sum_congr rfl fun i _ => sum_adjacentFaceSum_mul _ _
+    have h₂ :
+        (∑ i : Fin (U.m + 1), ∑ j : Fin U.n,
+          adjacentFaceSum (fun k => g (k, j) * faceA U F (k, j)) i * W (Sum.inr (i, j))) =
+        ∑ x : Face U, g x * faceA U F x *
+          (W (Sum.inr (x.1.castSucc, x.2)) + W (Sum.inr (x.1.succ, x.2))) := by
+      rw [Finset.sum_comm]
+      simp only [Face, Fintype.sum_prod_type]
+      conv_rhs => rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun j _ => sum_adjacentFaceSum_mul _ _
+    rw [h₁, h₂, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
+    have ht : (∑ x : Face U, g x * (faceA U W x * faceB U F x - faceB U W x * faceA U F x)) =
+        ∑ i : Fin U.m, ∑ j : Fin U.n,
+          g (i, j) * (faceA U W (i, j) * faceB U F (i, j) - faceB U W (i, j) * faceA U F (i, j)) := by
+      exact Fintype.sum_prod_type _
+    rw [← ht, Finset.mul_sum, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    simp only [faceA, faceB]
+    ring
+  constructor
+  · intro e
+    rw [hJ]
+  · intro e
+    rw [hJ]
+
+/-- The pure first-direction current uses the sum of the two adjacent
+stream values at an interior vertical edge and twice the single adjacent
+stream value at a vertical boundary edge. -/
+theorem streamOperator_constantFirst_apply (U : Rect) (g : ℤ × ℤ → ℝ) :
+    let ψ (x : Face U) := g (x.1.val, x.2.val)
+    let P := constantField U ![1, 0]
+    (∀ e : HEdge U, streamOperator U ψ P (Sum.inl e) = 0) ∧
+    (∀ e : VEdge U, streamOperator U ψ P (Sum.inr e) =
+      if e.1.val = 0 then 2 * g (0, e.2.val)
+      else if e.1.val = U.m then 2 * g ((U.m : ℤ) - 1, e.2.val)
+      else g (e.1.val, e.2.val) + g ((e.1.val : ℤ) - 1, e.2.val)) := by
+  intro ψ P
+  have h := streamOperator_apply_adjacentFaces U ψ P
+  constructor
+  · intro e
+    rw [h.1]
+    simp only [P, faceB_constant, Matrix.cons_val_one, Matrix.cons_val_zero,
+      mul_zero, adjacentFaceSum, dite_eq_ite, ite_self, add_zero]
+  · intro e
+    rw [h.2]
+    simp only [P, faceA_constant, Matrix.cons_val_zero, mul_one]
+    by_cases h₀ : e.1.val = 0
+    · have hlt : e.1.val < U.m := h₀ ▸ U.hm
+      have hpos : ¬0 < e.1.val := by omega
+      rw [coordWeight, if_pos (Or.inl h₀), adjacentFaceSum, dif_pos hlt, dif_neg hpos, if_pos h₀]
+      norm_num [ψ, h₀]
+    · have hpos : 0 < e.1.val := Nat.pos_of_ne_zero h₀
+      have hc : ((e.1.val - 1 : ℕ) : ℤ) = (e.1.val : ℤ) - 1 := by omega
+      by_cases hfar : e.1.val = U.m
+      · have hlt : ¬e.1.val < U.m := by omega
+        rw [coordWeight, if_pos (Or.inr hfar), adjacentFaceSum, dif_neg hlt, dif_pos hpos,
+          if_neg h₀, if_pos hfar]
+        have hm : 0 < U.m := U.hm
+        have hcast : ((U.m - 1 : ℕ) : ℤ) = (U.m : ℤ) - 1 := by omega
+        norm_num [ψ, hfar, hcast]
+      · have hlt : e.1.val < U.m := by have he := e.1.isLt; omega
+        rw [coordWeight, if_neg (not_or.mpr ⟨h₀, hfar⟩), adjacentFaceSum, dif_pos hlt,
+          dif_pos hpos, if_neg h₀, if_neg hfar]
+        simp only [ψ, hc, inv_one, one_mul]
 
 private def faceALinear (U : Rect) (x : Face U) : EdgeField U →L[ℝ] ℝ :=
   (⟨⟨fun v => faceA U v x, fun v w => faceA_add U v w x⟩,

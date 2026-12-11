@@ -1,4 +1,7 @@
-import SquareIce.Analysis.O2MassZeroCovariance
+import SquareIce.Analysis.O2HodgeProjection
+import SquareIce.Analysis.FiniteCovarianceResolvent
+import SquareIce.Analysis.WalkHeatBound
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # O2: quantitative mass residual via a two-mass comparison
@@ -207,3 +210,103 @@ theorem norm_mass_walkResolvent_sq_le_linear_mass (D : StationaryModel)
 end
 
 end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2QuantitativeMass
+
+namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2MassZeroCovariance
+
+open SquareIce.InfiniteVolume PhaseAugmented
+open PhaseAugmented.StreamResolvent.O2ForwardProjection
+open PhaseAugmented.StreamResolvent.O2HodgeProjection
+open PhaseAugmented.StreamResolvent.O2GeneralVectorProjection
+open PhaseAugmented.StreamResolvent.O2QuantitativeMass
+
+noncomputable section
+
+/-- The massive residual tends to zero along any positive mass sequence
+when the covariance has finite range. -/
+theorem tendsto_mass_walkResolvent_zero_of_covarianceRange (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (V : phaseH D) (R : ℕ)
+    (hzero : ∀ z : Lattice, (R : ℝ) ≤ Components.lInfinityDist z 0 →
+      re ⟪V, translateLp D 2 z V⟫_ℂ = 0) :
+    Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n) V) atTop (𝓝 0) := by
+  let C : ℝ := 8 * (((2 * R + 1) ^ 2 : ℕ) : ℝ) * ‖V‖ ^ 2
+  have hc : Tendsto (fun n => m n * C) atTop (𝓝 (0 : ℝ)) := by
+    simpa using hm0.mul (tendsto_const_nhds : Tendsto (fun _ : ℕ => C) atTop (𝓝 C))
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hc (ε ^ 2) (sq_pos_of_pos hε)
+  refine ⟨N, fun n hn => ?_⟩
+  have hlim := hN n hn
+  rw [Real.dist_eq, sub_zero] at hlim
+  have hb := norm_mass_walkResolvent_sq_le_linear_mass D (hm n) V R hzero
+  have he : ‖(m n : ℂ) • walkResolvent D 2 (m n) V‖ ^ 2 ≤ m n * C := by
+    dsimp only [C]
+    exact hb.trans_eq (by ring)
+  rw [dist_eq_norm, sub_zero]
+  exact (sq_lt_sq₀ (norm_nonneg _) hε.le).1
+    (he.trans_lt ((le_abs_self _).trans_lt hlim))
+
+/-- The vanishing mass term is preserved by every actual augmented translation. -/
+theorem tendsto_mass_walkResolvent_zero_translate (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (V : phaseH D) (a : Lattice)
+    (hV : Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n) V)
+      atTop (𝓝 0)) :
+    Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (phaseTranslate D a V)) atTop (𝓝 0) := by
+  have h := ((phaseTranslate D a).continuous.tendsto 0).comp hV
+  have he (n : ℕ) :
+      walkResolvent D 2 (m n) (phaseTranslate D a V) =
+        phaseTranslate D a (walkResolvent D 2 (m n) V) := by
+    exact congrArg (fun L : phaseH D →L[ℂ] phaseH D => L V)
+      (convolutionOperator_comp_translate_comm D 2 a (summable_complexWalkKernel (hm n)))
+  simpa only [Function.comp_def, map_smul, map_zero, he] using h
+
+/-- The two physical current rows have vanishing mass residual whenever the
+scalar stream does. No separate covariance assertion on the current is used. -/
+theorem tendsto_mass_walkResolvent_zero_streamCurrent (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (ψ : phaseH D) (a b : ℂ)
+    (hψ : Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n) ψ)
+      atTop (𝓝 0)) (k : Fin 2) :
+    Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (streamCurrent D ψ a b k)) atTop (𝓝 0) := by
+  have h0 := tendsto_mass_walkResolvent_zero_translate D m hm ψ (-step 0) hψ
+  have h1 := tendsto_mass_walkResolvent_zero_translate D m hm ψ (-step 1) hψ
+  fin_cases k
+  · change Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (streamCurrent D ψ a b 0)) atTop (𝓝 0)
+    have h := (tendsto_const_nhds (x := b)).smul (hψ.neg.sub h1)
+    convert h using 1
+    · funext n
+      simp only [streamCurrent_zero, map_smul, map_neg, map_sub]
+      module
+    · simp
+  · change Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n)
+      (streamCurrent D ψ a b 1)) atTop (𝓝 0)
+    have h := (tendsto_const_nhds (x := a)).smul (hψ.add h0)
+    convert h using 1
+    · funext n
+      simp only [streamCurrent_one, map_smul, map_add]
+      module
+    · simp
+
+/-- The second celprojection limit for the literal general stream current.
+The only additional datum is the finite covariance range of the scalar
+stream; its actual construction is an independent geometric obligation. -/
+theorem tendsto_curlGradient_streamCurrent_complement (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (ψ : phaseH D) (R : ℕ)
+    (hzero : ∀ z : Lattice, (R : ℝ) ≤ Components.lInfinityDist z 0 →
+      re ⟪ψ, translateLp D 2 z ψ⟫_ℂ = 0)
+    (a b : ℂ) (k : Fin 2) :
+    Tendsto (fun n => curlGradient D
+      (walkResolvent D 2 (m n) ((curlGradient D).adjoint (streamCurrent D ψ a b))) k) atTop
+      (𝓝 (streamCurrent D ψ a b k -
+        ((forwardGradient D).range.topologicalClosure.starProjection
+          (streamCurrent D ψ a b)) k)) := by
+  apply tendsto_curlGradient_complement_row D m hm hm0
+  exact tendsto_mass_walkResolvent_zero_streamCurrent D m hm ψ a b
+    (tendsto_mass_walkResolvent_zero_of_covarianceRange D m hm hm0 ψ R hzero) k
+
+end
+
+end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2MassZeroCovariance

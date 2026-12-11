@@ -8,7 +8,8 @@ namespace SquareIce
 open Components ComponentBandBridge InfiniteVolume
 noncomputable section
 
-private def continuousCircuitPolygon (γ : List Lattice) (hγ : 5 ≤ γ.length) :
+/-- The polygon formed by the vertices of a closed agreement circuit. -/
+def continuousCircuitPolygon (γ : List Lattice) (hγ : 5 ≤ γ.length) :
     Pick.LatticePolygon :=
   closedListPolygon γ.dropLast (by rw [List.length_dropLast]; omega)
 

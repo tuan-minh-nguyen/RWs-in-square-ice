@@ -1,6 +1,4 @@
-import SquareIce.Analysis.NonperiodicFiniteRange
-import SquareIce.Analysis.O2RegularizedCutoff
-import SquareIce.Analysis.O2LowFrequency
+import SquareIce.Analysis.FiniteCovarianceResolvent
 
 /-!
 # O2: regularized band differences and the actual drift forcing
@@ -8,23 +6,34 @@ import SquareIce.Analysis.O2LowFrequency
 All operators act on the augmented Lp space. The averaging coefficients
 are reflected because spatial averaging uses T_{-z}. A finite support
 and pointwise difference bound give the required first-difference norm.
-The smooth sampling construction of the averaging weights is separate.
-Pending elaboration and declaration audit.
 -/
 
 open scoped BigOperators ENNReal NNReal Topology
 open MeasureTheory
 open Classical
 
+namespace SquareIce.Analysis.O2RegularizedCutoff
+
+open SquareIce.InfiniteVolume PhaseAugmented PhaseAugmented.StreamResolvent
+
+noncomputable section
+
+/-- Finite weighted average on the actual augmented action. The minus sign
+agrees with the manuscript's spatial convolution. -/
+def averageObservable (D : StationaryModel) (s : Finset Lattice)
+    (η : Lattice → ℝ) (v : phaseH D) : phaseH D :=
+  ∑ a ∈ s, (η a : ℂ) • translateLp D 2 (-a) v
+
+end
+end SquareIce.Analysis.O2RegularizedCutoff
+
 namespace SquareIce.Analysis.O2AveragingDifference
 
 open SquareIce SquareIce.InfiniteVolume
 open InfiniteVolume.PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
-open InfiniteVolume.PhaseAugmented.StreamResolvent.O2LowFrequency
-open SquareIce.Analysis.O2RegularizedCutoff
 open SquareIce.Analysis.NonperiodicWalkEnergy
-open SquareIce.MassiveHeat
+open SquareIce.MassiveHeat SquareIce.Analysis.O2RegularizedCutoff
 
 noncomputable section
 

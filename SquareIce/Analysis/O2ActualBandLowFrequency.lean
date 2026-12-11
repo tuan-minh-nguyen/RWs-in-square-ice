@@ -89,29 +89,6 @@ theorem exists_uniform_nativeBandLp_bound
   rw [Lp.norm_toLp]
   exact h
 
-/-- The exact normalized sampling radius prescribed by celreg. -/
-def averagingRadius (a j : ℕ) : ℝ := (dyadicRate a j)⁻¹
-
-lemma dyadicRate_pos (a j : ℕ) : 0 < dyadicRate a j := by
-  unfold dyadicRate
-  positivity
-
-lemma averagingRadius_eq (a j : ℕ) :
-    averagingRadius a j = (2:ℝ)^j / ((j:ℝ)+1)^a := by
-  unfold averagingRadius dyadicRate
-  rw [one_div,inv_pow]
-  field_simp
-
-theorem eventually_averagingRadius_ge_one (a : ℕ) :
-    ∃ N : ℕ, ∀ j ≥ N, 1 ≤ averagingRadius a j := by
-  have h := (summable_dyadicRate a).tendsto_atTop_zero
-  have he : ∀ᶠ j in atTop, dyadicRate a j < 1 :=
-    (tendsto_order.1 h).2 1 zero_lt_one
-  obtain ⟨N,hN⟩ := eventually_atTop.1 he
-  refine ⟨N,fun j hj => ?_⟩
-  unfold averagingRadius
-  exact (one_le_inv₀ (dyadicRate_pos a j)).2 (hN j hj).le
-
 def regularizedNativeBandLp (D : StationaryModel)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (a j : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)] : Lp ℂ p (law D) :=

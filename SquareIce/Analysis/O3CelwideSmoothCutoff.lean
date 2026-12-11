@@ -1,7 +1,7 @@
-import SquareIce.Analysis.O3CelwideScalarRealInputClient
+import SquareIce.Analysis.O3CelwideScalarCutoffMoments
 
 /-!
-# A genuinely smooth scalar-wide cutoff
+# A cutoff with bounded first and second differences
 
 The kinked plateau ramp used by `O3CelwideScalarCutoffMoments` has a uniform
 first-difference bound, but its second differences are only `O(a⁻¹)`.  This
@@ -26,6 +26,7 @@ open SquareIce SquareIce.CellGrid SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume SquareIce.InfiniteVolume.PhaseAugmented
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2StationaryComparison
+open SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector
 open SquareIce.Analysis.O3CelwideScalarTrial
 open SquareIce.Analysis.O3CelwideScalarCutoffMoments
 
@@ -605,6 +606,113 @@ lemma latticeSmoothCutoff_eq_one_of_interior (U : Rect) {a : ℕ} (ha : 0 < a)
     smoothPaddedAxisCutoff_eq_one_of_interior ha (by positivity)
       (by exact_mod_cast (Nat.le_of_lt_succ x.2.isLt)) hy
   simp [restrictVertex, latticeSmoothCutoff, hx', hy']
+
+/-- The second forward difference of the cutoff potential is controlled by
+the second difference, the two first differences and the potential itself. -/
+theorem norm_cutoffSecondDifferenceLp_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (D : StationaryModel) (u : Lp ℂ p (law D)) (U : Rect) {a : ℕ} (ha : 0 < a)
+    (i j : Fin 2) (z : Lattice) :
+    ‖cutoffSecondDifferenceLp D (latticeSmoothCutoff U a) u i j z‖ ≤
+      ‖differenceLp D p (step j) (differenceLp D p (step i) u)‖ +
+      ((1 : ℝ) / a) * (‖differenceLp D p (step i) u‖ + ‖differenceLp D p (step j) u‖) +
+      ((1 : ℝ) / a ^ 2) * ‖u‖ := by
+  have hχ := abs_latticeSmoothCutoff_le_one U a (z + step i + step j)
+  have hi : |latticeSmoothCutoff U a (z + step i + step j) -
+      latticeSmoothCutoff U a (z + step i)| ≤ 1 / (a : ℝ) :=
+    abs_latticeSmoothCutoff_forwardDifference_le U ha j (z + step i)
+  have hj : |latticeSmoothCutoff U a (z + step i + step j) -
+      latticeSmoothCutoff U a (z + step j)| ≤ 1 / (a : ℝ) := by
+    rw [show z + step i + step j = z + step j + step i by abel]
+    exact abs_latticeSmoothCutoff_forwardDifference_le U ha i (z + step j)
+  have hdd := abs_latticeSmoothCutoff_secondDifference_le U ha i j z
+  unfold cutoffSecondDifferenceLp
+  refine (norm_add_four_le _ _ _ _).trans ?_
+  simp only [norm_smul, Real.norm_eq_abs, spatialSecondDifferenceLp, spatialLp_eq_translateLp,
+    norm_translateLp, mul_add]
+  have hχ' := mul_le_mul_of_nonneg_right hχ
+    (norm_nonneg (differenceLp D p (step j) (differenceLp D p (step i) u)))
+  have hi' := mul_le_mul_of_nonneg_right hi (norm_nonneg (differenceLp D p (step i) u))
+  have hj' := mul_le_mul_of_nonneg_right hj (norm_nonneg (differenceLp D p (step j) u))
+  have hdd' := mul_le_mul_of_nonneg_right hdd (norm_nonneg u)
+  exact (add_le_add (add_le_add (add_le_add hχ' hi') hj') hdd').trans_eq (by ring)
+
+private theorem norm_forwardDifference_eq_backwardDifference (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (z : Lattice) (u : Lp ℂ p (law D)) :
+    ‖differenceLp D p z u‖ = ‖differenceLp D p (-z) u‖ := by
+  have h : translateLp D p z (differenceLp D p (-z) u) = -differenceLp D p z u := by
+    simp only [differenceLp, sub_apply, LinearIsometry.coe_toContinuousLinearMap,
+      ContinuousLinearMap.id_apply, map_sub, ← translateLp_add, neg_add_cancel, translateLp_zero]
+    abel
+  rw [← norm_neg (differenceLp D p z u), ← h, norm_translateLp]
+
+/-- Second-order `celslow` budget for the actual massive primal resolvent.
+The outer stream difference is retained verbatim, while the smooth cutoff
+contributes exactly two `1/a` cross terms and one `1/a²` potential term. -/
+theorem norm_smooth_cutoffSecondDifference_comparisonV_le {p : ℝ≥0}
+    [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p)
+    (D : StationaryModel) {μ : ℝ} (hμ : 0 < μ) (ψ : Lp ℂ p (law D))
+    (q : Fin 2 → ℝ) (U : Rect) {a : ℕ} (ha : 0 < a)
+    (i j : Fin 2) (z : Lattice) :
+    let u := comparisonV D p μ ψ (q 0 : ℂ) (q 1 : ℂ)
+    ‖cutoffSecondDifferenceLp D (latticeSmoothCutoff U a) u i j z‖ ≤
+      (‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          streamGradientMassUniformConstant p) *
+        ‖differenceLp D p (step j) ψ‖ * (‖(q 0 : ℂ)‖ + ‖(q 1 : ℂ)‖) +
+      (2 / (a : ℝ)) *
+        ((‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          streamGradientMassUniformConstant p) * ‖ψ‖ *
+            (‖(q 0 : ℂ)‖ + ‖(q 1 : ℂ)‖)) +
+      (1 / (a : ℝ) ^ 2) *
+        ((8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖ψ‖ *
+          (‖(q 0 : ℂ)‖ + ‖(q 1 : ℂ)‖)) := by
+  intro u
+  have h₂ := (norm_secondDifference_comparison_le D p hp hμ ψ (q 0 : ℂ) (q 1 : ℂ) i
+    (step j)).1
+  have hi := norm_difference_comparisonV_le D p hp hμ ψ (q 0 : ℂ) (q 1 : ℂ) i
+  have hj := norm_difference_comparisonV_le D p hp hμ ψ (q 0 : ℂ) (q 1 : ℂ) j
+  have h₀ := norm_comparisonV_le D p hμ ψ (q 0 : ℂ) (q 1 : ℂ)
+  refine (norm_cutoffSecondDifferenceLp_le D u U ha i j z).trans ?_
+  have hsum := add_le_add (add_le_add h₂ (mul_le_mul_of_nonneg_left (add_le_add hi hj)
+    (by positivity : 0 ≤ (1 : ℝ) / (a : ℝ)))) (mul_le_mul_of_nonneg_left h₀
+      (by positivity : 0 ≤ (1 : ℝ) / (a : ℝ) ^ 2))
+  exact hsum.trans_eq (by ring)
+
+/-- The same second-difference bound for the curl potential. Both signs of
+the first difference have the same stationary norm. -/
+theorem norm_smooth_cutoffSecondDifference_comparisonW_le {p : ℝ≥0}
+    [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p)
+    (D : StationaryModel) {μ : ℝ} (hμ : 0 < μ) (ψ : Lp ℂ p (law D))
+    (v : Fin 2 → ℝ) (U : Rect) {a : ℕ} (ha : 0 < a)
+    (i j : Fin 2) (z : Lattice) :
+    let u := comparisonW D p μ ψ (v 0 : ℂ) (v 1 : ℂ)
+    ‖cutoffSecondDifferenceLp D (latticeSmoothCutoff U a) u i j z‖ ≤
+      (4 + ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          streamGradientMassUniformConstant p) *
+        ‖differenceLp D p (step j) ψ‖ * (‖(v 0 : ℂ)‖ + ‖(v 1 : ℂ)‖) +
+      (2 / (a : ℝ)) *
+        ((4 + ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          streamGradientMassUniformConstant p) * ‖ψ‖ *
+            (‖(v 0 : ℂ)‖ + ‖(v 1 : ℂ)‖)) +
+      (1 / (a : ℝ) ^ 2) *
+        (8 * Real.sqrt (Real.pi / μ) * ‖ψ‖ * (‖(v 0 : ℂ)‖ + ‖(v 1 : ℂ)‖)) := by
+  intro u
+  have h₂ := (norm_secondDifference_comparison_le D p hp hμ ψ (v 0 : ℂ) (v 1 : ℂ) i
+    (step j)).2
+  have hi := norm_difference_comparisonW_le D p hp hμ ψ (v 0 : ℂ) (v 1 : ℂ) i
+  have hj := norm_difference_comparisonW_le D p hp hμ ψ (v 0 : ℂ) (v 1 : ℂ) j
+  have h₀ := norm_comparisonW_le D p hμ ψ (v 0 : ℂ) (v 1 : ℂ)
+  have he :
+      ‖differenceLp D p (step j) (differenceLp D p (step i) u)‖ =
+        ‖differenceLp D p (step j) (differenceLp D p (-step i) u)‖ := by
+    rw [differenceLp_comm D p (step j) (step i), differenceLp_comm D p (step j) (-step i)]
+    exact norm_forwardDifference_eq_backwardDifference D p (step i) _
+  refine (norm_cutoffSecondDifferenceLp_le D u U ha i j z).trans ?_
+  rw [he, norm_forwardDifference_eq_backwardDifference D p (step i) u,
+    norm_forwardDifference_eq_backwardDifference D p (step j) u]
+  have hsum := add_le_add (add_le_add h₂ (mul_le_mul_of_nonneg_left (add_le_add hi hj)
+    (by positivity : 0 ≤ (1 : ℝ) / (a : ℝ)))) (mul_le_mul_of_nonneg_left h₀
+      (by positivity : 0 ≤ (1 : ℝ) / (a : ℝ) ^ 2))
+  exact hsum.trans_eq (by ring)
 
 end
 

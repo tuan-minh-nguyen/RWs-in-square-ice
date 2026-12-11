@@ -1,4 +1,7 @@
 import SquareIce.Analysis.NonperiodicWalkEnergy
+import SquareIce.InfiniteVolume.MassiveSourceFaceL2
+import SquareIce.Analysis.CumulativeNonperiodicCesaro
+import SquareIce.Analysis.SpectralMassResponseWindow
 import SquareIce.InfiniteVolume.LocalOperators
 
 /-!

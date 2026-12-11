@@ -1,3 +1,4 @@
+import SquareIce.Analysis.O2AveragingDifference
 import SquareIce.Analysis.O2CoherentBandMoments
 import SquareIce.Analysis.CumulativeQaddUpper
 
@@ -32,12 +33,6 @@ open SquareIce.Analysis.CumulativeQaddUpper
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
 
 noncomputable section
-
-/-- Finite weighted average on the actual augmented action. The minus sign
-agrees with the manuscript's spatial convolution. -/
-def averageObservable (D : StationaryModel) (s : Finset Lattice)
-    (η : Lattice → ℝ) (v : phaseH D) : phaseH D :=
-  ∑ a ∈ s, (η a : ℂ) • translateLp D 2 (-a) v
 
 /-- The averaged actual band, and then the sum of the specified bands. -/
 def regularizedBand (D : StationaryModel)

@@ -149,7 +149,8 @@ private theorem phaseValue_reflect {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K :
   congr 1
   abel
 
-private theorem phaseValue_transpose {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
+/-- Transposition preserves the phase and negates the oriented radius cutoff. -/
+theorem phaseValue_transpose {I : Set ℝ} {K : ℕ} (hI : I ⊆ Iic ((K : ℝ) + 1))
     (σ : Phase) (x : Lattice) (ω : Environment) :
     phaseValue I K σ (swapPoint x) (transposeEnvironment ω) = -phaseValue I K σ x ω := by
   let a := phaseAnchor σ
