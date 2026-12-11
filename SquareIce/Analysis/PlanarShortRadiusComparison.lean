@@ -1,5 +1,7 @@
 import SquareIce.Analysis.PlanarShortCellContraction
 import SquareIce.Analysis.CellScaleIteration
+import SquareIce.Components.RealRadiusCutoffMean
+import SquareIce.TorusLimit.BalancedPlaneE1
 
 /-! # Scale selection in the short planar comparison -/
 
@@ -335,6 +337,74 @@ theorem exists_planar_short_radius_comparison
   have hbdiv : s / (s * b) = b⁻¹ := by
     rw [div_eq_mul_inv, mul_inv, ← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul]
   simpa only [hab, hbdiv] using hc
+
+/-- Proposition 6.1 on the phase-augmented planar square-ice law. The
+scalar mean matrices and their positivity bounds follow from square symmetry
+and finite-cell duality. -/
+theorem exists_planar_short_radius_comparison_of_balanced_limit
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput plane.model μ arrows height)
+    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
+    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hmix : ConditionalLocalMixing plane.model)
+    {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
+    ∃ (x M : ℕ) (C d₀ s₀ θ₁ : ℝ), 0 < C ∧ 0 < d₀ ∧ 1 ≤ s₀ ∧ 0 < θ₁ ∧ θ₁ < 1 ∧
+      ∀ (k n k' n' : ℕ) {ν : ℝ} (hν : 1 ≤ ν),
+      let r : ℕ := 3 ^ k
+      let R : ℝ := 2 ^ n
+      let r' : ℕ := 3 ^ k'
+      let L : ℝ := 2 ^ n'
+      let Q := smallSquare r (by positivity)
+      let U := smallSquare r' (by positivity)
+      let hν₀ : 0 < ν := by linarith
+      let g := cellData (Iic (R - 2)) ⌈R⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil R])) Q 0
+      let g' := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) U 0
+      let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) ν hν₀ i j ∂law plane.model
+      let A' : Mat := fun i j => ∫ ω, rawCellMatrix4 U (g'.toFun ω) ν hν₀ i j ∂law plane.model
+      let s := (A 2 2)⁻¹
+      let d := 2 * (A 0 0 * A 2 2 - 1)
+      s₀ ≤ s → d ≤ d₀ →
+      c₁ * s ^ (3 / 2 : ℝ) ≤ 1 + Real.log R → 1 + Real.log R ≤ C₁ * s ^ 2 →
+      s ^ x / 10 ≤ R / r → R / r ≤ 10 * s ^ x →
+      s ^ M ≤ (r' : ℝ) / r → (r' : ℝ) / r < 3 * s ^ M →
+      s ^ x ≤ L / r' → L / r' < 2 * s ^ x →
+      2 * (A' 0 0 * A' 2 2 - 1) ≤ θ₁ * d + C * (Real.log s / s) ∧
+        |(A' 2 2)⁻¹ - s| ≤ C * (s * d + (Real.log s) ^ 2) := by
+  obtain ⟨x, M, C, d₀, s₀, θ₁, hC, hd₀, hs₀, hθ₀, hθ₁, hcmp⟩ :=
+    exists_planar_short_radius_comparison S E hcross hS
+      (RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S) hmix hc₁ hC₁
+  refine ⟨x, M, C, d₀, s₀, θ₁, hC, hd₀, hs₀, hθ₀, hθ₁, ?_⟩
+  intro k n k' n' ν hν r R r' L Q U hν₀ g g' A A' s d hs hd hlo hhi hRlo hRhi hrlo hrhi hLlo hLhi
+  obtain ⟨a₀, b₀, hb₀, hab₀, hνb, hA⟩ :=
+    cellData_raw_mean_scalar plane.measurePreserving_reflect plane.measurePreserving_transpose
+      plane.measurePreserving_reverse (R - 2) ⌈R⌉₊
+      (by linarith [Nat.le_ceil R]) (show 0 < r by positivity) hν₀
+  obtain ⟨a', b', _, _, _, hA'⟩ :=
+    cellData_raw_mean_scalar plane.measurePreserving_reflect plane.measurePreserving_transpose
+      plane.measurePreserving_reverse (L - 2) ⌈L⌉₊
+      (by linarith [Nat.le_ceil L]) (show 0 < r' by positivity) hν₀
+  change A = _ at hA
+  change A' = _ at hA'
+  have he₀ : A 0 0 = a₀ := by rw [hA]; rfl
+  have he₂ : A 2 2 = b₀ := by rw [hA]; rfl
+  have he₀' : A' 0 0 = a' := by rw [hA']; rfl
+  have he₂' : A' 2 2 = b' := by rw [hA']; rfl
+  have hse : s = b₀⁻¹ := by dsimp only [s]; rw [he₂]
+  have hde : d = 2 * (a₀ * b₀ - 1) := by dsimp only [d]; rw [he₀, he₂]
+  have hνs : ν ≤ s := by
+    rw [hse]
+    simpa only [inv_inv] using (inv_le_inv₀ (inv_pos.mpr hν₀) hb₀).mpr hνb
+  have hdnon : 0 ≤ d := by rw [hde]; linarith only [hab₀]
+  have he : s * (1 + d / 2) = a₀ := by
+    rw [hse, hde]
+    field_simp [hb₀.ne']
+    ring
+  have hold : A = Matrix.diagonal ![s * (1 + d / 2), s * (1 + d / 2), s⁻¹, s⁻¹] := by
+    rw [he, hse, inv_inv]
+    exact hA
+  simpa only [he₀', he₂'] using
+    hcmp k n k' n' hν hνs hs hdnon hd hlo hhi hRlo hRhi hrlo hrhi hLlo hLhi hold hA'
 
 end
 end SquareIce.FiniteCell.ShortInterval

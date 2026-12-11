@@ -17,7 +17,8 @@ open scoped InnerProductSpace
 
 noncomputable section
 
-private theorem grid_coarse_pairing_le (U : Rect) (g : Face U → ℝ)
+/-- The sum of the two coarse quadratic forms controls the dual pairing. -/
+theorem grid_coarse_pairing_le (U : Rect) (g : Face U → ℝ)
     (ν : ℝ) (hν : 0 < ν) (P Q : Datum2) :
     let A := coarseOperator ν hν (streamOperator U g)
       (datumConstant U) (potZero U) (solZero U)

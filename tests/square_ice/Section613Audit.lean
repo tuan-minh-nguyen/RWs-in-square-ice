@@ -47,6 +47,8 @@ import SquareIce.Analysis.RealPlanarBandRegularization
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_short_comparison_of_scales
 #print axioms SquareIce.FiniteCell.ScaleIteration.exists_short_comparison_tiling
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_short_radius_comparison
+#print axioms SquareIce.ComponentBandBridge.RealRadiusCutoff.cellData_raw_mean_scalar
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_short_radius_comparison_of_balanced_limit
 #print axioms SquareIce.CellGrid.Rect.integral_residualEnergy_add_stream_of_condExp
 #print axioms SquareIce.Analysis.LocalRadiusScales.exists_averaging_exponent
 #print axioms SquareIce.Analysis.LocalRadiusScales.eventually_averaging_radii
