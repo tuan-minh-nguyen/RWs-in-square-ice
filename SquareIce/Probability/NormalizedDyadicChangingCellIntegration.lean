@@ -40,7 +40,7 @@ private lemma continuous_fourthEnergy_localGradient_at_one
     (U : Rect) (P : Datum2) :
     Continuous (fun g : Rect.Face U → ℝ =>
       Rect.fourthEnergy U (localGradient U 1 one_pos g P)) := by
-  have hV := continuous_localGradient_streamOperator U 1 one_pos P
+  have hV := continuous_localPrimalMinimizer_fst U 1 one_pos P
   unfold Rect.fourthEnergy Rect.horizontalFourthEnergy Rect.verticalFourthEnergy
   apply continuous_const.mul
   apply Continuous.add

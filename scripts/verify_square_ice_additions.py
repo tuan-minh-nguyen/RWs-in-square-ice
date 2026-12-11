@@ -69,6 +69,7 @@ AUDITS = [
     "Sections45Audit.lean",
     "RadiusCutoffResponseAudit.lean",
     "MeasurableFixedCutoffAudit.lean",
+    "PhaseStreamEstimatesAudit.lean",
     "SixVertexCylinderExplorationAudit.lean",
     "SixVertexCylinderAlternatingAudit.lean",
     "SixVertexCylinderClusterAudit.lean",

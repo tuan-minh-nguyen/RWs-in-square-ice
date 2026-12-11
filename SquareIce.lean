@@ -185,6 +185,7 @@ import SquareIce.InfiniteVolume.PhaseSectorBridge
 import SquareIce.InfiniteVolume.PhaseFaceGradient
 import SquareIce.InfiniteVolume.PhaseMassiveStreamResponse
 import SquareIce.InfiniteVolume.PhaseMassiveStreamLimit
+import SquareIce.InfiniteVolume.PhaseStreamEstimates
 import SquareIce.Stream
 import SquareIce.FinitePlaquetteStream
 import SquareIce.Analysis.CellMassiveResidual

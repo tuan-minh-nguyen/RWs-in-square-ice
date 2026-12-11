@@ -73,7 +73,7 @@ theorem measurable_augmentedLocalGradient
     (P : Datum2) :
     Measurable (fun a : Ω × GridOffset U =>
       localGradient U ν hν (augmentedCellFaceData G U a 0) P) := by
-  exact (continuous_localGradient_streamOperator U ν hν P).measurable.comp
+  exact (continuous_localPrimalMinimizer_fst U ν hν P).measurable.comp
     (measurable_augmentedCellFaceData_joint G U 0)
 
 /-- The minimizing flux is jointly measurable with the same fixed datum. -/
@@ -179,7 +179,7 @@ open SquareIce.Analysis.ComplexCellContinuation
 open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial
 
 #check @continuous_localPrimalMinimizer_streamOperator
-#check @continuous_localGradient_streamOperator
+#check @continuous_localPrimalMinimizer_fst
 #check @augCellEdgeMeasurableSpace
 #check @augCellEdgeBorelSpace
 #check @augCellPairMeasurableSpace
@@ -198,7 +198,7 @@ open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCa
 #check @integral_augmentedDirichletGradient_four_le
 
 #print axioms continuous_localPrimalMinimizer_streamOperator
-#print axioms continuous_localGradient_streamOperator
+#print axioms continuous_localPrimalMinimizer_fst
 #print axioms augCellEdgeMeasurableSpace
 #print axioms augCellEdgeBorelSpace
 #print axioms augCellPairMeasurableSpace

@@ -213,7 +213,7 @@ def phaseMassiveStreamResponse (B : phaseH D →L[ℂ] phaseH D) (hB : B† = -B
   let u := phaseMassiveStreamCorrector D B hB hm F
   m * ‖u‖ ^ 2 + ‖phaseFaceMap D u‖ ^ 2
 
-private theorem re_inner_phaseFaceMassiveOperator (m : ℝ) (u : phaseH D) :
+theorem re_inner_phaseFaceMassiveOperator (m : ℝ) (u : phaseH D) :
     re ⟪phaseFaceMassiveOperator D m u, u⟫_ℂ =
       m * ‖u‖ ^ 2 + ‖phaseFaceMap D u‖ ^ 2 := by
   rw [← streamPair_H D 0 (by simp), DissipativeSkewPair.re_inner_H_apply]

@@ -12,7 +12,7 @@ set_option maxHeartbeats 800000
 
 open scoped BigOperators ENNReal Topology InnerProductSpace
 open MeasureTheory ProbabilityTheory
-open SquareIce Components CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
+open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
 open SquareIce.InfiniteVolume SquareIce.InfiniteVolume.StationaryCellTrial
 open SquareIce.Analysis.ComplexCellContinuation
 open SquareIce.Analysis.GridComplexCellContinuation
@@ -235,14 +235,11 @@ namespace SquareIce.InfiniteVolume.StationaryCellTrial
 
 noncomputable section
 
-theorem continuous_localGradient_streamOperator
+theorem continuous_localPrimalMinimizer_fst
     (U : Rect) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
-    Continuous (fun g : Rect.Face U → ℝ => localGradient U ν hν g P) := by
-  have hm := continuous_localPrimalMinimizer_streamOperator U ν hν P
-  have hp := (continuous_fst.comp (WithLp.prod_continuous_ofLp 2 _ _)).comp hm
-  apply hp.congr
-  intro g
-  rfl
+    Continuous (fun g : Rect.Face U → ℝ => WithLp.fst (localPrimalMinimizer U ν hν g P)) :=
+  (continuous_fst.comp (WithLp.prod_continuous_ofLp 2 _ _)).comp
+    (continuous_localPrimalMinimizer_streamOperator U ν hν P)
 
 /-- The cell stream operator depends continuously on the heights and the edge field. -/
 theorem continuous_streamOperator_apply (U : Rect) :

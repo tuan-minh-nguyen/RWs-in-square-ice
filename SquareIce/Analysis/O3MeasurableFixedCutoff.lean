@@ -276,5 +276,86 @@ theorem integral_fixedCutoff_contraction
     hAfine hscale hlocal hstat hglobal hE hM₂ hH hflux hlocalized
     (integrable_finset_sum _ fun q _ => (herrInt q).const_mul _) herr hd
 
+private theorem dualCellEnergy_le_of_height_bound (R : Rect) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
+      ∀ (v : Face R → ℝ) (H : ℝ), 0 ≤ H → (∀ x, |v x| ≤ H) →
+        dualCellEnergy R v ν hν P ≤ A + B * H^2 := by
+  let c := datumConstant R
+  let F := c (WithLp.fst P)
+  let J := c (WithLp.snd P)
+  let d := inner ℝ (WithLp.fst P) (WithLp.snd P)
+  let A := ν*‖F‖^2 + 2*ν⁻¹*‖J‖^2 + 2*|d|
+  let B := 8*ν⁻¹*‖F‖^2
+  refine ⟨A, B, by dsimp only [A]; positivity, by dsimp only [B]; positivity, ?_⟩
+  intro v H hH hv
+  let S := streamOperator R v
+  have hS : ‖S F‖ ≤ 2*H*‖F‖ := streamOperator_norm_apply_le R v F hv
+  have hres : ‖J - S F‖^2 ≤ 2*‖J‖^2 + 8*H^2*‖F‖^2 := by
+    have htri := (norm_sub_le J (S F)).trans (add_le_add_right hS ‖J‖)
+    have hsq := (sq_le_sq₀ (norm_nonneg _) (by positivity : 0 ≤ ‖J‖ + 2*H*‖F‖)).mpr htri
+    nlinarith only [hsq, sq_nonneg (‖J‖ - 2*H*‖F‖)]
+  have hmin := primalMinimizer_energy_le ν hν S c (potZero R) (solZero R) P 0
+    ((pairSubspace (potZero R) (solZero R)).zero_mem)
+  rw [add_zero, ← coarseOperator_energy] at hmin
+  change _ ≤ ν*‖F‖^2 + ν⁻¹*‖J-S F‖^2 at hmin
+  rw [dualCellEnergy, cellDualGradient_energy]
+  change inner ℝ P (coarseOperator ν hν S c (potZero R) (solZero R) P) - 2*d ≤ _
+  have hbound := mul_le_mul_of_nonneg_left hres (inv_nonneg.mpr hν.le)
+  calc
+    _ ≤ ν*‖F‖^2 + ν⁻¹*(2*‖J‖^2 + 8*H^2*‖F‖^2) - 2*d :=
+      sub_le_sub_right (hmin.trans (add_le_add_right hbound _)) _
+    _ ≤ ν*‖F‖^2 + ν⁻¹*(2*‖J‖^2 + 8*H^2*‖F‖^2) + 2*|d| := by
+      rw [sub_eq_add_neg, ← mul_neg]
+      exact add_le_add_right (mul_le_mul_of_nonneg_left (neg_le_abs d) (by norm_num)) _
+    _ = _ := by dsimp only [A, B]; ring
+
+private theorem integrable_dualCellEnergy_of_height_bound
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (R : Rect) (g : Ω → Face R → ℝ) (ν : ℝ) (hν : 0 < ν) (P : Datum2)
+    (hm : AEStronglyMeasurable (fun a => dualCellEnergy R (g a) ν hν P) μ)
+    (H : Ω → ℝ) (hH : MemLp H 2 μ) (hH₀ : ∀ a, 0 ≤ H a) (hbound : ∀ a x, |g a x| ≤ H a) :
+    Integrable (fun a => dualCellEnergy R (g a) ν hν P) μ := by
+  obtain ⟨A, B, _, _, hAB⟩ := dualCellEnergy_le_of_height_bound R ν hν P
+  have hsq : Integrable (fun a => (H a)^2) μ := by
+    have h := hH.integrable_norm_pow (by decide : (2 : ℕ) ≠ 0)
+    simpa only [Real.norm_eq_abs, sq_abs] using h
+  have hint := (integrable_const (μ := μ) A).add (hsq.const_mul B)
+  apply hint.mono' hm
+  filter_upwards with a
+  rw [Real.norm_of_nonneg (dualCellEnergy_nonneg R (g a) ν hν P)]
+  exact hAB (g a) (H a) (hH₀ a) (hbound a)
+
+/-- Stationarity and an integrable squared height maximum give monotonicity
+of the expected dual energy under tiling. -/
+theorem integral_dualCellEnergy_le_of_stationary
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (N r : ℕ) (hN : 0 < N) (hr : 0 < r) (ν : ℝ) (hν : 0 < ν) (P : Datum2)
+    (g : Ω → Face (largeSquare N r hN hr) → ℝ) (hg : AEMeasurable g μ)
+    (hH : MemLp (fun a => cellHeightMaximum (largeSquare N r hN hr) (g a)) 2 μ) (gm : ℝ)
+    (hstat : ∀ q : Fin N × Fin N, (∫ a, dualCellEnergy (smallSquare r hr)
+      (restrictTileFace N r hN hr q (g a)) ν hν P ∂μ) = gm) :
+    (∫ a, dualCellEnergy (largeSquare N r hN hr) (g a) ν hν P ∂μ) ≤ gm := by
+  let R := largeSquare N r hN hr
+  let H := fun a => cellHeightMaximum R (g a)
+  have h₀ : ∀ a, 0 ≤ H a := fun a => cellHeightMaximum_nonneg R (g a)
+  have h₁ : ∀ a x, |g a x| ≤ H a := fun a => abs_le_cellHeightMaximum R (g a)
+  have hm := ((continuous_dualCellEnergy R ν hν P).measurable.comp_aemeasurable hg).aestronglyMeasurable
+  have hglobal := integrable_dualCellEnergy_of_height_bound R g ν hν P hm H hH h₀ h₁
+  have hlocal (q : Fin N × Fin N) : Integrable (fun a => dualCellEnergy (smallSquare r hr)
+      (restrictTileFace N r hN hr q (g a)) ν hν P) μ := by
+    have hc : Continuous (fun v : Face R → ℝ =>
+        dualCellEnergy (smallSquare r hr) (restrictTileFace N r hN hr q v) ν hν P) :=
+      (continuous_dualCellEnergy (smallSquare r hr) ν hν P).comp
+        (continuous_pi fun f => continuous_apply (tileFace N r hN hr q f))
+    exact integrable_dualCellEnergy_of_height_bound (smallSquare r hr)
+      (fun a => restrictTileFace N r hN hr q (g a)) ν hν P
+      (hc.measurable.comp_aemeasurable hg).aestronglyMeasurable H hH h₀
+      (fun a x => h₁ a (tileFace N r hN hr q x))
+  have hgap := integral_tileCoarseGap_eq_of_stationary N r hN hr μ g ν hν P gm hlocal hstat hglobal
+  have hnonneg : 0 ≤ ∫ a, tileCoarseGap N r hN hr (g a) ν hν P ∂μ :=
+    integral_nonneg (fun a => tileCoarseGap_nonneg N r hN hr (g a) ν hν P)
+  exact sub_nonneg.mp (hgap ▸ hnonneg)
+
+
 end
 end SquareIce.FiniteCell.Grid
