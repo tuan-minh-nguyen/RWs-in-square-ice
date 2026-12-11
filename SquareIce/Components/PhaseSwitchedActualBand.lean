@@ -1,4 +1,5 @@
 import SquareIce.Components.MarkedActualBand
+import SquareIce.InfiniteVolume.PhaseConditioning
 
 /-!
 # Genuine checkerboard-phase component bands and marked translation
@@ -119,24 +120,8 @@ open InfiniteVolume.StationaryModel
 
 noncomputable section
 
-/-- The fixed odd anchor used to switch checkerboard classes. -/
-def phaseOneAnchor : Lattice := (1, 0)
-
 lemma oddFace_phaseOneAnchor : OddFace phaseOneAnchor := by
   norm_num [phaseOneAnchor, OddFace, Int.odd_iff]
-
-/-- Phase zero is evaluated in place; phase one is evaluated after the fixed
-odd translation. -/
-def phaseAnchor (σ : Phase) : Lattice := if σ = 0 then 0 else phaseOneAnchor
-
-@[simp] lemma phaseAnchor_zero : phaseAnchor 0 = 0 := by simp [phaseAnchor]
-@[simp] lemma phaseAnchor_one : phaseAnchor 1 = phaseOneAnchor := by
-  simp [phaseAnchor]
-
-lemma phase_anchor_eq_zero_or_one (σ : Phase) : σ = 0 ∨ σ = 1 := by
-  fin_cases σ
-  · exact Or.inl rfl
-  · exact Or.inr rfl
 
 lemma phaseIncrement_eq_one_of_odd {z : Lattice} (hz : OddFace z) :
     phaseIncrement z = 1 := by

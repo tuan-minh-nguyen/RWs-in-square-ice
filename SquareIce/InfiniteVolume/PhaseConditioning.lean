@@ -110,3 +110,25 @@ theorem memLp_phase_section (D : StationaryModel) {p : ℝ≥0∞} {f : Ω → �
   exact (memLp_map_measure_iff h.1 measurable_prodMk_right.aemeasurable).mp h
 
 end SquareIce.InfiniteVolume.PhaseAugmented
+
+namespace SquareIce.ComponentBandBridge
+
+open InfiniteVolume PhaseAugmented
+
+/-- The fixed odd anchor used to switch checkerboard classes. -/
+def phaseOneAnchor : Lattice := (1, 0)
+
+/-- Phase zero is evaluated in place; phase one is evaluated after the fixed
+odd translation. -/
+def phaseAnchor (σ : Phase) : Lattice := if σ = 0 then 0 else phaseOneAnchor
+
+@[simp] lemma phaseAnchor_zero : phaseAnchor 0 = 0 := by simp [phaseAnchor]
+@[simp] lemma phaseAnchor_one : phaseAnchor 1 = phaseOneAnchor := by
+  simp [phaseAnchor]
+
+lemma phase_anchor_eq_zero_or_one (σ : Phase) : σ = 0 ∨ σ = 1 := by
+  fin_cases σ
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+end SquareIce.ComponentBandBridge

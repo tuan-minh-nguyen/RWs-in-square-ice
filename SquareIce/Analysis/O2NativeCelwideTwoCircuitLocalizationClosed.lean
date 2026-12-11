@@ -425,130 +425,6 @@ theorem potential_eq_of_mem_signedCircuit_of_representative_not_mem_interior
     have hzval := potential_eq_two_mul_representative_of_mem_signedCircuit C D hu huval hz
     exact heq.trans (hzval.trans huval.symm)
 
-private theorem rtc_with_mem_of_nat_chain (P : Lattice → Prop) (f : ℕ → Lattice)
-    (N : ℕ) (hadj : ∀ n < N, Adjacent (f n) (f (n + 1)))
-    (hmem : ∀ n ≤ N, P (f n)) :
-    Relation.ReflTransGen (fun u v => Adjacent u v ∧ P u ∧ P v) (f 0) (f N) := by
-  induction N with
-  | zero => exact Relation.ReflTransGen.refl
-  | succ N ih =>
-    have hprev : Relation.ReflTransGen (fun u v => Adjacent u v ∧ P u ∧ P v)
-        (f 0) (f N) := by
-      apply ih (fun n hn => hadj n (by omega)) (fun n hn => hmem n (by omega))
-    exact hprev.tail ⟨hadj N (by omega), hmem N (by omega), hmem (N + 1) (by omega)⟩
-
-private theorem box_path_x (a : Lattice) {q : ℕ} {x y t : ℤ}
-    (hstart : (x, t) ∈ centeredFaceBox a q) (hend : (y, t) ∈ centeredFaceBox a q) :
-    Relation.ReflTransGen
-      (fun u v : Lattice => Adjacent u v ∧ u ∈ centeredFaceBox a q ∧ v ∈ centeredFaceBox a q)
-      (x, t) (y, t) := by
-  by_cases hxy : x ≤ y
-  · let N := (y - x).natAbs
-    have hN : y = x + (N : ℤ) := by dsimp [N]; omega
-    rw [hN] at hend ⊢
-    have hp := rtc_with_mem_of_nat_chain (fun z => z ∈ centeredFaceBox a q)
-      (fun n => (x + (n : ℤ), t)) N
-      (fun n hn => by
-        rw [adjacent_iff_coords]
-        left
-        constructor
-        · push_cast
-          ring
-        · rfl)
-      (fun n hn => by
-        rw [mem_centeredFaceBox] at hstart hend ⊢
-        simp only at hstart hend ⊢
-        have hn' : (n : ℤ) ≤ (N : ℤ) := by exact_mod_cast hn
-        constructor <;> omega)
-    simpa only [Nat.cast_zero, add_zero] using hp
-  · have hyx : y ≤ x := by omega
-    let N := (x - y).natAbs
-    have hN : x = y + (N : ℤ) := by dsimp [N]; omega
-    have hEnd : y = x - (N : ℤ) := by omega
-    rw [hEnd]
-    have hp := rtc_with_mem_of_nat_chain (fun z => z ∈ centeredFaceBox a q)
-      (fun n => (x - (n : ℤ), t)) N
-      (fun n hn => by
-        rw [adjacent_iff_coords]
-        right
-        left
-        constructor
-        · push_cast
-          ring
-        · rfl)
-      (fun n hn => by
-        rw [mem_centeredFaceBox] at hstart hend ⊢
-        simp only at hstart hend ⊢
-        have hn' : (n : ℤ) ≤ (N : ℤ) := by exact_mod_cast hn
-        constructor <;> omega)
-    simpa only [Nat.cast_zero, sub_zero] using hp
-
-private theorem box_path_y (a : Lattice) {q : ℕ} {x y t : ℤ}
-    (hstart : (t, x) ∈ centeredFaceBox a q) (hend : (t, y) ∈ centeredFaceBox a q) :
-    Relation.ReflTransGen
-      (fun u v : Lattice => Adjacent u v ∧ u ∈ centeredFaceBox a q ∧ v ∈ centeredFaceBox a q)
-      (t, x) (t, y) := by
-  by_cases hxy : x ≤ y
-  · let N := (y - x).natAbs
-    have hN : y = x + (N : ℤ) := by dsimp [N]; omega
-    rw [hN] at hend ⊢
-    have hp := rtc_with_mem_of_nat_chain (fun z => z ∈ centeredFaceBox a q)
-      (fun n => (t, x + (n : ℤ))) N
-      (fun n hn => by
-        rw [adjacent_iff_coords]
-        right
-        right
-        left
-        constructor
-        · rfl
-        · push_cast
-          ring)
-      (fun n hn => by
-        rw [mem_centeredFaceBox] at hstart hend ⊢
-        simp only at hstart hend ⊢
-        have hn' : (n : ℤ) ≤ (N : ℤ) := by exact_mod_cast hn
-        constructor <;> omega)
-    simpa only [Nat.cast_zero, add_zero] using hp
-  · have hyx : y ≤ x := by omega
-    let N := (x - y).natAbs
-    have hN : x = y + (N : ℤ) := by dsimp [N]; omega
-    have hEnd : y = x - (N : ℤ) := by omega
-    rw [hEnd]
-    have hp := rtc_with_mem_of_nat_chain (fun z => z ∈ centeredFaceBox a q)
-      (fun n => (t, x - (n : ℤ))) N
-      (fun n hn => by
-        rw [adjacent_iff_coords]
-        right
-        right
-        right
-        constructor
-        · rfl
-        · push_cast
-          ring)
-      (fun n hn => by
-        rw [mem_centeredFaceBox] at hstart hend ⊢
-        simp only at hstart hend ⊢
-        have hn' : (n : ℤ) ≤ (N : ℤ) := by exact_mod_cast hn
-        constructor <;> omega)
-    simpa only [Nat.cast_zero, sub_zero] using hp
-
-private theorem box_path (a : Lattice) {q : ℕ} {x z : Lattice}
-    (hx : x ∈ centeredFaceBox a q) (hz : z ∈ centeredFaceBox a q) :
-    Relation.ReflTransGen
-      (fun u v : Lattice => Adjacent u v ∧ u ∈ centeredFaceBox a q ∧ v ∈ centeredFaceBox a q)
-      x z := by
-  have hmid : (z.1, x.2) ∈ centeredFaceBox a q := by
-    rw [mem_centeredFaceBox] at hx hz ⊢
-    exact ⟨hz.1, hx.2⟩
-  have hx' : (x.1, x.2) ∈ centeredFaceBox a q := hx
-  have hz' : (z.1, z.2) ∈ centeredFaceBox a q := hz
-  exact (box_path_x a hx' hmid).trans (box_path_y a hmid hz')
-
-private theorem seed_mem_own_centeredFaceBox (seed : Lattice) (q : ℕ) :
-    seed ∈ centeredFaceBox seed q := by
-  rw [mem_centeredFaceBox]
-  omega
-
 private theorem latticeRadius_le_of_mem_box {a z : Lattice} {q : ℕ}
     (hz : z ∈ centeredFaceBox a q) : latticeRadius a z ≤ q := by
   rw [mem_centeredFaceBox] at hz
@@ -571,7 +447,7 @@ theorem mem_boundedInterior_of_mem_centeredFaceBox {h : Lattice → ℤ}
     have hwle := latticeRadius_le_of_mem_box hw
     have hwge := (List.forall_iff_forall_mem.mp hann w hwD).2
     omega
-  · exact box_path seed (seed_mem_own_centeredFaceBox seed q) hz
+  · exact reflTransGen_adjacent_mem_centeredFaceBox seed q hz
 
 private theorem mem_interior_of_mem_component_of_representative_mem_interior
     {h : Lattice → ℤ} (C : BoundedOddComponent h) {κ : ℤ} {δ : List Lattice}

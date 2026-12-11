@@ -65,6 +65,34 @@ theorem measurableSet_actualContinuousNestedCircuit (x : ℝ × ℝ)
   · intro z hz
     exact hη z (Finset.mem_union.mpr (Or.inr hz))
 
+namespace TorusLimit
+
+/-- The two possible sign orders of the pair in the real annulus. -/
+def protectiveEvent (center : Lattice) (r R : ℝ) : Set Environment :=
+  {ω | actualContinuousNestedCircuit ω (Pick.toReal center) r R 1 (-1) ∨
+    actualContinuousNestedCircuit ω (Pick.toReal center) r R (-1) 1}
+
+theorem measurableSet_protectiveEvent (center : Lattice) (r R : ℝ) :
+    MeasurableSet (protectiveEvent center r R) :=
+  (measurableSet_actualContinuousNestedCircuit (Pick.toReal center) r R 1 (-1)).union
+    (measurableSet_actualContinuousNestedCircuit (Pick.toReal center) r R (-1) 1)
+
+/-- The inner agreement circuit of the protective event has its entire
+boundary in the real annulus. -/
+theorem exists_innerAgreementCircuit_of_protectiveEvent
+    {ω : Environment} {a : Lattice} {r R : ℝ} (hω : ω ∈ protectiveEvent a r R) :
+    ∃ (κ : ℤ) (γ : List Lattice)
+      (C : SignedAgreementCircuit (normalizedHeight ω) κ γ),
+      (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus (Pick.toReal a) r R ∧
+        Pick.toReal a ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  rcases hω with A | A
+  · obtain ⟨_, γ, _, _, _, C, _, hboundary, _, hin, _⟩ := A
+    exact ⟨-1, γ, C, hboundary, hin⟩
+  · obtain ⟨_, γ, _, _, _, C, _, hboundary, _, hin, _⟩ := A
+    exact ⟨1, γ, C, hboundary, hin⟩
+
+end TorusLimit
+
 def actualContinuousK (ω : Environment) (x : ℝ × ℝ) (r R : ℝ)
     (hshift : r + 1 ≤ R - 1) : ℕ :=
   max (if actualContinuousNestedCircuit ω x r R 1 (-1) then 0 else 1)

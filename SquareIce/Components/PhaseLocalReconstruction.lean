@@ -25,23 +25,6 @@ open InfiniteVolume PhaseAugmented ComponentBandBridge UnpinnedDKKLM
 
 noncomputable section
 
-/-- The protective event on the fair-phase augmentation, in the same
-translated frame as the phase-dependent component field. -/
-def phaseProtectiveEvent (a : Lattice) (r R : ℝ) : Set PhaseAugmented.Ω :=
-  {x | translate (phaseAnchor x.2) x.1 ∈ protectiveEvent (a - phaseAnchor x.2) r R}
-
-theorem measurableSet_phaseProtectiveEvent (a : Lattice) (r R : ℝ) :
-    MeasurableSet (phaseProtectiveEvent a r R) := by
-  have h : phaseProtectiveEvent a r R =
-      ⋃ σ : Phase, (translate (phaseAnchor σ) ⁻¹' protectiveEvent
-        (a - phaseAnchor σ) r R) ×ˢ {σ} := by
-    ext x
-    simp [phaseProtectiveEvent]
-  rw [h]
-  exact MeasurableSet.iUnion (fun σ =>
-    ((measurableSet_protectiveEvent _ _ _).preimage (measurable_translate _)).prod
-      (MeasurableSet.singleton σ))
-
 /-- The checkerboard phase and the actual arrows based in the centred box.
 A Boolean records whether the arrow is positive. -/
 def phaseArrowRecord (a : Lattice) (n : ℕ) (x : PhaseAugmented.Ω) :
@@ -134,41 +117,6 @@ theorem component_eq_of_phaseArrowRecord_eq
   refine ⟨hf, hg, heq, fun z => ?_⟩
   rw [← abs_componentPotential_eq_seed_mul _ hv hf, ← abs_componentPotential_eq_seed_mul _ hv hg]
   exact hpot z
-
-/-- The continuous first-defect bound of Proposition 3.4 controls failure
-of the real-annulus protective event. -/
-theorem measure_protectiveEvent_compl_le_of_source
-    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
-    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
-    (S : SourceInput D μ arrows height) (a : Lattice) {r R : ℝ}
-    (hr : 4 ≤ r) (hrR : r ≤ R / 2) :
-    D.π (protectiveEvent a r R)ᶜ ≤ ENNReal.ofReal (2 * (r / R) ^ S.beta) := by
-  have hshift : r + 1 ≤ R - 1 := by linarith
-  have htail := (toCrossingArmTails S).quadratic_arm_tail a R r 1 hr hrR
-  simp only [toCrossingArmTails_K_valid S _ a hshift, Nat.cast_one, one_pow, mul_one] at htail
-  refine (measure_mono ?_).trans htail
-  intro ω hω
-  change 1 ≤ actualContinuousK ω (Pick.toReal a) r R hshift
-  by_contra! hn
-  have hzero : actualContinuousK ω (Pick.toReal a) r R hshift = 0 := by omega
-  exact hω (Or.inl ((actualContinuousK_eq_zero_iff ω (Pick.toReal a) hshift).mp hzero).1)
-
-/-- At either value of the checkerboard phase, the exact probability of the
-failure is bounded by the power law with the manuscript's factor of two. -/
-theorem measure_phaseConditional_protectiveEvent_compl_le_of_source
-    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
-    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
-    (S : SourceInput D μ arrows height) (σ : Phase) (a : Lattice) {r R : ℝ}
-    (hr : 4 ≤ r) (hrR : r ≤ R / 2) :
-    let A := phaseProtectiveEvent a r R
-    (law D) (Aᶜ ∩ (Set.univ ×ˢ {σ})) / (law D) (Set.univ ×ˢ {σ}) ≤
-      ENNReal.ofReal (2 * (r / R) ^ S.beta) := by
-  dsimp only
-  apply measure_prod_phase_compl_div_le_of_fiber D _ (measurableSet_phaseProtectiveEvent _ _ _)
-  change D.π (translate (phaseAnchor σ) ⁻¹' (protectiveEvent (a - phaseAnchor σ) r R)ᶜ) ≤ _
-  rw [(D.stationary (phaseAnchor σ)).measure_preimage
-    (measurableSet_protectiveEvent _ _ _).compl.nullMeasurableSet]
-  exact measure_protectiveEvent_compl_le_of_source S (a - phaseAnchor σ) hr hrR
 
 end
 end SquareIce.TorusLimit

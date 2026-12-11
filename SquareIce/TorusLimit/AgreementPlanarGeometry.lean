@@ -1,4 +1,5 @@
 import SquareIce.Components.HeightGauge
+import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.InfiniteVolume.Basic
 import SquareIce.TorusLimit.AgreementDiagonalGeometry
 
@@ -9,13 +10,6 @@ open Set
 namespace SquareIce.TorusLimit
 
 open InfiniteVolume
-
-/-- The union of the straight segments representing the agreement edges.
-Face centres are placed at their integer indices, a common translation of
-the embedding with half-integer centres. -/
-def embeddedAgreementEdges (h : Lattice → ℤ) : Set (ℝ × ℝ) :=
-  {p | ∃ u z : Lattice, AgreementDiagonal h u z ∧
-    p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z)}
 
 theorem embeddedAgreementEdges_sub_even {h : Lattice → ℤ} {a : ℤ} (ha : Even a) :
     embeddedAgreementEdges (fun z => h z - a) = embeddedAgreementEdges h := by

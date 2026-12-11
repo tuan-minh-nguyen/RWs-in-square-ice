@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.FilledPlanarRegion
+import SquareIce.TorusLimit.AgreementPlanarGeometry
 
 /-! # The external agreement edges of a bounded planar component -/
 

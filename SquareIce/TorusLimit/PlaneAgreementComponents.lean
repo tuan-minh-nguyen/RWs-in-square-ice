@@ -44,18 +44,6 @@ theorem hasSurroundingAgreementCircuit_of_jordanNested
     HasSurroundingAgreementCircuit h seed r R :=
   ⟨-1, C.inner, C.inner_signed, C.inner_ann, C.inner_inside⟩
 
-/-- The planar component of the seed remains on its side of any agreement
-circuit. -/
-theorem planarComponent_subset_of_surroundingAgreementCircuit
-    {h : Lattice → ℤ} {seed : Lattice} {κ : ℤ} {γ : List Lattice}
-    (C : SignedAgreementCircuit h κ γ) :
-    connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed) ⊆
-      connectedComponentIn (agreementCircuitPolygon C).boundaryᶜ (Pick.toReal seed) := by
-  apply connectedComponentIn_mono
-  intro p hp hedge
-  obtain ⟨k, hk, hseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hedge
-  exact hp ⟨γ[k], γ[k + 1], List.isChain_iff_getElem.mp C.path.2 k hk, hseg⟩
-
 /-- For the actual arrow marginal, a radius greater than `L` is bounded by
 the probability of the absence of a surrounding circuit in the unpinned
 spin field. Using the inner circuit, the absence event is contained in

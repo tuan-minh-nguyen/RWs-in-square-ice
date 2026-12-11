@@ -24,22 +24,6 @@ open InfiniteVolume Components ComponentBandBridge.O3LocalDependence
 
 noncomputable section
 
-private theorem closedBall_subset_boundedComplementInterior_of_annulus
-    {P : Pick.LatticePolygon} {center : ℝ × ℝ} {s r R : ℝ}
-    (hann : P.boundary ⊆ realSquareAnnulus center r R)
-    (hin : center ∈ boundedComplementInterior P) (hs : 0 ≤ s) (hsr : s ≤ r) :
-    closedBall center s ⊆ boundedComplementInterior P := by
-  have hsub : closedBall center s ⊆ P.boundaryᶜ := by
-    intro p hp hb
-    have hlt : r < dist p center := (hann hb).1
-    exact (not_lt_of_ge ((mem_closedBall.mp hp).trans hsr)) hlt
-  have hcc := (convex_closedBall center s).isPreconnected.subset_connectedComponentIn
-    (mem_closedBall_self hs) hsub
-  intro q hq
-  refine ⟨hsub hq, ?_⟩
-  rw [← connectedComponentIn_eq (hcc hq)]
-  exact hin.2
-
 /-- On a centred box the local arrows determine the height up to one even
 additive constant. -/
 private theorem height_eq_sub_even_of_arrow_agreement {ω η : Environment}
@@ -68,16 +52,6 @@ private theorem evenSpin_eq_mul_of_height_agreement {h g : Lattice → ℤ}
     rw [hh z hz]
     exact evenSpin_sub_even g c hc z
   rw [he, ← mul_assoc, signPow_sq, one_mul]
-
-/-- The two possible sign orders of the pair in the real annulus. -/
-def protectiveEvent (center : Lattice) (r R : ℝ) : Set Environment :=
-  {ω | actualContinuousNestedCircuit ω (Pick.toReal center) r R 1 (-1) ∨
-    actualContinuousNestedCircuit ω (Pick.toReal center) r R (-1) 1}
-
-theorem measurableSet_protectiveEvent (center : Lattice) (r R : ℝ) :
-    MeasurableSet (protectiveEvent center r R) :=
-  (measurableSet_actualContinuousNestedCircuit (Pick.toReal center) r R 1 (-1)).union
-    (measurableSet_actualContinuousNestedCircuit (Pick.toReal center) r R (-1) 1)
 
 private theorem continuousNestedCircuit_of_spin_mul
     {h g : Lattice → ℤ} {center : Lattice} {r R : ℝ} {a s t : ℤ}
@@ -167,15 +141,7 @@ theorem planarComponent_and_absPotential_eq_of_protective_arrow_agreement
   let h := normalizedHeight ω
   let g := normalizedHeight η
   let n := ⌊R⌋₊
-  obtain ⟨κ, γ, C, hboundary, hin⟩ :
-      ∃ (κ : ℤ) (γ : List Lattice) (C : SignedAgreementCircuit h κ γ),
-        (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus (Pick.toReal center) r R ∧
-        Pick.toReal center ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
-    rcases hω with A | A
-    · obtain ⟨_, γ, _, _, _, C, _, hboundary, _, hin, _⟩ := A
-      exact ⟨-1, γ, C, hboundary, hin⟩
-    · obtain ⟨_, γ, _, _, _, C, _, hboundary, _, hin, _⟩ := A
-      exact ⟨1, γ, C, hboundary, hin⟩
+  obtain ⟨κ, γ, C, hboundary, hin⟩ := exists_innerAgreementCircuit_of_protectiveEvent hω
   have hvertex {u : Lattice} (hu : u ∈ γ) : u ∈ centeredFaceBox center n := by
     have hm := hboundary (DKKLMAuxiliary.toReal_mem_agreementCircuitPolygon_boundary_of_mem C hu)
     have hdist : dist (Pick.toReal u) (Pick.toReal center) ≤ R := hm.2

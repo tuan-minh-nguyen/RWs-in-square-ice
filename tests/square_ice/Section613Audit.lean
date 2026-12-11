@@ -2,6 +2,7 @@ import SquareIce.Analysis.CellCutoffExpectation
 import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.O3CelnewGoodEvent
+import SquareIce.Components.ContinuousArmSourceProbability
 
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_normalized_cutoff_quadratic_change_le
 #print axioms SquareIce.FiniteCell.ShortInterval.setIntegral_mul_eq_zero_of_condExp_eq_zero
@@ -15,3 +16,9 @@ import SquareIce.Analysis.O3CelnewGoodEvent
 #print axioms SquareIce.Analysis.integral_norm_pow_le_of_zero_on
 #print axioms SquareIce.Analysis.exists_norm_sum_averaged_sub_le
 #print axioms SquareIce.Analysis.transverseEnergy_bounds_of_approximation
+
+#print axioms SquareIce.TorusLimit.filledPlanarComponent_subset_closedBall_of_annulus
+#print axioms SquareIce.TorusLimit.eq_of_mem_protectiveEvent_of_masked_increment
+#print axioms SquareIce.TorusLimit.not_planarComponentRadiusGt_of_mem_phaseProtectiveEvent
+#print axioms SquareIce.TorusLimit.measure_phaseProtectiveEvent_compl_le_of_source
+#print axioms SquareIce.UnpinnedDKKLM.measure_planarComponentRadiusGt_le_of_source

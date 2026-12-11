@@ -11,15 +11,6 @@ namespace SquareIce.TorusLimit
 
 open InfiniteVolume
 
-private theorem toReal_mem_closedBall_of_mem_centeredFaceBox
-    {seed v : Lattice} {R : ℕ} (hv : v ∈ centeredFaceBox seed R) :
-    Pick.toReal v ∈ closedBall (Pick.toReal seed) (R : ℝ) := by
-  rw [mem_centeredFaceBox] at hv
-  have hx : |v.1 - seed.1| ≤ (R : ℤ) := abs_le.mpr hv.1
-  have hy : |v.2 - seed.2| ≤ (R : ℤ) := abs_le.mpr hv.2
-  simp only [mem_closedBall, Prod.dist_eq, Real.dist_eq, Pick.toReal, max_le_iff]
-  exact ⟨by exact_mod_cast hx, by exact_mod_cast hy⟩
-
 /-- For any face inside an agreement circuit, its filled planar component
 lies in the closed box containing the circuit. -/
 theorem filledPlanarComponent_subset_closedBall_of_insideAgreementCircuit
@@ -110,12 +101,6 @@ private theorem measurableSet_hasSurroundingAgreementCircuit
       rw [one_mul]
       exact congrArg (fun z : ℤ => signPow (z / 2)) (hη u (List.mem_toFinset.mpr hu)))
   exact ⟨_, γ, C', hann, hin⟩
-
-/-- The planar component at the seed is unbounded or the radius of its fill
-exceeds the specified threshold. -/
-def PlanarComponentRadiusGt (h : Lattice → ℤ) (seed : Lattice) (L : ℝ) : Prop :=
-  let C := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)
-  ¬ Bornology.IsBounded C ∨ L < 1 + diam (filledPlanarRegion C)
 
 /-- The manuscript's planar radius event is bounded by the absence of the
 source alternating circuit pair. The event includes unbounded components. -/

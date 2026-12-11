@@ -1,10 +1,79 @@
-import SquareIce.TorusLimit.AgreementPlanarGeometry
+import SquareIce.Components.ContinuousSquareAnnulusPolygon
+import SquareIce.InfiniteVolume.Basic
 
 /-! # Filled bounded subsets of the plane -/
 
 open Set Metric
 
+namespace SquareIce
+
+/-- A face in a centred box can be joined to its centre by nearest-neighbour
+steps inside the same box. -/
+theorem reflTransGen_adjacent_mem_centeredFaceBox
+    (x : ℤ × ℤ) (r : ℕ) {y : ℤ × ℤ} (hy : y ∈ centeredFaceBox x r) :
+    Relation.ReflTransGen
+      (fun u v => Adjacent u v ∧ u ∈ centeredFaceBox x r ∧ v ∈ centeredFaceBox x r)
+      x y := by
+  let dist (z : ℤ × ℤ) := (z.1 - x.1).natAbs + (z.2 - x.2).natAbs
+  have hc : ∀ n : ℕ, ∀ z ∈ centeredFaceBox x r, dist z = n →
+      Relation.ReflTransGen
+        (fun u v => Adjacent u v ∧ u ∈ centeredFaceBox x r ∧ v ∈ centeredFaceBox x r)
+        x z := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro z hz hn
+      rcases eq_or_ne z x with rfl | hne
+      · exact .refl
+      have hstep : ∃ w ∈ centeredFaceBox x r, dist w < n ∧ Adjacent w z := by
+        rw [mem_centeredFaceBox] at hz
+        change (z.1 - x.1).natAbs + (z.2 - x.2).natAbs = n at hn
+        rcases lt_trichotomy x.1 z.1 with h₁ | h₁ | h₁
+        · refine ⟨(z.1 - 1, z.2), ?_, ?_, Or.inl ?_⟩
+          · rw [mem_centeredFaceBox]
+            omega
+          · dsimp [dist]
+            omega
+          · apply Prod.ext <;> simp
+        · rcases lt_trichotomy x.2 z.2 with h₂ | h₂ | h₂
+          · refine ⟨(z.1, z.2 - 1), ?_, ?_, Or.inr (Or.inr (Or.inl ?_))⟩
+            · rw [mem_centeredFaceBox]
+              omega
+            · dsimp [dist]
+              omega
+            · apply Prod.ext <;> simp
+          · exact (hne (Prod.ext h₁.symm h₂.symm)).elim
+          · refine ⟨(z.1, z.2 + 1), ?_, ?_, Or.inr (Or.inr (Or.inr ?_))⟩
+            · rw [mem_centeredFaceBox]
+              omega
+            · dsimp [dist]
+              omega
+            · apply Prod.ext <;> simp
+        · refine ⟨(z.1 + 1, z.2), ?_, ?_, Or.inr (Or.inl ?_)⟩
+          · rw [mem_centeredFaceBox]
+            omega
+          · dsimp [dist]
+            omega
+          · apply Prod.ext <;> simp
+      obtain ⟨w, hw, hd, ha⟩ := hstep
+      exact (ih (dist w) hd w hw rfl).tail ⟨ha, hw, hz⟩
+  exact hc (dist y) y hy rfl
+
+end SquareIce
+
 namespace SquareIce.TorusLimit
+
+open InfiniteVolume
+
+/-- A face in the lattice box belongs to the same closed planar box. -/
+theorem toReal_mem_closedBall_of_mem_centeredFaceBox
+    {seed v : Lattice} {R : ℕ} (hv : v ∈ centeredFaceBox seed R) :
+    Pick.toReal v ∈ closedBall (Pick.toReal seed) (R : ℝ) := by
+  rw [mem_centeredFaceBox] at hv
+  have hx : |v.1 - seed.1| ≤ (R : ℤ) := abs_le.mpr hv.1
+  have hy : |v.2 - seed.2| ≤ (R : ℤ) := abs_le.mpr hv.2
+  simp only [mem_closedBall, Prod.dist_eq, Real.dist_eq, Pick.toReal, max_le_iff]
+  exact ⟨by exact_mod_cast hx, by exact_mod_cast hy⟩
 
 private theorem isPreconnected_compl_planarClosedBall (c : ℝ × ℝ) (r : ℝ) :
     IsPreconnected (closedBall c r)ᶜ := by
@@ -102,6 +171,50 @@ theorem filledPlanarRegion_subset_closedBall {C : Set (ℝ × ℝ)} {c : ℝ × 
   by_contra h
   exact not_isBounded_connectedComponentIn_of_outside
     (closure_minimal hC isClosed_closedBall) h hp
+
+/-- The union of the straight segments representing the agreement edges.
+Face centres are placed at their integer indices, a common translation of
+the embedding with half-integer centres. -/
+def embeddedAgreementEdges (h : Lattice → ℤ) : Set (ℝ × ℝ) :=
+  {p | ∃ u z : Lattice, AgreementDiagonal h u z ∧
+    p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z)}
+
+/-- The planar component of the seed stays on its side of any agreement
+circuit. -/
+theorem planarComponent_subset_of_surroundingAgreementCircuit
+    {h : Lattice → ℤ} {seed : Lattice} {κ : ℤ} {γ : List Lattice}
+    (C : SignedAgreementCircuit h κ γ) :
+    connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed) ⊆
+      connectedComponentIn (agreementCircuitPolygon C).boundaryᶜ (Pick.toReal seed) := by
+  apply connectedComponentIn_mono
+  intro p hp hedge
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hedge
+  exact hp ⟨(agreementCircuitPolygon C).vert i, (agreementCircuitPolygon C).vert (i + 1),
+    agreementCircuitPolygon_cyclic_agreement C i, hi⟩
+
+/-- A circuit in a real annulus bounds the filled component of any seed
+in the closed inner box. -/
+theorem filledPlanarComponent_subset_closedBall_of_annulus
+    {h : Lattice → ℤ} {center seed : Lattice} {κ : ℤ}
+    {γ : List Lattice} {r R : ℝ}
+    (C : SignedAgreementCircuit h κ γ)
+    (hann : (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus (Pick.toReal center) r R)
+    (hin : Pick.toReal center ∈ boundedComplementInterior (agreementCircuitPolygon C))
+    (hr : 0 ≤ r) (hseed : Pick.toReal seed ∈ closedBall (Pick.toReal center) r) :
+    filledPlanarRegion (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)) ⊆
+      closedBall (Pick.toReal center) R := by
+  have hboundary : (agreementCircuitPolygon C).boundary ⊆ closedBall (Pick.toReal center) R :=
+    fun x hx => mem_closedBall.mpr (hann hx).2
+  have hinside := closedBall_subset_boundedComplementInterior_of_annulus hann hin hr le_rfl hseed
+  apply filledPlanarRegion_subset_closedBall
+  exact (planarComponent_subset_of_surroundingAgreementCircuit C).trans
+    (connectedComponentIn_subset_closedBall_of_isBounded hboundary hinside.2)
+
+/-- The planar component at the seed is unbounded or the radius of its fill
+exceeds the specified threshold. -/
+def PlanarComponentRadiusGt (h : Lattice → ℤ) (seed : Lattice) (L : ℝ) : Prop :=
+  let C := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)
+  ¬ Bornology.IsBounded C ∨ L < 1 + diam (filledPlanarRegion C)
 
 /-- Filling the bounded complementary components preserves the diameter. -/
 theorem diam_filledPlanarRegion (C : Set (ℝ × ℝ)) (hC : Bornology.IsBounded C) :

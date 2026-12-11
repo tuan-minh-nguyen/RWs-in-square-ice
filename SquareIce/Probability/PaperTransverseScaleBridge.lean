@@ -1,4 +1,5 @@
 import SquareIce.Probability.QipMainMomentAssembly
+import SquareIce.Components.PhysicalCutoffVariance
 import SquareIce.TorusLimit.DCHLRRLogConversion
 
 /-!
@@ -303,3 +304,21 @@ theorem mainMomentStatement_fullPlane_of_qip_transverseEnergy_of_dchlrr_zeroWind
 
 end
 end SquareIce.FullPlaneWalk.QuenchedJ1
+
+namespace SquareIce.Components.FiniteGeometryLaw
+
+variable {ι A V Ω : Type*} [PseudoMetricSpace A]
+variable [Fintype ι] [DecidableEq ι] [Fintype Ω]
+variable (Λ : FiniteGeometryLaw ι A V Ω)
+
+/-- The original QIP normalization, evaluated at the physical cutoff amplitude,
+retains both square roots and the radius `sqrt T` exactly. -/
+theorem paperSpatialScale_physicalSbar (x : V) (T : ℝ≥0) :
+    FullPlaneWalk.QuenchedJ1.paperSpatialScale (Λ.physicalSbar x) T =
+      Real.sqrt (T : ℝ) *
+        Real.sqrt (Real.sqrt (Λ.cutoffVariance (Real.sqrt (T : ℝ)) x)) := by
+  rw [FullPlaneWalk.QuenchedJ1.paperSpatialScale_eq,
+    Real.sqrt_mul (by positivity : 0 ≤ (T : ℝ))]
+  rfl
+
+end SquareIce.Components.FiniteGeometryLaw

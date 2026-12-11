@@ -1,5 +1,5 @@
 import SquareIce.Components.Cutoff
-import SquareIce.Probability.QuenchedJ1Statement
+import Mathlib.Probability.Moments.Variance
 
 /-!
 # The physical squared cutoff on the finite geometry/sign law
@@ -302,16 +302,6 @@ noncomputable def physicalSbar (x : V) (r : ℝ) : ℝ :=
 @[simp] theorem physicalSbar_sq (x : V) (r : ℝ) :
     Λ.physicalSbar x r ^ 2 = Λ.cutoffVariance r x := by
   exact Real.sq_sqrt (variance_nonneg _ _)
-
-/-- The original QIP normalization, evaluated at the physical cutoff amplitude,
-retains both square roots and the radius `sqrt T` exactly. -/
-theorem paperSpatialScale_physicalSbar (x : V) (T : ℝ≥0) :
-    FullPlaneWalk.QuenchedJ1.paperSpatialScale (Λ.physicalSbar x) T =
-      Real.sqrt (T : ℝ) *
-        Real.sqrt (Real.sqrt (Λ.cutoffVariance (Real.sqrt (T : ℝ)) x)) := by
-  rw [FullPlaneWalk.QuenchedJ1.paperSpatialScale_eq,
-    Real.sqrt_mul (by positivity : 0 ≤ (T : ℝ))]
-  rfl
 
 end FiniteGeometryLaw
 
