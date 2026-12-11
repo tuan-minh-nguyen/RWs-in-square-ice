@@ -8,7 +8,7 @@ faces, inverse cardinality gives one copy of its signed potential. Every
 active term lies in a finite box whenever the radius set is bounded above.
 -/
 
-open scoped BigOperators
+open scoped BigOperators InnerProduct ComplexConjugate
 open Classical MeasureTheory
 
 namespace SquareIce.ComponentBandBridge.RealRadiusCutoff
@@ -277,7 +277,7 @@ end SquareIce.ComponentBandBridge.RealRadiusCutoff
 
 namespace SquareIce.Analysis.RealRadiusCutoffSpectral
 
-open Set MeasureTheory SquareIce.InfiniteVolume
+open Set MeasureTheory InnerProductSpace SquareIce.InfiniteVolume
 open PhaseAugmented ComponentBandBridge ComponentBandBridge.RealRadiusCutoff
 open AugmentedCutoffSpectral
 
@@ -293,6 +293,51 @@ theorem translateLp_observable (D : StationaryModel) {I : Set ℝ} {M : ℕ}
     translateLp D 2 x (observable D I M hI) =ᵐ[law D]
       fun a => (phaseValue I M a.2 x a.1 : ℂ) :=
   translateLp_fieldObservable D (phaseField I M hI) x
+
+/-- The augmented second moment averages the original second moment at
+the two phase anchors, with the original law in both integrals. -/
+theorem norm_observable_sq_eq_integral (D : StationaryModel) {I : Set ℝ} {M : ℕ}
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) :
+    ‖observable D I M hI‖ ^ 2 =
+      ∫ σ, (∫ ω, value I M (0 - phaseAnchor σ) ω ^ 2 ∂D.π) ∂phaseLaw := by
+  let V := observable D I M hI
+  let r : PhaseAugmented.Ω → ℝ := fun a => phaseValue I M a.2 0 a.1 ^ 2
+  have hcoe := translateLp_observable D hI 0
+  rw [translateLp_zero] at hcoe
+  have hrep : (fun a => ⟪V a, V a⟫_ℂ) =ᵐ[law D] fun a => (r a : ℂ) := by
+    filter_upwards [hcoe] with a ha
+    rw [show V a = (phaseValue I M a.2 0 a.1 : ℂ) from ha]
+    simp only [RCLike.inner_apply, Complex.conj_ofReal, r]
+    norm_cast
+    ring
+  have hcomp := (L2.integrable_inner (𝕜 := ℂ) V V).congr hrep
+  have hV := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) V
+  rw [L2.inner_def, integral_congr_ae hrep, integral_prod_symm _ hcomp] at hV
+  have hphase (σ : Phase) :
+      (∫ ω, (r (ω, σ) : ℂ) ∂D.π) =
+        ((∫ ω, value I M (0 - phaseAnchor σ) ω ^ 2 ∂D.π : ℝ) : ℂ) := by
+    let z := phaseAnchor σ
+    let f := fun ω => value I M (0 - z) ω ^ 2
+    change (∫ ω, (f (translate z ω) : ℂ) ∂D.π) = _
+    rw [integral_complex_ofReal]
+    exact congrArg Complex.ofReal
+      (MeasurePreserving.integral_comp' (f := translateEquiv z) (D.stationary z) f)
+  simp_rw [hphase] at hV
+  rw [integral_complex_ofReal] at hV
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_pow]
+  exact hV.symm
+
+theorem norm_observable_sq_le_of_integral_le (D : StationaryModel)
+    {I : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) {K : ℝ}
+    (hK : ∀ x, (∫ ω, value I M x ω ^ 2 ∂D.π) ≤ K) :
+    ‖observable D I M hI‖ ^ 2 ≤ K := by
+  rw [norm_observable_sq_eq_integral]
+  calc
+    _ ≤ ∫ _σ : Phase, K ∂phaseLaw := integral_mono_of_nonneg
+      (ae_of_all _ fun _ => integral_nonneg (fun _ => sq_nonneg _))
+      (integrable_const K) (ae_of_all _ fun _ => hK _)
+    _ = K := by simp
 
 theorem observable_union (D : StationaryModel) {I J : Set ℝ} {M : ℕ}
     (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
@@ -335,6 +380,66 @@ theorem observable_Ioc_eq_sub_Iic (D : StationaryModel)
   simp only [he] at h
   rw [h]
   abel
+
+private theorem sum_observable_Ioc_eq (D : StationaryModel)
+    (r : ℕ → ℝ) (hr : Monotone r) (V : ℕ → H D)
+    {n m M : ℕ} (hnm : n ≤ m) (hM : r m ≤ (M : ℝ) + 1)
+    (hV : ∀ j (hj : j ∈ Finset.Ico n m),
+      V j = observable D (Ioc (r j) (r (j + 1))) M
+        (fun _ h => (mem_Ioc.mp h).2.trans
+          ((hr (Nat.succ_le_of_lt (Finset.mem_Ico.mp hj).2)).trans hM))) :
+    ∑ j ∈ Finset.Ico n m, V j =
+      observable D (Ioc (r n) (r m)) M (fun _ h => (mem_Ioc.mp h).2.trans hM) := by
+  let U (j : ℕ) := observable D (Iic (r (min j m))) M
+    (Iic_subset_Iic.mpr ((hr (min_le_right _ _)).trans hM))
+  calc
+    _ = ∑ j ∈ Finset.Ico n m, (U (j + 1) - U j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hjm := (Finset.mem_Ico.mp hj).2
+      rw [hV j hj]
+      simpa only [U, min_eq_left hjm.le, min_eq_left (Nat.succ_le_of_lt hjm)] using
+        observable_Ioc_eq_sub_Iic D (hr (Nat.le_succ j))
+          ((hr (Nat.succ_le_of_lt hjm)).trans hM)
+    _ = U m - U n := Finset.sum_Ico_sub U hnm
+    _ = _ := by
+      simpa only [U, min_self, min_eq_left hnm] using
+        (observable_Ioc_eq_sub_Iic D (hr hnm) hM).symm
+
+/-- The real cutoff observable on one dyadic interval agrees with the
+normalized band used for the opposite-circuit second-moment bound. -/
+theorem observable_Ioc_dyadicScale_eq (D : StationaryModel)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    (j M : ℕ) (hM : 2 * dyadicScale j ≤ (M : ℝ) + 1) :
+    observable D (Ioc (dyadicScale j) (2 * dyadicScale j)) M
+        (fun _ h => (mem_Ioc.mp h).2.trans hM) =
+      CumulativePhysicalOrthogonality.dyadicObservable D hf j := by
+  have hl := translateLp_observable D (I := Ioc (dyadicScale j) (2 * dyadicScale j))
+    (fun _ h => (mem_Ioc.mp h).2.trans hM) 0
+  have hr := translateLp_fieldObservable D
+    (ComponentBandBridge.ComponentNormalized.dyadicNormalizedPhaseField D hf j) 0
+  simp only [translateLp_zero] at hl hr
+  apply Lp.ext
+  filter_upwards [hl, hr] with b hb hc
+  calc
+    _ = _ := hb
+    _ = _ := (congrArg Complex.ofReal
+      (value_Ioc_dyadicScale_eq D hf j M hM (0 - phaseAnchor b.2)
+        (translate (phaseAnchor b.2) b.1))).trans hc.symm
+
+/-- An interval with dyadic endpoints is the sum of its normalized bands. -/
+theorem sum_dyadicObservable_eq_Ioc (D : StationaryModel)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {n m M : ℕ} (hnm : n ≤ m) (hM : dyadicScale m ≤ (M : ℝ) + 1) :
+    ∑ j ∈ Finset.Ico n m, CumulativePhysicalOrthogonality.dyadicObservable D hf j =
+      observable D (Ioc (dyadicScale n) (dyadicScale m)) M
+        (fun _ h => (mem_Ioc.mp h).2.trans hM) := by
+  refine sum_observable_Ioc_eq D dyadicScale strictMono_dyadicScale.monotone _ hnm hM ?_
+  intro j hj
+  have hjm := (Finset.mem_Ico.mp hj).2
+  have h := (two_mul_dyadicScale_eq_succ j).le.trans
+    ((strictMono_dyadicScale.monotone (Nat.succ_le_of_lt hjm)).trans hM)
+  simpa only [two_mul_dyadicScale_eq_succ] using (observable_Ioc_dyadicScale_eq D hf j M h).symm
 
 end
 end SquareIce.Analysis.RealRadiusCutoffSpectral
@@ -422,39 +527,19 @@ theorem sum_planarDyadicObservable_eq_Ioc
     ∑ j ∈ Finset.Ico n m, planarDyadicObservable D j =
       planarObservable D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
         (by rw [preimage_add_two_Ioc]; exact fun _ h => h.2.trans hM) := by
-  have hpow (j : ℕ) (hj : j ≤ m) : (2 : ℝ) ^ j - 2 ≤ (M : ℝ) + 1 :=
-    (sub_le_sub_right (pow_le_pow_right₀ (by norm_num) hj) 2).trans hM
-  let U (j : ℕ) (hj : j ≤ m) : H D :=
-    planarObservable D (Iic ((2 : ℝ) ^ j)) M
-      (by rw [preimage_add_two_Iic]; exact Iic_subset_Iic.mpr (hpow j hj))
-  have hb (j : ℕ) (hj : j ∈ Finset.Ico n m) :
-      planarDyadicObservable D j =
-        U (j + 1) (Nat.succ_le_of_lt (Finset.mem_Ico.mp hj).2) - U j (Finset.mem_Ico.mp hj).2.le := by
-    have hj' := Finset.mem_Ico.mp hj
-    have hp : (2 : ℝ) ^ j ≤ 2 ^ (j + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
-    have hM' := hpow (j + 1) (by omega)
-    have hc : (2 : ℝ) ^ (j + 1) - 2 ≤ (⌈(2 : ℝ) ^ (j + 1)⌉₊ : ℝ) + 1 :=
-      by linarith [Nat.le_ceil ((2 : ℝ) ^ (j + 1))]
-    calc
-      _ = observable D (Ioc ((2 : ℝ) ^ j - 2) (2 ^ (j + 1) - 2))
-          ⌈(2 : ℝ) ^ (j + 1)⌉₊ (fun _ h => (mem_Ioc.mp h).2.trans hc) :=
-        planarObservable_Ioc_eq D _ _ _ hc
-      _ = observable D (Ioc ((2 : ℝ) ^ j - 2) (2 ^ (j + 1) - 2)) M
-          (fun _ h => (mem_Ioc.mp h).2.trans hM') := observable_eq_of_bounds D _ _
-      _ = _ := (planarObservable_Ioc_eq D _ _ _ hM').symm.trans
-        (planarObservable_Ioc_eq_sub_Iic D hp hM')
-  have htel (k : ℕ) (hnk : n ≤ k) (hkm : k ≤ m) :
-      ∑ j ∈ Finset.Ico n k, planarDyadicObservable D j = U k hkm - U n hnm := by
-    induction k, hnk using Nat.le_induction with
-    | base => simp
-    | succ k hnk ih =>
-        have hk : k ≤ m := by omega
-        rw [Finset.sum_Ico_succ_top hnk, ih hk,
-          hb k (Finset.mem_Ico.mpr ⟨hnk, by omega⟩)]
-        abel
-  rw [htel m hnm le_rfl]
-  exact (planarObservable_Ioc_eq_sub_Iic D
-    (pow_le_pow_right₀ (by norm_num) hnm) hM).symm
+  rw [planarObservable_Ioc_eq D _ _ _ hM]
+  have hmono : Monotone (fun j : ℕ => (2 : ℝ) ^ j - 2) :=
+    fun _ _ hj => sub_le_sub_right (pow_le_pow_right₀ (by norm_num) hj) 2
+  refine sum_observable_Ioc_eq D (fun j => (2 : ℝ) ^ j - 2) hmono _ hnm hM ?_
+  intro j hj
+  have hc : (2 : ℝ) ^ (j + 1) - 2 ≤ (⌈(2 : ℝ) ^ (j + 1)⌉₊ : ℝ) + 1 :=
+    by linarith [Nat.le_ceil ((2 : ℝ) ^ (j + 1))]
+  have hM' := (hmono (Nat.succ_le_of_lt (Finset.mem_Ico.mp hj).2)).trans hM
+  calc
+    _ = observable D (Ioc ((2 : ℝ) ^ j - 2) (2 ^ (j + 1) - 2))
+        ⌈(2 : ℝ) ^ (j + 1)⌉₊ (fun _ h => (mem_Ioc.mp h).2.trans hc) :=
+      planarObservable_Ioc_eq D _ _ _ hc
+    _ = _ := observable_eq_of_bounds D _ (fun _ h => (mem_Ioc.mp h).2.trans hM')
 
 end
 end SquareIce.Analysis.RealPlanarRadiusSpectral

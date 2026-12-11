@@ -1,3 +1,4 @@
+import SquareIce.Components.BandMoments
 import SquareIce.Components.RealPlanarRadiusMasking
 import SquareIce.InfiniteVolume.PhaseFaceGradient
 
@@ -91,6 +92,61 @@ theorem planarDyadicObservable_fourth_le
         (D.stationary (phaseAnchor σ)) (fun ω => |f ω (0 - phaseAnchor σ)| ^ 4)).trans_le
         (hband _)
     _ = C := by simp
+
+private theorem bandJ_two_pow {n m : ℕ} (hnm : n ≤ m) :
+    BandMoments.bandJ ((2 : ℝ) ^ n) (2 ^ m) = 2 + (m - n) := by
+  have hp : (2 : ℝ) ^ m / 2 ^ n = 2 ^ (m - n) := by
+    have he : (2 : ℝ) ^ m = 2 ^ (m - n) * 2 ^ n := by
+      nth_rw 1 [show m = m - n + n by omega, pow_add]
+    rw [he, mul_div_cancel_right₀ _ (by positivity)]
+  unfold BandMoments.bandJ
+  rw [hp, Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one]
+  simp
+
+/-- The fourth moments stated for real radius intervals give uniform
+fourth moments for the stationary dyadic observables. -/
+theorem exists_uniform_planarDyadicObservable_fourth
+    (D : StationaryModel) (C : ℝ) (hC : 0 < C)
+    (hband : ∀ (r R : ℝ), 1 ≤ r → r ≤ R → ∀ x : Lattice,
+      (∫ ω, |cylinder (Ioc r R) (RealRadiusCutoff.candidates ⌈R⌉₊ x) x ω| ^ 4 ∂D.π) ≤
+        C * (BandMoments.bandJ r R : ℝ) ^ 2) :
+    ∃ M > (0 : ℝ), ∀ j, (∫ b, ‖(planarDyadicObservable D j) b‖ ^ 4 ∂law D) ≤ M := by
+  refine ⟨9 * C, by positivity, fun j => ?_⟩
+  apply planarDyadicObservable_fourth_le D j
+  intro x
+  have h₁ : 1 ≤ (2 : ℝ) ^ j := one_le_pow₀ (by norm_num)
+  have h₂ : (2 : ℝ) ^ j ≤ 2 ^ (j + 1) :=
+    pow_le_pow_right₀ (by norm_num) (by omega)
+  have hj : BandMoments.bandJ ((2 : ℝ) ^ j) (2 ^ (j + 1)) = 3 := by
+    rw [bandJ_two_pow (Nat.le_succ j)]
+    omega
+  have h := hband _ _ h₁ h₂ x
+  rw [hj] at h
+  norm_num at h
+  simpa only [mul_comm] using h
+
+/-- The radius-interval second moment passes to the augmented law with
+linear dependence on the number of dyadic bands. -/
+theorem norm_planarInterval_sq_le_of_band_second_moment (D : StationaryModel)
+    {C : ℝ}
+    (hband : ∀ (r R : ℝ), 1 ≤ r → r ≤ R → ∀ x : Lattice,
+      (∫ ω, |cylinder (Ioc r R) (RealRadiusCutoff.candidates ⌈R⌉₊ x) x ω| ^ 2 ∂D.π) ≤
+        C * (BandMoments.bandJ r R : ℝ))
+    {n m : ℕ} (hnm : n ≤ m) :
+    ‖planarObservable D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) ⌈(2 : ℝ) ^ m⌉₊
+      (by rw [preimage_add_two_Ioc]
+          intro r hr
+          exact (mem_Ioc.mp hr).2.trans (by linarith [Nat.le_ceil ((2 : ℝ) ^ m)]))‖ ^ 2 ≤
+        C * ((2 + (m - n) : ℕ) : ℝ) := by
+  have hM : (2 : ℝ) ^ m - 2 ≤ (⌈(2 : ℝ) ^ m⌉₊ : ℝ) + 1 :=
+    by linarith [Nat.le_ceil ((2 : ℝ) ^ m)]
+  rw [planarObservable_Ioc_eq D _ _ _ hM]
+  apply RealRadiusCutoffSpectral.norm_observable_sq_le_of_integral_le D _
+  intro x
+  have hb := hband ((2 : ℝ) ^ n) (2 ^ m) (one_le_pow₀ (by norm_num))
+    (pow_le_pow_right₀ (by norm_num) hnm) x
+  simp only [cylinder_Ioc_eq_dual, sq_abs, bandJ_two_pow hnm] at hb
+  exact hb
 
 /-- The summable local averaging estimate for the actual planar-radius
 bands on the augmented law. The moment bound is at the origin. -/
@@ -203,5 +259,73 @@ theorem transverseEnergy_bounds_of_L2_approximation (D : StationaryModel)
   rw [he u, he v] at hl hu
   exact ⟨by linarith, by linarith⟩
 
+theorem transverseEnergy_le_sixteen_norm_sq (D : StationaryModel) (v : phaseH D) :
+    transverseEnergy D v ≤ 16 * ‖v‖ ^ 2 := by
+  have hz₁ : streamCurrentOne D 0 = 0 := by
+    ext i
+    fin_cases i <;> simp
+  have hz₂ : streamCurrentTwo D 0 = 0 := by
+    ext i
+    fin_cases i <;> simp
+  have hz : transverseEnergy D 0 = 0 := by simp [transverseEnergy, hz₁, hz₂]
+  simpa only [hz, mul_zero, zero_add] using
+    (transverseEnergy_bounds_of_L2_approximation D 0 v (ε := ‖v‖) (by simp)).2
+
 end
 end SquareIce.Analysis.RealRadiusCutoffSpectral
+
+namespace SquareIce.Analysis.RealPlanarRadiusSpectral
+
+open SquareIce.Components InfiniteVolume PhaseAugmented
+open ComponentBandBridge ComponentBandBridge.RealPlanarRadiusCutoff
+open RealRadiusCutoffSpectral
+
+/-- The projected energy of the actual averaged field is bounded above
+by a constant times one plus the number of dyadic bands. -/
+theorem exists_transverseEnergy_planarAverages_le_of_band_moments
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta)
+    (K : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (N₀ : ℕ)
+    (hη : ∀ j ≥ N₀, ∀ z ∈ K j, 0 ≤ η j z)
+    (hsum : ∀ j ≥ N₀, ∑ z ∈ K j, η j z = 1)
+    (hsupport : ∀ j ≥ N₀, ∀ z ∈ K j,
+      z ∈ centeredFaceBox 0 ⌊(2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a⌋₊)
+    {C₂ C₄ : ℝ} (hC₂ : 0 < C₂) (hC₄ : 0 < C₄)
+    (h₂ : ∀ (r R : ℝ), 1 ≤ r → r ≤ R → ∀ x : Lattice,
+      (∫ ω, |cylinder (Ioc r R) (RealRadiusCutoff.candidates ⌈R⌉₊ x) x ω| ^ 2 ∂D.π) ≤
+        C₂ * (BandMoments.bandJ r R : ℝ))
+    (h₄ : ∀ (r R : ℝ), 1 ≤ r → r ≤ R → ∀ x : Lattice,
+      (∫ ω, |cylinder (Ioc r R) (RealRadiusCutoff.candidates ⌈R⌉₊ x) x ω| ^ 4 ∂D.π) ≤
+        C₄ * (BandMoments.bandJ r R : ℝ) ^ 2) :
+    ∃ C > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ n,
+      transverseEnergy D (∑ j ∈ Finset.Ico n m, ∑ z ∈ K j,
+        η j z • translateLp D 2 z (planarDyadicObservable D j)) ≤
+        C * ((1 + (m - n) : ℕ) : ℝ) := by
+  obtain ⟨B, hB, hfour⟩ := exists_uniform_planarDyadicObservable_fourth D C₄ hC₄ h₄
+  obtain ⟨A, hA, N, hN, herror⟩ := exists_norm_planarAverages_sub_le_of_uniform_fourth
+    S a ha hpower K η N₀ hη hsum hsupport hB (fun j _ => hfour j)
+  refine ⟨64 * C₂ + 16 * A ^ 2, by positivity, N, fun n hn m hm => ?_⟩
+  let M := ⌈(2 : ℝ) ^ m⌉₊
+  have hM : (2 : ℝ) ^ m - 2 ≤ (M : ℝ) + 1 := by
+    dsimp only [M]
+    linarith [Nat.le_ceil ((2 : ℝ) ^ m)]
+  let u := planarObservable D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
+    (by rw [preimage_add_two_Ioc]; exact fun _ ht => (mem_Ioc.mp ht).2.trans hM)
+  let v := ∑ j ∈ Finset.Ico n m, ∑ z ∈ K j,
+    η j z • translateLp D 2 z (planarDyadicObservable D j)
+  have hn₁ : 1 ≤ (n : ℝ) := by exact_mod_cast (hN.trans_le hn)
+  have hclose : ‖u - v‖ ≤ A := by
+    rw [norm_sub_rev]
+    exact (herror n hn m hm M hM).trans (div_le_self hA.le hn₁)
+  have hE := (transverseEnergy_bounds_of_L2_approximation D u v hclose).2
+  have hu : ‖u‖ ^ 2 ≤ C₂ * ((2 + (m - n) : ℕ) : ℝ) :=
+    norm_planarInterval_sq_le_of_band_second_moment D h₂ hm
+  have hEu := transverseEnergy_le_sixteen_norm_sq D u
+  change transverseEnergy D v ≤ _
+  simp only [Nat.cast_add, Nat.cast_ofNat, Nat.cast_one] at hu ⊢
+  have hd : 0 ≤ ((m - n : ℕ) : ℝ) := Nat.cast_nonneg _
+  nlinarith only [hE, hEu, hu, mul_nonneg hC₂.le hd, mul_nonneg (sq_nonneg A) hd]
+
+end SquareIce.Analysis.RealPlanarRadiusSpectral

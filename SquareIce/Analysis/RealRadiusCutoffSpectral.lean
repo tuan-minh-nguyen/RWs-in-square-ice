@@ -33,51 +33,6 @@ local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
-/-- The augmented second moment averages the original second moment at
-the two phase anchors, with the original law in both integrals. -/
-theorem norm_observable_sq_eq_integral (D : StationaryModel) {I : Set ℝ} {M : ℕ}
-    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) :
-    ‖observable D I M hI‖ ^ 2 =
-      ∫ σ, (∫ ω, value I M (0 - phaseAnchor σ) ω ^ 2 ∂D.π) ∂phaseLaw := by
-  let V := observable D I M hI
-  let r : PhaseAugmented.Ω → ℝ := fun a => phaseValue I M a.2 0 a.1 ^ 2
-  have hcoe := translateLp_observable D hI 0
-  rw [translateLp_zero] at hcoe
-  have hrep : (fun a => ⟪V a, V a⟫_ℂ) =ᵐ[law D] fun a => (r a : ℂ) := by
-    filter_upwards [hcoe] with a ha
-    rw [show V a = (phaseValue I M a.2 0 a.1 : ℂ) from ha]
-    simp only [RCLike.inner_apply, Complex.conj_ofReal, r]
-    norm_cast
-    ring
-  have hcomp := (L2.integrable_inner (𝕜 := ℂ) V V).congr hrep
-  have hV := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) V
-  rw [L2.inner_def, integral_congr_ae hrep, integral_prod_symm _ hcomp] at hV
-  have hphase (σ : Phase) :
-      (∫ ω, (r (ω, σ) : ℂ) ∂D.π) =
-        ((∫ ω, value I M (0 - phaseAnchor σ) ω ^ 2 ∂D.π : ℝ) : ℂ) := by
-    let z := phaseAnchor σ
-    let f := fun ω => value I M (0 - z) ω ^ 2
-    change (∫ ω, (f (translate z ω) : ℂ) ∂D.π) = _
-    rw [integral_complex_ofReal]
-    exact congrArg Complex.ofReal
-      (MeasurePreserving.integral_comp' (f := translateEquiv z) (D.stationary z) f)
-  simp_rw [hphase] at hV
-  rw [integral_complex_ofReal] at hV
-  apply Complex.ofReal_injective
-  rw [Complex.ofReal_pow]
-  exact hV.symm
-
-theorem norm_observable_sq_le_of_integral_le (D : StationaryModel)
-    {I : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) {K : ℝ}
-    (hK : ∀ x, (∫ ω, value I M x ω ^ 2 ∂D.π) ≤ K) :
-    ‖observable D I M hI‖ ^ 2 ≤ K := by
-  rw [norm_observable_sq_eq_integral]
-  calc
-    _ ≤ ∫ _σ : Phase, K ∂phaseLaw := integral_mono_of_nonneg
-      (ae_of_all _ fun _ => integral_nonneg (fun _ => sq_nonneg _))
-      (integrable_const K) (ae_of_all _ fun _ => hK _)
-    _ = K := by simp
-
 private lemma inner_translate_eq_zero (D : StationaryModel)
     {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
     (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (x y : Lattice)
