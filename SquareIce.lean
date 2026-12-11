@@ -104,6 +104,7 @@ import SquareIce.Analysis.PlanarLongStationaryComparison
 import SquareIce.Analysis.PlanarLongCutoffComparison
 import SquareIce.Analysis.PlanarLongScalarEnergy
 import SquareIce.Analysis.PlanarLongTrialMoments
+import SquareIce.Analysis.PlanarLongScalarComparison
 import SquareIce.Analysis.PlanarLongOldCellAveraging
 import SquareIce.Analysis.CellScalarTrialEnergy
 import SquareIce.Analysis.CellCutoffBoundary

@@ -117,5 +117,58 @@ theorem setIntegral_mul_planarBand_eq_zero
   have h := ae_condExp_mul_planarBand_eq_zero S hf I M hI hIJ i x F hF hv huv
   rw [integral_congr_ae (ae_restrict_of_ae h), Pi.zero_def, integral_zero]
 
+/-- Conditional centering also holds at a fixed checkerboard phase. The
+event and all evaluation sites are transported by the same phase translation. -/
+theorem setIntegral_mul_phaseField_eq_zero
+    {D : StationaryModel} (S : CoherentE3Input D)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {ι : Type*} [Fintype ι] (I : ι → Set ℝ) (M : ι → ℕ)
+    (hI : ∀ j, (fun r : ℝ => r + 2) ⁻¹' I j ⊆ Iic ((M j : ℝ) + 1))
+    (hIJ : Pairwise fun j k => Disjoint (I j) (I k))
+    (i : ι) (x : Lattice) (σ : Phase)
+    (F : ({j : ι // j ≠ i} → Lattice → ℝ) → ℝ) (hF : Measurable F)
+    {G : Set Environment} (hG : MeasurableSet[selectedGeometrySigma] G) :
+    let θ := phaseAnchor σ
+    let Z (ω : Environment) := (phaseField (I i) (M i) (hI i)).toFun σ ω x
+    let V (ω : Environment) := F (fun j y =>
+      (phaseField (I j.1) (M j.1) (hI j.1)).toFun σ ω y)
+    Integrable V D.π → Integrable (fun ω => Z ω * V ω) D.π →
+    (∫ ω in translate θ ⁻¹' G, Z ω * V ω ∂D.π) = 0 := by
+  intro θ Z V hV hZV
+  let F' (f : {j : ι // j ≠ i} → Lattice → ℝ) := F (fun j y => f j (y - θ))
+  have hF' : Measurable F' := hF.comp (measurable_pi_lambda _ fun _ =>
+    measurable_pi_lambda _ fun y => (measurable_pi_apply (y - θ)).comp (measurable_pi_apply _))
+  let u (ω : Environment) := cylinder (I i) (RealRadiusCutoff.candidates (M i) (x - θ))
+    (x - θ) ω
+  let v (ω : Environment) := F' (fun j y =>
+    cylinder (I j.1) (RealRadiusCutoff.candidates (M j.1) y) y ω)
+  have hZ : Z = fun ω => u (translate θ ω) :=
+    funext fun ω => phaseField_apply_eq_cylinder _ _ _ σ ω x
+  have hVeq : V = fun ω => v (translate θ ω) := by
+    funext ω
+    dsimp only [V, v, F']
+    simp_rw [phaseField_apply_eq_cylinder]
+    rfl
+  let T := translateEquiv θ
+  have hT : MeasurePreserving T D.π D.π := D.stationary θ
+  have hVi : Integrable v D.π := by
+    rw [hVeq] at hV
+    exact (hT.integrable_comp_emb T.measurableEmbedding).mp hV
+  have hZi : Integrable (fun ω => u ω * v ω) D.π := by
+    rw [hZ, hVeq] at hZV
+    exact (hT.integrable_comp_emb T.measurableEmbedding).mp hZV
+  have hG' : MeasurableSet G := selectedGeometrySigma_le _ hG
+  have hpre : MeasurableSet (translate θ ⁻¹' G) :=
+    hG'.preimage hT.measurable
+  rw [hZ, hVeq, ← integral_indicator hpre]
+  calc
+    _ = ∫ ω, (G.indicator (fun η => u η * v η)) (T ω) ∂D.π := by
+      apply integral_congr_ae
+      exact ae_of_all _ fun _ => rfl
+    _ = ∫ ω, G.indicator (fun η => u η * v η) ω ∂D.π := hT.integral_comp' _
+    _ = 0 := by
+      rw [integral_indicator hG']
+      exact setIntegral_mul_planarBand_eq_zero S hf I M hI hIJ i (x - θ) F' hF' hG hVi hZi
+
 end
 end SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff

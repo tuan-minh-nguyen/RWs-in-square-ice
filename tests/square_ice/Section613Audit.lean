@@ -13,6 +13,7 @@ import SquareIce.Analysis.PlanarLongStationaryComparison
 import SquareIce.Analysis.PlanarLongCutoffComparison
 import SquareIce.Analysis.PlanarLongScalarEnergy
 import SquareIce.Analysis.PlanarLongTrialMoments
+import SquareIce.Analysis.PlanarLongScalarComparison
 import SquareIce.Analysis.PlanarLongOldCellAveraging
 import SquareIce.Analysis.CellScalarTrialEnergy
 import SquareIce.Analysis.CellCutoffBoundary
@@ -141,3 +142,9 @@ import SquareIce.Components.ProtectiveEventSelectedSpin
 #print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.integral_smoothCutoffGradient_pow_four_le
 #print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.memLp_integral_streamOperator_cutoffGradient_le
 #print axioms SquareIce.FiniteCell.ScaleIteration.long_scalar_trial_error_le
+
+#print axioms SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.setIntegral_mul_phaseField_eq_zero
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.ae_stationaryFaceRestriction_dyadicInterval
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_integral_planar_cutoffTrial_pureEnergies_le
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_planar_cutoffTrial_norm_bounds
+#print axioms SquareIce.FiniteCell.ScaleIteration.long_scalar_replacement_error_le

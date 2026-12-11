@@ -202,6 +202,68 @@ theorem exists_long_comparison_cutoff_width {s L : ℝ} (hs : 1 ≤ s) (B : ℕ)
         field_simp
         ring
 
+/-- The cutoff and stream replacement errors on a square, at the
+scales needed for the pure scalar tests. -/
+theorem long_scalar_replacement_error_le
+    {s L C C₀ w M I u v r : ℝ}
+    (hs : 1 ≤ s) (hL : s ^ 4 ≤ L) (hC : 0 ≤ C) (hC₀ : 0 ≤ C₀)
+    (hw : 0 ≤ w) (hwL : w / L ≤ (s ^ 4)⁻¹)
+    (hM : 0 ≤ M) (hm : M ≤ (s ^ 4)⁻¹)
+    (hI : 0 ≤ I) (hi : I ≤ 144)
+    (hu : 0 ≤ u) (hu' : u ≤ C * s) (hv : 0 ≤ v) (hv' : v ≤ C * s)
+    (hr : r ≤ C / s) :
+    sqrt (4 * v ^ 2 / L) + 2 * r +
+      sqrt (C₀ * w * (2 * L + 1) / L ^ 2 * (1 + I) * u ^ 2 + 5184 * M * u ^ 2) ≤
+      (4 + sqrt (435 * C₀ + 5184)) * C / s := by
+  have hs₀ : 0 < s := lt_of_lt_of_le zero_lt_one hs
+  have hL₁ : 1 ≤ L := (one_le_pow₀ hs).trans hL
+  have hL₀ : 0 < L := zero_lt_one.trans_le hL₁
+  have hs₄ : 0 < s ^ 4 := by positivity
+  have huv := pow_le_pow_left₀ hu hu' 2
+  have hvv := pow_le_pow_left₀ hv hv' 2
+  have hmass : (s ^ 4)⁻¹ * (C * s) ^ 2 = (C / s) ^ 2 := by
+    field_simp
+  have hstream : sqrt (4 * v ^ 2 / L) ≤ 2 * C / s := by
+    apply Real.sqrt_le_iff.2
+    refine ⟨by positivity, ?_⟩
+    calc
+      _ ≤ 4 * (C * s) ^ 2 / L :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hvv (by norm_num)) hL₀.le
+      _ ≤ 4 * (C * s) ^ 2 / s ^ 4 := div_le_div_of_nonneg_left (by positivity) hs₄ hL
+      _ = _ := by
+        rw [div_eq_mul_inv]
+        calc
+          _ = 4 * ((s ^ 4)⁻¹ * (C * s) ^ 2) := by ring
+          _ = _ := by rw [hmass]; ring
+  have hwidth : w * (2 * L + 1) / L ^ 2 ≤ 3 * (s ^ 4)⁻¹ := by
+    calc
+      _ = (w / L) * (2 + L⁻¹) := by field_simp
+      _ ≤ (s ^ 4)⁻¹ * 3 := by
+        apply mul_le_mul hwL _ (by positivity) (by positivity)
+        have hi := inv_le_one_of_one_le₀ hL₁
+        linarith only [hi]
+      _ = _ := by ring
+  have hcut : sqrt (C₀ * w * (2 * L + 1) / L ^ 2 * (1 + I) * u ^ 2 + 5184 * M * u ^ 2)
+      ≤ sqrt (435 * C₀ + 5184) * C / s := by
+    apply Real.sqrt_le_iff.2
+    refine ⟨by positivity, ?_⟩
+    have h₁ : C₀ * (w * (2 * L + 1) / L ^ 2) * (1 + I) * u ^ 2 ≤
+        C₀ * (3 * (s ^ 4)⁻¹) * 145 * (C * s) ^ 2 :=
+      mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left hwidth hC₀)
+        (by linarith only [hi]) (by linarith) (by positivity)) huv (sq_nonneg _) (by positivity)
+    have h₂ : 5184 * M * u ^ 2 ≤ 5184 * (s ^ 4)⁻¹ * (C * s) ^ 2 :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hm (by norm_num)) huv (sq_nonneg _) (by positivity)
+    calc
+      _ = C₀ * (w * (2 * L + 1) / L ^ 2) * (1 + I) * u ^ 2 + 5184 * M * u ^ 2 := by ring
+      _ ≤ (435 * C₀ + 5184) * ((s ^ 4)⁻¹ * (C * s) ^ 2) :=
+        (add_le_add h₁ h₂).trans_eq (by ring)
+      _ = _ := by
+        rw [hmass]
+        simp only [div_pow, mul_pow, sq_sqrt (by positivity : 0 ≤ 435 * C₀ + 5184)]
+        ring
+  have hr' := mul_le_mul_of_nonneg_left hr (show (0 : ℝ) ≤ 2 by norm_num)
+  exact (add_le_add (add_le_add hstream hr') hcut).trans_eq (by ring)
+
 /-- The scalar trial error after the logarithmic and inverse-scale
 bounds. In the second inequality, `A` is the sum of the norms paired with
 the gradient error. -/
