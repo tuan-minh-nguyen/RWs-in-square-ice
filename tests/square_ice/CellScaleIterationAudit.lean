@@ -1,0 +1,8 @@
+import SquareIce.Analysis.CellScaleIteration
+
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_dyadic_cutoff
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_triadic_dyadic_step
+#print axioms SquareIce.FiniteCell.ScaleIteration.coefficient_defect_of_compared_blocks
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_eventually_cell_bounds
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_initial_triadic_dyadic
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_short_comparison_count

@@ -292,6 +292,64 @@ theorem reciprocal_error_le (t : ℝ) (ht : 0 ≤ t) :
   have hnonneg : 0 ≤ (V / s ^ 2) ^ 2 / (1 + V / s ^ 2) := by positivity
   nlinarith [sq_nonneg (V / s ^ 2), sq_nonneg ‖q‖]
 
+/-- Sign reversal cancels the linear and cubic terms in the stationary trial
+energy. The projection acts on the full Hilbert space of stationary fields. -/
+theorem stationaryTrialEnergy_eq_of_sign_reversal
+    (Pi K : E →ₗ[ℝ] E) (hPi : IsOrthogonalProjection Pi) (hK : IsSkew K)
+    (σ : E ≃ₗᵢ[ℝ] E) (hcomm : ∀ x, σ (Pi x) = Pi (σ x))
+    (hanti : ∀ x, σ (K x) = -K (σ x)) (s V : ℝ) (p q : E)
+    (hp : σ p = p) (hq : σ q = q)
+    (hVp : ‖projectedStream Pi K p‖ ^ 2 = V * ‖p‖ ^ 2)
+    (hVq : ‖projectedStream Pi K q‖ ^ 2 = V * ‖q‖ ^ 2) :
+    stationaryTrialEnergy Pi K s p q =
+      (1 + V * s⁻¹ ^ 2) * ‖p‖ ^ 2 + (1 - V * s⁻¹ ^ 2) * ‖q‖ ^ 2 +
+        s⁻¹ ^ 4 * ‖K (projectedStream Pi K q)‖ ^ 2 := by
+  have hodd (x : E) (hx : σ x = x) :
+      σ (projectedStream Pi K x) = -projectedStream Pi K x := by
+    simp only [projectedStream, hcomm, hanti, hx, map_neg]
+  have hlin (x y : E) (hx : σ x = x) (hy : σ y = y) :
+      ⟪x, projectedStream Pi K y⟫_ℝ = 0 := by
+    have h := σ.inner_map_map x (projectedStream Pi K y)
+    rw [hx, hodd y hy, inner_neg_right] at h
+    linarith
+  have heven : σ (K (projectedStream Pi K q)) = K (projectedStream Pi K q) := by
+    rw [hanti, hodd q hq, map_neg, neg_neg]
+  have hcubic : ⟪projectedStream Pi K p, K (projectedStream Pi K q)⟫_ℝ = 0 := by
+    have h := σ.inner_map_map (projectedStream Pi K p) (K (projectedStream Pi K q))
+    rw [hodd p hp, heven, inner_neg_left] at h
+    linarith
+  rw [stationaryTrialEnergy_reduce Pi K hPi hK,
+    hlin p q hp hq, hlin q p hq hp, hcubic, hVp, hVq]
+  ring
+
+/-- The upper bound for the stationary comparison fields, with the reciprocal
+coefficient on the flux datum. -/
+theorem stationaryTrialEnergy_le_of_sign_reversal
+    (Pi K : E →ₗ[ℝ] E) (hPi : IsOrthogonalProjection Pi) (hK : IsSkew K)
+    (σ : E ≃ₗᵢ[ℝ] E) (hcomm : ∀ x, σ (Pi x) = Pi (σ x))
+    (hanti : ∀ x, σ (K x) = -K (σ x)) (s V C : ℝ) (p q : E)
+    (hp : σ p = p) (hq : σ q = q) (hV : 0 ≤ V)
+    (hVp : ‖projectedStream Pi K p‖ ^ 2 = V * ‖p‖ ^ 2)
+    (hVq : ‖projectedStream Pi K q‖ ^ 2 = V * ‖q‖ ^ 2)
+    (hfour : ‖K (projectedStream Pi K q)‖ ^ 2 ≤ C) :
+    stationaryTrialEnergy Pi K s p q ≤
+      (1 + V / s ^ 2) * ‖p‖ ^ 2 + (1 + V / s ^ 2)⁻¹ * ‖q‖ ^ 2 + C / s ^ 4 := by
+  rw [stationaryTrialEnergy_eq_of_sign_reversal Pi K hPi hK σ hcomm hanti
+    s V p q hp hq hVp hVq]
+  rw [show V * s⁻¹ ^ 2 = V / s ^ 2 by rw [div_eq_mul_inv, inv_pow]]
+  have hnonneg : 0 ≤ V / s ^ 2 := div_nonneg hV (sq_nonneg _)
+  have hrecip : 1 - V / s ^ 2 ≤ (1 + V / s ^ 2)⁻¹ := by
+    rw [inv_one_add_eq _ hnonneg]
+    have hpos : 0 < 1 + V / s ^ 2 := by linarith
+    exact le_add_of_nonneg_right (div_nonneg (sq_nonneg _) hpos.le)
+  have hq' := mul_le_mul_of_nonneg_right hrecip (sq_nonneg ‖q‖)
+  have hC' := mul_le_mul_of_nonneg_left hfour (show 0 ≤ s⁻¹ ^ 4 by positivity)
+  have hrew (x : ℝ) : s⁻¹ ^ 4 * x = x / s ^ 4 := by
+    rw [div_eq_mul_inv, inv_pow, mul_comm]
+  rw [hrew, hrew] at hC'
+  rw [hrew]
+  linarith only [hq', hC']
+
 end ExpectedEnergy
 
 section MassiveProjection

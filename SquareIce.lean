@@ -90,6 +90,7 @@ import SquareIce.Analysis.WeightedRect
 import SquareIce.Analysis.CellAveraging
 import SquareIce.Analysis.CellRegularization
 import SquareIce.Analysis.CellShortInterval
+import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse
 import SquareIce.Analysis.WideInterval
@@ -2118,6 +2119,7 @@ import SquareIce.Analysis.O3BoundaryFluxClient
 import SquareIce.Analysis.O3TileFluxMoment
 import SquareIce.Analysis.O3CycleError
 import SquareIce.Analysis.O3CellMixingAverage
+import SquareIce.Analysis.CellAverageMoment
 import SquareIce.Analysis.O3CellMixingAverageSignatureClient
 import SquareIce.Analysis.O3ActualCellCentering
 import SquareIce.Analysis.O3ActualCellCenteringClient
@@ -2142,6 +2144,7 @@ import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
 import SquareIce.Analysis.O3NormalizedFluxExpectation
+import SquareIce.Analysis.CellMeanComparison
 import SquareIce.Analysis.O3SingleScaleContraction
 import SquareIce.Analysis.O3SingleScaleContractionClient
 import SquareIce.Analysis.O3PolynomialCutoff

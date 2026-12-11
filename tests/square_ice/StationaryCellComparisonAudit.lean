@@ -1,0 +1,4 @@
+import SquareIce.Analysis.WideInterval
+
+#print axioms SquareIce.WideInterval.stationaryTrialEnergy_eq_of_sign_reversal
+#print axioms SquareIce.WideInterval.stationaryTrialEnergy_le_of_sign_reversal
