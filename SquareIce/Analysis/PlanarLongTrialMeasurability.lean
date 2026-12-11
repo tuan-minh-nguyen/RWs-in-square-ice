@@ -31,7 +31,7 @@ def upperFields (n l : ℕ) (ω : Ω) (i : ↥(Finset.Ico n l)) : Lattice → �
   (phaseField (Ioc ((2 : ℝ) ^ i.val) (2 ^ (i.val + 1))) ⌈(2 : ℝ) ^ (i.val + 1)⌉₊
     (planarDyadicRadius_preimage_subset i.val)).toFun ω.2 ω.1
 
-private def ReadsBands (n l : ℕ) (u : Lp ℂ 2 (law D)) : Prop :=
+def ReadsBands (n l : ℕ) (u : Lp ℂ 2 (law D)) : Prop :=
   ∀ x : Lattice, ∃ f : (↥(Finset.Ico n l) → Lattice → ℝ) → ℂ,
     Measurable f ∧ spatial D u x =ᵐ[law D] fun ω => f (upperFields n l ω)
 
@@ -109,7 +109,7 @@ private theorem ReadsBands.resolvent (hu : ReadsBands n l u) {μ : ℝ} (hμ : 0
   refine hω.trans (tsum_congr fun z => ?_)
   simpa only [spatial, augTranslate_add] using congrArg (complexWalkKernel μ z * ·) (h (z + x))
 
-private theorem readsBands_trials (D : StationaryModel) (a : ℕ) (hml : m ≤ l)
+theorem readsBands_trials (D : StationaryModel) (a : ℕ) (hml : m ≤ l)
     {μ : ℝ} (hμ : 0 < μ) :
     let ψ := ∑ j ∈ Finset.Ico n m, ∑ z ∈ covarianceBox ⌊averagingRadius a j⌋₊,
       weights ⌊averagingRadius a j⌋₊ z • translateLp D 2 z (planarDyadicObservable D j)
@@ -126,7 +126,7 @@ private theorem readsBands_trials (D : StationaryModel) (a : ℕ) (hml : m ≤ l
   exact ⟨((((hu.translate _).sub (hu.translate _)).add (hu.translate _)).sub hu
     |>.resolvent hμ).neg, ((hu.translate _).sub (hu.translate _)).resolvent hμ⟩
 
-private theorem ReadsBands.real (hu : ReadsBands n l u) :
+theorem ReadsBands.real (hu : ReadsBands n l u) :
     ∃ f : (↥(Finset.Ico n l) → Lattice → ℝ) → Lattice → ℝ, Measurable f ∧
       (fun ω x => spatialReal D u x ω) =ᵐ[law D] fun ω => f (upperFields n l ω) := by
   choose g hg he using hu
@@ -135,7 +135,7 @@ private theorem ReadsBands.real (hu : ReadsBands n l u) :
   filter_upwards [ae_all_iff.mpr he] with ω h
   exact funext fun x => congrArg Complex.re (h x)
 
-private theorem readsBands_increment (D : StationaryModel) (hnl : n ≤ l) :
+theorem readsBands_increment (D : StationaryModel) (hnl : n ≤ l) :
     ReadsBands n l (dyadicInterval D n l) := by
   have he : (∑ i ∈ Finset.Ico n l, planarDyadicObservable D i) = dyadicInterval D n l :=
     sum_planarDyadicObservable_eq_Ioc D hnl
@@ -151,14 +151,14 @@ private theorem continuous_edges {X : Type} [TopologicalSpace X] {U : Rect}
       map_smul' := fun _ _ => rfl }
   exact T.continuous_of_finiteDimensional.comp (continuous_pi h)
 
-private theorem continuous_gradient_trial (U : Rect) (w : ℕ) :
+theorem continuous_gradient_trial (U : Rect) (w : ℕ) :
     Continuous (smoothCutoffGradient U w) := by
   apply continuous_edges
   intro e
   simp only [smoothCutoffGradient_apply, forwardDifference]
   fun_prop
 
-private theorem continuous_curl_trial (U : Rect) (w : ℕ) :
+theorem continuous_curl_trial (U : Rect) (w : ℕ) :
     Continuous (smoothCutoffCurl U w) := by
   apply continuous_edges
   intro e
