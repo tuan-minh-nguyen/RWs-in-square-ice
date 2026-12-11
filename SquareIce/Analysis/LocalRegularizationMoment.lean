@@ -139,4 +139,33 @@ theorem exists_norm_sum_averaged_sub_le
       simp only [div_eq_mul_inv, ← Finset.mul_sum]
       exact mul_le_mul_of_nonneg_left (sum_Ico_inv_succ_sq_le (by omega) hnm) hC.le
 
+/-- A bound on the change of the stream in L² transfers upper and lower
+energy bounds through the two bounded linear maps defining the transverse
+projection. -/
+theorem transverseEnergy_bounds_of_approximation
+    {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    (P Q : E →L[𝕜] F) (u v : E) {ε : ℝ} (hclose : ‖u - v‖ ≤ ε) :
+    (‖P u‖ ^ 2 + ‖Q u‖ ^ 2) / 2 - (‖P‖ ^ 2 + ‖Q‖ ^ 2) * ε ^ 2 ≤
+      ‖P v‖ ^ 2 + ‖Q v‖ ^ 2 ∧
+    ‖P v‖ ^ 2 + ‖Q v‖ ^ 2 ≤
+      2 * (‖P u‖ ^ 2 + ‖Q u‖ ^ 2) + 2 * (‖P‖ ^ 2 + ‖Q‖ ^ 2) * ε ^ 2 := by
+  have hnorm (T : E →L[𝕜] F) (x y : E) (hxy : ‖x - y‖ ≤ ε) :
+      ‖T x‖ ^ 2 ≤ 2 * ‖T y‖ ^ 2 + 2 * ‖T‖ ^ 2 * ε ^ 2 := by
+    have h₁ := (T.le_opNorm (x - y)).trans
+      (mul_le_mul_of_nonneg_left hxy (norm_nonneg T))
+    rw [map_sub] at h₁
+    have h₂ : ‖T x‖ ≤ ‖T y‖ + ‖T‖ * ε := by
+      calc
+        ‖T x‖ = ‖T y + (T x - T y)‖ := by rw [← add_sub_assoc, add_sub_cancel_left]
+        _ ≤ ‖T y‖ + ‖T x - T y‖ := norm_add_le _ _
+        _ ≤ _ := add_le_add (le_refl _) h₁
+    have h₃ := pow_le_pow_left₀ (norm_nonneg _) h₂ 2
+    nlinarith only [h₃, sq_nonneg (‖T y‖ - ‖T‖ * ε)]
+  have hrev : ‖v - u‖ ≤ ε := by rwa [norm_sub_rev]
+  constructor
+  · nlinarith only [hnorm P u v hclose, hnorm Q u v hclose]
+  · nlinarith only [hnorm P v u hrev, hnorm Q v u hrev]
+
 end SquareIce.Analysis

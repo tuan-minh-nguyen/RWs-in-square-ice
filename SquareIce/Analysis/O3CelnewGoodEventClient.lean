@@ -1,6 +1,8 @@
 import SquareIce.Analysis.O3CelnewGoodEvent
 
 import SquareIce.Analysis.O3ActualFineCellContraction
+import SquareIce.Analysis.O3ChangingCellOuterMoment
+import SquareIce.Analysis.O3ChangingCellRecursion
 
 /-!
 # Actual cumulative-field client of the changed-cutoff good event

@@ -1,5 +1,6 @@
 import SquareIce.InfiniteVolume.TiledResidualAreaUniform
 import SquareIce.Analysis.CellSignSymmetry
+import SquareIce.Analysis.CellDatum
 
 /-!
 # Globally averaged finite-cell response matrices
@@ -135,45 +136,6 @@ theorem meanCellMatrix4_posSemidef (D : StationaryModel)
       (Rect.streamOperator U (fieldCellFaceData G U a x))
       (datumConstant U) (Rect.potZero U) (Rect.solZero U)).dotProduct_mulVec_nonneg z
 
-
-/-- Canonical product-basis vectors are the physical potential/flux axes. -/
-@[simp] lemma datum2Basis_inl (k : Fin 2) :
-    datum2Basis (Sum.inl k) = pair (EuclideanSpace.single k (1 : ℝ)) 0 := by
-  rw [show datum2Basis (Sum.inl k) =
-      (OrthonormalBasis.prod (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (EuclideanSpace.basisFun (Fin 2) ℝ)) (Sum.inl k) from rfl,
-    OrthonormalBasis.prod_apply]
-  apply pair_ext <;> simp [EuclideanSpace.basisFun_apply]
-
-@[simp] lemma datum2Basis_inr (k : Fin 2) :
-    datum2Basis (Sum.inr k) = pair 0 (EuclideanSpace.single k (1 : ℝ)) := by
-  rw [show datum2Basis (Sum.inr k) =
-      (OrthonormalBasis.prod (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (EuclideanSpace.basisFun (Fin 2) ℝ)) (Sum.inr k) from rfl,
-    OrthonormalBasis.prod_apply]
-  apply pair_ext <;> simp [EuclideanSpace.basisFun_apply]
-
-/-- Coordinates of a datum in the literal `Fin 4` matrix indexing. -/
-def datumCoordinates (Q : Datum2) : Fin 4 → ℝ := fun i =>
-  (datum2Basis.repr Q) (finSumFinEquiv.symm i)
-
-@[simp] lemma datumCoordinates_pair_inl (p q : EuclideanSpace ℝ (Fin 2))
-    (k : Fin 2) :
-    datumCoordinates (pair p q) (finSumFinEquiv (m := 2) (n := 2) (Sum.inl k)) = p.ofLp k := by
-  simp only [datumCoordinates, Equiv.symm_apply_apply,
-    OrthonormalBasis.repr_apply_apply, datum2Basis_inl, inner_pair,
-    PiLp.inner_apply, PiLp.single_apply,
-    RCLike.inner_apply, starRingEnd_apply, star_trivial]
-  simp
-
-@[simp] lemma datumCoordinates_pair_inr (p q : EuclideanSpace ℝ (Fin 2))
-    (k : Fin 2) :
-    datumCoordinates (pair p q) (finSumFinEquiv (m := 2) (n := 2) (Sum.inr k)) = q.ofLp k := by
-  simp only [datumCoordinates, Equiv.symm_apply_apply,
-    OrthonormalBasis.repr_apply_apply, datum2Basis_inr, inner_pair,
-    inner_zero_left, zero_add, PiLp.inner_apply, PiLp.single_apply,
-    RCLike.inner_apply, starRingEnd_apply, star_trivial]
-  simp
 
 /-- Exact normalized cell quadratic after global averaging.  The matrix on
 the right retains every within-block and mixed residual entry. -/

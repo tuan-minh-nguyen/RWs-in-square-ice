@@ -3,6 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Analysis.FiniteCellVariationalGap
+import SquareIce.Analysis.CellDatum
 import SquareIce.Analysis.CellGlobalAverage
 
 /-!
@@ -27,17 +28,6 @@ open SquareIce SquareIce.CellGrid SquareIce.FiniteCell
 open SquareIce.FiniteCell.Grid SquareIce.FiniteCell.Response
 open SquareIce.FiniteCell.CellIsotropy SquareIce.FiniteCell.Perturbation
 open SquareIce.InfiniteVolume.StationaryCellTrial
-
-/-- Convert a pair in the `L²` direct sum to the ordinary coordinate datum. -/
-def datumOf (P : Datum2) : Datum :=
-  (planeOf (WithLp.fst P), planeOf (WithLp.snd P))
-
-@[simp] lemma pairOf_datumOf (P : Datum2) : pairOf (datumOf P) = P := by
-  apply pair_ext <;> simp [datumOf, pairOf]
-
-@[simp] lemma datumOf_pairOf (X : Datum) : datumOf (pairOf X) = X := by
-  rcases X with ⟨⟨p₀, p₁⟩, ⟨q₀, q₁⟩⟩
-  rfl
 
 @[simp] lemma pairOf_add (X Y : Datum) : pairOf (X + Y) = pairOf X + pairOf Y := by
   apply pair_ext <;>

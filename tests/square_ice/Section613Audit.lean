@@ -1,8 +1,17 @@
 import SquareIce.Analysis.CellCutoffExpectation
+import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
+import SquareIce.Analysis.O3CelnewGoodEvent
 
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_normalized_cutoff_quadratic_change_le
+#print axioms SquareIce.FiniteCell.ShortInterval.setIntegral_mul_eq_zero_of_condExp_eq_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.abs_integral_normalized_cutoff_quadratic_change_le
+#print axioms SquareIce.FiniteCell.ShortInterval.lpNorm_changedCutoff_le_logarithmic
+#print axioms SquareIce.FiniteCell.ShortInterval.ChangedCellTileData.changedCell_normalized_operator_norm_le
+#print axioms SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent.lpNorm_newMatrix_sub_one_le
+#print axioms SquareIce.CellGrid.Rect.integral_residualEnergy_add_stream_of_condExp
 #print axioms SquareIce.Analysis.LocalRadiusScales.exists_averaging_exponent
 #print axioms SquareIce.Analysis.LocalRadiusScales.eventually_averaging_radii
 #print axioms SquareIce.Analysis.integral_norm_pow_le_of_zero_on
 #print axioms SquareIce.Analysis.exists_norm_sum_averaged_sub_le
+#print axioms SquareIce.Analysis.transverseEnergy_bounds_of_approximation

@@ -1,4 +1,5 @@
 import SquareIce.Analysis.CellChangedCutoffComparison
+import SquareIce.Analysis.CellCutoffMoment
 
 /-!
 # The simultaneous good event for a change of cutoff
@@ -378,6 +379,40 @@ theorem measureReal_good_compl_le_const_inv_pow_twelve [Fintype ι] [Nonempty ι
     positivity
   have htotal := hbudget.trans (add_le_add (le_refl _) hreplace)
   exact htotal.trans (union_budget_le_const_inv_pow_twelve hs hCH hCA hCE hK hc)
+
+/-- The normalized second-moment bound for the new finite-cell matrix.
+The old average, the shear centres and the residual error use the same
+partition of the cell. -/
+theorem lpNorm_newMatrix_sub_one_le
+    (Z : Ω → ChangedCellTileData N r hN hr) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {ν s t d A B C D₀ : ℝ} (hν : 0 < ν) (hs : Real.exp 1 ≤ s) (ht : t ≠ 0)
+    (hts : t ^ 2 = s⁻¹) (hd : 0 ≤ d)
+    (hA : 0 ≤ A) (hB : 0 ≤ B) (hD₀ : 0 ≤ D₀) :
+    let D ω := ‖(Z ω).oldAverage ν hν t - celnewMeanMatrix d‖
+    let H ω := (Z ω).cutoffHeight
+    let T ω := ((Z ω).oldAverage ν hν t).trace
+    let R ω := (Z ω).residualError (s := s) hν t
+    MemLp D 4 μ → MemLp H 8 μ → MemLp T 4 μ → MemLp R 2 μ →
+    lpNorm D 4 μ ≤ A / s → lpNorm H 8 μ ≤ B * (Real.log s) ^ 2 →
+    lpNorm T 4 μ ≤ C → lpNorm R 2 μ ≤ D₀ / s →
+    lpNorm (fun ω => normalizedCellMatrix4 (largeSquare N r hN hr)
+      (Z ω).newField ν hν t - 1) 2 μ ≤
+      d / 2 + (A + D₀ + 24 * (B + 4 * B ^ 2) * C) * ((Real.log s) ^ 2 / s) := by
+  intro D H T R hD hH hT hR hDnorm hHnorm hTnorm hRnorm
+  have hs₀ := (Real.exp_pos 1).trans_le hs
+  apply lpNorm_changedCutoff_le_logarithmic _ D H T R hs hd hA hB hD₀
+    hD hH hT hR hDnorm hHnorm hTnorm hRnorm
+  intro ω
+  have hold : ‖(Z ω).oldAverage ν hν t - 1‖ ≤ D ω + d / 2 := by
+    let S := (Z ω).oldAverage ν hν t
+    let M := celnewMeanMatrix d
+    calc
+      ‖S - 1‖ = ‖(S - M) + (M - 1)‖ := by congr 1; abel
+      _ ≤ ‖S - M‖ + ‖M - 1‖ := norm_add_le _ _
+      _ ≤ D ω + d / 2 := add_le_add (le_refl _) (celnewMeanMatrix_norm_sub_one_le hd)
+  refine ((Z ω).changedCell_normalized_operator_norm_le hν hs₀ ht hts).trans ?_
+  unfold changedCellDefect
+  exact add_le_add (add_le_add hold (le_refl _)) (le_refl _)
 
 end
 end SquareIce.FiniteCell.ShortInterval.CelnewGoodEvent

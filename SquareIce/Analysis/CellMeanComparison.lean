@@ -65,6 +65,28 @@ private lemma inner_datumDiagonalScale (a : ℝ) (P Q : Datum2) :
       inner ℝ (a⁻¹ • WithLp.snd P) (WithLp.snd Q)
   simp only [real_inner_smul_left, real_inner_smul_right]
 
+/-- The normalized quadratic evaluates the coarse operator at the scaled datum. -/
+theorem normalizedCellCoarse_inner_self (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0 < ν) (t : ℝ) (Q : Datum2) :
+    inner ℝ Q (normalizedCellCoarse U g ν hν t Q) =
+      inner ℝ (datumDiagonalScale t Q)
+        (coarseOperator ν hν (streamOperator U g) (datumConstant U)
+          (potZero U) (solZero U) (datumDiagonalScale t Q)) :=
+  inner_datumDiagonalScale t Q _
+
+/-- The normalized coarse operator is symmetric. -/
+theorem normalizedCellCoarse_symmetric (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (hν : 0 < ν) (t : ℝ) :
+    (normalizedCellCoarse U g ν hν t).toLinearMap.IsSymmetric := by
+  intro P Q
+  change inner ℝ (datumDiagonalScale t (coarseOperator ν hν (streamOperator U g)
+      (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale t P))) Q =
+    inner ℝ P (datumDiagonalScale t (coarseOperator ν hν (streamOperator U g)
+      (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale t Q)))
+  rw [← inner_datumDiagonalScale t _ Q, inner_datumDiagonalScale t P _]
+  exact Response.coarseOperator_isSymmetric ν hν (streamOperator U g) (datumConstant U)
+    (potZero U) (solZero U) (datumDiagonalScale t P) (datumDiagonalScale t Q)
+
 /-- Duality for the normalized potential and flux data. -/
 theorem normalizedCellCoarse_pairing_le (U : Rect) (g : Face U → ℝ)
     (ν : ℝ) (hν : 0 < ν) {s : ℝ} (hs : s ≠ 0) (P Q : Datum2) :
@@ -192,15 +214,8 @@ theorem norm_integral_normalizedCellCoarse_sub_diagonalScale_le
     have hBQ : B Q = ∫ ω, A ω Q ∂μ := ContinuousLinearMap.integral_apply hA Q
     rw [hBQ]
     exact ((innerSL ℝ P).integral_comp_comm (hi Q)).symm
-  have hsymm (ω : Ω) (P Q : Datum2) : inner ℝ Q (A ω P) = inner ℝ P (A ω Q) := by
-    change inner ℝ Q (datumDiagonalScale s (coarseOperator ν hν (streamOperator U (g ω))
-        (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale s P))) =
-      inner ℝ P (datumDiagonalScale s (coarseOperator ν hν (streamOperator U (g ω))
-        (datumConstant U) (potZero U) (solZero U) (datumDiagonalScale s Q)))
-    rw [inner_datumDiagonalScale, inner_datumDiagonalScale]
-    exact (real_inner_comm _ _).trans (Response.coarseOperator_isSymmetric ν hν
-      (streamOperator U (g ω)) (datumConstant U) (potZero U) (solZero U)
-      (datumDiagonalScale s P) (datumDiagonalScale s Q))
+  have hsymm (ω : Ω) (P Q : Datum2) : inner ℝ Q (A ω P) = inner ℝ P (A ω Q) :=
+    (real_inner_comm _ _).trans (normalizedCellCoarse_symmetric U (g ω) ν hν s P Q)
   have hB : B.toLinearMap.IsSymmetric := by
     intro P Q
     calc

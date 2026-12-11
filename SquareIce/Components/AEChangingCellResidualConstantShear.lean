@@ -38,30 +38,6 @@ probability law and environment are not changed. -/
 def constantAugmentedObservable (c : ℝ) (H : FaceObservable) : FaceObservable :=
   fun x ω => H x ω + c
 
-/-- The native `Datum2` form of the constant-height shear
-`(p,q) ↦ (p,q-C_c p)`. -/
-def shearDatum (c : ℝ) (P : Datum2) : Datum2 :=
-  pair (WithLp.fst P)
-    (WithLp.snd P - vectorOf (constantData c (planeOf (WithLp.fst P))))
-
-@[simp] lemma fst_shearDatum (c : ℝ) (P : Datum2) :
-    WithLp.fst (shearDatum c P) = WithLp.fst P := rfl
-
-@[simp] lemma snd_shearDatum (c : ℝ) (P : Datum2) :
-    WithLp.snd (shearDatum c P) =
-      WithLp.snd P - vectorOf (constantData c (planeOf (WithLp.fst P))) := rfl
-
-/-- The native shear agrees with the ordinary-coordinate perturbation API. -/
-lemma shearDatum_eq_pairOf (c : ℝ) (P : Datum2) :
-    shearDatum c P = pairOf (shear c (datumOf P)) := by
-  apply pair_ext
-  · simp [shearDatum, pairOf, datumOf]
-  · simp only [snd_shearDatum, pairOf, shear, datumOf, withLp_snd_pair,
-      LinearMap.coe_mk, AddHom.coe_mk]
-    apply (WithLp.ext_iff 2).mpr
-    funext i
-    fin_cases i <;> simp [vectorOf, planeOf]
-
 /-- The constant shear correction is orthogonal to the potential datum. -/
 lemma inner_potential_constantData (c : ℝ) (p : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ p (vectorOf (constantData c (planeOf p))) = 0 := by

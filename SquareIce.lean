@@ -91,6 +91,8 @@ import SquareIce.Analysis.CellAveraging
 import SquareIce.Analysis.CellRegularization
 import SquareIce.Analysis.CellShortInterval
 import SquareIce.Analysis.CellCutoffExpectation
+import SquareIce.Analysis.CellCutoffMoment
+import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds

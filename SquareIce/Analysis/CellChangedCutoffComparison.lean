@@ -1,7 +1,5 @@
-import SquareIce.Analysis.O3ChangingCellRecursion
-import SquareIce.Analysis.CellShearOperatorBounds
-import SquareIce.Analysis.CellGlobalAverage
-import SquareIce.Analysis.O3ChangingCellOuterMoment
+import SquareIce.Analysis.CellDatum
+import SquareIce.Analysis.CellMeanComparison
 import SquareIce.Analysis.FiniteCellNormalizedFluxRateDerivative
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator InnerProduct
@@ -33,8 +31,6 @@ theorem posSemidef_l2_norm_le_trace {n : Type*} [Fintype n] [DecidableEq n]
 open SquareIce.CellGrid SquareIce.CellGrid.Rect SquareIce.FiniteCell.Grid SquareIce.FiniteCell.Response
 open SquareIce.InfiniteVolume.StationaryCellTrial
 open SquareIce.FiniteCell.CellIsotropy SquareIce.FiniteCell.ConstantStreamResponse
-open SquareIce.ComponentBandBridge.O3ChangingCellOuterMoment
-open SquareIce.ComponentBandBridge.O3ChangingCellRecursion
 open SquareIce.CelisoDuality.AEChangingCellResidual.ConstantShear
 
 /-- Matrix of a datum-space operator in the canonical physical basis. -/
@@ -105,7 +101,7 @@ lemma normalizedCellMatrix4_isSymm (U : Rect) (g : Rect.Face U → ℝ)
     inner ℝ (datum2Basis (finSumFinEquiv.symm i))
       (normalizedCellCoarse U g ν hν t (datum2Basis (finSumFinEquiv.symm j)))
   rw [real_inner_comm]
-  exact normalizedCellCoarse_isSymmetric U g ν hν t _ _
+  exact normalizedCellCoarse_symmetric U g ν hν t _ _
 
 lemma datum2Coordinates_eq_datumCoord (Q : Datum2) :
     datum2Coordinates Q = datumCoord (datumOf Q) := by
@@ -143,7 +139,7 @@ lemma normalizedCellMatrix4_posSemidef (U : Rect) (g : Rect.Face U → ℝ)
   · exact Matrix.isHermitian_iff_isSymm.mpr (normalizedCellMatrix4_isSymm U g ν hν t)
   · intro x
     obtain ⟨Q, rfl⟩ := datum2Coordinates_surjective x
-    rw [normalizedCellMatrix4_quadratic, normalizedCellCoarse_quadratic]
+    rw [normalizedCellMatrix4_quadratic, normalizedCellCoarse_inner_self]
     exact coarseOperator_quadratic_nonneg ν hν
       (streamOperator U g) (datumConstant U) (potZero U) (solZero U) _
 
@@ -186,10 +182,12 @@ theorem normalizedCellCoarse_add_oscillation_quadratic_le
       (1 + (2 * δ) / ν) ^ 2 *
         inner ℝ (shearDatum (c / s) X)
           (normalizedCellCoarse U g ν hν t (shearDatum (c / s) X)) := by
-  rw [normalizedCellCoarse_quadratic, normalizedCellCoarse_quadratic,
+  rw [normalizedCellCoarse_inner_self, normalizedCellCoarse_inner_self,
     ← shearDatum_diagonalScale hs ht hts]
-  exact cellCoarse_add_oscillation_quadratic_le
-    U hν g ψ c δ hδ (datumDiagonalScale t X)
+  let P := datumDiagonalScale t X
+  have h := (Rect.celosc2_grid U hν g ψ c δ hδ (datumOf P)).2
+  rw [cellForm_eq_coarseQuadratic, cellForm_eq_coarseQuadratic] at h
+  simpa only [P, pairOf_datumOf, ← shearDatum_eq_pairOf] using h
 
 
 lemma shearedCellMatrix_quadratic_le_gauge {s H : ℝ} (hs : 0 < s)
@@ -396,8 +394,9 @@ theorem normalizedCellMatrix4_large_le_tileAverage
       inner ℝ X (normalizedCellCoarse U g ν hν t X) :=
         normalizedCellMatrix4_quadratic U g ν hν t X
     _ = inner ℝ (datumDiagonalScale t X)
-        (CelisoDuality.cellCoarse U g ν hν (datumDiagonalScale t X)) :=
-      normalizedCellCoarse_quadratic U g ν hν t X
+        (coarseOperator ν hν (streamOperator U g) (datumConstant U)
+          (potZero U) (solZero U) (datumDiagonalScale t X)) :=
+      normalizedCellCoarse_inner_self U g ν hν t X
     _ ≤ ∑ q : Fin N × Fin N, tileMass N r hN hr *
         inner ℝ (datumDiagonalScale t X) (coarseOperator ν hν
           (streamOperator Q (restrictTileFace N r hN hr q g))
@@ -407,7 +406,7 @@ theorem normalizedCellMatrix4_large_le_tileAverage
         inner ℝ X (normalizedCellCoarse Q (restrictTileFace N r hN hr q g) ν hν t X) := by
       apply Finset.sum_congr rfl
       intro q _
-      rw [normalizedCellCoarse_quadratic]
+      rw [normalizedCellCoarse_inner_self]
     _ = ∑ q : Fin N × Fin N, tileMass N r hN hr *
         (star (datum2Coordinates X) ⬝ᵥ (A q *ᵥ datum2Coordinates X)) := by
       apply Finset.sum_congr rfl
@@ -640,7 +639,7 @@ lemma normalizedCellMatrix4_posDef (U : Rect) (g : Rect.Face U → ℝ)
     rw [hX]
     funext i
     simp [datum2Coordinates]
-  rw [normalizedCellMatrix4_quadratic, normalizedCellCoarse_quadratic]
+  rw [normalizedCellMatrix4_quadratic, normalizedCellCoarse_inner_self]
   exact NormalizedFluxRateDerivative.grid_coarseQuadratic_pos_of_ne_zero
     U g hν (datumDiagonalScale t X)
     (fun hzero => hX ((datumDiagonalScale_eq_zero_iff ht X).mp hzero))
@@ -763,7 +762,7 @@ theorem normalizedDual_quadratic_le (U : Rect) (g : Rect.Face U → ℝ)
     _ = star (datum2Coordinates Q) ⬝ᵥ
         (normalizedCellMatrix4 U g ν hν t *ᵥ datum2Coordinates Q) := by
       rw [rawCellMatrix4_quadratic, normalizedCellMatrix4_quadratic,
-        normalizedCellCoarse_quadratic]
+        normalizedCellCoarse_inner_self]
 
 lemma posDef_inverse_sub_fenchel_eq {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℝ} (hA : A.PosDef) (x y : n → ℝ) :
