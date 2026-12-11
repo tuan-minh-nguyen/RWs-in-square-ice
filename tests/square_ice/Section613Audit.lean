@@ -15,6 +15,8 @@ import SquareIce.Components.ContinuousArmSourceProbability
 #print axioms SquareIce.Analysis.LocalRadiusScales.eventually_averaging_radii
 #print axioms SquareIce.Analysis.integral_norm_pow_le_of_zero_on
 #print axioms SquareIce.Analysis.exists_norm_sum_averaged_sub_le
+#print axioms SquareIce.Analysis.exists_norm_planarAverages_sub_le_of_masked_height
+#print axioms SquareIce.Analysis.norm_translateLp_sub_le_one_of_masked_height
 #print axioms SquareIce.Analysis.transverseEnergy_bounds_of_approximation
 
 #print axioms SquareIce.TorusLimit.filledPlanarComponent_subset_closedBall_of_annulus

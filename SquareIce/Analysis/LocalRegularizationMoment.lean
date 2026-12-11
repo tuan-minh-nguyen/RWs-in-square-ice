@@ -1,5 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import SquareIce.Analysis.LocalRadiusScales
+import SquareIce.Components.ContinuousArmSourceProbability
+import SquareIce.Components.ComponentTranslation
 
 /-!
 # Moments of the local regularization error
@@ -138,6 +140,126 @@ theorem exists_norm_sum_averaged_sub_le
     _ ≤ C / (n : ℝ) := by
       simp only [div_eq_mul_inv, ← Finset.mul_sum]
       exact mul_le_mul_of_nonneg_left (sum_Ico_inv_succ_sq_le (by omega) hnm) hC.le
+
+section PlanarRadius
+
+open scoped Classical
+open Set Metric Components TorusLimit InfiniteVolume PhaseAugmented ComponentBandBridge
+
+/-- For the actual planar radius test on the augmented phase law, the
+continuous first-defect bound gives the summable averaging error. -/
+theorem exists_norm_planarAverages_sub_le_of_masked_height
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta)
+    (K : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (N₀ : ℕ)
+    (F : ℕ → Environment → Lattice → ℝ) (V : ℕ → Lp ℂ 2 (law D))
+    (hη : ∀ j ≥ N₀, ∀ z ∈ K j, 0 ≤ η j z)
+    (hsum : ∀ j ≥ N₀, ∑ z ∈ K j, η j z = 1)
+    (hsupport : ∀ j ≥ N₀, ∀ z ∈ K j,
+      z ∈ centeredFaceBox 0 ⌊(2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a⌋₊)
+    (hfield : ∀ j z, translateLp D 2 z (V j) =ᵐ[law D]
+      fun b => (F j (translate (phaseAnchor b.2) b.1) (z - phaseAnchor b.2) : ℂ))
+    (hmask : ∀ j, ∀ᵐ b ∂law D,
+      let ω := translate (phaseAnchor b.2) b.1
+      ∀ {v w : Lattice}, Adjacent v w → EvenFace v →
+        F j ω w - F j ω v =
+          if 1 + diam (filledPlanarRegion (connectedComponentIn
+            (embeddedAgreementEdges (normalizedHeight ω))ᶜ (Pick.toReal w))) ∈
+              Ioc ((2 : ℝ) ^ j) (2 ^ (j + 1)) then
+            ((normalizedHeight ω w - normalizedHeight ω v : ℤ) : ℝ)
+          else 0)
+    {M : ℝ} (hM : 0 < M)
+    (hfour : ∀ j ≥ N₀, ∀ z ∈ K j,
+      MemLp (fun b => (translateLp D 2 z (V j) - V j) b) 4 (law D) ∧
+        (∫ b, ‖(translateLp D 2 z (V j) - V j) b‖ ^ 4 ∂law D) ≤ M) :
+    ∃ C > (0 : ℝ), ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, ∀ m ≥ n,
+      ‖(∑ j ∈ Finset.Ico n m, ∑ z ∈ K j, η j z • translateLp D 2 z (V j)) -
+        ∑ j ∈ Finset.Ico n m, V j‖ ≤ C / (n : ℝ) := by
+  let r (j : ℕ) : ℝ := (2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a
+  let R (j : ℕ) : ℝ := (2 : ℝ) ^ j / 8
+  let G (j : ℕ) := phaseProtectiveEvent 0 (⌊r j⌋₊ : ℝ) (R j)
+  obtain ⟨N₁, hN₁⟩ := eventually_averaging_radii a ha S.beta_pos hpower
+  refine exists_norm_sum_averaged_sub_le a ha S.beta_pos hpower hM K η V
+    (fun j z => translateLp D 2 z (V j)) G (max N₀ N₁)
+    (fun j hj => hη j ((le_max_left _ _).trans hj))
+    (fun j hj => hsum j ((le_max_left _ _).trans hj))
+    (fun j => measurableSet_phaseProtectiveEvent 0 _ _) ?_
+    (fun j hj => hfour j ((le_max_left _ _).trans hj)) ?_
+  · intro j hj
+    obtain ⟨hr, hrR, _, _⟩ := hN₁ j ((le_max_right _ _).trans hj)
+    have hr₀ : 0 ≤ r j := by positivity
+    have hR₀ : 0 ≤ R j := by positivity
+    have hfloor := Nat.floor_le hr₀
+    have hq : 4 ≤ (⌊r j⌋₊ : ℝ) := by
+      exact_mod_cast (Nat.le_floor hr : 4 ≤ ⌊r j⌋₊)
+    have hm := measure_phaseProtectiveEvent_compl_le_of_source S 0 hq (hfloor.trans hrR)
+    have hm' := ENNReal.toReal_mono ENNReal.ofReal_ne_top hm
+    rw [ENNReal.toReal_ofReal (by positivity)] at hm'
+    refine hm'.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
+    exact Real.rpow_le_rpow (by positivity) (div_le_div_of_nonneg_right hfloor hR₀) S.beta_pos.le
+  · intro j hj z hz
+    obtain ⟨_, _, hR, _⟩ := hN₁ j ((le_max_right _ _).trans hj)
+    have hR₀ : 0 ≤ R j := by positivity
+    change 1 + 4 * R j ≤ (2 : ℝ) ^ j - 2 at hR
+    have hjL : 1 + 2 * R j ≤ (2 : ℝ) ^ j := by linarith
+    have hzbox : z ∈ centeredFaceBox 0 ⌊r j⌋₊ :=
+      hsupport j ((le_max_left _ _).trans hj) z hz
+    have h0 := hfield j (0 : Lattice)
+    rw [translateLp_zero] at h0
+    filter_upwards [Lp.coeFn_sub (translateLp D 2 z (V j)) (V j), hfield j z, h0, hmask j]
+      with b hsub hzb h0b hmb hb
+    rw [hsub, Pi.sub_apply, hzb, h0b, ← Complex.ofReal_sub, Complex.ofReal_eq_zero,
+      sub_eq_zero]
+    let s := phaseAnchor b.2
+    have hmem : z - s ∈ centeredFaceBox (0 - s) ⌊r j⌋₊ := by
+      rw [mem_centeredFaceBox] at hzbox ⊢
+      simp only [Prod.fst_zero, Prod.snd_zero, sub_zero, Prod.fst_sub, Prod.snd_sub] at hzbox ⊢
+      omega
+    exact eq_of_mem_protectiveEvent_of_masked_increment hb hR₀ hjL hmem _ hmb
+
+/-- Masking a height increment by its planar radius preserves the bound
+of one on each nearest-neighbour difference in the stationary space. -/
+theorem norm_translateLp_sub_le_one_of_masked_height
+    (D : StationaryModel) (I : Set ℝ) (F : Environment → Lattice → ℝ)
+    (V : Lp ℂ 2 (law D))
+    (hfield : ∀ z, translateLp D 2 z V =ᵐ[law D]
+      fun b => (F (translate (phaseAnchor b.2) b.1) (z - phaseAnchor b.2) : ℂ))
+    (hmask : ∀ᵐ b ∂law D,
+      let ω := translate (phaseAnchor b.2) b.1
+      ∀ {v w : Lattice}, Adjacent v w → EvenFace v →
+        F ω w - F ω v =
+          if 1 + diam (filledPlanarRegion (connectedComponentIn
+            (embeddedAgreementEdges (normalizedHeight ω))ᶜ (Pick.toReal w))) ∈ I then
+            ((normalizedHeight ω w - normalizedHeight ω v : ℤ) : ℝ)
+          else 0)
+    {z : Lattice} (hz : Adjacent 0 z) :
+    ‖translateLp D 2 z V - V‖ ≤ 1 := by
+  have h0 := hfield (0 : Lattice)
+  rw [translateLp_zero] at h0
+  have hdiff : ∀ᵐ b ∂law D, ‖(translateLp D 2 z V - V) b‖ ≤ 1 := by
+    filter_upwards [Lp.coeFn_sub (translateLp D 2 z V) V, hfield z, h0, hmask]
+      with b hsub hzb h0b hmb
+    rw [hsub, Pi.sub_apply, hzb, h0b, ← Complex.ofReal_sub, Complex.norm_real]
+    let s := phaseAnchor b.2
+    let ω := translate s b.1
+    have hz' : Adjacent (0 - s) (z - s) := by
+      simpa only [sub_eq_add_neg] using ComponentTranslation.adjacent_add (-s) hz
+    have hstep {v w : Lattice} (hvw : Adjacent v w) (hv : EvenFace v) :
+        ‖F ω w - F ω v‖ ≤ 1 := by
+      rw [hmb hvw hv]
+      split_ifs
+      · rw [Real.norm_eq_abs]
+        exact_mod_cast (normalizedHeight_oneLipschitz ω w v (adjacent_symm hvw)).le
+      · norm_num
+    rcases evenFace_or_oddFace (0 - s) with he | ho
+    · exact hstep hz' he
+    · rw [norm_sub_rev]
+      exact hstep (adjacent_symm hz') (evenFace_of_odd_adjacent (adjacent_symm hz') ho)
+  simpa [measureUnivNNReal] using Lp.norm_le_of_ae_bound (by norm_num : 0 ≤ (1 : ℝ)) hdiff
+
+end PlanarRadius
 
 /-- A bound on the change of the stream in L² transfers upper and lower
 energy bounds through the two bounded linear maps defining the transverse
