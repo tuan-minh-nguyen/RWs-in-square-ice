@@ -2,7 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.Components.ActualNormalizedArbitraryBandMoments
+import SquareIce.Components.RadiusBandSignResampling
 import SquareIce.Components.CumulativeChangingCellGauge
 import SquareIce.Components.CumulativeFixedPhaseCeliso
 import SquareIce.Components.PhaseAnchorCellReflection
@@ -27,87 +27,6 @@ negated.  Consequently the full mixed observable has conditional mean zero.
 open scoped BigOperators ENNReal InnerProductSpace ProbabilityTheory
 open MeasureTheory Filter
 
-namespace SquareIce.ComponentSigns
-
-open Finset
-
-variable {ι : Type*}
-
-/-- Negate exactly the sign coordinates belonging to `s`. -/
-noncomputable def flip (s : Finset ι) (ε : ι → Bool) : ι → Bool := by
-  classical
-  exact fun i => if i ∈ s then !(ε i) else ε i
-
-/-- Coordinate negation on a finite set is an involutive equivalence. -/
-noncomputable def flipEquiv (s : Finset ι) : (ι → Bool) ≃ (ι → Bool) where
-  toFun := flip s
-  invFun := flip s
-  left_inv ε := by
-    funext i
-    by_cases hi : i ∈ s <;> simp [flip, hi]
-  right_inv ε := by
-    funext i
-    by_cases hi : i ∈ s <;> simp [flip, hi]
-
-/-- Flipping the support of a signed band negates that band. -/
-theorem band_flip_self [DecidableEq ι] (s : Finset ι) (a : ι → ℝ)
-    (ε : ι → Bool) : band s a (flip s ε) = -band s a ε := by
-  classical
-  unfold band
-  rw [← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro i hi
-  simp only [flip, hi, if_true]
-  cases ε i <;> simp [spin]
-
-/-- Flipping coordinates disjoint from a signed band leaves it unchanged. -/
-theorem band_flip_of_disjoint [DecidableEq ι] {s t : Finset ι}
-    (hst : Disjoint s t) (a : ι → ℝ) (ε : ι → Bool) :
-    band s a (flip t ε) = band s a ε := by
-  classical
-  unfold band
-  apply Finset.sum_congr rfl
-  intro i hi
-  have hit : i ∉ t := fun hit => Finset.disjoint_left.mp hst hi hit
-  simp [flip, hit]
-
-/-- General involutive sign cancellation against an arbitrary fixed old
-observable and an arbitrary odd added observable. -/
-theorem expect_mul_eq_zero_of_fixed_flip_of_neg [Fintype ι] [DecidableEq ι]
-    (s : Finset ι) (F c : (ι → Bool) → ℝ)
-    (hF : ∀ ε, F (flip s ε) = F ε)
-    (hc : ∀ ε, c (flip s ε) = -c ε) :
-    (𝔼 ε : ι → Bool, F ε * c ε) = 0 := by
-  classical
-  have he : (𝔼 ε : ι → Bool, F ε * c ε) =
-      𝔼 ε : ι → Bool, F (flip s ε) * c (flip s ε) := by
-    symm
-    apply Fintype.expect_equiv (flipEquiv s)
-    intro ε
-    rfl
-  have hneg : (𝔼 ε : ι → Bool, F (flip s ε) * c (flip s ε)) =
-      -(𝔼 ε : ι → Bool, F ε * c ε) := by
-    rw [← Finset.expect_neg_distrib]
-    apply Finset.expect_congr rfl
-    intro ε _hε
-    rw [hF, hc]
-    ring
-  rw [hneg] at he
-  linarith
-
-/-- **Added-sign resampling with arbitrary fixed old information.**  The old
-observable `F` is allowed to be nonlinear and to depend on signs outside the
-added band.  The same involution preserves the uniform conditional sign
-average, so no conditional-expectation integrability argument is needed. -/
-theorem expect_mul_band_eq_zero_of_fixed_flip [Fintype ι] [DecidableEq ι]
-    (s : Finset ι) (a : ι → ℝ)
-    (F : (ι → Bool) → ℝ) (hF : ∀ ε, F (flip s ε) = F ε) :
-    (𝔼 ε : ι → Bool, F ε * band s a ε) = 0 := by
-  exact expect_mul_eq_zero_of_fixed_flip_of_neg s F (band s a) hF
-    (band_flip_self s a)
-
-end SquareIce.ComponentSigns
-
 namespace SquareIce.ComponentBandBridge.CumulativeChangingCellAddedSignResampling
 
 open SquareIce Components InfiniteVolume
@@ -129,71 +48,6 @@ open SquareIce.CellGrid SquareIce.FiniteCell
 open FiniteCell.Grid FiniteCell.Response
 
 noncomputable section
-
-/-- The physical components having a marked representative active in `(R,L]`
-at `x`.  This set depends on geometry only, not on the conditional signs. -/
-noncomputable def activeComponentsBetween (R L : ℝ)
-    (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
-    (x : Lattice) : Finset (physicalComponents s hgood) := by
-  classical
-  exact Finset.univ.filter fun c => ∃ i : s,
-    componentIndex hgood i = c ∧ RadiusActiveBetween R L i.1 x ω
-
-@[simp] theorem mem_activeComponentsBetween (R L : ℝ)
-    (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
-    (x : Lattice) (c : physicalComponents s hgood) :
-    c ∈ activeComponentsBetween R L s hgood x ↔ ∃ i : s,
-      componentIndex hgood i = c ∧ RadiusActiveBetween R L i.1 x ω := by
-  classical
-  simp [activeComponentsBetween]
-
-/-- Resampling exactly the physical components active in `(R,L]` at `x`
-negates that interval's complete signed value. -/
-theorem conditionalNormalizedBandBetween_flip_active (R L : ℝ)
-    (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
-    (x : Lattice) (ε : physicalComponents s hgood → Bool) :
-    conditionalNormalizedBandBetween R L s hgood x
-        (ComponentSigns.flip (activeComponentsBetween R L s hgood x) ε) =
-      -conditionalNormalizedBandBetween R L s hgood x ε := by
-  classical
-  unfold conditionalNormalizedBandBetween
-  rw [← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro i _hi
-  by_cases ha : RadiusActiveBetween R L i.1 x ω
-  · have hmem : componentIndex hgood i ∈ activeComponentsBetween R L s hgood x := by
-      rw [mem_activeComponentsBetween]
-      exact ⟨i, rfl, ha⟩
-    simp only [markedTermBetween, if_pos ha, ComponentSigns.flip, hmem, if_true]
-    cases ε (componentIndex hgood i) <;> simp [ComponentSigns.spin]
-  · simp [markedTermBetween, ha]
-
-/-- The same added-component flip fixes the complete lower-radius band `(0,R]`
-at every other face `y`.  A component common to the two activity sets would
-have both `R < radius` and `radius ≤ R`. -/
-theorem conditionalNormalizedLowerBand_flip_active (R L : ℝ)
-    (s : Finset OddFaceIndex) {ω : Environment} (hgood : GoodSeeds s ω)
-    (x y : Lattice) (ε : physicalComponents s hgood → Bool) :
-    conditionalNormalizedBandBetween 0 R s hgood y
-        (ComponentSigns.flip (activeComponentsBetween R L s hgood x) ε) =
-      conditionalNormalizedBandBetween 0 R s hgood y ε := by
-  classical
-  unfold conditionalNormalizedBandBetween
-  apply Finset.sum_congr rfl
-  intro i _hi
-  by_cases ha : RadiusActiveBetween 0 R i.1 y ω
-  · have hnot : componentIndex hgood i ∉ activeComponentsBetween R L s hgood x := by
-      intro hmem
-      obtain ⟨j, hji, hja⟩ := (mem_activeComponentsBetween R L s hgood x
-        (componentIndex hgood i)).mp hmem
-      have hia : RadiusActiveBetween R L i.1 x ω :=
-        (radiusActiveBetween_eq_of_componentIndex_eq hgood hji).mp hja
-      obtain ⟨hC, _hp, _hpos, hle⟩ := ha
-      obtain ⟨hC', _hp', hlt, _hle⟩ := hia
-      exact (not_lt_of_ge hle) hlt
-    simp [markedTermBetween, ha, ComponentSigns.flip, hnot]
-  · simp [markedTermBetween, ha]
-
 
 /-- Old finite-cell data built from the entire conditional lower-radius band
 on one common marked cylinder. -/

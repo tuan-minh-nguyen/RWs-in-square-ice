@@ -45,7 +45,7 @@ private theorem matrix_norm_sq_le_sum_sq (A : Mat) :
   have h := pow_le_pow_left₀ (norm_nonneg A) hu 2
   rwa [Real.sq_sqrt hS] at h
 
-private theorem planarChangedCell_oldTile_eq {N r : ℕ} (hN : 0 < N) (hr : 0 < r)
+theorem planarChangedCell_oldTile_eq {N r : ℕ} (hN : 0 < N) (hr : 0 < r)
     {R L : ℝ} (hRL : R ≤ L) {M K : ℕ}
     (hM : L - 2 ≤ (M : ℝ) + 1) (hK : R - 2 ≤ (K : ℝ) + 1)
     (a : Ω) (k : Fin N × Fin N) :
@@ -295,7 +295,7 @@ theorem exists_uniform_planarCellMatrix4_norm_pow_le
         _ = _ := by rw [hs']; ring
 
 
-private theorem abs_matrix_entry_le_norm (A : Mat) (i j : Fin 4) : |A i j| ≤ ‖A‖ := by
+theorem abs_matrix_entry_le_norm (A : Mat) (i j : Fin 4) : |A i j| ≤ ‖A‖ := by
   let e : EuclideanSpace ℝ (Fin 4) := PiLp.single 2 j (1 : ℝ)
   have he : ‖e‖ = 1 := by simp [e]
   let T := Matrix.toEuclideanCLM (n := Fin 4) (𝕜 := ℝ) A
@@ -305,6 +305,15 @@ private theorem abs_matrix_entry_le_norm (A : Mat) (i j : Fin 4) : |A i j| ≤ �
     simp [T, e, PiLp.ofLp_single]
   simpa only [hi, Real.norm_eq_abs] using (PiLp.norm_apply_le (T e) i).trans ht
 
+/-- The spatial averaging exponent depends on the old-cell mixing estimate. -/
+def planarCellAveragingExponent (D : StationaryModel) (hmix : ConditionalLocalMixing D) : ℝ :=
+  (exists_integral_planarChangedCell_oldAverage_sub_mean_sq_le D hmix).choose
+
+theorem planarCellAveragingExponent_pos (D : StationaryModel) (hmix : ConditionalLocalMixing D) :
+    0 < planarCellAveragingExponent D hmix := by
+  obtain ⟨_, hη, _, _⟩ := (exists_integral_planarChangedCell_oldAverage_sub_mean_sq_le D hmix).choose_spec
+  exact hη
+
 /-- Fourth moments of the old matrix average at the scales in the short
 comparison. The old expected matrix has norm at most two. -/
 theorem exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales
@@ -312,7 +321,8 @@ theorem exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales
     (hcross : O1AECount.AEInterface D E) (S : CoherentE3Input D)
     (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
     (hmix : ConditionalLocalMixing D) {C₀ : ℝ} (hC₀ : 0 ≤ C₀) :
-    ∃ η C : ℝ, 0 < η ∧ 0 < C ∧
+    ∃ C : ℝ, 0 < C ∧
+      let η := planarCellAveragingExponent D hmix
       ∀ (N r : ℕ) (hN : 0 < N) (hr : 0 < r), Odd N → Odd r →
       ∀ {R L : ℝ} (hR : 1 ≤ R) (hRL : R ≤ L) {M K : ℕ}
       (hM : L - 2 ≤ (M : ℝ) + 1) (hK : R - 2 ≤ (K : ℝ) + 1)
@@ -328,7 +338,9 @@ theorem exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales
       ‖mean‖ ≤ 2 →
       (∫ b, ‖(planarChangedCellTileData hN hr 0 hRL hM b).oldAverage ν (by linarith) t - mean‖ ^ 4 ∂law D) ≤
         C * s⁻¹ ^ 400 := by
-  obtain ⟨η, C₂, hη, hC₂, h₂⟩ := exists_integral_planarChangedCell_oldAverage_sub_mean_sq_le D hmix
+  let η := planarCellAveragingExponent D hmix
+  obtain ⟨C₂, hη, hC₂, h₂⟩ :=
+    (exists_integral_planarChangedCell_oldAverage_sub_mean_sq_le D hmix).choose_spec
   obtain ⟨C₄, hC₄, hfour⟩ := exists_uniform_planarCellMatrix4_norm_pow_le D E hcross S hf 3 hC₀
   obtain ⟨C₆, hC₆, hsix⟩ := exists_uniform_planarCellMatrix4_norm_pow_le D E hcross S hf 5 hC₀
   let W := max 1 C₄
@@ -336,8 +348,8 @@ theorem exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales
   have hW : 1 ≤ W := le_max_left _ _
   have hW₀ : 0 < W := zero_lt_one.trans_le hW
   have hV : 0 < V := by dsimp only [V]; positivity
-  refine ⟨η, Real.sqrt (C₂ * W ^ 2 * ((10 : ℝ) ^ η + 1) * V), hη, by positivity, ?_⟩
-  intro N r hN hr hn hro R L hR hRL M K hM hK ν s t a hν hνs hts hlog hsize hsmall hlarge Q B mean hmean
+  refine ⟨Real.sqrt (C₂ * W ^ 2 * ((10 : ℝ) ^ η + 1) * V), by positivity, ?_⟩
+  intro _ N r hN hr hn hro R L hR hRL M K hM hK ν s t a hν hνs hts hlog hsize hsmall hlarge Q B mean hmean
   have hν₀ : 0 < ν := by linarith
   have hs : 1 ≤ s := hν.trans hνs
   have hr₀ : 0 < (r : ℝ) := Nat.cast_pos.mpr hr
@@ -426,11 +438,11 @@ theorem exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales
   have h6' : (∫ b, ‖X b‖ ^ 6 ∂law D) ≤ V * s ^ 6 := by
     simp only [hnorm, X]
     exact integral_planarChangedCell_oldAverage_sub_mean_six_le D hN hr hRL hM hν₀ t mean _ h6
-  have hfinal := integral_cellAverage_norm_four_le hX hs hr₀ hT hL hη
+  have hfinal := integral_cellAverage_norm_four_le (η := η) hX hs hr₀ hT hL hη
     (mul_nonneg hC₂.le (sq_nonneg W)) hV.le hsmall hlarge' hsecond' h6'
   rw [show (-4 * 100 : ℝ) = -((400 : ℕ) : ℝ) by norm_num, Real.rpow_neg (zero_lt_one.trans_le hs).le,
     Real.rpow_natCast, ← inv_pow] at hfinal
-  simpa only [hnorm, X] using hfinal
+  simpa only [hnorm, X, Z, η, planarCellAveragingExponent] using hfinal
 
 /-- The residual bound for the actual planar comparison follows from the
 cutoff and matrix moment estimates at the short-comparison scales. -/
@@ -520,7 +532,8 @@ theorem exists_measureReal_planarChangedCell_good_compl_le
     (hmix : ConditionalLocalMixing D)
     {C₀ C₁ C₂ C₃ C₄ K₀ : ℝ} (hC₀ : 0 ≤ C₀) (hC₁ : 0 < C₁) (hC₂ : 0 < C₂)
     (hC₃ : 0 < C₃) (hC₄ : 0 ≤ C₄) (hK₀ : 0 ≤ K₀) :
-    ∃ η CH C : ℝ, 0 < η ∧ 0 < CH ∧ 0 < C ∧
+    ∃ CH C : ℝ, 0 < CH ∧ 0 < C ∧
+      let η := planarCellAveragingExponent D hmix
       ∀ {ι : Type*} [Fintype ι] [Nonempty ι] (z : ι → Lattice) (z₀ : Lattice)
       (N N₀ r : ℕ) (hN : 0 < N) (hN₀ : 0 < N₀) (hr : 0 < r), Odd N → Odd r →
       ∀ {R L : ℝ}, 1 ≤ R → ∀ (hRL : R ≤ L) {M K : ℕ}
@@ -547,7 +560,7 @@ theorem exists_measureReal_planarChangedCell_good_compl_le
       let G := CelnewGoodEvent.celnewGoodEvent (s := s) Z H ν (by linarith) t
         (CelnewGoodEvent.celnewMeanMatrix d) (CH * (Real.log s) ^ 3)
       MeasurableSet G ∧ (law D).real Gᶜ ≤ C * s⁻¹ ^ 12 := by
-  obtain ⟨η, CA, hη, hCA, hA⟩ :=
+  obtain ⟨CA, hCA, hA⟩ :=
     exists_integral_planarChangedCell_oldAverage_fourth_le_of_scales D E hcross hS hf hmix hC₀
   obtain ⟨CE, hCE, hE⟩ := exists_integral_planarChangedCell_residualError_sq_le_of_scales
     S E hcross hS hf hC₀ hC₁ hC₂ hC₃
@@ -557,8 +570,8 @@ theorem exists_measureReal_planarChangedCell_good_compl_le
   let CH := Real.sqrt (2 * W) * (3 + C₄)
   have hW : 0 < W := by dsimp only [W]; positivity
   have hCH : 0 < CH := by dsimp only [CH]; positivity
-  refine ⟨η, CH, 1 + A + K₀ * (256 * CA + 16 * CE), hη, hCH, by positivity, ?_⟩
-  intro ι _ _ z z₀ N N₀ r hN hN₀ hr hn hro R L hR hRL M K hM hK ν s t a b d hν hνs hs
+  refine ⟨CH, 1 + A + K₀ * (256 * CA + 16 * CE), hCH, by positivity, ?_⟩
+  intro _ ι _ _ z z₀ N N₀ r hN hN₀ hr hn hro R L hR hRL M K hM hK ν s t a b d hν hνs hs
     hts hd hd₁ hlog hr₄ hrR hJ hNgrid hrgrid hN₀grid hratio hβ hsize hobs hlarge hcount hc Q B hmean Z H G
   have hs₁ : 1 ≤ s := hν.trans hνs
   have hν₀ : 0 < ν := by linarith

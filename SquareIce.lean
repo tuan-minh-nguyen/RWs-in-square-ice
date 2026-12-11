@@ -95,8 +95,7 @@ import SquareIce.Analysis.CellCutoffMoment
 import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.RealPlanarBandRegularization
-import SquareIce.Analysis.PlanarShortComparison
-import SquareIce.Analysis.PlanarShortCellAveraging
+import SquareIce.Analysis.PlanarShortRadiusComparison
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse

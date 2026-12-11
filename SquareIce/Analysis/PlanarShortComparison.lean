@@ -14,6 +14,7 @@ at the lower-left face. The protective circuit bounds its oscillation.
 open MeasureTheory Set
 open scoped ENNReal
 open SquareIce.CellGrid SquareIce.CellGrid.Rect
+open SquareIce.FiniteCell.Grid
 open SquareIce.InfiniteVolume SquareIce.InfiniteVolume.PhaseAugmented StationaryCellTrial
 open SquareIce.ComponentBandBridge O3FiniteSetMaximum SaturatedActualPhase
 open SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
@@ -28,7 +29,7 @@ variable {N r : ℕ} (hN : 0 < N) (hr : 0 < r)
 
 private def lowerLeftFace : Face (smallSquare r hr) := (⟨0, hr⟩, ⟨0, hr⟩)
 
-private def tileFacePosition (z : Lattice) (q : Fin N × Fin N)
+def tileFacePosition (z : Lattice) (q : Fin N × Fin N)
     (f : Face (smallSquare r hr)) : Lattice :=
   z + ((↑(tileFace N r hN hr q f).1.val : ℤ), (↑(tileFace N r hN hr q f).2.val : ℤ))
 
@@ -87,7 +88,7 @@ theorem integral_planarChangedCellTileData_eq_origin
     (measurePreserving_augTranslate D z)
     (fun b => F (planarChangedCellTileData hN hr 0 hRL hM b))
 
-private theorem planarChangedCellTileData_increment
+theorem planarChangedCellTileData_increment
     (z : Lattice) {R L : ℝ} (hRL : R ≤ L) {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1)
     (b : PhaseAugmented.Ω) (q : Fin N × Fin N) (f : Face (smallSquare r hr)) :
     (planarChangedCellTileData hN hr z hRL hM b).increment q f =
@@ -201,6 +202,38 @@ private theorem integral_phaseField_pi_norm_pow_le_of_factorial
     (fun i _ => hmom (x i))
   simp only [finiteSetMaxSq_univ_eq_norm_sq, ← pow_mul, Finset.card_univ] at h
   exact h
+
+/-- The maximum of the cumulative cutoff over the faces of a cell. -/
+theorem integral_planarCellHeightMaximum_sq_le
+    (D : StationaryModel) (U : Rect) (z : Lattice) {L : ℝ} {M : ℕ}
+    (hM : L - 2 ≤ (M : ℝ) + 1) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 < B)
+    (hmom : ∀ (x : Lattice) (k : ℕ), 1 ≤ k →
+      (∫ ω, |cylinder (Iic L) (RealRadiusCutoff.candidates M x) x ω| ^ (2 * k) ∂D.π) ≤
+        A * B ^ k * ((2 * k).factorial : ℝ)) :
+    let g := (RealRadiusCutoff.cellData (Iic (L - 2)) M (Iic_subset_Iic.mpr hM) U z).toFun
+    (∫ b, cellHeightMaximum U (g b) ^ 2 ∂law D) ≤
+      (1 + A) * (16 * B) * (2 + Real.logb 2 (2 + (Fintype.card (Face U) : ℝ))) ^ 2 := by
+  intro g
+  have hI : (fun r : ℝ => r + 2) ⁻¹' Iic L ⊆ Iic ((M : ℝ) + 1) := by
+    rw [preimage_add_two_Iic]
+    exact Iic_subset_Iic.mpr hM
+  let F := phaseField (Iic L) M hI
+  let x (f : Face U) : Lattice := z + ((f.1.val : ℤ), (f.2.val : ℤ))
+  let _ : Nonempty (Face U) := ⟨(⟨0, U.hm⟩, ⟨0, U.hn⟩)⟩
+  have he (b : PhaseAugmented.Ω) : cellHeightMaximum U (g b) = ‖g b‖ := by
+    apply le_antisymm
+    · apply Finset.sup'_le
+      intro i _
+      simpa only [Real.norm_eq_abs] using norm_le_pi_norm (g b) i
+    · apply (pi_norm_le_iff_of_nonneg (cellHeightMaximum_nonneg U (g b))).2
+      intro i
+      simpa only [Real.norm_eq_abs] using abs_le_cellHeightMaximum U (g b) i
+  simp_rw [he]
+  simpa [g, F, x, RealPlanarRadiusCutoff.phaseField, preimage_add_two_Iic,
+    RealRadiusCutoff.cellData, show (1 + 1 : ℝ) = 2 by norm_num] using
+    integral_phaseField_pi_norm_pow_le_of_factorial D F x (p := 1) (by decide) hA hB
+    (fun y k hk => integral_phaseField_pow_le D (Iic L) M (2 * k) hI
+      (fun v => by simpa only [BandMoments.abs_pow_two_mul] using hmom v k hk) y)
 
 private theorem cutoffHeight_eq_phaseField_norm
     (z : Lattice) {R L : ℝ} (hRL : R ≤ L) {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1)

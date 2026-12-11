@@ -28,6 +28,59 @@ private theorem exists_pow_ge_lt_mul {b x : ℝ} (hb : 1 < b) (hx : 1 ≤ x) :
     rw [pow_succ']
     exact mul_lt_mul_of_pos_left hpred (by positivity)
 
+/-- Choose the two intermediate triadic squares from the side ratio in the
+short comparison. The number of fine cells counts both spatial directions. -/
+theorem exists_short_comparison_tiling (k k' B : ℕ) {u : ℝ} (hu : 9 ≤ u)
+    (hlo : u ^ (B + 23) ≤ (3 : ℝ) ^ k' / (3 : ℝ) ^ k)
+    (hhi : (3 : ℝ) ^ k' / (3 : ℝ) ^ k < 3 * u ^ (B + 23)) :
+    ∃ a m n : ℕ, k' = k + a + m + n ∧
+      u ^ B ≤ (3 : ℝ) ^ a ∧ (3 : ℝ) ^ a < 3 * u ^ B ∧
+      u ^ 3 ≤ (3 : ℝ) ^ m ∧ (3 : ℝ) ^ m < 3 * u ^ 3 ∧
+      u ^ 20 / 9 ≤ (3 : ℝ) ^ n ∧ ((3 : ℝ) ^ n * (3 : ℝ) ^ m) ^ 2 ≤ 9 * u ^ 46 := by
+  have hu₁ : 1 ≤ u := by linarith
+  have hu₀ : 0 < u := by linarith
+  have h3 : (1 : ℝ) < 3 := by norm_num
+  obtain ⟨a, ha, ha'⟩ := exists_pow_ge_lt_mul h3 (one_le_pow₀ hu₁ (n := B))
+  obtain ⟨m, hm, hm'⟩ := exists_pow_ge_lt_mul h3 (one_le_pow₀ hu₁ (n := 3))
+  have hupper : (3 : ℝ) ^ a * (3 : ℝ) ^ m ≤ 9 * (u ^ B * u ^ 3) := by
+    have h := mul_le_mul ha'.le hm'.le (by positivity) (by positivity)
+    exact h.trans_eq (by ring)
+  have hu20 : 9 ≤ u ^ (20 : ℕ) := hu.trans (le_self_pow₀ hu₁ (by decide))
+  have hj : k + a + m ≤ k' := by
+    apply (pow_le_pow_iff_right₀ h3).1
+    have h := (le_div_iff₀ (show (0 : ℝ) < 3 ^ k by positivity)).1 hlo
+    rw [pow_add, pow_add]
+    calc
+      _ = ((3 : ℝ) ^ a * (3 : ℝ) ^ m) * (3 : ℝ) ^ k := by ring
+      _ ≤ (9 * (u ^ B * u ^ 3)) * (3 : ℝ) ^ k := by gcongr
+      _ ≤ (u ^ 20 * (u ^ B * u ^ 3)) * (3 : ℝ) ^ k := by gcongr
+      _ = u ^ (B + 23) * (3 : ℝ) ^ k := by rw [← pow_add, ← pow_add, show 20 + (B + 3) = B + 23 by omega]
+      _ ≤ _ := h
+  let n := k' - (k + a + m)
+  have hn : k' = k + a + m + n := by dsimp only [n]; omega
+  have hratio : (3 : ℝ) ^ k' / (3 : ℝ) ^ k = (3 : ℝ) ^ a * (3 : ℝ) ^ m * (3 : ℝ) ^ n := by
+    rw [hn, pow_add, pow_add, pow_add]
+    field_simp
+  rw [hratio] at hlo hhi
+  refine ⟨a, m, n, hn, ha, ha', hm, hm', ?_, ?_⟩
+  · apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 9)).2
+    have h := hlo.trans (mul_le_mul_of_nonneg_right hupper (by positivity : 0 ≤ (3 : ℝ) ^ n))
+    apply (mul_le_mul_iff_right₀ (show 0 < u ^ B * u ^ 3 by positivity)).1
+    calc
+      _ = u ^ (B + 23) := by rw [← pow_add, ← pow_add, show B + 3 + 20 = B + 23 by omega]
+      _ ≤ _ := h.trans_eq (by ring)
+  · have hnmm : (3 : ℝ) ^ n * (3 : ℝ) ^ m ≤ 3 * u ^ 23 := by
+      apply (mul_le_mul_iff_right₀ (show 0 < u ^ B by positivity)).1
+      calc
+        _ ≤ (3 : ℝ) ^ a * (3 : ℝ) ^ m * (3 : ℝ) ^ n := by
+          rw [show (3 : ℝ) ^ a * (3 : ℝ) ^ m * (3 : ℝ) ^ n = ((3 : ℝ) ^ n * (3 : ℝ) ^ m) * (3 : ℝ) ^ a by ring]
+          simpa only [mul_comm (u ^ B)] using mul_le_mul_of_nonneg_left ha
+            (show 0 ≤ (3 : ℝ) ^ n * (3 : ℝ) ^ m by positivity)
+        _ ≤ 3 * u ^ (B + 23) := hhi.le
+        _ = _ := by rw [pow_add]; ring
+    exact (pow_le_pow_left₀ (by positivity) hnmm 2).trans_eq
+      (by rw [mul_pow, ← pow_mul]; norm_num)
+
 /-- Choose the dyadic radius at a prescribed triadic side. -/
 theorem exists_dyadic_cutoff (k s : ℕ) {u : ℝ} (hu : 1 ≤ u) :
     ∃ n : ℕ, u ^ s ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k ∧
