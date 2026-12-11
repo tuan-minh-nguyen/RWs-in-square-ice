@@ -31,6 +31,18 @@ hypotheses in its Lean statement. Record those hypotheses in the
 verification status. Section 5 keeps the source statements and
 the checks required to apply them.
 
+### Proposition 6.2
+
+We prove the long radius comparison for the balanced plane limit in
+[PlanarLongRadiusComparison.lean](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean#L37).
+We retain the full-plane source, the crossing and arm estimates, the
+conditional component-sign law, the uniform signed circuit estimate
+and conditional local mixing as explicit hypotheses. Using square
+symmetry, we only need the pure primal and flux tests. The statements
+of Lemmas 6.4 and 6.5 for arbitrary unit data and the application to
+Proposition 6.6 remain separate obligations. This updates the earlier
+entries below concerning `celwide`.
+
 ### Ray–Spinka source-dependency review and current checkpoint
 
 The latest completed full gate, for the SMX8QPAWY integration on base

@@ -204,15 +204,15 @@ private theorem integral_phaseField_pi_norm_pow_le_of_factorial
   exact h
 
 /-- The maximum of the cumulative cutoff over the faces of a cell. -/
-theorem integral_planarCellHeightMaximum_sq_le
-    (D : StationaryModel) (U : Rect) (z : Lattice) {L : ℝ} {M : ℕ}
+theorem integral_planarCellHeightMaximum_pow_le
+    (D : StationaryModel) (U : Rect) (z : Lattice) {p : ℕ} (hp : 1 ≤ p) {L : ℝ} {M : ℕ}
     (hM : L - 2 ≤ (M : ℝ) + 1) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 < B)
     (hmom : ∀ (x : Lattice) (k : ℕ), 1 ≤ k →
       (∫ ω, |cylinder (Iic L) (RealRadiusCutoff.candidates M x) x ω| ^ (2 * k) ∂D.π) ≤
         A * B ^ k * ((2 * k).factorial : ℝ)) :
     let g := (RealRadiusCutoff.cellData (Iic (L - 2)) M (Iic_subset_Iic.mpr hM) U z).toFun
-    (∫ b, cellHeightMaximum U (g b) ^ 2 ∂law D) ≤
-      (1 + A) * (16 * B) * (2 + Real.logb 2 (2 + (Fintype.card (Face U) : ℝ))) ^ 2 := by
+    (∫ b, cellHeightMaximum U (g b) ^ (2 * p) ∂law D) ≤
+      (1 + A) * (16 * B) ^ p * ((p : ℝ) + 1 + Real.logb 2 (2 + (Fintype.card (Face U) : ℝ))) ^ (2 * p) := by
   intro g
   have hI : (fun r : ℝ => r + 2) ⁻¹' Iic L ⊆ Iic ((M : ℝ) + 1) := by
     rw [preimage_add_two_Iic]
@@ -230,10 +230,23 @@ theorem integral_planarCellHeightMaximum_sq_le
       simpa only [Real.norm_eq_abs] using abs_le_cellHeightMaximum U (g b) i
   simp_rw [he]
   simpa [g, F, x, RealPlanarRadiusCutoff.phaseField, preimage_add_two_Iic,
-    RealRadiusCutoff.cellData, show (1 + 1 : ℝ) = 2 by norm_num] using
-    integral_phaseField_pi_norm_pow_le_of_factorial D F x (p := 1) (by decide) hA hB
+    RealRadiusCutoff.cellData] using
+    integral_phaseField_pi_norm_pow_le_of_factorial D F x hp hA hB
     (fun y k hk => integral_phaseField_pow_le D (Iic L) M (2 * k) hI
       (fun v => by simpa only [BandMoments.abs_pow_two_mul] using hmom v k hk) y)
+
+/-- The second moment of the maximum for the fixed-cutoff comparison. -/
+theorem integral_planarCellHeightMaximum_sq_le
+    (D : StationaryModel) (U : Rect) (z : Lattice) {L : ℝ} {M : ℕ}
+    (hM : L - 2 ≤ (M : ℝ) + 1) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 < B)
+    (hmom : ∀ (x : Lattice) (k : ℕ), 1 ≤ k →
+      (∫ ω, |cylinder (Iic L) (RealRadiusCutoff.candidates M x) x ω| ^ (2 * k) ∂D.π) ≤
+        A * B ^ k * ((2 * k).factorial : ℝ)) :
+    let g := (RealRadiusCutoff.cellData (Iic (L - 2)) M (Iic_subset_Iic.mpr hM) U z).toFun
+    (∫ b, cellHeightMaximum U (g b) ^ 2 ∂law D) ≤
+      (1 + A) * (16 * B) * (2 + Real.logb 2 (2 + (Fintype.card (Face U) : ℝ))) ^ 2 := by
+  simpa only [Nat.cast_one, pow_one, Nat.mul_one, show (1 + 1 : ℝ) = 2 by norm_num] using
+    integral_planarCellHeightMaximum_pow_le D U z (p := 1) (by decide) hM hA hB hmom
 
 private theorem cutoffHeight_eq_phaseField_norm
     (z : Lattice) {R L : ℝ} (hRL : R ≤ L) {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1)
@@ -481,10 +494,9 @@ theorem exists_planarChangedCell_moment_bounds
     fun hr₄ hrR q => integral_planarChangedCell_oscillation_pow_le_of_factorial
       hN hr S z q hp hRL hM hr₄ hrR hA.le hBJ hmom⟩
 
-/-- The protective-circuit bound gives the small oscillation moment at the
-short-comparison scales. The exponent condition permits every moment used
-in the comparison. -/
-theorem exists_integral_planarChangedCell_oscillation_pow_le_of_scales
+/-- The oscillation moment on an old tile for intervals containing at most
+a constant times the square of the symmetric coefficient in dyadic bands. -/
+theorem exists_integral_planarChangedCell_oscillation_pow_le_of_quadratic_scales
     {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput D μ arrows height)
@@ -497,7 +509,7 @@ theorem exists_integral_planarChangedCell_oscillation_pow_le_of_scales
       {R L : ℝ}, 1 ≤ R → ∀ (hRL : R ≤ L)
       {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1) {s a : ℝ}, 1 ≤ s →
       4 ≤ (r : ℝ) → (r : ℝ) ≤ R / 16 →
-      (BandMoments.bandJ R L : ℝ) ≤ C₁ * s →
+      (BandMoments.bandJ R L : ℝ) ≤ C₁ * s ^ 2 →
       (p : ℝ) + 1 + Real.logb 2 (2 + (r : ℝ) ^ 2) ≤ C₂ * s ^ 2 →
       (r : ℝ) / R ≤ 10 * s ^ (-a) → 206 * (p : ℝ) ≤ a * S.beta →
       (∫ b, (planarChangedCellTileData hN hr z hRL hM b).oscillation q ^ p ∂law D) ≤
@@ -519,10 +531,8 @@ theorem exists_integral_planarChangedCell_oscillation_pow_le_of_scales
     dsimp only [K]
     linarith [Nat.cast_nonneg (α := ℝ) p, Real.logb_nonneg (by norm_num : (1 : ℝ) < 2) hx]
   have hJ₀ : 0 ≤ J := Nat.cast_nonneg _
-  have hs₂ : s ≤ s ^ 2 := by nlinarith [mul_nonneg hs₀.le (sub_nonneg.mpr hs)]
   have hwidth : 16 * (B * J) ≤ (16 * (B * C₁)) * s ^ 2 := by
-    have hJ' : J ≤ C₁ * s ^ 2 :=
-      hJ.trans (mul_le_mul_of_nonneg_left hs₂ hC₁.le)
+    change J ≤ C₁ * s ^ 2 at hJ
     calc
       _ ≤ 16 * (B * (C₁ * s ^ 2)) := by gcongr
       _ = _ := by ring
@@ -573,6 +583,34 @@ theorem exists_integral_planarChangedCell_oscillation_pow_le_of_scales
         _ = (2 ^ p * Real.sqrt D₁ * Real.sqrt D₂) * (s ^ (3 * p) * s⁻¹ ^ (103 * p)) := by ring
         _ = _ := by rw [he]
 
+
+/-- The protective-circuit bound gives the small oscillation moment at the
+short-comparison scales. The exponent condition permits every moment used
+in the comparison. -/
+theorem exists_integral_planarChangedCell_oscillation_pow_le_of_scales
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : O1AECount.AEInterface D E) (hS : CoherentE3Input D)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    (p : ℕ) (hp : 1 ≤ p) {C₁ C₂ : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ {N r : ℕ} (hN : 0 < N) (hr : 0 < r) (z : Lattice) (q : Fin N × Fin N)
+      {R L : ℝ}, 1 ≤ R → ∀ (hRL : R ≤ L)
+      {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1) {s a : ℝ}, 1 ≤ s →
+      4 ≤ (r : ℝ) → (r : ℝ) ≤ R / 16 →
+      (BandMoments.bandJ R L : ℝ) ≤ C₁ * s →
+      (p : ℝ) + 1 + Real.logb 2 (2 + (r : ℝ) ^ 2) ≤ C₂ * s ^ 2 →
+      (r : ℝ) / R ≤ 10 * s ^ (-a) → 206 * (p : ℝ) ≤ a * S.beta →
+      (∫ b, (planarChangedCellTileData hN hr z hRL hM b).oscillation q ^ p ∂law D) ≤
+        C * s⁻¹ ^ (100 * p) := by
+  obtain ⟨C, hC, h⟩ :=
+    exists_integral_planarChangedCell_oscillation_pow_le_of_quadratic_scales S E hcross hS hf p hp hC₁ hC₂
+  refine ⟨C, hC, ?_⟩
+  intro N r hN hr z q R L hR hRL M hM s a hs hr₄ hrR hJ hK hradius hrate
+  exact h hN hr z q hR hRL hM hs hr₄ hrR
+    (hJ.trans (mul_le_mul_of_nonneg_left (le_self_pow₀ hs (by decide : 2 ≠ 0)) hC₁.le)) hK hradius hrate
 
 /-- The moment of the maximum at the tile corners grows as the appropriate
 power of the logarithm on the short-comparison scales. -/
