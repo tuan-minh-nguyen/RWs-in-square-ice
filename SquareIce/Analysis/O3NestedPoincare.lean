@@ -71,6 +71,76 @@ theorem actual_tiled_adjointHarmonic_poincare_sq_of_scale
         _ = 4*a^2*L^2*‖gradient U w‖^2 := by ring
         _ = _ := by rw [ha]; ring
 
+private theorem tiled_adjointHarmonic_poincare_sq_of_side
+    (A k L : ℕ) (hA : 0 < A) (hk : 0 < k) (hL : 0 < L) (hside : A * k = L)
+    (g : Face (partitionSquare L hL) → ℝ)
+    (ν : ℝ) (hν : 0 < ν) {s C₀ : ℝ} (hs : 0 < s) (hC₀ : 0 ≤ C₀)
+    (w : Vertex (partitionSquare L hL) → ℝ)
+    (hw : gradient (partitionSquare L hL) w ∈
+      adjointHarmonic ν (streamOperator (partitionSquare L hL) g)
+        (pot (partitionSquare L hL)) (potZero (partitionSquare L hL)))
+    (hcoarse : ∀ (q : Fin A × Fin A) (P : Datum2),
+      inner ℝ P (coarseOperator ν hν (streamOperator (smallSquare k hk)
+        (restrictTileFace A k hA hk q (fun f => g (Fin.cast hside f.1, Fin.cast hside f.2))))
+        (datumConstant (smallSquare k hk)) (potZero (smallSquare k hk))
+        (solZero (smallSquare k hk)) P) ≤ C₀ * (s * ‖WithLp.fst P‖ ^ 2 +
+          s⁻¹ * ‖WithLp.snd P‖ ^ 2))
+    (hscale : (k : ℝ) ≤ Real.sqrt (2 * C₀ * ν / s) * L) :
+    vertexInner (partitionSquare L hL)
+      (fun x => w x - vertexMean (partitionSquare L hL) w)
+      (fun x => w x - vertexMean (partitionSquare L hL) w) ≤
+    8 * C₀ * (L : ℝ) ^ 2 * (ν / s) * ‖gradient (partitionSquare L hL) w‖ ^ 2 := by
+  subst L
+  exact actual_tiled_adjointHarmonic_poincare_sq_of_scale A k hA hk g ν hν hs hC₀ w hw
+    hcoarse hscale
+
+private theorem tileIndex_assoc {N M k : ℕ} (q : Fin N) (j : Fin M) (f : Fin k) :
+    Fin.cast (Nat.mul_assoc N M k) (tileIndex (finProdFinEquiv (q, j)) f) =
+      tileIndex q (tileIndex j f) := by
+  apply Fin.ext
+  change (j.val + M * q.val) * k + f.val = q.val * (M * k) + (j.val * k + f.val)
+  ring
+
+/-- For the global Poincaré inequality, we use the original fine tiles across
+the whole square. The scale condition on the fine tiles inside each middle
+square also suffices on the whole square. -/
+theorem nested_adjointHarmonic_global_poincare_sq
+    (g : Face (largeSquare N (M*k) hN (Nat.mul_pos hM hk)) → ℝ)
+    (ν : ℝ) (hν : 0 < ν) {s C₀ : ℝ} (hs : 0 < s) (hC₀ : 0 ≤ C₀)
+    (w : Vertex (largeSquare N (M*k) hN (Nat.mul_pos hM hk)) → ℝ)
+    (hw : gradient (largeSquare N (M*k) hN (Nat.mul_pos hM hk)) w ∈
+      adjointHarmonic ν (streamOperator (largeSquare N (M*k) hN (Nat.mul_pos hM hk)) g)
+        (pot (largeSquare N (M*k) hN (Nat.mul_pos hM hk)))
+        (potZero (largeSquare N (M*k) hN (Nat.mul_pos hM hk))))
+    (hcoarse : ∀ (q : Fin N × Fin N) (j : Fin M × Fin M) (P : Datum2),
+      inner ℝ P (coarseOperator ν hν (streamOperator (smallSquare k hk)
+        (restrictTileFace M k hM hk j (restrictTileFace N (M*k) hN (Nat.mul_pos hM hk) q g)))
+        (datumConstant (smallSquare k hk)) (potZero (smallSquare k hk))
+        (solZero (smallSquare k hk)) P) ≤ C₀ * (s * ‖WithLp.fst P‖ ^ 2 +
+          s⁻¹ * ‖WithLp.snd P‖ ^ 2))
+    (hscale : (k : ℝ) ≤ Real.sqrt (2 * C₀ * ν / s) * ((M*k : ℕ) : ℝ)) :
+    let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
+    vertexInner U (fun x => w x - vertexMean U w) (fun x => w x - vertexMean U w) ≤
+      8 * C₀ * ((N*(M*k) : ℕ) : ℝ) ^ 2 * (ν / s) * ‖gradient U w‖ ^ 2 := by
+  apply tiled_adjointHarmonic_poincare_sq_of_side (N*M) k (N*(M*k))
+    (Nat.mul_pos hN hM) hk (Nat.mul_pos hN (Nat.mul_pos hM hk)) (Nat.mul_assoc N M k)
+    g ν hν hs hC₀ w hw
+  · rintro ⟨a, b⟩ P
+    obtain ⟨⟨q₁, j₁⟩, rfl⟩ := finProdFinEquiv.surjective a
+    obtain ⟨⟨q₂, j₂⟩, rfl⟩ := finProdFinEquiv.surjective b
+    have hface : restrictTileFace (N*M) k (Nat.mul_pos hN hM) hk
+        (finProdFinEquiv (q₁, j₁), finProdFinEquiv (q₂, j₂))
+        (fun f => g (Fin.cast (Nat.mul_assoc N M k) f.1, Fin.cast (Nat.mul_assoc N M k) f.2)) =
+        restrictTileFace M k hM hk (j₁, j₂)
+          (restrictTileFace N (M*k) hN (Nat.mul_pos hM hk) (q₁, q₂) g) := by
+      funext f
+      exact congrArg g (Prod.ext (tileIndex_assoc q₁ j₁ f.1) (tileIndex_assoc q₂ j₂ f.2))
+    rw [hface]
+    exact hcoarse (q₁, q₂) (j₁, j₂) P
+  · have hlen : ((M*k : ℕ) : ℝ) ≤ ((N*(M*k) : ℕ) : ℝ) := by
+      exact_mod_cast Nat.le_mul_of_pos_left (M*k) hN
+    exact hscale.trans (mul_le_mul_of_nonneg_left hlen (Real.sqrt_nonneg _))
+
 /-- The summed local potential-square estimate in the single-scale proof.
 The coefficient premise is on every literal `k`-cell in the two-level
 partition.  The scale inequality says that the fine-cell radius is

@@ -182,6 +182,9 @@ import SquareIce.InfiniteVolume.StationaryModelResponseAsymptotic
 import SquareIce.InfiniteVolume.QuantitativeResolventRate
 import SquareIce.InfiniteVolume.PhaseStreamDictionary
 import SquareIce.InfiniteVolume.PhaseSectorBridge
+import SquareIce.InfiniteVolume.PhaseFaceGradient
+import SquareIce.InfiniteVolume.PhaseMassiveStreamResponse
+import SquareIce.InfiniteVolume.PhaseMassiveStreamLimit
 import SquareIce.Stream
 import SquareIce.FinitePlaquetteStream
 import SquareIce.Analysis.CellMassiveResidual
@@ -2174,6 +2177,7 @@ import SquareIce.Analysis.O3FinalExpectationClient
 import SquareIce.Analysis.O3NormalizedMoment
 import SquareIce.Analysis.O3NormalizedMomentClient
 import SquareIce.Analysis.O3NestedNormalizedContraction
+import SquareIce.Analysis.O3FiniteRangeFixedCutoff
 import SquareIce.Analysis.O3ActualCellContractionStatistics
 import SquareIce.Analysis.O2QLowEight
 import SquareIce.Analysis.O2ActualQLowEight
