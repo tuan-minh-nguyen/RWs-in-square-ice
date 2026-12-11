@@ -492,10 +492,6 @@ noncomputable def nativeExteriorCouplingOfRawColoring
   nativeExteriorCouplingOfColoring D μ hμ (Set.univ \ C) r
     (nativeColoringExteriorCouplingOfRaw μ C r c)
 
-/-- Vertices outside the finite lattice cube of radius `R`. -/
-def outsideColorCube (a : Lattice) (R : ℕ) : Set Lattice :=
-  {x | x ∉ colorCube a R}
-
 /-- If `x` is outside the radius-`t` cube and `u` has coordinate absolute
 values at most one, then `x-u` is outside the radius-`t-1` cube. -/
 

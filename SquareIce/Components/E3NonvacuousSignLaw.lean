@@ -124,62 +124,6 @@ end TrivialObservation
 
 /-! ## Actual selected geometry and component flips -/
 
-private lemma eqvGen_mono {α : Type*} {r q : α → α → Prop}
-    (hrq : ∀ x y, r x y → q x y) {x y : α} (hxy : Relation.EqvGen r x y) :
-    Relation.EqvGen q x y := by
-  induction hxy with
-  | rel x y hxy => exact Relation.EqvGen.rel _ _ (hrq x y hxy)
-  | refl x => exact Relation.EqvGen.refl _
-  | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ ihxy ihyz => exact Relation.EqvGen.trans _ _ _ ihxy ihyz
-
-private lemma complementComponent_eq_of_oddOpenStep_iff {h k : Lattice → ℤ}
-    (hrel : ∀ v w, OddOpenStep h v w ↔ OddOpenStep k v w) (seed : Lattice) :
-    complementComponent h seed = complementComponent k seed := by
-  ext v
-  change Relation.EqvGen (OddOpenStep h) seed v ↔ Relation.EqvGen (OddOpenStep k) seed v
-  exact ⟨eqvGen_mono (fun x y hxy => (hrel x y).mp hxy),
-    eqvGen_mono (fun x y hxy => (hrel x y).mpr hxy)⟩
-
-/-- The complete selected field determines every open dual step. -/
-lemma oddOpenStep_eq_of_selectedField_eq {ω η : Environment}
-    (h : selectedField ω = selectedField η) (v w : Lattice) :
-    OddOpenStep (normalizedHeight ω) v w ↔ OddOpenStep (normalizedHeight η) v w := by
-  have hspin (u : Lattice) (hu : EvenFace u) :
-      evenSpin (normalizedHeight ω) u = evenSpin (normalizedHeight η) u := by
-    simpa only [selectedField] using congrFun h ⟨u, hu⟩
-  constructor <;> rintro ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, hne⟩
-  · exact ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, by
-      rwa [← hspin u hu, ← hspin z hz]⟩
-  · exact ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, by
-      rwa [hspin u hu, hspin z hz]⟩
-
-/-- No odd spins or arrow coordinates beyond the selected field enter the
-complementary-component geometry. -/
-lemma complementComponent_eq_of_selectedField_eq {ω η : Environment}
-    (h : selectedField ω = selectedField η) (seed : Lattice) :
-    complementComponent (normalizedHeight ω) seed =
-      complementComponent (normalizedHeight η) seed := by
-  apply complementComponent_eq_of_oddOpenStep_iff _ seed
-  exact oddOpenStep_eq_of_selectedField_eq h
-
-/-- A selected-field equality preserves component finiteness at every seed. -/
-lemma finiteComponentAt_iff_of_selectedField_eq {ω η : Environment}
-    (h : selectedField ω = selectedField η) (seed : Lattice) :
-    FiniteComponentAt seed ω ↔ FiniteComponentAt seed η := by
-  change (complementComponent (normalizedHeight ω) seed).Finite ↔
-    (complementComponent (normalizedHeight η) seed).Finite
-  rw [complementComponent_eq_of_selectedField_eq h seed]
-
-/-- In particular every varying marked good event is fixed by the selected
-field, including duplicate marks. -/
-lemma goodSeeds_iff_of_selectedField_eq {ω η : Environment}
-    (h : selectedField ω = selectedField η) (s : Finset OddFaceIndex) :
-    GoodSeeds s ω ↔ GoodSeeds s η := by
-  constructor <;> intro hg i hi
-  · exact (finiteComponentAt_iff_of_selectedField_eq h i.1).mp (hg i hi)
-  · exact (finiteComponentAt_iff_of_selectedField_eq h i.1).mpr (hg i hi)
-
 /-- The actual component flip leaves the complete selected field unchanged. -/
 lemma selectedField_environmentComponentFlip (ω : Environment) {seed : Lattice}
     (hseed : OddFace seed)
@@ -201,10 +145,10 @@ lemma complementComponent_environmentComponentFlip (ω : Environment)
     complementComponent (normalizedHeight (environmentComponentFlip ω hseed hC)) other =
       complementComponent (normalizedHeight ω) other := by
   rw [normalizedHeight_environmentComponentFlip ω hseed hC]
-  apply complementComponent_eq_of_oddOpenStep_iff _ other
-  intro v w
-  exact oddOpenStep_componentFlip_iff (normalizedHeight_zero ω)
-    (normalizedHeight_oneLipschitz ω) hseed hC v w
+  apply complementComponent_eq_of_step_iff
+  intro v w _
+  exact (oddOpenStep_componentFlip_iff (normalizedHeight_zero ω)
+    (normalizedHeight_oneLipschitz ω) hseed hC v w).symm
 
 /-- Consequently a real component flip preserves every finite marked good
 cylinder, rather than merely the component being reversed. -/

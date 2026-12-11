@@ -23,30 +23,6 @@ open UnsignedCovariance
 
 noncomputable section
 
-/-- A conditional physical-sign law tested precisely by bounded
-selected-field-coherent observables. Unlike the legacy record, an arbitrary
-coefficient cannot inspect the actual signs being resampled. The field still
-asserts a nontrivial probability law: it is not a theorem about an arbitrary
-`StationaryModel`. -/
-structure CoherentE3Input (D : StationaryModel) : Prop where
-  fair_sign_observable :
-    ∀ (s : Finset OddFaceIndex) (K : ℝ) (F : SelectedSignObservable s K)
-      (A : Set Environment), MeasurableSet[selectedGeometrySigma] A →
-      Integrable
-          (fun ω => if h : GoodSeeds s ω then F.apply h (actualComponentSigns h) else 0)
-          (D.π.restrict A) →
-      (∫ ω in A, if h : GoodSeeds s ω then F.apply h (actualComponentSigns h) else 0
-          ∂D.π) =
-        ∫ ω in A, if h : GoodSeeds s ω then (𝔼 ε : physicalComponents s h → Bool,
-          F.apply h ε) else 0 ∂D.π
-
-/-- The erroneous legacy record is strictly stronger on its quantifier: when
-it is available, it specializes to every coherent bounded observable. -/
-theorem CoherentE3Input.of_legacy {D : StationaryModel}
-    (S : E3PhysicalComponentSignInput D) : CoherentE3Input D where
-  fair_sign_observable s K F A hA hint :=
-    S.fair_sign_observable s F.apply K F.bounded A hA hint
-
 /-- Corrected E3 transport of the complete unsigned covariance formula. The
 consumer uses the actual band product, whose coherence is proved, rather than
 an unrestricted sign-inspecting coefficient. -/

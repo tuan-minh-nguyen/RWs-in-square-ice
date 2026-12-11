@@ -1,4 +1,4 @@
-import SquareIce.Components.CompatibleSquareIceSignCovariance
+import SquareIce.Components.CoherentComponentSigns
 import SquareIce.Components.ActualFullPlaneComponentStatistics
 
 /-!

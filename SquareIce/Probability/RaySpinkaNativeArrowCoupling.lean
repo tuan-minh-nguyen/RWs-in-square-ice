@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Probability.RaySpinkaLimitCoupling
 import SquareIce.InfiniteVolume.Basic
+import SquareIce.Probability.LocalMixing
 
 /-! Basic coupling estimates and arrow observations used in local mixing. -/
 
@@ -464,32 +465,6 @@ noncomputable section
 
 local instance nativeArrowCovariancePropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
-
-/-- Finite lattice cube of radius `R` about `z`. -/
-def colorCube (z : Lattice) (R : ℕ) : Finset Lattice :=
-  ((Finset.Icc (-(R : ℤ)) (R : ℤ)).product
-    (Finset.Icc (-(R : ℤ)) (R : ℤ))).image (· + z)
-
-lemma mem_colorCube {z x : Lattice} {R : ℕ} :
-    x ∈ colorCube z R ↔
-      |x.1 - z.1| ≤ (R : ℤ) ∧ |x.2 - z.2| ≤ (R : ℤ) := by
-  classical
-  constructor
-  · intro hx
-    rw [colorCube, Finset.mem_image] at hx
-    obtain ⟨y, hy, rfl⟩ := hx
-    have hy' := (Finset.mem_product).1 hy
-    have hy₁ := (Finset.mem_Icc).1 hy'.1
-    have hy₂ := (Finset.mem_Icc).1 hy'.2
-    simp only [Prod.fst_add, Prod.snd_add]
-    constructor <;> rw [abs_le] <;> constructor <;> omega
-  · rintro ⟨hx₁, hx₂⟩
-    rw [colorCube, Finset.mem_image]
-    refine ⟨x - z, ?_, by simp⟩
-    apply (Finset.mem_product).2
-    rw [abs_le] at hx₁ hx₂
-    simp only [Prod.fst_sub, Prod.snd_sub]
-    constructor <;> apply (Finset.mem_Icc).2 <;> constructor <;> omega
 
 /-- One signed-arrow coordinate on which two environments can disagree. -/
 def arrowDisagreementAt (q : Axis × Lattice) : Set (Environment × Environment) :=

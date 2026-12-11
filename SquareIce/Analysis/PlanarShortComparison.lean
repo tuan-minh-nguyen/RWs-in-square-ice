@@ -2,6 +2,7 @@ import SquareIce.Analysis.FiniteSetMaximum
 import SquareIce.Analysis.CellChangedCutoffComparison
 import SquareIce.Components.RadiusCutoffCellData
 import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.Components.PlanarRadiusBandMoments
 
 /-!
 # Short comparison of planar radius cutoffs
@@ -16,6 +17,8 @@ open SquareIce.CellGrid SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume SquareIce.InfiniteVolume.PhaseAugmented
 open SquareIce.ComponentBandBridge O3FiniteSetMaximum SaturatedActualPhase
 open SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
+open SquareIce.TorusLimit SquareIce.Components
+open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
 
 namespace SquareIce.FiniteCell.ShortInterval
 
@@ -205,6 +208,42 @@ theorem integral_planarChangedCell_oscillation_pow_le_of_factorial
   rw [hcard, Nat.cast_mul, ← pow_two] at hmaximum
   refine (integral_planarChangedCell_oscillation_pow_le hN hr S z q p hp hRL hM hr₄ hrR).trans ?_
   gcongr
+
+/-- Uniform moments for the two maxima in the short comparison. The only
+probabilistic inputs are the component sign law and crossing estimates. -/
+theorem exists_planarChangedCell_moment_bounds
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : O1AECount.AEInterface D E) (hS : CoherentE3Input D)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω) :
+    ∃ A B : ℝ, 0 < A ∧ 1 ≤ B ∧ ∀ (z : Lattice) {R L : ℝ} (hR : 1 ≤ R) (hRL : R ≤ L)
+      {M : ℕ} (hM : L - 2 ≤ (M : ℝ) + 1) (p : ℕ) (hp : 1 ≤ p),
+      let J : ℝ := BandMoments.bandJ R L
+      let T := planarChangedCellTileData hN hr z hRL hM
+      (∫ b, (T b).cutoffHeight ^ (2 * p) ∂law D) ≤
+        (1 + A) * (16 * (B * J)) ^ p *
+          ((p : ℝ) + 1 + Real.logb 2 (2 + (N : ℝ) ^ 2)) ^ (2 * p) ∧
+      (4 ≤ (r : ℝ) → (r : ℝ) ≤ R / 16 → ∀ q : Fin N × Fin N,
+        (∫ b, (T b).oscillation q ^ p ∂law D) ≤
+          2 ^ p * Real.sqrt ((1 + A) * (16 * (B * J)) ^ p *
+            ((p : ℝ) + 1 + Real.logb 2 (2 + (r : ℝ) ^ 2)) ^ (2 * p)) *
+              Real.sqrt (2 * ((r : ℝ) / (R / 8)) ^ S.beta)) := by
+  obtain ⟨A, B, hA, hB, h⟩ := exists_planarBand_and_cutoff_factorial_bounds D E hcross hS hf
+  refine ⟨A, B, hA, hB, ?_⟩
+  intro z R L hR hRL M hM p hp J T
+  have hJ : 0 < J := by
+    change (0 : ℝ) < (BandMoments.bandJ R L : ℝ)
+    exact_mod_cast (show 0 < BandMoments.bandJ R L by unfold BandMoments.bandJ; omega)
+  have hBJ : 0 < B * J := mul_pos (zero_lt_one.trans_le hB) hJ
+  have hmom (x : Lattice) (k : ℕ) (hk : 1 ≤ k) :
+      (∫ ω, cylinder (Ioc R L) (RealRadiusCutoff.candidates M x) x ω ^ (2 * k) ∂D.π) ≤
+        A * (B * J) ^ k * ((2 * k).factorial : ℝ) := by
+    simpa only [BandMoments.abs_pow_two_mul] using (h k hk).1 R L hR hRL M hM x
+  exact ⟨integral_planarChangedCell_cutoffHeight_pow_le hN hr D z hp hRL hM hA.le hBJ hmom,
+    fun hr₄ hrR q => integral_planarChangedCell_oscillation_pow_le_of_factorial
+      hN hr S z q hp hRL hM hr₄ hrR hA.le hBJ hmom⟩
 
 end
 end SquareIce.FiniteCell.ShortInterval

@@ -2,8 +2,9 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.Components.CoherentBandAndShear
-import SquareIce.Components.O1AEPhysicalCountMoments
+import SquareIce.Components.ActualNormalizedArbitraryBandMoments
+import SquareIce.Components.CoherentComponentSigns
+import SquareIce.Components.ActualComponentCountMoments
 
 /-! # Coherent moments of real radius bands from almost-sure crossing data -/
 
@@ -18,10 +19,58 @@ open ComponentBandBridge.ComponentConditionalOrthogonality
 open ComponentBandBridge.ActualNormalizedArbitraryBandMoments
 open ComponentBandBridge.ActualNormalizedSourceEnergy
 open ComponentBandBridge.ActualNormalizedHigherBandMoments
+open ComponentBandBridge.CompatibleO1
 open ComponentBandBridge.CompatibleO1.CoherentE3
 open ComponentBandBridge.CompatibleO1.CoherentConsumer
 
 namespace SquareIce.ComponentBandBridge.O1O3CoherentBatch
+
+/-- An arbitrary-radius active component is determined by the selected field. -/
+theorem radiusActiveBetween_iff_of_selectedField_eq
+    {ω η : Environment} (hgeom : selectedField ω = selectedField η)
+    {s : Finset OddFaceIndex} (hω : GoodSeeds s ω) (hη : GoodSeeds s η)
+    (R L : ℝ) (i : s) (x : Lattice) :
+    RadiusActiveBetween R L i.1 x ω ↔ RadiusActiveBetween R L i.1 x η := by
+  constructor
+  · rintro ⟨hC, hp, hl, hu⟩
+    refine ⟨hη i.1 i.2, ?_, ?_, ?_⟩
+    · rw [← componentPotential_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hp
+    · rw [← dualRadius_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hl
+    · rw [← dualRadius_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hu
+  · rintro ⟨hC, hp, hl, hu⟩
+    refine ⟨hω i.1 i.2, ?_, ?_, ?_⟩
+    · rw [componentPotential_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hp
+    · rw [dualRadius_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hl
+    · rw [dualRadius_eq_of_selectedField_eq hgeom i.1.1
+        (hω i.1 i.2) (hη i.1 i.2)]
+      exact hu
+
+/-- The literal trimmed interval observable is in the repaired E3 class. -/
+theorem selectedFieldCoherent_conditionalNormalizedBandBetween
+    (R L : ℝ) (s : Finset OddFaceIndex) (x : Lattice) :
+    SelectedFieldCoherent (fun {ω} (h : GoodSeeds s ω) =>
+      conditionalNormalizedBandBetween R L s h x) := by
+  intro ω η hω hη hgeom ε
+  unfold conditionalNormalizedBandBetween markedTermBetween
+  apply Finset.sum_congr rfl
+  intro i _hi
+  by_cases ha : RadiusActiveBetween R L i.1 x ω
+  · have ha' := (radiusActiveBetween_iff_of_selectedField_eq hgeom hω hη R L i x).mp ha
+    simp only [ha, ha', if_true]
+    rw [unsignedNormalizedSummand_eq_of_selectedField_eq hgeom hω hη i x,
+      transportSigns_componentIndex hgeom hω hη ε i]
+  · have ha' := (radiusActiveBetween_iff_of_selectedField_eq hgeom hω hη R L i x).not.mp ha
+    simp [ha, ha']
 
 theorem integral_normalizedBandBetween_le_of_source_bound_coherent_ae
     (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
