@@ -192,6 +192,38 @@ theorem measure_planarComponentRadiusGt_le_of_source
       measure_firstDefect_le_of_source S seed (by norm_num) (by linarith) hshift
     _ = _ := by rw [div_div_eq_mul_div]; norm_num
 
+open scoped Topology in
+open Filter in
+/-- At a fixed face the planar component is almost surely bounded under the
+continuous circuit estimate. -/
+theorem ae_isBounded_planarComponent_of_source
+    {Ω : Type*} [MeasurableSpace Ω] {D : StationaryModel} {μ : Measure Ω}
+    {arrows : Ω → Environment} {height : Ω → Lattice → ℤ}
+    (S : SourceInput D μ arrows height) (seed : Lattice) :
+    ∀ᵐ ω ∂D.π, Bornology.IsBounded
+      (connectedComponentIn (embeddedAgreementEdges (normalizedHeight ω))ᶜ
+        (Pick.toReal seed)) := by
+  let c := 2 * (32 : ℝ) ^ S.beta
+  have hreal : Tendsto (fun L : ℝ => c * L ^ (-S.beta)) atTop (𝓝 0) := by
+    simpa using (tendsto_rpow_neg_atTop S.beta_pos).const_mul c
+  have hlim : Tendsto (fun L : ℝ => ENNReal.ofReal (c * L ^ (-S.beta)))
+      atTop (𝓝 0) := by
+    simpa using ENNReal.tendsto_ofReal hreal
+  rw [ae_iff]
+  apply le_antisymm _ bot_le
+  apply ge_of_tendsto hlim
+  filter_upwards [eventually_ge_atTop (64 : ℝ)] with L hL
+  have hsubset : {ω | ¬ Bornology.IsBounded
+      (connectedComponentIn (embeddedAgreementEdges (normalizedHeight ω))ᶜ
+        (Pick.toReal seed))} ⊆ {ω | PlanarComponentRadiusGt (normalizedHeight ω) seed L} :=
+    fun _ h => Or.inl h
+  calc
+    _ ≤ ENNReal.ofReal (2 * (32 / L) ^ S.beta) :=
+      (measure_mono hsubset).trans (measure_planarComponentRadiusGt_le_of_source S seed hL)
+    _ = _ := by
+      rw [Real.div_rpow (by norm_num) (by linarith : 0 ≤ L),
+        Real.rpow_neg (by linarith : 0 ≤ L), div_eq_mul_inv, ← mul_assoc]
+
 end SquareIce.UnpinnedDKKLM
 
 namespace SquareIce.TorusLimit

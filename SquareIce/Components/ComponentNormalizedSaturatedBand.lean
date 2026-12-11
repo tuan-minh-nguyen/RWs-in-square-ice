@@ -655,3 +655,16 @@ end
 end ComponentNormalized
 end ComponentBandBridge
 end SquareIce
+
+namespace SquareIce.Analysis.CumulativePhysicalOrthogonality
+
+open SquareIce.Components SquareIce.InfiniteVolume SquareIce.ComponentBandBridge
+open ComponentNormalized AugmentedCutoffSpectral
+
+/-- One literal native normalized dyadic band in the augmented Hilbert space. -/
+noncomputable def dyadicObservable (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (n : ℕ) : H D :=
+  fieldObservable D (dyadicNormalizedPhaseField D hfinite n)
+
+end SquareIce.Analysis.CumulativePhysicalOrthogonality

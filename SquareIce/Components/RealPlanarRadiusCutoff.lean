@@ -53,18 +53,6 @@ theorem cylinder_eq_dual_cylinder (I : Set ℝ) (s : Finset OddFaceIndex)
   intro i _hi
   rw [activeAt_iff_dual_activeAt]
 
-theorem preimage_add_two_Iic (L : ℝ) :
-    (fun r : ℝ => r + 2) ⁻¹' Iic L = Iic (L - 2) := by
-  ext r
-  change r + 2 ≤ L ↔ r ≤ L - 2
-  constructor <;> intro h <;> linarith
-
-theorem preimage_add_two_Ioc (R L : ℝ) :
-    (fun r : ℝ => r + 2) ⁻¹' Ioc R L = Ioc (R - 2) (L - 2) := by
-  ext r
-  change (R < r + 2 ∧ r + 2 ≤ L) ↔ R - 2 < r ∧ r ≤ L - 2
-  exact and_congr sub_lt_iff_lt_add.symm (by constructor <;> intro h <;> linarith)
-
 theorem cylinder_Iic_eq_dual (L : ℝ) (s : Finset OddFaceIndex)
     (x : Lattice) (ω : Environment) :
     cylinder (Iic L) s x ω = RealRadiusCutoff.cylinder (Iic (L - 2)) s x ω := by
@@ -94,3 +82,26 @@ theorem phaseField_apply_eq_cylinder (I : Set ℝ) (M : ℕ)
 
 end
 end SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
+
+namespace SquareIce.Analysis.RealPlanarRadiusSpectral
+
+open MeasureTheory SquareIce.InfiniteVolume
+open PhaseAugmented ComponentBandBridge ComponentBandBridge.RealPlanarRadiusCutoff
+open AugmentedCutoffSpectral RealRadiusCutoffSpectral
+
+noncomputable section
+
+/-- The planar-radius observable at a translated face. -/
+theorem translateLp_planarObservable (D : StationaryModel)
+    {I : Set ℝ} {M : ℕ} (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1))
+    (x : Lattice) :
+    translateLp D 2 x (planarObservable D I M hI) =ᵐ[law D]
+      fun b => (cylinder I (RealRadiusCutoff.candidates M (x - phaseAnchor b.2))
+        (x - phaseAnchor b.2) (translate (phaseAnchor b.2) b.1) : ℂ) := by
+  filter_upwards [translateLp_fieldObservable D (phaseField I M hI) x] with b hb
+  calc
+    _ = ((phaseField I M hI).toFun b.2 b.1 x : ℂ) := hb
+    _ = _ := by rw [phaseField_apply_eq_cylinder]
+
+end
+end SquareIce.Analysis.RealPlanarRadiusSpectral

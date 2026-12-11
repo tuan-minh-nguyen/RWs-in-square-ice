@@ -15,11 +15,6 @@ open AugmentedCutoffSpectral O2FiniteSpectralDensity
 
 noncomputable section
 
-/-- The observable selected by the radii of the filled planar components. -/
-def planarObservable (D : StationaryModel) (I : Set ℝ) (M : ℕ)
-    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Set.Iic ((M : ℝ) + 1)) : phaseH D :=
-  fieldObservable D (RealPlanarRadiusCutoff.phaseField I M hI)
-
 theorem exists_planar_spectrum {D : StationaryModel}
     (S : CoherentE3Input D)
     (hfinite : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
@@ -27,27 +22,6 @@ theorem exists_planar_spectrum {D : StationaryModel}
     ∃ ν : Measure Torus, IsFiniteMeasure ν ∧ (∀ t, ν {t} = 0) ∧
       HasCovariance D (planarObservable D I M hI) ν :=
   exists_spectrum S hfinite hI
-
-private theorem observable_eq_of_radiusSet_eq (D : StationaryModel)
-    {I J : Set ℝ} {M : ℕ} (h : I = J)
-    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) :
-    observable D I M hI = observable D J M hJ := by
-  subst J
-  rfl
-
-theorem planarObservable_Iic_eq (D : StationaryModel) (L : ℝ) (M : ℕ)
-    (hL : L - 2 ≤ (M : ℝ) + 1) :
-    planarObservable D (Set.Iic L) M
-      (by rw [preimage_add_two_Iic]; exact Set.Iic_subset_Iic.mpr hL) =
-      observable D (Set.Iic (L - 2)) M (Set.Iic_subset_Iic.mpr hL) :=
-  observable_eq_of_radiusSet_eq D (preimage_add_two_Iic L) _ _
-
-theorem planarObservable_Ioc_eq (D : StationaryModel) (R L : ℝ) (M : ℕ)
-    (hL : L - 2 ≤ (M : ℝ) + 1) :
-    planarObservable D (Set.Ioc R L) M
-      (by rw [preimage_add_two_Ioc]; exact fun _ h => h.2.trans hL) =
-      observable D (Set.Ioc (R - 2) (L - 2)) M (fun _ h => h.2.trans hL) :=
-  observable_eq_of_radiusSet_eq D (preimage_add_two_Ioc R L) _ _
 
 /-- The transverse energy increment for the radii of the filled planar
 components is the energy of the planar radius interval. -/

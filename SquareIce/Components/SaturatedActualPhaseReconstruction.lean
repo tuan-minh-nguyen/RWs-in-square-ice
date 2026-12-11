@@ -361,3 +361,53 @@ end
 end SaturatedActualPhase
 end ComponentBandBridge
 end SquareIce
+
+namespace SquareIce.Analysis.AugmentedCutoffSpectral
+
+open SquareIce.Components SquareIce.InfiniteVolume SquareIce.ComponentBandBridge
+
+/-- The actual augmented physical Hilbert space. -/
+noncomputable abbrev H (D : StationaryModel) := Lp ℂ 2 (PhaseAugmented.law D)
+
+/-- Evaluation at the origin of a bounded covariant physical face field. -/
+noncomputable def fieldObservable (D : StationaryModel)
+    (F : SaturatedActualPhase.BoundedCovariantPhaseFaceField) : H D := by
+  let f : PhaseAugmented.Ω → ℂ := fun a => (F.toFun a.2 a.1 0 : ℂ)
+  have hfmeas : Measurable f := by
+    classical
+    have hsplit : f = fun a => if a.2 = 0 then
+        (F.toFun 0 a.1 0 : ℂ) else (F.toFun 1 a.1 0 : ℂ) := by
+      funext a
+      rcases phase_anchor_eq_zero_or_one a.2 with hσ | hσ <;> simp [f, hσ]
+    rw [hsplit]
+    apply Measurable.ite (measurableSet_eq_fun measurable_snd measurable_const)
+    · exact Complex.continuous_ofReal.measurable.comp
+        ((F.measurable_toFun 0 0).comp measurable_fst)
+    · exact Complex.continuous_ofReal.measurable.comp
+        ((F.measurable_toFun 1 0).comp measurable_fst)
+  have hf : MemLp f 2 (PhaseAugmented.law D) :=
+    MemLp.of_bound hfmeas.aestronglyMeasurable F.bound (ae_of_all _ fun a => by
+      change ‖(F.toFun a.2 a.1 (0 : Lattice) : ℂ)‖ ≤ F.bound
+      simpa only [Complex.norm_real] using F.norm_le a.2 a.1 0)
+  exact hf.toLp f
+
+private lemma coeFn_fieldObservable (D : StationaryModel)
+    (F : SaturatedActualPhase.BoundedCovariantPhaseFaceField) :
+    fieldObservable D F =ᵐ[PhaseAugmented.law D]
+      fun a => (F.toFun a.2 a.1 0 : ℂ) := by
+  unfold fieldObservable
+  apply MemLp.coeFn_toLp
+
+/-- Augmented translation of the origin observable is exactly evaluation at
+the translated face, including odd translations and their phase change. -/
+theorem translateLp_fieldObservable (D : StationaryModel)
+    (F : SaturatedActualPhase.BoundedCovariantPhaseFaceField) (z : Lattice) :
+    PhaseAugmented.translateLp D 2 z (fieldObservable D F) =ᵐ[PhaseAugmented.law D]
+      fun a => (F.toFun a.2 a.1 z : ℂ) := by
+  filter_upwards [PhaseAugmented.coeFn_translateLp D 2 z (fieldObservable D F),
+    PhaseAugmented.ae_comp (PhaseAugmented.measurePreserving_augTranslate D z)
+      (coeFn_fieldObservable D F)] with a htrans hfield
+  rw [htrans, hfield]
+  simpa using congrArg Complex.ofReal (SaturatedActualPhase.augmented_covariant F z 0 a)
+
+end SquareIce.Analysis.AugmentedCutoffSpectral

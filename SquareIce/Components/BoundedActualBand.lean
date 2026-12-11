@@ -223,7 +223,6 @@ end ActualBandData
 
 
 open InfiniteVolume.PhaseAugmented
-open InfiniteVolume.PhaseAugmented.StreamResolvent
 open InfiniteVolume.StationaryModel.StreamEstimates
 
 /-- Bounded measurable covariant face data.  Unlike
@@ -275,22 +274,6 @@ lemma coeFn_phaseFaceLp (D : StationaryModel)
       fun a : Ω => (G.toFun a.1 x : ℂ) := by
   unfold phaseFaceLp
   apply MemLp.coeFn_toLp
-
-/-- The first genuine phase-field corrector on bounded covariant data. -/
-theorem norm_streamCorrectorOne_face (D : StationaryModel)
-    (G : BoundedCovariantFaceField) (x : Lattice) (p : ℝ≥0∞)
-    [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorOne D p μ (phaseFaceLp D G x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖phaseFaceLp D G x p‖ := by
-  exact norm_streamCorrectorOne_le D p hμ (phaseFaceLp D G x p)
-
-/-- The second genuine phase-field corrector on bounded covariant data. -/
-theorem norm_streamCorrectorTwo_face (D : StationaryModel)
-    (G : BoundedCovariantFaceField) (x : Lattice) (p : ℝ≥0∞)
-    [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorTwo D p μ (phaseFaceLp D G x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖phaseFaceLp D G x p‖ := by
-  exact norm_streamCorrectorTwo_le D p hμ (phaseFaceLp D G x p)
 
 local instance fact_one_le_four_bounded : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
 
@@ -386,24 +369,6 @@ lemma coeFn_band_phaseLp (D : StationaryModel) (x : Lattice) (p : ℝ≥0∞) :
   rw [ha]
   exact congrArg (fun r : ℝ => (r : ℂ)) (R.value_eq a.1 x)
 
-/-- Literal-band first corrector estimate, without whole-function finite range. -/
-theorem norm_streamCorrectorOne_band (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorOne D p μ
-        (BoundedCovariantFaceField.phaseFaceLp D R.field x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ *
-        ‖BoundedCovariantFaceField.phaseFaceLp D R.field x p‖ :=
-  BoundedCovariantFaceField.norm_streamCorrectorOne_face D R.field x p hμ
-
-/-- Literal-band second corrector estimate, without whole-function finite range. -/
-theorem norm_streamCorrectorTwo_band (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorTwo D p μ
-        (BoundedCovariantFaceField.phaseFaceLp D R.field x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ *
-        ‖BoundedCovariantFaceField.phaseFaceLp D R.field x p‖ :=
-  BoundedCovariantFaceField.norm_streamCorrectorTwo_face D R.field x p hμ
-
 local instance fact_one_le_four_bounded_band : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
 
 /-- Literal-band `flx1` on the bounded replacement. -/
@@ -454,14 +419,10 @@ end SquareIce
 #print axioms SquareIce.ComponentBandBridge.SameScaleFiniteRangeRealization.toBounded
 #print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.coeFn_streamFace_toLp
 #print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.coeFn_phaseFaceLp
-#print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.norm_streamCorrectorOne_face
-#print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.norm_streamCorrectorTwo_face
 #print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.flx1_face
 #print axioms SquareIce.ComponentBandBridge.BoundedCovariantFaceField.flx2_face
 #print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.coeFn_band_Lp
 #print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.coeFn_band_phaseLp
-#print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.norm_streamCorrectorOne_band
-#print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.norm_streamCorrectorTwo_band
 #print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.flx1_band
 #print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.flx2_band
 #print axioms SquareIce.ComponentBandBridge.SameScaleBoundedRealization.value_translate

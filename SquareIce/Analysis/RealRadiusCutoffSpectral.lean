@@ -1,6 +1,7 @@
 import SquareIce.Components.RealRadiusCutoffCovariance
 import SquareIce.Analysis.O2TranslationCovariance
 import SquareIce.Analysis.O2SpectralTraceLimit
+import SquareIce.InfiniteVolume.PhaseFaceGradient
 
 /-!
 # Nonperiodic spectral additivity for real component radii
@@ -32,17 +33,6 @@ local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
-/-- The real cutoff evaluated at the origin on the augmented stationary law. -/
-def observable (D : StationaryModel) (I : Set ℝ) (M : ℕ)
-    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) : phaseH D :=
-  fieldObservable D (phaseField I M hI)
-
-private lemma ae_translate_observable (D : StationaryModel) {I : Set ℝ} {M : ℕ}
-    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (x : Lattice) :
-    translateLp D 2 x (observable D I M hI) =ᵐ[law D]
-      fun a => (phaseValue I M a.2 x a.1 : ℂ) :=
-  translateLp_fieldObservable D (phaseField I M hI) x
-
 /-- The augmented second moment averages the original second moment at
 the two phase anchors, with the original law in both integrals. -/
 theorem norm_observable_sq_eq_integral (D : StationaryModel) {I : Set ℝ} {M : ℕ}
@@ -51,7 +41,7 @@ theorem norm_observable_sq_eq_integral (D : StationaryModel) {I : Set ℝ} {M : 
       ∫ σ, (∫ ω, value I M (0 - phaseAnchor σ) ω ^ 2 ∂D.π) ∂phaseLaw := by
   let V := observable D I M hI
   let r : PhaseAugmented.Ω → ℝ := fun a => phaseValue I M a.2 0 a.1 ^ 2
-  have hcoe := ae_translate_observable D hI 0
+  have hcoe := translateLp_observable D hI 0
   rw [translateLp_zero] at hcoe
   have hrep : (fun a => ⟪V a, V a⟫_ℂ) =ᵐ[law D] fun a => (r a : ℂ) := by
     filter_upwards [hcoe] with a ha
@@ -88,21 +78,6 @@ theorem norm_observable_sq_le_of_integral_le (D : StationaryModel)
       (integrable_const K) (ae_of_all _ fun _ => hK _)
     _ = K := by simp
 
-private lemma observable_union (D : StationaryModel) {I J : Set ℝ} {M : ℕ}
-    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
-    (hU : I ∪ J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : Disjoint I J) :
-    observable D (I ∪ J) M hU = observable D I M hI + observable D J M hJ := by
-  have h₁ := ae_translate_observable D hI 0
-  have h₂ := ae_translate_observable D hJ 0
-  have h₃ := ae_translate_observable D hU 0
-  simp only [translateLp_zero] at h₁ h₂ h₃
-  apply Lp.ext
-  filter_upwards [h₁, h₂, h₃, Lp.coeFn_add (observable D I M hI) (observable D J M hJ)]
-    with a hi hj hu hadd
-  rw [hadd, Pi.add_apply, hi, hj, hu, ← Complex.ofReal_add]
-  unfold phaseValue value
-  rw [cylinder_union _ _ hIJ]
-
 private lemma inner_translate_eq_zero (D : StationaryModel)
     {I J : Set ℝ} {M : ℕ} (hI : I ⊆ Set.Iic ((M : ℝ) + 1))
     (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) (x y : Lattice)
@@ -114,7 +89,7 @@ private lemma inner_translate_eq_zero (D : StationaryModel)
   let W := translateLp D 2 y (observable D J M hJ)
   let r : PhaseAugmented.Ω → ℝ := fun a => phaseValue I M a.2 x a.1 * phaseValue J M a.2 y a.1
   have hrep : (fun a => ⟪V a, W a⟫_ℂ) =ᵐ[law D] fun a => (r a : ℂ) := by
-    filter_upwards [ae_translate_observable D hI x, ae_translate_observable D hJ y] with a hi hj
+    filter_upwards [translateLp_observable D hI x, translateLp_observable D hJ y] with a hi hj
     dsimp only [V, W]
     rw [hi, hj]
     simp only [RCLike.inner_apply, Complex.conj_ofReal, r]
@@ -282,11 +257,6 @@ theorem exists_additive_spectra {D : StationaryModel}
   rw [integral_add_measure (hchar νI z) (hchar νJ z), hcovI z, hcovJ z,
     observable_union D hI hJ hU hIJ, map_add]
   simp only [inner_add_left, inner_add_right, hi, hj, add_zero, zero_add]
-
-/-- The sum of the squared norms of the two projected physical currents. -/
-def transverseEnergy (D : StationaryModel) (V : phaseH D) : ℝ :=
-  ‖(forwardGradient D).range.topologicalClosure.starProjection (streamCurrentOne D V)‖ ^ 2 +
-    ‖(forwardGradient D).range.topologicalClosure.starProjection (streamCurrentTwo D V)‖ ^ 2
 
 /-- The transverse energy of the observable is the integral of its
 transverse Fourier multiplier. -/

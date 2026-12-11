@@ -38,12 +38,6 @@ open SquareIce.Analysis.CumulativeNonperiodicSpectral
 
 noncomputable section
 
-/-- One literal native normalized dyadic band in the augmented Hilbert space. -/
-noncomputable def dyadicObservable (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (n : ℕ) : H D :=
-  fieldObservable D (dyadicNormalizedPhaseField D hfinite n)
-
 private lemma coeFn_translate_dyadicObservable (D : StationaryModel)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (n : ℕ) (z : Lattice) :

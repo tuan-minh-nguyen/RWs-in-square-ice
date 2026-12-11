@@ -1,5 +1,6 @@
 import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.ComponentNormalizedGlobalGradient
+import SquareIce.Analysis.LocalRegularizationMoment
 
 /-!
 # Height increments of planar radius cutoffs
@@ -13,11 +14,12 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open Set MeasureTheory
-open scoped BigOperators Classical
+open scoped BigOperators Classical ENNReal
 
 namespace SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
 
 open InfiniteVolume Components ComponentNormalized SaturatedActualPhase TorusLimit
+open PhaseAugmented Analysis.AugmentedCutoffSpectral Analysis.RealPlanarRadiusSpectral
 
 noncomputable section
 
@@ -167,6 +169,104 @@ theorem exists_phaseField_increment_radius
     rw [phaseField_apply_eq_cylinder, phaseField_apply_eq_cylinder]
     change _ = if _ ∈ I then _ else 0 at h
     split_ifs at h ⊢ with hr <;> push_cast at h ⊢ <;> linarith only [h]
+
+/-- The continuous circuit tail gives finiteness of the odd-face component
+at each seed. -/
+theorem ae_finiteComponentAt_of_source
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height) (i : OddFaceIndex) :
+    ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω := by
+  filter_upwards [UnpinnedDKKLM.ae_isBounded_planarComponent_of_source S i.1] with ω hω
+  exact finite_complementComponent_of_isBounded_planar i.2 hω
+
+/-- Outside the range of radii bounded by the protective circuit, the
+added planar-radius cutoff is constant throughout the inner lattice box. -/
+theorem cylinder_Ioc_eq_of_mem_protectiveEvent
+    {ω : Environment} {a x : Lattice} {q M : ℕ} {R L L' : ℝ}
+    (hG : ω ∈ protectiveEvent a (q : ℝ) R) (hR : 0 ≤ R)
+    (hL : 1 + 2 * R ≤ L) (hx : x ∈ centeredFaceBox a q)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' Ioc L L' ⊆ Iic ((M : ℝ) + 1))
+    (hf : ∀ i : OddFaceIndex, FiniteComponentAt i.1 ω) :
+    cylinder (Ioc L L') (RealRadiusCutoff.candidates M x) x ω =
+      cylinder (Ioc L L') (RealRadiusCutoff.candidates M a) a ω := by
+  refine eq_of_mem_protectiveEvent_of_masked_increment (L' := L') hG hR hL hx
+    (fun v => cylinder (Ioc L L') (RealRadiusCutoff.candidates M v) v ω) ?_
+  intro v w hvw hv
+  have h := cylinder_sub_eq_masked_height (Ioc L L') hI hvw hv hf
+  split_ifs at h ⊢ <;> exact h
+
+/-- The almost-sure finiteness statement in the translated checkerboard phase. -/
+theorem ae_forall_finiteComponentAt_phase (D : StationaryModel)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω) :
+    ∀ᵐ b ∂law D, ∀ i : OddFaceIndex, FiniteComponentAt i.1 (translate (phaseAnchor b.2) b.1) := by
+  have hmeas : MeasurableSet {b : PhaseAugmented.Ω | ∀ i : OddFaceIndex,
+      FiniteComponentAt i.1 (translate (phaseAnchor b.2) b.1)} := by
+    have hs (σ : Phase) : MeasurableSet {ω : Environment | ∀ i : OddFaceIndex,
+        FiniteComponentAt i.1 (translate (phaseAnchor σ) ω)} := by
+      rw [Set.ofPred_forall]
+      exact MeasurableSet.iInter fun i =>
+        (measurableSet_finiteComponentAt i.1).preimage (measurable_translate (phaseAnchor σ))
+    have he : {b : PhaseAugmented.Ω | ∀ i : OddFaceIndex,
+        FiniteComponentAt i.1 (translate (phaseAnchor b.2) b.1)} =
+        ⋃ σ : Phase, {ω : Environment | ∀ i : OddFaceIndex,
+          FiniteComponentAt i.1 (translate (phaseAnchor σ) ω)} ×ˢ {σ} := by
+      ext b
+      simp
+    rw [he]
+    exact MeasurableSet.iUnion fun σ => (hs σ).prod (measurableSet_singleton _)
+  apply (Measure.ae_prod_iff_ae_ae hmeas).mpr
+  have h (σ : Phase) : ∀ᵐ ω ∂D.π, ∀ i : OddFaceIndex,
+      FiniteComponentAt i.1 (translate (phaseAnchor σ) ω) :=
+    (D.stationary (phaseAnchor σ)).quasiMeasurePreserving.tendsto_ae.eventually (ae_all_iff.2 hf)
+  filter_upwards [h 0, h 1] with ω hzero hone
+  exact ae_of_all _ fun σ => by
+    rcases phase_anchor_eq_zero_or_one σ with hσ | hσ
+    · simpa only [hσ] using hzero
+    · simpa only [hσ] using hone
+
+/-- The planar radius increment is constant throughout a protected box on
+the phase-augmented law. The exceptional probability is the continuous
+circuit bound at the same two radii. -/
+theorem planarObservable_const_on_phaseProtectiveEvent
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    {a : Lattice} {q M : ℕ} {R L L' : ℝ}
+    (hq : 4 ≤ (q : ℝ)) (hqR : (q : ℝ) ≤ R / 2) (hL : 1 + 2 * R ≤ L)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' Ioc L L' ⊆ Iic ((M : ℝ) + 1)) :
+    law D (phaseProtectiveEvent a (q : ℝ) R)ᶜ ≤
+      ENNReal.ofReal (2 * ((q : ℝ) / R) ^ S.beta) ∧
+    ∀ x ∈ centeredFaceBox a q, ∀ᵐ b ∂law D,
+      b ∈ phaseProtectiveEvent a (q : ℝ) R →
+      (translateLp D 2 x (planarObservable D (Ioc L L') M hI)) b =
+        (translateLp D 2 a (planarObservable D (Ioc L L') M hI)) b := by
+  refine ⟨measure_phaseProtectiveEvent_compl_le_of_source S a hq hqR, ?_⟩
+  intro x hx
+  filter_upwards [translateLp_planarObservable D hI x, translateLp_planarObservable D hI a,
+    ae_forall_finiteComponentAt_phase D (ae_finiteComponentAt_of_source S)] with b hxb hab hf
+  intro hb
+  rw [hxb, hab]
+  congr 1
+  have hx' : x - phaseAnchor b.2 ∈ centeredFaceBox (a - phaseAnchor b.2) q := by
+    rw [mem_centeredFaceBox] at hx ⊢
+    simp only [Prod.fst_sub, Prod.snd_sub] at hx ⊢
+    omega
+  exact cylinder_Ioc_eq_of_mem_protectiveEvent hb (by linarith) hL hx' hI hf
+
+/-- A cutoff at any bounded set of planar radii has unit nearest-neighbour
+increments in the stationary Hilbert space. -/
+theorem norm_translateLp_sub_planarObservable_le_one
+    (D : StationaryModel)
+    (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
+    {I : Set ℝ} {M : ℕ} (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1))
+    {z : Lattice} (hz : Adjacent 0 z) :
+    ‖translateLp D 2 z (planarObservable D I M hI) - planarObservable D I M hI‖ ≤ 1 := by
+  refine Analysis.norm_translateLp_sub_le_one_of_masked_height D I
+    (fun ω x => cylinder I (RealRadiusCutoff.candidates M x) x ω)
+    (planarObservable D I M hI) (translateLp_planarObservable D hI) ?_ hz
+  filter_upwards [ae_forall_finiteComponentAt_phase D hf] with b hfb
+  exact fun {_ _} hvw hv => cylinder_sub_eq_masked_height I hI hvw hv hfb
 
 end
 end SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff

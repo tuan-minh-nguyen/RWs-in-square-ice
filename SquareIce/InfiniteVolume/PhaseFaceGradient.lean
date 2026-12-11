@@ -195,3 +195,66 @@ lemma phaseFaceMassiveOperator_eq (D : StationaryModel) (μ : ℝ) :
 end
 
 end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
+
+namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
+
+noncomputable section
+
+/-- The two ordinary forward differences used in the stationary cell problem. -/
+def forwardComponent (D : StationaryModel) : Fin 2 → phaseH D →L[ℂ] phaseH D :=
+  ![phaseDifference D (step 0), phaseDifference D (step 1)]
+
+def forwardGradient (D : StationaryModel) :
+    phaseH D →L[ℂ] PiLp 2 (fun _ : Fin 2 => phaseH D) :=
+  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => phaseH D)).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi (forwardComponent D))
+
+@[simp] lemma forwardGradient_apply (D : StationaryModel) (u : phaseH D) (k : Fin 2) :
+    forwardGradient D u k = forwardComponent D k u := rfl
+
+@[simp] lemma forwardGradient_zero (D : StationaryModel) (u : phaseH D) :
+    forwardGradient D u 0 = phaseDifference D (step 0) u := rfl
+
+@[simp] lemma forwardGradient_one (D : StationaryModel) (u : phaseH D) :
+    forwardGradient D u 1 = phaseDifference D (step 1) u := rfl
+
+/-- The actual first constant-vector stream current in celhodge. -/
+def streamCurrentOne (D : StationaryModel) (ψ : phaseH D) :
+    PiLp 2 (fun _ : Fin 2 => phaseH D) :=
+  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => phaseH D)).symm
+    ![0, ψ + phaseTranslate D (-step 0) ψ]
+
+/-- The actual second constant-vector stream current in celhodge. -/
+def streamCurrentTwo (D : StationaryModel) (ψ : phaseH D) :
+    PiLp 2 (fun _ : Fin 2 => phaseH D) :=
+  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => phaseH D)).symm
+    ![-ψ - phaseTranslate D (-step 1) ψ, 0]
+
+@[simp] lemma streamCurrentOne_zero (D : StationaryModel) (ψ : phaseH D) :
+    streamCurrentOne D ψ 0 = 0 := rfl
+
+@[simp] lemma streamCurrentOne_one (D : StationaryModel) (ψ : phaseH D) :
+    streamCurrentOne D ψ 1 = ψ + phaseTranslate D (-step 0) ψ := rfl
+
+@[simp] lemma streamCurrentTwo_zero (D : StationaryModel) (ψ : phaseH D) :
+    streamCurrentTwo D ψ 0 = -ψ - phaseTranslate D (-step 1) ψ := rfl
+
+@[simp] lemma streamCurrentTwo_one (D : StationaryModel) (ψ : phaseH D) :
+    streamCurrentTwo D ψ 1 = 0 := rfl
+
+end
+end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
+
+namespace SquareIce.Analysis.RealRadiusCutoffSpectral
+
+open InfiniteVolume PhaseAugmented PhaseAugmented.StreamResolvent.O2ForwardProjection
+
+noncomputable section
+
+/-- The sum of the squared norms of the two projected physical currents. -/
+def transverseEnergy (D : StationaryModel) (V : phaseH D) : ℝ :=
+  ‖(forwardGradient D).range.topologicalClosure.starProjection (streamCurrentOne D V)‖ ^ 2 +
+    ‖(forwardGradient D).range.topologicalClosure.starProjection (streamCurrentTwo D V)‖ ^ 2
+
+end
+end SquareIce.Analysis.RealRadiusCutoffSpectral

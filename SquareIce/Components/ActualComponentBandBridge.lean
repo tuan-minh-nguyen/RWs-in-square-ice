@@ -2,7 +2,7 @@ import SquareIce.Components.DualFill
 import SquareIce.Components.SignLaw
 import SquareIce.InfiniteVolume.StationaryCellFlux
 import SquareIce.InfiniteVolume.StationaryStreamEstimates
-import SquareIce.InfiniteVolume.StreamResolventMultiplier
+import SquareIce.InfiniteVolume.PhaseAugmented
 
 /-!
 # Actual component-radius bands and their analytic consumer interfaces
@@ -193,7 +193,6 @@ lemma coeFn_streamFace_toLp {D : StationaryModel}
 end FiniteRangeFaceField
 
 open InfiniteVolume.PhaseAugmented
-open InfiniteVolume.PhaseAugmented.StreamResolvent
 
 namespace FiniteRangeFaceField
 
@@ -214,23 +213,6 @@ lemma coeFn_phaseFaceLp (D : StationaryModel)
       fun a : Ω => (G.data.toFun a.1 x : ℂ) := by
   unfold phaseFaceLp
   apply MemLp.coeFn_toLp
-
-/-- The first genuine phase-field corrector applied to a literal finite-range
-face, with the exact uniform second-family bound. -/
-theorem norm_streamCorrectorOne_face (D : StationaryModel)
-    (G : FiniteRangeFaceField) (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)]
-    {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorOne D p μ (phaseFaceLp D G x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖phaseFaceLp D G x p‖ := by
-  exact norm_streamCorrectorOne_le D p hμ (phaseFaceLp D G x p)
-
-/-- The second genuine phase-field corrector on the same literal input. -/
-theorem norm_streamCorrectorTwo_face (D : StationaryModel)
-    (G : FiniteRangeFaceField) (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)]
-    {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorTwo D p μ (phaseFaceLp D G x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖phaseFaceLp D G x p‖ := by
-  exact norm_streamCorrectorTwo_le D p hμ (phaseFaceLp D G x p)
 
 local instance fact_one_le_four : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
 
@@ -282,22 +264,6 @@ lemma coeFn_band_phaseLp (D : StationaryModel) (x : Lattice) (p : ℝ≥0∞) :
   filter_upwards [FiniteRangeFaceField.coeFn_phaseFaceLp D R.field x p] with a ha
   rw [ha]
   exact congrArg (fun r : ℝ => (r : ℂ)) (R.value_eq a.1 x)
-
-/-- Literal-band version of the first corrector estimate. -/
-theorem norm_streamCorrectorOne_band (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorOne D p μ (FiniteRangeFaceField.phaseFaceLp D R.field x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ *
-        ‖FiniteRangeFaceField.phaseFaceLp D R.field x p‖ :=
-  FiniteRangeFaceField.norm_streamCorrectorOne_face D R.field x p hμ
-
-/-- Literal-band version of the second corrector estimate. -/
-theorem norm_streamCorrectorTwo_band (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorTwo D p μ (FiniteRangeFaceField.phaseFaceLp D R.field x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ *
-        ‖FiniteRangeFaceField.phaseFaceLp D R.field x p‖ :=
-  FiniteRangeFaceField.norm_streamCorrectorTwo_face D R.field x p hμ
 
 /-- A realization forces exactly the translation covariance missing from the
 raw `DualFill` band. -/
@@ -358,16 +324,12 @@ end SameScaleFiniteRangeRealization
 #print axioms ActualBandData.abs_increment_le_one
 #print axioms FiniteRangeFaceField.coeFn_streamFace_toLp
 #print axioms FiniteRangeFaceField.coeFn_phaseFaceLp
-#print axioms FiniteRangeFaceField.norm_streamCorrectorOne_face
-#print axioms FiniteRangeFaceField.norm_streamCorrectorTwo_face
 #print axioms FiniteRangeFaceField.flx1_face
 #print axioms FiniteRangeFaceField.flx2_face
 #print axioms SameScaleFiniteRangeRealization.coeFn_band_Lp
 #print axioms SameScaleFiniteRangeRealization.coeFn_band_phaseLp
 #print axioms SameScaleFiniteRangeRealization.value_translate
 #print axioms SameScaleFiniteRangeRealization.finite_global_range
-#print axioms SameScaleFiniteRangeRealization.norm_streamCorrectorOne_band
-#print axioms SameScaleFiniteRangeRealization.norm_streamCorrectorTwo_band
 #print axioms SameScaleFiniteRangeRealization.flx1_band
 #print axioms SameScaleFiniteRangeRealization.flx2_band
 #print axioms SameScaleFiniteRangeRealization.tiledPotentialValue_eq_zero_of_boundary

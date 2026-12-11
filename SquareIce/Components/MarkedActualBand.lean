@@ -24,7 +24,6 @@ namespace ComponentBandBridge
 
 open Components InfiniteVolume
 open InfiniteVolume.PhaseAugmented
-open InfiniteVolume.PhaseAugmented.StreamResolvent
 open InfiniteVolume.StationaryModel
 open InfiniteVolume.StationaryModel.StreamEstimates
 
@@ -194,22 +193,6 @@ theorem flx2_bandLp (D : StationaryModel) (x : Lattice) {m : ℝ}
         (streamOperator D (B.stationaryFace D x) (fourToTwo D u)) ≤
       16 * Real.sqrt 2 * streamDFaceNorm D (B.stationaryFace D x) * ‖u‖ := by
   exact flx2 D (B.stationaryFace D x) hm u
-
-/-- The genuine first phase-field corrector estimate applies to a marked band
-without a fixed-family realization. -/
-theorem norm_streamCorrectorOne_phaseZeroBandLp (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorOne D p μ (B.phaseZeroBandLp D x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖B.phaseZeroBandLp D x p‖ := by
-  exact norm_streamCorrectorOne_le D p hμ (B.phaseZeroBandLp D x p)
-
-/-- The genuine second phase-field corrector estimate for the same marked
-observable. -/
-theorem norm_streamCorrectorTwo_phaseZeroBandLp (D : StationaryModel)
-    (x : Lattice) (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) :
-    ‖streamCorrectorTwo D p μ (B.phaseZeroBandLp D x p)‖ ≤
-      (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖B.phaseZeroBandLp D x p‖ := by
-  exact norm_streamCorrectorTwo_le D p hμ (B.phaseZeroBandLp D x p)
 
 /-- Even marked-index covariance on the actual phase-augmented stationary
 space.  The phase coordinate is unchanged because `z` is even. -/

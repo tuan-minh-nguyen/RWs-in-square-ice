@@ -274,3 +274,187 @@ def phaseField (I : Set ℝ) (M : ℕ) (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) :
 
 end
 end SquareIce.ComponentBandBridge.RealRadiusCutoff
+
+namespace SquareIce.Analysis.RealRadiusCutoffSpectral
+
+open Set MeasureTheory SquareIce.InfiniteVolume
+open PhaseAugmented ComponentBandBridge ComponentBandBridge.RealRadiusCutoff
+open AugmentedCutoffSpectral
+
+noncomputable section
+
+/-- The real cutoff evaluated at the origin on the augmented stationary law. -/
+def observable (D : StationaryModel) (I : Set ℝ) (M : ℕ)
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) : H D :=
+  fieldObservable D (phaseField I M hI)
+
+theorem translateLp_observable (D : StationaryModel) {I : Set ℝ} {M : ℕ}
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (x : Lattice) :
+    translateLp D 2 x (observable D I M hI) =ᵐ[law D]
+      fun a => (phaseValue I M a.2 x a.1 : ℂ) :=
+  translateLp_fieldObservable D (phaseField I M hI) x
+
+theorem observable_union (D : StationaryModel) {I J : Set ℝ} {M : ℕ}
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1))
+    (hU : I ∪ J ⊆ Set.Iic ((M : ℝ) + 1)) (hIJ : Disjoint I J) :
+    observable D (I ∪ J) M hU = observable D I M hI + observable D J M hJ := by
+  have h₁ := translateLp_observable D hI 0
+  have h₂ := translateLp_observable D hJ 0
+  have h₃ := translateLp_observable D hU 0
+  simp only [translateLp_zero] at h₁ h₂ h₃
+  apply Lp.ext
+  filter_upwards [h₁, h₂, h₃, Lp.coeFn_add (observable D I M hI) (observable D J M hJ)]
+    with a hi hj hu hadd
+  rw [hadd, Pi.add_apply, hi, hj, hu, ← Complex.ofReal_add]
+  unfold phaseValue value
+  rw [cylinder_union _ _ hIJ]
+
+/-- Enlarging the box of candidate seeds preserves the same observable. -/
+theorem observable_eq_of_bounds (D : StationaryModel) {I : Set ℝ} {M N : ℕ}
+    (hM : I ⊆ Set.Iic ((M : ℝ) + 1)) (hN : I ⊆ Set.Iic ((N : ℝ) + 1)) :
+    observable D I M hM = observable D I N hN := by
+  have hl := translateLp_observable D hM 0
+  have hr := translateLp_observable D hN 0
+  simp only [translateLp_zero] at hl hr
+  apply Lp.ext
+  filter_upwards [hl, hr] with b hb hc
+  rw [hb, hc]
+  exact congrArg Complex.ofReal (value_eq_of_bounds I hM hN
+    (0 - phaseAnchor b.2) (translate (phaseAnchor b.2) b.1))
+
+theorem observable_Ioc_eq_sub_Iic (D : StationaryModel)
+    {R L : ℝ} {M : ℕ} (hRL : R ≤ L) (hL : L ≤ (M : ℝ) + 1) :
+    observable D (Ioc R L) M (fun _ h => h.2.trans hL) =
+      observable D (Iic L) M (Iic_subset_Iic.mpr hL) -
+        observable D (Iic R) M (Iic_subset_Iic.mpr (hRL.trans hL)) := by
+  have he := Set.Iic_union_Ioc_eq_Iic hRL
+  have hU : Iic R ∪ Ioc R L ⊆ Iic ((M : ℝ) + 1) :=
+    he.symm ▸ Iic_subset_Iic.mpr hL
+  have h := observable_union D (Iic_subset_Iic.mpr (hRL.trans hL))
+    (fun _ ht => ht.2.trans hL) hU (Set.Iic_disjoint_Ioc le_rfl)
+  simp only [he] at h
+  rw [h]
+  abel
+
+end
+end SquareIce.Analysis.RealRadiusCutoffSpectral
+
+namespace SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
+
+open Set
+
+theorem preimage_add_two_Iic (L : ℝ) :
+    (fun r : ℝ => r + 2) ⁻¹' Iic L = Iic (L - 2) := by
+  ext r
+  change r + 2 ≤ L ↔ r ≤ L - 2
+  constructor <;> intro h <;> linarith
+
+theorem preimage_add_two_Ioc (R L : ℝ) :
+    (fun r : ℝ => r + 2) ⁻¹' Ioc R L = Ioc (R - 2) (L - 2) := by
+  ext r
+  change (R < r + 2 ∧ r + 2 ≤ L) ↔ R - 2 < r ∧ r ≤ L - 2
+  exact and_congr sub_lt_iff_lt_add.symm (by constructor <;> intro h <;> linarith)
+
+end SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff
+
+namespace SquareIce.Analysis.RealPlanarRadiusSpectral
+
+open Set MeasureTheory SquareIce.InfiniteVolume
+open PhaseAugmented ComponentBandBridge.RealPlanarRadiusCutoff
+open AugmentedCutoffSpectral RealRadiusCutoffSpectral
+
+noncomputable section
+
+/-- The observable selected by the radii of the filled planar components. -/
+def planarObservable (D : StationaryModel) (I : Set ℝ) (M : ℕ)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' I ⊆ Set.Iic ((M : ℝ) + 1)) : H D :=
+  observable D ((fun r : ℝ => r + 2) ⁻¹' I) M hI
+
+private theorem observable_eq_of_radiusSet_eq (D : StationaryModel)
+    {I J : Set ℝ} {M : ℕ} (h : I = J)
+    (hI : I ⊆ Set.Iic ((M : ℝ) + 1)) (hJ : J ⊆ Set.Iic ((M : ℝ) + 1)) :
+    observable D I M hI = observable D J M hJ := by
+  subst J
+  rfl
+
+theorem planarObservable_Iic_eq (D : StationaryModel) (L : ℝ) (M : ℕ)
+    (hL : L - 2 ≤ (M : ℝ) + 1) :
+    planarObservable D (Set.Iic L) M
+      (by rw [preimage_add_two_Iic]; exact Set.Iic_subset_Iic.mpr hL) =
+      observable D (Set.Iic (L - 2)) M (Set.Iic_subset_Iic.mpr hL) :=
+  observable_eq_of_radiusSet_eq D (preimage_add_two_Iic L) _ _
+
+theorem planarObservable_Ioc_eq (D : StationaryModel) (R L : ℝ) (M : ℕ)
+    (hL : L - 2 ≤ (M : ℝ) + 1) :
+    planarObservable D (Set.Ioc R L) M
+      (by rw [preimage_add_two_Ioc]; exact fun _ h => h.2.trans hL) =
+      observable D (Set.Ioc (R - 2) (L - 2)) M (fun _ h => h.2.trans hL) :=
+  observable_eq_of_radiusSet_eq D (preimage_add_two_Ioc R L) _ _
+
+theorem planarDyadicRadius_preimage_subset (j : ℕ) :
+    (fun t : ℝ => t + 2) ⁻¹' Ioc ((2 : ℝ) ^ j) (2 ^ (j + 1)) ⊆
+      Iic ((⌈(2 : ℝ) ^ (j + 1)⌉₊ : ℝ) + 1) := by
+  rw [preimage_add_two_Ioc]
+  intro t ht
+  exact ht.2.trans (by linarith [Nat.le_ceil ((2 : ℝ) ^ (j + 1))])
+
+/-- The component field for the planar radius interval `(2^j, 2^(j+1)]`. -/
+def planarDyadicObservable (D : StationaryModel) (j : ℕ) : H D :=
+  planarObservable D (Ioc ((2 : ℝ) ^ j) (2 ^ (j + 1))) ⌈(2 : ℝ) ^ (j + 1)⌉₊ (planarDyadicRadius_preimage_subset j)
+
+theorem planarObservable_Ioc_eq_sub_Iic (D : StationaryModel)
+    {R L : ℝ} {M : ℕ} (hRL : R ≤ L) (hL : L - 2 ≤ (M : ℝ) + 1) :
+    planarObservable D (Ioc R L) M
+      (by rw [preimage_add_two_Ioc]; exact fun _ h => h.2.trans hL) =
+    planarObservable D (Iic L) M
+      (by rw [preimage_add_two_Iic]; exact Iic_subset_Iic.mpr hL) -
+    planarObservable D (Iic R) M
+      (by rw [preimage_add_two_Iic]
+          exact Iic_subset_Iic.mpr ((sub_le_sub_right hRL 2).trans hL)) := by
+  rw [planarObservable_Ioc_eq D R L M hL, planarObservable_Iic_eq D L M hL,
+    planarObservable_Iic_eq D R M ((sub_le_sub_right hRL 2).trans hL)]
+  exact observable_Ioc_eq_sub_Iic D (sub_le_sub_right hRL 2) hL
+
+/-- The dyadic sum and the interval cutoff select the same planar components. -/
+theorem sum_planarDyadicObservable_eq_Ioc
+    (D : StationaryModel) {n m M : ℕ} (hnm : n ≤ m)
+    (hM : (2 : ℝ) ^ m - 2 ≤ (M : ℝ) + 1) :
+    ∑ j ∈ Finset.Ico n m, planarDyadicObservable D j =
+      planarObservable D (Ioc ((2 : ℝ) ^ n) (2 ^ m)) M
+        (by rw [preimage_add_two_Ioc]; exact fun _ h => h.2.trans hM) := by
+  have hpow (j : ℕ) (hj : j ≤ m) : (2 : ℝ) ^ j - 2 ≤ (M : ℝ) + 1 :=
+    (sub_le_sub_right (pow_le_pow_right₀ (by norm_num) hj) 2).trans hM
+  let U (j : ℕ) (hj : j ≤ m) : H D :=
+    planarObservable D (Iic ((2 : ℝ) ^ j)) M
+      (by rw [preimage_add_two_Iic]; exact Iic_subset_Iic.mpr (hpow j hj))
+  have hb (j : ℕ) (hj : j ∈ Finset.Ico n m) :
+      planarDyadicObservable D j =
+        U (j + 1) (Nat.succ_le_of_lt (Finset.mem_Ico.mp hj).2) - U j (Finset.mem_Ico.mp hj).2.le := by
+    have hj' := Finset.mem_Ico.mp hj
+    have hp : (2 : ℝ) ^ j ≤ 2 ^ (j + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
+    have hM' := hpow (j + 1) (by omega)
+    have hc : (2 : ℝ) ^ (j + 1) - 2 ≤ (⌈(2 : ℝ) ^ (j + 1)⌉₊ : ℝ) + 1 :=
+      by linarith [Nat.le_ceil ((2 : ℝ) ^ (j + 1))]
+    calc
+      _ = observable D (Ioc ((2 : ℝ) ^ j - 2) (2 ^ (j + 1) - 2))
+          ⌈(2 : ℝ) ^ (j + 1)⌉₊ (fun _ h => (mem_Ioc.mp h).2.trans hc) :=
+        planarObservable_Ioc_eq D _ _ _ hc
+      _ = observable D (Ioc ((2 : ℝ) ^ j - 2) (2 ^ (j + 1) - 2)) M
+          (fun _ h => (mem_Ioc.mp h).2.trans hM') := observable_eq_of_bounds D _ _
+      _ = _ := (planarObservable_Ioc_eq D _ _ _ hM').symm.trans
+        (planarObservable_Ioc_eq_sub_Iic D hp hM')
+  have htel (k : ℕ) (hnk : n ≤ k) (hkm : k ≤ m) :
+      ∑ j ∈ Finset.Ico n k, planarDyadicObservable D j = U k hkm - U n hnm := by
+    induction k, hnk using Nat.le_induction with
+    | base => simp
+    | succ k hnk ih =>
+        have hk : k ≤ m := by omega
+        rw [Finset.sum_Ico_succ_top hnk, ih hk,
+          hb k (Finset.mem_Ico.mpr ⟨hnk, by omega⟩)]
+        abel
+  rw [htel m hnm le_rfl]
+  exact (planarObservable_Ioc_eq_sub_Iic D
+    (pow_le_pow_right₀ (by norm_num) hnm) hM).symm
+
+end
+end SquareIce.Analysis.RealPlanarRadiusSpectral
