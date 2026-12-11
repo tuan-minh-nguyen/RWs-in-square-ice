@@ -68,6 +68,7 @@ AUDITS = [
     "Section3CitedInputsAudit.lean",
     "Sections45Audit.lean",
     "RadiusCutoffResponseAudit.lean",
+    "MeasurableFixedCutoffAudit.lean",
     "SixVertexCylinderExplorationAudit.lean",
     "SixVertexCylinderAlternatingAudit.lean",
     "SixVertexCylinderClusterAudit.lean",

@@ -1,0 +1,5 @@
+import SquareIce.Analysis.O3MeasurableFixedCutoffUniform
+
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.continuous_localPrimalMinimizer_streamOperator
+#print axioms SquareIce.FiniteCell.Grid.integral_fixedCutoff_contraction
+#print axioms SquareIce.FiniteCell.Grid.exists_measurable_fixedCutoff_uniform_contraction
