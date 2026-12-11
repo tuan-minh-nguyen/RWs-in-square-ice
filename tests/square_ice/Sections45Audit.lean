@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.PhaseMassiveStreamLimit
-import SquareIce.Analysis.O3FiniteRangeFixedCutoff
+import SquareIce.Analysis.O3FixedCutoffUniform
 
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
 open SquareIce.FiniteCell.Grid
@@ -15,3 +15,4 @@ open SquareIce.FiniteCell.Grid
 #print axioms integral_nested_dualEnergy_contraction_with_operator_moment
 #print axioms integral_finiteRange_dualCellEnergy_le_of_stationary
 #print axioms integral_finiteRange_fixedCutoff_contraction
+#print axioms exists_finiteRange_fixedCutoff_uniform_contraction
