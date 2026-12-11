@@ -51,7 +51,7 @@ private theorem datumConstant_first (U : Rect) :
   funext i
   fin_cases i <;> simp
 
-private theorem pure_primal_admissible (U : Rect) (s : ℝ) (w : ℕ) (u : Lattice → ℝ) :
+theorem pure_primal_admissible (U : Rect) (s : ℝ) (w : ℕ) (u : Lattice → ℝ) :
     let t := (Real.sqrt s)⁻¹
     let X := datumDiagonalScale t (datum2Basis (finSumFinEquiv.symm 0))
     macroPrimalDefect U X (t • constantField U ![1, 0]) ∈ potZero U ∧
@@ -63,7 +63,7 @@ private theorem pure_primal_admissible (U : Rect) (s : ℝ) (w : ℕ) (u : Latti
     sub_self, smul_zero, map_zero, sub_zero]
   exact ⟨Submodule.zero_mem _, (solZero U).smul_mem t (smoothCutoffCurl_mem_solZero U w u)⟩
 
-private theorem pure_flux_admissible (U : Rect) (s : ℝ) (w : ℕ) (v : Lattice → ℝ) :
+theorem pure_flux_admissible (U : Rect) (s : ℝ) (w : ℕ) (v : Lattice → ℝ) :
     let t := (Real.sqrt s)⁻¹
     let X := datumDiagonalScale t (datum2Basis (finSumFinEquiv.symm 2))
     macroPrimalDefect U X (t • (s⁻¹ • smoothCutoffGradient U w v)) ∈ potZero U ∧
@@ -93,7 +93,7 @@ def planarInsertionError {W : ℕ} (D : StationaryModel) (hW : 0 < W) (hN : 0 < 
   ∫ ω, insertionRemainder (T ω) ν hν s (s ^ 2)⁻¹ B
     (fun q => blockMeanDatum W N r hW hN hr (F ω) (Y ω) (enclosingTile q)) (F ω) (J ω) ∂law D
 
-private theorem mean_entry_le {W : ℕ} (hW : 0 < W) (hN : 0 < N) (hr : 0 < r)
+theorem mean_entry_le {W : ℕ} (hW : 0 < W) (hN : 0 < N) (hr : 0 < r)
     (D : StationaryModel) {n l : ℕ}
     (hnl : n ≤ l) {ν s d : ℝ} (hν : 0 < ν) (hs : 0 < s) (hd : 0 ≤ d)
     (i : Fin 4) {F J : Ω → EdgeField (largeSquare (W * N) r (Nat.mul_pos hW hN) hr)}
