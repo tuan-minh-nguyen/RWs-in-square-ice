@@ -95,6 +95,7 @@ import SquareIce.Analysis.CellCutoffMoment
 import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.RealPlanarBandRegularization
+import SquareIce.Analysis.PlanarShortComparison
 import SquareIce.Analysis.CellScaleIteration
 import SquareIce.Analysis.CellShearOperatorBounds
 import SquareIce.Analysis.CellResponse
@@ -2195,6 +2196,7 @@ import SquareIce.Analysis.O3FixedCutoffUniform
 import SquareIce.Analysis.O3MeasurableFixedCutoff
 import SquareIce.Analysis.O3MeasurableFixedCutoffUniform
 import SquareIce.Components.RadiusCutoffCellData
+import SquareIce.Components.RadiusCutoffCellLocality
 import SquareIce.Analysis.O3ActualCellContractionStatistics
 import SquareIce.Analysis.O2QLowEight
 import SquareIce.Analysis.O2ActualQLowEight

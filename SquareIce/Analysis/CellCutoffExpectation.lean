@@ -1,4 +1,6 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Probability.Independence.Conditional
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import SquareIce.Analysis.CellShortInterval
 
@@ -10,12 +12,56 @@ in the corresponding shear is centred. The quadratic term uses the flux
 block, and Cauchy--Schwarz controls the contribution of the complement.
 -/
 
-open MeasureTheory
+open MeasureTheory ProbabilityTheory
 open scoped Matrix ENNReal
 
 namespace SquareIce.FiniteCell.ShortInterval
 
 open Perturbation
+
+theorem integral_mul_eq_zero_of_condIndepFun
+    {Ω : Type*} [m₀ : MeasurableSpace Ω] [_hΩ : @StandardBorelSpace Ω m₀] {m : MeasurableSpace Ω}
+    (hm : m ≤ m₀) {μ : @Measure Ω m₀} [IsFiniteMeasure μ] {c f : Ω → ℝ}
+    (hc : @Measurable Ω ℝ m₀ _ c) (hf : @Measurable Ω ℝ m₀ _ f)
+    (hci : Integrable c μ)
+    (hi : Integrable (fun ω => c ω * f ω) μ)
+    (hind : CondIndepFun m hm c f μ) (hcentre : μ[c | m] =ᵐ[μ] 0) :
+    (∫ ω, c ω * f ω ∂μ) = 0 := by
+  let _ : MeasurableSpace Ω := m₀
+  have hmap := (condIndepFun_iff_map_prod_eq_prod_map_map (mΩ := m₀) (hm' := hm) (μ := μ) hc hf).mp hind
+  have hmean : μ[c | m] =ᵐ[μ.trim hm] 0 :=
+    StronglyMeasurable.ae_eq_trim_of_stronglyMeasurable hm stronglyMeasurable_condExp
+      stronglyMeasurable_const hcentre
+  have hzero : μ[(fun ω => c ω * f ω) | m] =ᵐ[μ.trim hm] 0 := by
+    filter_upwards [hmap, hmean, condExp_ae_eq_trim_integral_condExpKernel hm hci,
+      condExp_ae_eq_trim_integral_condExpKernel hm hi] with ω hindω hcω hciω hiω
+    let κ := condExpKernel μ m
+    rw [Kernel.prod_apply, Kernel.map_apply _ (hc.prodMk hf), Kernel.map_apply _ hc,
+      Kernel.map_apply _ hf] at hindω
+    rw [hiω]
+    calc
+      _ = ∫ v : ℝ × ℝ, v.1 * v.2 ∂(κ ω).map (fun u => (c u, f u)) := by
+        exact (integral_map_of_stronglyMeasurable (μ := κ ω) (hc.prodMk hf)
+          (f := fun v : ℝ × ℝ => v.1 * v.2)
+          (measurable_fst.mul measurable_snd).stronglyMeasurable).symm
+      _ = (∫ u, c u ∂κ ω) * (∫ u, f u ∂κ ω) := by
+        change (∫ v : ℝ × ℝ, v.1 * v.2 ∂(condExpKernel μ m ω).map (fun u => (c u, f u))) = _
+        rw [hindω]
+        calc
+          _ = (∫ u : ℝ, u ∂(κ ω).map c) * (∫ u : ℝ, u ∂(κ ω).map f) :=
+            integral_prod_mul id id
+          _ = _ := congrArg₂ (· * ·)
+            (integral_map_of_stronglyMeasurable (μ := κ ω) hc stronglyMeasurable_id)
+            (integral_map_of_stronglyMeasurable (μ := κ ω) hf stronglyMeasurable_id)
+      _ = 0 := by
+        have h := hciω.symm.trans hcω
+        change (∫ u, c u ∂κ ω) = 0 at h
+        rw [h, zero_mul]
+  calc
+    _ = ∫ ω, μ[(fun u => c u * f u) | m] ω ∂μ := (integral_condExp hm).symm
+    _ = ∫ ω, μ[(fun u => c u * f u) | m] ω ∂μ.trim hm :=
+      integral_trim hm stronglyMeasurable_condExp
+    _ = 0 := by rw [integral_congr_ae hzero, Pi.zero_def, integral_zero]
 
 private theorem integral_restrict_le_l2_mul_sqrt_measure
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
@@ -88,6 +134,54 @@ theorem integral_normalized_cutoff_quadratic_change_le
           (ae_of_all _ fun ω => sq_nonneg (c ω))) hK
   rw [← integral_add_compl hG hΔi]
   exact add_le_add hgood (integral_restrict_le_l2_mul_sqrt_measure hΔ hG.compl)
+
+/-- The initial expected-energy comparison with the oscillation error
+integrated over the whole law. Conditional centering removes the linear
+term in the constant-height comparison. -/
+theorem integral_normalized_cutoff_quadratic_change_le_of_oscillation
+    {Ω : Type*} [m₀ : MeasurableSpace Ω] [_hΩ : @StandardBorelSpace Ω m₀]
+    {m : MeasurableSpace Ω} (hm : m ≤ m₀) {μ : @Measure Ω m₀} [IsFiniteMeasure μ]
+    (A A' : Ω → Mat) (c e : Ω → ℝ) {ν s : ℝ} (hν : 0 < ν) (hs : 0 < s)
+    (p q : Plane) :
+    let x := datumCoord (normalizedDatum s p q)
+    let f (ω : Ω) := star x ⬝ᵥ ((shearGeneratorᴴ * A ω + A ω * shearGenerator) *ᵥ x)
+    let Δ (ω : Ω) := star x ⬝ᵥ (A' ω *ᵥ x) - star x ⬝ᵥ (A ω *ᵥ x)
+    (∀ ω, star x ⬝ᵥ (A' ω *ᵥ x) ≤
+      star x ⬝ᵥ (((shearMatrix (c ω))ᴴ * A ω * shearMatrix (c ω)) *ᵥ x) + e ω) →
+    (∀ ω v, star (fluxCoord v) ⬝ᵥ (A ω *ᵥ fluxCoord v) ≤ ν⁻¹ * planeNormSq v) →
+    @Measurable Ω ℝ m₀ _ c → @Measurable Ω ℝ m₀ _ f →
+    CondIndepFun m hm c f μ → μ[c | m] =ᵐ[μ] 0 →
+    MemLp c 2 μ → Integrable (fun ω => c ω * f ω) μ → Integrable e μ → Integrable Δ μ →
+    (∫ ω, Δ ω ∂μ) ≤ (4 * ν⁻¹ / s) * planeNormSq p * (∫ ω, c ω ^ 2 ∂μ) + ∫ ω, e ω ∂μ := by
+  intro x f Δ hA hqq hcm hfm hind hmean hc hL he hΔ
+  let _ : MeasurableSpace Ω := m₀
+  let K := (4 * ν⁻¹ / s) * planeNormSq p
+  have hcentre := integral_mul_eq_zero_of_condIndepFun hm hcm hfm
+    (hc.integrable (by norm_num)) hL hind hmean
+  have hc₂ := hc.integrable_sq.const_mul K
+  calc
+    _ ≤ ∫ ω, (c ω * f ω + K * c ω ^ 2) + e ω ∂μ := by
+      apply integral_mono hΔ ((hL.add hc₂).add he)
+      intro ω
+      have h := sub_le_sub_right (hA ω) (star x ⬝ᵥ (A ω *ᵥ x))
+      rw [gauged_dotProduct_expand] at h
+      have hquad := mul_le_mul_of_nonneg_left
+        (secondOrder_normalized_le hs (A ω) p q (hqq ω)) (sq_nonneg (c ω))
+      change c ω ^ 2 * (star x ⬝ᵥ ((shearGeneratorᴴ * A ω * shearGenerator) *ᵥ x)) ≤
+        c ω ^ 2 * K at hquad
+      calc
+        Δ ω ≤ c ω * f ω +
+            c ω ^ 2 * (star x ⬝ᵥ ((shearGeneratorᴴ * A ω * shearGenerator) *ᵥ x)) + e ω := by
+          refine h.trans_eq ?_
+          dsimp only [f]
+          ring
+        _ ≤ _ := by
+          change _ ≤ c ω * f ω + K * c ω ^ 2 + e ω
+          exact add_le_add (add_le_add le_rfl (hquad.trans_eq (mul_comm _ _))) le_rfl
+    _ = (∫ ω, c ω * f ω + K * c ω ^ 2 ∂μ) + ∫ ω, e ω ∂μ := integral_add (hL.add hc₂) he
+    _ = ((∫ ω, c ω * f ω ∂μ) + ∫ ω, K * c ω ^ 2 ∂μ) + ∫ ω, e ω ∂μ :=
+      congrArg (fun a : ℝ => a + ∫ ω, e ω ∂μ) (integral_add hL hc₂)
+    _ = _ := by rw [hcentre, zero_add, integral_const_mul]
 
 /-- The protected shear term cancels when the increment is centred given
 the event, the old matrix and the datum. -/

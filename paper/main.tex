@@ -2372,23 +2372,6 @@ $$
 $$
 This proves the second estimate without the restriction $a\beta>4p$.
 
-We also need a maximum estimate for a regularized finite interval. Suppose $n'-n\le C(1+\log\bar{\mathbf s})$, $L/r\le C\bar{\mathbf s}^{\,M}$, $R/r\asymp\bar{\mathbf s}^{\,s}$ and~\eqref{celrange}. For $\bar\psi:=\sum_{j=n}^{n'}\bar\psi_j$ and every $p\ge2$, we have
-\begin{align}
-\label{celregmx} \left\|\max_{Q_L}|\bar\psi|\right\|_p\le C(1+\log\bar{\mathbf s})(p+\log\bar{\mathbf s}),
-\end{align}
-where $C$ may depend on $M,s,a$ and the fixed comparison constants. To prove it, cover $Q_L$ by boxes $Q_{\rho_j}(z)$. On each such box,
-$$
-\sup_{x\in Q_{\rho_j}(z)}|\bar\psi_j(x)|\le C\rho_j^{-2}\sum_{y\in Q_{C\rho_j}(z)}|\psi_j(y)|.
-$$
-By Minkowski's inequality and~\eqref{celmom}, the right side has $L^p$ norm at most $Cp$, for every $p\ge2$. The number of boxes is at most $C(1+L/\rho_j)^2$, which is bounded by a fixed power of $\bar{\mathbf s}$ because $1+n\le C\bar{\mathbf s}^2$. Applying the moment and union-bound calculation used for~\eqref{celmax}, we obtain
-$$
-\left\|\max_{Q_L}|\bar\psi_j|\right\|_p\le C(p+\log\bar{\mathbf s}).
-$$
-Summing over the at most $C(1+\log\bar{\mathbf s})$ intervals, we obtain~\eqref{celregmx}. In particular, applying Markov's inequality with moment order $(\log\bar{\mathbf s})^2$, for sufficiently large $\bar{\mathbf s}$ we have
-$$
-\P\left(\max_{Q_L}|\bar\psi|>C(\log\bar{\mathbf s})^3\right)\le C\exp[-c(\log\bar{\mathbf s})^2].
-$$
-
 \subsection{Contraction after a change of cutoff}
 
 For $r=3^k$ and a dyadic radius $R$, we define $\bar{\mathbf s}(r,R)$ and $d(r,R)$ by
@@ -2423,7 +2406,7 @@ and put $\bar{\mathbf s}':=\bar{\mathbf s}(r',R')$ and $d':=d(r',R')$. Then
 \end{proposition}
 
 \begin{proof}
-Apply Proposition~\ref{celdec} with $C_0=4$, and retain its constants $b_0,C,\theta$. Set $B_2=3$ and $B_3=20$. Choose $a_0>20000/\beta$ and then $s>2a_0+110+8/\beta$. Choose $B_1>s+1$ sufficiently large for~\eqref{celavp} with $p=4$ and $N_1=100$, and set $M=B_1+B_2+B_3$. All these choices precede $r,R,\nu$ and $\bar{\mathbf s}$.
+Using Proposition~\ref{celdec} with $C_0=4$, we fix its constants $b_0,C,\theta$. We set $B_2=3$, $B_3=20$ and choose $s$ so that $s\beta>30000$. We choose $B_1>s+1$ sufficiently large for~\eqref{celavp} with $p=4$ and $N_1=100$, and set $M=B_1+B_2+B_3$. All these choices precede $r,R,\nu$ and $\bar{\mathbf s}$.
 
 Choose intermediate triadic sides $\ell_a=3^a$ and $\ell_m=3^m$ such that
 $$
@@ -2431,25 +2414,30 @@ $$
 $$
 Then $r'/\ell_m\asymp\bar{\mathbf s}^{\,B_3}$. For sufficiently large $\bar{\mathbf s}$, we have $k\le a\le m\le k'-b_0$ and $\ell_m/\ell_a\ge C\bar{\mathbf s}/\nu$, as required in Proposition~\ref{celdec}. There are at most $C\bar{\mathbf s}^{46}$ cells in $\mathcal P_a(\square_{k'})$.
 
-Write $R'=2^{n'}$, and use the regularization above with exponent $a_0$:
-$$
-\psi:=h_{\le R'}-h_{\le R}=\sum_{j=n}^{n'-1}\psi_j,\quad \bar\psi:=\sum_{j=n}^{n'-1}\bar\psi_j.
-$$
-By the choices of $r'$ and $R'$,
+We write $\psi:=h_{\le R'}-h_{\le R}=\psi_{R,R'}$. Using the choices of $r'$ and $R'$, we obtain
 \begin{align}
 \label{celwidth} \log(R'/R)=M\log\bar{\mathbf s}+O(1).
 \end{align}
-For each side-$r$ cell $Q$ in the triadic partition, choose a plaquette with lower-left corner $x_Q$ and put
+For each $Q\in\mathcal P_k(\square_{k'})$, we let $x_Q$ be its lower-left vertex and put
 $$
-c_Q:=\bar\psi(x_Q),\quad \delta_Q:=\max_{x+[0,1]^2\subset Q}|\psi(x)-c_Q|,\quad H:=\max_{x+[0,1]^2\subset\square_{k'}}|\bar\psi(x)|.
+c_Q:=\psi(x_Q),\quad \delta_Q:=\max_{x+[0,1]^2\subset Q}|\psi(x)-c_Q|,\quad H:=\max_{Q\in\mathcal P_k(\square_{k'})}|c_Q|.
 $$
-Since $\rho_n/r\asymp\bar{\mathbf s}^{\,s}(1+\log R)^{-a_0}\to\infty$, we may apply~\eqref{celreg} on $Q$ and its fixed enlargement. Using paths of length at most $Cr$ for the regularized part, for $2\le p\le128$ we obtain
+Using~\eqref{celshyp}, for sufficiently large $\bar{\mathbf s}$ we have $16\le r\le R/16$. On $G_{r,R/8}(x_Q)$, the inner circuit surrounds $\mathsf Q_r(x_Q)$ and lies in $\mathsf Q_{R/8}(x_Q)$. As in the proof of Proposition~\ref{prop:arrow.local.realization}, the filled component of every odd face in $Q_r(x_Q)$ lies inside $\mathsf Q_{R/8}(x_Q)$, so its radius is at most $1+R/4<R$. Using~\eqref{eq:masked.gradient.identity} along nearest-neighbor paths in $Q_r(x_Q)$, we obtain $\delta_Q=0$ on $G_{r,R/8}(x_Q)$. Using~\eqref{eq:protective.failure.tail}, we have $\P(G_{r,R/8}(x_Q)^c)\le C(r/R)^\beta$. On this complement we bound $\delta_Q$ by twice the maximum of $|\psi|$ over the plaquettes in $Q$. Using H\"older's inequality and~\eqref{celmax}, for $2\le p\le128$ we obtain
 \begin{align}
-\label{celsmall} \|\delta_Q\|_p&\le C_p\left[(1+\log R)^{2-a_0\beta/(2p)}+\bar{\mathbf s}^{-s}(1+\log R)^{a_0}\right]\le C_p\bar{\mathbf s}^{-100}.
+\label{celsmall}
+\|\delta_Q\|_p
+&\le C\sqrt{1+\log(R'/R)}\bigl(2p+\log(2+r^2)\bigr)(r/R)^{\beta/(2p)}\\
+&\le C_p\bar{\mathbf s}^{\,5/2-s\beta/(2p)}\le C_p\bar{\mathbf s}^{-100}.\notag
 \end{align}
-Indeed, the two terms are bounded by $C_p\bar{\mathbf s}^{\,3-3a_0\beta/(4p)}$ and $C\bar{\mathbf s}^{-s+2a_0}$, respectively. By~\eqref{celregmx}, for every fixed $p\ge2$ we also have $\|H\|_p\le C_p(\log\bar{\mathbf s})^2$.
+Here we used~\eqref{celwidth}, $\log r\le \log R\le C_1\bar{\mathbf s}^2$ and~\eqref{celshyp}. There are $(r'/r)^2\le 9\bar{\mathbf s}^{2M}$ points $x_Q$. Applying the finite-set maximum bounds to those points, for every fixed $p\ge2$ we have
+\begin{align}
+\label{celcentresmax}
+\|H\|_p&\le C_p(\log\bar{\mathbf s})^{3/2},\\
+\P\!\left(H>C(\log\bar{\mathbf s})^3\right)&\le C\exp[-c(\log\bar{\mathbf s})^2].\notag
+\end{align}
+For the tail estimate we take $t=(\log\bar{\mathbf s})^2$ in the bound preceding~\eqref{celmax}.
 
-Let $V$ be an aligned triadic cell with side between $\ell_a$ and $r'$, and retain the average $S_V$ of the old matrices $B_Q$. Applying subadditivity and~\eqref{celosc2}, we obtain
+Let $V$ be an aligned triadic cell with side between $r$ and $r'$, and retain the average $S_V$ of the old matrices $B_Q$. Applying subadditivity and~\eqref{celosc2}, we obtain
 \begin{align}
 \label{celnewup} \bar{\mathbf A}^{-1/2}\mathbf A(V;\nu,h_{\le R'})\bar{\mathbf A}^{-1/2}\le S_V+C(H/\bar{\mathbf s}+H^2/\bar{\mathbf s}^{\,2})\operatorname{tr}(S_V)I_4+e_VI_4,
 \end{align}
@@ -2469,9 +2457,9 @@ to obtain~\eqref{celnewup}. By H\"older's and Minkowski's inequalities,
 \begin{align*}
 \|e_V\|_2&\le C\sup_Q(\|\delta_Q\|_8+\|\delta_Q\|_{16}^2)(1+\bar{\mathbf s}^{-2}\|H\|_{16}^2)\sup_Q(\E\|B_Q\|_{\rm op}^4)^{1/4}\le C\bar{\mathbf s}^{-99}.
 \end{align*}
-Here we used~\eqref{celrough},~\eqref{celsmall} and~\eqref{celregmx}; the averaging weights sum to one.
+Here we used~\eqref{celrough},~\eqref{celsmall} and~\eqref{celcentresmax}, and the fact that the averaging weights sum to one.
 
-We have $\overline B=\operatorname{diag}((1+d/2)I_2,I_2)$. Set
+We have $\overline B=\operatorname{diag}((1+d/2)I_2,I_2)$. For cells $V$ of side at least $\ell_a$, set
 $$
 u_V:=\|S_V-I_4\|_{\rm op}+C(H/\bar{\mathbf s}+H^2/\bar{\mathbf s}^{\,2})\operatorname{tr}S_V+e_V.
 $$
@@ -2488,28 +2476,17 @@ For $d_0\le1/4$ and sufficiently large $\bar{\mathbf s}$, using~\eqref{celnewup}
 \begin{align}
 \label{celnewgd} \mathbf A(V;\nu,h_{\le R'})\le4\bar{\mathbf A}\quad(V\in\mathcal P_a(\square_{k'})),\quad \P(\mathcal E^c)\le C\bar{\mathbf s}^{-12}.
 \end{align}
-For the probability estimate, by~\eqref{celavp}, the bound on $e_V$ and the tail estimate following~\eqref{celregmx},
+Using~\eqref{celavp}, the bound on $e_V$ and~\eqref{celcentresmax}, we obtain
 $$
 \P(\mathcal E^c)\le Ce^{-c(\log\bar{\mathbf s})^2}+C\bar{\mathbf s}^{46}(\bar{\mathbf s}^{-200}+\bar{\mathbf s}^{-198})\le C\bar{\mathbf s}^{-12}.
 $$
 
-We next compare the initial expected energies. Choose a fixed $C$ large enough that $\square_k\subset Q_{Cr}$, and let $G:=G_{Cr,R/8}(0)$, as defined in~\eqref{eq:def.protective.event}. Thus $G\in\mathscr G$ and, by~\eqref{eq:protective.failure.tail},
+For the initial energy, set $Q=\square_k$ and $P=(\bar{\mathbf s}^{-1/2}p,\bar{\mathbf s}^{1/2}p)$. Using~\eqref{celosc2} with $c=c_Q$ and retaining the constant-height term, we obtain
 $$
-\P(G^c)\le C(r/R)^\beta.
+P\cdot\mathbf A(Q;\nu,h_{\le R'})P\le
+(T_cP)\cdot\mathbf A(Q;\nu,h_{\le R})(T_cP)+2e_Q|p|^2.
 $$
-On $G$, every component with radius greater than $R$ has constant potential on $\square_k$. Thus $\psi=c$ there, where $c:=\psi(x_{\square_k})$. Conditional on $\mathscr G$, the variable $c$ is centered and independent of $h_{\le R}$. Consequently,
-$$
-\E\left[\mathbf1_Gc\,\mathbf A(\square_k;\nu,h_{\le R})\mid\mathscr G\right]=0.
-$$
-For $P=(\bar{\mathbf s}^{-1/2}p,\bar{\mathbf s}^{1/2}p)$, expand~\eqref{celgaug} on $G$. The terms linear in $c$ have zero expectation by this identity. The quadratic term is bounded using $\mathbf A(\square_k;\nu,h_{\le R})_{qq}\le\nu^{-1}I_2$, so
-\begin{align*}
-\E\left[\mathbf1_G P\cdot\left(\mathbf A(\square_k;\nu,h_{\le R'})-\mathbf A(\square_k;\nu,h_{\le R})\right)P\right]&\le\frac{4|p|^2}{\nu\bar{\mathbf s}}\E c^2\le C\frac{\log\bar{\mathbf s}}{\nu\bar{\mathbf s}}|p|^2.
-\end{align*}
-In the last inequality we used~\eqref{celmom} and~\eqref{celwidth}. On $G^c$, by H\"older's inequality and~\eqref{celrough}, applied at both cutoffs,
-$$
-\E\left[\mathbf1_{G^c}\left|P\cdot\left(\mathbf A(\square_k;\nu,h_{\le R'})-\mathbf A(\square_k;\nu,h_{\le R})\right)P\right|\right]\le C\bar{\mathbf s}(r/R)^{\beta/2}|p|^2\le C\bar{\mathbf s}^{-2}|p|^2.
-$$
-Using~\eqref{celj} and~\eqref{celiso}, we conclude that
+Using Corollary~\ref{cor:factor.mask.gauge} at each phase, we see that $c$ is centered and independent of $h_{\le R}$ conditional on $\mathscr G$. In the expansion of the first term, the part linear in $c$ therefore has zero expectation. Using $\mathbf A(Q;\nu,h_{\le R})_{qq}\le\nu^{-1}I_2$, we bound the expectation of the quadratic part by $4|p|^2\E c^2/(\nu\bar{\mathbf s})$. Using~\eqref{celmom} and~\eqref{celwidth}, we have $\E c^2\le C\log\bar{\mathbf s}$. We also have $\E e_Q\le\|e_Q\|_2\le C\bar{\mathbf s}^{-99}$. Using~\eqref{celj} and~\eqref{celiso}, we conclude that
 \begin{align}
 \label{celstart} 2\E J^*(\square_k,\bar{\mathbf s}^{-1/2}p,\bar{\mathbf s}^{1/2}p;h_{\le R'})\le\left[\frac d2+C\frac{\log\bar{\mathbf s}}{\nu\bar{\mathbf s}}+C\bar{\mathbf s}^{-2}\right]|p|^2.
 \end{align}
@@ -2569,7 +2546,7 @@ The constants are uniform for $\nu\ge1$.
 
 We first state the three lemmas used in the proof of Proposition~\ref{celwide}; their proofs follow the proof of the proposition. Throughout the remainder of this subsection, we assume its hypotheses. The auxiliary constants below depend only on $c_1,C_1$ and the constants in the previously established estimates.
 
-We write $L=r'$, $U=\square_{k'}$ and $\psi=\psi_{R,R'}$. By~\eqref{celiso} and the argument following it, $1\le\nu\le\bar{\mathbf s}$. All H\"older and interpolation estimates below use moments of order at most $128$. We enlarge the regularization exponent $a_0$ and then the exponent $s$ from Proposition~\ref{celshort} so that
+We write $L=r'$, $U=\square_{k'}$ and $\psi=\psi_{R,R'}$. By~\eqref{celiso} and the argument following it, $1\le\nu\le\bar{\mathbf s}$. All H\"older and interpolation estimates below use moments of order at most $128$. We choose the regularization exponent $a_0$ and, if necessary, increase the exponent $s$ from Proposition~\ref{celshort} so that
 $$
 \frac{3a_0\beta}{512}-3\ge200,\quad s>2a_0+210,\quad s\min\{\alpha,\beta\}>2000.
 $$

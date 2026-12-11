@@ -225,9 +225,30 @@ theorem ae_forall_finiteComponentAt_phase (D : StationaryModel)
     · simpa only [hσ] using hzero
     · simpa only [hσ] using hone
 
+/-- On a protected box, every face value of the interval cutoff agrees
+with its value at the centre. -/
+theorem phaseField_const_on_phaseProtectiveEvent
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    {a : Lattice} {q M : ℕ} {R L L' : ℝ} (hR : 0 ≤ R) (hL : 1 + 2 * R ≤ L)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' Ioc L L' ⊆ Iic ((M : ℝ) + 1)) :
+    ∀ᵐ b ∂law D, b ∈ phaseProtectiveEvent a (q : ℝ) R →
+      ∀ x ∈ centeredFaceBox a q,
+        (phaseField (Ioc L L') M hI).toFun b.2 b.1 x =
+          (phaseField (Ioc L L') M hI).toFun b.2 b.1 a := by
+  filter_upwards [ae_forall_finiteComponentAt_phase D (ae_finiteComponentAt_of_source S)]
+    with b hf
+  intro hb x hx
+  rw [phaseField_apply_eq_cylinder, phaseField_apply_eq_cylinder]
+  have hx' : x - phaseAnchor b.2 ∈ centeredFaceBox (a - phaseAnchor b.2) q := by
+    rw [mem_centeredFaceBox] at hx ⊢
+    simp only [Prod.fst_sub, Prod.snd_sub] at hx ⊢
+    omega
+  exact cylinder_Ioc_eq_of_mem_protectiveEvent hb hR hL hx' hI hf
+
 /-- The planar radius increment is constant throughout a protected box on
-the phase-augmented law. The exceptional probability is the continuous
-circuit bound at the same two radii. -/
+the phase-augmented law, with the corresponding failure probability. -/
 theorem planarObservable_const_on_phaseProtectiveEvent
     {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
@@ -243,16 +264,83 @@ theorem planarObservable_const_on_phaseProtectiveEvent
         (translateLp D 2 a (planarObservable D (Ioc L L') M hI)) b := by
   refine ⟨measure_phaseProtectiveEvent_compl_le_of_source S a hq hqR, ?_⟩
   intro x hx
-  filter_upwards [translateLp_planarObservable D hI x, translateLp_planarObservable D hI a,
-    ae_forall_finiteComponentAt_phase D (ae_finiteComponentAt_of_source S)] with b hxb hab hf
+  let F := phaseField (Ioc L L') M hI
+  filter_upwards [translateLp_fieldObservable D F x, translateLp_fieldObservable D F a,
+    phaseField_const_on_phaseProtectiveEvent S (by linarith : 0 ≤ R) hL hI] with b hxb hab hconst
   intro hb
-  rw [hxb, hab]
-  congr 1
-  have hx' : x - phaseAnchor b.2 ∈ centeredFaceBox (a - phaseAnchor b.2) q := by
-    rw [mem_centeredFaceBox] at hx ⊢
-    simp only [Prod.fst_sub, Prod.snd_sub] at hx ⊢
-    omega
-  exact cylinder_Ioc_eq_of_mem_protectiveEvent hb (by linarith) hL hx' hI hf
+  change (translateLp D 2 x (fieldObservable D F)) b =
+    (translateLp D 2 a (fieldObservable D F)) b
+  rw [hxb, hab, hconst hb x hx]
+
+/-- The oscillation around the centre on any finite subset of the box is
+controlled by the maximum over those same faces and the failure probability. -/
+theorem integral_planarCutoffOscillation_pow_le
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] {D : StationaryModel} {μ : Measure Ω₀}
+    {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
+    (S : UnpinnedDKKLM.SourceInput D μ arrows height)
+    {q M : ℕ} {R L L' : ℝ}
+    (hq : 4 ≤ (q : ℝ)) (hqR : (q : ℝ) ≤ R / 2) (hL : 1 + 2 * R ≤ L)
+    (hI : (fun r : ℝ => r + 2) ⁻¹' Ioc L L' ⊆ Iic ((M : ℝ) + 1))
+    {ι : Type*} [Fintype ι] (x : ι → Lattice) (i₀ : ι)
+    (hx : ∀ i, x i ∈ centeredFaceBox (x i₀) q)
+    (p : ℕ) (hp : 0 < p) :
+    let ψ (b : PhaseAugmented.Ω) (x : Lattice) := (phaseField (Ioc L L') M hI).toFun b.2 b.1 x
+    (∫ b, ‖fun i => ψ b (x i) - ψ b (x i₀)‖ ^ p ∂law D) ≤
+      2 ^ p * Real.sqrt (∫ b, ‖fun i => ψ b (x i)‖ ^ (2 * p) ∂law D) *
+        Real.sqrt (2 * ((q : ℝ) / R) ^ S.beta) := by
+  let F := phaseField (Ioc L L') M hI
+  let a := x i₀
+  let X (b : PhaseAugmented.Ω) : ι → ℝ := fun i => F.toFun b.2 b.1 (x i)
+  let Y (b : PhaseAugmented.Ω) : ι → ℝ := fun i => X b i - X b i₀
+  let G := phaseProtectiveEvent a (q : ℝ) R
+  have hR0 : 0 < R := by linarith
+  have hmeas (x : Lattice) : Measurable (fun b : PhaseAugmented.Ω => F.toFun b.2 b.1 x) := by
+    apply measurable_from_prod_countable_left
+    intro σ
+    exact F.measurable_toFun σ x
+  have hXmeas : Measurable X := measurable_pi_lambda _ fun i => hmeas (x i)
+  have hYmeas : Measurable Y := measurable_pi_lambda _ fun i => (hmeas (x i)).sub (hmeas a)
+  have hXbound (b : PhaseAugmented.Ω) : ‖X b‖ ≤ F.bound := by
+    apply (pi_norm_le_iff_of_nonneg ((norm_nonneg _).trans (F.norm_le b.2 b.1 a))).2
+    exact fun i => F.norm_le b.2 b.1 (x i)
+  have hYbound (b : PhaseAugmented.Ω) : ‖Y b‖ ≤ 2 * ‖X b‖ := by
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).2
+    intro i
+    change ‖X b i - X b i₀‖ ≤ _
+    exact (norm_sub_le _ _).trans (by
+      rw [two_mul]
+      exact add_le_add (norm_le_pi_norm (X b) i) (norm_le_pi_norm (X b) i₀))
+  have hXlp : MemLp X ((2 * p : ℕ) : ℝ≥0∞) (law D) :=
+    MemLp.of_bound hXmeas.aestronglyMeasurable F.bound (ae_of_all _ hXbound)
+  have hYlp : MemLp Y ((2 * p : ℕ) : ℝ≥0∞) (law D) :=
+    MemLp.of_bound hYmeas.aestronglyMeasurable (2 * F.bound) (ae_of_all _ fun b =>
+      (hYbound b).trans (mul_le_mul_of_nonneg_left (hXbound b) (by norm_num)))
+  have hzero : ∀ᵐ b ∂law D, b ∈ G → Y b = 0 := by
+    filter_upwards [phaseField_const_on_phaseProtectiveEvent S hR0.le hL hI]
+      with b hb
+    intro hG
+    funext i
+    exact sub_eq_zero.mpr (hb hG (x i) (hx i))
+  have hmoment := Analysis.integral_norm_pow_le_of_zero_on p hp hYlp
+    (measurableSet_phaseProtectiveEvent a (q : ℝ) R) hzero
+  have htop : (∫ b, ‖Y b‖ ^ (2 * p) ∂law D) ≤
+      (2 : ℝ) ^ (2 * p) * ∫ b, ‖X b‖ ^ (2 * p) ∂law D := by
+    rw [← integral_const_mul]
+    refine integral_mono hYlp.integrable_norm_pow' (hXlp.integrable_norm_pow'.const_mul _) ?_
+    intro b
+    simpa only [mul_pow] using pow_le_pow_left₀ (norm_nonneg _) (hYbound b) (2 * p)
+  have hprob : (law D).real Gᶜ ≤ 2 * ((q : ℝ) / R) ^ S.beta := by
+    have ht := ENNReal.toReal_mono ENNReal.ofReal_ne_top
+      (measure_phaseProtectiveEvent_compl_le_of_source S a hq hqR)
+    rwa [ENNReal.toReal_ofReal (by positivity)] at ht
+  calc
+    _ ≤ Real.sqrt ((2 : ℝ) ^ (2 * p) * ∫ b, ‖X b‖ ^ (2 * p) ∂law D) *
+        Real.sqrt (2 * ((q : ℝ) / R) ^ S.beta) :=
+      hmoment.trans (mul_le_mul (Real.sqrt_le_sqrt htop) (Real.sqrt_le_sqrt hprob)
+        (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+    _ = _ := by
+      have he : (2 : ℝ) ^ (2 * p) = ((2 : ℝ) ^ p) ^ 2 := by rw [mul_comm 2 p, pow_mul]
+      rw [he, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity : 0 ≤ (2 : ℝ) ^ p)]
 
 /-- A cutoff at any bounded set of planar radii has unit nearest-neighbour
 increments in the stationary Hilbert space. -/

@@ -29,39 +29,6 @@ open SquareIce.CelisoReflection.AEObservableResponse
 
 noncomputable section
 
-/-- An active component of radius at most R+1 is wholly within distance R
-of the observation face. -/
-theorem component_containedInBox_of_active
-    {h : Lattice → ℤ} {seed x : Lattice}
-    (hseed : OddFace seed) (hC : (complementComponent h seed).Finite)
-    (hx : componentPotential h seed hC x ≠ 0)
-    {M R : ℕ} (hR : dualRadius h seed hC ≤ (R : ℝ)+1)
-    (hx1 : |x.1| ≤ (M:ℤ)) (hx2 : |x.2| ≤ (M:ℤ)) :
-    ContainedInBox (M+R) (complementComponent h seed) := by
-  intro z hz
-  have hd := dist_le_dualRadius_sub_one hC
-    (complementComponent_subset_dualFill hseed hC hz)
-    (mem_dualFill_of_componentPotential_ne_zero hC hx)
-  rw [dist_integerToPlane, lInfinityDist] at hd
-  push_cast at hd
-  have h1 : |(z.1:ℝ)-(x.1:ℝ)| ≤ (R:ℝ) := by
-    rw [abs_sub_comm]
-    have hh := (le_max_left |(x.1:ℝ)-(z.1:ℝ)|
-      |(x.2:ℝ)-(z.2:ℝ)|).trans hd
-    linarith
-  have h2 : |(z.2:ℝ)-(x.2:ℝ)| ≤ (R:ℝ) := by
-    rw [abs_sub_comm]
-    have hh := (le_max_right |(x.1:ℝ)-(z.1:ℝ)|
-      |(x.2:ℝ)-(z.2:ℝ)|).trans hd
-    linarith
-  have h1' : |z.1-x.1| ≤ (R:ℤ) := by exact_mod_cast h1
-  have h2' : |z.2-x.2| ≤ (R:ℤ) := by exact_mod_cast h2
-  constructor
-  · rw [abs_le] at hx1 h1' ⊢
-    omega
-  · rw [abs_le] at hx2 h2' ⊢
-    omega
-
 private lemma active_data_of_agreement {D : StationaryModel} {ι : Type*}
     (B : AEActualBandData D ι) {M R : ℕ}
     (hR : 2*B.scale ≤ (R:ℝ)+1)
