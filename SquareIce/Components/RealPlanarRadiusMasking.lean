@@ -1,6 +1,5 @@
 import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.ComponentNormalizedGlobalGradient
-import SquareIce.Components.EnclosingCircuitProbability
 
 /-!
 # Height increments of planar radius cutoffs
@@ -89,7 +88,7 @@ private theorem latticeRadiusCutoff_sub_eq_masked_height
   rw [← ht]
   have hr (i : OddFaceIndex) (hi : i ∈ t) :
       dualRadius (normalizedHeight ω) i.1 (hf i) = dualRadius (normalizedHeight ω) v hC :=
-    (O1O3ProtectiveBatch.dualRadius_eq_of_mem hC (hf i) ((mem_componentSeeds hv hC i).mp hi)).symm
+    ComponentNormalized.dualRadius_eq_of_mem ((mem_componentSeeds hv hC i).mp hi) (hf i) hC
   change (∑ i ∈ t, f i) = if dualRadius (normalizedHeight ω) v hC ∈ I then _ else _
   by_cases hsel : dualRadius (normalizedHeight ω) v hC ∈ I
   · rw [if_pos hsel, height_sub_eq_globalNormalizedGradient huv hu hC,
@@ -132,6 +131,42 @@ theorem abs_cylinder_sub_le_one
   split_ifs
   · exact_mod_cast (normalizedHeight_oneLipschitz ω v u (adjacent_symm huv)).le
   · norm_num
+
+/-- For either checkerboard phase and either orientation of a nearest-neighbour
+edge, a single radius determines the increment in every bounded radius set. -/
+theorem exists_phaseField_increment_radius
+    (σ : PhaseAugmented.Phase) (ω : Environment) {u v : Lattice} (huv : Adjacent u v)
+    (hf : ∀ i : OddFaceIndex, FiniteComponentAt i.1 (translate (phaseAnchor σ) ω)) :
+    ∃ r : ℝ, ∀ (I : Set ℝ) (M : ℕ)
+      (hI : (fun t : ℝ => t + 2) ⁻¹' I ⊆ Iic ((M : ℝ) + 1)),
+      (phaseField I M hI).toFun σ ω v - (phaseField I M hI).toFun σ ω u =
+        if r ∈ I then ((normalizedHeight ω v - normalizedHeight ω u : ℤ) : ℝ) else 0 := by
+  let z := phaseAnchor σ
+  let u' := u - z
+  let v' := v - z
+  let ω' := translate z ω
+  have h' : Adjacent u' v' := by
+    simpa only [u', v', sub_eq_add_neg] using ComponentTranslation.adjacent_add (-z) huv
+  have hheight (x y : Lattice) :
+      normalizedHeight ω' (x - z) - normalizedHeight ω' (y - z) =
+        normalizedHeight ω x - normalizedHeight ω y := by
+    simp only [ω', SquareIce.normalizedHeight_translate, sub_add_cancel]
+    ring
+  rcases evenFace_or_oddFace u' with he | ho
+  · refine ⟨1 + Metric.diam (filledPlanarRegion
+      (connectedComponentIn (embeddedAgreementEdges (normalizedHeight ω'))ᶜ
+        (Pick.toReal v'))), fun I M hI => ?_⟩
+    rw [phaseField_apply_eq_cylinder, phaseField_apply_eq_cylinder,
+      cylinder_sub_eq_masked_height I hI h' he hf, hheight]
+  · have he := evenFace_of_odd_adjacent (adjacent_symm h') ho
+    refine ⟨1 + Metric.diam (filledPlanarRegion
+      (connectedComponentIn (embeddedAgreementEdges (normalizedHeight ω'))ᶜ
+        (Pick.toReal u'))), fun I M hI => ?_⟩
+    have h := cylinder_sub_eq_masked_height I hI (adjacent_symm h') he hf
+    rw [hheight u v] at h
+    rw [phaseField_apply_eq_cylinder, phaseField_apply_eq_cylinder]
+    change _ = if _ ∈ I then _ else 0 at h
+    split_ifs at h ⊢ with hr <;> push_cast at h ⊢ <;> linarith only [h]
 
 end
 end SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff

@@ -1,0 +1,18 @@
+import SquareIce.InfiniteVolume.PhaseFullMassiveResponse
+import SquareIce.Components.RadiusCutoffCellData
+
+open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
+open SquareIce.ComponentBandBridge.RealRadiusCutoff
+
+#print axioms SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.exists_phaseField_increment_radius
+#print axioms planarRadiusMassiveResponse
+#print axioms tendsto_planarRadiusStreamOperator
+#print axioms tendsto_planarRadiusStreamForcing
+#print axioms phaseFullStream_skewAdjoint_of_finite_components
+#print axioms tendsto_planarRadiusMassiveResponse
+#print axioms phaseFullMassiveStreamCorrector_eq_evenLift
+#print axioms phaseFullMassiveStreamResponse_eq_two_re_inner
+#print axioms finite_range_phaseField
+#print axioms integral_tile_dualCellEnergy_eq
+#print axioms integral_dualCellEnergy_le_of_tiling
+#print axioms exists_radius_fixedCutoff_contraction

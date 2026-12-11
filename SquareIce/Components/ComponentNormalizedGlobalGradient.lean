@@ -142,7 +142,8 @@ noncomputable def globalNormalizedBandGradient {D : StationaryModel}
   ∑' i : OddFaceIndex, if B.IsActiveAt i v ω then
     normalizedSummand i v ω - normalizedSummand i u ω else 0
 
-private lemma dualRadius_eq_of_mem {h : Lattice → ℤ} {seed v : Lattice}
+/-- Two seeds in the same finite component have the same radius. -/
+lemma dualRadius_eq_of_mem {h : Lattice → ℤ} {seed v : Lattice}
     (hv : v ∈ complementComponent h seed)
     (hCv : (complementComponent h v).Finite)
     (hCs : (complementComponent h seed).Finite) :

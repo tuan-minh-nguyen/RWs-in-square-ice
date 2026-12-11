@@ -67,6 +67,7 @@ LOGS.mkdir(parents=True, exist_ok=True)
 AUDITS = [
     "Section3CitedInputsAudit.lean",
     "Sections45Audit.lean",
+    "RadiusCutoffResponseAudit.lean",
     "SixVertexCylinderExplorationAudit.lean",
     "SixVertexCylinderAlternatingAudit.lean",
     "SixVertexCylinderClusterAudit.lean",

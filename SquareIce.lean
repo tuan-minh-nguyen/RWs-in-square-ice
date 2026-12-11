@@ -678,6 +678,9 @@ import SquareIce.Components.RealPlanarRadiusIndependence
 import SquareIce.Components.EvenTorusPlanarRadiusIndependence
 import SquareIce.Components.RealPlanarRadiusMoments
 import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.InfiniteVolume.PlanarRadiusMassiveResponse
+import SquareIce.InfiniteVolume.PlanarRadiusMassiveStreamLimit
+import SquareIce.InfiniteVolume.PhaseFullMassiveResponse
 import SquareIce.Components.RealPlanarSameScaleCount
 import SquareIce.Analysis.RegularMikhlinPhaseL2
 import SquareIce.Probability.PhysicalSecondMomentEnvelope
@@ -2179,6 +2182,7 @@ import SquareIce.Analysis.O3NormalizedMomentClient
 import SquareIce.Analysis.O3NestedNormalizedContraction
 import SquareIce.Analysis.O3FiniteRangeFixedCutoff
 import SquareIce.Analysis.O3FixedCutoffUniform
+import SquareIce.Components.RadiusCutoffCellData
 import SquareIce.Analysis.O3ActualCellContractionStatistics
 import SquareIce.Analysis.O2QLowEight
 import SquareIce.Analysis.O2ActualQLowEight
