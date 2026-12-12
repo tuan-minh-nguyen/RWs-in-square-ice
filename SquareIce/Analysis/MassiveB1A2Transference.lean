@@ -258,15 +258,6 @@ theorem norm_convolutionOperator_massiveB1A2_apply_le
   exact norm_convolutionOperator_apply_le D p
     (summable_massiveB1A2LatticeKernel hμ) v
 
-#print axioms contDiff_periodicB1A2
-#print axioms summable_periodicKernel2_periodicB1A2
-#print axioms periodicKernel2_eq_mFourierCoeff_lift
-#print axioms massiveB1A2Kernel_eq_periodicKernel2
-#print axioms summable_massiveB1A2Kernel
-#print axioms massiveB1A2_convolutionOperator_apply
-#print axioms norm_convolutionOperator_massiveB1A2_le
-#print axioms norm_convolutionOperator_massiveB1A2_apply_le
-
 end
 
 end SquareIce.MassiveMultiplier

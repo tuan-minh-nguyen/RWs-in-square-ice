@@ -305,7 +305,3 @@ end SupportedFiniteLaw
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.tendsto_sum_iterateUpdates_pointMass_mul_of_period_of_irreducible
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.exists_periodic_positive_block_of_irreducible
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.tendsto_sum_iterateUpdates_pointMass_mul_of_period_of_updateConnected

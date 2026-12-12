@@ -295,12 +295,6 @@ theorem bondHalfPowerSum_le_eight_source_sq_mul_lowerMoment
       exact mul_le_mul_of_nonneg_left hlower (by positivity)
     _ = 8 * (n : ℝ) ^ 2 * β ^ 2 * bondShiftLowerMoment U n b f := by ring
 
-#print axioms orderedDirichletEnergy_cutoff_eq
-#print axioms orderedDirichletEnergy_cutoff_le
-#print axioms joinedDirichletEnergy_cutoff_le
-#print axioms bondShiftMomentSum_le_two_lowerMoment
-#print axioms bondHalfPowerSum_le_eight_source_sq_mul_lowerMoment
-
 end
 
 end SquareIce.CellGrid.Rect

@@ -2,7 +2,6 @@ import PicksTheorem.Pick
 import SquareIce.Components.ContinuousSquareAnnulusPolygon
 import SquareIce.TorusLimit.WiredAlternatingArm
 
-
 set_option maxHeartbeats 2000000
 
 open SquareIce SquareIce.Components
@@ -97,60 +96,6 @@ lemma eq_endpoint_of_even_mem_diagonal_segment {p u z : ℤ × ℤ}
     simpa [h, Pick.toReal, Prod.ext_iff] using heq.symm
   · right
     simpa [h, Pick.toReal, Prod.ext_iff] using heq.symm
-
-lemma coord_eq_of_sub_parameter {a b : ℤ} {s t : ℝ}
-    (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
-    (h : ((a - b : ℤ) : ℝ) = s - t ∨ ((a - b : ℤ) : ℝ) = t - s) :
-    a = b := by
-  have hlo : (-1 : ℝ) < ((a - b : ℤ) : ℝ) := by rcases h with h | h <;> rw [h] <;> linarith
-  have hhi : ((a - b : ℤ) : ℝ) < 1 := by rcases h with h | h <;> rw [h] <;> linarith
-  have hlo' : -1 < a - b := by exact_mod_cast hlo
-  have hhi' : a - b < 1 := by exact_mod_cast hhi
-  omega
-
-lemma coord_diff_eq_one_of_add_parameter {a b : ℤ} {s t : ℝ}
-    (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
-    (h : ((a - b : ℤ) : ℝ) = s + t ∨ ((a - b : ℤ) : ℝ) = -(s + t)) :
-    a - b = 1 ∨ b - a = 1 := by
-  have hpos : ((a - b : ℤ) : ℝ) ≠ 0 := by rcases h with h | h <;> rw [h] <;> nlinarith
-  have hmod : ((a - b : ℤ) : ℝ) < 2 ∧ (-2 : ℝ) < ((a - b : ℤ) : ℝ) := by
-    rcases h with h | h <;> rw [h] <;> constructor <;> nlinarith
-  rcases h with h | h
-  · left
-    have hlt : ((a - b : ℤ) : ℝ) < 2 := by rw [h]; nlinarith
-    have hg : (0 : ℝ) < ((a - b : ℤ) : ℝ) := by rw [h]; nlinarith
-    have hlt' : a - b < 2 := by exact_mod_cast hlt
-    have hg' : 0 < a - b := by exact_mod_cast hg
-    omega
-  · right
-    have hlt : ((b - a : ℤ) : ℝ) < 2 := by
-      have : ((b - a : ℤ) : ℝ) = s + t := by push_cast at h ⊢; nlinarith
-      rw [this]; nlinarith
-    have hg : (0 : ℝ) < ((b - a : ℤ) : ℝ) := by
-      have : ((b - a : ℤ) : ℝ) = s + t := by push_cast at h ⊢; nlinarith
-      rw [this]; nlinarith
-    have hlt' : b - a < 2 := by exact_mod_cast hlt
-    have hg' : 0 < b - a := by exact_mod_cast hg
-    omega
-
-lemma coord_sub_eq_one_of_add_parameter {a b : ℤ} {s t : ℝ}
-    (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
-    (h : ((a - b : ℤ) : ℝ) = s + t) : a - b = 1 := by
-  have hg : (0 : ℝ) < ((a - b : ℤ) : ℝ) := by rw [h]; nlinarith
-  have hl : ((a - b : ℤ) : ℝ) < 2 := by rw [h]; nlinarith
-  have hg' : 0 < a - b := by exact_mod_cast hg
-  have hl' : a - b < 2 := by exact_mod_cast hl
-  omega
-
-lemma coord_sub_eq_one_of_neg_add_parameter {a b : ℤ} {s t : ℝ}
-    (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
-    (h : ((a - b : ℤ) : ℝ) = -(s + t)) : b - a = 1 := by
-  have hrw : ((b - a : ℤ) : ℝ) = s + t := by push_cast at h ⊢; nlinarith
-  have hg : (0 : ℝ) < ((b - a : ℤ) : ℝ) := by rw [hrw]; nlinarith
-  have hl : ((b - a : ℤ) : ℝ) < 2 := by rw [hrw]; nlinarith
-  have hg' : 0 < b - a := by exact_mod_cast hg
-  have hl' : b - a < 2 := by exact_mod_cast hl
-  omega
 
 lemma even_diagonal_segment_intersection_eq_endpoint_or_same
     {u z v w : ℤ × ℤ}
@@ -322,7 +267,6 @@ theorem agreementCircuitPolygon_isSimple {h : ℤ × ℤ → ℤ} {κ : ℤ} {γ
   isSimple_of_injectiveDiagonalCycle (agreementCircuitPolygon_injectiveDiagonalCycle C)
 
 end SquareIce
-
 
 set_option maxHeartbeats 2000000
 

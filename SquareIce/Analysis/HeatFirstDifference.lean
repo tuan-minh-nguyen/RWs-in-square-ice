@@ -20,6 +20,4 @@ theorem classicalWalkKernel_firstDifference_le {s : ℝ} (hs : 0 ≤ s)
     (classicalWalkKernel_succ_le_nat hs) (classicalWalkKernel_nonneg hs)
     (tsum_classicalWalkKernel s) (classicalWalkKernel_zero_eq_returnAmplitude s) a
 
-#print axioms classicalWalkKernel_firstDifference_le
-
 end SquareIce.MassiveHeat

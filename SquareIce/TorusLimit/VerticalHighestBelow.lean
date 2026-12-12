@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.BacktrackingLowerEnvelopeFiniteEnergy
-import SquareIce.TorusLimit.FiniteGeometricHighestPathCounterexample
 
 set_option warningAsError true
 

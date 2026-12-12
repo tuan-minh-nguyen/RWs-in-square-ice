@@ -321,13 +321,6 @@ end
 end SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge
 
 
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.two_scaleSymmetric_hEnergy_trial_le_poincare_gradient
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.two_scaled_hMinusEnergy_actualResidual_le_poincare_gradient
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.two_scaled_hMinusEnergy_actualResidual_le_celiso_poincare
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.poincare_residual_coefficient_of_commonScale
-#print axioms SquareIce.InfiniteVolume.StationaryModel.abs_scaledMassiveResponse_sub_cellResponse_le_sqrt
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.abs_scaledMassiveResponse_sub_cellResponse_le_celiso_poincare_sqrt
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.TiledResidualArrowBridge.two_scaled_hMinusEnergy_actualResidual_le_celiso_commonScale
 
 
 namespace SquareIce.FullPlaneWalk
@@ -395,9 +388,6 @@ theorem not_eventually_dyadicCoarseBound_le_sqrtLog (C : ℝ) (N : ℕ) :
 end
 end SquareIce.FullPlaneWalk
 
-#print axioms SquareIce.FullPlaneWalk.massiveResponseTrace_dyadic_le_coarse
-#print axioms SquareIce.FullPlaneWalk.exists_dyadic_coarseBound_gt_sqrtLog
-#print axioms SquareIce.FullPlaneWalk.not_eventually_dyadicCoarseBound_le_sqrtLog
 
 
 namespace SquareIce.InfiniteVolume.StationaryCellTrial
@@ -445,5 +435,3 @@ theorem abs_tiledOffsetMassiveEnergy_sub_celiso_le_commonScale
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.abs_tiledOffsetMassiveEnergy_sub_celiso_le_commonScale

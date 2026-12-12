@@ -488,12 +488,6 @@ theorem tsum_reciprocalKernel_hoermander (s : ℤ) :
     _ = ∑' z : ℤ, hoermanderTail s z := by rw [hi]
     _ ≤ 4 := tsum_hoermanderTail_le s
 
-#print axioms DiscreteMikhlin.singularSawtooth_mikhlin_hypotheses
-#print axioms DiscreteMikhlin.periodicKernel_singularSawtooth
-#print axioms DiscreteMikhlin.summable_hoermanderTail
-#print axioms DiscreteMikhlin.tsum_hoermanderTail_le
-#print axioms DiscreteMikhlin.tsum_reciprocalKernel_hoermander
-
 end
 
 end DiscreteMikhlin

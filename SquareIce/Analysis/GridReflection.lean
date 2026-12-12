@@ -1,4 +1,4 @@
-import SquareIce.Analysis.CelisoCornerCounterexample
+import SquareIce.Analysis.CellEquivariance
 
 /-!
 # Oriented horizontal reflection of an arbitrary weighted rectangular cell

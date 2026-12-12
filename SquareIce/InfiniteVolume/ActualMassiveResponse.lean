@@ -191,14 +191,5 @@ theorem greenKubo_re_eq_massiveResponse_trace {lambda : ℝ}
   congr 1
   exact congrArg re (D.inner_phi_eq_correlation i _).symm
 
-#print axioms massiveResponse_eq_two_re_inner
-#print axioms dissipativeSkewPair_hEnergy
-#print axioms massiveResponse_eq_two_schurResponse
-#print axioms massiveResponse_isGreatest
-#print axioms massiveResponse_nonneg
-#print axioms massiveResponse_le_inv_mass
-#print axioms massiveResponse_mass_comparison
-#print axioms greenKubo_re_eq_massiveResponse_trace
-
 end
 end SquareIce.InfiniteVolume.StationaryModel

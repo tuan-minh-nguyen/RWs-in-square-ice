@@ -1,7 +1,0 @@
-import SquareIce.Analysis.SmoothPeriodicResolvent
-
-#print axioms DiscreteMikhlin.periodicMixedThird_of_contDiff
-#print axioms DiscreteMikhlin.summable_periodicKernel2_contDiff
-#print axioms SquareIce.MassiveHeat.summable_periodicKernel2_massiveWalkPeriodicSymbol
-#print axioms SquareIce.MassiveHeat.norm_finiteKernelConvolution_massiveWalkPeriodicSymbol_le
-#print axioms SquareIce.MassiveHeat.norm_convolutionOperator_massiveWalkPeriodicSymbol_le

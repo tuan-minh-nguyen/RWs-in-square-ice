@@ -232,14 +232,6 @@ theorem measure_count_reciprocalOperator_farField_levelSet_le
       gcongr
       exact lintegral_count_reciprocalOperator_farField_le s a c R hs ha
 
-#print axioms DiscreteMikhlin.finiteReciprocalConvolution_eq_centered
-#print axioms DiscreteMikhlin.finset_sum_norm_centeredReciprocalConvolution_farField_le
-#print axioms DiscreteMikhlin.summable_norm_finiteReciprocalConvolution_farField
-#print axioms DiscreteMikhlin.tsum_norm_finiteReciprocalConvolution_farField_le
-#print axioms DiscreteMikhlin.tsum_norm_reciprocalOperator_farField_le
-#print axioms DiscreteMikhlin.lintegral_count_reciprocalOperator_farField_le
-#print axioms DiscreteMikhlin.measure_count_reciprocalOperator_farField_levelSet_le
-
 end
 
 end DiscreteMikhlin

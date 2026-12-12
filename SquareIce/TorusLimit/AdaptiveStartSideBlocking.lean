@@ -2,7 +2,7 @@ import SquareIce.TorusLimit.OrderedPairDecrement
 import SquareIce.TorusLimit.HighestOrderedExploration
 import SquareIce.TorusLimit.ZeroWindingAdaptiveExteriorDLR
 import SquareIce.TorusLimit.WiredRadiusCalibration
-import SquareIce.TorusLimit.ZeroWindingBandOpenSupport
+import SquareIce.TorusLimit.FiniteDLROpenSupport
 
 /-!
 # An actual adaptive start-side blocker for ordered square-ice crossings

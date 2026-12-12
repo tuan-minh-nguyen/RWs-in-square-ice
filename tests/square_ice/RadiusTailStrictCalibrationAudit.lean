@@ -1,8 +1,0 @@
-import SquareIce.TorusLimit.RadiusTailStrictCalibration
-
-#print axioms SquareIce.TorusLimit.flatOdd_alternatingArmNumber
-#print axioms SquareIce.TorusLimit.flatOdd_cutArmCounter
-#print axioms SquareIce.TorusLimit.flatOdd_armEventWeight_empty
-#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_radiusTail_lt_cutArmTail
-#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_radiusTail_add_flatOdd_gap_le_cutArmTail
-#print axioms SquareIce.TorusLimit.integral_absoluteRadiusTail_lt_scaledCutArmTail

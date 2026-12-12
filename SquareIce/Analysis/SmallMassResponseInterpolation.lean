@@ -253,11 +253,5 @@ theorem mainMomentStatement_fullPlane_of_responseSequence
   exact mainMomentStatement_fullPlane_of_massiveResponse D start hK
     hlambda1 hlambda1_half hbridge hresponse1
 
-#print axioms exists_mass_ladder_bracket
-#print axioms massiveResponseTrace_mass_sandwich
-#print axioms mass_ladder_log_bounds
-#print axioms smallMassMassiveResponseLogBounds_of_sequence
-#print axioms mainMomentStatement_fullPlane_of_responseSequence
-
 end
 end SquareIce.FullPlaneWalk

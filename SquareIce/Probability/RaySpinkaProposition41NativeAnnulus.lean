@@ -1,23 +1,10 @@
-import SquareIce.Probability.RaySpinkaProposition41AnnulusGeometryClient
+import SquareIce.Probability.RaySpinkaProposition41AnnulusGeometry
 
 set_option warningAsError true
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 10000
 
-/-!
-# Actual native one-scale annulus applicability
-
-The accepted counterexample to the unrestricted count comparison uses an outer
-box contained in the selected loop domain. This file tests the complementary
-regime on the same genuine selected multiscale-cone trace. At the literal
-source scale `a = 3`, the root does not contain the outer box. We prove that
-the selected circuit has the complete diamond boundary as its vertex set and
-exhibit an actual circuit vertex in the annulus.
-
-The fuel-one trace is not asserted to be stopped. No all-scale comparison,
-complete-loop-count mass, source probability estimate, or protected return is
-claimed.
--/
+/-! We compare the diamond and the square in the annulus estimates of Ray and Spinka, Proposition 4.1. -/
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory
@@ -27,7 +14,6 @@ namespace SquareIce.RaySpinka.Proposition41NativeAnnulus
 open SquareIce SquareIce.RaySpinka
 open SquareIce.RaySpinka.Proposition41StoppedApplicability
 open SquareIce.RaySpinka.Proposition41AnnulusGeometry
-open SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client
 open LoopGeometry
 
 noncomputable section
@@ -191,96 +177,6 @@ theorem no_outer_to_inner_jump_diagonal_vertexBox_zero {inner outer : ℕ}
       · exact Or.inr (Nat.lt_of_not_ge h₂)
     · exact Or.inl (Nat.lt_of_not_ge h₁)
   rcases ha' with ha' | ha' <;> omega
-
-/-- At source aspect ratio `a = 3`, the outer square is not contained in the
-actual parent domain. -/
-theorem sourceScaleObstruction_root_not_contains_a_three (k : ℕ) (hk : 0 < k) :
-    ¬vertexBox 0 (2 ^ 3 * k) ⊆ (sourceScaleObstructionRoot k).certificate.enclosed := by
-  change ¬vertexBox 0 (2 ^ 3 * k) ⊆ diamond (4 * k + 4)
-  have hp : 2 ^ 3 * k = 8 * k := by ring
-  rw [hp]
-  apply not_vertexBox_zero_subset_diamond
-  omega
-
-/-- The actual selected first child meets the `a = 3` annulus at its east
-boundary vertex. -/
-theorem sourceScaleObstruction_annulusIntersection_a_three (k : ℕ) (hk : 0 < k) :
-    ∃ (γ : LoopGeometry 0)
-      (hElig : EssentialChildGeometry γ (sourceScaleObstructionRoot k)),
-      genuineEssentialTrace 1 (sourceScaleObstructionRoot k) =
-        [EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k) hElig] ∧
-      LoopIntersectsAnnulus (vertexBox 0 k) (vertexBox 0 (2 ^ 3 * k))
-        (EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k) hElig) := by
-  obtain ⟨γ, hElig, htrace, hdom, hcircuit⟩ :=
-    exists_sourceScaleObstruction_first_loop k hk
-  refine ⟨γ, hElig, htrace, ?_⟩
-  let e : ℤ × ℤ := (((4 * k + 2 : ℕ) : ℤ), 0)
-  have heboundary : e ∈ repeatedCircuit (4 * k + 2) :=
-    east_mem_repeatedCircuit (4 * k + 2)
-  have he : e ∈ γ.circuit :=
-    mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond
-      hdom hcircuit heboundary
-  refine ⟨e, he, ?_, ?_⟩
-  · have hp : 2 ^ 3 * k = 8 * k := by ring
-    rw [hp]
-    exact east_mem_vertexBox_zero (by omega)
-  · exact east_not_mem_vertexBox_zero (by omega)
-
-/-- The valid root-non-enclosure regime really does repair the one-scale
-comparison on the actual native trace used by the old counterexample. -/
-theorem sourceScaleObstruction_outsideCount_le_annulusIntersectionCount_a_three
-    (k : ℕ) (hk : 200 ≤ k) :
-    outsideCount (vertexBox 0 k)
-        (genuineDomainTrace 1 (sourceScaleObstructionRoot k)) ≤
-      annulusIntersectionCount (vertexBox 0 k) (vertexBox 0 (2 ^ 3 * k))
-        (genuineEssentialTrace 1 (sourceScaleObstructionRoot k)) := by
-  obtain ⟨γ, hElig, htrace, hcross⟩ :=
-    sourceScaleObstruction_annulusIntersection_a_three k (by omega)
-  apply outsideCount_le_annulusIntersectionCount_of_root_not_contains
-    (vertexBox 0 k) (vertexBox 0 (2 ^ 3 * k)) 1 (sourceScaleObstructionRoot k)
-    (sourceScaleObstruction_root_not_contains_a_three k (by omega))
-  intro δ hδ _hout _hnouter
-  rw [htrace] at hδ
-  simp only [List.mem_singleton] at hδ
-  subst δ
-  exact hcross
-
-/-- The same selected child is an outside loop and contributes exactly one to
-both counts at the valid scale. -/
-theorem sourceScaleObstruction_counts_eq_one_a_three (k : ℕ) (hk : 0 < k) :
-    ∃ (γ : LoopGeometry 0)
-      (hElig : EssentialChildGeometry γ (sourceScaleObstructionRoot k)),
-      genuineEssentialTrace 1 (sourceScaleObstructionRoot k) =
-        [EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k) hElig] ∧
-      outsideCount (vertexBox 0 k)
-        (essentialDomains [EssentialLoopDatum.ofGeometry γ
-          (sourceScaleObstructionRoot k) hElig]) = 1 ∧
-      annulusIntersectionCount (vertexBox 0 k) (vertexBox 0 (2 ^ 3 * k))
-        [EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k) hElig] = 1 := by
-  obtain ⟨γ, hElig, htrace, hdom, hcircuit⟩ :=
-    exists_sourceScaleObstruction_first_loop k hk
-  have hout : ¬(EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k)
-      hElig).certificate.enclosed ⊆ vertexBox 0 k := by
-    change ¬γ.enclosed ⊆ vertexBox 0 k
-    rw [hdom]
-    exact not_diamond_subset_vertexBox_zero (by omega)
-  let e : ℤ × ℤ := (((4 * k + 2 : ℕ) : ℤ), 0)
-  have he : e ∈ γ.circuit :=
-    mem_circuit_of_mem_repeatedCircuit_of_enclosed_eq_diamond
-      hdom hcircuit (east_mem_repeatedCircuit (4 * k + 2))
-  have hcross : LoopIntersectsAnnulus (vertexBox 0 k) (vertexBox 0 (2 ^ 3 * k))
-      (EssentialLoopDatum.ofGeometry γ (sourceScaleObstructionRoot k) hElig) := by
-    refine ⟨e, he, ?_, east_not_mem_vertexBox_zero (by omega)⟩
-    have hp : 2 ^ 3 * k = 8 * k := by ring
-    rw [hp]
-    exact east_mem_vertexBox_zero (by omega)
-  refine ⟨γ, hElig, htrace, ?_, ?_⟩
-  · rw [outsideCount_essentialDomains]
-    simp only [List.countP_cons, List.countP_nil, hout]
-    norm_num
-  · simp only [annulusIntersectionCount, List.countP_cons, List.countP_nil,
-      hcross]
-    norm_num
 
 end
 end SquareIce.RaySpinka.Proposition41NativeAnnulus

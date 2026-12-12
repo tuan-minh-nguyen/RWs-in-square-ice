@@ -658,31 +658,6 @@ theorem convolutionOperator_periodicSecondSymbol1_apply
       (contDiff_periodicSecondSymbol1 hμ)
       (periodic_x_periodicSecondSymbol1 μ) (periodic_y_periodicSecondSymbol1 μ)) v
 
-#print axioms periodicSecondSymbol1_eq_paper
-#print axioms periodicSecondSymbol2_eq_paper
-#print axioms periodicB2A1_eq_paper
-#print axioms periodicSecondSymbol1_eq_sqrt_mul
-#print axioms periodicB2A1_eq_neg_swap
-#print axioms periodic_x_periodicSecondSymbol1
-#print axioms periodic_y_periodicSecondSymbol1
-#print axioms periodic_x_periodicB2A1
-#print axioms contDiff_periodicSecondSymbol1
-#print axioms contDiff_periodicSecondSymbol2
-#print axioms contDiff_periodicB2A1
-#print axioms periodicSecondSymbol1Kernel_eq_periodicKernel2
-#print axioms periodicB2A1Kernel_eq_periodicKernel2
-#print axioms summable_periodicKernel2_periodicSecondSymbol1
-#print axioms summable_periodicKernel2_periodicSecondSymbol2
-#print axioms summable_periodicKernel2_periodicB2A1
-#print axioms periodicKernel2_periodicSecondSymbol1_eq_sqrt_mul
-#print axioms tsum_norm_periodicKernel2_periodicSecondSymbol1
-#print axioms norm_periodicSecondSymbol1_le
-#print axioms norm_periodicSecondSymbol2_le
-#print axioms norm_convolutionOperator_periodicSecondSymbol1_le
-#print axioms norm_convolutionOperator_periodicSecondSymbol2_le
-#print axioms norm_convolutionOperator_periodicB2A1_le
-#print axioms norm_convolutionOperator_periodicSecondSymbol1_le_sqrt_mul
-
 end
 
 end MassiveMultiplier

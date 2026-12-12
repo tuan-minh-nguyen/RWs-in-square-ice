@@ -105,9 +105,6 @@ theorem fourToTwo_environmentMarginalTrialL4 (D : StationaryModel)
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
 
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.measurable_environmentMarginalTrialValue
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.norm_environmentMarginalTrialValue_le
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.fourToTwo_environmentMarginalTrialL4
 
 
 namespace SquareIce.InfiniteVolume.StationaryCellTrial
@@ -232,9 +229,3 @@ theorem environmentMarginalBridge_scaledStreamResidual_hdecomp_two_lambda
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.tiledCutoffFace_eq_actualCutoffFace
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.cutoffForcing_eq_actualStreamForcing
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalTail_eq_omittedResidual
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_scaledStreamResidual_hdecomp_omittedResidual
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_scaledStreamResidual_hdecomp_two_lambda

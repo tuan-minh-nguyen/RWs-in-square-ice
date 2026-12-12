@@ -450,9 +450,6 @@ theorem czOperator_half_weak_1_1 :
     HasBoundedWeakType (czOperator reciprocalCZKernel 2⁻¹) 1 1 volume volume (C10_0_3 4) :=
   czOperator_weak_1_1 (by norm_num) (by norm_num) czOperator_half_hasBoundedStrongType
 
-#print axioms czOperator_half_hasBoundedStrongType
-#print axioms czOperator_half_weak_1_1
-
 end
 
 end DiscreteMikhlin

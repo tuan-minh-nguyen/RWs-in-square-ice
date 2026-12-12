@@ -1,5 +1,0 @@
-import SquareIce.TorusLimit.CommonLawSourceRealizationClient
-
-#print axioms SquareIce.UnpinnedDKKLM.noJordanCircuit_tail_of_source
-#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawSourceRealization.commonLimit_nativeRealization_of_source
-#print axioms SquareIce.TorusLimit.O1PhysicalCoherentCommonPlane.commonLimit_physicalCoherentCommonPlaneStatistics_of_source

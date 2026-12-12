@@ -166,7 +166,7 @@ theorem crossesFrom_start_of_circuitInAnnulus_contactWindow
       change γ.length - 1 - W.s ≤ γ.length - 1 - W.e
       omega
     have hcross := crossesFrom_start_of_contactWindow_forward
-      (TorusLimit.DKKLMPolarExplored.ProgressEnvelope.signedAgreementPath_reverse hp.path)
+      (signedAgreementPath_reverse hp.path)
       WR hseR hRorder
     have hsVal : γ.length - 1 - (γ.length - 1 - W.s) = W.s := by
       have := W.hs

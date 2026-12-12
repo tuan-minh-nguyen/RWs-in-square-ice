@@ -14,10 +14,6 @@ scale term is exactly `r²*sCell⁶/2^n`.  Paper radius decay with exponent
 majorant and a Basel bound for every tail.  The same bound applies to the
 literal changing-field annealed corrected fourth-jump errors.
 
-The final definitions give a saturated scale pair at `k=1`.  Its sextic scale
-term is exactly `1/(n+1)`, hence is not summable.  This is a counterexample to
-dropping the hypothesis `2 ≤ k` in the real-valued scale mechanism, not a
-square-cell, square-ice-law, quenched-path or tightness counterexample.
 -/
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
@@ -260,93 +256,6 @@ theorem summable_and_tsum_dyadicChangingFieldError_le_sexticScale_pi_sq
     summable_and_tsum_dyadicChangingFieldError_tail_le_sexticScale
       D G U ν hν qP qQ start r sCell s k hk hK hm hCradius hradiusC
       hsCell hs hsharpP hsharpQ hcompare hradius hqsize 0
-
-/-- Saturated real-valued radius for the sextic scale mechanism at `k=1`.
-The square root is on the actual dyadic time, not on a cell law. -/
-noncomputable def saturatedSexticRadius (n : ℕ) : ℝ :=
-  Real.sqrt ((2 : ℝ) ^ n) / ((n : ℝ) + 1) ^ 2
-
-/-- The companion amplitude has squared value exactly `n+1`. -/
-noncomputable def saturatedSexticAmplitude (n : ℕ) : ℝ :=
-  Real.sqrt ((n : ℝ) + 1)
-
-lemma saturatedSexticAmplitude_pos (n : ℕ) : 0 < saturatedSexticAmplitude n := by
-  exact Real.sqrt_pos.mpr (by positivity)
-
-lemma saturatedSexticAmplitude_sq (n : ℕ) :
-    saturatedSexticAmplitude n ^ 2 = (n : ℝ) + 1 := by
-  exact Real.sq_sqrt (by positivity)
-
-/-- The saturated pair satisfies the `k=1` radius-decay hypothesis with
-unit constants, by equality. -/
-theorem saturatedSexticRadius_decay_k_one (n : ℕ) :
-    saturatedSexticRadius n ^ 2 / (2 : ℝ) ^ n =
-      1 * (saturatedSexticAmplitude n ^ (2 * (1 + 3)))⁻¹ := by
-  have hT : (0 : ℝ) ≤ (2 : ℝ) ^ n := by positivity
-  have hx : (n : ℝ) + 1 ≠ 0 := by positivity
-  rw [saturatedSexticRadius, div_pow, Real.sq_sqrt hT]
-  norm_num only [Nat.reduceAdd, mul_one]
-  rw [show saturatedSexticAmplitude n ^ 8 =
-    ((n : ℝ) + 1) ^ 4 by
-      calc
-        saturatedSexticAmplitude n ^ 8 =
-            (saturatedSexticAmplitude n ^ 2) ^ 4 := by ring
-        _ = ((n : ℝ) + 1) ^ 4 := by rw [saturatedSexticAmplitude_sq]]
-  field_simp
-
-/-- The saturated amplitude also satisfies the unit lower-growth hypothesis,
-again by equality. -/
-theorem saturatedSexticAmplitude_growth (n : ℕ) :
-    1 * ((n : ℝ) + 1) ≤ saturatedSexticAmplitude n ^ 2 := by
-  rw [saturatedSexticAmplitude_sq, one_mul]
-
-/-- At `k=1` saturation, the native sextic scale term is exactly the shifted
-harmonic summand. -/
-theorem saturatedSexticScaleTerm_eq_harmonic (n : ℕ) :
-    saturatedSexticRadius n ^ 2 * saturatedSexticAmplitude n ^ 6 /
-      (2 : ℝ) ^ n = 1 / ((n : ℝ) + 1) := by
-  have hT : (0 : ℝ) ≤ (2 : ℝ) ^ n := by positivity
-  have hT0 : (2 : ℝ) ^ n ≠ 0 := by positivity
-  have hx : (n : ℝ) + 1 ≠ 0 := by positivity
-  rw [saturatedSexticRadius, div_pow, Real.sq_sqrt hT]
-  rw [show saturatedSexticAmplitude n ^ 6 =
-    ((n : ℝ) + 1) ^ 3 by
-      calc
-        saturatedSexticAmplitude n ^ 6 =
-            (saturatedSexticAmplitude n ^ 2) ^ 3 := by ring
-        _ = ((n : ℝ) + 1) ^ 3 := by rw [saturatedSexticAmplitude_sq]]
-  field_simp
-
-/-- Consequently the scale theorem cannot be extended to `k=1` without a
-stronger radius or amplitude input. -/
-theorem not_summable_saturatedSexticScaleTerm :
-    ¬ Summable (fun n : ℕ => saturatedSexticRadius n ^ 2 *
-      saturatedSexticAmplitude n ^ 6 / (2 : ℝ) ^ n) := by
-  rw [show (fun n : ℕ => saturatedSexticRadius n ^ 2 *
-      saturatedSexticAmplitude n ^ 6 / (2 : ℝ) ^ n) =
-      (fun n : ℕ => 1 / ((n : ℝ) + 1)) by
-    funext n
-    exact saturatedSexticScaleTerm_eq_harmonic n]
-  have hshift : ¬ Summable (fun n : ℕ => 1 / ((n + 1 : ℕ) : ℝ)) := by
-    exact mt (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ)) 1).mp
-      Real.not_summable_one_div_natCast
-  simpa only [Nat.cast_add, Nat.cast_one] using hshift
-
-/-- Packaged form of the sharpness witness: unit-constant positivity,
-radius-decay and amplitude-growth hypotheses all hold at `k=1`, while the
-native sextic scale series diverges. -/
-theorem saturatedSextic_k_one_counterexample :
-    ∃ N sCell : ℕ → ℝ,
-      (∀ n, 0 < sCell n) ∧
-      (∀ n, N n ^ 2 / (2 : ℝ) ^ n ≤
-        1 * (sCell n ^ (2 * (1 + 3)))⁻¹) ∧
-      (∀ n : ℕ, 1 * ((n : ℝ) + 1) ≤ sCell n ^ 2) ∧
-      ¬ Summable (fun n : ℕ => N n ^ 2 * sCell n ^ 6 / (2 : ℝ) ^ n) := by
-  refine ⟨saturatedSexticRadius, saturatedSexticAmplitude,
-    saturatedSexticAmplitude_pos, ?_, saturatedSexticAmplitude_growth,
-    not_summable_saturatedSexticScaleTerm⟩
-  intro n
-  exact (saturatedSexticRadius_decay_k_one n).le
 
 end
 end SquareIce.FullPlaneWalk

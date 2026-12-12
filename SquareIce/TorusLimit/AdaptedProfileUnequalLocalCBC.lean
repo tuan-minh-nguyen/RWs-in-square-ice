@@ -255,11 +255,3 @@ theorem optionalLowerMass_counter_trace :
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.adaptedCondition_upper_of_ne_commonNeighbours
-#print axioms SquareIce.TorusLimit.adaptedCondition_lower_of_ne_commonNeighbours
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_nonnegativeOrder_commonNeighbours_ne
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_nonnegativeOrder_commonNeighbours_le
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_nonnegativeOrder_commonNeighbours_of_not_mem
-#print axioms SquareIce.TorusLimit.positiveFourTenBoundaryData_order
-#print axioms SquareIce.TorusLimit.optionalLowerMass_counter_trace

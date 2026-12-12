@@ -312,12 +312,5 @@ theorem summable_and_tsum_massiveSecondDifferenceKernel_weighted
   rw [hfun] at h
   exact h
 
-#print axioms summable_and_tsum_massiveGeneratingCoefficient
-#print axioms summable_massiveWalkKernel
-#print axioms tsum_massiveWalkKernel
-#print axioms summable_and_tsum_weightedDifference
-#print axioms summable_and_tsum_massiveFirstDifferenceKernel_weighted
-#print axioms summable_and_tsum_massiveSecondDifferenceKernel_weighted
-
 end
 end SquareIce.MassiveHeat

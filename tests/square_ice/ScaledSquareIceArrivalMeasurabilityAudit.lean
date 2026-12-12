@@ -1,7 +1,0 @@
-import SquareIce.Probability.ScaledSquareIceArrivalMeasurability
-
-#check @SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_of_pos
-#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_of_pos
-
-#check @SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath
-#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath

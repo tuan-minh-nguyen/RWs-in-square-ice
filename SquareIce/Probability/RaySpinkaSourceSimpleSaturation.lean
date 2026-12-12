@@ -5,19 +5,12 @@ set_option maxHeartbeats 800000
 set_option maxRecDepth 10000
 
 /-!
-# Saturation on the genuine source-simple catalogue
+# Resampling inside an outermost simple diagonal circuit
 
-The previous raw-catalogue simplicity premise is not used.  Instead the
-specified revealed circuit is assumed to be source-simple and outermost against
-all raw eligible competitors before resampling.  That hypothesis is inhabited
-by the existing radius-six/radius-four client.  Only competitors after
-resampling need to be source-simple.  The old rerouting construction remains a
-raw `LoopGeometry`; raw outermostness, not an unsupported canonicalization,
-contains it.
-
-The private geometric lemmas below are the checked proof components from
-`RaySpinkaAdaptiveShellSaturation`, kept in a separate namespace so their exact
-restricted preconditions can be changed without altering the old interface.
+Following Ray–Spinka, Section 4.1, we fix the level of the circuit and
+the heights outside it. We assume that the circuit encloses every eligible
+child before resampling. We prove that after resampling it still encloses
+every eligible simple diagonal circuit.
 -/
 
 namespace SquareIce.RaySpinka.SourceSimpleSaturation
@@ -612,7 +605,7 @@ theorem exists_sourceSimpleOutermost_shellResampling {h h' : ℤ × ℤ → ℤ}
   exact ⟨ε, hnext, hdom, hlevel.trans (circuitHeight_eq_of_shellResampling hR)⟩
 
 /-- One-step source-simple selector saturation on the actual integrated shell
-fibre.  No raw `SimpleDiagonalChildrenOnly` premise occurs. -/
+fibre. -/
 theorem exists_sourceSimpleOutermost_shellFiber {γ δ : LoopGeometry v}
     (a : (γ.enclosed : Set (ℤ × ℤ))) (H : ℤ) (hH : H % 2 = 0)
     (h₀ : InteriorExtension γ a H)

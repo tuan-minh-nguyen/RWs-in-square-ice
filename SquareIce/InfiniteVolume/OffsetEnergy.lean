@@ -966,25 +966,5 @@ theorem integral_localPrimalMinimizer_energy (D : StationaryModel)
       simp
     _ = _ := by rw [integral_tiledGradient_energy]
 
-#print axioms localPrimalMinimizer_norm_sq
-#print axioms integral_localPrimalMinimizer_energy
-
-#print axioms sum_coordWeight_cast
-#print axioms offsetCast_cellAnchor
-#print axioms tiledPotentialValue_cellVertexPoint
-#print axioms FiniteRangeJointField.integral_atCellVertex
-#print axioms FiniteRangeJointField.integral_cellVertexForm
-#print axioms FiniteRangeJointField.integral_cellHEdgeForm
-#print axioms FiniteRangeJointField.integral_cellVEdgeForm
-#print axioms tiledGradientValue_translate
-#print axioms tiledGradient_cellHEdgePoint
-#print axioms tiledGradient_cellVEdgePoint
-#print axioms integral_tiledPotential_vertexInner
-#print axioms integral_tiledGradient_energy
-#print axioms integral_tiledGradientValue_zero
-#print axioms integral_tiledGradientValue_one
-#print axioms stationary_tiledPotential_sq_le_gradient
-
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial

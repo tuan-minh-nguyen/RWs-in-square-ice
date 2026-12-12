@@ -301,9 +301,4 @@ theorem weightedHalfPowerSum_le_generatorPairing [DecidableEq ι]
   exact mul_le_mul_of_nonneg_left (qconv_even n hb)
     (mul_nonneg (hm x) (offDiag_nonneg L hL x y))
 
-#print axioms tangentPowDefect_nonneg
-#print axioms weightedBregmanSum_eq_generatorPairing
-#print axioms weightedHalfPowerSum_le_generatorPairing
-#print axioms qconv_even
-
 end SquareIce.CellMoserConvex

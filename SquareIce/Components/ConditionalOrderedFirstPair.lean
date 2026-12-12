@@ -205,14 +205,5 @@ theorem uniform_conditional_hasOrderedCrossings_east_le
     _ ≤ ENNReal.ofReal (1 - ((k : ℝ) ^ (48 * n + 1))⁻¹) := by
       exact ENNReal.ofReal_le_ofReal hexpect
 
-
-#print axioms not_hasOrderedCrossings_east_of_leftBoundaryAllPlus
-#print axioms expect_hasOrderedCrossings_east_le_one_sub_inv_pow
-#print axioms expect_hasOrderedCrossings_east_lt_one
-#print axioms uniform_inter_div_eq_card_div
-#print axioms uniform_subtype_expect_indicator_eq_card_div
-#print axioms conditioned_expect_hasOrderedCrossings_east_le
-#print axioms uniform_conditional_hasOrderedCrossings_east_le
-
 end
 end SquareIce.CrossingFirstMoment.OrderedFirstPair

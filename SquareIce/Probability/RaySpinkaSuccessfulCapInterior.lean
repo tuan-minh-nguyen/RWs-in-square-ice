@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaCoherentProtectedObstruction
+import SquareIce.Probability.PositiveRetainedTwoSearch
 
 set_option warningAsError true
 
@@ -32,11 +32,30 @@ open SquareIce.RaySpinka.MaximalDomainSelectionFibre
 open SquareIce.RaySpinka.MaximalDomainCommonInteriorClient
 open SquareIce.RaySpinka.RetainedHistorySecondOutsideIn
 open SquareIce.RaySpinka.PositiveRetainedTwoSearch
-open SquareIce.RaySpinka.CoherentProtectedProcess
 
 noncomputable section
 local instance successfulCapPropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
+
+/-- The literal two-search common-cap event, read from the retained history:
+both actual selectors choose the same cap, both searches have stopped, and its
+whole boundary has been observed.  The two charged fields are not inspected. -/
+def twoSearchCommonCapSuccess {D E : Finset Lattice} {M : ℕ}
+    [Admissible (boundedSignedData (D := (D : Set Lattice)) M)]
+    (hED : E ⊆ D) (hF : FiniteAlternating.FiniteSimplyConnected E)
+    (a root : Lattice) (ha : a ∉ E) : ℕ →
+      (OrderedObservationState (D : Set Lattice) M ×
+        AmbientSigned (D := (D : Set Lattice)) (M := M) ×
+        AmbientSigned (D := (D : Set Lattice)) (M := M)) → Prop :=
+  fun _ ω =>
+    possible E hF a root ha (fun _ => True) (fun z => z = 0) ω.1 = some E ∧
+    secondPossible (fun _ hv => hED hv) hF a root ha
+      (fun _ => True) (fun z => z = 0) ω.1 = some E ∧
+    nextSite E (fun _ hv => hED hv) hF a root ha
+      (fun _ => True) (fun z => z = 0) ω.1 = none ∧
+    secondNextSite (fun _ hv => hED hv) hF a root ha
+      (fun _ => True) (fun z => z = 0) ω.1 = none ∧
+    bd E ⊆ observedIn E ω.1
 
 section SharedInterior
 

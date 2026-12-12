@@ -301,16 +301,6 @@ theorem grid_shearedCoarseMatrix4_le_majorant
   exact ShortInterval.shearedCellMatrix_le_majorant _
     (grid_coarseMatrix4_isSymm U h ν hν) c
 
-#print axioms meanMap_cellOperator_primalMinimizer
-#print axioms hasDerivAt_coarseQuadratic_direction
-#print axioms mean_correctorFlux
-#print axioms coarseMatrix4_isSymm
-#print axioms coarseMatrix4_posSemidef
-#print axioms grid_celflux
-#print axioms grid_celflux_scaled
-#print axioms grid_coarseMatrix4_entry_eq_mean
-#print axioms grid_shearedCoarseMatrix4_le_majorant
-
 end
 end Grid
 end Response

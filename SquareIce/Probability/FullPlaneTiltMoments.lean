@@ -352,11 +352,3 @@ theorem sum_neg_deriv_deriv_timeCharacteristic_zero
 
 end
 end SquareIce.FullPlaneWalk
-
-#print axioms SquareIce.FullPlaneWalk.timeCharacteristic_eq_integral_timeDisplacementLaw
-#print axioms SquareIce.FullPlaneWalk.timeCharacteristic_eq_poisson_mixture
-#print axioms SquareIce.FullPlaneWalk.hasDerivAt_timeCharacteristic_update
-#print axioms SquareIce.FullPlaneWalk.hasDerivAt_timePhaseFirst_update
-#print axioms SquareIce.FullPlaneWalk.neg_deriv_deriv_timeCharacteristic_zero
-#print axioms SquareIce.FullPlaneWalk.deriv_timeCharacteristic_zero
-#print axioms SquareIce.FullPlaneWalk.sum_neg_deriv_deriv_timeCharacteristic_zero

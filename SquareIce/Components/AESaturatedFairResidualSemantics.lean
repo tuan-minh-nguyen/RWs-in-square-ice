@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Components.AEChangingCellResidualDirectDefectScalar
 import SquareIce.Components.AESaturatedFairPhysical
-import SquareIce.Components.AESaturatedFairMeanCellClient
+import SquareIce.Components.AESaturatedFairMeanCell
 
 set_option maxHeartbeats 800000
 
@@ -29,7 +29,6 @@ open SquareIce.CelisoDuality.AEFourfoldChangingCell
 open SquareIce.CelisoReversal.AEPhaseResponse
 open SquareIce.CelisoDuality.AEChangingCellResidual
 open SquareIce.CelisoDuality.AEChangingCellResidual.AreaGluing
-open SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient
 open SquareIce.CelisoReflection.GridTranspose
 open SquareIce.CelisoDuality.AESaturatedFairMeanCell
 open SquareIce.CelisoDuality.AESaturatedFairPhysical
@@ -517,60 +516,5 @@ theorem fairDefect_pos_of_residual_integral_pos_one
     mul_nonpos_of_nonneg_of_nonpos hsbar.le hd0
   linarith
 
-
-namespace Client
-
-/-- Both matched residual decompositions on the common augmented finite law. -/
-theorem symmetricBand_zero_matched_residual_semantics_client
-    (j : Fin 2) (x : Lattice) :
-    let B := symmetricBand 0
-    let hN : 0 < 2 := by norm_num
-    let ν : ℝ := 1
-    let hν : 0 < ν := by norm_num
-    let s := AESaturatedFairPhysical.fairSbar B hN ν hν
-    let d := AESaturatedFairPhysical.fairDefect B hN ν hν
-    let p := ![AEObservableResponse.e0, AEObservableResponse.e1] j
-    let P := FiniteCell.pair p (s • p)
-    let U := squareRect 2 hN
-    Nonempty OddFaceIndex ∧
-    (∀ k : OddFaceIndex, ∀ᵐ ω ∂symmetricModel.π, FiniteComponentAt k.1 ω) ∧
-    B.IsSeedSaturated ∧
-    0 < s ∧
-    0 ≤ d ∧
-    ν * ((∫ a, (augmentedResidualZValue B U ν hν P 0 a x) ^ 2
-        ∂(law symmetricModel).prod (offsetLaw U)) +
-      (∫ a, augmentedSeamZeroSqGap B U ν hν P a x
-        ∂(law symmetricModel).prod (offsetLaw U)) +
-      (∫ a, augmentedHorizontalTransverseEnergy B U ν hν P a ∂law symmetricModel)) =
-      s * d / 2 ∧
-    ν * ((∫ a, (augmentedResidualZValue B U ν hν P 1 a x) ^ 2
-        ∂(law symmetricModel).prod (offsetLaw U)) +
-      (∫ a, augmentedSeamOneSqGap B U ν hν P a x
-        ∂(law symmetricModel).prod (offsetLaw U)) +
-      (∫ a, augmentedVerticalTransverseEnergy B U ν hν P a ∂law symmetricModel)) =
-      s * d / 2 := by
-  dsimp only
-  have hpos := AESaturatedFairPhysical.fairSbar_pos (symmetricBand 0)
-    measurePreserving_reflect_symmetricModel measurePreserving_transpose_symmetricModel
-    (show (0 : ℕ) < 2 by norm_num) 1 (by norm_num)
-  have hd := AESaturatedFairPhysical.fairDefect_nonneg (symmetricBand 0)
-    (symmetricBand_isSeedSaturated 0) measurePreserving_reflect_symmetricModel
-    measurePreserving_transpose_symmetricModel (show (0 : ℕ) < 2 by norm_num) 1 (by norm_num)
-  have h0 := matched_fairDefect_eq_weighted_residual_seam_transverse_zero
-    (symmetricBand 0) (symmetricBand_isSeedSaturated 0)
-    measurePreserving_reflect_symmetricModel measurePreserving_transpose_symmetricModel
-    measurePreserving_reverse_symmetricModel (show (0 : ℕ) < 2 by norm_num)
-    1 (by norm_num) j x
-  have h1 := matched_fairDefect_eq_weighted_residual_seam_transverse_one
-    (symmetricBand 0) (symmetricBand_isSeedSaturated 0)
-    measurePreserving_reflect_symmetricModel measurePreserving_transpose_symmetricModel
-    measurePreserving_reverse_symmetricModel (show (0 : ℕ) < 2 by norm_num)
-    1 (by norm_num) j x
-  dsimp only at h0 h1
-  exact ⟨(show Nonempty OddFaceIndex from
-      ⟨⟨(1, 0), by norm_num [OddFace, Int.odd_iff]⟩⟩),
-    symmetricOddFiniteField, symmetricBand_isSeedSaturated 0, hpos, hd, h0, h1⟩
-
-end Client
 end
 end SquareIce.CelisoDuality.AEChangingCellResidual.ResidualSemantics

@@ -83,8 +83,3 @@ theorem vertexRoundRobin_cofinal (n : ℕ) [NeZero n] :
 
 end
 end SquareIce.TorusLimit.PositiveFiniteLaw
-
-#print axioms SquareIce.TorusLimit.PositiveFiniteLaw.finiteRoundRobin_period
-#print axioms SquareIce.TorusLimit.PositiveFiniteLaw.finiteRoundRobin_cofinal
-#print axioms SquareIce.TorusLimit.PositiveFiniteLaw.vertexRoundRobin_period
-#print axioms SquareIce.TorusLimit.PositiveFiniteLaw.vertexRoundRobin_cofinal

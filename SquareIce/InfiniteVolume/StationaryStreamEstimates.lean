@@ -940,18 +940,6 @@ theorem flx2 (ψ : StreamBoundedFace D) {m : ℝ} (hm : 0 < m) (u : Lp ℂ 4 D.�
       have hdψ := streamDFaceNorm_nonneg D ψ
       positivity)
 
-#print axioms inner_streamOperator
-#print axioms streamOperator_skewAdjoint
-#print axioms streamOperator_shift
-#print axioms streamOperator_eq_increments
-#print axioms abs_re_inner_streamOperator_le_first
-#print axioms abs_re_inner_streamOperator_le_second
-#print axioms streamMassiveInverse_spec
-#print axioms streamDualEnergy_le_of_face_weak
-#print axioms flx1
-#print axioms flx1_centered
-#print axioms flx2
-
 end
 end SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
 
@@ -1036,14 +1024,6 @@ theorem flx2_inverseSqrt (ψ : StreamBoundedFace D) {m : ℝ} (hm : 0 < m)
       16 * Real.sqrt 2 * streamDFaceNorm D ψ * ‖u‖ := by
   rw [← streamDualNorm_eq_streamMassiveSqrtInverse_norm]
   exact flx2 D ψ hm u
-
-#print axioms streamMassiveInverse_isPositive
-#print axioms streamMassiveSqrtInverse_sq
-#print axioms norm_streamMassiveSqrtInverse_sq
-#print axioms streamDualNorm_eq_streamMassiveSqrtInverse_norm
-#print axioms flx1_inverseSqrt
-#print axioms flx1_centered_inverseSqrt
-#print axioms flx2_inverseSqrt
 
 end
 end SquareIce.InfiniteVolume.StationaryModel.StreamEstimates

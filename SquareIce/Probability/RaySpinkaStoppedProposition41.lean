@@ -24,7 +24,6 @@ open SquareIce.RaySpinka.MultiscaleTerminatedTrace
 open SquareIce.RaySpinka.MultiscaleTerminatedTrace.Client
 open SquareIce.RaySpinka.Proposition41StoppedApplicability
 open SquareIce.RaySpinka.Proposition41AnnulusGeometry
-open SquareIce.RaySpinka.Proposition41AnnulusGeometry.Client
 open SquareIce.RaySpinka.Proposition41NativeAnnulus
 open SquareIce.RaySpinka.ExactProposition41GlobalMass
 open SquareIce.RaySpinka.Equation48GlobalMass

@@ -1,7 +1,0 @@
-import SquareIce.InfiniteVolume.Dissipative
-
-#print axioms SquareIce.InfiniteVolume.StationaryModel.adjoint_G
-#print axioms SquareIce.InfiniteVolume.StationaryModel.isSelfAdjoint_symmetricPart
-#print axioms SquareIce.InfiniteVolume.StationaryModel.skewAdjoint_skewPart
-#print axioms SquareIce.InfiniteVolume.StationaryModel.symmetricPart_eq_explicit
-#print axioms SquareIce.InfiniteVolume.StationaryModel.adjoint_Gadjoint

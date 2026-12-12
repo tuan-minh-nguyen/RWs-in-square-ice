@@ -1,5 +1,0 @@
-import SquareIce.Analysis.RealPlanarTransverseScale
-
-#print axioms SquareIce.Analysis.RealPlanarTransverseScale.planarCumulativeObservable
-#print axioms SquareIce.Analysis.RealPlanarTransverseScale.planarCumulativeEnergy
-#print axioms SquareIce.Analysis.RealPlanarTransverseScale.planarCumulativeEnergy_eventual_log_of_dyadic

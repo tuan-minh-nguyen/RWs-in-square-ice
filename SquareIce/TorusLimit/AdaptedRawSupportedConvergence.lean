@@ -55,11 +55,6 @@ def adaptedRawSupportedFiniteLaw {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n
     (D : AdaptedBoundaryData n) (ξ : NonnegativeTorusHeight n) :
     (adaptedRawSupportedFiniteLaw D).support ξ = AbsoluteAdaptedCondition D ξ := rfl
 
-/-- Supported states of the raw law are definitionally the already existing
-adapted-profile subtype. -/
-example {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n) :
-    SupportedFiniteLaw.State (adaptedRawSupportedFiniteLaw D) = AdaptedProfile n D := rfl
-
 /-- Transport an existing nonempty adapted fibre to the supported-state
 interface.  This instance is unavailable when the adapted fibre is empty. -/
 instance adaptedRawSupportedFiniteLaw_nonemptyState {n : ℕ} [NeZero n]
@@ -243,11 +238,3 @@ theorem adaptedProfile_normalized_sum_mul_le_of_period_of_updateConnected
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw
-#print axioms SquareIce.TorusLimit.tendsto_adaptedRaw_pointMass_sum_mul_of_period_of_irreducible
-#print axioms SquareIce.TorusLimit.adaptedRaw_normalized_sum_mul_le_of_period_of_irreducible
-#print axioms SquareIce.TorusLimit.adaptedProfile_normalized_sum_mul_le_of_period_of_irreducible
-#print axioms SquareIce.TorusLimit.tendsto_adaptedRaw_pointMass_sum_mul_of_period_of_updateConnected
-#print axioms SquareIce.TorusLimit.adaptedRaw_normalized_sum_mul_le_of_period_of_updateConnected
-#print axioms SquareIce.TorusLimit.adaptedProfile_normalized_sum_mul_le_of_period_of_updateConnected

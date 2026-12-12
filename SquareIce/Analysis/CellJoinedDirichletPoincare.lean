@@ -247,13 +247,6 @@ theorem orderedVertexMoment_joined_shiftPower_cutoff_le_width_sq_source_add_drif
   exact orderedVertexMoment_joined_cutoff_le_width_sq_source_add_drift
     U (fun x => shift b (f x) ^ n) η S δ hη hsource hzero
 
-#print axioms JoinedZeroBoundary
-#print axioms bondDirichletSum
-#print axioms orderedDirichletEnergy_joined_eq_two_bondDirichletSum
-#print axioms orderedVertexMoment_joined_le_half_width_sq_mul_dirichlet
-#print axioms orderedVertexMoment_joined_cutoff_le_width_sq_source_add_drift
-#print axioms orderedVertexMoment_joined_shiftPower_cutoff_le_width_sq_source_add_drift
-
 end
 
 end SquareIce.CellGrid.Rect

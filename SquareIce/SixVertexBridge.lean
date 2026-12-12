@@ -242,24 +242,4 @@ theorem iceRule_one (ω : ArrowConfig 1 1) : ω.IceRule := by
   generalize ω.above v = u
   cases r <;> cases u <;> decide
 
-/-- There is no configuration equivalence at size zero: the upstream vertex type is empty,
-whereas the root `ZMod 0` vertex type is `ℤ × ℤ` and supports distinct constant fields. -/
-theorem no_configurationEquiv_zero :
-    ¬ Nonempty (Configuration 0 ≃ ArrowConfig 0 0) := by
-  rintro ⟨e⟩
-  let hs : Subsingleton (ArrowConfig 0 0) := ⟨fun ω η => by
-    apply ArrowConfig.ext <;> funext v <;> exact Fin.elim0 v.1⟩
-  let backward : Configuration 0 := ⟨fun _ _ => .backward⟩
-  have h : e (allForward 0) = e backward := @Subsingleton.elim _ hs _ _
-  have h' := congrArg e.symm h
-  simp only [Equiv.symm_apply_apply] at h'
-  have harrow := congrArg (fun ω : Configuration 0 => ω.arrow 0 0) h'
-  exact Arrow.noConfusion harrow
-
-/-- Consequently the positive-size bridge cannot be extended to a family over all natural sizes. -/
-theorem no_configurationEquiv_all_sizes :
-    ¬ Nonempty (∀ n : ℕ, Configuration n ≃ ArrowConfig n n) := by
-  rintro ⟨e⟩
-  exact no_configurationEquiv_zero ⟨e 0⟩
-
 end SquareIce.Environment.Torus.SixVertexBridge

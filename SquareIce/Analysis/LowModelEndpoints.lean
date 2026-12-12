@@ -267,14 +267,5 @@ theorem hasWeakType_one_one_b1A2LowModelY_of_cz {μ : ℝ} (hμ : 0 < μ)
     (fun x _ y _ => norm_b1A2LowModelY_le_one hμ x y)
   norm_num [C_Ts]
 
-#print axioms hasStrongType_two_b1A2LowModelZero
-#print axioms hasStrongType_two_b1A2LowModelX
-#print axioms hasStrongType_two_b1A2LowModelY
-#print axioms hasBoundedStrongType_czOperator_of_full_l2
-#print axioms hasWeakType_one_one_periodicKernel2_of_cz
-#print axioms hasWeakType_one_one_b1A2LowModelZero_of_cz
-#print axioms hasWeakType_one_one_b1A2LowModelX_of_cz
-#print axioms hasWeakType_one_one_b1A2LowModelY_of_cz
-
 end
 end SquareIce.MassiveMultiplier

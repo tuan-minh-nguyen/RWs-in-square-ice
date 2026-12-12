@@ -269,14 +269,3 @@ theorem boxCesaroAverage_levelZero_sixteen_norm_le (D : StationaryModel)
 end
 
 end SquareIce.Analysis.CumulativeNonperiodicCesaro
-
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.norm_sum_sq_le_of_covarianceRange
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.horizontalCesaroAverage
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.boxCesaroAverage
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.boxCesaroAverage_eq_normalized_boxSum
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.horizontalCesaroAverage_norm_sq_le
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.horizontalCesaroAverage_norm_le
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.boxCesaroAverage_norm_le
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.tendsto_boxCesaroAverage
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.cumulativeObservable_eq_zero_of_translationInvariant
-#print axioms SquareIce.Analysis.CumulativeNonperiodicCesaro.boxCesaroAverage_levelZero_sixteen_norm_le

@@ -1,2 +1,0 @@
-import SquareIce.Probability.RaySpinkaProtectedProbability
-import SquareIce.Probability.RaySpinkaProtectedPowerArithmetic

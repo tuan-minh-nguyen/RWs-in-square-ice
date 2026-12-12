@@ -369,13 +369,6 @@ theorem joinedDirichletEnergy_cutoff_le_eight
   exact joinedDirichletEnergy_cutoff_le_degree_moment U f η S 8 δ
     (joinedDegree_le_eight_mul_weight U) hη hsource
 
-#print axioms copyIncidentDegree
-#print axioms copyIncidentDegree_le_eight_vertexWeight
-#print axioms conductanceDegree_joined_inl
-#print axioms conductanceDegree_joined_inr
-#print axioms joinedDegree_le_eight_mul_weight
-#print axioms joinedDirichletEnergy_cutoff_le_eight
-
 end
 
 end SquareIce.CellGrid.Rect

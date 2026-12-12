@@ -1,6 +1,0 @@
-import SquareIce.Analysis.GridTranspose
-#print axioms SquareIce.CelisoReflection.GridTranspose.squareRect
-#print axioms SquareIce.CelisoReflection.GridTranspose.transposeEdge
-#print axioms SquareIce.CelisoReflection.GridTranspose.transposeDatumAxis
-#print axioms SquareIce.CelisoReflection.GridTranspose.transposeEdge_streamOperator
-#print axioms SquareIce.CelisoReflection.GridTranspose.coarseOperator_transpose_inner

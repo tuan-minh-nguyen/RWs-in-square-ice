@@ -1,7 +1,0 @@
-import SquareIce.TorusLimit.AbsoluteProfileActualConditionalMass
-
-#print axioms SquareIce.TorusLimit.actual_conditionalMass_cases
-#print axioms SquareIce.TorusLimit.conditional_profileMass_cases
-#print axioms SquareIce.TorusLimit.profileRatio_eq_environmentRatio
-#print axioms SquareIce.TorusLimit.sum_weight_class
-#check @SquareIce.TorusLimit.actual_conditionalMass_cases

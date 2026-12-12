@@ -1,8 +1,0 @@
-import SquareIce.Components.GeneralNLocalFiniteEnergy
-
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.orbitFlipOf
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.orbitFlip_orbitFlip
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.evenSpin_orbitFlip
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_pairedMinus_eq_pairedPlus
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_flippableCylinder_eq_add
-#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_flippableCylinder_eq_two_mul_pairedPlus

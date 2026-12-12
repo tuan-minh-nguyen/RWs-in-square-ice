@@ -283,9 +283,6 @@ lemma integral_initialDelayedSecondMoment_clock
 end
 end SquareIce.FullPlaneWalk
 
-#print axioms SquareIce.FullPlaneWalk.measurable_fullPlaneSkeletonSecondMoment
-#print axioms SquareIce.FullPlaneWalk.integrable_fullPlaneQuenchedSecondMoment
-#print axioms SquareIce.FullPlaneWalk.integral_initialDelayedSecondMoment_clock
 
 namespace SquareIce.FullPlaneWalk
 
@@ -725,9 +722,6 @@ theorem fullPlaneAnnealedCylinderIncrementMoment_succ_stationarity
 end
 end SquareIce.FullPlaneWalk
 
-#print axioms SquareIce.FullPlaneWalk.fullPlaneQuenchedCylinderIncrementMoment_succ
-#print axioms SquareIce.FullPlaneWalk.integrable_fullPlane_delayedClockIntegrand
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedCylinderIncrementMoment_succ_stationarity
 
 namespace SquareIce.FullPlaneWalk
 
@@ -872,9 +866,6 @@ theorem fullPlaneCylinderSecondMomentCompatibility
 end
 end SquareIce.FullPlaneWalk
 
-#print axioms SquareIce.FullPlaneWalk.map_fullPlane_finiteJointLaw_last
-#print axioms SquareIce.FullPlaneWalk.map_fullPlane_finiteJointLaw_zero
-#print axioms SquareIce.FullPlaneWalk.fullPlaneCylinderSecondMomentCompatibility
 
 namespace SquareIce.FullPlaneWalk
 
@@ -1018,10 +1009,6 @@ theorem fullPlaneAnnealedSecondMoment_step
 end
 end SquareIce.FullPlaneWalk
 
-#print axioms SquareIce.FullPlaneWalk.fullPlaneQuenchedCylinderEndpointMoment_le
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedCylinderEndpointMoment_le
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment_block
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment_step
 
 namespace SquareIce.FullPlaneWalk
 
@@ -1150,8 +1137,3 @@ theorem fullPlane_tauberian_inputs
 
 end
 end SquareIce.FullPlaneWalk
-
-#print axioms SquareIce.FullPlaneWalk.continuous_fullPlaneQuenchedSecondMoment
-#print axioms SquareIce.FullPlaneWalk.continuous_fullPlaneAnnealedSecondMoment
-#print axioms SquareIce.FullPlaneWalk.integrableOn_exp_mul_fullPlaneAnnealedSecondMoment
-#print axioms SquareIce.FullPlaneWalk.fullPlane_tauberian_inputs

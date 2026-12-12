@@ -479,24 +479,3 @@ lemma adaptedRaw_fiberNorm_ne_zero_of_supported {n : ℕ} [NeZero n]
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.LocalOrderedFiberCoupling.fst_weight_of_singleton
-#print axioms SquareIce.TorusLimit.LocalOrderedFiberCoupling.snd_weight_of_singleton
-#print axioms SquareIce.TorusLimit.singletonTwoPointSampleCoupling
-#print axioms SquareIce.TorusLimit.nonempty_singletonTwoPointSampleCoupling_iff
-#print axioms SquareIce.TorusLimit.twoPointSingletonSampleCoupling
-#print axioms SquareIce.TorusLimit.nonempty_twoPointSingletonSampleCoupling_iff
-#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.kernel
-#print axioms SquareIce.TorusLimit.SampledDeterministicGeometry.mem_iff
-#print axioms SquareIce.TorusLimit.no_sampledTwoPointFibre_of_singleton
-#print axioms SquareIce.TorusLimit.SampledDeterministicGeometry.kernel
-#print axioms SquareIce.TorusLimit.not_le_of_twoPoint_commonZero_sample
-#print axioms SquareIce.TorusLimit.not_le_of_unequalNeighbours_insertion_sample
-#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_residual_twoPoint_iff
-#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_commonZero_insertion_iff
-#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_twoPoint_residual_iff
-#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_residual_residual_iff
-#print axioms SquareIce.TorusLimit.not_nonempty_localOrderedFiberCoupling_of_left_fiberNorm_eq_zero
-#print axioms SquareIce.TorusLimit.not_nonempty_localOrderedFiberCoupling_of_right_fiberNorm_eq_zero
-#print axioms SquareIce.TorusLimit.adaptedRaw_fiberNorm_pos_of_supported
-#print axioms SquareIce.TorusLimit.adaptedRaw_fiberNorm_ne_zero_of_supported

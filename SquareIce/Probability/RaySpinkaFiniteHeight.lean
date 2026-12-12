@@ -346,8 +346,3 @@ theorem uniformHeightLaw_map_mod_three (D : Finset (ℤ × ℤ))
 
 end
 end SquareIce.RaySpinka.FiniteHeight
-
-#print axioms SquareIce.RaySpinka.FiniteHeight.extendColor_proper
-#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_boundary
-#print axioms SquareIce.RaySpinka.FiniteHeight.heightColorEquiv
-#print axioms SquareIce.RaySpinka.FiniteHeight.uniformHeightLaw_map_mod_three

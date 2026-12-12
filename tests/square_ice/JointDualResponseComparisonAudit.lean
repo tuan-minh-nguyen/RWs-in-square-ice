@@ -1,9 +1,0 @@
-import SquareIce.InfiniteVolume.JointDualResponseComparison
-
-#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_residual_eq
-#print axioms SquareIce.Analysis.DissipativeSkewPair.hEnergy_error_le_hMinusEnergy_residual
-#print axioms SquareIce.Analysis.DissipativeSkewPair.abs_two_resolventQuadratic_sub_cell_le
-#print axioms SquareIce.Analysis.DissipativeSkewPair.eq_zero_of_hEnergy_eq_zero
-#print axioms SquareIce.Analysis.DissipativeSkewPair.abs_two_resolventQuadratic_sub_cell_le_sqrt
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointScaled_hMinusEnergy_residual_eq
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.abs_jointScaledMassiveResponse_sub_celiso_le_sqrt

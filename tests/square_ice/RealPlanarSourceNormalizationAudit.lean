@@ -1,7 +1,0 @@
-import SquareIce.Analysis.RealPlanarSourceNormalization
-
-#print axioms SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.ae_exact_orderedCrossingFamily
-#print axioms SquareIce.TorusLimit.O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface
-#print axioms SquareIce.Analysis.RealPlanarSourceNormalization.exists_qheight_planarCumulativeEnergy_of_source
-#print axioms SquareIce.Analysis.RealPlanarSourceNormalization.planarCumulativeEnergy_eventual_log_of_source
-#print axioms SquareIce.Analysis.RealPlanarSourceNormalization.planarSpatialScale_eventual_sq_bounds_of_source

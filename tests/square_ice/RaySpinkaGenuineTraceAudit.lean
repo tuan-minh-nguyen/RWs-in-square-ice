@@ -1,9 +1,0 @@
-import SquareIce.Probability.RaySpinkaGenuineTrace
-
-#print axioms SquareIce.RaySpinka.genuineEssentialTrace_spec
-#print axioms SquareIce.RaySpinka.genuineDomainTrace_nested
-#print axioms SquareIce.RaySpinka.genuineEssentialTrace_isChain
-#print axioms SquareIce.RaySpinka.completeEssentialChildren_nested
-#print axioms SquareIce.RaySpinka.genuineOutermostEssentialGeometry?_subset_of_all_nested
-#print axioms SquareIce.RaySpinka.genuineEssentialTrace_head_outermost
-#print axioms SquareIce.RaySpinka.genuineEssentialTrace_two_step_exponent

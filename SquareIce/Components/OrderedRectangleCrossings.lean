@@ -15,6 +15,16 @@ namespace SquareIce.OrderedRectangleCrossings
 
 open Components
 
+/-- Reversal preserves signed agreement paths. -/
+theorem signedAgreementPath_reverse {h : ℤ × ℤ → ℤ} {sign : ℤ} {p : List (ℤ × ℤ)}
+    (hp : SignedAgreementPath h sign p) : SignedAgreementPath h sign p.reverse := by
+  constructor
+  · apply List.forall_iff_forall_mem.mpr
+    intro v hv
+    exact List.forall_iff_forall_mem.mp hp.1 v (List.mem_reverse.mp hv)
+  · rw [List.isChain_reverse]
+    exact hp.2.imp fun _ _ huv => agreementDiagonal_symm huv
+
 /-- Horizontal displacement for horizontal crossings and downward
 displacement for vertical crossings. -/
 def crossingProgress (d : Fin 4) (z : (ℤ × ℤ)) : ℤ :=

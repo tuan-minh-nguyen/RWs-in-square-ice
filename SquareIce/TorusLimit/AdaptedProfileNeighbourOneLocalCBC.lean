@@ -374,13 +374,5 @@ def adaptedRaw_orderedCoupling_of_nonnegativeOrder_neighbours_one
   · exact adaptedCondition_lower_of_nonnegativeOrder_neighbours_one D D' horder
       hinsξ.old_zero hηv hinsρ.old_zero hinsξ.eq_of_ne hμ
 
-
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.adaptedRaw_fiberKernel_of_twoPointClass
-#print axioms SquareIce.TorusLimit.insertion_new_value_eq_two
-#print axioms SquareIce.TorusLimit.adaptedRawLowerRatio_eq_insertionOldZeroMass
-#print axioms SquareIce.TorusLimit.adaptedRawLowerRatio_target_le_source
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_neighbours_one
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_nonnegativeOrder_neighbours_one

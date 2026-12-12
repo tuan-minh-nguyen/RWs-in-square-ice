@@ -88,7 +88,6 @@ theorem abs_integral_gradientEnergy_sub_celiso_le
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
 
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.abs_integral_gradientEnergy_sub_celiso_le
 
 
 namespace SquareIce.InfiniteVolume.StationaryCellTrial
@@ -168,7 +167,6 @@ theorem integral_tiledCorrector_abs_gradientEnergy_sub_celiso
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
 
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.integral_tiledCorrector_abs_gradientEnergy_sub_celiso
 
 
 namespace SquareIce.InfiniteVolume.StationaryCellTrial
@@ -231,5 +229,3 @@ theorem abs_tiledOffsetMassiveEnergy_sub_celiso_le
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.abs_tiledOffsetMassiveEnergy_sub_celiso_le

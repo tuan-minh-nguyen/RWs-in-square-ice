@@ -3,7 +3,6 @@ import SquareIce.Components.ComponentRadiusTopMoments
 import SquareIce.Components.ComponentNormalizedGlobalGradient
 import SquareIce.Components.ComponentNormalizedOmittedRadius
 import SquareIce.Analysis.CumulativeNonperiodicSpectral
-import SquareIce.Probability.SmallMassFullFieldQjump
 
 /-!
 # Bounded native geometry on one E1-compatible square-ice law
@@ -14,7 +13,7 @@ radius tail at one odd seed is the retained E5-derived input. Stationarity
 transports it to every odd seed. We then assemble, on one common AE event,
 the native all-component height reconstruction and every one-copy dyadic
 masked-gradient identity, together with cumulative-cutoff, radius-moment,
-omitted-radius and fixed-scale downstream consequences on the same model.
+and omitted-radius estimates on the same model.
 
 No conditional sign law, nested external boundaries, positive circuit,
 cross-band orthogonality, `qadd`, `qhtail`, `qhcomp`, scale-series estimate,
@@ -136,33 +135,6 @@ theorem balancedPlane_normalizedOmittedRadius_L2 (E : BalancedPlaneLimit)
   exact ComponentNormalized.tendsto_eLpNorm_normalizedOmittedRadius_of_large_tail
     C β hC (by linarith) 2 (by omega) (by exact_mod_cast hβ)
     (fun i L hL => singleTail_allOdd E seed hseed C β htail i L hL) s x
-
-/-- Fixed-scale downstream small-mass fourth-jump control for the actual
-one-copy dyadic bands on the same law. This leaves all scale-series and
-physical-scale comparisons open. -/
-theorem balancedPlane_dyadic_smallMass_fixedScale (E : BalancedPlaneLimit)
-    (seed : Lattice) (hseed : OddFace seed) (C β : ℝ) (hβ : 0 < β)
-    (htail : ∀ L : ℝ, 64 ≤ L → E.model.π (componentRadiusTail seed L) ≤
-      ENNReal.ofReal (C * L ^ (-β)))
-    (n N : ℕ) (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (hν1 : ν ≤ 1)
-    (start : Lattice) (t : ℝ) :
-    let hfinite := singleTailFiniteComponents E seed hseed C β hβ htail
-    FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment E.model
-      (FullPlaneWalk.boundedCovariantTiledTrialVector E.model
-        (ComponentNormalized.dyadicNormalizedFaceField E.model hfinite n)
-        (CelisoReflection.GridTranspose.squareRect N hN) ν hν
-        (FullPlaneWalk.coordinateDatum 0
-          (ComponentNormalized.dyadicCellAmplitude E.model hfinite n •
-            EuclideanSpace.single 0 (1 : ℝ)))
-        (FullPlaneWalk.coordinateDatum 1
-          (ComponentNormalized.dyadicCellAmplitude E.model hfinite n •
-            EuclideanSpace.single 1 (1 : ℝ)))) start t ≤
-      800 * TorusWalk.timeCut t * (N : ℝ) ^ 2 * ν⁻¹ ^ 4 *
-        ComponentNormalized.dyadicCellAmplitude E.model hfinite n ^ 4 := by
-  dsimp only
-  exact FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment_dyadicActualBand_smallMass_le
-    E.model (singleTailFiniteComponents E seed hseed C β hβ htail)
-    n N hN ν hν hν1 start t
 
 /-- The common AE package lifts to the canonical two-phase law attached to
 this same E1 model. -/

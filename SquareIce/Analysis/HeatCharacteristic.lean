@@ -334,7 +334,5 @@ theorem oneDimHeatKernel_eq_classicalWalkKernel (s : ℝ) (k : ℤ) :
   rw [oneDimHeatKernel, modifiedBessel_eq_I]
   rfl
 
-#print axioms oneDimHeatKernel_eq_classicalWalkKernel
-
 end
 end SquareIce.MassiveHeat

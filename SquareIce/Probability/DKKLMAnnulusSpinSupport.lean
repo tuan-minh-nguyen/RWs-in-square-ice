@@ -1,5 +1,5 @@
 import SquareIce.Components.ContinuousArmSignTransfer
-import SquareIce.TorusLimit.PartialCircuitExploredObstruction
+import SquareIce.TorusLimit.SignedCircuitEvents
 import SquareIce.Probability.DKKLMSeparatedGridTail
 import SquareIce.TorusLimit.DKKLMPlaneEvenSpinFiniteEnergy
 

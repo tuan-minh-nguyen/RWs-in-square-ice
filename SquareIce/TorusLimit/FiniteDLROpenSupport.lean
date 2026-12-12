@@ -14,28 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import SquareIce.Analysis.FullPlaneLocalBandSource
 import SquareIce.TorusLimit.ZeroWindingFiniteDLR
-
-/-!
-# Finite DLR fibre support and a positive finite-box band cylinder
-
-Uniform exterior-fibre resampling has a quantitative support property: an
-invariant finite law propagates its mass with the explicit inverse fibre
-normalization.  We specialize this mechanism to the actual zero-winding
-exterior specification.
-
-The theorem is also instantiated at the ordinary uniform finite-torus
-square-ice law.  Its lift gives positive mass to every measurable full-plane
-cylinder witnessed by an admissible torus configuration.  In particular the
-literal `bandSkewCylinder` and the nonzero horizontal direct-skew event have
-positive mass on the `3 × 3` torus.  This does not use a positive-mass
-full-plane periodic singleton.
-
-These are finite-volume results.  They neither construct an infinite-volume
-exterior kernel nor prove `IsOpenPosMeasure` for a full-plane weak cluster
-law; a positive finite-volume lower bound can degenerate in the limit.
--/
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Set TopologicalSpace
@@ -44,8 +23,6 @@ open SquareIce Environment Environment.Torus
 namespace SquareIce.TorusLimit
 
 open InfiniteVolume EnvironmentCompact
-open SquareIce.Analysis.FullPlaneLocalBandSource
-open SquareIce.Analysis.ReversibleSourceLargeMass
 
 noncomputable section
 
@@ -149,20 +126,57 @@ theorem finiteVolumeMeasure_pos_of_periodicLift_mem (n : ℕ) [NeZero n]
   rw [finiteVolumeMeasure, Measure.map_apply (measurable_periodicLift n) hC]
   exact uniformMeasure_pos_of_nonempty n ⟨ω, hω⟩
 
-/-- In particular the literal finite band cylinder is charged by the genuine
-uniform square-ice law on the `3 × 3` torus. -/
-theorem finiteVolumeMeasure_three_bandSkewCylinder_pos :
-    0 < finiteVolumeMeasure 3 bandSkewCylinder := by
-  apply finiteVolumeMeasure_pos_of_periodicLift_mem 3
-    isClopen_bandSkewCylinder.1.measurableSet
-  exact fun q _ => rfl
+/-- The normalized uniform zero-winding law is positive on every nonempty
+set of its finite state space. -/
+theorem zeroWindingMeasure_pos_of_nonempty (n : ℕ) [NeZero n]
+    [Nonempty (ZeroWindingEnvironment n)]
+    {U : Set (ZeroWindingEnvironment n)} (hU : U.Nonempty) :
+    0 < zeroWindingMeasure n U := by
+  classical
+  obtain ⟨ω, hω⟩ := hU
+  let _ : Fintype U := Fintype.ofFinite U
+  rw [zeroWindingMeasure, PMF.toMeasure_uniformOfFintype_apply U trivial]
+  have hnum : (Fintype.card U : ℝ≥0∞) ≠ 0 := by
+    have hc : 0 < Fintype.card U := Fintype.card_pos_iff.mpr ⟨⟨ω, hω⟩⟩
+    exact_mod_cast hc.ne'
+  exact ENNReal.div_pos hnum (ENNReal.natCast_ne_top _)
 
-/-- The same finite-box cylinder already gives positive mass to the actual
-nonzero horizontal direct-skew event, without any full-plane singleton input. -/
-theorem finiteVolumeMeasure_three_directSkewEvent_pos :
-    0 < finiteVolumeMeasure 3 {ω | directSkewDrift 0 ω ≠ 0} :=
-  finiteVolumeMeasure_three_bandSkewCylinder_pos.trans_le
-    (measure_mono bandSkewCylinder_subset_directSkewEvent)
+/-- Exact point mass under the normalized uniform zero-winding law. -/
+theorem zeroWindingMeasure_singleton (n : ℕ) [NeZero n]
+    [Nonempty (ZeroWindingEnvironment n)] (ω : ZeroWindingEnvironment n) :
+    zeroWindingMeasure n {ω} = (Fintype.card (ZeroWindingEnvironment n) : ℝ≥0∞)⁻¹ := by
+  classical
+  rw [zeroWindingMeasure, PMF.toMeasure_uniformOfFintype_apply
+    ({ω} : Set (ZeroWindingEnvironment n)) (MeasurableSet.singleton ω)]
+  simp [one_div]
+
+/-- Every measurable full-plane cylinder witnessed by a zero-winding torus
+configuration is charged by its normalized finite-volume lift. -/
+theorem zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem
+    (n : ℕ) [NeZero n] [Nonempty (ZeroWindingEnvironment n)]
+    {C : Set Environment} (hC : MeasurableSet C)
+    {ω : ZeroWindingEnvironment n} (hω : periodicLift ω.1 ∈ C) :
+    0 < zeroWindingFiniteVolumeMeasure n C := by
+  rw [zeroWindingFiniteVolumeMeasure,
+    Measure.map_apply (measurable_zeroWindingLift n) hC]
+  exact zeroWindingMeasure_pos_of_nonempty n ⟨ω, hω⟩
+
+/-- A witnessed cylinder has at least the exact singleton mass. The constant
+is volume-dependent and is not asserted to survive a weak limit. -/
+theorem inv_card_le_zeroWindingFiniteVolumeMeasure_of_periodicLift_mem
+    (n : ℕ) [NeZero n] [Nonempty (ZeroWindingEnvironment n)]
+    {C : Set Environment} (hC : MeasurableSet C)
+    {ω : ZeroWindingEnvironment n} (hω : periodicLift ω.1 ∈ C) :
+    (Fintype.card (ZeroWindingEnvironment n) : ℝ≥0∞)⁻¹ ≤
+      zeroWindingFiniteVolumeMeasure n C := by
+  rw [zeroWindingFiniteVolumeMeasure,
+    Measure.map_apply (measurable_zeroWindingLift n) hC]
+  calc
+    (Fintype.card (ZeroWindingEnvironment n) : ℝ≥0∞)⁻¹ =
+        zeroWindingMeasure n {ω} := (zeroWindingMeasure_singleton n ω).symm
+    _ ≤ zeroWindingMeasure n
+        ((fun η : ZeroWindingEnvironment n => periodicLift η.1) ⁻¹' C) :=
+      measure_mono (Set.singleton_subset_iff.mpr hω)
 
 end
 end SquareIce.TorusLimit

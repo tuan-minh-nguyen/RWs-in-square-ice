@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the actual Mathlib imports in tracked local Lean sources and audits."""
+"""List the actual Mathlib imports in tracked local Lean sources and tests."""
 from pathlib import Path
 import re
 import subprocess
@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 paths = subprocess.check_output(
     ["git", "ls-files", "-z", "--", "SquareIce.lean", "SquareIce",
-     "Carleson", "PicksTheorem", "tests/square_ice"], cwd=ROOT
+     "Carleson", "PicksTheorem", "tests"], cwd=ROOT
 ).decode().split("\0")
 pattern = re.compile(
     r"^\s*(?:(?:public|meta)\s+)*import\s+(Mathlib(?:\.[A-Za-z0-9_']+)*)\b",

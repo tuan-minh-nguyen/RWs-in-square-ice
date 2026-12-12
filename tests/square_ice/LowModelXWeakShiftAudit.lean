@@ -1,9 +1,0 @@
-import SquareIce.Analysis.LowModelXWeakShift
-
-open SquareIce.MassiveMultiplier
-
-#print axioms b1A2LowModelX_eq_half_character_zero_x
-#print axioms periodicKernel2_b1A2LowModelX_eq_half_shifts_x
-#print axioms kernelConvolution_b1A2LowModelX_eq_half_translate_x
-#print axioms hasWeakType_one_one_b1A2LowModelX_of_zero_x
-#print axioms hasWeakType_one_one_b1A2LowModelX_of_zero_cz_final

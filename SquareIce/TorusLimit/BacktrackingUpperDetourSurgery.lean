@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.DiagonalFirstContactSplice
-import SquareIce.TorusLimit.FiniteGeometricHighestPathCounterexample
 
 set_option warningAsError true
 

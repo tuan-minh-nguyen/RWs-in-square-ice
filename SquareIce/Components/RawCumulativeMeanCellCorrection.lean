@@ -2,7 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.Components.RawCumulativePhysicalComparisonClient
+import SquareIce.Components.RawCumulativePhysicalComparison
 import SquareIce.InfiniteVolume.NativeAugmentedBoundedCellResponse
 import SquareIce.Components.AEMeanCellDuality
 import SquareIce.Components.AEReflectionCell
@@ -665,40 +665,6 @@ theorem cumulativeMultiplicityCovarianceSurplus_nonneg
     S hfinite N σ x
   simp only [pow_two] at h
   exact sub_nonneg.mpr h
-
-/-- A concrete two-by-two, unit-mass nonzero response client.  Positivity is
-coercivity of the actual cell problem; it does not depend on a nonzero field. -/
-theorem cumulative_twoByTwo_nonzero_response_client (D : StationaryModel)
-    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
-    (Ncut : ℕ) (σ : Phase) :
-    let hNcell : 0 < 2 := by norm_num
-    let hν : 0 < (1 : ℝ) := by norm_num
-    0 < meanCellQQ00 (cumulativeRawMeanCellMatrix D hfinite Ncut σ hNcell 1 hν) ∧
-    0 < meanCellQQ00 (cumulativeNormalizedMeanCellMatrix D hfinite Ncut σ hNcell 1 hν) ∧
-    0 ≤ meanCellDefect (cumulativeRawMeanCellMatrix D hfinite Ncut σ hNcell 1 hν) ∧
-    0 ≤ meanCellDefect (cumulativeNormalizedMeanCellMatrix D hfinite Ncut σ hNcell 1 hν) := by
-  dsimp only
-  exact ⟨cumulativeRawMeanCellMatrix_qq00_pos D hfinite Ncut σ (by norm_num) 1 (by norm_num),
-    cumulativeNormalizedMeanCellMatrix_qq00_pos D hfinite Ncut σ (by norm_num) 1 (by norm_num),
-    cumulativeRawMeanCellDefect_nonneg D hfinite Ncut σ (by norm_num) 1 (by norm_num),
-    cumulativeNormalizedMeanCellDefect_nonneg D hfinite Ncut σ (by norm_num) 1 (by norm_num)⟩
-
-/-- Arithmetic obstruction to replacing mean-cell matrices using only a
-nonnegative covariance surplus and nonnegative duality defects.  This is a
-scalar counterexample to that proposed inference, not an environment-law computation. -/
-theorem covarianceSurplus_defects_do_not_force_pp_order :
-    ¬ ∀ (surplus : ℝ) (Mraw Mnorm : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ),
-      0 ≤ surplus → 0 ≤ meanCellDefect Mraw → 0 ≤ meanCellDefect Mnorm →
-      meanCellPP00 Mnorm ≤ meanCellPP00 Mraw := by
-  classical
-  intro h
-  let M (a : ℝ) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=
-    Matrix.diagonal (fun k => if k = Sum.inl 0 then a else 1)
-  have hd (a : ℝ) (ha : 1 ≤ a) : 0 ≤ meanCellDefect (M a) := by
-    simp [M, meanCellDefect, meanCellPressure, meanCellPP00, meanCellQQ00]
-    nlinarith
-  have hle := h 1 (M 1) (M 2) (by norm_num) (hd 1 le_rfl) (hd 2 (by norm_num))
-  norm_num [M, meanCellPP00] at hle
 
 end
 

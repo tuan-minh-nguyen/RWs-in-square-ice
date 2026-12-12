@@ -298,14 +298,5 @@ theorem hasWeakType_one_one_b1A2LowModelY_of_zero_cz_y {μ : ℝ} (hμ : 0 < μ)
   hasWeakType_one_one_b1A2LowModelY_of_zero_y hμ
     (hasWeakType_one_one_b1A2LowModelZero_of_cz hμ)
 
-#print axioms b1A2LowModelY_eq_quarter_character_zero_y
-#print axioms periodicKernel2_b1A2LowModelY_eq_quarter_shifts_y
-#print axioms kernelConvolution_shift_eq_translateInput_y
-#print axioms measurePreserving_lowYTranslate
-#print axioms hasWeakType_one_one_translateInput_y
-#print axioms kernelConvolution_b1A2LowModelY_eq_quarter_translate_y
-#print axioms hasWeakType_one_one_b1A2LowModelY_of_zero_y
-#print axioms hasWeakType_one_one_b1A2LowModelY_of_zero_cz_y
-
 end
 end SquareIce.MassiveMultiplier

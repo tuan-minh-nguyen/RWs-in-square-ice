@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.DKKLMGeneralExteriorFiniteEnergy
-import SquareIce.Probability.ExternalFiniteCoordinateClopenClient
+import SquareIce.Probability.ExternalFiniteCoordinateClopen
 import SquareIce.TorusLimit.DKKLMPlaneSpinLaw
 
 set_option autoImplicit false

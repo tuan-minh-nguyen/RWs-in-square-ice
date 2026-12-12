@@ -3,8 +3,6 @@ import SquareIce.Components.CoherentE3
 /-!
 Bounded linear and quadratic observables in the corrected E3 coefficient class.
 
-The point is to build actual phase observables without asking for the
-unrestricted counterexample-prone legacy sign interface.
 -/
 open scoped BigOperators ENNReal ProbabilityTheory
 open MeasureTheory ProbabilityTheory Classical
@@ -71,17 +69,5 @@ noncomputable def componentSignProductObservable (i j : s) :
     dsimp only
     rw [transportSigns_componentIndex hgeom hω hη ε i,
       transportSigns_componentIndex hgeom hω hη ε j]
-
-example {ω : Environment} (a : s → ℝ) (i : s)
-    (h : GoodSeeds s ω) (ε : physicalComponents s h → Bool) :
-    (singleComponentSignObservable i (a i)).apply h ε =
-      (linearComponentSignObservable (fun j => if j = i then a i else 0)).apply h ε := by
-  dsimp only [singleComponentSignObservable, linearComponentSignObservable]
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hji
-    simp [hji]
-  · intro hi
-    exact (hi (Finset.mem_univ i)).elim
 
 end SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3

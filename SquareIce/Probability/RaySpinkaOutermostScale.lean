@@ -1,25 +1,5 @@
 import SquareIce.Probability.RaySpinkaAdaptiveEssential
 
-/-!
-# Genuine outermost essential domains and the strict-scale gate
-
-This module strengthens `RaySpinkaAdaptiveEssential` in two independent ways.
-First, a finite catalogue is domain-exhaustive when every eligible certified
-circuit has its enclosed domain represented by an eligible catalogue member.
-This is exactly the input needed for the discovered maximum to be the maximum
-among *all* eligible certified circuits. Since the domains inside a finite
-parent form a finite powerset, choosing one representative per eligible domain
-constructs such a finite catalogue noncomputably. It is not an enumeration of
-all circuits and carries no additional simplicity or Jordan-curve assertion.
-
-Second, we record the exact equality case for scale loss and give an explicit
-pair of strictly nested lattice finsets having the same enclosed dyadic
-exponent. Consequently even strict finset inclusion cannot be the missing
-reason for a strict scale decrement. Ray--Spinka's required decrement bound
-is probabilistic (Corollary 4.8 and equation (4.7)), not a deterministic
-consequence of nesting.
--/
-
 open scoped BigOperators
 namespace SquareIce.RaySpinka
 
@@ -230,59 +210,6 @@ lemma adaptiveEssentialTrace_two_step_zero_loss_of_equal_domains
       enclosedDyadicExponent parent.certificate.enclosed v := by
     rw [hcg, hpc]
   exact ⟨hfirst, hsecond, hexp, by unfold dyadicRadiusDecrement; omega⟩
-
-/-- The radius-one box used in the strict-nesting counterexample. -/
-def strictScaleBase : Finset (ℤ × ℤ) := vertexBox 0 (2 ^ 0)
-
-/-- Add one remote point, leaving every larger centered dyadic box outside. -/
-def strictScaleExtension : Finset (ℤ × ℤ) :=
-  insert ((100, 100) : ℤ × ℤ) strictScaleBase
-
-lemma strictScaleBase_exponent :
-    enclosedDyadicExponent strictScaleBase 0 = 0 := by
-  simpa [strictScaleBase] using
-    (enclosedDyadicExponent_vertexBox_pow (0 : ℤ × ℤ) 0)
-
-/-- The extension is strictly larger as a finset. -/
-lemma strictScaleBase_ssubset_extension :
-    strictScaleBase ⊂ strictScaleExtension := by
-  apply Finset.ssubset_insert
-  norm_num [strictScaleBase, vertexBox, Finset.mem_product, Finset.mem_Icc]
-
-/-- The remote point does not change the enclosed dyadic exponent: the point
-`(-2,0)` obstructs every dyadic box of positive exponent. -/
-lemma strictScaleExtension_exponent :
-    enclosedDyadicExponent strictScaleExtension 0 = 0 := by
-  unfold enclosedDyadicExponent
-  apply Nat.findGreatest_eq_zero_iff.mpr
-  intro n hn _hncard hsub
-  have hp : 2 ≤ 2 ^ n := by
-    calc
-      2 = 2 ^ 1 := by norm_num
-      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by omega) hn
-  have hpZ : (2 : ℤ) ≤ (2 : ℤ) ^ n := by exact_mod_cast hp
-  have hz : ((-2, 0) : ℤ × ℤ) ∈ vertexBox 0 (2 ^ n) := by
-    simp only [vertexBox, Finset.mem_product, Finset.mem_Icc]
-    norm_num [Nat.cast_pow]
-    omega
-  have hz' := hsub hz
-  simp only [strictScaleExtension, Finset.mem_insert] at hz'
-  rcases hz' with hremote | hbase
-  · norm_num at hremote
-  · norm_num [strictScaleBase, vertexBox, Finset.mem_product,
-      Finset.mem_Icc] at hbase
-
-/-- Explicit obstruction: strict nesting alone gives no strict scale loss. -/
-theorem strict_nesting_with_zero_dyadic_loss :
-    strictScaleBase ⊂ strictScaleExtension ∧
-    enclosedDyadicExponent strictScaleBase 0 =
-      enclosedDyadicExponent strictScaleExtension 0 ∧
-    dyadicRadiusDecrement strictScaleExtension strictScaleBase 0 = 0 := by
-  refine ⟨strictScaleBase_ssubset_extension, ?_, ?_⟩
-  · rw [strictScaleBase_exponent, strictScaleExtension_exponent]
-  · apply (dyadicRadiusDecrement_eq_zero_iff
-      strictScaleBase_ssubset_extension.subset 0).mpr
-    rw [strictScaleBase_exponent, strictScaleExtension_exponent]
 
 end
 end SquareIce.RaySpinka

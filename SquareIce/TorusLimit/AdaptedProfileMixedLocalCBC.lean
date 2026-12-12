@@ -469,16 +469,5 @@ def adaptedRaw_orderedCoupling_of_neighbour_ne_right_commonNeighbours_eq_zero
     (adaptedRaw_fiberKernel_of_commonNeighbours_eq_zero D hξnbr huv hξD)
     (adaptedRaw_fiberKernel_of_neighbour_ne D' huv hwv hρne hρD)
 
-
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.singletonTwoPointCoupling
-#print axioms SquareIce.TorusLimit.twoPointSingletonCoupling
-#print axioms SquareIce.TorusLimit.fixed_value_le_common_lower
-#print axioms SquareIce.TorusLimit.common_upper_le_fixed_value
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_commonNeighbours_eq_zero
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_neighbour_ne_left_commonNeighbours_ge_two
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_neighbour_ne_right_commonNeighbours_ge_two
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_neighbour_ne_left_neighbours_one
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_neighbour_ne_right_neighbours_one

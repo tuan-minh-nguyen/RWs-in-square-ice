@@ -123,16 +123,6 @@ theorem signed_nodup_firstTailContactSplice
   exact ⟨pre, qpre, a, psuf, qsuf, hpform, hqform, hs.1, hs.2,
     by simpa only [sharedVertexSplice] using hlast, hpheadpre⟩
 
-/-- Reversal preserves signed agreement paths. -/
-theorem signedAgreementPath_reverse {h : Lattice → ℤ} {sign : ℤ} {p : List Lattice}
-    (hp : SignedAgreementPath h sign p) : SignedAgreementPath h sign p.reverse := by
-  constructor
-  · apply List.forall_iff_forall_mem.mpr
-    intro v hv
-    exact List.forall_iff_forall_mem.mp hp.1 v (List.mem_reverse.mp hv)
-  · rw [List.isChain_reverse]
-    exact hp.2.imp fun _ _ huv => agreementDiagonal_symm huv
-
 /-- **Complementary contact splice for paths with both endpoints common.**
 Reverse the paths, apply the first later-contact construction, and reverse
 back.  The result retains the first path's suffix and the donor's prefix, and

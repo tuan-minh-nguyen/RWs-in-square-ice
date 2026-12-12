@@ -22,6 +22,4 @@ theorem classicalWalkKernel_secondDifference_le {s : ℝ} (hs : 0 ≤ s)
   summable_and_tsum_abs_double_product_difference_classicalWalkKernel_of_center hs
     (classicalWalkKernel_zero_eq_returnAmplitude (s / 2)) a b
 
-#print axioms classicalWalkKernel_secondDifference_le
-
 end SquareIce.MassiveHeat

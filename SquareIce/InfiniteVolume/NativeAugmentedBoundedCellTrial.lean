@@ -169,33 +169,3 @@ end
 end SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial
 
 open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial
-
-#check @nativeCellNeZeroM
-#check @nativeCellNeZeroN
-#check @nativeCellOffsetProbability
-#check @augmentedCellFaceData
-#check @augmentedCellFaceData_apply
-#check @augmentedCellFaceData_cumulative
-#check @measurable_augmentedCellFaceData_fixedOffset
-#check @measurable_augmentedCellFaceData_joint
-#check @norm_augmentedCellFaceData_le
-#check @abs_augmentedCellFaceData_le
-#check @augmentedCellFaceData_translate
-#check @memLp_augmentedCellFaceData_apply
-#check @integrable_augmentedCellFaceData_mul
-#check @measurePreserving_augmentedCellJointTranslate
-
-#print axioms nativeCellNeZeroM
-#print axioms nativeCellNeZeroN
-#print axioms nativeCellOffsetProbability
-#print axioms augmentedCellFaceData
-#print axioms augmentedCellFaceData_apply
-#print axioms augmentedCellFaceData_cumulative
-#print axioms measurable_augmentedCellFaceData_fixedOffset
-#print axioms measurable_augmentedCellFaceData_joint
-#print axioms norm_augmentedCellFaceData_le
-#print axioms abs_augmentedCellFaceData_le
-#print axioms augmentedCellFaceData_translate
-#print axioms memLp_augmentedCellFaceData_apply
-#print axioms integrable_augmentedCellFaceData_mul
-#print axioms measurePreserving_augmentedCellJointTranslate

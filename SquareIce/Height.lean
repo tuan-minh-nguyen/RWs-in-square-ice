@@ -360,14 +360,6 @@ def diagonalHeight (x : ℤ × ℤ) : ℤ := x.1 + x.2
   · subst x
     simp [diagonalHeight]
 
-example (x : ℤ × ℤ) :
-    (arrowOfHeight diagonalHeight diagonalHeight_oneLipschitz).omega1 x = 1 := by
-  simp [arrowOfHeight, diagonalHeight]
-
-example (x : ℤ × ℤ) :
-    (arrowOfHeight diagonalHeight diagonalHeight_oneLipschitz).omega2 x = -1 := by
-  simp [arrowOfHeight, diagonalHeight]
-
 /-- The four oriented arrows incident to a vertex.  `w,e,s,n` are respectively
  `ω₁(x-e₁),ω₁(x),ω₂(x-e₂),ω₂(x)`. -/
 def IceLocal (w e s n : ℤ) : Prop :=

@@ -89,36 +89,6 @@ theorem genuineOutermostEssentialGeometry?_subset_of_envelopes
   rw [hδ'domain]
   exact hsub
 
--- Compatibility: the former pairwise-nesting hypothesis is a special case.
-example {h : ℤ × ℤ → ℤ} {G : Finset (LoopGeometry v)}
-    {parent : EssentialLoopDatum h v}
-    (hnested : ∀ γ ∈ G, ∀ δ ∈ G,
-      γ.enclosed ⊆ δ.enclosed ∨ δ.enclosed ⊆ γ.enclosed)
-    {γ δ : LoopGeometry v}
-    (hγ : outermostEssentialGeometry? G parent = some γ)
-    (hδ : δ ∈ essentialChildren G parent) :
-    δ.enclosed ⊆ γ.enclosed := by
-  apply outermostEssentialGeometry?_subset_of_envelopes ?_ hγ hδ
-  intro η hη ζ hζ
-  have hηG := (mem_essentialChildren.mp hη).1
-  have hζG := (mem_essentialChildren.mp hζ).1
-  rcases hnested η hηG ζ hζG with hle | hge
-  · refine ⟨ζ, hζ, ?_⟩
-    intro x hx
-    rcases Finset.mem_union.mp hx with hxη | hxζ
-    · exact hle hxη
-    · exact hxζ
-  · refine ⟨η, hη, ?_⟩
-    intro x hx
-    rcases Finset.mem_union.mp hx with hxη | hxζ
-    · exact hxη
-    · exact hge hxζ
-
-#check @outermostEssentialGeometry?_subset_of_envelopes
-#check @genuineOutermostEssentialGeometry?_subset_of_envelopes
-#print axioms SquareIce.RaySpinka.outermostEssentialGeometry?_subset_of_envelopes
-#print axioms SquareIce.RaySpinka.genuineOutermostEssentialGeometry?_subset_of_envelopes
-
 end
 
 end SquareIce.RaySpinka

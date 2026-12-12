@@ -78,11 +78,6 @@ theorem inner_reciprocalOperator (x y : lp (fun _ : ℤ => ℂ) 2) :
   rw [← ContinuousLinearMap.adjoint_inner_right, reciprocalOperator_adjoint]
   simp
 
-#print axioms reciprocalKernel_neg
-#print axioms reciprocalOperator_adjoint_single
-#print axioms reciprocalOperator_adjoint
-#print axioms inner_reciprocalOperator
-
 end
 
 end DiscreteMikhlin

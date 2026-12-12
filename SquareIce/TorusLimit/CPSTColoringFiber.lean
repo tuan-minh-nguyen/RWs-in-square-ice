@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.CPSTReflectionObstruction
+import SquareIce.TorusLimit.CPSTReflection
 
 /-!
 # The proper-colouring fibres of CPST homomorphism heights

@@ -289,14 +289,5 @@ theorem integral_tiledCellFlux_mean (D : StationaryModel)
     (integral_localFlux_mean (μ := jointLaw D U)
       (fieldCellDataMap G U x) ν hν P)
 
-#print axioms tiledHorizontalFluxData_of_nonboundary
-#print axioms tiledHorizontalFluxData_of_boundary
-#print axioms tiledVerticalFluxData_of_nonboundary
-#print axioms tiledVerticalFluxData_of_boundary
-#print axioms tiledFluxValue_translate
-#print axioms tiledFluxL2
-#print axioms jointTranslateLp_tiledFluxL2
-#print axioms integral_tiledCellFlux_mean
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial

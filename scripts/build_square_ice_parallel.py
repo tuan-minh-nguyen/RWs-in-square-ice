@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
-"""Incremental HLFET build using the tested dependency-aware executor.
-
-The cache predicate, source hashes and state schema match build_square_ice.py.
-Outputs are private until atomically committed. Historical durations affect
-only admission, never correctness. Run without --dry-run only when no other
-builder or audit process can write the project's artifacts.
-"""
+"""Incremental parallel build in dependency order, using the serial builder's cache keys."""
 from pathlib import Path
 import argparse
 import hashlib
 import json
 import os
 import re
-import statistics
 import subprocess
 import sys
 import time
@@ -77,32 +70,16 @@ def cluster_hashes(root, by_module, texts, local, ordered):
     return hashes, config
 
 
-def ranks(nodes, dependencies, consumers, durations, ordered):
-    """Weighted bottom levels (HLFET) and unweighted heights."""
-    bottom, height = {}, {}
-    for module in reversed(ordered):
-        if module not in nodes:
-            continue
-        next_nodes = [d for d in consumers[module] if d in nodes]
-        bottom[module] = durations[module] + max(
-            (bottom[d] for d in next_nodes), default=0.0)
-        height[module] = 1 + max((height[d] for d in next_nodes), default=-1)
-    return bottom, height
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--memory-mib', type=int, default=14336)
-    parser.add_argument('--plan', type=Path,
-                        help='read-only analyze_dag report; source of measured durations')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--heavy-seconds', type=float, default=8.0)
     args = parser.parse_args()
+    if args.jobs < 1 or args.memory_mib < 1:
+        parser.error("jobs and memory must be positive")
     root = args.root.resolve()
-    if args.plan is None:
-        args.plan = root / 'results/formalization/BUILD_MODULE_DURATIONS.json'
     out_root = root / '.lake/build/lib/lean'
     by_module, texts, local, ordered = discover(root)
     hashes, config = cluster_hashes(root, by_module, texts, local, ordered)
@@ -117,46 +94,35 @@ def main():
     fresh = []
     for module in ordered:
         out = out_root / by_module[module].relative_to(root).with_suffix('.olean')
-        if args.dry_run is False:
-            print(('cached' if module not in fresh and complete_artifacts(out, modular[module])
-                   and previous.get(module) == hashes[module] else 'lean'),
-                  by_module[module].relative_to(root), flush=True)
-        if (not complete_artifacts(out, modular[module]) or
-                previous.get(module) != hashes[module]):
+        cached = (previous.get(module) == hashes[module] and
+                  complete_artifacts(out, modular[module]))
+        if not args.dry_run:
+            print("cached" if cached else "lean", by_module[module].relative_to(root), flush=True)
+        if not cached:
             fresh.append(module)
     fresh_set = set(fresh)
     if not fresh_set:
         print(f'All {len(ordered)} modules are already valid for this exact cache key.')
         return 0
-    report = json.loads(args.plan.read_text())
-    measured = {row['module']: row['seconds']
-                for row in report.get('timeline', {}).get('samples', [])}
-    typical = statistics.median(measured.values()) if measured else 2.0
-    durations = {m: measured.get(m, typical) for m in fresh}
-    consumers = {m: [] for m in ordered}
-    for m in ordered:
-        for d in local[m]:
-            consumers[d].append(m)
-    bottom, height = ranks(fresh_set, local, consumers, durations, ordered)
-    index = {m: i for i, m in enumerate(ordered)}
+    # Start the longest remaining import chains first.
+    height = {m: 0 for m in fresh}
+    for m in reversed(fresh):
+        for dep in local[m]:
+            if dep in fresh_set:
+                height[dep] = max(height[dep], height[m] + 1)
+
     def admission_key(m):
-        return (-bottom[m], -durations[m], index[m], m)
+        return (-height[m], m)
+
     jobs = {}
     for m in fresh:
         deps = tuple(d for d in local[m] if d in fresh_set)
         output = out_root / by_module[m].relative_to(root).with_suffix('.olean')
-        # Unknown cost reserves the whole budget and runs alone, as required
-        # by Executor. Two heavyweight unmeasured certificates must not share
-        # a nominal two-worker reservation. Small measured tail cannot overlap
-        # a certified-heavy job. This is a scheduling policy, not an RSS claim.
-        memory = None if m not in measured or measured[m] >= args.heavy_seconds else 7168
-        jobs[m] = Job(m, output, deps, memory_mib=memory)
+        jobs[m] = Job(m, output, deps, memory_mib=min(args.memory_mib, 7168))
     ready = sorted((m for m in fresh if not any(d in fresh_set for d in local[m])),
                    key=admission_key)
     mode = {'fresh': len(fresh), 'workers': args.jobs,
             'memory_budget_mib': args.memory_mib,
-            'measured_durations': len(measured),
-            'exclusive_heavy_jobs': sum(jobs[m].memory_mib is None for m in fresh),
             'initial_ready': ready[:20]}
     print(json.dumps(mode, indent=2))
     if args.dry_run:
@@ -210,7 +176,7 @@ def main():
         if log:
             print(f'--- {name} ---\n{log}', end='' if log.endswith('\n') else '\n')
     print(f'Built {len(ordered)} local SquareIce/Carleson/PicksTheorem modules '
-          f'({len(summary.committed)} freshly elaborated, HLFET with {args.jobs} workers).')
+          f'({len(summary.committed)} freshly elaborated, with {args.jobs} workers).')
     return 0
 
 

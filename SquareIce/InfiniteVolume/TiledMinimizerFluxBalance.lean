@@ -441,12 +441,6 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
         localCoordinate_sub_one_of_ne_zero]
       linear_combination -hc
 
-
-
 end
 
 end SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence.solZero_balance
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence.localVariation_second_mem_solZero
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.MinimizerDivergence.tiledFluxData_divergence

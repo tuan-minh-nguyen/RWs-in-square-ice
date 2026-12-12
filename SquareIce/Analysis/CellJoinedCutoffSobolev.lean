@@ -265,17 +265,6 @@ theorem orderedDirichletEnergy_joined_halfPower_le_sixteen_source_sq_mul_lowerMo
       exact mul_le_mul_of_nonneg_left h (by norm_num)
     _ = 16 * (n : ℝ) ^ 2 * β ^ 2 * bondShiftLowerMoment U n b f := by ring
 
-#print axioms conductanceDegree
-#print axioms orderedVertexMoment
-#print axioms orderedCutoffDrift_le_degree_moment
-#print axioms orderedDirichletEnergy_cutoff_le_degree_moment
-#print axioms joinedFiniteDegreeMassConstant
-#print axioms joinedDegree_le_finiteDegreeMassConstant_mul_weight
-#print axioms joinedDirichletEnergy_cutoff_le_degree_moment
-#print axioms joinedDirichletEnergy_cutoff_le_finiteDegreeMassConstant
-#print axioms orderedDirichletEnergy_joined_halfPower
-#print axioms orderedDirichletEnergy_joined_halfPower_le_sixteen_source_sq_mul_lowerMoment
-
 end
 
 end SquareIce.CellGrid.Rect

@@ -1,3 +1,0 @@
-import SquareIce.Analysis.CellAverageMoment
-
-#print axioms SquareIce.FiniteCell.integral_cellAverage_norm_four_le

@@ -492,11 +492,5 @@ theorem hasWeakType_one_one_kernelConvolution_of_cz
   hasWeakType_one_one_kernelConvolution_of_bounded hK
     (hasBoundedWeakType_one_one_kernelConvolution_of_cz K hstrong)
 
-#print axioms czOperator_half_eq_offDiagonal_kernelConvolution
-#print axioms kernelConvolution_eq_offDiagonal_add_diagonal
-#print axioms hasBoundedWeakType_one_one_kernelConvolution_of_cz
-#print axioms hasWeakType_one_one_kernelConvolution_of_bounded
-#print axioms hasWeakType_one_one_kernelConvolution_of_cz
-
 end
 end SquareIce.MassiveMultiplier

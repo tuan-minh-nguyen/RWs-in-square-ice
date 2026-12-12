@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2NativeCelwideLogAssemblyClient
+import SquareIce.Analysis.O2NativeCelwideLogAssembly
 import SquareIce.Analysis.CumulativeUniformQhcomp
 import SquareIce.Analysis.O2ActualBandLowFrequency
 import SquareIce.Components.NativeNormalizedOmittedL2Tail
@@ -39,7 +39,7 @@ open SquareIce.Analysis.O2SpectralTraceLimit
 open SquareIce.Analysis.O2NativeCelwideSpectral
 open SquareIce.Analysis.O2NativeCelwideVariance
 open SquareIce.Analysis.O2NativeCelwideLogAssembly
-open SquareIce.Analysis.O2NativeCelwideLogAssemblyClient
+open SquareIce.Analysis.O2NativeCelwideLogAssembly
 open SquareIce.Analysis.O2AveragingWeights
 open SquareIce.Analysis.O2AveragingDifference
 open SquareIce.Analysis.O2ExplicitAveraging

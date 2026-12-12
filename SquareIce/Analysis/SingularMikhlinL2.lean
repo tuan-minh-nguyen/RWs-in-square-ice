@@ -301,13 +301,6 @@ theorem reciprocalKernel_cz_input :
   exact ⟨norm_reciprocalOperator_le, reciprocalOperator_single,
     tsum_reciprocalKernel_hoermander⟩
 
-#print axioms DiscreteMikhlin.norm_reciprocalOperator_le
-#print axioms DiscreteMikhlin.reciprocalOperator_single
-#print axioms DiscreteMikhlin.reciprocalOperator_finiteSupportVector
-#print axioms DiscreteMikhlin.tsum_norm_finiteReciprocalConvolution_sq_le
-#print axioms DiscreteMikhlin.tsum_norm_offDiagonalReciprocalConvolution_sq_le
-#print axioms DiscreteMikhlin.reciprocalKernel_cz_input
-
 end
 
 end DiscreteMikhlin

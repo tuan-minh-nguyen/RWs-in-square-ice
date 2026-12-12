@@ -778,44 +778,5 @@ theorem simpleDiagonalChildEnvelope {h : ℤ × ℤ → ℤ}
         _ = circuitHeight δ h := hδ.1.2.2 z hzδ
     exact sameHeight_union_envelope hγ.1 hδ.1 hlevel
 
-
-/-- Historical raw-list catalogue restriction.  This does **not** restrict the
-catalogue to source loops: every eligible raw representative must be simple.
-`SourceLoopCatalogueObstruction` proves that head duplication preserves
-eligibility but not simplicity, so this predicate holds precisely when the raw
-selector stops.  In particular, pairing it with an eligible or selected child
-is vacuous.  A source-simple subtype/restricted selector is still needed. -/
-def SimpleDiagonalChildrenOnly {h : ℤ × ℤ → ℤ}
-    (parent : EssentialLoopDatum h v) : Prop :=
-  ∀ γ : LoopGeometry v, EssentialChildGeometry γ parent → SimpleDiagonalLoop γ
-
-/-- Exact adapter to the integrated unqualified envelope interface. -/
-theorem essentialChildEnvelope_of_simpleDiagonalChildrenOnly {h : ℤ × ℤ → ℤ}
-    {parent : EssentialLoopDatum h v} (hS : SimpleDiagonalChildrenOnly parent) :
-    GenuineExplorationLawM2.EssentialChildEnvelope parent := by
-  intro γ δ hγ hδ
-  exact simpleDiagonalChildEnvelope parent γ δ ⟨hγ, hS γ hγ⟩ ⟨hδ, hS δ hδ⟩
-
-/-- Exact adapter to the integrated unqualified height-uniqueness interface. -/
-theorem essentialChildHeightUnique_of_simpleDiagonalChildrenOnly {h : ℤ × ℤ → ℤ}
-    {parent : EssentialLoopDatum h v} (hS : SimpleDiagonalChildrenOnly parent) :
-    GenuineExplorationLawM2.EssentialChildHeightUnique parent := by
-  intro γ δ hγ hδ hdom
-  exact simpleDiagonalChildHeightUnique parent γ δ ⟨hγ, hS γ hγ⟩ ⟨hδ, hS δ hδ⟩ hdom
-
-/-- Source-only children discharge both geometric hypotheses of the integrated
-uniform interior experiment at every sample. -/
-theorem interiorTraceGeometry_of_simpleDiagonalChildrenOnly
-    (γ : LoopGeometry v) (a : (γ.enclosed : Set (ℤ × ℤ)))
-    (H : ℤ) (hH : H % 2 = 0)
-    (hS : ∀ (h : GenuineExplorationLawM2.InteriorExtension γ a H)
-      (δ : LoopGeometry v),
-      EssentialChildGeometry δ (GenuineExplorationLawM2.interiorRoot γ a H hH h) →
-        SimpleDiagonalLoop δ) :
-    GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH := by
-  intro h
-  exact ⟨essentialChildEnvelope_of_simpleDiagonalChildrenOnly (hS h),
-    essentialChildHeightUnique_of_simpleDiagonalChildrenOnly (hS h)⟩
-
 end
 end SquareIce.RaySpinka.SimpleDiagonalGeometry

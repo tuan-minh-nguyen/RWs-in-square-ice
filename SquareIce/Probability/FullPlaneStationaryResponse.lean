@@ -190,9 +190,5 @@ theorem annealed_oneStepEnvironmentLaw_eq_expectation_add_G_div_two
       rw [integral_complexEnvironmentGenerator_eq_expectation_G D F (F.toL2 D)
         (MemLp.coeFn_toLp (F.memLp D 2)), hFexp]
 
-#print axioms SquareIce.FullPlaneWalk.integral_oneStepEnvironmentLaw_complex
-#print axioms SquareIce.FullPlaneWalk.integral_complexEnvironmentGenerator_eq_expectation_G
-#print axioms SquareIce.FullPlaneWalk.annealed_oneStepEnvironmentLaw_eq_expectation_add_G_div_two
-
 end
 end SquareIce.FullPlaneWalk

@@ -57,9 +57,4 @@ theorem first_modThree_eq_zero_of_zeroHeightReturn
   eq_zero_of_modThree_mem_zeroHeightReturnWindow
     S hstep N' m hmlo hmhi hmod hend
 
-#print axioms zeroHeightWalkLength_le_add_two
-
 end SquareIce.RaySpinka.SourceAudit
-
-#print axioms SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow
-#print axioms SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn

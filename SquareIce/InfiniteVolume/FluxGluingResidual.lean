@@ -857,38 +857,5 @@ theorem tiledGradientData_vertical_current (U : Rect) (ν : ℝ) (hν : 0 < ν)
     change Rect.coordWeight U.m e.1 * _ + (if localCoordinate θ.1 x.1 = 0 then _ else 0) = _
     rw [if_neg hb, add_zero, hw, one_mul]
 
-#print axioms tiledGradientData_horizontal_current
-#print axioms tiledGradientData_vertical_current
-
-#print axioms gluedCellHorizontalData_stream_of_nonboundary
-#print axioms gluedCellVerticalData_stream_of_nonboundary
-
-#print axioms gluedCellHorizontalData_stream_of_boundary
-#print axioms gluedCellVerticalData_stream_of_boundary
-
-#print axioms tiled_fullStream_residual_with_defect
-#print axioms tiled_residual_z_with_defect
-
-#print axioms tiledHorizontal_residual_algebra
-#print axioms tiledVertical_residual_algebra
-#print axioms tiled_residual_algebra
-
-#print axioms streamOperator_horizontal_bottom
-#print axioms streamOperator_horizontal_top
-#print axioms streamOperator_horizontal_interior
-#print axioms streamOperator_vertical_left_boundary
-#print axioms streamOperator_vertical_right_boundary
-#print axioms streamOperator_vertical_interior
-
-#print axioms sum_horizontal_lower
-#print axioms sum_horizontal_upper
-#print axioms sum_vertical_left
-#print axioms sum_vertical_right
-#print axioms local_residual_identity
-#print axioms localGradient_horizontal_boundary
-#print axioms localGradient_vertical_boundary
-#print axioms streamOperator_horizontal_apply
-#print axioms streamOperator_vertical_apply
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial

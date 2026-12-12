@@ -160,7 +160,3 @@ theorem measurePreserving_transpose_of_torus_cluster
   exact congrArg ProbabilityMeasure.toMeasure (tendsto_nhds_unique hm' hlim)
 
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.periodicLift_transpose
-#print axioms SquareIce.TorusLimit.finiteVolumeMeasure_transpose
-#print axioms SquareIce.TorusLimit.measurePreserving_transpose_of_torus_cluster

@@ -1,6 +1,0 @@
-import SquareIce.InfiniteVolume.OffsetEnergy
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeJointField.integral_cellVertexForm
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.integral_tiledGradient_energy
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.integral_localPrimalMinimizer_energy
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.stationary_tiledPotential_sq_le_gradient

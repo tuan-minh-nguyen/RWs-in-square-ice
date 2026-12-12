@@ -212,14 +212,6 @@ theorem observedWalkSegment_last (start : Lattice) (a n : ℕ) (C : ℕ → Choi
   change walkState start C (a + 1 + n) = walkState start C (a + n + 1)
   rw [show a + 1 + n = a + n + 1 by omega]
 
--- Private-helper audit hooks. The complete-root external audit checks every
--- non-private declaration; these names are deliberately checked only here,
--- where the private identifiers are directly accessible.
-#check @observedWalkSegment_comp_frestrictLe
-#print axioms observedWalkSegment_comp_frestrictLe
-#check @realTimeFullFutureKernel_apply
-#print axioms realTimeFullFutureKernel_apply
-
 end
 
 end SquareIce.FullPlaneWalk.ObservedFiniteSegment

@@ -213,11 +213,5 @@ theorem classicalWalkKernel_zero_eq_returnAmplitude (s : ℝ) :
   simp only [Int.natAbs_zero]
   exact (returnAmplitude_eq_exp_mul_modifiedBesselI s).symm
 
-#print axioms cosineMoment_even
-#print axioms hasSum_integral_expCosTerm
-#print axioms integral_exp_two_mul_cos
-#print axioms modifiedBesselI_zero_eq_cosineAverage
-#print axioms classicalWalkKernel_zero_eq_returnAmplitude
-
 end
 end SquareIce.MassiveHeat

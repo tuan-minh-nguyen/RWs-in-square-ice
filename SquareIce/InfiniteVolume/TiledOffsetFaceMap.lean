@@ -226,12 +226,3 @@ theorem integral_tiledGradient_energy_eq_jointFaceMap_norm_sq
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
-
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeJointField.norm_l2_sq
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslateLp_jointField_l2
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.norm_tiledPotentialL2_sq
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslateL_comp
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointFaceMap_norm_sq
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointDifference_tiledPotentialL2
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.jointFaceMap_tiledPotential_norm_sq
-#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.integral_tiledGradient_energy_eq_jointFaceMap_norm_sq

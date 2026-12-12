@@ -1,9 +1,0 @@
-import SquareIce.Components.ShiftedActualBand
-
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.shiftedSeeds
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.shiftedSeeds_finiteComponent
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.components_shiftedSeeds_translate
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.components_shiftedSeeds
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.value_shiftedSeeds_translate
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.value_shiftedSeeds
-#print axioms SquareIce.ComponentBandBridge.ActualBandData.shiftedSeeds_seed_shiftedSeeds

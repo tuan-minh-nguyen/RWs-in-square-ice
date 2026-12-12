@@ -419,12 +419,5 @@ theorem norm_convolutionOperator_massiveSecondDifference_le
       exact RCLike.norm_ofReal _
     _ ≤ 32 * μ⁻¹ := tsum_abs_massiveWalkKernel_secondDifference_le hμ a b
 
-#print axioms massiveFirstDifferenceKernel_summable_and_tsum_abs_le
-#print axioms massiveSecondDifferenceKernel_summable_and_tsum_abs_le
-#print axioms summable_massiveWalkKernel_firstDifference
-#print axioms summable_massiveWalkKernel_secondDifference
-#print axioms norm_convolutionOperator_massiveFirstDifference_le
-#print axioms norm_convolutionOperator_massiveSecondDifference_le
-
 end
 end SquareIce.MassiveHeat

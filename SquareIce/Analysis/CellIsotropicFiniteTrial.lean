@@ -203,12 +203,4 @@ theorem zeroFiniteRangeFaceField_integral_celiso
 
 end
 
-#print axioms SquareIce.FiniteCell.CellIsotropy.primalMinimizer_zero_of_constant_orthogonal
-#print axioms SquareIce.FiniteCell.CellIsotropy.coarseQuadratic_zero_of_constant_orthogonal
-#print axioms SquareIce.FiniteCell.CellIsotropy.grid_primalMinimizer_zero
-#print axioms SquareIce.FiniteCell.CellIsotropy.grid_coarseOperator_zero
-#print axioms SquareIce.FiniteCell.CellIsotropy.grid_coarseQuadratic_zero
-#print axioms SquareIce.FiniteCell.CellIsotropy.zeroStream_celiso_quadratic
-#print axioms SquareIce.FiniteCell.CellIsotropy.zeroFiniteRangeFaceField_integral_celiso
-
 end SquareIce.FiniteCell.CellIsotropy

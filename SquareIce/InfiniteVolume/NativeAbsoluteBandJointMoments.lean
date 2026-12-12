@@ -1,7 +1,7 @@
 /-
 Native joint absolute-band moments on bounded augmented fields.
 -/
-import SquareIce.InfiniteVolume.NativeAbsoluteBandConversionClient
+import SquareIce.InfiniteVolume.NativeAbsoluteBandConversion
 import SquareIce.InfiniteVolume.NativeAugmentedBoundedCellResponse
 
 set_option maxHeartbeats 800000

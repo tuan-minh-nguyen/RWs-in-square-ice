@@ -1,5 +1,5 @@
 import SquareIce.Components.ConditionalOrderedNextPair
-import SquareIce.TorusLimit.GeometricHighestPathObstruction
+import SquareIce.TorusLimit.SelfAvoidingCrossings
 
 set_option autoImplicit false
 set_option warningAsError true

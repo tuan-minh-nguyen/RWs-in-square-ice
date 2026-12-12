@@ -250,9 +250,6 @@ theorem smallMassMassiveResponseLogBounds_of_commonCellScale_sequence
     heta0 heta1 (hs1 n hn) (hs_lower n hn) (hs_upper n hn)
     (hresponse n hn)
 
-#print axioms massiveResponseTrace_log_sandwich_of_commonCellScale
-#print axioms smallMassMassiveResponseLogBounds_of_commonCellScale_sequence
-
 end
 end SquareIce.FullPlaneWalk
 
@@ -304,8 +301,6 @@ theorem smallMassMassiveResponseLogBounds_of_trialResidual_sequence
     (D.phi i) (u n i) (hMpos n hn i) (hdeltapos n hn i)
     (hcell n hn i) (hM n hn i) (hdelta n hn i)
   exact h.trans (herror n hn i)
-
-#print axioms smallMassMassiveResponseLogBounds_of_trialResidual_sequence
 
 end
 end SquareIce.FullPlaneWalk

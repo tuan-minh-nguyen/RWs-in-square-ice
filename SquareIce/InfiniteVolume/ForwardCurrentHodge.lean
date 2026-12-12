@@ -134,8 +134,3 @@ theorem two_scaled_hMinusEnergy_actualResidual_le_of_forwardCurrent
 
 end
 end SquareIce.InfiniteVolume.StationaryModel
-
-#print axioms SquareIce.InfiniteVolume.StationaryModel.norm_forwardCurrent_sq
-#print axioms SquareIce.InfiniteVolume.StationaryModel.forwardDivergence_eq
-#print axioms SquareIce.InfiniteVolume.StationaryModel.scaledStreamDualEnergy_forwardDivergence_le
-#print axioms SquareIce.InfiniteVolume.StationaryModel.two_scaled_hMinusEnergy_actualResidual_le_of_forwardCurrent

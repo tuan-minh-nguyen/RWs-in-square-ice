@@ -1,7 +1,0 @@
-import SquareIce.InfiniteVolume.PhaseStreamEstimates
-
-open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
-
-#print axioms phaseStreamFour_first_face
-#print axioms phaseStreamFour_second
-#print axioms phaseStreamFour_eq_bounded

@@ -1532,12 +1532,3 @@ theorem fullPlane_scaledLaplace_eq_massiveResponse_trace_actual
     (fullPlaneLaplaceGreenKuboIdentity_proved D start) hlambda
 
 end SquareIce.FullPlaneWalk
-
-#print axioms SquareIce.FullPlaneWalk.phaseAnnealedTimeResponse_eq_operatorSemigroup
-#print axioms SquareIce.FullPlaneWalk.phaseLaplaceResponse_eq_laplaceVector
-#print axioms SquareIce.FullPlaneWalk.timeDisplacementLaw_start_eq_translate_zero
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment_start_eq_zero
-#print axioms SquareIce.FullPlaneWalk.sum_neg_deriv_deriv_phaseLaplaceResponse_zero
-#print axioms SquareIce.FullPlaneWalk.fullPlaneLaplaceGreenKuboIdentity_origin
-#print axioms SquareIce.FullPlaneWalk.fullPlaneLaplaceGreenKuboIdentity_proved
-#print axioms SquareIce.FullPlaneWalk.fullPlane_scaledLaplace_eq_massiveResponse_trace_actual

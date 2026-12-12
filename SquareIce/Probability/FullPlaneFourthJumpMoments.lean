@@ -408,13 +408,3 @@ theorem tendsto_normalized_fullPlaneQuenchedCorrectedFourthJumpMoment
 
 end
 end SquareIce.FullPlaneWalk
-
-#print axioms SquareIce.FullPlaneWalk.fullPlaneFourthJumpEnergy_eq_clockCount
-#print axioms SquareIce.FullPlaneWalk.integral_nat_clock
-#print axioms SquareIce.FullPlaneWalk.fullPlaneQuenchedFourthJumpMoment_eq
-#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedFourthJumpMoment_eq
-#print axioms SquareIce.FullPlaneWalk.tendsto_normalizedFullPlaneQuenchedFourthJumpMoment
-#print axioms SquareIce.FullPlaneWalk.correctedSkeletonJump_eq_displacement_add_corrector
-#print axioms SquareIce.FullPlaneWalk.correctedFourthJumpEnergy_le
-#print axioms SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment_le
-#print axioms SquareIce.FullPlaneWalk.tendsto_normalized_fullPlaneQuenchedCorrectedFourthJumpMoment

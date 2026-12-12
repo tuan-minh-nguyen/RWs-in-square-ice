@@ -315,10 +315,6 @@ theorem bondHalfPowerSum_le_four_source_sq_mul_shiftMoment_of_generator
     exact sq_nonneg _
   nlinarith
 
-#print axioms abs_shift_pow_two_mul_sub_one_sub_le
-#print axioms bondDerivativeSource_le_sqrt
-#print axioms bondHalfPowerSum_le_four_source_sq_mul_shiftMoment_of_generator
-
 end
 
 end SquareIce.CellGrid.Rect

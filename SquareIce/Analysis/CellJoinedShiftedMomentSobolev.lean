@@ -211,16 +211,6 @@ theorem joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le
   rw [orderedVertexMoment_joined_shiftPowerDefect_eq] at h
   linarith
 
-#print axioms shiftPowerDefect
-#print axioms joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le
-#print axioms joinedShiftPowerMoment
-#print axioms joinedZeroBoundary_shiftPowerDefect
-#print axioms orderedDirichletEnergy_joined_shiftPowerDefect
-#print axioms orderedVertexMoment_joined_shiftPowerDefect_eq
-#print axioms orderedVertexMoment_joined_shiftPowerDefect_le_eight_width_sq_source_sq_mul_lowerMoment
-#print axioms joinedShiftPowerMoment_two_mul_le_eight_width_sq_source_sq_mul_lowerMoment
-#print axioms orderedVertexMoment_joined_shiftPowerDefect_succ_add_predecessorEnergy_le
-
 end
 
 end SquareIce.CellGrid.Rect

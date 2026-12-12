@@ -273,12 +273,5 @@ def adaptedProfileOrderedUpdate_of_local
     (AdaptedProfileSameOutside.refl D v)
     (fun p hp => LocalOrderedFiberCoupling.toAdaptedProfile D v (C p hp))
 
-
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.OrderedCoupledUpdate.of_local
-#print axioms SquareIce.TorusLimit.adaptedProfilePositiveLaw
-#print axioms SquareIce.TorusLimit.adaptedProfilePositiveLaw_fiberKernel
-#print axioms SquareIce.TorusLimit.LocalOrderedFiberCoupling.toAdaptedProfile
-#print axioms SquareIce.TorusLimit.adaptedProfileOrderedUpdate_of_local

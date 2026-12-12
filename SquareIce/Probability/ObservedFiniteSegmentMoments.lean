@@ -634,12 +634,6 @@ theorem condExp_observedCompensatedSum_sq_succ (ω : Environment) (start : Latti
   rw [hz, hk]
   exact integral_observedCompensatedSum_sq ω start a n (X z) F B hB
 
-
-
--- Module-local instance audit hook.
-#check @rateTwoExpProbability
-#print axioms rateTwoExpProbability
-
 end
 
 end SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments

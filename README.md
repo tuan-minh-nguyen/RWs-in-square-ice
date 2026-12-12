@@ -65,8 +65,8 @@ We use Lean 4.33.1 with the dependencies pinned in
 
 | Manuscript statement | Lean status |
 | --- | --- |
-| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Formalised from cited inputs.** We prove the [quenched and annealed limits](SquareIce/Analysis/PlanarLocalLimit.lean) as $T\to\infty$ in [the Skorokhod space on the half-line](SquareIce/Analysis/PlanarInfiniteLimit.lean). We verify the [martingale hypotheses](SquareIce/Analysis/PlanarInvariancePrinciple.lean) and assume [Whitt’s Theorem 2.1(ii)](SquareIce/Analysis/PlanarMartingaleFCLT.lean) in addition to the [inputs of Section 6](results/formalization/DEPENDENCIES.md). [Axiom checks](tests/square_ice/PlanarMainAudit.lean) |
-| [Corollary 1.2 · Annealed second moments](paper/main.tex#L329) | **Formalised from the cited inputs of Section 6.** We prove the [normalised covariance limit](SquareIce/Analysis/PlanarCovariance.lean) for all times, the trace limit $2$ and the time and Laplace bounds on the [rectangular torus limit](SquareIce/Analysis/PlanarLocalLimit.lean). [Axiom checks](tests/square_ice/PlanarMainAudit.lean) |
+| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Formalised from cited inputs.** We prove the [quenched and annealed limits](SquareIce/Analysis/PlanarLocalLimit.lean) as $T\to\infty$ in [the Skorokhod space on the half-line](SquareIce/Analysis/PlanarInfiniteLimit.lean). We verify the [martingale hypotheses](SquareIce/Analysis/PlanarInvariancePrinciple.lean) and assume [Whitt’s Theorem 2.1(ii)](SquareIce/Analysis/PlanarMartingaleFCLT.lean) in addition to the [inputs of Section 6](#external-assumptions). [Axiom checks](tests/Main.lean) |
+| [Corollary 1.2 · Annealed second moments](paper/main.tex#L329) | **Formalised from the cited inputs of Section 6.** We prove the [normalised covariance limit](SquareIce/Analysis/PlanarCovariance.lean) for all times, the trace limit $2$ and the time and Laplace bounds on the [rectangular torus limit](SquareIce/Analysis/PlanarLocalLimit.lean). [Axiom checks](tests/Main.lean) |
 | [Section 2.1 · Finite-volume Gibbs measure](paper/main.tex#L406) | **Formalised.** We construct the weighted law on a finite domain with admissible boundary arrows and prove that unit weights give the uniform law. [Lean](SquareIce/FiniteVolumeGibbs.lean) |
 | [Proposition 2.1 · Logarithmic height variance](paper/main.tex#L429) | **Formalised from cited inputs.** We transfer the zero-winding torus bounds to the manuscript’s unrestricted rectangular limit using uniqueness of the proper-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/CommonLimitConstruction.lean#L317) |
 | [Theorem 2.2 · Green–Kubo relation](paper/main.tex#L486) | **Formalised for a stationary arrow law.** We identify the Laplace transform of the full-plane walk’s second moment with the resolvent trace. [Lean](SquareIce/Probability/NonzeroTiltTimeHessian.lean#L1526) |
@@ -98,13 +98,13 @@ We use Lean 4.33.1 with the dependencies pinned in
 | [Lemma 6.5 · Insertion of cell correctors](paper/main.tex#L2617) | **Formalised from the earlier estimates.** We compare the normalised mean quadratic form with the expected trial energy at the original lower cutoff for every unit datum. The error is uniform in the interval length. [Insertion](SquareIce/Analysis/PlanarTrialInsertion.lean) · [Lower cutoff](SquareIce/Analysis/PlanarTrialCutoffComparison.lean) · [Centring](SquareIce/Analysis/PlanarTrialCentering.lean) |
 | [Proposition 6.6 · Finite-cell estimates at large scales](paper/main.tex#L3162) | **Formalised from the earlier estimates.** On each compact interval of sufficiently large rates, we prove all three bounds for the planar cell means with uniform constants and a common threshold for the triadic side. We can prescribe an arbitrary lower bound for the exponent. [Planar cells](SquareIce/Analysis/PlanarScaleComparison.lean) · [Induction](SquareIce/Analysis/PlanarScaleIteration.lean) · [Initial mean](SquareIce/Analysis/PlanarLongInitial.lean) · [Leading constants](SquareIce/Analysis/PlanarLongLeading.lean) · [Iteration](SquareIce/Analysis/CellScaleIteration.lean) |
 | [Proposition 6.7 · Comparison of the cell and massive responses](paper/main.tex#L3325) | **Formalised from the earlier estimates.** We compare the energy of the stationary solution with the cell energy at the mass in the manuscript. The estimate holds for all unit directions, with the same radii as in Proposition 6.6. [Comparison and normalisation](SquareIce/Analysis/PlanarMassiveComparison.lean) · [Energy estimate](SquareIce/Analysis/PlanarMassiveDiscrepancy.lean) · [Stationary equation](SquareIce/Analysis/PlanarMassiveResolvent.lean) |
-| [Proposition 6.8 · Comparison with the height variance](paper/main.tex#L3491) | **Formalised from the unpinned source and the conditional sign law.** For every real $r\ge 4$, we compare the planar cutoff energy with twice the height second moment at $\lfloor r\rfloor e_1$. The logarithmic variance estimate enters only in the subsequent growth result. [Proof](SquareIce/Analysis/RealPlanarSourceNormalization.lean) · [Statement and axiom checks](tests/square_ice/Section648Audit.lean) |
+| [Proposition 6.8 · Comparison with the height variance](paper/main.tex#L3491) | **Formalised from the unpinned source and the conditional sign law.** For every real $r\ge 4$, we compare the planar cutoff energy with twice the height second moment at $\lfloor r\rfloor e_1$. The logarithmic variance estimate enters only in the subsequent growth result. [Proof](SquareIce/Analysis/RealPlanarSourceNormalization.lean) · [Statement and axiom checks](tests/Manuscript.lean) |
 | [Proposition 6.9 · Effective coefficient at the original rate](paper/main.tex#L3547) | **Formalised from cited inputs.** For the unrestricted rectangular torus limit, we prove the operator norm bound at rate one and the scalar defect estimate at the same least dyadic cutoff. We [derive the signed circuit estimate](SquareIce/Analysis/PlanarUnpinnedCircuit.lean) from the conditional arm bound on the unpinned spin law. [Proposition 6.9](SquareIce/Analysis/PlanarRateLimit.lean) · [Scale identification](SquareIce/Analysis/PlanarScaleComparison.lean) · [Common cutoff](SquareIce/Analysis/PlanarRateComparison.lean) · [Continuation](SquareIce/Analysis/PlanarOriginalRateBound.lean) |
-| [Lemma 6.10 · Dependence on the symmetric coefficient](paper/main.tex#L3564) | **Formalised.** We prove holomorphy on the right half-plane and the bound on each compact subset, uniformly over all rectangles, real streams and real data. [Proof](SquareIce/Analysis/GridComplexCellBound.lean) · [Uniform bound](SquareIce/Analysis/ComplexCellUniformBound.lean) · [Axiom checks](tests/square_ice/Section6910Audit.lean) |
-| [Lemma 6.11 · Maximum estimate](paper/main.tex#L3727) | **Formalised.** We bound the sum of the two separate suprema with universal constant $2^{12}$. We verify the adjacent face bound for the planar cutoff on every translated square. [Proof](SquareIce/Analysis/PlanarCellMaximum.lean) · [Adjacent faces](SquareIce/Analysis/PlanarCellAdjacent.lean) · [Axiom checks](tests/square_ice/Section61112Audit.lean) |
-| [Proposition 6.12 · Local energy densities and currents](paper/main.tex#L3813) | **Formalised from the cited inputs of Proposition 6.9.** At the same least dyadic cutoff we prove all six estimates, locality at fixed phase and offset, and both divergence identities on the cell and the lattice. [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Estimates](SquareIce/Analysis/PlanarLocalEstimates.lean) · [Moments](SquareIce/Analysis/PlanarLocalMoments.lean) · [Stationary extensions](SquareIce/Analysis/PlanarLocalExtension.lean) · [Axiom checks](tests/square_ice/Section61112Audit.lean) |
+| [Lemma 6.10 · Dependence on the symmetric coefficient](paper/main.tex#L3564) | **Formalised.** We prove holomorphy on the right half-plane and the bound on each compact subset, uniformly over all rectangles, real streams and real data. [Proof](SquareIce/Analysis/GridComplexCellBound.lean) · [Uniform bound](SquareIce/Analysis/ComplexCellUniformBound.lean) · [Axiom checks](tests/Manuscript.lean) |
+| [Lemma 6.11 · Maximum estimate](paper/main.tex#L3727) | **Formalised.** We bound the sum of the two separate suprema with universal constant $2^{12}$. We verify the adjacent face bound for the planar cutoff on every translated square. [Proof](SquareIce/Analysis/PlanarCellMaximum.lean) · [Adjacent faces](SquareIce/Analysis/PlanarCellAdjacent.lean) · [Axiom checks](tests/Manuscript.lean) |
+| [Proposition 6.12 · Local energy densities and currents](paper/main.tex#L3813) | **Formalised from the cited inputs of Proposition 6.9.** At the same least dyadic cutoff we prove all six estimates, locality at fixed phase and offset, and both divergence identities on the cell and the lattice. [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Estimates](SquareIce/Analysis/PlanarLocalEstimates.lean) · [Moments](SquareIce/Analysis/PlanarLocalMoments.lean) · [Stationary extensions](SquareIce/Analysis/PlanarLocalExtension.lean) · [Axiom checks](tests/Manuscript.lean) |
 | [Proposition 6.13 · Occupation estimates](paper/main.tex#L3948) | **Formalised from the cited inputs of Proposition 6.9.** We prove the uniform probability bound $C_m\bar{\mathbf s}_n^{-12}$ for both densities and $\lVert p\rVert\le 2$. We prove summability and the simultaneous almost sure bounds for the three directions. [Proof](SquareIce/Analysis/PlanarOccupationEstimate.lean) · [Six events](SquareIce/Analysis/PlanarOccupationSimultaneous.lean) · [Common law](SquareIce/Analysis/PlanarCommonStationary.lean) |
-| [Lemma 6.14 · Decomposition of the drift](paper/main.tex#L4105) | **Formalised from the same cited inputs.** We prove the pointwise identity, the second-moment bound $C\bar{\mathbf s}_n^{-100}$ for the current and the maximal eighth-moment estimate for the omitted forcing. [Proof](SquareIce/Analysis/PlanarDriftEstimate.lean) · [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Axiom checks for both results](tests/square_ice/Section61314Audit.lean) |
+| [Lemma 6.14 · Decomposition of the drift](paper/main.tex#L4105) | **Formalised from the same cited inputs.** We prove the pointwise identity, the second-moment bound $C\bar{\mathbf s}_n^{-100}$ for the current and the maximal eighth-moment estimate for the omitted forcing. [Proof](SquareIce/Analysis/PlanarDriftEstimate.lean) · [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Axiom checks for both results](tests/Manuscript.lean) |
 
 In [PlanarLocalLimit.lean](SquareIce/Analysis/PlanarLocalLimit.lean),
 we prove `rectangular_quenched_invariance_principle` with one deterministic
@@ -118,25 +118,76 @@ convergence of the second-moment matrix.
 [MainMomentStatement.lean](SquareIce/MainMomentStatement.lean) contains
 the additional Laplace and time-domain moment estimates.
 
-[Proofs and remaining external results](results/formalization/REMAINING_OBLIGATIONS.md) ·
-[Proof blueprint](results/formalization/PROOF_BLUEPRINT.md) ·
-[CI runs](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/actions).
-
 ### Reproducing the checks
 
-From the repository root, with the pinned Lean toolchain installed:
+With the pinned Lean toolchain installed, we run the following commands from the repository root.
 
 ```bash
 lake env true
 python3 scripts/check_pinned_dependencies.py
 lake exe cache get
 lake env python3 scripts/build_square_ice.py --incremental
-lake env python3 scripts/verify_square_ice_additions.py --jobs 2
+lake env python3 scripts/check_proofs.py
 ```
 
-Use `--jobs 1` for serial audits if memory is limited. The
-[CI workflow](.github/workflows/checks.yml) also checks the tracked
+In [Main.lean](tests/Main.lean) we check the two main statements with the same
+normalisation. We also check Corollary 1.2 independently of Whitt’s theorem.
+In [Manuscript.lean](tests/Manuscript.lean) we check the proofs of the numbered
+results in Sections 2–6. We allow only `propext`, `Classical.choice` and
+`Quot.sound` as axioms. The [cited inputs](#external-assumptions)
+remain explicit hypotheses.
+
+The [CI workflow](.github/workflows/checks.yml) also checks the tracked
 manuscript hashes and compiles the LaTeX source.
+
+[SquareIce.lean](SquareIce.lean) imports the proofs for Sections 2–6 and both
+main results. The build also checks the separate modules under `SquareIce/`
+for the cited results. The [partial proofs](development/SquareIce) outside
+the build concern the crossing estimates and the colouring coupling.
+
+## External assumptions
+
+We state both results in [PlanarLocalLimit.lean](SquareIce/Analysis/PlanarLocalLimit.lean).
+We quantify over the same probability law and assume the following results.
+
+| Assumption | Role in the proof |
+| --- | --- |
+| [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean) | Following [DKKLM, discussion after (6)](https://arxiv.org/pdf/2603.06268#page=8), we assume convergence of the unrestricted rectangular torus laws as both sides tend to infinity. |
+| [Proper three-colourings](SquareIce/Probability/Section3ColoringLimit.lean) | We assume uniqueness of the translation-invariant law of maximal entropy and convergence of the finite-domain colouring laws to a law of maximal entropy. |
+| [Ray–Spinka](paper/main.tex#L4396) | We assume the finite exploration with its conditional estimates, uniformly in the scales. |
+| [Duminil-Copin, Kozlowski, Lammers and Manolescu](paper/main.tex#L4379) | We assume the ordered crossing bound in [Lemma 19.1](https://arxiv.org/pdf/2603.06268#page=76) and the conditional quadratic arm bound in [Theorem 19.7](https://arxiv.org/pdf/2603.06268#page=79) for the unpinned spin law. |
+| [Whitt, Theorem 2.1(ii)](https://doi.org/10.1214/07-PS122) | For Theorem 1.1 alone we assume the [planar martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean) with a standard Brownian motion as limit. |
+
+We state the first four assumptions with all quantifiers in
+[PlanarRateLimit.lean](SquareIce/Analysis/PlanarRateLimit.lean).
+Using these assumptions, we prove the conditional component-sign law, the
+mixing estimate and the required bounds on the cells of Section 6.
+In [PlanarInvariancePrinciple.lean](SquareIce/Analysis/PlanarInvariancePrinciple.lean)
+we verify the hypotheses of Whitt’s theorem for the compensated walk.
+We prove Corollary 1.2 independently of Whitt's theorem.
+
+### Crossing and arm estimates
+
+In [Proposition 3.4](SquareIce/Probability/Section3CrossingArmTails.lean)
+we use the full width $w$ of a rectangle. In [DKKLM, (278)](https://arxiv.org/pdf/2603.06268#page=65)
+the width parameter is $w/2$. We apply Lemma 19.1 for $w\ge2$.
+For $1\le w<2$, we have at most $48$ starting vertices in an alternating
+family of even length. Taking $q=\max\{1-c^{48},47/48\}$, we have
+$2q^m\ge1$ for $m\le24$. For $m>24$ the event is empty.
+
+We take the exterior event to be the entire space in (342) for the
+unconditional arm estimate. For the [signed circuit estimate](SquareIce/Analysis/PlanarUnpinnedCircuit.lean)
+we take $R=2r$ and $m=1$ in the same inequality. On the event $K_{2r,r,x}=0$
+we have a positive outer circuit and a negative inner circuit. Hence, for
+either sign and every event $E$ measurable with respect to the exterior even
+spins, we have
+
+$$
+\mathbf P(E\cap\{\text{a circuit of the prescribed sign surrounds }x\})
+\ge (1-2^{-\beta})\mathbf P(E).
+$$
+
+Both circuits lie in the annulus with radii $r$ and $2r$, where $r\ge4$.
 
 ## License
 

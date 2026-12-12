@@ -1,8 +1,0 @@
-import SquareIce.Analysis.HeatFirstDifference
-
-#print axioms SquareIce.MassiveHeat.cosineMoment_even
-#print axioms SquareIce.MassiveHeat.hasSum_integral_expCosTerm
-#print axioms SquareIce.MassiveHeat.integral_exp_two_mul_cos
-#print axioms SquareIce.MassiveHeat.modifiedBesselI_zero_eq_cosineAverage
-#print axioms SquareIce.MassiveHeat.classicalWalkKernel_zero_eq_returnAmplitude
-#print axioms SquareIce.MassiveHeat.classicalWalkKernel_firstDifference_le

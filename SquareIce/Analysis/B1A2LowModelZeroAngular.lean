@@ -845,10 +845,3 @@ theorem b1A2LowModelZero_angular_cell {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
 
 end
 end SquareIce.MassiveMultiplier
-
-#print axioms SquareIce.MassiveMultiplier.b1A2LocalRiesz_angular_core
-#print axioms SquareIce.MassiveMultiplier.b1A2LowModelZero_derivatives_core
-#print axioms SquareIce.MassiveMultiplier.b1A2LowModelZero_angular_core
-#print axioms SquareIce.MassiveMultiplier.partialXX_b1A2LowModelZero_formula
-#print axioms SquareIce.MassiveMultiplier.norm_partialXX_b1A2LowModelZero_middle
-#print axioms SquareIce.MassiveMultiplier.b1A2LowModelZero_angular_cell

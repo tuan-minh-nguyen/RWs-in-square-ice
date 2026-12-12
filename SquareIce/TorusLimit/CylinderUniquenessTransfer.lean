@@ -179,13 +179,3 @@ theorem log_height_variance_of_finiteArrowCylinder_tendsto
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.generateFrom_finiteArrowCylinders
-#print axioms SquareIce.TorusLimit.probabilityMeasure_eq_of_finiteArrowCylinder_eq
-#print axioms SquareIce.TorusLimit.tendsto_of_finiteArrowCylinder_tendsto
-#print axioms SquareIce.TorusLimit.tendsto_of_finiteArrowCylinder_cluster_eq
-#print axioms SquareIce.TorusLimit.tendsto_atTop_prod_of_finiteArrowCylinder_tendsto
-#print axioms SquareIce.TorusLimit.torus_tendsto_of_finiteArrowCylinder_tendsto
-#print axioms SquareIce.TorusLimit.balanced_tendsto_of_finiteArrowCylinder_tendsto
-#print axioms SquareIce.TorusLimit.zeroWinding_tendsto_of_finiteArrowCylinder_tendsto
-#print axioms SquareIce.TorusLimit.log_height_variance_of_finiteArrowCylinder_tendsto

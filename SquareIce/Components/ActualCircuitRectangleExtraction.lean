@@ -1,5 +1,4 @@
 import SquareIce.Components.ActualCircuitRectangleArcs
-import SquareIce.TorusLimit.DiagonalFirstContactSplice
 
 /-!
 # Canonical rectangle arcs cut from actual signed-agreement paths
@@ -302,7 +301,7 @@ theorem exists_crossesFrom_of_signedAgreementPath_reverse_indices
     simpa only using horder (γ.length - 1 - k) hkorig
   obtain ⟨i, j, z, w, arc, _, _, _, _, _, _, _, _, _, _, _, hcross⟩ :=
     exists_crossesFrom_of_signedAgreementPath_indices
-      (TorusLimit.DKKLMPolarExplored.ProgressEnvelope.signedAgreementPath_reverse hp)
+      (signedAgreementPath_reverse hp)
       hrs hre hrsRe hstartR hendR horderR
   exact ⟨z, hcross⟩
 

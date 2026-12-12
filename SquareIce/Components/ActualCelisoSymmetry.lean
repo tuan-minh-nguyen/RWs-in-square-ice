@@ -421,15 +421,5 @@ lemma integral_heightSecond_mul_band_eq_zero {ι : Type*}
   exact integral_even_mul_band_eq_zero hrev B (heightSecondFunction a b)
     (heightSecondFunction_reverse a b) x
 
-#print axioms normalizedHeight_transpose
-#print axioms ComponentBandBridge.ActualBandData.components_reverse
-#print axioms ComponentBandBridge.ActualBandData.value_reverse
-#print axioms integral_even_mul_band_eq_zero
-#print axioms integral_heightSecond_mul_band_eq_zero
-#print axioms integral_heightGradient_sq_isotropic
-#print axioms integral_heightGradient_sq_isotropic_finiteVolume
-#print axioms integral_heightGradient_sq_isotropic_of_torus_cluster
-#print axioms integral_even_mul_band_eq_zero_of_torus_cluster
-
 end CelisoSymmetry
 end SquareIce

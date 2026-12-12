@@ -394,11 +394,3 @@ theorem norm_matrixConvolutionOperator_massiveSecondDifferenceMatrix_le
 
 end
 end SquareIce.MassiveHeat
-
-
-#print axioms SquareIce.MassiveHeat.tsum_norm_finiteCoefficientCombination_le
-#print axioms SquareIce.MassiveHeat.massiveSecondDifferenceCombination_apply
-#print axioms SquareIce.MassiveHeat.norm_convolutionOperator_massiveSecondDifferenceCombination_le
-#print axioms SquareIce.MassiveHeat.norm_matrixConvolutionOperator_le
-#print axioms SquareIce.MassiveHeat.coeFn_matrixConvolutionTerm
-#print axioms SquareIce.MassiveHeat.norm_matrixConvolutionOperator_massiveSecondDifferenceMatrix_le

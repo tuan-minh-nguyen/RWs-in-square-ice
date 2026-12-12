@@ -76,14 +76,6 @@ theorem outsideComponentLabels_exterior_preconnected {V : Type*}
   exact (liftWalk (hG x.val r).some x.property).trans
     (liftWalk (hG y.val r).some y.property).symm
 
-#check @outsideComponentLabels
-#check @outsideComponentLabels_preconnected
-#check @outsideComponentLabels_attachment
-#check @outsideComponentLabels_exterior_preconnected
-#print axioms SquareIce.ExternalComponents.outsideComponentLabels_preconnected
-#print axioms SquareIce.ExternalComponents.outsideComponentLabels_attachment
-#print axioms SquareIce.ExternalComponents.outsideComponentLabels_exterior_preconnected
-
 end
 
 end SquareIce.ExternalComponents

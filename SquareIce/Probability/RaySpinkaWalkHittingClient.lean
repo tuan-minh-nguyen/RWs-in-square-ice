@@ -75,8 +75,5 @@ theorem firstInsideZeroHeightProbability_two :
   norm_num [zeroHeightWalkLength] at h ⊢
   exact h
 
-#print axioms firstInsideZeroHeightProbability_lower
-#print axioms firstInsideZeroHeightProbability_two
-
 end
 end SquareIce.RaySpinka

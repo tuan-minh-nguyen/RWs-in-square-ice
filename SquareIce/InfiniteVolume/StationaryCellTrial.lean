@@ -244,15 +244,6 @@ theorem integral_localCorrectorFlux_mean {α : Type*} [MeasurableSpace α]
   rw [integral_sub (integrable_const _) hi, integral_const, measureReal_def,
     measure_univ, ENNReal.toReal_one, one_smul]
 
-#print axioms FiniteRangeMap.measurable_comp
-#print axioms FiniteRangeMap.memLp_comp
-#print axioms measurePreserving_jointTranslate
-#print axioms gradient_localPotential
-#print axioms localFlux_mean
-#print axioms localCorrectorFlux_mean
-#print axioms integral_localFlux_mean
-#print axioms integral_localCorrectorFlux_mean
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
 
@@ -506,17 +497,6 @@ theorem jointTranslateLp_tiledPotentialL2 (D : StationaryModel)
   have h := tiledPotentialValue_translate G U ν hν P z (x + z) a
   simpa only [tiledPotentialComplex, add_sub_cancel_right] using
     congrArg (fun r : ℝ => (r : ℂ)) h
-
-#print axioms FiniteRangeMap.map
-#print axioms localCoordinate_translate
-#print axioms cellAnchor_add_gridVertex
-#print axioms fieldCellFaceData_translate
-#print axioms tiledPotentialValue_translate
-#print axioms tiledPotentialValue_eq_zero_of_boundary
-#print axioms tiledPotentialLp
-#print axioms tiledPotentialL2
-#print axioms jointTranslateLp_tiledPotentialL2
-
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial

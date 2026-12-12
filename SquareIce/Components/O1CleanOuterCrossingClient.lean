@@ -12,7 +12,6 @@ same physical circuits; an existential CrossesFrom alone loses that data.
 The contact selection proof is reused from ActualCircuitRectangleExtraction. -/
 
 open SquareIce Components SquareIce.InfiniteVolume
-open SquareIce.TorusLimit.DKKLMPolarExplored.ProgressEnvelope
 
 namespace SquareIce.OrderedRectangleCrossings
 

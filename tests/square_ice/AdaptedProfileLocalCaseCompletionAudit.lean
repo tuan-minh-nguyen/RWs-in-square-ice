@@ -1,9 +1,0 @@
-import SquareIce.TorusLimit.AdaptedProfileLocalCaseCompletion
-
-#print axioms SquareIce.TorusLimit.twoPointSouthEastCoupling
-#print axioms SquareIce.TorusLimit.twoPointCoupling_of_tail_le_or_cross
-#print axioms SquareIce.TorusLimit.not_nonempty_twoPointCoupling_of_lt_of_not_le
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_commonNeighbours_of_tail_le_or_gap
-#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_commonNeighbours_of_gap
-#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_commonNeighbours_iff
-#print axioms SquareIce.TorusLimit.fourTen_southEast_support

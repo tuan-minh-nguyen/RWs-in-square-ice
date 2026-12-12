@@ -172,13 +172,6 @@ theorem coeFn_fullForcing_eq_rawHeightForcingC (xi : Axis → ℝ) :
 
 end StationaryModel
 
-#print axioms backwardDivergence_fullStreamData_forwardGradient
-#print axioms backwardDivergence_datumStream
-#print axioms backwardDivergenceC_fullStreamDataC_forwardGradientC
-#print axioms backwardDivergenceC_datumStreamC
-#print axioms StationaryModel.coeFn_fullStream_eq_rawDiagonalStreamC
-#print axioms StationaryModel.coeFn_fullForcing_eq_rawHeightForcingC
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
 
@@ -302,13 +295,7 @@ theorem coeFn_streamOperator_cutoffFace (E : FiniteRangeFaceField) (v : D.H) :
   unfold rawDiagonalStreamC
   simp only [cutoffFace_translate]
 
-
 end StationaryModel.StreamEstimates
-
-#print axioms StationaryModel.StreamEstimates.coeFn_streamDplus
-#print axioms StationaryModel.StreamEstimates.coeFn_streamDminus
-#print axioms StationaryModel.StreamEstimates.coeFn_streamOperator
-#print axioms StationaryModel.StreamEstimates.coeFn_streamOperator_cutoffFace
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
@@ -1536,16 +1523,6 @@ theorem environmentMarginalBridge_scaledStreamResidual_actual_cutoff_two_lambda
             cutoffForcing D G (fun i => (WithLp.fst P).ofLp i)))) := by
   exact environmentMarginalBridge_scaledStreamResidual_actual_cutoff
     D G U ν hν P (2 * lambda) xi
-
-#print axioms coeFn_environmentMarginalBridge_trial_translate
-#print axioms environmentMarginal_correctorStream_eq_streamOperator
-#print axioms environmentMarginal_datumStream_eq_cutoffForcing
-#print axioms environmentMarginal_omittedStream_eq
-#print axioms environmentMarginal_tiledStrongOmittedStream_eq_actual_sub_cutoff
-#print axioms environmentMarginalBridge_scaledStreamResidual_actual_cutoff
-#print axioms actual_sub_cutoff_ae_eq_rawActualCutoffTail
-#print axioms environmentMarginalBridge_scaledStreamResidual_actual_cutoff_two_lambda
-
 
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial

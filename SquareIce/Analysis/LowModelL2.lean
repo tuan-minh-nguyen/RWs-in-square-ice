@@ -224,9 +224,5 @@ theorem hasStrongType_two_kernelConvolution_periodicKernel2
         _ = (B : ℝ≥0∞) ^ 2 * ENNReal.ofReal (‖v‖ ^ 2) := by
           rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_pow B.coe_nonneg]
 
-#print axioms lowModelMultiplierOperator_single
-#print axioms kernelConvolution_periodicKernel2_eq_lowModelMultiplierOperator
-#print axioms hasStrongType_two_kernelConvolution_periodicKernel2
-
 end
 end SquareIce.MassiveMultiplier

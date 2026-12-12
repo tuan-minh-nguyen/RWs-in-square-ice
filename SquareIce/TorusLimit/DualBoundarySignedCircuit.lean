@@ -1,4 +1,5 @@
-import SquareIce.TorusLimit.DualBoundaryCycleClient
+import SquareIce.TorusLimit.DualBoundaryCycle
+import SquareIce.Components.BoundedOddComponent
 import SquareIce.TorusLimit.SourceJordanArm
 
 /-! # Ordered signed circuits from finite dual-interface cycles
@@ -23,6 +24,33 @@ open Set
 namespace SquareIce.TorusLimit
 
 open InfiniteVolume
+
+lemma oddFace_of_mem_boundedOddComponent {h : Lattice → ℤ}
+    (C : BoundedOddComponent h) {v : Lattice} (hv : v ∈ C.1) : OddFace v := by
+  rw [← C.complementComponent_representative] at hv
+  exact oddFace_of_mem_complementComponent C.2.2.choose_spec.1 hv
+
+lemma boundedOddComponent_nonempty {h : Lattice → ℤ} (C : BoundedOddComponent h) : C.1.Nonempty := by
+  refine ⟨C.representative, ?_⟩
+  rw [← C.complementComponent_representative]
+  exact seed_mem_complementComponent h C.representative
+
+/-- Every finite square-ice odd component has a simple cycle of literal agreement
+edges in its finite F/T dual interface. This does not yet identify that interface
+with the ordered external boundary. -/
+lemma exists_agreementCycle_boundedOddComponent {h : Lattice → ℤ}
+    (C : BoundedOddComponent h) :
+    ∃ (u : Lattice) (p : (dualBoundaryGraph C.1).Walk u u), p.IsCycle ∧
+      (∀ {a b : Lattice}, (dualBoundaryGraph C.1).Adj a b → AgreementDiagonal h a b) := by
+  obtain ⟨u, p, hp⟩ := exists_isCycle_dualBoundaryGraph_of_finite C.2.1
+    (fun _ hv => oddFace_of_mem_boundedOddComponent C hv) (boundedOddComponent_nonempty C)
+  have hs : OddFace C.representative := C.2.2.choose_spec.1
+  have hC := C.complementComponent_representative
+  refine ⟨u, p, hp, ?_⟩
+  intro a b hab
+  apply agreementDiagonal_of_dualBoundaryAdj_component hs
+  rw [hC]
+  exact hab
 
 /-- The dual-interface graph has no triangle: its diagonal steps reverse the
 parity of the first coordinate. -/

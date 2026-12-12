@@ -317,23 +317,6 @@ theorem tiledPotentialValue_eq_zero_of_boundary
 
 end SameScaleFiniteRangeRealization
 
-#print axioms ActualBandData.geometry_planarSupport
-#print axioms ActualBandData.value_eq_sum
-#print axioms ActualBandData.value_eq_signedField
-#print axioms ActualBandData.card_components_le
-#print axioms ActualBandData.abs_increment_le_one
-#print axioms FiniteRangeFaceField.coeFn_streamFace_toLp
-#print axioms FiniteRangeFaceField.coeFn_phaseFaceLp
-#print axioms FiniteRangeFaceField.flx1_face
-#print axioms FiniteRangeFaceField.flx2_face
-#print axioms SameScaleFiniteRangeRealization.coeFn_band_Lp
-#print axioms SameScaleFiniteRangeRealization.coeFn_band_phaseLp
-#print axioms SameScaleFiniteRangeRealization.value_translate
-#print axioms SameScaleFiniteRangeRealization.finite_global_range
-#print axioms SameScaleFiniteRangeRealization.flx1_band
-#print axioms SameScaleFiniteRangeRealization.flx2_band
-#print axioms SameScaleFiniteRangeRealization.tiledPotentialValue_eq_zero_of_boundary
-
 end
 end ComponentBandBridge
 end SquareIce

@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   lean:
-    name: Lean build and axiom audits
+    name: Lean build and manuscript proofs
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -130,19 +130,14 @@ jobs:
         run: |
           for file in \
             SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
-            SquareIce/TorusLimit/E8PlanarHeightFibre.lean \
-            tests/square_ice/E8GeometricCircuitComparisonAudit.lean \
-            tests/square_ice/E8PlanarHeightFibreAudit.lean
+            SquareIce/TorusLimit/E8PlanarHeightFibre.lean
           do
             lake env lean -DwarningAsError=true "$file"
           done
 
-      - name: Run the full registered audit suite
+      - name: Check the main theorems and Sections 2–6
         run: |
-          lake env python3 scripts/verify_square_ice_additions_batched.py \
-            --jobs 1 --batch-size 32 --quiet \
-            --logs "$RUNNER_TEMP/square-ice-ci/audits" \
-            --work-dir "$RUNNER_TEMP/square-ice-audit-bundles" 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/audits.log"
+          lake env python3 scripts/check_proofs.py 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/proofs.log"
 
       - name: Preserve verification diagnostics
         if: always()

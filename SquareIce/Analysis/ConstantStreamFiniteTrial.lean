@@ -167,9 +167,4 @@ theorem symmetricConstantStream_celiso_quadratic
 
 end
 
-#print axioms SquareIce.FiniteCell.CellIsotropy.cellInf_eq_coarseQuadratic
-#print axioms SquareIce.FiniteCell.CellIsotropy.constantStream_coarseQuadratic
-#print axioms SquareIce.FiniteCell.CellIsotropy.symmetricConstantStream_average_coarseQuadratic
-#print axioms SquareIce.FiniteCell.CellIsotropy.symmetricConstantStream_celiso_quadratic
-
 end SquareIce.FiniteCell.CellIsotropy

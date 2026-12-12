@@ -213,8 +213,4 @@ theorem convexCombination_normalizedShearedCellMatrix_le
   simp_rw [normalizedShearError hs] at h
   exact h
 
-#print axioms gauged_dotProduct_le_add_operator_error
-#print axioms shearedCellMatrix_le_majorant
-#print axioms convexCombination_normalizedShearedCellMatrix_le
-
 end SquareIce.FiniteCell.ShortInterval

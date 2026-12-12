@@ -1,5 +1,7 @@
 import SquareIce.Analysis.CumulativeNonperiodicSpectral
-import SquareIce.Components.CompatibleSquareIceSignCovariance
+import SquareIce.Components.CompatibleSquareIceGeometry
+import SquareIce.Components.CoherentComponentSigns
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 
 /-!
 # Physical-component orthogonality for cumulative square-ice cutoffs

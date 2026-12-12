@@ -18,24 +18,7 @@ import SquareIce.Components.NativeBoundedComponentDLR
 import SquareIce.Components.ActualSingletonBandSign
 import SquareIce.Components.ComponentTranslation
 import SquareIce.TorusLimit.FlatFamilyComponentSigns
-import SquareIce.TorusLimit.ZeroWindingBandOpenSupport
-
-/-!
-# Conditional finite component flips and the periodic-lift obstruction
-
-The finite periodized reversal on the flat-family sector is an involution of a
-nonempty finite subtype, hence preserves its normalized uniform law. This is
-an equimeasure theorem for every observable, not merely a sign-fibre count.
-Its conditioning denominator is proved positive from nonemptiness.
-
-The full-plane native operation `boundedComponentFlip` is different: it flips
-one translate, not the whole period residue class. At a flat star we compute
-it exactly as negation at that star and the identity elsewhere. Consequently,
-on the genuine flat-odd zero-winding torus, its output cannot be the lift of
-any zero-winding configuration on the same nontrivial torus. Thus the finite
-periodized equimeasure theorem is not a proof of the per-seed full-plane
-`MeasurePreserving` premise used by `NativeJointComponentDLR`.
--/
+import SquareIce.TorusLimit.FiniteDLROpenSupport
 
 open scoped BigOperators ENNReal ProbabilityTheory
 open MeasureTheory ProbabilityTheory Set Classical
@@ -168,8 +151,6 @@ theorem normalizedHeight_boundedComponentFlip_flatStar_apply
     change componentFlip h seed hC z = h z
     simp [componentFlip, hpz, hp0]
 
-/-! ### A genuine zero-winding periodic witness -/
-
 /-- The flat-odd configuration on the actual both-zero-winding even torus. -/
 noncomputable def flatOddSample (m : ℕ) [NeZero (2 * m)] :
     ZeroWindingEnvironment (2 * m) :=
@@ -181,102 +162,6 @@ lemma normalizedHeight_flatOddSample (m : ℕ) [NeZero (2 * m)] :
   rw [normalizedHeight_periodicLift_eq_zeroWindingHeight,
     zeroWindingHeight_environmentOfHeight]
   rfl
-
-lemma boundedComponentFlip_flatOddSample_apply
-    (m : ℕ) [NeZero (2 * m)] {seed : Lattice} (hseed : OddFace seed)
-    (z : Lattice) :
-    normalizedHeight
-        (boundedComponentFlip seed hseed (periodicLift (flatOddSample m).1)) z =
-      if z = seed then -flatOddHeight z else flatOddHeight z := by
-  have hs : FlatStarAt
-      (normalizedHeight (periodicLift (flatOddSample m).1)) seed := by
-    rw [normalizedHeight_flatOddSample]
-    exact flatStarAt_flatOddHeight hseed
-  rw [normalizedHeight_boundedComponentFlip_flatStar_apply hseed hs,
-    normalizedHeight_flatOddSample]
-
-/-- **Periodic-support obstruction.** A single native flip of the genuine
-flat-odd zero-winding torus lift is not the lift of any zero-winding state on
-that same torus. The two displayed heights lie in one period residue class. -/
-theorem boundedComponentFlip_flatOddSample_ne_periodicLift
-    (m : ℕ) [NeZero (2 * m)] {seed : Lattice} (hseed : OddFace seed)
-    (η : ZeroWindingEnvironment (2 * m)) :
-    boundedComponentFlip seed hseed (periodicLift (flatOddSample m).1) ≠
-      periodicLift η.1 := by
-  let other : Lattice := seed + (((2 * m : ℕ) : ℤ), 0)
-  have hdisplacementEven : EvenFace ((((2 * m : ℕ) : ℤ), 0) : Lattice) := by
-    simp [EvenFace]
-  have hotherOdd : OddFace other :=
-    (ComponentTranslation.oddFace_add_iff hdisplacementEven).2 hseed
-  have hn : (2 * m : ℕ) ≠ 0 := NeZero.ne _
-  have hnz : (((2 * m : ℕ) : ℤ)) ≠ 0 := by exact_mod_cast hn
-  have hother : other ≠ seed := by
-    intro heq
-    have hx := congrArg Prod.fst heq
-    dsimp [other] at hx
-    omega
-  intro heq
-  have hper : normalizedHeight (periodicLift η.1) other =
-      normalizedHeight (periodicLift η.1) seed :=
-    (normalizedHeight_periodic_of_zeroWinding η.1 η.2 seed).1
-  have hseedValue : normalizedHeight (periodicLift η.1) seed = -1 := by
-    rw [← heq, boundedComponentFlip_flatOddSample_apply m hseed,
-      if_pos rfl, flatOddHeight_apply,
-      if_neg (not_evenFace_of_oddFace hseed)]
-  have hotherValue : normalizedHeight (periodicLift η.1) other = 1 := by
-    rw [← heq, boundedComponentFlip_flatOddSample_apply m hseed,
-      if_neg hother, flatOddHeight_apply,
-      if_neg (not_evenFace_of_oddFace hotherOdd)]
-  rw [hseedValue] at hper
-  norm_num [hotherValue] at hper
-
-/-- **No finite-volume native-flip invariance on the flat-odd sector.**
-The actual normalized zero-winding lift law is not preserved by a single
-native bounded-component flip. This is a proved counterexample, not an absent
-measurability or positivity premise. -/
-theorem not_measurePreserving_boundedComponentFlip_zeroWindingMeasure
-    (m : ℕ) [NeZero (2 * m)] [Nonempty (ZeroWindingEnvironment (2 * m))]
-    {seed : Lattice} (hseed : OddFace seed) :
-    ¬ MeasurePreserving (boundedComponentFlip seed hseed)
-      (zeroWindingFiniteVolumeMeasure (2 * m))
-      (zeroWindingFiniteVolumeMeasure (2 * m)) := by
-  let L : ZeroWindingEnvironment (2 * m) → Environment :=
-    fun ω => periodicLift ω.1
-  let R : Set Environment := Set.range L
-  let T : Environment → Environment := boundedComponentFlip seed hseed
-  let μ : Measure Environment := zeroWindingFiniteVolumeMeasure (2 * m)
-  let sample : Environment := periodicLift (flatOddSample m).1
-  have hRmeas : MeasurableSet R := (Set.finite_range L).measurableSet
-  have hR : μ R = 1 := by
-    rw [show μ R = zeroWindingFiniteVolumeMeasure (2 * m) R from rfl,
-      zeroWindingFiniteVolumeMeasure,
-      Measure.map_apply (measurable_zeroWindingLift (2 * m)) hRmeas]
-    have hpre : L ⁻¹' R = Set.univ := by
-      ext ω
-      simp [L, R]
-    rw [hpre, measure_univ]
-  intro hflip
-  have hpreOne : μ (T ⁻¹' R) = 1 := by
-    rw [← Measure.map_apply hflip.measurable hRmeas]
-    change Measure.map T μ R = 1
-    rw [show Measure.map T μ = μ from hflip.map_eq, hR]
-  have hcompZero : μ (T ⁻¹' R)ᶜ = 0 := by
-    rw [measure_compl (hRmeas.preimage hflip.measurable) (measure_ne_top _ _),
-      hpreOne, measure_univ, tsub_self]
-  have hsampleNot : sample ∈ (T ⁻¹' R)ᶜ := by
-    simp only [Set.mem_compl_iff, Set.mem_preimage]
-    change T sample ∉ Set.range L
-    rintro ⟨η, hη⟩
-    exact boundedComponentFlip_flatOddSample_ne_periodicLift m hseed η hη.symm
-  have hsingletonPos : 0 < μ {sample} := by
-    apply zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem (2 * m)
-      (measurableSet_singleton sample)
-    exact Set.mem_singleton sample
-  have hsub : {sample} ⊆ (T ⁻¹' R)ᶜ :=
-    Set.singleton_subset_iff.mpr hsampleNot
-  have hpos : 0 < μ (T ⁻¹' R)ᶜ := hsingletonPos.trans_le (measure_mono hsub)
-  rw [hcompZero] at hpos
-  exact (lt_irrefl 0 hpos)
 
 end
 

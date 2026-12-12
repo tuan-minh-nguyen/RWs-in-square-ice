@@ -211,8 +211,4 @@ theorem coordinateColoring_curlFree {X Y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
     (rectangle_isFiniteSimplyConnected hX hY) coordinateColoring
     coordinateColoring_isProper
 
-/-- The explicit two-by-two-vertices instance: a nontrivial elementary square. -/
-example : ColorCurlFreeOn (Rectangle 1 1) coordinateColoring :=
-  coordinateColoring_curlFree (by norm_num) (by norm_num)
-
 end SquareIce.RaySpinkaFiniteRectangles

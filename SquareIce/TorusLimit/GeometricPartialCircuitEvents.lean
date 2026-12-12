@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.NondegenerateSurroundingCircuitBridge
+import SquareIce.TorusLimit.SurroundingCircuit
 import SquareIce.TorusLimit.DKKLMCircuitBoundReduction
 import SquareIce.TorusLimit.ProjectedSignedLaw
 import SquareIce.TorusLimit.DKKLMLemma18_5Transport
@@ -397,44 +397,6 @@ theorem actualOpenObservationCircuit_of_signedAgreementCircuit_of_canonicalEdges
     rcases hq with hq | hq
     · rw [hq, hsu, hsv]
     · rw [hq, hsv, hsu]
-
-/-- The integrated scar-free positive circuit is a circuit of genuinely open
-positive auxiliary edges, not just of agreement diagonals. -/
-theorem actualOpenObservationCircuit_scarFreeAuxState :
-    actualOpenObservationCircuit DKKLMPolarExplored.scarFreeAuxState true
-      DKKLMPolarExplored.scarFreeWindowCircuit := by
-  apply actualOpenObservationCircuit_of_signedAgreementCircuit_of_canonicalEdges
-    (a := DKKLMPolarExplored.scarFreeAuxState) (s := true)
-    (γ := DKKLMPolarExplored.scarFreeWindowCircuit) (by decide)
-  · simpa only [observationSign] using DKKLMPolarExplored.signedAgreementCircuit_scarFreeAuxState
-  · rfl
-
-/-- Membership of the supported scar-free representative in the new positive
-conditioning event. -/
-theorem scarFreeAuxState_mem_positiveBoundaryPreimage :
-    DKKLMPolarExplored.scarFreeAuxState ∈
-      positiveBoundaryPreimage DKKLMPolarExplored.scarFreeWindowCircuit := by
-  rw [positiveBoundaryPreimage_eq_actual]
-  exact actualOpenObservationCircuit_scarFreeAuxState
-
-/-- The actual positive open-circuit conditioning event has positive mass.
-This is nonvacuity only, not a circuit lower bound uniform in scale. -/
-theorem zeroWindingPMF_scarFree_positiveBoundaryPreimage_pos :
-    0 < (zeroWindingPMF 8 1 le_rfl).toOuterMeasure
-      (positiveBoundaryPreimage DKKLMPolarExplored.scarFreeWindowCircuit) := by
-  have hatom : 0 < zeroWindingPMF 8 1 le_rfl DKKLMPolarExplored.scarFreeAuxState :=
-    lt_of_le_of_ne bot_le (Ne.symm DKKLMPolarExplored.scarFreeAuxState_pmf_one_ne_zero)
-  have hsingle : zeroWindingPMF 8 1 le_rfl DKKLMPolarExplored.scarFreeAuxState ≤
-      (zeroWindingPMF 8 1 le_rfl).toOuterMeasure
-        (positiveBoundaryPreimage DKKLMPolarExplored.scarFreeWindowCircuit) := by
-    calc
-      zeroWindingPMF 8 1 le_rfl DKKLMPolarExplored.scarFreeAuxState =
-          (zeroWindingPMF 8 1 le_rfl).toOuterMeasure
-            {DKKLMPolarExplored.scarFreeAuxState} :=
-        (PMF.toOuterMeasure_apply_singleton _ _).symm
-      _ ≤ _ := measure_mono
-        (Set.singleton_subset_iff.mpr scarFreeAuxState_mem_positiveBoundaryPreimage)
-  exact hatom.trans_le hsingle
 
 /-- The scar-free negative boundary event is vacuous, as required by the
 `B = ∅` branch of Lemma 19.4. -/

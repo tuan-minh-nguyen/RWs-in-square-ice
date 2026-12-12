@@ -258,10 +258,5 @@ theorem massiveB1A2Kernel_eq_integral (μ : ℝ) (k : TwoIndex) :
     rw [AddCircle.equivIoc_coe_eq hx1]
   simp only [massiveSymbolTorus, hr0, hr1]
 
-#print axioms norm_massiveMultiplierOperator_le
-#print axioms massiveMultiplierOperator_single
-#print axioms massiveSymbolTorus_eq_paper
-#print axioms massiveB1A2Kernel_eq_integral
-
 end
 end SquareIce.MassiveMultiplier

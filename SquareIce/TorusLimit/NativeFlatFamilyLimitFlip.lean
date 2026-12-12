@@ -31,11 +31,7 @@ This file turns that elementary observation into a measure-transport theorem.
 The native flip is continuous on every flat-singleton sector.  Exact finite
 counting transport and fixed-clopen weak convergence show that its pushforward
 of any zero-winding weak-cluster law restricted to a full flat-family sector is
-the same restricted law.  This is not invariance of any fixed torus lift law:
-the already proved flat-odd counterexample is entirely compatible with the
-finite-window identification below.  Nor is the explicit flat-family sector
-asserted to be the intended full-plane Gibbs law, or to have positive mass at
-an arbitrary cluster.
+the same restricted law.
 -/
 
 open scoped BigOperators ENNReal BoundedContinuousFunction ProbabilityTheory

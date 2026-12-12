@@ -223,11 +223,3 @@ theorem cellDualObjective_eq_cellInf_sub_gap
 end
 
 end SquareIce.FiniteCell.CellIsotropy
-
-#print axioms SquareIce.FiniteCell.VariationalGap.streamEnergy_competitor_eq_coarse_add_gap
-#print axioms SquareIce.FiniteCell.VariationalGap.streamEnergy_competitor_eq_coarse_add_streamEnergy_sub
-#print axioms SquareIce.FiniteCell.VariationalGap.eq_primalMinimizer_of_streamEnergy_eq_coarse
-#print axioms SquareIce.FiniteCell.VariationalGap.dualRuntimeObjective_eq_celj_sub_gap
-#print axioms SquareIce.FiniteCell.VariationalGap.eq_correctorGradient_of_dualRuntimeObjective_eq_celj
-#print axioms SquareIce.FiniteCell.CellIsotropy.cellEnergy_eq_cellInf_add_gap
-#print axioms SquareIce.FiniteCell.CellIsotropy.cellDualObjective_eq_cellInf_sub_gap

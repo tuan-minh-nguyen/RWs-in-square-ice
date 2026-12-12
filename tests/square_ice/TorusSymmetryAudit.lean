@@ -1,5 +1,0 @@
-import SquareIce.TorusLimit.Symmetry
-
-#print axioms SquareIce.TorusLimit.periodicLift_transpose
-#print axioms SquareIce.TorusLimit.finiteVolumeMeasure_transpose
-#print axioms SquareIce.TorusLimit.measurePreserving_transpose_of_torus_cluster

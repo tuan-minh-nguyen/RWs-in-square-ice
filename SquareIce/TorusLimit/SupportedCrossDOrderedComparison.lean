@@ -403,7 +403,3 @@ end SupportedFiniteLaw
 
 end
 end SquareIce.TorusLimit
-
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.iterateUpdates_sum_mul_le_of_orderedPoints
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.normalized_sum_mul_le_of_period_of_irreducible
-#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.normalized_sum_mul_le_of_period_of_updateConnected

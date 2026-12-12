@@ -449,18 +449,5 @@ theorem tiled_residual_z (U : Rect) (ν : ℝ) (hν : 0 < ν)
   rw [fullStreamResidualDefect_eq_zero U ν hν P H i θ x, mul_zero, add_zero] at h
   exact h
 
-#print axioms localCoordinate_add_one_of_lt
-#print axioms localCoordinate_add_one_of_last
-#print axioms localCoordinate_sub_one_of_ne_zero
-#print axioms localCoordinate_sub_one_of_zero
-#print axioms fullFaceA_tiledGradientData
-#print axioms fullFaceB_tiledGradientData
-#print axioms fullStreamData_zero_eq_tiledLocalStreamData
-#print axioms fullStreamData_one_eq_tiledLocalStreamData
-#print axioms tiledLocalStreamData_eq_fullStreamData
-#print axioms fullStreamResidualDefect_eq_zero
-#print axioms tiled_fullStream_residual
-#print axioms tiled_residual_z
-
 end
 end SquareIce.InfiniteVolume.StationaryCellTrial
