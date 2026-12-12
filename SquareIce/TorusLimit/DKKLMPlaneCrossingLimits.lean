@@ -1,7 +1,7 @@
 import SquareIce.TorusLimit.DKKLMPlaneSpinLimit
 import SquareIce.TorusLimit.SignedCircuitEvents
 import SquareIce.Components.O1SpinFlipSourceInput
-import SquareIce.Probability.RaySpinkaLimitCoupling
+import SquareIce.RaySpinka.Limit.LimitCoupling
 
 set_option autoImplicit false
 

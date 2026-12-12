@@ -1,5 +1,5 @@
-import SquareIce.Probability.RaySpinkaRetainedHistorySecondOutsideIn
-import SquareIce.Probability.RaySpinkaMaximalDomainCommonInteriorClient
+import SquareIce.RaySpinka.Exploration.RetainedHistorySecondOutsideIn
+import SquareIce.RaySpinka.Coupling.MaximalDomainCommonInteriorClient
 
 set_option warningAsError true
 

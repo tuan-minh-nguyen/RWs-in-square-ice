@@ -1,5 +1,5 @@
 import SquareIce.Probability.DeepCellPhaseAveraging
-import SquareIce.Probability.RaySpinkaProperLimitIdentification
+import SquareIce.RaySpinka.Limit.ProperLimitIdentification
 
 set_option warningAsError true
 set_option autoImplicit false

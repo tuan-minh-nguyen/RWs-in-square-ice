@@ -1,5 +1,5 @@
 import SquareIce.Probability.AdaptiveDomainMarkov
-import SquareIce.Probability.RaySpinkaTwoStep
+import SquareIce.RaySpinka.Estimates.TwoStep
 
 set_option maxHeartbeats 800000
 

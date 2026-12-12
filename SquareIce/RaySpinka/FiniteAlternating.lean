@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaFinite
+import SquareIce.RaySpinka.Finite.Finite
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 
 /-!

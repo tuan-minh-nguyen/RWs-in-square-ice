@@ -1,5 +1,5 @@
 import SquareIce.Probability.DCKMOCycleInterior
-import SquareIce.Probability.RaySpinkaHeightRSWMechanisms
+import SquareIce.RaySpinka.Geometry.HeightRSWMechanisms
 
 set_option warningAsError true
 

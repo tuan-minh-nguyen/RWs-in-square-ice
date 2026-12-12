@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaProtectedHistoryPhase
+import SquareIce.RaySpinka.Iteration.ProtectedHistoryPhase
 import SquareIce.TorusLimit.MaxEntropyComponentAffinity
 import SquareIce.TorusLimit.CountableMaxEntropyComponents
 

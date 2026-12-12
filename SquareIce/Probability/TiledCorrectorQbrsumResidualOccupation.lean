@@ -1,5 +1,5 @@
 import SquareIce.Probability.TiledCorrectorQbrackResidual
-import SquareIce.Probability.RaySpinkaNativeArrowCoupling
+import SquareIce.RaySpinka.Limit.NativeArrowCoupling
 
 /-!
 # Finite-horizon residual occupation for `qbrsum`

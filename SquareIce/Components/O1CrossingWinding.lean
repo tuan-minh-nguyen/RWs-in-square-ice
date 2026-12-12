@@ -1,5 +1,5 @@
 import SquareIce.Components.ActualCircuitAnnulusContactAssembly
-import SquareIce.Probability.RaySpinkaLevelTwoWinding
+import SquareIce.RaySpinka.Geometry.LevelTwoWinding
 import PicksTheorem.Winding
 
 set_option warningAsError true

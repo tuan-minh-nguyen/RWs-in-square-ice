@@ -1,5 +1,5 @@
 import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
-import SquareIce.Probability.RaySpinkaPlanarDualityM2
+import SquareIce.RaySpinka.Geometry.PlanarDualityM2
 
 set_option autoImplicit false
 set_option warningAsError true

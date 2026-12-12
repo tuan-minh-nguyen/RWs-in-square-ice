@@ -1,7 +1,7 @@
 import SquareIce.Analysis.PlanarRateComparison
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Components.EvenTorusPlanarRadiusIndependence
-import SquareIce.Probability.Section3ColoringLimit
+import SquareIce.RaySpinka.Section3ColoringLimit
 import SquareIce.Probability.Section3ComponentEstimates
 import SquareIce.TorusLimit.CommonLimitConstruction
 

@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaLevelTwoWinding
+import SquareIce.RaySpinka.Geometry.LevelTwoWinding
 import SquareIce.TorusLimit.SourceJordanArm
 
 /-! # Geometric consequences of an enclosing signed circuit -/

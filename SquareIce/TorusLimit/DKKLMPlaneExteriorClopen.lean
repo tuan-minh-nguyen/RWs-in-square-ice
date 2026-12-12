@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.DKKLMGeneralExteriorFiniteEnergy
 import SquareIce.Probability.ExternalFiniteCoordinateClopen
-import SquareIce.Probability.RaySpinkaLimitCoupling
+import SquareIce.RaySpinka.Limit.LimitCoupling
 import SquareIce.TorusLimit.DKKLMPlaneSpinLaw
 
 set_option autoImplicit false

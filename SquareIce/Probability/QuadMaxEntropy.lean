@@ -1,5 +1,5 @@
-import SquareIce.Probability.RaySpinkaQuadReflectedAlternatingLaw
-import SquareIce.Probability.RaySpinkaTranslationErgodicity
+import SquareIce.RaySpinka.Finite.QuadReflectedAlternatingLaw
+import SquareIce.RaySpinka.Limit.TranslationErgodicity
 
 set_option warningAsError true
 set_option autoImplicit false

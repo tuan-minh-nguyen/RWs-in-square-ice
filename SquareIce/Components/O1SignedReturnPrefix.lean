@@ -1,5 +1,5 @@
 import SquareIce.Components.O1CrossingReturnArc
-import SquareIce.Probability.RaySpinkaSourceQuadPathNormalization
+import SquareIce.RaySpinka.Geometry.SourceQuadPathNormalization
 
 set_option warningAsError true
 

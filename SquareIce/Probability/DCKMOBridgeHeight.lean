@@ -1,5 +1,5 @@
 import SquareIce.Probability.DCKMOStripBoundary
-import SquareIce.Probability.RaySpinkaPlanarFKG
+import SquareIce.RaySpinka.Finite.PlanarFKG
 
 /-!
 # The least nonnegative heights prescribed by two high paths

@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.ReflectedHeightCounting
-import SquareIce.Probability.RaySpinkaFinitePlanarDictionary
-import SquareIce.Probability.RaySpinkaFiniteRectangles
+import SquareIce.RaySpinka.Finite.FinitePlanarDictionary
+import SquareIce.RaySpinka.Finite.FiniteRectangles
 
 open SquareIce Environment Environment.Torus
 open SquareIce.RaySpinkaGeneralHeight

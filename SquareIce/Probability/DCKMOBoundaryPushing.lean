@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaSignedCrossingSign
+import SquareIce.RaySpinka.Estimates.SignedCrossingSign
 
 set_option warningAsError true
 

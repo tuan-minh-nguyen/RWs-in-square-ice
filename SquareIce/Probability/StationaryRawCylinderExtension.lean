@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaTranslationErgodicity
+import SquareIce.RaySpinka.Limit.TranslationErgodicity
 import SquareIce.Probability.QuadMaxEntropy
 
 set_option warningAsError true

@@ -1,6 +1,6 @@
 import SquareIce.Probability.DKKLMSquareHeight100Client
 import SquareIce.Probability.DKKLMSquareIntermediateCircuits
-import SquareIce.Probability.RaySpinkaFiniteRectangles
+import SquareIce.RaySpinka.Finite.FiniteRectangles
 import SquareIce.Probability.DCKMOHeightTransport
 
 set_option warningAsError true

@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaFiniteExploration
+import SquareIce.RaySpinka.Exploration.FiniteExploration
 
 /-!
 # Adaptive finite-exploration domain Markov resampling

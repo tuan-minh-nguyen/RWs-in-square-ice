@@ -1,6 +1,6 @@
-import SquareIce.Probability.RaySpinkaFiniteInteriorArrowDLR
-import SquareIce.Probability.RaySpinkaTranslationErgodicity
-import SquareIce.Probability.RaySpinkaAlternatingColorEntropy
+import SquareIce.RaySpinka.Finite.FiniteInteriorArrowDLR
+import SquareIce.RaySpinka.Limit.TranslationErgodicity
+import SquareIce.RaySpinka.Limit.AlternatingColorEntropy
 import SquareIce.TorusLimit.MaxEntropyExtremality
 
 set_option warningAsError true

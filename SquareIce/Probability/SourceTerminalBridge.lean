@@ -1,5 +1,5 @@
-import SquareIce.Probability.RaySpinkaProtectedLaterKernel
-import SquareIce.Probability.RaySpinkaAdaptiveDeepHistory
+import SquareIce.RaySpinka.Iteration.ProtectedLaterKernel
+import SquareIce.RaySpinka.Exploration.AdaptiveDeepHistory
 
 set_option warningAsError true
 set_option autoImplicit false

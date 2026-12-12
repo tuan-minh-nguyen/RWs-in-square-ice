@@ -1,4 +1,4 @@
-import SquareIce.Probability.RaySpinkaGeneralHeight
+import SquareIce.RaySpinka.Finite.GeneralHeight
 
 /-!
 # Height extensions for strip boundaries
