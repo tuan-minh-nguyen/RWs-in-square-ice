@@ -35,22 +35,28 @@ lemma common_neighbours_diagonal {v w u z : ℤ × ℤ}
     (huv : Adjacent u v) (huw : Adjacent u w)
     (hzv : Adjacent z v) (hzw : Adjacent z w) (hne : u ≠ z) :
     DiagonalAdjacent u z ∧ u + z = v + w := by
-  have hne' : ¬ (u.1 = z.1 ∧ u.2 = z.2) := by
-    intro h
-    exact hne (Prod.ext h.1 h.2)
-  rw [diagonalAdjacent_iff_coords] at hvw
-  rw [adjacent_iff_coords] at huv huw hzv hzw
-  rcases hvw with ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ <;>
-    rcases huv with ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ | ⟨huv1, huv2⟩ <;>
-    rcases huw with ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ | ⟨huw1, huw2⟩ <;>
-    rcases hzv with ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ | ⟨hzv1, hzv2⟩ <;>
-    rcases hzw with ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩ | ⟨hzw1, hzw2⟩
-  all_goals
-    have hd : DiagonalAdjacent u z := by
-      rw [diagonalAdjacent_iff_coords]
+  have hdiff : v.1 ≠ w.1 ∧ v.2 ≠ w.2 := by
+    rw [diagonalAdjacent_iff_coords] at hvw
+    omega
+  have corner {p : ℤ × ℤ} (hpv : Adjacent p v) (hpw : Adjacent p w) :
+      p = (v.1, w.2) ∨ p = (w.1, v.2) := by
+    have align {q : ℤ × ℤ} (h : Adjacent p q) : p.1 = q.1 ∨ p.2 = q.2 := by
+      rw [adjacent_iff_coords] at h
       omega
-    refine ⟨hd, ?_⟩
-    apply Prod.ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> omega
+    rcases align hpv with h | h <;> rcases align hpw with k | k
+    · exact (hdiff.1 (h.symm.trans k)).elim
+    · exact Or.inl (Prod.ext h k)
+    · exact Or.inr (Prod.ext k h)
+    · exact (hdiff.2 (h.symm.trans k)).elim
+  have opp : DiagonalAdjacent (v.1, w.2) (w.1, v.2) := by
+    rw [diagonalAdjacent_iff_coords] at hvw ⊢
+    dsimp
+    omega
+  rcases corner huv huw with rfl | rfl <;> rcases corner hzv hzw with rfl | rfl
+  · exact (hne rfl).elim
+  · exact ⟨opp, Prod.ext rfl (add_comm _ _)⟩
+  · exact ⟨diagonalAdjacent_symm opp, Prod.ext (add_comm _ _) rfl⟩
+  · exact (hne rfl).elim
 
 /-- Two same-parity diagonals in a unit square with the same midpoint are the
 same unoriented diagonal. -/
@@ -89,6 +95,47 @@ lemma eq_half_of_two_mul_eq_odd_source {s : ℝ} {m : ℤ}
   norm_num at heq
   linarith
 
+private lemma half_of_odd_difference {x y a : ℤ} {s : ℝ}
+    (hs : s ∈ Set.Icc 0 1) (ho : Odd (a - x))
+    (hstep : y = x ∨ y = x + 2 ∨ y = x - 2)
+    (h : (a : ℝ) = (1 - s) * x + s * y) : s = 1 / 2 := by
+  rcases hstep with rfl | rfl | rfl
+  · have he : a = y := by exact_mod_cast (show (a : ℝ) = y by linear_combination h)
+    obtain ⟨k, hk⟩ := ho
+    omega
+  · apply eq_half_of_two_mul_eq_odd_source ho hs
+    push_cast at h ⊢
+    linear_combination -h
+  · have ho' : Odd (x - a) := by
+      obtain ⟨k, hk⟩ := ho
+      exact ⟨-k - 1, by omega⟩
+    apply eq_half_of_two_mul_eq_odd_source ho' hs
+    push_cast at h ⊢
+    linear_combination h
+
+/-- The sum or difference of the two entries is constant on the second
+diagonal. On the first diagonal, it changes by two in absolute value. -/
+private lemma diagonal_parameter_eq_half {u z v w : ℤ × ℤ}
+    (huz : DiagonalAdjacent u z) (hvw : DiagonalAdjacent v w)
+    (ho : Odd (v.1 + v.2 - (u.1 + u.2))) {s t : ℝ} (hs : s ∈ Set.Icc 0 1)
+    (hx : (1 - t) * v.1 + t * w.1 = (1 - s) * u.1 + s * z.1)
+    (hy : (1 - t) * v.2 + t * w.2 = (1 - s) * u.2 + s * z.2) :
+    s = 1 / 2 := by
+  rw [diagonalAdjacent_iff_coords] at hvw huz
+  have h : v.1 + v.2 = w.1 + w.2 ∨ v.1 - v.2 = w.1 - w.2 := by omega
+  rcases h with h | h
+  · have he : (v.1 : ℝ) + v.2 = w.1 + (w.2 : ℝ) := by exact_mod_cast h
+    apply half_of_odd_difference (y := z.1 + z.2) hs ho (by omega)
+    push_cast
+    linear_combination hx + hy + t * he
+  · have he : (v.1 : ℝ) - v.2 = w.1 - (w.2 : ℝ) := by exact_mod_cast h
+    have ho' : Odd (v.1 - v.2 - (u.1 - u.2)) := by
+      obtain ⟨k, hk⟩ := ho
+      exact ⟨k - (v.2 - u.2), by omega⟩
+    apply half_of_odd_difference (y := z.1 - z.2) hs ho' (by omega)
+    push_cast
+    linear_combination hx - hy + t * he
+
 /-- Transverse intersection of an even and an odd unit diagonal is their common midpoint. -/
 lemma even_odd_segment_intersection_eq_midpoint {u z v w : ℤ × ℤ}
     (huz : DiagonalAdjacent u z) (hu : EvenFace u)
@@ -103,66 +150,15 @@ lemma even_odd_segment_intersection_eq_midpoint {u z v w : ℤ × ℤ}
   have hy := congrArg Prod.snd heq
   simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
     Prod.smul_snd, smul_eq_mul] at hx hy
-  rw [diagonalAdjacent_iff_coords] at huz hvw
   obtain ⟨a, ha⟩ := hu
   obtain ⟨b, hb⟩ := hv
-  have hos : Odd (v.1 + v.2 - (u.1 + u.2)) := ⟨b - a, by omega⟩
-  have hos' : Odd (u.1 + u.2 - (v.1 + v.2)) := ⟨a - b - 1, by omega⟩
-  have hod : Odd ((v.1 - v.2) - (u.1 - u.2)) :=
-    ⟨b - a - (v.2 - u.2), by omega⟩
-  have hod' : Odd ((u.1 - u.2) - (v.1 - v.2)) :=
-    ⟨a - b - 1 + (v.2 - u.2), by omega⟩
-  rcases huz with ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ <;>
-    rcases hvw with ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩
-  all_goals
-    have huz1R := congrArg (fun q : ℤ => (q : ℝ)) huz1
-    have huz2R := congrArg (fun q : ℤ => (q : ℝ)) huz2
-    have hvw1R := congrArg (fun q : ℤ => (q : ℝ)) hvw1
-    have hvw2R := congrArg (fun q : ℤ => (q : ℝ)) hvw2
-    push_cast at huz1R huz2R hvw1R hvw2R
-    rw [huz1, hvw1] at hx
-    rw [huz2, hvw2] at hy
-    push_cast at hx hy
-    first
-    | (exfalso
-       first
-       | (have hinvR : (v.1 : ℝ) - (v.2 : ℝ) = (u.1 : ℝ) - (u.2 : ℝ) := by
-             nlinarith
-          have hinv : v.1 - v.2 = u.1 - u.2 := by exact_mod_cast hinvR
-          omega)
-       | (have hinvR : (v.1 : ℝ) + (v.2 : ℝ) = (u.1 : ℝ) + (u.2 : ℝ) := by
-             nlinarith
-          have hinv : v.1 + v.2 = u.1 + u.2 := by exact_mod_cast hinvR
-          omega))
-    | (have hsHalf : s = 1 / 2 := by
-          first
-          | exact eq_half_of_two_mul_eq_odd_source hos hs (by push_cast; nlinarith :
-              2 * s = ((v.1 + v.2 - (u.1 + u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hos' hs (by push_cast; nlinarith :
-              2 * s = ((u.1 + u.2 - (v.1 + v.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod hs (by push_cast; nlinarith :
-              2 * s = (((v.1 - v.2) - (u.1 - u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod' hs (by push_cast; nlinarith :
-              2 * s = (((u.1 - u.2) - (v.1 - v.2) : ℤ) : ℝ))
-       have htHalf : t = 1 / 2 := by
-          first
-          | exact eq_half_of_two_mul_eq_odd_source hos ht (by push_cast; nlinarith :
-              2 * t = ((v.1 + v.2 - (u.1 + u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hos' ht (by push_cast; nlinarith :
-              2 * t = ((u.1 + u.2 - (v.1 + v.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod ht (by push_cast; nlinarith :
-              2 * t = (((v.1 - v.2) - (u.1 - u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod' ht (by push_cast; nlinarith :
-              2 * t = (((u.1 - u.2) - (v.1 - v.2) : ℤ) : ℝ))
-       rw [hsHalf, htHalf] at hx hy
-       have hfstR : ((u.1 + z.1 : ℤ) : ℝ) = ((v.1 + w.1 : ℤ) : ℝ) := by
-          push_cast
-          nlinarith
-       have hsndR : ((u.2 + z.2 : ℤ) : ℝ) = ((v.2 + w.2 : ℤ) : ℝ) := by
-          push_cast
-          nlinarith
-       have hfst : u.1 + z.1 = v.1 + w.1 := by exact_mod_cast hfstR
-       have hsnd : u.2 + z.2 = v.2 + w.2 := by exact_mod_cast hsndR
-       exact Prod.ext hfst hsnd)
+  have hs' := diagonal_parameter_eq_half huz hvw ⟨b - a, by omega⟩ hs hx hy
+  have ht' := diagonal_parameter_eq_half hvw huz ⟨a - b - 1, by omega⟩ ht hx.symm hy.symm
+  rw [hs', ht'] at hx hy
+  have hfst : (u.1 : ℝ) + z.1 = (v.1 : ℝ) + w.1 := by
+    linear_combination -2 * hx
+  have hsnd : (u.2 : ℝ) + z.2 = (v.2 : ℝ) + w.2 := by
+    linear_combination -2 * hy
+  exact Prod.ext (by exact_mod_cast hfst) (by exact_mod_cast hsnd)
 
 end SquareIce
