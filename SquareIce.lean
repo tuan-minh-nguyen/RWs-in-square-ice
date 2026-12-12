@@ -142,6 +142,8 @@ import SquareIce.Analysis.PlanarOriginalRateBound
 import SquareIce.Analysis.PlanarRateComparison
 import SquareIce.Analysis.PlanarRateGauge
 import SquareIce.Analysis.PlanarRateLimit
+import SquareIce.Analysis.PlanarCellAdjacent
+import SquareIce.Analysis.PlanarCellMaximum
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison

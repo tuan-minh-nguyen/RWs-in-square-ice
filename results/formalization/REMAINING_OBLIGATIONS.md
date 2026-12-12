@@ -31,7 +31,7 @@ hypotheses in its Lean statement. Record those hypotheses in the
 verification status. Section 5 keeps the source statements and
 the checks required to apply them.
 
-### Section 6 through Lemma 6.10
+### Section 6 through Lemma 6.11
 
 We prove the [long radius comparison](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean).
 For every unit datum we prove the [joint estimates of Lemmas 6.4 and 6.5](../../SquareIce/Analysis/PlanarTrialEstimates.lean).
@@ -56,10 +56,16 @@ In [Lemma 6.10](../../SquareIce/Analysis/GridComplexCellBound.lean)
 we prove the bound on compact subsets of the right half-plane uniformly
 over all rectangles, real streams and real data.
 
+In [Lemma 6.11](../../SquareIce/Analysis/PlanarCellMaximum.lean)
+we prove the maximum estimate for both potentials with constant $2^{12}$.
+For the planar cutoff, we verify the bound on adjacent faces almost surely,
+simultaneously for every admissible datum on the given square.
+
 The current [statement list](../../README.md#verification-status) and
 the audits for [6.1–6.3](../../tests/square_ice/Section613Audit.lean),
-[6.4–6.8](../../tests/square_ice/Section648Audit.lean) and
-[6.9–6.10](../../tests/square_ice/Section6910Audit.lean) supersede the
+[6.4–6.8](../../tests/square_ice/Section648Audit.lean),
+[6.9–6.10](../../tests/square_ice/Section6910Audit.lean) and
+[6.11](../../tests/square_ice/Section61112Audit.lean) supersede the
 historical entries below for these results. The proof of the quenched
 invariance principle remains open.
 
