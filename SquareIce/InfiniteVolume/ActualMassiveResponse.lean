@@ -1,15 +1,11 @@
-import SquareIce.InfiniteVolume.GreenKubo
 import SquareIce.InfiniteVolume.DirichletEnergy
-import SquareIce.Analysis.MassiveResponseComparison
 
 /-!
 # Actual massive response of the full-plane generator
 
-Specializes the bounded dissipative/skew response theory to `StationaryModel.G`.
-The `IsUnit` premise in `GreenKubo.lean` is proved rather than assumed.  The
-response uses the genuine nearest-neighbour Dirichlet energy of `eq:S.energy`.
-No stationary probability law is constructed: `D : StationaryModel` remains an
-explicit dependency.
+For a stationary law on environments we express the massive response through
+the nearest-neighbour Dirichlet energy and the resolvent of the generator.
+We then identify the real part of the Green–Kubo trace.
 -/
 
 open scoped BigOperators ENNReal InnerProduct ComplexConjugate
@@ -20,30 +16,6 @@ namespace SquareIce.InfiniteVolume.StationaryModel
 noncomputable section
 
 variable (D : StationaryModel)
-
-/-- The coercive resolvent makes `λ - G` a unit in the bounded-operator algebra. -/
-private theorem isUnit_lambda_sub_G_aux {lambda : ℝ} (hlambda : 0 < lambda) :
-    IsUnit (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) := by
-  rw [ContinuousLinearMap.isUnit_iff_bijective]
-  exact D.lambda_sub_G_bijective hlambda
-
-/-- The algebraic ring inverse is exactly the constructed coercive resolvent. -/
-private theorem ringInverse_lambda_sub_G_aux {lambda : ℝ} (hlambda : 0 < lambda) :
-    Ring.inverse (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) =
-      (D.resolventEquiv hlambda).toContinuousLinearMap := by
-  let T : D.H →L[ℂ] D.H :=
-    algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G
-  let R : D.H →L[ℂ] D.H := (D.resolventEquiv hlambda).toContinuousLinearMap
-  have hT : IsUnit T := D.isUnit_lambda_sub_G_aux hlambda
-  have hTR : T * R = 1 := by
-    apply ContinuousLinearMap.ext
-    intro f
-    change ((lambda : ℂ) • ContinuousLinearMap.id ℂ D.H - D.G)
-      (D.resolventEquiv hlambda f) = f
-    exact D.resolventEquiv_spec hlambda f
-  change Ring.inverse T = R
-  rw [← mul_one (Ring.inverse T)]
-  exact (Ring.inverse_mul_eq_iff_eq_mul T 1 R hT).2 hTR.symm
 
 /-- Twice the mass-plus-Dirichlet energy of the actual resolvent solution. -/
 def massiveResponse {lambda : ℝ} (hlambda : 0 < lambda) (V : D.H) : ℝ :=
@@ -160,19 +132,6 @@ theorem massiveResponse_mass_comparison {rho lambda mu : ℝ}
         mul_le_mul_of_nonneg_left h.2 (show (0 : ℝ) ≤ 2 by norm_num)
       _ = rho⁻¹ * (2 * D.dissipativeSkewPair.schurResponse hmu V) := by ring
 
-/-- Green--Kubo with `IsUnit` discharged and the ring inverse identified. -/
-private theorem greenKubo_actual_resolvent_aux {lambda : ℝ} (hlambda : 0 < lambda) :
-    (lambda : ℂ) ^ 2 * ∑ i : Axis, (-deriv (deriv fun t =>
-      FiniteGreenKubo.multiCharacteristic
-        (FiniteGreenKubo.operatorExpectation D.expectation D.one)
-        (lambda : ℂ) D.G D.B D.C (Function.update 0 i t)) 0) =
-      2 + 2 * ∑ i : Axis, D.correlation (D.phi i)
-        (D.resolventEquiv hlambda (D.phi i)) := by
-  have h := D.greenKubo_stationary_fullPlane lambda hlambda
-    (D.isUnit_lambda_sub_G_aux hlambda)
-  rw [D.ringInverse_lambda_sub_G_aux hlambda] at h
-  exact h
-
 /-- Real trace form of the Green--Kubo/massive-response bridge. -/
 theorem greenKubo_re_eq_massiveResponse_trace {lambda : ℝ}
     (hlambda : 0 < lambda) :
@@ -181,7 +140,7 @@ theorem greenKubo_re_eq_massiveResponse_trace {lambda : ℝ}
         (FiniteGreenKubo.operatorExpectation D.expectation D.one)
         (lambda : ℂ) D.G D.B D.C (Function.update 0 i t)) 0)) =
       2 + ∑ i : Axis, D.massiveResponse hlambda (D.phi i) := by
-  rw [D.greenKubo_actual_resolvent_aux hlambda]
+  rw [D.greenKubo_stationary_fullPlane_coercive lambda hlambda]
   simp only [map_add, RCLike.ofNat_re, RCLike.ofNat_mul_re, map_sum]
   rw [Finset.mul_sum]
   apply congrArg (2 + ·)

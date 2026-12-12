@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.PlanarExternalBoundaryAllOrientations
+import SquareIce.TorusLimit.PlanarBoundary.AllOrientations
 import SquareIce.TorusLimit.ExteriorBoundarySeed
 
 /-! # Planar realization of the rightmost exterior interface

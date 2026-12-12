@@ -1,11 +1,9 @@
-import SquareIce.TorusLimit.PlanarExternalEnclosure
+import SquareIce.TorusLimit.PlanarBoundary.Enclosure
 
 /-!
-Source draft against bc0dfbf1d2df29e819774c4d5fb53a78b61bf43d;
-elaboration repaired and checked privately at fffeaee8.
-The physical component type is the existing BoundedOddComponent.
-The proof compares the native zero-form paths of two actual components.
-No nesting or probabilistic assumption is used in the deterministic core.
+# Nesting of bounded odd components
+
+We compare paths in the complements of two bounded odd components.
 -/
 
 open Set Classical

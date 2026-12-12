@@ -1,16 +1,12 @@
-import SquareIce.TorusLimit.PlanarExternalExteriorSides
+import SquareIce.TorusLimit.PlanarBoundary.ExteriorSides
 import SquareIce.TorusLimit.DualBoundarySignedCircuit
 
 /-!
-# Ordered circuits of an exact planar external boundary
+# Ordering the exterior edges
 
-The external graph below contains precisely the literal planar external edges.
-If it is two-regular and its external edges are reachable from an actual exterior
-interface root, then the root component is a simple cycle.  We construct that
-cycle, prove exact edge exhaustion, and convert it to the native signed
-agreement-circuit carrier.  The two graph/geometric inputs are stated
-explicitly: this module does not assert the degree-four planar argument or the
-global exterior-reachability argument.
+Assuming degree two at each boundary vertex and reachability from a fixed
+edge, we construct a simple cycle containing exactly the exterior edges.
+We then identify the associated signed agreement circuit.
 -/
 
 set_option warningAsError true

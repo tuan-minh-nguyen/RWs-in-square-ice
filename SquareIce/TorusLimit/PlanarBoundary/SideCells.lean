@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.PlanarOddComponent
-import SquareIce.TorusLimit.PlanarExternalBoundary
 
 set_option warningAsError true
 set_option maxHeartbeats 2000000
@@ -404,14 +403,21 @@ lemma closure_subset_filledPlanarRegion {C : Set (ℝ × ℝ)} :
   rw [connectedComponentIn_eq_empty (by simpa only [mem_compl_iff, not_not] using hp)]
   exact Bornology.isBounded_empty
 
-/-- Both northeast side cells cannot lie inside the component when their
-segment is in the exact planar external boundary. -/
-theorem not_both_sideCenters_mem_of_mem_planarExternalBoundary
-    {h : Lattice → ℤ} {r v : Lattice} (hs : OddFace r) (hv : OddFace v)
+/-- The two side diamonds of an exact external edge cannot both consist of
+filled points off the agreement graph.  This is the exterior-versus-hole
+distinction at the edge midpoint. -/
+theorem not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast
+    {h : Lattice → ℤ} {r v : Lattice} (_hs : OddFace r) (hv : OddFace v)
     (he : (v + (1, 0), v + (0, 1)) ∈ planarExternalBoundaryEdges h
       (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)))
-    (hfirst : v ∈ complementComponent h r)
-    (hsecond : v + (1, 1) ∈ complementComponent h r) : False := by
+    (hvFill : ∀ q, q ∉ embeddedAgreementEdges h → q ∈ closedOddDiamond v →
+      q ∈ filledPlanarRegion
+        (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)))
+    (hwFill : ∀ q, q ∉ embeddedAgreementEdges h →
+      q ∈ closedOddDiamond (v + (1, 1)) →
+      q ∈ filledPlanarRegion
+        (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r))) :
+    False := by
   let C := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)
   let p := interfaceMidpoint v
   have hmSeg : p ∈ segment ℝ (Pick.toReal (v + (1, 0)))
@@ -509,14 +515,27 @@ theorem not_both_sideCenters_mem_of_mem_planarExternalBoundary
       by_contra hn
       exact hdiaLocal a haW hn haD
     rcases oddDiamond_interfaceMidpoint_eq_or_eq hv haodd hpD with rfl | rfl
-    · exact hqU (subset_filledPlanarRegion C
-        (planarComponent_of_mem_closedOddDiamond hs hv hfirst hqXi haD))
-    · exact hqU (subset_filledPlanarRegion C
-        (planarComponent_of_mem_closedOddDiamond hs (oddFace_of_diagonal
-          (Or.inl rfl) hv) hsecond hqXi haD))
+    · exact hqU (hvFill q hqXi haD)
+    · exact hqU (hwFill q hqXi haD)
   have hfreq := mem_closure_iff_frequently.mp hpcl
-  obtain ⟨q, hqC, hqno⟩ := hfreq.and_eventually hno |>.exists
-  exact hqno hqC
+  obtain ⟨q, hqU, hqno⟩ := hfreq.and_eventually hno |>.exists
+  exact hqno hqU
+
+/-- Both northeast side cells cannot lie inside the component when their
+segment is in the exact planar external boundary. -/
+theorem not_both_sideCenters_mem_of_mem_planarExternalBoundary
+    {h : Lattice → ℤ} {r v : Lattice} (hs : OddFace r) (hv : OddFace v)
+    (he : (v + (1, 0), v + (0, 1)) ∈ planarExternalBoundaryEdges h
+      (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)))
+    (hfirst : v ∈ complementComponent h r)
+    (hsecond : v + (1, 1) ∈ complementComponent h r) : False := by
+  let C := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)
+  apply not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast hs hv he
+  · exact fun _ hqXi haD => subset_filledPlanarRegion C
+      (planarComponent_of_mem_closedOddDiamond hs hv hfirst hqXi haD)
+  · exact fun _ hqXi haD => subset_filledPlanarRegion C
+      (planarComponent_of_mem_closedOddDiamond hs (oddFace_of_diagonal
+        (Or.inl rfl) hv) hsecond hqXi haD)
 
 /-- The exact planar external boundary of an actual rooted component is made
 of side-cell cuts, hence lies in its native dual-interface graph. -/

@@ -140,21 +140,24 @@ private theorem coeFn_fullHeightIncrement_one :
   filter_upwards [Lp.coeFn_neg (evenLift D ∞ (D.heightStepMultiplierY (-step 1))),
     coeFn_evenLift_heightStepY D (-step 1)] with a ha hz
   simp only [ha, Pi.neg_apply, hz, StationaryModel.heightStepY, neg_add_cancel]
-  push_cast <;> ring
+  push_cast
+  ring
 
 private theorem coeFn_fullHeightIncrement_two :
     evenLift D ∞ (D.heightStepMultiplierX (-step 0)) =ᵐ[law D] fun a =>
       (((normalizedHeight a.1 0 - normalizedHeight a.1 (-step 0) : ℤ) : ℝ) : ℂ) := by
   filter_upwards [coeFn_evenLift_heightStepX D (-step 0)] with a ha
   simp only [ha, StationaryModel.heightStepX, neg_add_cancel]
-  push_cast <;> rfl
+  push_cast
+  rfl
 
 private theorem coeFn_fullHeightIncrement_four :
     evenLift D ∞ (D.heightStepMultiplierY (-(step 0 + step 1))) =ᵐ[law D] fun a =>
       (((normalizedHeight a.1 (-step 0) - normalizedHeight a.1 (-(step 0 + step 1)) : ℤ) : ℝ) : ℂ) := by
   filter_upwards [coeFn_evenLift_heightStepY D (-(step 0 + step 1))] with a ha
   simp only [ha, StationaryModel.heightStepY, show -(step 0 + step 1) + step 1 = -step 0 by abel]
-  push_cast <;> rfl
+  push_cast
+  rfl
 
 private theorem adjacent_zero_neg_step_one : Adjacent (0 : Lattice) (-step 1) :=
   Or.inr (Or.inr (Or.inr (by rw [show (0, 1) = step 1 from rfl, neg_add_cancel])))
@@ -179,7 +182,8 @@ theorem tendsto_planarRadiusStreamOperator
     filter_upwards [Lp.coeFn_neg c, coeFn_evenLift_heightStepX D (-(step 0 + step 1))] with t ht hz
     simp only [ht, Pi.neg_apply, c, hz, StationaryModel.heightStepX,
       show -(step 0 + step 1) + step 0 = -step 1 by abel]
-    push_cast <;> ring
+    push_cast
+    ring
   have hn (ψ : Lp ℂ ∞ (law D)) (v : phaseH D) : phaseMul D (-ψ) v = -phaseMul D ψ v := by
     apply Lp.ext
     filter_upwards [coeFn_phaseMul D (-ψ) v, coeFn_phaseMul D ψ v, Lp.coeFn_neg ψ,

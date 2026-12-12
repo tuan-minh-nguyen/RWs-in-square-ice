@@ -189,6 +189,50 @@ lemma entropy_marginalMass_le {α β : Type*} [Fintype α] [Fintype β] [Decidab
           simp only [neg_mul, Finset.sum_neg_distrib]
     _ ≤ entropy p := hs
 
+/-- If every fibre of `f` has at most `M` points, observing `f` loses at most
+`log M` units of entropy. -/
+theorem entropy_le_entropy_marginal_add_log {α β : Type*}
+    [Fintype α] [Fintype β] [DecidableEq β] {p : α → ℝ}
+    (hp : ∀ a, 0 ≤ p a) (hsum : ∑ a, p a = 1) (f : α → β) {M : ℕ}
+    (hf : ∀ b, (Finset.univ.filter (fun a => f a = b)).card ≤ M) :
+    entropy p ≤ entropy (marginalMass p f) + Real.log (M : ℝ) := by
+  have hM : 0 < (M : ℝ) := by
+    obtain ⟨a, _, _⟩ := Finset.exists_ne_zero_of_sum_ne_zero (show ∑ a, p a ≠ 0 by simp [hsum])
+    have h : 0 < M := by
+      apply lt_of_lt_of_le _ (hf (f a))
+      exact Finset.card_pos.mpr ⟨a, by simp⟩
+    exact_mod_cast h
+  let m := marginalMass p f
+  let q := fun a => m (f a) / M
+  have hm (b) : 0 ≤ m b := Finset.sum_nonneg fun a _ => hp a
+  have hpos (a) (ha : p a ≠ 0) : 0 < m (f a) := by
+    apply lt_of_lt_of_le (lt_of_le_of_ne (hp a) ha.symm)
+    exact Finset.single_le_sum (fun x _ => hp x)
+      (by simp : a ∈ Finset.univ.filter (fun x => f x = f a))
+  have hq : ∑ a, q a ≤ 1 := by
+    calc
+      ∑ a, q a = ∑ b, ((Finset.univ.filter (fun a => f a = b)).card : ℝ) * (m b / M) := by
+        simpa only [q, marginalMass, Finset.sum_const, nsmul_eq_mul, mul_one, one_mul] using
+          sum_mul_marginalMass (fun _ => 1) f (fun b => m b / M)
+      _ ≤ ∑ b, m b := by
+        apply Finset.sum_le_sum
+        intro b _
+        refine (mul_le_mul_of_nonneg_right ?_ (div_nonneg (hm b) hM.le)).trans_eq
+          (mul_div_cancel₀ _ hM.ne')
+        exact_mod_cast hf b
+      _ = 1 := (Finset.sum_fiberwise Finset.univ f p).trans hsum
+  have h := entropy_le_neg_sum_mul_log_of_sum_le_one (q := q) hp
+    (fun a => div_nonneg (hm (f a)) hM.le) hsum hq (fun a ha => (div_pos (hpos a ha) hM).ne')
+  have hterm (a) : p a * Real.log (q a) = p a * Real.log (m (f a)) - p a * Real.log M := by
+    by_cases ha : p a = 0
+    · simp [ha]
+    · rw [show q a = m (f a) / M from rfl, Real.log_div (hpos a ha).ne' hM.ne', mul_sub]
+  simp_rw [hterm] at h
+  rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hsum, one_mul,
+    sum_mul_marginalMass p f (fun b => Real.log (m b))] at h
+  simp only [m, entropy, Real.negMulLog, neg_mul, Finset.sum_neg_distrib] at h ⊢
+  linarith
+
 end
 end SquareIce.TorusLimit.FiniteEntropy
 

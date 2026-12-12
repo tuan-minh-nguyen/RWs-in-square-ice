@@ -1,12 +1,11 @@
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
 
-/-! # Exterior side cells of the exact planar external boundary
+/-!
+# The two sides of an exterior edge
 
-An external agreement edge is not merely a cut between the selected odd
-component and another component.  Its other side belongs to the unbounded
-filled-region complement.  We prove this in both side orders, and prove the
-converse, for every actual bounded odd component.  This excludes hole
-boundaries without assuming that the component is simply connected.
+We characterise the exterior edges of a bounded odd component. The two
+adjacent faces lie in the component and in the unbounded exterior, in
+either order. In particular, we exclude the boundaries of holes.
 -/
 
 set_option warningAsError true
@@ -71,124 +70,6 @@ lemma mem_filledPlanarRegion_of_mem_other_planarComponent
     (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal seed)))ᶜ q)
   rw [← connectedComponentIn_eq hqComp]
   exact hwFill
-
-/-- The two side diamonds of an exact external edge cannot both consist of
-filled points off the agreement graph.  This is the exterior-versus-hole
-distinction at the edge midpoint. -/
-theorem not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast
-    {h : Lattice → ℤ} {r v : Lattice} (_hs : OddFace r) (hv : OddFace v)
-    (he : (v + (1, 0), v + (0, 1)) ∈ planarExternalBoundaryEdges h
-      (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)))
-    (hvFill : ∀ q, q ∉ embeddedAgreementEdges h → q ∈ closedOddDiamond v →
-      q ∈ filledPlanarRegion
-        (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)))
-    (hwFill : ∀ q, q ∉ embeddedAgreementEdges h →
-      q ∈ closedOddDiamond (v + (1, 1)) →
-      q ∈ filledPlanarRegion
-        (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r))) :
-    False := by
-  let C := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)
-  let p := interfaceMidpoint v
-  have hmSeg : p ∈ segment ℝ (Pick.toReal (v + (1, 0)))
-      (Pick.toReal (v + (0, 1))) :=
-    mem_sharedSegment_northeast (interfaceMidpoint_mem_diamond v)
-      (interfaceMidpoint_mem_northeastDiamond v)
-  have hpcl : p ∈ closure (filledPlanarRegion C)ᶜ := (he.2 hmSeg).2
-  have hi : Isometry Pick.toReal := Real.isometry_intCast.prodMap Real.isometry_intCast
-  have hcompact : IsCompact (Metric.closedBall p 4) := isCompact_closedBall _ _
-  let K : Set Lattice := Pick.toReal ⁻¹' Metric.closedBall p 4
-  have hK : K.Finite :=
-    (hi.isClosedEmbedding.isCompact_preimage hcompact).finite_of_discrete
-  have hKK : (K ×ˢ K).Finite := hK.prod hK
-  have hsegments : ∀ᶠ q in nhds p, ∀ e ∈ K ×ˢ K,
-      p ∉ segment ℝ (Pick.toReal e.1) (Pick.toReal e.2) →
-      q ∉ segment ℝ (Pick.toReal e.1) (Pick.toReal e.2) :=
-    hKK.eventually_all.mpr fun e _ => by
-      have hc : IsClosed (segment ℝ (Pick.toReal e.1) (Pick.toReal e.2)) := by
-        rw [segment_eq_image]
-        exact (isCompact_Icc.image (by fun_prop)).isClosed
-      by_cases hps : p ∈ segment ℝ (Pick.toReal e.1) (Pick.toReal e.2)
-      · exact Filter.Eventually.of_forall (fun q hn => (hn hps).elim)
-      · filter_upwards [hc.compl_mem_nhds hps] with q hq
-        exact fun _ => hq
-  let W : Set Lattice := {a | |v.1 - a.1| + |v.2 - a.2| ≤ 4}
-  have hW : W.Finite := (Set.finite_Icc (v - (4, 4)) (v + (4, 4))).subset (by
-    intro a ha
-    rw [Set.mem_Icc]
-    change |v.1 - a.1| + |v.2 - a.2| ≤ 4 at ha
-    change (v.1 - 4 ≤ a.1 ∧ v.2 - 4 ≤ a.2) ∧
-      a.1 ≤ v.1 + 4 ∧ a.2 ≤ v.2 + 4
-    rcases abs_cases (v.1 - a.1) with hx | hx <;>
-      rcases abs_cases (v.2 - a.2) with hy | hy <;>
-      simp only [hx, hy] at ha <;> omega)
-  have hdiamonds : ∀ᶠ q in nhds p, ∀ a ∈ W, p ∉ closedOddDiamond a →
-      q ∉ closedOddDiamond a :=
-    hW.eventually_all.mpr fun a _ => by
-      by_cases hpa : p ∈ closedOddDiamond a
-      · exact Filter.Eventually.of_forall (fun q hn => (hn hpa).elim)
-      · filter_upwards [(isClosed_closedOddDiamond a).compl_mem_nhds hpa] with q hq
-        exact fun _ => hq
-  have hball : ∀ᶠ q in nhds p, q ∈ Metric.ball p 1 := Metric.ball_mem_nhds p zero_lt_one
-  have hno : ∀ᶠ q in nhds p, q ∉ (filledPlanarRegion C)ᶜ := by
-    filter_upwards [hball, hsegments, hdiamonds] with q hq hsegLocal hdiaLocal hqU
-    have hqXi : q ∉ embeddedAgreementEdges h := by
-      intro hmem
-      obtain ⟨a, b, ha, hseg⟩ := hmem
-      have hqu : dist q (Pick.toReal a) ≤ 1 := by
-        calc
-          dist q (Pick.toReal a) = dist (Pick.toReal a) q := dist_comm _ _
-          _ ≤ dist (Pick.toReal a) q + dist q (Pick.toReal b) :=
-            le_add_of_nonneg_right dist_nonneg
-          _ = 1 := (dist_add_dist_of_mem_segment hseg).trans
-            (dist_toReal_unitDiagonal ha.1)
-      have hzq : dist (Pick.toReal b) q ≤ 1 := by
-        calc
-          dist (Pick.toReal b) q = dist q (Pick.toReal b) := dist_comm _ _
-          _ ≤ dist (Pick.toReal a) q + dist q (Pick.toReal b) :=
-            le_add_of_nonneg_left dist_nonneg
-          _ = 1 := (dist_add_dist_of_mem_segment hseg).trans
-            (dist_toReal_unitDiagonal ha.1)
-      have hqp : dist q p < 1 := by simpa [Metric.mem_ball, dist_comm] using hq
-      have huq : dist (Pick.toReal a) q ≤ 1 := by simpa [dist_comm] using hqu
-      have haK : a ∈ K := by
-        change dist (Pick.toReal a) p ≤ 4
-        have ht := dist_triangle (Pick.toReal a) q p
-        linarith
-      have hbK : b ∈ K := by
-        change dist (Pick.toReal b) p ≤ 4
-        have ht := dist_triangle (Pick.toReal b) q p
-        linarith
-      have hpsegment : p ∈ segment ℝ (Pick.toReal a) (Pick.toReal b) := by
-        by_contra hn
-        exact hsegLocal (a, b) ⟨haK, hbK⟩ hn hseg
-      rcases agreement_eq_of_interfaceMidpoint hv ha hpsegment with ⟨rfl, rfl⟩ |
-        ⟨rfl, rfl⟩
-      · exact hqU (closure_subset_filledPlanarRegion ((he.2 hseg).1))
-      · rw [segment_symm ℝ (Pick.toReal (v + (0, 1)))
-          (Pick.toReal (v + (1, 0)))] at hseg
-        exact hqU (closure_subset_filledPlanarRegion ((he.2 hseg).1))
-    obtain ⟨a, haodd, haD⟩ := exists_oddFace_mem_closedOddDiamond q
-    have hvp : l1Dist p (Pick.toReal v) ≤ 1 := interfaceMidpoint_mem_diamond v
-    have hqp : dist p q < 1 := by rw [dist_comm]; simpa [Metric.mem_ball] using hq
-    have haq : l1Dist q (Pick.toReal a) ≤ 1 := haD
-    have hpq : l1Dist p q ≤ 2 * dist p q := l1Dist_le_two_mul_dist p q
-    have ht1 := l1Dist_triangle (Pick.toReal v) p q
-    rw [l1Dist_comm (Pick.toReal v) p] at ht1
-    have ht2 := l1Dist_triangle (Pick.toReal v) q (Pick.toReal a)
-    have hcenter : l1Dist (Pick.toReal v) (Pick.toReal a) ≤ 4 := by linarith
-    have haW : a ∈ W := by
-      change |v.1 - a.1| + |v.2 - a.2| ≤ 4
-      rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
-      exact_mod_cast hcenter
-    have hpD : p ∈ closedOddDiamond a := by
-      by_contra hn
-      exact hdiaLocal a haW hn haD
-    rcases oddDiamond_interfaceMidpoint_eq_or_eq hv haodd hpD with rfl | rfl
-    · exact hqU (hvFill q hqXi haD)
-    · exact hqU (hwFill q hqXi haD)
-  have hfreq := mem_closure_iff_frequently.mp hpcl
-  obtain ⟨q, hqU, hqno⟩ := hfreq.and_eventually hno |>.exists
-  exact hqno hqU
 
 /-- For an actual bounded component, an exact northeast external edge has
 one selected-component side and one genuinely unbounded-exterior side. -/

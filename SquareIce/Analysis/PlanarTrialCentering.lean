@@ -91,7 +91,7 @@ private theorem lower_band_centered (S : CoherentE3Input D)
       exact T.continuous_of_finiteDimensional
     refine ⟨_, hc.measurable.comp hfm, ?_⟩
     filter_upwards [Measure.ae_ae_of_ae_prod he] with ω hω
-    exact congrArg (EuclideanSpace.single (0 : Fin 4)) ((PhaseZeroScalarBridge.ae_phaseLaw_iff _).mp hω σ)
+    exact congrArg (EuclideanSpace.single (0 : Fin 4)) ((PhaseAugmented.ae_phaseLaw_iff _).mp hω σ)
   let F (_ : Face (smallSquare 1 one_pos) → ℝ) (z : Euc4) := z 0
   have hF : ∀ g, Measurable (F g) := fun _ => (PiLp.continuous_apply 2 _ _).measurable
   have hread (g) (ω : Ω) : F g (Z ω) = Y ω := by simp [F, Z]

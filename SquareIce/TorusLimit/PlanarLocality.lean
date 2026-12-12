@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.PlanarComponentRadius
-import SquareIce.TorusLimit.PlanarExternalSideCells
+import SquareIce.TorusLimit.PlanarBoundary.SideCells
 
 /-! # Local determination of planar agreement components -/
 

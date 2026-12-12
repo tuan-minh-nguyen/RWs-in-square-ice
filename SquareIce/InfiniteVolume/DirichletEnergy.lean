@@ -1,12 +1,9 @@
 import SquareIce.InfiniteVolume.Dissipative
-import SquareIce.Analysis.DissipativeSkewOperator
 
 open scoped BigOperators ENNReal InnerProduct ComplexConjugate
 open MeasureTheory ComplexConjugate InnerProductSpace RCLike
 
-namespace SquareIce
-namespace InfiniteVolume
-namespace StationaryModel
+namespace SquareIce.InfiniteVolume.StationaryModel
 
 noncomputable section
 
@@ -67,12 +64,6 @@ lemma nonpositive_symmetricPart (v : D.H) :
   rw [D.re_inner_symmetricPart]
   exact neg_nonpos.mpr (D.dirichletEnergy_nonneg v)
 
-end
-
-noncomputable section
-
-variable (D : StationaryModel)
-
 /-- The actual full-plane generator and its symmetric/skew decomposition form
 a dissipative-skew pair, so the proved coercive resolvent theory applies to
 `D.G` itself. -/
@@ -124,6 +115,36 @@ lemma resolventEquiv_spec {lambda : ℝ} (hlambda : 0 < lambda) (f : D.H) :
     D.dissipativeSkewPair_generator] at h
   exact h
 
+/-- For positive mass the coercive resolvent inverts `λ I - G`. -/
+theorem isUnit_lambda_sub_G {lambda : ℝ} (hlambda : 0 < lambda) :
+    IsUnit (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) := by
+  rw [ContinuousLinearMap.isUnit_iff_bijective]
+  exact D.lambda_sub_G_bijective hlambda
+
+/-- The inverse in the algebra of bounded operators acts by the coercive resolvent. -/
+theorem ringInverse_lambda_sub_G_apply {lambda : ℝ} (hlambda : 0 < lambda)
+    (f : D.H) :
+    Ring.inverse (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) f =
+      D.resolventEquiv hlambda f := by
+  let M : D.H →L[ℂ] D.H := algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G
+  apply (D.lambda_sub_G_bijective hlambda).1
+  change (M * Ring.inverse M) f = M (D.resolventEquiv hlambda f)
+  rw [Ring.mul_inverse_cancel M (D.isUnit_lambda_sub_G hlambda)]
+  exact (D.resolventEquiv_spec hlambda f).symm
+
+/-- Green–Kubo identity in terms of the coercive resolvent at positive mass. -/
+theorem greenKubo_stationary_fullPlane_coercive (lambda : ℝ)
+    (hlambda : 0 < lambda) :
+    (lambda : ℂ) ^ 2 * ∑ i : Axis, (-deriv (deriv fun t =>
+      FiniteGreenKubo.multiCharacteristic
+        (FiniteGreenKubo.operatorExpectation D.expectation D.one)
+        (lambda : ℂ) D.G D.B D.C (Function.update 0 i t)) 0) =
+      2 + 2 * ∑ i : Axis, D.correlation (D.phi i)
+        (D.resolventEquiv hlambda (D.phi i)) := by
+  have h := D.greenKubo_stationary_fullPlane lambda hlambda
+    (D.isUnit_lambda_sub_G hlambda)
+  simpa only [D.ringInverse_lambda_sub_G_apply hlambda] using h
+
 /-- `eq:resolvent.energy` for any solution of the actual resolvent equation.
 The right-hand side is the mass term plus the explicit nearest-neighbor
 Dirichlet energy; no invertibility hypothesis is needed. -/
@@ -148,17 +169,6 @@ lemma re_inner_resolventEquiv {lambda : ℝ} (hlambda : 0 < lambda) (f : D.H) :
   apply D.re_inner_resolvent_equation
   have h := D.resolventEquiv_spec hlambda f
   simpa only [sub_apply, smul_apply, ContinuousLinearMap.id_apply] using h
-
-end
-end StationaryModel
-end InfiniteVolume
-end SquareIce
-
-namespace SquareIce.InfiniteVolume.StationaryModel
-
-noncomputable section
-
-variable (D : StationaryModel)
 
 /-- The genuine full-plane resolvent has the standard dissipative
 `lambda⁻¹` norm bound. -/

@@ -1,9 +1,5 @@
 import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
-import SquareIce.TorusLimit.PlanarExternalEnclosure
-import SquareIce.TorusLimit.PlanarExternalNoncrossing
-import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
-import SquareIce.TorusLimit.AgreementPlanarGeometry
-import SquareIce.DKKLM.Circuit.IntermediateLevelGeometry
+import SquareIce.TorusLimit.PlanarBoundary.Enclosure
 
 /-!
 # Exact two-annulus component localization ingredients

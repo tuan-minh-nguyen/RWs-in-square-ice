@@ -2,24 +2,16 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.InfiniteVolume.NativePhaseN4DyadicBudget
+import SquareIce.InfiniteVolume.Moments.NativePhaseN4DyadicBudget
 
 /-!
-# Phase-zero to legacy scalar omitted-coefficient bridge
+# Comparing height increments at phase zero
 
-The physical scalar response consumer requires a fully covariant finite-range
-cutoff. The native cumulative phase field is not asserted to provide one.
-This file retains the exact remaining interface: such a scalar field `G`,
-together with its four face agreements with phase zero of an augmented field
-`F`.
-
-On the fair two-phase law, a scalar phase-zero representative has second or
-fourth moment at most twice the corresponding augmented moment. We apply this
-to the three literal omitted faces. The resulting coefficient and budget
-comparisons are deliberately conservative (`a <= 2*b` follows from
-`a^p <= 2*b^p` for `p = 2,4`). No scalar covariance promotion, response
-convergence, or identification of either whole coefficient with the other is
-claimed.
+We assume that a covariant finite-range scalar field agrees with phase
+zero of the augmented field on the four faces. Under the uniform phase
+law, we bound the second and fourth moments at phase zero by twice the
+corresponding moments averaged over the two phases. We apply these bounds
+to the increments at the three omitted faces.
 -/
 
 open scoped BigOperators ENNReal NNReal Topology InnerProduct ComplexConjugate
@@ -53,24 +45,7 @@ noncomputable section
 local instance phaseZeroBridgeFactOneLeFour : Fact (1 ≤ (4 : ℝ≥0∞)) :=
   ⟨by norm_num⟩
 
-/-- Every phase has positive mass under the fair checkerboard law. Hence an
-almost-everywhere statement on `Phase` is literally a pointwise statement. -/
-theorem ae_phaseLaw_iff (p : Phase → Prop) :
-    (∀ᵐ σ ∂phaseLaw, p σ) ↔ ∀ σ, p σ := by
-  rw [ae_iff_of_countable]
-  constructor
-  · intro h σ
-    apply h σ
-    have hs : phaseLaw {σ} = (2 : ℝ≥0∞)⁻¹ := by
-      rw [phaseLaw, PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton σ)]
-      simp
-    rw [hs]
-    simp
-  · intro h σ _
-    exact h σ
-
-/-- Product-almost-everywhere properties restrict to phase zero. Positive
-phase mass is essential; this is not a Fubini section at a null coordinate. -/
+/-- We restrict a product-almost-everywhere statement to phase zero. -/
 theorem ae_phaseZero_of_ae (D : StationaryModel) {p : Ω → Prop}
     (h : ∀ᵐ a ∂law D, p a) : ∀ᵐ ω ∂D.π, p (ω, 0) := by
   filter_upwards [Measure.ae_ae_of_ae_prod h] with ω hω

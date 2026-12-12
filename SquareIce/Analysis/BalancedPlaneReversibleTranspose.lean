@@ -1,8 +1,5 @@
 import SquareIce.Analysis.ReversibleHeightIdentity
 import SquareIce.Analysis.ReversibleGeometricBridge
-import SquareIce.TorusLimit.BalancedPlaneE1
-import SquareIce.WalkSymmetry.Transpose
-import SquareIce.Components.BandCoarseTranspose
 
 /-!
 # Square-axis interchange for the actual balanced-plane reversible energy
@@ -32,9 +29,7 @@ noncomputable section
 no normalized-height sign. -/
 lemma drift_transposeEnvironment (i : Axis) (ω : Environment) :
     drift i (transposeEnvironment ω) = drift (axisSwap i) ω := by
-  simp only [drift, FullPlaneWalk.arrow_transposeEnvironment,
-    FullPlaneWalk.swapPoint_zero, FullPlaneWalk.swapPoint_neg,
-    FullPlaneWalk.swapPoint_step]
+  fin_cases i <;> rfl
 
 /-- Transposition of a translated environment, in the orientation used by the
 translation representation on observables. -/
@@ -173,9 +168,7 @@ theorem balancedPlane_heightSecondMoment_transpose (E : BalancedPlaneLimit)
 walk is exactly square-axis invariant. -/
 theorem balancedPlane_V_swapPoint (E : BalancedPlaneLimit) (z : Lattice) :
     V E.model z = V E.model (swapPoint z) := by
-  unfold V
-  simpa only [FullPlaneWalk.swapPoint_zero] using
-    balancedPlane_heightSecondMoment_transpose E z 0
+  exact balancedPlane_heightSecondMoment_transpose E z 0
 
 /-- Before squaring, the actual height increment transports with a minus sign. -/
 lemma heightDifferenceFunction_transpose (x y : Lattice) (ω : Environment) :

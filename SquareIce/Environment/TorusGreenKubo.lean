@@ -7,7 +7,6 @@ finite-volume; no infinite-volume statement is implied.
 import SquareIce.Environment.Finite
 import SquareIce.Analysis.FiniteResolvent
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.RingTheory.PicardGroup
 
 noncomputable section
 
@@ -54,10 +53,9 @@ def mu : Observable n →L[ℂ] ℂ := toCLM n (muLinear n)
 @[simp] lemma mu_apply (f : Observable n) :
     mu n f = ∑ ω, ((uniformData n).mass ω : ℂ) * f ω := rfl
 
-/-- The forward rate-weighted transition in coordinate `i`. -/
-def forwardLinear (i : Fin 2) : Observable n →ₗ[ℂ] Observable n where
-  toFun f := vec n (fun ω => ((uniformData n).forwardRate ω i : ℂ) *
-    f ((uniformData n).step i +ᵥ ω))
+private def transitionLinear (rate : IceEnvironment n → ℝ) (z : Vertex n) :
+    Observable n →ₗ[ℂ] Observable n where
+  toFun f := vec n (fun ω => (rate ω : ℂ) * f (z +ᵥ ω))
   map_add' f g := by
     apply PiLp.ext
     intro ω
@@ -68,19 +66,13 @@ def forwardLinear (i : Fin 2) : Observable n →ₗ[ℂ] Observable n where
     simp only [vec_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply]
     ring
 
+/-- The forward rate-weighted transition in coordinate `i`. -/
+def forwardLinear (i : Fin 2) : Observable n →ₗ[ℂ] Observable n :=
+  transitionLinear n (fun ω => (uniformData n).forwardRate ω i) ((uniformData n).step i)
+
 /-- The backward rate-weighted transition in coordinate `i`. -/
-def backwardLinear (i : Fin 2) : Observable n →ₗ[ℂ] Observable n where
-  toFun f := vec n (fun ω => ((uniformData n).backwardRate ω i : ℂ) *
-    f (-(uniformData n).step i +ᵥ ω))
-  map_add' f g := by
-    apply PiLp.ext
-    intro ω
-    simp only [vec_apply, PiLp.add_apply, mul_add]
-  map_smul' c f := by
-    apply PiLp.ext
-    intro ω
-    simp only [vec_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply]
-    ring
+def backwardLinear (i : Fin 2) : Observable n →ₗ[ℂ] Observable n :=
+  transitionLinear n (fun ω => (uniformData n).backwardRate ω i) (-(uniformData n).step i)
 
 /-- `B_i` is literally `(1+ω_i(0))/2 F(τ_{e_i}ω)`, not a drift operator. -/
 def B (i : Fin 2) : Observable n →L[ℂ] Observable n :=
@@ -193,21 +185,14 @@ lemma drift_one (i : Fin 2) : (B n i - C n i) (one n) = phi n i := by
   push_cast
   ring
 
-
 /-- Translation invariance of the complex uniform expectation. -/
 lemma mu_comp_vadd (z : Vertex n) (f : Observable n) :
     mu n (vec n (fun ω => f (z +ᵥ ω))) = mu n f := by
   simp only [mu_apply, vec_apply]
-  calc
-    (∑ ω, ((uniformData n).mass ω : ℂ) * f (z +ᵥ ω)) =
-        ∑ ω, ((uniformData n).mass (z +ᵥ ω) : ℂ) * f (z +ᵥ ω) := by
-      apply Finset.sum_congr rfl
-      intro ω _
-      rw [uniformData_massInvariant]
-    _ = ∑ ω, ((uniformData n).mass ω : ℂ) * f ω := by
-      simpa only [AddAction.toPerm_apply] using
-        (Equiv.sum_comp (AddAction.toPerm z)
-          (fun ω => ((uniformData n).mass ω : ℂ) * f ω))
+  apply Fintype.sum_equiv (AddAction.toPerm z)
+  intro ω
+  simp only [AddAction.toPerm_apply]
+  rw [uniformData_massInvariant]
 
 /-- Real part of the complex generator is the reviewed real generator. -/
 lemma G_re (f : Observable n) :
@@ -235,50 +220,19 @@ lemma stationary (f : Observable n) : mu n (G n f) = 0 := by
 lemma first_mean (i : Fin 2) (v : Observable n) :
     mu n ((B n i - C n i) v) = corr n (phi n i) v := by
   let D := uniformData n
-  have hf :
-      (∑ ω, (D.mass ω : ℂ) *
-        ((D.forwardRate ω i : ℂ) * v (D.step i +ᵥ ω))) =
-      ∑ ω, (D.mass ω : ℂ) *
-        ((D.forwardRate (-D.step i +ᵥ ω) i : ℂ) * v ω) := by
-    apply Fintype.sum_equiv (AddAction.toPerm (D.step i))
-    intro ω
-    simp only [AddAction.toPerm_apply, neg_vadd_vadd]
-    rw [uniformData_massInvariant]
-  have hb :
-      (∑ ω, (D.mass ω : ℂ) *
-        ((D.backwardRate ω i : ℂ) * v (-D.step i +ᵥ ω))) =
-      ∑ ω, (D.mass ω : ℂ) *
-        ((D.backwardRate (D.step i +ᵥ ω) i : ℂ) * v ω) := by
-    apply Fintype.sum_equiv (AddAction.toPerm (-D.step i))
-    intro ω
-    simp only [AddAction.toPerm_apply, vadd_neg_vadd]
-    rw [uniformData_massInvariant]
+  have hf := mu_comp_vadd n (D.step i)
+    (vec n (fun ω => (D.forwardRate (-D.step i +ᵥ ω) i : ℂ) * v ω))
+  have hb := mu_comp_vadd n (-D.step i)
+    (vec n (fun ω => (D.backwardRate (D.step i +ᵥ ω) i : ℂ) * v ω))
+  simp only [D, mu_apply, vec_apply, neg_vadd_vadd, vadd_neg_vadd] at hf hb
   simp only [mu_apply, sub_apply, PiLp.sub_apply, B_apply, C_apply,
-    corr_apply, phi, vec_apply]
-  change (∑ ω, (D.mass ω : ℂ) *
-      ((D.forwardRate ω i : ℂ) * v (D.step i +ᵥ ω) -
-        (D.backwardRate ω i : ℂ) * v (-D.step i +ᵥ ω))) = _
-  calc
-    _ = (∑ ω, (D.mass ω : ℂ) *
-          ((D.forwardRate ω i : ℂ) * v (D.step i +ᵥ ω))) -
-        ∑ ω, (D.mass ω : ℂ) *
-          ((D.backwardRate ω i : ℂ) * v (-D.step i +ᵥ ω)) := by
-      rw [← Finset.sum_sub_distrib]
-      apply Finset.sum_congr rfl
-      intro ω _
-      ring
-    _ = (∑ ω, (D.mass ω : ℂ) *
-          ((D.forwardRate (-D.step i +ᵥ ω) i : ℂ) * v ω)) -
-        ∑ ω, (D.mass ω : ℂ) *
-          ((D.backwardRate (D.step i +ᵥ ω) i : ℂ) * v ω) := by rw [hf, hb]
-    _ = _ := by
-      rw [← Finset.sum_sub_distrib]
-      apply Finset.sum_congr rfl
-      intro ω _
-      dsimp [D]
-      simp only [Data.forwardRate, Data.backwardRate, neg_vadd_vadd]
-      push_cast
-      ring
+    corr_apply, phi, vec_apply, mul_sub, Finset.sum_sub_distrib]
+  rw [hf, hb, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro ω _
+  simp only [Data.forwardRate, Data.backwardRate, neg_vadd_vadd]
+  push_cast
+  ring
 
 /-- The instantaneous rate in one coordinate, as a real expectation. -/
 lemma coordinate_rate (i : Fin 2) :
@@ -320,7 +274,6 @@ lemma total_mass_two :
       rw [show (∑ ω, D.mass ω) = 1 from uniformData_total_mass n]
       norm_num
 
-
 /-- Every uniform torus weight is strictly positive. -/
 lemma mass_pos (ω : IceEnvironment n) : 0 < (uniformData n).mass ω := by
   simp only [uniformData]
@@ -356,8 +309,7 @@ lemma real_resolvent_eq_zero {lambda : ℝ} (hlambda : 0 < lambda)
     (hu : (fun ω => lambda * u ω - (uniformData n).generator u ω) = 0) :
     u = 0 := by
   let D := uniformData n
-  have henergy := D.resolvent_energy (uniformData_massInvariant n)
-    (uniformData_iceRule n) lambda u 0 hu
+  have henergy := uniform_resolvent_energy n lambda u 0 hu
   have hnonneg : 0 ≤ lambda * D.normSq u := mul_nonneg hlambda.le (normSq_nonneg n u)
   have hdir : 0 ≤ D.dirichlet u := uniform_dirichlet_nonneg n u
   have hzero : lambda * D.normSq u + D.dirichlet u = 0 := by
@@ -428,7 +380,6 @@ lemma base_resolvent_isUnit {lambda : ℝ} (hlambda : 0 < lambda) :
     IsUnit (algebraMap ℂ (Observable n →L[ℂ] Observable n) (lambda : ℂ) - G n) :=
   FiniteGreenKubo.isUnit_algebraMap_sub_of_bijective (lambda : ℂ) (G n)
     (base_resolvent_bijective n hlambda)
-
 
 /-- The abstract multi-coordinate tilt is the literal complexified formula
 (eq:tilted.G), with no redefinition of `B` or `C` as drift differences. -/

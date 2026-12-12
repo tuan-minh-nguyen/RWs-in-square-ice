@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.MeasurablePlanarExteriorSelection
-import SquareIce.TorusLimit.PlanarExternalEnclosure
+import SquareIce.TorusLimit.PlanarBoundary.Enclosure
 
 /-!
 # Canonical exhaustive external boundaries of native component bands

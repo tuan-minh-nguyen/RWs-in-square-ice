@@ -1,12 +1,10 @@
-import SquareIce.TorusLimit.PlanarExternalOrderedCircuit
+import SquareIce.TorusLimit.PlanarBoundary.OrderedCircuit
 
 /-!
-# The root component of the exact planar external graph
+# The exterior cycle through a fixed edge
 
-Under the same local two-regularity input as the ordered-circuit reduction,
-this file constructs the circuit through an actual exterior-interface root.
-It makes no global reachability assumption and records exactly which external
-edges are covered: those whose first endpoint is reachable from the root.
+Assuming degree two, we construct the cycle through a fixed exterior
+edge and identify its edges by reachability from the initial vertex.
 -/
 
 set_option warningAsError true

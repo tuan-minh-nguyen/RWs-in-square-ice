@@ -1,6 +1,5 @@
 import SquareIce.Components.FiniteParentExternalBoundary
-import SquareIce.Components.AlmostEverywhereActualBand
-import SquareIce.TorusLimit.PlanarExternalReachability
+import SquareIce.TorusLimit.PlanarBoundary.Reachability
 
 /-!
 # Finite-record measurable selection of an immediate external parent

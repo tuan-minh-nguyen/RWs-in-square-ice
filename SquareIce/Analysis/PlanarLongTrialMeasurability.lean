@@ -1,7 +1,5 @@
 import SquareIce.Analysis.PlanarLongMatrixEstimate
 import SquareIce.Analysis.PlanarLongTrialVariation
-import SquareIce.InfiniteVolume.PhaseZeroScalarCoefficientBridge
-import SquareIce.InfiniteVolume.CellHeightContinuity
 
 /-! # Dependence of the two trial fields on the upper radius intervals -/
 
@@ -197,7 +195,7 @@ private theorem continuous_normalized_block {W N r : ℕ} (hW : 0 < W) (hN : 0 <
 private theorem ae_fixed_phase {X : Type} {f g : Ω → X} (σ : Phase)
     (h : f =ᵐ[law D] g) : (fun ω => f (ω, σ)) =ᵐ[D.π] fun ω => g (ω, σ) := by
   filter_upwards [Measure.ae_ae_of_ae_prod h] with ω hω
-  exact (PhaseZeroScalarBridge.ae_phaseLaw_iff _).mp hω σ
+  exact (PhaseAugmented.ae_phaseLaw_iff _).mp hω σ
 
 private theorem measurable_residual {X Y E : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [MeasurableSpace X] [MeasurableSpace Y] [OpensMeasurableSpace X] [OpensMeasurableSpace Y]

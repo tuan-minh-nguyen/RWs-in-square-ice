@@ -42,14 +42,6 @@ def correctedSkeletonFiltration :
     | 0 => bot_le
     | n + 1 => Filtration.piLE.le n
 
-lemma walkState_congr_of_choice_prefix (start : Lattice) (C D : ℕ → Choice) (n : ℕ)
-    (h : ∀ j < n, C j = D j) : walkState start C n = walkState start D n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-      rw [walkState_succ, walkState_succ,
-        ih (fun j hj => h j (Nat.lt_succ_of_lt hj)), h n (Nat.lt_add_one n)]
-
 lemma correctedSkeletonMartingale_congr_of_choice_prefix (i : Axis) (F : BoundedObservable)
     (ω : Environment) (start : Lattice) (C D : ℕ → Choice) (n : ℕ)
     (h : ∀ j < n, C j = D j) :

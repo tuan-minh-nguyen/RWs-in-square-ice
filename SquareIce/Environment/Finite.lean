@@ -121,23 +121,15 @@ def dirichlet (f : Ω → ℝ) : ℝ :=
   (1 / 4 : ℝ) * ∑ i, (D.quadratic (D.step i) f + D.quadratic (-D.step i) f)
 
 lemma pairing_comm (f g : Ω → ℝ) : D.pairing f g = D.pairing g f := by
-  unfold pairing expectation
-  apply Finset.sum_congr rfl
-  intro ω _
-  ring
+  simp only [pairing, mul_comm]
 
 lemma expectation_comp_vadd (hμ : D.MassInvariant) (z : G) (f : Ω → ℝ) :
     D.expectation (fun ω => f (z +ᵥ ω)) = D.expectation f := by
   unfold expectation
-  calc
-    ∑ ω, D.mass ω * f (z +ᵥ ω) =
-        ∑ ω, D.mass (z +ᵥ ω) * f (z +ᵥ ω) := by
-          apply Finset.sum_congr rfl
-          intro ω _
-          rw [hμ]
-    _ = ∑ ω, D.mass ω * f ω := by
-      simpa only [AddAction.toPerm_apply] using
-        (Equiv.sum_comp (AddAction.toPerm z) (fun ω => D.mass ω * f ω))
+  apply Fintype.sum_equiv (AddAction.toPerm z)
+  intro ω
+  simp only [AddAction.toPerm_apply]
+  rw [hμ]
 
 lemma pairing_sum_right {ι : Type*} [Fintype ι] (f : Ω → ℝ) (g : ι → Ω → ℝ) :
     D.pairing f (fun ω => ∑ i, g i ω) = ∑ i, D.pairing f (g i) := by
@@ -157,14 +149,7 @@ lemma pairing_add_right (f g h : Ω → ℝ) :
 
 lemma pairing_add_left (f g h : Ω → ℝ) :
     D.pairing (fun ω => f ω + g ω) h = D.pairing f h + D.pairing g h := by
-  unfold pairing expectation
-  calc
-    ∑ ω, D.mass ω * ((f ω + g ω) * h ω) =
-        ∑ ω, (D.mass ω * (f ω * h ω) + D.mass ω * (g ω * h ω)) := by
-          apply Finset.sum_congr rfl
-          intro ω _
-          ring
-    _ = _ := Finset.sum_add_distrib
+  simp only [pairing, expectation, add_mul, mul_add, Finset.sum_add_distrib]
 
 lemma pairing_neg_right (f g : Ω → ℝ) :
     D.pairing f (fun ω => -g ω) = -D.pairing f g := by
@@ -172,13 +157,7 @@ lemma pairing_neg_right (f g : Ω → ℝ) :
 
 lemma pairing_neg_left (f g : Ω → ℝ) :
     D.pairing (fun ω => -f ω) g = -D.pairing f g := by
-  unfold pairing expectation
-  calc
-    ∑ ω, D.mass ω * ((-f ω) * g ω) = ∑ ω, -(D.mass ω * (f ω * g ω)) := by
-      apply Finset.sum_congr rfl
-      intro ω _
-      ring
-    _ = _ := by rw [Finset.sum_neg_distrib]
+  simp only [pairing, expectation, neg_mul, mul_neg, Finset.sum_neg_distrib]
 
 lemma pairing_smul_right (c : ℝ) (f g : Ω → ℝ) :
     D.pairing f (fun ω => c * g ω) = c * D.pairing f g := by
@@ -189,10 +168,7 @@ lemma pairing_smul_right (c : ℝ) (f g : Ω → ℝ) :
 
 lemma pairing_smul_left (c : ℝ) (f g : Ω → ℝ) :
     D.pairing (fun ω => c * f ω) g = c * D.pairing f g := by
-  simp only [pairing, expectation, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro ω _
-  ring
+  rw [D.pairing_comm, D.pairing_smul_right, D.pairing_comm g f]
 
 /-- The detailed finite-sum calculation behind the adjoint formula. -/
 lemma pairing_jump (hμ : D.MassInvariant) (c : Ω → ℝ) (z : G) (f g : Ω → ℝ) :
@@ -206,46 +182,21 @@ lemma pairing_jump (hμ : D.MassInvariant) (c : Ω → ℝ) (z : G) (f g : Ω �
     simp only [AddAction.toPerm_apply, neg_vadd_vadd]
     rw [hμ]
     ring
-  calc
-    (∑ x, D.mass x * (f x * (c x * (g (z +ᵥ x) - g x)))) =
-        ∑ x, (D.mass x * (f x * (c x * g (z +ᵥ x))) -
-          D.mass x * (f x * (c x * g x))) := by
-            apply Finset.sum_congr rfl
-            intro ω _
-            ring
-    _ = (∑ x, D.mass x * (f x * (c x * g (z +ᵥ x)))) -
-        ∑ x, D.mass x * (f x * (c x * g x)) := by rw [Finset.sum_sub_distrib]
-    _ = (∑ x, D.mass x * ((c ((-z) +ᵥ x) * f ((-z) +ᵥ x)) * g x)) -
-          ∑ x, D.mass x * (c x * (f x * g x)) := by
-            rw [hshift]
-            congr 1
-            apply Finset.sum_congr rfl
-            intro ω _
-            ring
-    _ = ∑ x, (D.mass x * ((c ((-z) +ᵥ x) * f ((-z) +ᵥ x)) * g x) -
-          D.mass x * (c x * (f x * g x))) := by rw [Finset.sum_sub_distrib]
-    _ = ∑ x, D.mass x *
-          ((c ((-z) +ᵥ x) * f ((-z) +ᵥ x) - c x * f x) * g x) := by
-            apply Finset.sum_congr rfl
-            intro ω _
-            ring
+  simp only [mul_sub, sub_mul, Finset.sum_sub_distrib]
+  rw [hshift]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro ω _
+  ring
 
 /-- The exact adjoint relation for the environment generator. -/
 theorem generator_adjoint (hμ : D.MassInvariant) (f g : Ω → ℝ) :
     D.pairing f (D.generator g) = D.pairing (D.adjointGenerator f) g := by
-  have hforward (i : Fin 2) :
-      D.pairing f (D.jump (fun ω => D.forwardRate ω i) (D.step i) g) =
-        D.pairing (D.reverseJump (fun ω => D.forwardRate ω i) (D.step i) f) g :=
-    D.pairing_jump hμ (fun ω => D.forwardRate ω i) (D.step i) f g
-  have hbackward (i : Fin 2) :
-      D.pairing f (D.jump (fun ω => D.backwardRate ω i) (-D.step i) g) =
-        D.pairing (D.reverseJump (fun ω => D.backwardRate ω i) (-D.step i) f) g :=
-    D.pairing_jump hμ (fun ω => D.backwardRate ω i) (-D.step i) f g
   unfold generator adjointGenerator
   rw [D.pairing_sum_right, D.pairing_sum_left]
   apply Finset.sum_congr rfl
   intro i _
-  rw [D.pairing_add_right, D.pairing_add_left, hforward, hbackward]
+  rw [D.pairing_add_right, D.pairing_add_left, D.pairing_jump hμ, D.pairing_jump hμ]
 
 /-- The compact formula (G.adjoint) uses precisely the ice-rule cancellation
 in its diagonal term. -/
@@ -328,18 +279,8 @@ theorem symmetricPart_adjoint (hμ : D.MassInvariant) (f g : Ω → ℝ) :
 theorem skewPart_adjoint (hμ : D.MassInvariant) (f g : Ω → ℝ) :
     D.pairing f (D.skewPart g) = -D.pairing (D.skewPart f) g := by
   unfold skewPart
-  have hsub (u v : Ω → ℝ) :
-      D.pairing f (fun ω => u ω - v ω) = D.pairing f u - D.pairing f v := by
-    rw [show (fun ω => u ω - v ω) = (fun ω => u ω + (-v ω)) by funext; ring]
-    rw [D.pairing_add_right, D.pairing_neg_right]
-    ring
-  have hsub' (u v : Ω → ℝ) :
-      D.pairing (fun ω => u ω - v ω) g = D.pairing u g - D.pairing v g := by
-    rw [show (fun ω => u ω - v ω) = (fun ω => u ω + (-v ω)) by funext; ring]
-    rw [D.pairing_add_left, D.pairing_neg_left]
-    ring
-  simp only [pairing_smul_right, pairing_smul_left]
-  rw [hsub, hsub']
+  simp only [sub_eq_add_neg, pairing_smul_right, pairing_smul_left,
+    pairing_add_right, pairing_add_left, pairing_neg_right, pairing_neg_left]
   rw [D.generator_adjoint hμ f g, D.adjointGenerator_adjoint hμ f g]
   ring
 
@@ -371,22 +312,10 @@ lemma pairing_axisSymmetric (z : G) (f : Ω → ℝ) :
           D.expectation (fun ω => f ω * f ((-z) +ᵥ ω)) -
           2 * D.expectation (fun ω => f ω * f ω)) := by
   unfold axisSymmetric pairing expectation
-  calc
-    (∑ x, D.mass x * (f x *
-        (1 / 2 * (f (z +ᵥ x) + f (-z +ᵥ x) - 2 * f x)))) =
-        ∑ x, (1 / 2 : ℝ) *
-          (D.mass x * (f x * f (z +ᵥ x)) +
-            D.mass x * (f x * f (-z +ᵥ x)) -
-            2 * (D.mass x * (f x * f x))) := by
-              apply Finset.sum_congr rfl
-              intro ω _
-              ring
-    _ = (1 / 2 : ℝ) * ∑ x,
-          (D.mass x * (f x * f (z +ᵥ x)) +
-            D.mass x * (f x * f (-z +ᵥ x)) -
-            2 * (D.mass x * (f x * f x))) := by rw [Finset.mul_sum]
-    _ = _ := by
-      rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro ω _
+  ring
 
 lemma quadratic_expand (z : G) (f : Ω → ℝ) :
     D.quadratic z f =
@@ -394,15 +323,10 @@ lemma quadratic_expand (z : G) (f : Ω → ℝ) :
         D.expectation (fun ω => f ω ^ 2) -
         2 * D.expectation (fun ω => f ω * f (z +ᵥ ω)) := by
   unfold quadratic expectation
-  calc
-    (∑ x, D.mass x * (f (z +ᵥ x) - f x) ^ 2) =
-        ∑ x, (D.mass x * f (z +ᵥ x) ^ 2 + D.mass x * f x ^ 2 -
-          2 * (D.mass x * (f x * f (z +ᵥ x)))) := by
-            apply Finset.sum_congr rfl
-            intro ω _
-            ring
-    _ = _ := by
-      rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro ω _
+  ring
 
 /-- Energy of one symmetric coordinate. -/
 lemma axisSymmetric_energy (hμ : D.MassInvariant) (z : G) (f : Ω → ℝ) :
@@ -451,23 +375,15 @@ theorem resolvent_energy (hμ : D.MassInvariant) (hice : D.IceRule)
     (hres : (fun ω => lam * u ω - D.generator u ω) = forcing) :
     D.pairing forcing u = lam * D.normSq u + D.dirichlet u := by
   rw [← hres]
-  have hlin :
-      D.pairing (fun ω => lam * u ω - D.generator u ω) u =
-        lam * D.pairing u u - D.pairing (D.generator u) u := by
-    rw [show (fun ω => lam * u ω - D.generator u ω) =
-      (fun ω => lam * u ω + (-D.generator u ω)) by funext; ring]
-    rw [D.pairing_add_left, D.pairing_smul_left, D.pairing_neg_left]
-    ring
-  rw [hlin, D.pairing_comm (D.generator u) u]
+  simp only [sub_eq_add_neg, pairing_add_left, pairing_smul_left, pairing_neg_left]
+  rw [D.pairing_comm (D.generator u) u]
   have hdecomp : D.generator u =
       (fun ω => D.symmetricPart u ω + D.skewPart u ω) := by
     funext ω
     simp [symmetricPart, skewPart]
     ring
-  rw [hdecomp, D.pairing_add_right, D.pairing_skew_self hμ]
-  rw [D.dirichlet_eq_neg_pairing_symmetric hμ hice]
-  simp [normSq]
-  ring
+  simp only [hdecomp, pairing_add_right, D.pairing_skew_self hμ, add_zero,
+    D.dirichlet_eq_neg_pairing_symmetric hμ hice, normSq]
 
 lemma totalExitRate_eq_two (hice : D.IceRule) (ω : Ω) :
     (∑ i, (D.forwardRate ω i + D.backwardRate ω i)) = 2 := by
@@ -488,7 +404,6 @@ end Data
 end
 
 end SquareIce.Environment
-
 
 namespace SquareIce.Environment.Torus
 

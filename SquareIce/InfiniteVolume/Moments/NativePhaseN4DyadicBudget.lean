@@ -2,8 +2,8 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.InfiniteVolume.NativePhaseCumulativeN4Bridge
-import SquareIce.InfiniteVolume.NativeN4DyadicBudget
+import SquareIce.InfiniteVolume.Moments.NativePhaseCumulativeN4Bridge
+import SquareIce.InfiniteVolume.Moments.NativeN4DyadicBudget
 
 /-!
 # Weighted phase-augmented native fourth-moment budget

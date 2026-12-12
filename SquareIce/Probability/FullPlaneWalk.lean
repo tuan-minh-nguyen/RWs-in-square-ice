@@ -1,20 +1,7 @@
 /-
-Quenched outgoing-edge skeleton on the actual full-plane square-ice
-environment.
-
-The trajectory measure is an Ionescu--Tulcea law on the four directed
-outgoing-edge choices.  At a vertex the two nonzero rates are supplied by
-square ice; no ellipticity or symmetrized kernel is assumed.  The finite-prefix
-law and the one-step environment identity below are proved from that law.
-
-The construction is new in this swarm direction.  Its Ionescu--Tulcea setup is
-adapted from the existing `SquareIce.Probability.TorusWalk` module, and the
-rate normalization is equation (eq:quenched.generator) of Nguyen's attached
-`main.tex`.  Mathematical source hypotheses: a fixed `Environment` (hence the
-ice rule and arrows valued in `{−1,1}`), with no probability law or invariance
-assumed for the quenched results.  No full-plane Gibbs measure, infinite
-continuous-time càdlàg process, stationarity of increments, or main time bound
-is asserted.  No new license is asserted for pre-existing project code.
+Following Section 2 of the manuscript, we construct the quenched jump chain
+on the full plane. Each outgoing edge has rate one. We compute the laws of
+finite paths and the one-step transition of the environment seen from the walk.
 -/
 import SquareIce.InfiniteVolume.LocalOperators
 import SquareIce.Probability.PoissonClock
@@ -105,9 +92,7 @@ lemma currentForwardRate_translate (ω : Environment) (x : Lattice) (i : Axis) :
 
 lemma currentBackwardRate_translate (ω : Environment) (x : Lattice) (i : Axis) :
     currentBackwardRate ω x i = currentBackwardRate (translate x ω) 0 i := by
-  simp only [currentBackwardRate, arrow_translate]
-  congr 3
-  abel
+  simp [currentBackwardRate, sub_eq_add_neg, add_comm]
 
 lemma currentRate_translate (ω : Environment) (x : Lattice) (c : Choice) :
     currentRate ω x c = currentRate (translate x ω) 0 c := by
@@ -151,6 +136,14 @@ def walkState (start : Lattice) (C : ℕ → Choice) : ℕ → Lattice
 
 @[simp] lemma walkState_succ (start : Lattice) (C : ℕ → Choice) (k : ℕ) :
     walkState start C (k + 1) = walkState start C k + spatialJump (C k) := rfl
+
+lemma walkState_congr_of_choice_prefix (start : Lattice) (C D : ℕ → Choice) (n : ℕ)
+    (h : ∀ j < n, C j = D j) : walkState start C n = walkState start D n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [walkState_succ, walkState_succ,
+        ih (fun j hj => h j (Nat.lt_succ_of_lt hj)), h n (Nat.lt_add_one n)]
 
 /-- The environment seen from the walk, `τ_{X_k}ω`. -/
 def environmentSeen (ω : Environment) (start : Lattice) (C : ℕ → Choice) (k : ℕ) :

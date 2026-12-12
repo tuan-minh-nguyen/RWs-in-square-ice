@@ -2,9 +2,9 @@ import SquareIce.TorusLimit.O1PhysicalNestingAlternation
 import SquareIce.Components.ActualSameScaleCrossingBridge
 
 /-!
-Source draft, with elaboration checked at fffeaee8.  This is the one-copy finite physical band and
-its actual source-count identification. The existing seed-normalized
-observables remain unchanged; only the strict ordering geometry is replaced.
+# Finite bands of nested components
+
+We order the components in each band and identify the associated count.
 -/
 
 open scoped BigOperators ENNReal ProbabilityTheory

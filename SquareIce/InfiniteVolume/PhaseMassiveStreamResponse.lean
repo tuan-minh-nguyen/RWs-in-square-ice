@@ -79,7 +79,7 @@ private theorem phaseMul_sub (ψ χ : Lp ℂ ∞ (law D)) :
   filter_upwards [coeFn_phaseMul D (ψ - χ) u, Lp.coeFn_sub ψ χ,
     Lp.coeFn_sub (phaseMul D ψ u) (phaseMul D χ u), coeFn_phaseMul D ψ u,
     coeFn_phaseMul D χ u] with a h₁ h₂ h₃ h₄ h₅
-  simpa only [Pi.sub_apply, h₁, h₂, h₃, h₄, h₅, sub_mul]
+  simp only [Pi.sub_apply, h₁, h₂, h₃, h₄, h₅, sub_mul]
 
 /-- Differences of the stationary height at two faces. -/
 def phaseStreamIncrement (ψ : Lp ℂ ∞ (law D)) (x y : Lattice) : Lp ℂ ∞ (law D) :=

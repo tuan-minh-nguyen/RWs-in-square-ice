@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.PlanarExternalOrderedCircuit
+import SquareIce.TorusLimit.PlanarBoundary.OrderedCircuit
 
 /-!
 # Local regularity of the exact planar external boundary

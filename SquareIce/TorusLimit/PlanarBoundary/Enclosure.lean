@@ -2,21 +2,17 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.TorusLimit.PlanarExternalNoncrossing
+import SquareIce.TorusLimit.PlanarBoundary.Noncrossing
 import SquareIce.TorusLimit.PlaneAgreementComponents
 import SquareIce.DKKLM.Circuit.IntermediateLevelNesting
-import SquareIce.TorusLimit.ActualComponentPotentialValues
-import SquareIce.Components.EnclosingCircuitGeometry
 import SquareIce.TorusLimit.PartialCircuitBlocking
 
 /-!
-# Jordan enclosure by an actual exhaustive exterior circuit
+# The region enclosed by an exterior circuit
 
-An ordered cycle identified with the literal planar external boundary really
-surrounds its bounded odd component. More generally, every face where the
-native component potential is nonzero lies in the bounded Jordan side of that
-circuit. We identify the filled region and its diameter using the external
-boundary.
+We prove that the bounded component and every face with nonzero component
+potential lie in the interior of the exterior circuit. We identify the
+filled region and compute its diameter from the circuit.
 -/
 
 set_option warningAsError true
@@ -26,123 +22,6 @@ open Set Metric Filter Topology
 namespace SquareIce.TorusLimit.PlanarExternalEnclosure
 
 open InfiniteVolume
-
-private lemma exists_external_segment_of_mem_circuitBoundary
-    {h : Lattice → ℤ} (C : BoundedOddComponent h) {r : Lattice} {κ : ℤ}
-    (p : (dualBoundaryGraph C.1).Walk r r)
-    (cc : SignedAgreementCircuit h κ p.support)
-    (hexternal : ∀ {u z : Lattice}, s(u, z) ∈ p.edges ↔
-      (u, z) ∈ planarExternalBoundaryEdges h
-        (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-          (Pick.toReal C.representative)))
-    {x : ℝ × ℝ} (hx : x ∈ (agreementCircuitPolygon cc).boundary) :
-    ∃ a b : Lattice, s(a, b) ∈ p.edges ∧
-      (a, b) ∈ planarExternalBoundaryEdges h
-        (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-          (Pick.toReal C.representative)) ∧
-      x ∈ segment ℝ (Pick.toReal a) (Pick.toReal b) := by
-  obtain ⟨k, hk, hxseg⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary cc hx
-  have hmem := mem_walkEdges_support_getElem p k hk
-  exact ⟨p.support[k], p.support[k + 1], hmem, hexternal.mp hmem, hxseg⟩
-
-private lemma exists_component_exterior_sides
-    {h : Lattice → ℤ} (C : BoundedOddComponent h) {e : Lattice × Lattice}
-    (he : e ∈ planarExternalBoundaryEdges h
-      (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-        (Pick.toReal C.representative))) :
-    ∃ v w : Lattice, OddFace v ∧ OddFace w ∧ DiagonalAdjacent v w ∧
-      e.1 + e.2 = v + w ∧
-      ((v ∈ C.1 ∧ w ∉ C.1 ∧
-        Pick.toReal w ∈ (filledPlanarRegion
-          (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-            (Pick.toReal C.representative)))ᶜ) ∨
-       (w ∈ C.1 ∧ v ∉ C.1 ∧
-        Pick.toReal v ∈ (filledPlanarRegion
-          (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-            (Pick.toReal C.representative)))ᶜ)) := by
-  have hr : OddFace C.representative := C.2.2.choose_spec.1
-  have hF := C.finite_complementComponent_representative
-  obtain ⟨v, hv, hdata⟩ :=
-    (mem_planarExternalBoundary_iff_planarExteriorSideData hr hF e).mp he
-  have finish {w : Lattice} (hvw : DiagonalAdjacent v w)
-      (hmid : e.1 + e.2 = v + w) (hcut : planarExteriorSideCut h C.representative v w) :
-      ∃ v w : Lattice, OddFace v ∧ OddFace w ∧ DiagonalAdjacent v w ∧
-        e.1 + e.2 = v + w ∧
-        ((v ∈ C.1 ∧ w ∉ C.1 ∧
-          Pick.toReal w ∈ (filledPlanarRegion
-            (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-              (Pick.toReal C.representative)))ᶜ) ∨
-         (w ∈ C.1 ∧ v ∉ C.1 ∧
-          Pick.toReal v ∈ (filledPlanarRegion
-            (connectedComponentIn (embeddedAgreementEdges h)ᶜ
-              (Pick.toReal C.representative)))ᶜ)) := by
-    refine ⟨v, w, hv, oddFace_of_diagonal hvw hv, hvw, hmid, ?_⟩
-    rcases hcut with ⟨hvC, hwC, hwU⟩ | ⟨hwC, hvC, hvU⟩
-    · exact Or.inl ⟨C.complementComponent_representative ▸ hvC,
-        C.complementComponent_representative ▸ hwC, hwU⟩
-    · exact Or.inr ⟨C.complementComponent_representative ▸ hwC,
-        C.complementComponent_representative ▸ hvC, hvU⟩
-  rcases hdata with hne | hnw | hse | hsw
-  · rcases hne.1 with rfl | rfl
-    · exact finish (Or.inl rfl)
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]) hne.2
-    · exact finish (Or.inl rfl)
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]) hne.2
-  · rcases hnw.1 with rfl | rfl
-    · exact finish (Or.inr (Or.inr (Or.inr rfl)))
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]; omega) hnw.2
-    · exact finish (Or.inr (Or.inr (Or.inr rfl)))
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]; omega) hnw.2
-  · rcases hse.1 with rfl | rfl
-    · exact finish (Or.inr (Or.inr (Or.inl rfl)))
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]) hse.2
-    · exact finish (Or.inr (Or.inr (Or.inl rfl)))
-        (by apply Prod.ext <;> simp [add_comm, add_left_comm, add_assoc]) hse.2
-  · rcases hsw.1 with rfl | rfl
-    · exact finish (Or.inr (Or.inl rfl))
-        (by apply Prod.ext <;> simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]) hsw.2
-    · exact finish (Or.inr (Or.inl rfl))
-        (by apply Prod.ext <;> simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]) hsw.2
-
-private lemma exterior_winding_eq_zero {CC : Set (ℝ × ℝ)}
-    (P : Pick.LatticePolygon) (hP : P.boundary ⊆ closure CC)
-    {w : Lattice} (hw : Pick.toReal w ∈ (filledPlanarRegion CC)ᶜ) :
-    P.winding (Pick.toReal w) = 0 := by
-  let U := connectedComponentIn (closure CC)ᶜ (Pick.toReal w)
-  have hwUnbounded : ¬ Bornology.IsBounded U := fun hb => hw hb
-  have hwCompl : Pick.toReal w ∈ (closure CC)ᶜ := by
-    intro hwc
-    exact hw (closure_subset_filledPlanarRegion hwc)
-  obtain ⟨R, hR⟩ := Pick.winding_zero_on_cobounded P
-  have hns : ¬ U ⊆ Metric.closedBall 0 R := by
-    intro hs
-    exact hwUnbounded (isBounded_closedBall.subset hs)
-  obtain ⟨q, hqU, hqBall⟩ := Set.not_subset.mp hns
-  have hqFar : R < ‖q‖ := by
-    simpa only [Metric.mem_closedBall, dist_zero_right, not_le] using hqBall
-  have hsub : U ⊆ P.boundaryᶜ := by
-    intro x hxU hxP
-    exact (connectedComponentIn_subset _ _ hxU) (hP hxP)
-  have hwU : Pick.toReal w ∈ U := mem_connectedComponentIn hwCompl
-  exact (Pick.winding_const_of_isPreconnected P hsub
-    isPreconnected_connectedComponentIn hwU hqU).trans (hR q hqFar)
-
-private lemma component_winding_eq_of_mem
-    {h : Lattice → ℤ} (P : Pick.LatticePolygon)
-    (hP : P.boundary ⊆ embeddedAgreementEdges h)
-    {r v w : Lattice} (hr : OddFace r)
-    (hv : v ∈ complementComponent h r) (hw : w ∈ complementComponent h r) :
-    P.winding (Pick.toReal v) = P.winding (Pick.toReal w) := by
-  let CC := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)
-  have hvC : Pick.toReal v ∈ CC :=
-    toReal_mem_planarComponent_of_mem_complementComponent hr hv
-  have hwC : Pick.toReal w ∈ CC :=
-    toReal_mem_planarComponent_of_mem_complementComponent hr hw
-  have hsub : CC ⊆ P.boundaryᶜ := by
-    intro x hxC hxP
-    exact (connectedComponentIn_subset _ _ hxC) (hP hxP)
-  exact Pick.winding_const_of_isPreconnected P hsub
-    isPreconnected_connectedComponentIn hvC hwC
 
 /-- Every face of the actual component lies on the bounded Jordan side of its
 exhaustive external cycle. -/
@@ -158,43 +37,11 @@ theorem mem_interior_of_mem_component
     Pick.toReal v ∈ boundedComplementInterior (agreementCircuitPolygon cc) := by
   have hrootEdge : s(r, p.snd) ∈ p.edges := p.mk_start_snd_mem_edges hp.not_nil
   have hroot := hexternal.mp hrootEdge
-  have hd := circuitDiagonal_of_mem_signedCircuit_edges p cc hrootEdge
-  have hpAgreement : (agreementCircuitPolygon cc).boundary ⊆ embeddedAgreementEdges h := by
-    intro x hx
-    obtain ⟨a, b, _hpab, heab, hxseg⟩ := exists_external_segment_of_mem_circuitBoundary
-      C p cc hexternal hx
-    exact ⟨a, b, heab.1, hxseg⟩
+  have hinner := winding_ne_zero_of_mem_component C p cc hroot hrootEdge hv
+  have hpAgreement := (boundary_subset_of_dualBoundaryWalk C p cc).1
   let CC := connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal C.representative)
-  have hpClosure : (agreementCircuitPolygon cc).boundary ⊆ closure CC := by
-    intro x hx
-    obtain ⟨a, b, _hpab, heab, hxseg⟩ := exists_external_segment_of_mem_circuitBoundary
-      C p cc hexternal hx
-    exact (heab.2 hxseg).1
-  have hzero {a : Lattice} (ha : Pick.toReal a ∈ (filledPlanarRegion CC)ᶜ) :
-      (agreementCircuitPolygon cc).winding (Pick.toReal a) = 0 :=
-    exterior_winding_eq_zero (agreementCircuitPolygon cc) hpClosure ha
-  obtain ⟨v₀, w₀, hv₀, hw₀, hdiag, hmid, hsides⟩ :=
-    exists_component_exterior_sides C hroot
-  have hne := winding_ne_of_circuitDiagonal cc hd hdiag hv₀ hmid
   have hvC : v ∈ complementComponent h C.representative := by
     rwa [C.complementComponent_representative]
-  have hinner : (agreementCircuitPolygon cc).winding (Pick.toReal v) ≠ 0 := by
-    rcases hsides with hs | hs
-    · have hv₀C : v₀ ∈ complementComponent h C.representative := by
-        rw [C.complementComponent_representative]
-        exact hs.1
-      have hconst := component_winding_eq_of_mem
-        (agreementCircuitPolygon cc) hpAgreement C.2.2.choose_spec.1 hv₀C hvC
-      rw [← hconst]
-      exact fun hv₀zero => hne (hv₀zero.trans (hzero hs.2.2).symm)
-    · have hw₀C : w₀ ∈ complementComponent h C.representative := by
-        rw [C.complementComponent_representative]
-        exact hs.1
-      have hconst := component_winding_eq_of_mem
-        (agreementCircuitPolygon cc) hpAgreement C.2.2.choose_spec.1 hw₀C hvC
-      rw [← hconst]
-      intro hw₀zero
-      exact hne (hzero hs.2.2 |>.trans hw₀zero.symm)
   apply (mem_boundedComplementInterior_iff_winding (agreementCircuitPolygon cc)
     (agreementCircuitPolygon_isSimple cc) _).mpr
   refine ⟨?_, hinner⟩
@@ -220,11 +67,7 @@ theorem filledPlanarRegion_eq_interior_union_boundary
   let Cplane := connectedComponentIn (embeddedAgreementEdges h)ᶜ
     (Pick.toReal C.representative)
   let P := agreementCircuitPolygon cc
-  have hboundary : P.boundary ⊆ closure Cplane := by
-    intro x hx
-    obtain ⟨u, z, _, he, hxseg⟩ := exists_external_segment_of_mem_circuitBoundary
-      C p cc hexternal hx
-    exact (he.2 hxseg).1
+  have hboundary : P.boundary ⊆ closure Cplane := (boundary_subset_of_dualBoundaryWalk C p cc).2
   have hrep : C.representative ∈ C.1 := by
     rw [← C.complementComponent_representative]
     exact seed_mem_complementComponent h _
@@ -287,35 +130,6 @@ theorem diam_filledPlanarRegion_eq_diam_circuitBoundary
   rw [filledPlanarRegion_eq_interior_union_boundary C hp hexternal cc, hfill]
   exact diam_filledPlanarRegion _ (Pick.boundary_isCompact P).isBounded
 
-private lemma adjacent_sides_of_dualBoundaryAdj {F : Set Lattice} {u z : Lattice}
-    (hd : dualBoundaryAdj F u z) :
-    ∃ v w : Lattice, ((v ∈ F ∧ w ∉ F) ∨ (w ∈ F ∧ v ∉ F)) ∧
-      Adjacent u v ∧ Adjacent u w ∧ Adjacent z v ∧ Adjacent z w := by
-  obtain ⟨huz, hue, _hz, v, w, hv, hw, hcut, hmid⟩ := hd
-  obtain ⟨a, ha⟩ := hue
-  obtain ⟨b, hb⟩ := hv
-  have hvw := hcut.1
-  rw [diagonalAdjacent_iff_coords] at huz hvw
-  have hs1 : u.1 + z.1 = v.1 + w.1 := congrArg Prod.fst hmid
-  have hs2 : u.2 + z.2 = v.2 + w.2 := congrArg Prod.snd hmid
-  have huv : Adjacent u v := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-      rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
-  have huw : Adjacent u w := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-      rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
-  have hzv : Adjacent z v := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-      rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
-  have hzw : Adjacent z w := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-      rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
-  refine ⟨v, w, hcut.2, huv, huw, hzv, hzw⟩
-
 /-- The native component potential vanishes at every vertex of a dual
 interface cycle whose selected sign is the component's exterior sign. -/
 theorem componentPotential_eq_zero_of_mem_support
@@ -324,51 +138,32 @@ theorem componentPotential_eq_zero_of_mem_support
     (cc : SignedAgreementCircuit h (C.potential C.representative) p.support)
     {a : Lattice} (ha : a ∈ p.support) :
     componentPotential h C.representative C.finite_complementComponent_representative a = 0 := by
-  rw [p.mem_support_iff_exists_mem_edges_of_not_nil hp.not_nil] at ha
-  obtain ⟨e, he, hae⟩ := ha
-  induction e using Sym2.ind with
-  | _ u z =>
-    have hae' : Sym2.Mem a s(u, z) := hae
-    rw [Sym2.mem_iff'] at hae'
-    have hd : dualBoundaryAdj C.1 u z := p.adj_of_mem_edges he
-    obtain ⟨v, w, hcut, huv, huw, hzv, hzw⟩ := adjacent_sides_of_dualBoundaryAdj hd
-    have hu : u ∈ p.support := p.fst_mem_support_of_mem_edges he
-    have hz : z ∈ p.support := p.snd_mem_support_of_mem_edges he
-    have hsignu : evenSpin h u = C.potential C.representative :=
-      evenSpin_mem_signedAgreementPath cc.path hu
-    have hsignz : evenSpin h z = C.potential C.representative :=
-      evenSpin_mem_signedAgreementPath cc.path hz
-    have endpoint_zero {a : Lattice} (hae : EvenFace a)
-        (has : evenSpin h a = C.potential C.representative)
-        (hav : Adjacent a v) (haw : Adjacent a w) :
-        componentPotential h C.representative
-          C.finite_complementComponent_representative a = 0 := by
-      have value_of_mem {q : Lattice} (hq : q ∈ C.1) :
-          componentPotential h C.representative
-              C.finite_complementComponent_representative q =
-            C.potential C.representative := by
-        apply componentPotential_eq_seed_of_mem_actual
-          (componentPotential_gradient h C.representative
-            C.finite_complementComponent_representative)
-        rwa [C.complementComponent_representative]
-      rcases hcut with ⟨hvC, _hwC⟩ | ⟨hwC, _hvC⟩
-      · have hg := componentPotential_gradient h C.representative
-          C.finite_complementComponent_representative hav
-        have hvC' : v ∈ complementComponent h C.representative := by
-          rwa [C.complementComponent_representative]
-        rw [componentForm_even_mem 1 _ hae hvC', value_of_mem hvC, has] at hg
-        simp only [one_mul] at hg
-        linarith
-      · have hg := componentPotential_gradient h C.representative
-          C.finite_complementComponent_representative haw
-        have hwC' : w ∈ complementComponent h C.representative := by
-          rwa [C.complementComponent_representative]
-        rw [componentForm_even_mem 1 _ hae hwC', value_of_mem hwC, has] at hg
-        simp only [one_mul] at hg
-        linarith
-    rcases hae' with rfl | rfl
-    · exact endpoint_zero hd.2.1 hsignu huv huw
-    · exact endpoint_zero hd.2.2.1 hsignz hzv hzw
+  have hae := evenFace_mem_signedAgreementPath cc.path ha
+  have has := evenSpin_mem_signedAgreementPath cc.path ha
+  obtain ⟨v, hv, hav⟩ : ∃ v ∈ C.1, Adjacent a v := by
+    rw [p.mem_support_iff_exists_mem_edges_of_not_nil hp.not_nil] at ha
+    obtain ⟨e, he, ha'⟩ := ha
+    induction e using Sym2.ind with
+    | _ u z =>
+      have hmem : Sym2.Mem a s(u, z) := ha'
+      rw [Sym2.mem_iff'] at hmem
+      have hd : dualBoundaryAdj C.1 u z := p.adj_of_mem_edges he
+      obtain ⟨v, hv, _, huv, hzv⟩ := exists_common_neighbor_of_dualBoundaryAdj hd
+      rcases hmem with rfl | rfl
+      · exact ⟨v, hv, huv⟩
+      · exact ⟨v, hv, hzv⟩
+  have hvC : v ∈ complementComponent h C.representative := by
+    rwa [C.complementComponent_representative]
+  have hval : componentPotential h C.representative
+      C.finite_complementComponent_representative v = C.potential C.representative :=
+    componentPotential_eq_seed_of_mem_actual
+      (componentPotential_gradient h C.representative C.finite_complementComponent_representative)
+      hvC
+  have hg := componentPotential_gradient h C.representative
+    C.finite_complementComponent_representative hav
+  rw [componentForm_even_mem 1 _ hae hvC, hval, has] at hg
+  simp only [one_mul] at hg
+  linarith
 
 private lemma mem_interior_of_zeroConnected
     {h : Lattice → ℤ} (C : BoundedOddComponent h) {r : Lattice}
@@ -612,7 +407,7 @@ theorem ssubset_of_exterior_subset_of_disjoint
   have hrootEdge : s(r, p.snd) ∈ p.edges := p.mk_start_snd_mem_edges hp.not_nil
   have hroot := hexp.mp hrootEdge
   have hd := circuitDiagonal_of_mem_signedCircuit_edges p cc hrootEdge
-  obtain ⟨v₀, w₀, hv₀, hw₀, hdiag, hmid, hsides⟩ :=
+  obtain ⟨v₀, w₀, hv₀, hdiag, hmid, hvC, _⟩ :=
     exists_component_exterior_sides C hroot
   have hrootBoundary (a b : Lattice) (hab : ConsecutivePair p.support a b) :
       (1 / 2 : ℝ) • Pick.toReal a + (1 / 2 : ℝ) • Pick.toReal b ∈
@@ -712,10 +507,7 @@ theorem ssubset_of_exterior_subset_of_disjoint
     exact haDne (hconstD.trans hmDzero)
   refine ⟨hsubset, ?_⟩
   intro heq
-  rcases hsides with hs | hs
-  · exact side_contradiction hs.1 hv₀ hdiag hmid (Set.Subset.antisymm hsubset heq)
-  · exact side_contradiction hs.1 hw₀ (diagonalAdjacent_symm hdiag)
-      (by simpa only [add_comm] using hmid) (Set.Subset.antisymm hsubset heq)
+  exact side_contradiction hvC hv₀ hdiag hmid (Set.Subset.antisymm hsubset heq)
 
 /-- Active actual exterior circuits with opposite native signs are strictly
 nested in one direction. No separate strict-nesting premise is retained. -/

@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Circuit.IntermediateLevelGeometry
-import SquareIce.TorusLimit.PlanarExternalNoncrossing
-import SquareIce.Components.ComponentTranslation
+import SquareIce.TorusLimit.PlanarBoundary.Noncrossing
 
 /-! # Exact intermediate-level circuits
 

@@ -1,5 +1,4 @@
-import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
-import SquareIce.TorusLimit.PlanarExternalExteriorSides
+import SquareIce.TorusLimit.PlanarBoundary.ExteriorSides
 import Mathlib.Topology.LocallyFinite
 
 /-!

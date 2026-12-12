@@ -1,8 +1,7 @@
 import SquareIce.TorusLimit.CommonLawWindowChangingBand
 import SquareIce.TorusLimit.CommonLimitInvariantAEPackage
 import SquareIce.TorusLimit.ExteriorBoundarySeedMeasurability
-import SquareIce.TorusLimit.PlanarExternalSideCells
-import SquareIce.Components.ExternalBoundaryNesting
+import SquareIce.TorusLimit.PlanarBoundary.SideCells
 
 /-!
 # One common full-plane law with dyadic exterior geometry

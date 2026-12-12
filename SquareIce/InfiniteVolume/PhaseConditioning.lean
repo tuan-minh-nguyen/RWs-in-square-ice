@@ -64,6 +64,12 @@ namespace SquareIce.InfiniteVolume.PhaseAugmented
 
 open SquareIce.UnpinnedDKKLM
 
+/-- Each checkerboard phase has positive mass. -/
+theorem ae_phaseLaw_iff (p : Phase → Prop) :
+    (∀ᵐ σ ∂phaseLaw, p σ) ↔ ∀ σ, p σ := by
+  rw [ae_iff_of_countable]
+  simp [phaseLaw_singleton]
+
 /-- Conditioning on the checkerboard phase alone. -/
 abbrev phaseSigma : MeasurableSpace Ω :=
   MeasurableSpace.comap (Prod.snd : Ω → Phase) inferInstance

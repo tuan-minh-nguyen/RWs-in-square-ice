@@ -22,28 +22,11 @@ noncomputable section
 variable {h : Lattice → ℤ}
 
 /-- An endpoint of any dual boundary edge has a nearest neighbour in the
-component. Arithmetic is the same as the existing private adjacent-sides
-lemma in PlanarExternalEnclosure. -/
+component. -/
 lemma exists_adjacent_mem_of_dualBoundaryAdj {F : Set Lattice} {u z : Lattice}
     (hd : dualBoundaryAdj F u z) : ∃ v ∈ F, Adjacent u v := by
-  obtain ⟨huz, hue, _hz, v, w, hv, hw, hcut, hmid⟩ := hd
-  obtain ⟨a, ha⟩ := hue
-  obtain ⟨b, hb⟩ := hv
-  have hvw := hcut.1
-  rw [diagonalAdjacent_iff_coords] at huz hvw
-  have hs1 : u.1 + z.1 = v.1 + w.1 := congrArg Prod.fst hmid
-  have hs2 : u.2 + z.2 = v.2 + w.2 := congrArg Prod.snd hmid
-  have huv : Adjacent u v := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1,h2⟩ | ⟨h1,h2⟩ | ⟨h1,h2⟩ | ⟨h1,h2⟩ <;>
-      rcases hvw with ⟨k1,k2⟩ | ⟨k1,k2⟩ | ⟨k1,k2⟩ | ⟨k1,k2⟩ <;> omega
-  have huw : Adjacent u w := by
-    rw [adjacent_iff_coords]
-    rcases huz with ⟨h1,h2⟩ | ⟨h1,h2⟩ | ⟨h1,h2⟩ | ⟨h1,h2⟩ <;>
-      rcases hvw with ⟨k1,k2⟩ | ⟨k1,k2⟩ | ⟨k1,k2⟩ | ⟨k1,k2⟩ <;> omega
-  rcases hcut.2 with ⟨hvF,_⟩ | ⟨hwF,_⟩
-  · exact ⟨v,hvF,huv⟩
-  · exact ⟨w,hwF,huw⟩
+  obtain ⟨v, hv, _, huv, _⟩ := exists_common_neighbor_of_dualBoundaryAdj hd
+  exact ⟨v, hv, huv⟩
 
 lemma exterior_vertex_adjacent {C : Comp h} (E : NativeExteriorEnclosure C)
     {a : Lattice} (ha : a ∈ E.walk.support) : ∃ v ∈ C.1, Adjacent a v := by

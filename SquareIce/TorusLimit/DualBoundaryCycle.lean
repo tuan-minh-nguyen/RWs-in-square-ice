@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.PlanarExternalBoundary
+import SquareIce.TorusLimit.PlanarBoundary.Edges
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-! # Finite dual-interface graphs and simple cycles

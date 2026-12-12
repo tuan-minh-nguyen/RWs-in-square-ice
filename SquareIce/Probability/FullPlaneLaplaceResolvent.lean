@@ -167,15 +167,6 @@ theorem resolventOperator_laplaceVector_toL2 (F : BoundedObservable)
   resolventOperator_laplaceVector_of_orbit D.G hlambda (F.toL2 D) F.bound
     (fun _ ht => D.norm_operatorSemigroup_toL2_le F ht)
 
-end SquareIce.InfiniteVolume.StationaryModel
-
-namespace SquareIce.InfiniteVolume.StationaryModel
-
-open SquareIce FullPlaneWalk
-open SquareIce.Analysis SquareIce.Analysis.FinitePoisson
-
-variable (D : StationaryModel)
-
 /-- Coercivity identifies the Laplace vector with the previously constructed
 bounded inverse of the actual full-plane generator. -/
 theorem resolventEquiv_toL2_eq_laplaceVector (F : BoundedObservable)
@@ -210,57 +201,6 @@ theorem laplaceVector_toL2_norm_le (F : BoundedObservable) {lambda : ℝ}
   rw [← D.resolventEquiv_toL2_eq_laplaceVector F hlambda]
   exact (D.resolventEquiv_norm_le hlambda (F.toL2 D)).trans
     (mul_le_mul_of_nonneg_left (F.norm_toL2_le D) (inv_nonneg.mpr hlambda.le))
-
-/-- Bijectivity from the coercive form supplies the operator-algebra unit
-premise used by the resolvent-Hessian calculation. -/
-theorem isUnit_lambda_sub_G {lambda : ℝ} (hlambda : 0 < lambda) :
-    IsUnit (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) := by
-  apply FiniteGreenKubo.isUnit_algebraMap_sub_of_bijective
-  simpa [Algebra.algebraMap_eq_smul_one, ContinuousLinearMap.one_def] using
-    D.lambda_sub_G_bijective hlambda
-
-/-- The Banach-algebra inverse on vectors is literally the coercive resolvent,
-not a second inverse model. -/
-theorem ringInverse_lambda_sub_G_apply {lambda : ℝ} (hlambda : 0 < lambda)
-    (f : D.H) :
-    Ring.inverse (algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G) f =
-      D.resolventEquiv hlambda f := by
-  let M : D.H →L[ℂ] D.H := algebraMap ℂ (D.H →L[ℂ] D.H) (lambda : ℂ) - D.G
-  apply (D.lambda_sub_G_bijective hlambda).1
-  change M (Ring.inverse M f) = M (D.resolventEquiv hlambda f)
-  calc
-    M (Ring.inverse M f) = f := by
-      have h := congrArg (fun T : D.H →L[ℂ] D.H => T f)
-        (Ring.mul_inverse_cancel M (D.isUnit_lambda_sub_G hlambda))
-      simpa only [mul_apply_eq_comp, ContinuousLinearMap.comp_apply,
-        one_apply_eq_self] using h
-    _ = M (D.resolventEquiv hlambda f) := (D.resolventEquiv_spec hlambda f).symm
-
-/-- **True-drift Green--Kubo trace with no residual invertibility premise.**
-The drift is `D.phi`, and every resolvent on the right is the coercive inverse
-of the actual full-plane `D.G`. The left side remains the operator-resolvent
-tilt characteristic; this theorem does not claim the still-missing Laplace
-representation for nonzero tilt. -/
-theorem greenKubo_stationary_fullPlane_coercive (lambda : ℝ)
-    (hlambda : 0 < lambda) :
-    (lambda : ℂ) ^ 2 * ∑ i : Axis, (-deriv (deriv fun t =>
-      FiniteGreenKubo.multiCharacteristic
-        (FiniteGreenKubo.operatorExpectation D.expectation D.one)
-        (lambda : ℂ) D.G D.B D.C (Function.update 0 i t)) 0) =
-      2 + 2 * ∑ i : Axis, D.correlation (D.phi i)
-        (D.resolventEquiv hlambda (D.phi i)) := by
-  have h := D.greenKubo_stationary_fullPlane lambda hlambda
-    (D.isUnit_lambda_sub_G hlambda)
-  simpa only [D.ringInverse_lambda_sub_G_apply hlambda] using h
-
-end SquareIce.InfiniteVolume.StationaryModel
-
-namespace SquareIce.InfiniteVolume.StationaryModel
-
-open SquareIce FullPlaneWalk
-open SquareIce.Analysis SquareIce.Analysis.FinitePoisson
-
-variable (D : StationaryModel)
 
 /-- Expectation of the operator Laplace identity, with the continuous linear
 map moved through the proved Bochner integral. -/

@@ -1,15 +1,22 @@
-import SquareIce.Probability.FullPlaneCovarianceMoments
-import SquareIce.TorusLimit.ZeroWindingDihedralInvariance
+import SquareIce.Probability.FullPlaneWalk
+import SquareIce.TorusLimit.Symmetry
 
-open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory
-open scoped BigOperators ENNReal NNReal Topology
+/-! # Axis interchange for jumps and paths of the full-plane walk
+
+We transpose both the environment and the sequence of directed choices.
+The jump rates agree and the two components of the displacement interchange.
+-/
+
+set_option autoImplicit false
+set_option warningAsError true
+
+open Finset MeasureTheory
 
 namespace SquareIce.FullPlaneWalk
 
 noncomputable section
 
 open InfiniteVolume
-open InfiniteVolume.StationaryModel
 open SquareIce Environment TorusLimit
 
 /-- Transpose the axis and preserve the sign of an outgoing directed edge. -/
@@ -87,12 +94,8 @@ The backward shift is transformed as well as the forward arrow. -/
 theorem currentRate_transpose (ω : Environment) (x : Lattice) (c : Choice) :
     currentRate (transposeEnvironment ω) (swapPoint x) (transposeChoice c) =
       currentRate ω x c := by
-  have hx0 : x - (1, 0) = (x.1 - 1, x.2) := by ext <;> simp
-  have hx1 : x - (0, 1) = (x.1, x.2 - 1) := by ext <;> simp
   rcases c with ⟨i, b⟩
-  cases b <;> fin_cases i <;>
-    simp [currentRate, currentForwardRate, currentBackwardRate, transposeChoice,
-      transposeEnvironment, arrow, axisSwap, swapPoint, step, hx0, hx1]
+  cases b <;> fin_cases i <;> rfl
 
 /-- Transposition of choices transposes every position of the deterministic fold. -/
 @[simp] theorem walkState_transposePath (start : Lattice) (C : ℕ → Choice) (k : ℕ) :
@@ -111,24 +114,14 @@ theorem currentRate_transpose (ω : Environment) (x : Lattice) (c : Choice) :
   unfold displacement
   rw [walkState_transposePath, swapPoint_sub]
 
-lemma walkState_congr_of_forall_lt (start : Lattice) {C D : ℕ → Choice} {k : ℕ}
-    (h : ∀ j < k, C j = D j) : walkState start C k = walkState start D k := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-      rw [walkState_succ, walkState_succ, h k (Nat.lt_succ_self k)]
-      congr 1
-      exact ih (fun j hj => h j (Nat.lt_succ_of_lt hj))
-
-/-- The finite prefix state is transported by transposition, including its Markov
-position used by the next-choice kernel. -/
+/-- Axis interchange for the position after a finite prefix of choices. -/
 @[simp] theorem prefixState_transpose (start : Lattice) {k : ℕ}
     (h : (i : Iic k) → Choice) :
     prefixState (swapPoint start) (transposePrefix h) =
       swapPoint (prefixState start h) := by
   unfold prefixState
   rw [← walkState_transposePath start (prefixChoices h) (k + 1)]
-  apply walkState_congr_of_forall_lt
+  apply walkState_congr_of_choice_prefix
   intro j hj
   have hjk : j ≤ k := by omega
   simp [prefixChoices, transposePrefix, transposePath, hjk]

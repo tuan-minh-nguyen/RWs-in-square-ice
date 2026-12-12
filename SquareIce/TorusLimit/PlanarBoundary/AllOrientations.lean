@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.PlanarExternalSideCells
+import SquareIce.TorusLimit.PlanarBoundary.SideCells
 
 /-! # Every orientation of the exact external side-cell cut
 

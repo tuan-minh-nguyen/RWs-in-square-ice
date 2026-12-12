@@ -2,7 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.InfiniteVolume.NativeCelmass2N4Bridge
+import SquareIce.InfiniteVolume.Moments.NativeCelmass2N4Bridge
 import SquareIce.InfiniteVolume.NativeN2DyadicBudget
 
 /-!

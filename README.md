@@ -61,6 +61,10 @@ two-dimensional identity matrix. In particular,
 We use Lean 4.33.1 with the dependencies pinned in
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
 
+For Sections 2–4, see the guides to [finite environments](SquareIce/Environment/README.md),
+[torus limits and component geometry](SquareIce/TorusLimit/README.md) and
+[the stationary walk and massive response](SquareIce/InfiniteVolume/README.md).
+
 ### Verification status
 
 | Manuscript statement | Lean status |

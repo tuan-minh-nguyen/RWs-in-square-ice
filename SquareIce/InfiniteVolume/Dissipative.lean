@@ -238,13 +238,13 @@ lemma isSelfAdjoint_symmetricPart : IsSelfAdjoint D.symmetricPart := by
   rw [IsSelfAdjoint]
   change D.symmetricPart† = D.symmetricPart
   simp only [symmetricPart, map_smulₛₗ _, map_add, D.adjoint_G,
-    D.adjoint_Gadjoint, map_inv₀, Complex.conj_ofNat, starRingEnd_apply,
+    D.adjoint_Gadjoint, map_inv₀, starRingEnd_apply,
     star_ofNat]
   module
 
 lemma skewAdjoint_skewPart : D.skewPart† = -D.skewPart := by
   simp only [skewPart, map_smulₛₗ _, map_sub, D.adjoint_G, D.adjoint_Gadjoint,
-    map_inv₀, Complex.conj_ofNat, starRingEnd_apply, map_neg, star_ofNat]
+    map_inv₀, starRingEnd_apply, star_ofNat]
   module
 
 lemma coeFn_axisSymmetric (z : Lattice) (v : D.H) :
@@ -310,7 +310,7 @@ lemma symmetricPart_eq_explicit (v : D.H) :
   simp only [Pi.add_apply]
   rw [hG, hGa]
   simp only [Fin.sum_univ_two, forwardRate, backwardRate, arrow_translate,
-    zero_add, neg_add_cancel, add_neg_cancel]
+    zero_add, neg_add_cancel]
   have h := sum_arrowDivergence ω
   simp only [Fin.sum_univ_two] at h
   linear_combination (v ω * h) / 2

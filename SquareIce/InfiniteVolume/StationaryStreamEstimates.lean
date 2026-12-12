@@ -65,7 +65,7 @@ def translate (z : Lattice) : StreamBoundedFace D where
   toFun ω := ψ.toFun (SquareIce.translate z ω)
   measurable_toFun := ψ.measurable_toFun.comp (measurable_translate z)
   bound := ψ.bound
-  norm_le ω := ψ.norm_le _
+  norm_le ω := ψ.norm_le (SquareIce.translate z ω)
 
 /-- An explicitly specified increment, in particular a nearest-neighbor one. -/
 def increment (z : Lattice) : StreamBoundedFace D where
@@ -73,7 +73,6 @@ def increment (z : Lattice) : StreamBoundedFace D where
   measurable_toFun := (ψ.measurable_toFun.comp (measurable_translate z)).sub ψ.measurable_toFun
   bound := 2 * ψ.bound
   norm_le ω := by
-    change ‖ψ.toFun (SquareIce.translate z ω) - ψ.toFun ω‖ ≤ 2 * ψ.bound
     calc
       _ ≤ ‖ψ.toFun (SquareIce.translate z ω)‖ + ‖ψ.toFun ω‖ := norm_sub_le _ _
       _ ≤ ψ.bound + ψ.bound := add_le_add (ψ.norm_le _) (ψ.norm_le _)
@@ -198,7 +197,7 @@ lemma streamDplus_eq_components (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p 
   simp only [streamDplusLp, streamComponentLp_zero, streamComponentLp_one,
     sub_apply, smul_sub, smul_add, ContinuousLinearMap.id_apply,
     LinearIsometry.coe_toContinuousLinearMap, smul_smul,
-    ContinuousLinearMap.smul_apply, sqrtTwo_mul_faceScale, one_smul]
+    sqrtTwo_mul_faceScale, one_smul]
   rw [← streamTranslateLp_comp D p (step 0) (step 1) v]
   module
 
@@ -207,9 +206,9 @@ lemma streamDminus_eq_components (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p
     streamDminusLp D p v = (Real.sqrt 2 : ℂ) •
       (streamComponentLp D p 2 v + streamComponentLp D p 1 v) := by
   simp only [streamDminusLp, streamComponentLp_two, streamComponentLp_one,
-    sub_apply, smul_sub, smul_add, ContinuousLinearMap.id_apply,
+    sub_apply, smul_sub, smul_add,
     LinearIsometry.coe_toContinuousLinearMap, smul_smul,
-    ContinuousLinearMap.smul_apply, mul_neg, sqrtTwo_mul_faceScale, one_smul]
+    mul_neg, sqrtTwo_mul_faceScale, one_smul]
   rw [← streamTranslateLp_comp D p (step 0) (step 1) v]
   module
 
@@ -335,9 +334,8 @@ theorem streamOperator_skewAdjoint (ψ : StreamBoundedFace D) :
     (streamOperator D ψ)† = -streamOperator D ψ := by
   have hM := mulFace_selfAdjoint D ψ
   rw [IsSelfAdjoint, ContinuousLinearMap.star_eq_adjoint] at hM
-  simp only [streamOperator, map_sub, map_neg, ContinuousLinearMap.adjoint_comp,
-    ContinuousLinearMap.adjoint_adjoint, hM, ContinuousLinearMap.comp_assoc,
-    neg_smul, one_smul]
+  simp only [streamOperator, map_sub, ContinuousLinearMap.adjoint_comp,
+    ContinuousLinearMap.adjoint_adjoint, hM, ContinuousLinearMap.comp_assoc]
   abel
 
 lemma streamOperator_skew_inner (ψ : StreamBoundedFace D) (g u : D.H) :
@@ -360,8 +358,7 @@ lemma mulFace_shift (ψ : StreamBoundedFace D) (c : ℝ) :
   rw [hadd]
   simp only [Pi.add_apply]
   rw [hleft, hright, hsmul, hshift, hψ]
-  simp only [StreamBoundedFace.complex_shift, Pi.smul_apply, smul_eq_mul,
-    ContinuousLinearMap.id_apply]
+  simp only [StreamBoundedFace.complex_shift, Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- Constant gauge invariance of the literal stationary stream. -/
@@ -369,7 +366,7 @@ theorem streamOperator_shift (ψ : StreamBoundedFace D) (c : ℝ) :
     streamOperator D (ψ.shift c) = streamOperator D ψ := by
   simp only [streamOperator, mulFace_shift, ContinuousLinearMap.comp_add,
     ContinuousLinearMap.add_comp, ContinuousLinearMap.comp_smul,
-    ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_id,
+    ContinuousLinearMap.smul_comp,
     ContinuousLinearMap.id_comp]
   rw [streamDiagonal_adjoint_comm]
   module
@@ -553,7 +550,7 @@ theorem abs_re_inner_streamOperator_le_first (ψ : StreamBoundedFace D)
         hp2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
       have hmleft : ‖streamDminusLp D 2 g‖ ≤ Real.sqrt 2 * (4 * ‖D.faceMap g‖) :=
         hm2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
-      gcongr <;> positivity
+      gcongr
     _ = 8 * (Real.sqrt 2 * Real.sqrt 2) *
           (‖ψ.toLp 4‖ * streamGradientNorm D 4 u * ‖D.faceMap g‖) := by ring
     _ = 16 * ‖ψ.toLp 4‖ * streamGradientNorm D 4 u * ‖D.faceMap g‖ := by
@@ -626,7 +623,7 @@ theorem streamOperator_eq_adjoint_commutators (ψ : StreamBoundedFace D) :
       (((streamDplusLp D 2)†.comp (D.mulL (ψ.toLp ∞)) -
         (D.mulL (ψ.toLp ∞)).comp ((streamDplusLp D 2)†)).comp (streamDminusLp D 2)) := by
   simp only [streamOperator, ContinuousLinearMap.sub_comp,
-    ContinuousLinearMap.comp_sub, ContinuousLinearMap.comp_assoc]
+    ContinuousLinearMap.comp_assoc]
   rw [streamDiagonal_adjoint_comm]
   abel
 
@@ -677,8 +674,6 @@ lemma norm_increment_diagonal_le_two (ψ : StreamBoundedFace D) :
       (ψ.increment (-step 0)).coeFn_toLp 4,
       Lp.coeFn_add (streamTranslateLp D 4 (-step 0) a) b]
       with ω hdiag htrans hprev hb hadd
-    change (ψ.increment (-(step 0 + step 1))).toLp 4 ω =
-      (streamTranslateLp D 4 (-step 0) a + b) ω
     rw [hadd]
     simp only [Pi.add_apply]
     rw [hdiag, htrans, hprev, hb]
@@ -782,7 +777,7 @@ theorem abs_re_inner_streamOperator_le_second (ψ : StreamBoundedFace D)
     _ ≤ streamDFaceNorm D ψ * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) +
         streamDFaceNorm D ψ * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) +
         (2 * streamDFaceNorm D ψ) * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) := by
-      gcongr <;> positivity
+      gcongr
     _ = 16 * Real.sqrt 2 * streamDFaceNorm D ψ * ‖u‖ * ‖D.faceMap g‖ := by ring
 
 end
@@ -837,7 +832,7 @@ lemma streamMassiveInverse_spec {m : ℝ} (hm : 0 < m) (F : D.H) :
     streamMassiveLaplace D m (streamMassiveInverse D hm F) = F := by
   rw [streamMassiveLaplace_eq_two_H]
   simp only [streamMassiveInverse, smul_apply, map_smul, smul_smul,
-    ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply]
+    ContinuousLinearEquiv.coe_coe]
   rw [D.dissipativeSkewPair.H_apply_inverse]
   norm_num
 
@@ -866,7 +861,7 @@ noncomputable def streamDualNorm {m : ℝ} (hm : 0 < m) (F : D.H) : ℝ :=
 
 /-- Optimizer-free dual estimate from the standard weak `L²`-gradient bound. -/
 theorem streamDualEnergy_le_of_face_weak {m : ℝ} (hm : 0 < m) (F : D.H)
-    {K : ℝ} (hK : 0 ≤ K)
+    {K : ℝ}
     (hweak : ∀ g : D.H, |re ⟪F, g⟫_ℂ| ≤ K * ‖D.faceMap g‖) :
     streamDualEnergy D hm F ≤ K ^ 2 := by
   let P := D.dissipativeSkewPair
@@ -876,13 +871,11 @@ theorem streamDualEnergy_le_of_face_weak {m : ℝ} (hm : 0 < m) (F : D.H)
   have hrel : P.hMinusEnergy (half_pos hm) F = 2 * streamDualEnergy D hm F :=
     hMinusEnergy_eq_two_streamDualEnergy D hm F
   rw [hrel] at hobj
-  have hw := hweak x
-  have hwre : re ⟪F, x⟫_ℂ ≤ K * ‖D.faceMap x‖ := (le_abs_self _).trans hw
+  have hwre : re ⟪F, x⟫_ℂ ≤ K * ‖D.faceMap x‖ := (le_abs_self _).trans (hweak x)
   have hE := hEnergy_half_mass_face_lower D hm x
-  have hE0 : 0 ≤ P.hEnergy (m / 2) x := P.hEnergy_nonneg (half_pos hm).le x
   unfold Analysis.DissipativeSkewPair.hDualObjective at hobj
   change 2 * re ⟪F, x⟫_ℂ - P.hEnergy (m / 2) x = 2 * streamDualEnergy D hm F at hobj
-  nlinarith [sq_nonneg (‖D.faceMap x‖ - 2 * K)]
+  linarith only [hobj, hwre, hE, sq_nonneg (‖D.faceMap x‖ - 2 * K)]
 
 /-- `eq:flx1` in dual-energy form. -/
 theorem streamDualEnergy_streamOperator_first (ψ : StreamBoundedFace D)
@@ -890,7 +883,6 @@ theorem streamDualEnergy_streamOperator_first (ψ : StreamBoundedFace D)
     streamDualEnergy D hm (streamOperator D ψ (fourToTwo D u)) ≤
       (16 * ‖ψ.toLp 4‖ * streamGradientNorm D 4 u) ^ 2 := by
   apply streamDualEnergy_le_of_face_weak D hm _
-    (by have hgrad := streamGradientNorm_nonneg D 4 u; positivity)
   intro g
   rw [inner_re_symm]
   have h := abs_re_inner_streamOperator_le_first D ψ u g
@@ -902,7 +894,6 @@ theorem streamDualEnergy_streamOperator_second (ψ : StreamBoundedFace D)
     streamDualEnergy D hm (streamOperator D ψ (fourToTwo D u)) ≤
       (16 * Real.sqrt 2 * streamDFaceNorm D ψ * ‖u‖) ^ 2 := by
   apply streamDualEnergy_le_of_face_weak D hm _
-    (by have hdψ := streamDFaceNorm_nonneg D ψ; positivity)
   intro g
   rw [inner_re_symm]
   have h := abs_re_inner_streamOperator_le_second D ψ u g
