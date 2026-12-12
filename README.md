@@ -106,18 +106,6 @@ We use Lean 4.33.1 with the dependencies pinned in
 | [Proposition 6.13 · Occupation estimates](paper/main.tex#L3948) | **Formalised from the cited inputs of Proposition 6.9.** We prove the uniform probability bound $C_m\bar{\mathbf s}_n^{-12}$ for both densities and $\lVert p\rVert\le 2$. We prove summability and the simultaneous almost sure bounds for the three directions. [Proof](SquareIce/Analysis/PlanarOccupationEstimate.lean) · [Six events](SquareIce/Analysis/PlanarOccupationSimultaneous.lean) · [Common law](SquareIce/Analysis/PlanarCommonStationary.lean) |
 | [Lemma 6.14 · Decomposition of the drift](paper/main.tex#L4105) | **Formalised from the same cited inputs.** We prove the pointwise identity, the second-moment bound $C\bar{\mathbf s}_n^{-100}$ for the current and the maximal eighth-moment estimate for the omitted forcing. [Proof](SquareIce/Analysis/PlanarDriftEstimate.lean) · [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Axiom checks for both results](tests/Manuscript.lean) |
 
-In [PlanarLocalLimit.lean](SquareIce/Analysis/PlanarLocalLimit.lean),
-we prove `rectangular_quenched_invariance_principle` with one deterministic
-normalisation for both limits and the second moments.
-We state convergence on $D([0,\infty),\mathbb R^2)$ in
-[`InfiniteHorizonQIP`](SquareIce/Analysis/PlanarInfiniteLimit.lean).
-The statement `qip` in
-[QuenchedJ1Statement.lean](SquareIce/Probability/QuenchedJ1Statement.lean)
-includes quenched and annealed convergence on every bounded interval and
-convergence of the second-moment matrix.
-[MainMomentStatement.lean](SquareIce/MainMomentStatement.lean) contains
-the additional Laplace and time-domain moment estimates.
-
 ### Reproducing the checks
 
 With the pinned Lean toolchain installed, we run the following commands from the repository root.
