@@ -225,6 +225,14 @@ import SquareIce.Analysis.PlanarCurrentDecay
 import SquareIce.Analysis.PlanarDriftMaximal
 import SquareIce.Analysis.PlanarDriftSummability
 import SquareIce.Analysis.PlanarDriftQuenched
+import SquareIce.Analysis.PlanarCompensatedMaximum
+import SquareIce.Analysis.PlanarUniformApproximation
+import SquareIce.Analysis.PlanarCompensatedPath
+import SquareIce.Analysis.PlanarPathMapping
+import SquareIce.Analysis.PlanarPathRescaling
+import SquareIce.Analysis.PlanarDyadicTransfer
+import SquareIce.Analysis.PlanarQipTransfer
+import SquareIce.Analysis.PlanarCorrectorRemoval
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison

@@ -44,9 +44,26 @@ private lemma putOffset_right (a : Ω × GridOffset (U n)) :
     commonProjection U n (putOffset U n a) = a := by
   simp [commonProjection, putOffset]
 
-private def doubledGradient (i : Axis) (a : Environment × GridOffset (doubleCell (U n))) : ℝ :=
+/-- The cell gradient evaluated on the grid of twice the side lengths. -/
+def doubledGradient (i : Axis) (a : Environment × GridOffset (doubleCell (U n))) : ℝ :=
   augmentedLocalEdgeValue (planarAugmentedFaceField R) (U n)
     (fun g => localGradient (U n) 1 one_pos g P) i (phaseOffsetMap (U n) a) 0
+
+lemma measurable_bounded_doubledGradient :
+    (∀ i, Measurable (doubledGradient U n R P i)) ∧
+      ∃ B, ∀ i b, ‖doubledGradient U n R P i b‖ ≤ B := by
+  let V := doubledGradient U n R P
+  have hG (i : Axis) := planar_edge_measurable_bounded R (U n)
+    (fun g => localGradient (U n) 1 one_pos g P) i 0
+  have hm : ∀ i, Measurable (V i) := fun i => (hG i).1.comp (measurable_phaseOffsetMap (U n))
+  obtain ⟨B₀, h₀⟩ := (hG 0).2
+  obtain ⟨B₁, h₁⟩ := (hG 1).2
+  have hb (i : Axis) (b) : ‖V i b‖ ≤ max B₀ B₁ := by
+    rw [Real.norm_eq_abs]
+    fin_cases i
+    · exact (h₀ _).trans (le_max_left _ _)
+    · exact (h₁ _).trans (le_max_right _ _)
+  exact ⟨hm, _, hb⟩
 
 private lemma gradient_eq {a b} (h : commonProjection U n a = phaseOffsetMap (U n) b) (i : Axis) :
     commonGradient U n R P i a = doubledGradient U n R P i b := by
@@ -58,14 +75,14 @@ private lemma same_translation {a b} (h : commonProjection U n a = phaseOffsetMa
       phaseOffsetMap (U n) (jointTranslate (doubleCell (U n)) x b) := by
   rw [commonProjection_translate, phaseOffsetMap_translate, h]
 
-private lemma same_bracket {a b} (h : commonProjection U n a = phaseOffsetMap (U n) b) :
+lemma commonBracketDensity_eq_doubledGradient {a b} (h : commonProjection U n a = phaseOffsetMap (U n) b) :
     commonBracketDensity U n R P a =
       qfbForwardBracketDensity (doubleCell (U n)) (doubledGradient U n R P) b := by
   have ha : a.1.1 = b.1 := congrArg (fun u => u.1.1) h
   simp only [commonBracketDensity, qfbForwardBracketDensity, qfbCurrentTranslate, ha,
     gradient_eq U n R P h, gradient_eq U n R P (same_translation U n h _)]
 
-private lemma same_residual {a b} (h : commonProjection U n a = phaseOffsetMap (U n) b)
+lemma commonCompensatedSum_eq_doubledGradient {a b} (h : commonProjection U n a = phaseOffsetMap (U n) b)
     (t : ℝ) (z : QuenchedSpace) :
     commonCompensatedSum U (commonGradient U n R P) a 0 t z =
       qfbForwardResidual (doubleCell (U n)) (doubledGradient U n R P) b 0 t z := by
@@ -135,16 +152,7 @@ theorem integral_commonCompensatedSum_sq (D : StationaryModel)
   let W := doubleCell (U n)
   let V := doubledGradient U n R P
   have hπ := measurePreserving_phaseOffsetMap D (U n) ho ho'
-  have hG (i : Axis) := planar_edge_measurable_bounded R (U n)
-    (fun g => localGradient (U n) 1 one_pos g P) i 0
-  have hm : ∀ i, Measurable (V i) := fun i => (hG i).1.comp hπ.measurable
-  obtain ⟨B₀, h₀⟩ := (hG 0).2
-  obtain ⟨B₁, h₁⟩ := (hG 1).2
-  have hb (i : Axis) (b) : ‖V i b‖ ≤ max B₀ B₁ := by
-    rw [Real.norm_eq_abs]
-    fin_cases i
-    · exact (h₀ _).trans (le_max_left _ _)
-    · exact (h₁ _).trans (le_max_right _ _)
+  obtain ⟨hm, B, hb⟩ := measurable_bounded_doubledGradient U n R P
   let F (q : (Ω × GridOffset (U n)) × QuenchedSpace) :=
     M (putOffset U n q.1, q.2) ^ 2
   have hf : Measurable F := (hM.pow_const 2).comp
@@ -159,7 +167,7 @@ theorem integral_commonCompensatedSum_sq (D : StationaryModel)
       fun q => qfbForwardResidual W V q.1 0 t q.2 ^ 2 := by
     funext q
     exact congrArg (fun x : ℝ => x ^ 2)
-      (same_residual U n R P (putOffset_right U n (phaseOffsetMap (U n) q.1)) t q.2)
+      (commonCompensatedSum_eq_doubledGradient U n R P (putOffset_right U n (phaseOffsetMap (U n) q.1)) t q.2)
   change (Integrable (F ∘ _) _ ↔ Integrable (F ∘ _) _) ∧
     (∫ a, (F ∘ Prod.map (commonProjection U n) id) a ∂commonQuenchedLaw D U 0) =
     ∫ b, (F ∘ Prod.map (phaseOffsetMap (U n)) id) b ∂tiledAugmentedQuenchedLaw D W 0 at h1
@@ -168,7 +176,7 @@ theorem integral_commonCompensatedSum_sq (D : StationaryModel)
   have hE := norm_qfbForwardBracketDensity_le V hb
   have hcm : Measurable (fun a => (qfbForwardBracketDensity W V a : ℂ)) :=
     Complex.measurable_ofReal.comp (measurable_qfbForwardBracketDensity V hm)
-  have hB (a) : ‖(qfbForwardBracketDensity W V a : ℂ)‖ ≤ 4 * max B₀ B₁ ^ 2 := by
+  have hB (a) : ‖(qfbForwardBracketDensity W V a : ℂ)‖ ≤ 4 * B ^ 2 := by
     rw [Complex.norm_real]
     exact hE a
   rw [integral_qfbForwardResidual_sq_annealed D W V hm hb hE 0 ht,
@@ -181,7 +189,7 @@ theorem integral_commonCompensatedSum_sq (D : StationaryModel)
       commonProjection_translate, putOffset_right]
     rfl
   have he' (b) : G (phaseOffsetMap (U n) b) = qfbForwardBracketDensity W V b :=
-    same_bracket U n R P (putOffset_right U n _)
+    commonBracketDensity_eq_doubledGradient U n R P (putOffset_right U n _)
   simp_rw [he, he'] at h2
   rw [h2]
   simp [W, RCLike.real_smul_eq_coe_mul, integral_complex_ofReal, Complex.mul_re]

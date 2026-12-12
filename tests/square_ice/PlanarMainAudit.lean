@@ -1,7 +1,6 @@
 import SquareIce.Analysis.PlanarDriftOffset
-import SquareIce.Analysis.PlanarJumpSummability
 import SquareIce.Analysis.PlanarLocalLimit
-import SquareIce.Analysis.PlanarDriftQuenched
+import SquareIce.Analysis.PlanarCorrectorRemoval
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -96,6 +95,9 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.common_bracket_mean_bound
 
 -- PlanarCovarianceIsometry
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_bounded_doubledGradient
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracketDensity_eq_doubledGradient
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedSum_eq_doubledGradient
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_commonCompensatedSum_sq
 
 -- PlanarCovarianceComparison
@@ -175,7 +177,38 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_vector_drift
 #print axioms SquareIce.FiniteCell.ShortInterval.ae_summable_planar_drift
 
+-- PlanarCompensatedMaximum
+#print axioms SquareIce.FiniteCell.ShortInterval.common_compensated_exponential_le
+#print axioms SquareIce.FiniteCell.ShortInterval.common_compensated_maximum_le
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_compensated_maximum
+
+-- PlanarUniformApproximation
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_uniform_approximation
+
+-- PlanarCompensatedPath
+#print axioms SquareIce.FiniteCell.ShortInterval.continuous_add_drift
+#print axioms SquareIce.FiniteCell.ShortInterval.scaledCompensatedPath_apply
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_occupation_on_walk
+#print axioms SquareIce.FiniteCell.ShortInterval.stronglyMeasurable_scaledCompensatedPath
+
+-- PlanarPathMapping
+#print axioms SquareIce.FiniteCell.ShortInterval.tendstoInDistribution_of_pathwise
+
+-- PlanarPathRescaling
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_scaledSquareIcePath_rescaled
+
+-- PlanarDyadicTransfer
+#print axioms SquareIce.FiniteCell.ShortInterval.quenchedLocalJ1_of_dyadic
+
+-- PlanarQipTransfer
+#print axioms SquareIce.FiniteCell.ShortInterval.qip_of_ae_dyadic
+
+-- PlanarCorrectorRemoval
+#print axioms SquareIce.FiniteCell.ShortInterval.qip_of_compensated_limit
+
 #print axioms SquareIce.FiniteCell.ShortInterval.measurable_clock_count
+#print axioms SquareIce.FiniteCell.ShortInterval.phaseOffsetMap_surjective
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_phaseOffsetMap
 
 -- Exponential holding times and first crossings
 #print axioms SquareIce.Probability.expMeasure_laplace

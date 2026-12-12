@@ -37,6 +37,11 @@ def phaseOffsetMap (U : Rect) (a : Environment × GridOffset (doubleCell U)) :
     Ω × GridOffset U :=
   ((a.1, (phaseOffset U a.2).1), (phaseOffset U a.2).2)
 
+theorem measurable_phaseOffsetMap (U : Rect) : Measurable (phaseOffsetMap U) := by
+  have hm : Measurable (fun a : Environment × GridOffset (doubleCell U) => phaseOffset U a.2) :=
+    (measurable_of_finite (phaseOffset U)).comp measurable_snd
+  exact (measurable_fst.prodMk hm.fst).prodMk hm.snd
+
 @[simp] theorem phaseOffsetMap_arrows (U : Rect) (a : Environment × GridOffset (doubleCell U)) :
     (phaseOffsetMap U a).1.1 = a.1 := rfl
 
@@ -70,6 +75,14 @@ private def phaseOffsetEquiv (U : Rect) (h : Odd U.m) (h' : Odd U.n) :
       invFun := fun a => ((a.1.1 - a.2, a.1.2.1), (a.2, a.1.2.2))
       left_inv := by intro a; simp
       right_inv := by intro a; simp }
+
+/-- Every fixed phase and grid offset can be realized on the doubled cell. -/
+theorem phaseOffsetMap_surjective (U : Rect) (ho : Odd U.m) (ho' : Odd U.n) :
+    Function.Surjective (phaseOffsetMap U) := by
+  rintro ⟨⟨ω, σ⟩, θ⟩
+  obtain ⟨ξ, he⟩ := (phaseOffsetEquiv U ho ho').surjective ((σ, θ), 0)
+  exact ⟨(ω, ξ), congrArg (fun p : (Phase × GridOffset U) × Phase =>
+    ((ω, p.1.1), p.1.2)) he⟩
 
 private theorem uniform_atom {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
     [Fintype α] [Nonempty α] (x : α) :
