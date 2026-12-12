@@ -1,4 +1,5 @@
 import SquareIce.Analysis.PlanarCellMaximum
+import SquareIce.Analysis.PlanarLocalLimit
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -8,3 +9,31 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_cell_adjacent
 #print axioms SquareIce.FiniteCell.ShortInterval.cell_maximum_of_adjacent
 #print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_cell_maximum
+
+-- Proposition 6.12
+#print axioms SquareIce.FiniteCell.ShortInterval.planarAugmentedFaceField_finite_range
+#print axioms SquareIce.FiniteCell.ShortInterval.planarAugmentedFaceField_cellData
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_side_energy_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_local_scale_bounds
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellFace_factorial_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellFace_pow_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellFaceMaxSq_pow_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellBaseDensities_sq_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellCurrentSq_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarCellPotentialMaxSq_four_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarLocalPrimalResidual_fourth_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_localPotential_eighth_le
+#print axioms SquareIce.FiniteCell.ShortInterval.local_mean_energy_error
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_incident_cell_agreement
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_cell_divergence
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_local_stationarity
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_local_divergence
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_local_vertex_agreement
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_local_base_agreement
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_offset_mean_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_local_density_means
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_extended_base_density_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_extended_current_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_local_estimates_of_matrix
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_local_estimates
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_rectangular_local_estimates

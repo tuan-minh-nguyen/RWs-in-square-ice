@@ -31,7 +31,7 @@ hypotheses in its Lean statement. Record those hypotheses in the
 verification status. Section 5 keeps the source statements and
 the checks required to apply them.
 
-### Section 6 through Lemma 6.11
+### Section 6 through Proposition 6.12
 
 We prove the [long radius comparison](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean).
 For every unit datum we prove the [joint estimates of Lemmas 6.4 and 6.5](../../SquareIce/Analysis/PlanarTrialEstimates.lean).
@@ -61,11 +61,21 @@ we prove the maximum estimate for both potentials with constant $2^{12}$.
 For the planar cutoff, we verify the bound on adjacent faces almost surely,
 simultaneously for every admissible datum on the given square.
 
+In [Proposition 6.12](../../SquareIce/Analysis/PlanarLocalLimit.lean)
+we work on the same rectangular limit and at the same least dyadic
+cutoff as in Proposition 6.9. We prove the [six estimates](../../SquareIce/Analysis/PlanarLocalEstimates.lean)
+uniformly for $|p|\le 2$. In the [fourth moment estimate](../../SquareIce/Analysis/PlanarLocalMoments.lean)
+we prove the stronger bound $Cr^2\bar{\mathbf s}_r^4$ and apply
+$\bar{\mathbf s}_r\ge 1$. We prove the [two divergence identities](../../SquareIce/Analysis/PlanarLocalExtension.lean)
+on the cell and at every lattice vertex. At fixed phase and offset we
+determine both base densities at the origin from the arrows in
+$Q_{7R_r}$. The occupation estimates of Proposition 6.13 remain open.
+
 The current [statement list](../../README.md#verification-status) and
 the audits for [6.1–6.3](../../tests/square_ice/Section613Audit.lean),
 [6.4–6.8](../../tests/square_ice/Section648Audit.lean),
 [6.9–6.10](../../tests/square_ice/Section6910Audit.lean) and
-[6.11](../../tests/square_ice/Section61112Audit.lean) supersede the
+[6.11–6.12](../../tests/square_ice/Section61112Audit.lean) supersede the
 historical entries below for these results. The proof of the quenched
 invariance principle remains open.
 

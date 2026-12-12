@@ -144,6 +144,15 @@ import SquareIce.Analysis.PlanarRateGauge
 import SquareIce.Analysis.PlanarRateLimit
 import SquareIce.Analysis.PlanarCellAdjacent
 import SquareIce.Analysis.PlanarCellMaximum
+import SquareIce.Analysis.PlanarAugmentedField
+import SquareIce.Analysis.PlanarLocalScales
+import SquareIce.Analysis.PlanarFaceMoments
+import SquareIce.Analysis.PlanarLocalMoments
+import SquareIce.Analysis.PlanarLocalPotential
+import SquareIce.Analysis.PlanarLocalMean
+import SquareIce.Analysis.PlanarLocalExtension
+import SquareIce.Analysis.PlanarLocalEstimates
+import SquareIce.Analysis.PlanarLocalLimit
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison
