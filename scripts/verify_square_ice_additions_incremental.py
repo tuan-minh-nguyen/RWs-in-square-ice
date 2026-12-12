@@ -37,29 +37,17 @@ ROOT = Path(os.environ.get(
     "SQUARE_ICE_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from square_ice_module_artifacts import (
-    artifact_paths, complete_artifacts, generate_module_setup, is_module_source,
+from square_ice_module_artifacts import artifact_paths, is_module_source
+from verify_square_ice_additions_batched import (
+    audit_names, audit_path, check_output, code_only, log_name, prepare_audits, scan_sources,
 )
-from square_ice_build_executor import BuildLock
 
 REGISTRY = ROOT / "scripts" / "verify_square_ice_additions.py"
 CACHE_FORMAT = 2
-ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 VOLATILE_ENV = {
     "_", "PWD", "OLDPWD", "SHLVL", "NUCLEUS_COMMAND", "TMPDIR", "TMP", "TEMP",
     "PYTHONDONTWRITEBYTECODE", "MPLBACKEND",
 }
-
-
-def audit_names():
-    for node in ast.parse(REGISTRY.read_text()).body:
-        if (isinstance(node, ast.Assign) and
-                any(isinstance(t, ast.Name) and t.id == "AUDITS" for t in node.targets)):
-            names = ast.literal_eval(node.value)
-            assert isinstance(names, list) and names
-            assert len(names) == len(set(names))
-            return names
-    raise RuntimeError(f"No AUDITS registry in {REGISTRY.relative_to(ROOT)}")
 
 
 def registry_append_only_policy_hash(path):
@@ -93,86 +81,6 @@ def registry_append_only_policy_hash(path):
         raise ValueError("missing literal AUDITS assignment")
     module = ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))
     return sha_bytes(ast.unparse(module).encode())
-
-
-def code_only(source: str) -> str:
-    """Blank nested block/line comments and strings, preserving positions."""
-    out = []
-    i = 0
-    depth = 0
-    string = False
-    while i < len(source):
-        if depth:
-            if source.startswith("/-", i):
-                depth += 1
-                out.extend("  ")
-                i += 2
-            elif source.startswith("-/", i):
-                depth -= 1
-                out.extend("  ")
-                i += 2
-            else:
-                out.append("\n" if source[i] == "\n" else " ")
-                i += 1
-        elif string:
-            char = source[i]
-            out.append("\n" if char == "\n" else " ")
-            if char == "\\" and i + 1 < len(source):
-                out.append(" ")
-                i += 2
-                continue
-            if char == '"':
-                string = False
-            i += 1
-        elif source.startswith("/-", i):
-            depth = 1
-            out.extend("  ")
-            i += 2
-        elif source.startswith("--", i):
-            while i < len(source) and source[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif source[i] == '"':
-            string = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(source[i])
-            i += 1
-    return "".join(out)
-
-
-IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+\S+\s*$")
-SET_OPTION = re.compile(r"^\s*set_option\b")
-CHECK = re.compile(r"^\s*#check\b")
-PRINT_AXIOMS = re.compile(r"^\s*#print\s+axioms\b")
-PRINT_DECL = re.compile(
-    r"^\s*#print\s+(?!axioms\b|prefix\b|sig\b|eqns\b|equations\b)\S+\s*$")
-SCOPED = re.compile(
-    r"^\s*(?:open\b|namespace\b|section\b|end\b|variable!?\s|universe\b|"
-    r"noncomputable\s+section\b)")
-DELIMITERS = {"(": ")", "[": "]", "{": "}"}
-CLOSERS = {value: key for key, value in DELIMITERS.items()}
-
-
-def delimiter_delta(line, stack):
-    """Track only ()/[]/{} opened by one #check, in comment-stripped text."""
-    for char in line:
-        if char in DELIMITERS:
-            stack.append(char)
-        elif char in CLOSERS:
-            if not stack or stack[-1] != CLOSERS[char]:
-                return len(stack), False
-            stack.pop()
-    return len(stack), True
-
-
-def audit_path(name):
-    return ROOT / "tests" / "square_ice" / name
-
-
-def log_name(name):
-    return f"{name.removesuffix('.lean')}.log"
 
 
 LOCAL_PREFIXES = ("SquareIce", "Carleson", "PicksTheorem", "tests.square_ice")
@@ -270,8 +178,8 @@ def current_environment(root, env, args, work):
             registry_append_only_policy_hash(REGISTRY),
         "tool_hashes": {name: sha_file(root / name) for name in tools},
         "package_revisions": packages,
-        "lean_environment": {key: value for key, value in sorted(env.items())
-                             if key not in VOLATILE_ENV},
+        "lean_environment_sha256": canonical({
+            key: value for key, value in env.items() if key not in VOLATILE_ENV}),
     }
 
 
@@ -350,16 +258,7 @@ def current_state(root, env, args, work, audits):
 
 
 def validate_output(data, label):
-    text = data.decode()
-    if "declaration uses 'sorry'" in text:
-        raise ValueError(f"placeholder output in {label}")
-    groups = 0
-    for group in re.findall(r"depends on axioms: \[(.*?)\]", text, re.S):
-        groups += 1
-        used = {item.strip().removesuffix(".{u}")
-                for item in group.replace("\n", " ").split(",") if item.strip()}
-        if not used <= ALLOWED_AXIOMS:
-            raise ValueError(f"nonstandard axioms in {label}: {sorted(used - ALLOWED_AXIOMS)}")
+    groups = check_output(data.decode(), label)
     return {"log_bytes": len(data), "log_sha256": sha_bytes(data), "axiom_groups": groups}
 
 
@@ -500,7 +399,7 @@ def cache_plan(cache_dir, state, items, allow_reuse):
 
 
 def save_receipt(cache_dir, state, items, results, cached):
-    groups, combined = [], []
+    groups, combined = [], hashlib.sha256()
     for item in items:
         kind, _, names = item
         identity = (kind, tuple(names))
@@ -522,7 +421,7 @@ def save_receipt(cache_dir, state, items, results, cached):
                 temporary.write_bytes(data)
                 os.replace(temporary, path)
             logs[name] = {"log_blob": relative, **info}
-            combined.append(data)
+            combined.update(data)
         groups.append({"kind": kind, "names": list(names),
                        "key": unit_key(state, kind, names),
                        "mode": "reused" if reused else "fresh",
@@ -536,59 +435,11 @@ def save_receipt(cache_dir, state, items, results, cached):
         "fresh_count": fresh, "reused_count": reused,
         "reused_count_is_elaboration_claim": False,
         "final_source_scan": True, "final_output_scan": True,
-        "combined_per_audit_sha256": sha_bytes(b"".join(combined)),
+        "combined_per_audit_sha256": combined.hexdigest(),
         "not_a_new_full_fresh_elaboration_when_reused": reused > 0,
     })
     write_json(cache_dir / "receipt.json", receipt)
     return receipt
-
-
-def original_batchable(name):
-    """The reference-compatible 984-audit scoped-command whitelist."""
-    text = audit_path(name).read_text()
-    for line in code_only(text).splitlines():
-        if not line.strip() or IMPORT.match(line) or SET_OPTION.match(line):
-            continue
-        if CHECK.match(line) or PRINT_AXIOMS.match(line) or SCOPED.match(line):
-            continue
-        return False
-    return True
-
-
-def batchable(name):
-    """Extend only to ordinary #print and delimiter-balanced multiline #check."""
-    if original_batchable(name):
-        return True
-    text = audit_path(name).read_text()
-    check_stack = None
-    for line in code_only(text).splitlines():
-        if check_stack is not None:
-            depth, valid = delimiter_delta(line, check_stack)
-            if not valid:
-                return False
-            if depth == 0:
-                check_stack = None
-            continue
-        if not line.strip() or IMPORT.match(line) or SET_OPTION.match(line):
-            continue
-        if PRINT_AXIOMS.match(line) or SCOPED.match(line) or PRINT_DECL.match(line):
-            continue
-        if CHECK.match(line):
-            candidate = []
-            depth, valid = delimiter_delta(line, candidate)
-            if not valid:
-                return False
-            if depth:
-                check_stack = candidate
-            continue
-        return False
-    return check_stack is None
-
-
-def invoke(path, env):
-    proc = subprocess.run(["lean", str(path)], cwd=ROOT, env=env, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    return proc.returncode, proc.stdout
 
 
 def main():
@@ -613,149 +464,20 @@ def main():
     args = parser.parse_args()
     if args.jobs < 1 or args.batch_size < 1:
         parser.error("--jobs and --batch-size must be positive integers")
-    registered = audit_names()
+    registered = audit_names(REGISTRY)
     audits = args.audit or registered
     unknown = sorted(set(audits) - set(registered))
     if unknown:
         parser.error(f"unregistered audits: {', '.join(unknown)}")
-    assert len(audits) == len(set(audits))
+    if len(audits) != len(set(audits)):
+        parser.error("duplicate audit name")
     logs = args.logs.resolve()
     work = args.work_dir.resolve()
     logs.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
 
-    # Validate the exact conversion to independent imports plus scoped sections.
-    sources = {}
-    import_lists = {}
-    for name in audits:
-        text = audit_path(name).read_text()
-        code_lines = code_only(text).splitlines()
-        assert len(code_lines) == len(text.splitlines()), name
-        imports = []
-        body = []
-        for original, stripped in zip(text.splitlines(), code_lines):
-            if IMPORT.match(stripped):
-                imports.append(stripped.strip())
-            else:
-                body.append(original)
-        sources[name] = body
-        import_lists[name] = imports
-
-    reference_simple = [name for name in audits if original_batchable(name)]
-    appended = [name for name in audits
-                if name not in reference_simple and batchable(name)]
-    simple = reference_simple + appended
-    complex_audits = [name for name in audits if name not in simple]
-    bundles = [reference_simple[i:i + args.batch_size]
-               for i in range(0, len(reference_simple), args.batch_size)]
-    bundles.extend(appended[i:i + args.batch_size]
-                   for i in range(0, len(appended), args.batch_size))
-    items = [("bundle", index, names) for index, names in enumerate(bundles)]
-    items.extend(("single", index, [name]) for index, name in enumerate(complex_audits))
-
-    env = os.environ.copy()
-    env["LEAN_PATH"] = (str(ROOT / ".lake/build/lib/lean") + ":" +
-                        env.get("LEAN_PATH", ""))
-
-    # Build the local test modules imported by registered audits.
-    local_import = re.compile(r'^\s*(?:public\s+)?import\s+(\S+)\s*$')
-    production_sources = [
-        *ROOT.glob('SquareIce/**/*.lean'), *ROOT.glob('Carleson/**/*.lean'),
-        *ROOT.glob('PicksTheorem/**/*.lean'), ROOT / 'SquareIce.lean']
-    production = {'.'.join(path.relative_to(ROOT).with_suffix('').parts): path
-                  for path in production_sources}
-    required_clients: dict[str, Path] = {}
-    ordered_clients: list[str] = []
-
-    def require_client(module: str) -> None:
-        if module in production or module in required_clients:
-            return
-        if not module.startswith('tests.square_ice.'):
-            return
-        source = ROOT.joinpath(*module.split('.')).with_suffix('.lean')
-        if not source.is_file() or source.is_symlink():
-            raise SystemExit(f'unresolved local audit-library module: {module}; expected {source}')
-        required_clients[module] = source
-        text = source.read_text()
-        for line in code_only(text).splitlines():
-            match = local_import.fullmatch(line)
-            if match:
-                require_client(match.group(1))
-        ordered_clients.append(module)
-
-    for name in audits:
-        for line in import_lists[name]:
-            match = local_import.fullmatch(line)
-            if match:
-                require_client(match.group(1))
-
-    client_receipts = []
-    with BuildLock(ROOT / '.lake/build/lib/lean/audit-library-build.lock'):
-        for module in ordered_clients:
-            source = required_clients[module]
-            modular = is_module_source(source.read_text())
-            relative = source.relative_to(ROOT).with_suffix('.olean')
-            final = ROOT / '.lake/build/lib/lean' / relative
-            private = work / 'audit-library-artifacts' / relative
-            private.parent.mkdir(parents=True, exist_ok=True)
-            final.parent.mkdir(parents=True, exist_ok=True)
-            assert final.parent.resolve().is_relative_to(ROOT)
-            for path in artifact_paths(final, modular):
-                if path.exists() or path.is_symlink():
-                    path.unlink()
-            for path in artifact_paths(private, modular):
-                path.unlink(missing_ok=True)
-            setup = generate_module_setup(module, modular, work / 'module-setups')
-            command = ['lean', f'--root={ROOT}', '-DwarningAsError=true',
-                       '-o', str(private), str(source)]
-            if setup is not None:
-                command.extend(['--setup', str(setup), '--json'])
-            try:
-                proc = subprocess.run(command, cwd=ROOT, env=env, text=True,
-                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            finally:
-                if setup is not None:
-                    setup.unlink(missing_ok=True)
-            log_path = work / f'audit-library-{module}.log'
-            log_path.write_text(proc.stdout)
-            client_receipts.append({
-                'module': module, 'source': str(source.relative_to(ROOT)),
-                'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-                'command': command, 'returncode': proc.returncode,
-                'log': str(log_path),
-            })
-            if proc.returncode:
-                raise SystemExit(
-                    f'fresh audit-library build failed for {module} ({proc.returncode}); '
-                    f'see {log_path}\n{proc.stdout[-12000:]}')
-            if not complete_artifacts(private, modular):
-                raise SystemExit(f'audit-library build did not produce its required regular artifacts: {module}')
-            # Companions precede the primary so importers never see a new primary
-            # with old or absent companion files.  Failures leave no new primary.
-            try:
-                for temporary, target in zip(artifact_paths(private, modular),
-                                             artifact_paths(final, modular)):
-                    if temporary != private:
-                        os.replace(temporary, target)
-                os.replace(private, final)
-            except BaseException:
-                for target in artifact_paths(final, modular):
-                    target.unlink(missing_ok=True)
-                for temporary in artifact_paths(private, modular):
-                    temporary.unlink(missing_ok=True)
-                raise
-            assert complete_artifacts(final, modular)
-            client_receipts[-1]['artifactSha256'] = {
-                str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in artifact_paths(final, modular)}
-    if ordered_clients:
-        (work / 'fresh-audit-libraries.json').write_text(
-            json.dumps({'fresh': True, 'clients': client_receipts,
-                        'excludedFromAuditInvocationCount': len(ordered_clients)},
-                       indent=2) + '\n')
-        print(f'Freshly built {len(ordered_clients)} local audit-library modules: '
-              f'{ordered_clients}. These build invocations are excluded from the audit count.')
-
+    plan = prepare_audits(ROOT, audits, args.batch_size, work)
+    env, items = plan.env, plan.items
     cache_dir = args.cache_dir.resolve()
     cache_dir.mkdir(parents=True, exist_ok=True)
     state = current_state(ROOT, env, args, work, audits)
@@ -767,37 +489,6 @@ def main():
         print(f"Cache invalidation: {cache_reasons[0]}"
               + (f" (+{len(cache_reasons) - 1} more groups)" if len(cache_reasons) > 1 else ""))
 
-    # Bundle source includes no original elaborator declarations: the strict
-    # white-list above excludes them. Only #check/#print commands are shared.
-    for index, names in enumerate(bundles):
-        imports = []
-        for name in names:
-            for line in import_lists[name]:
-                if line not in imports:
-                    imports.append(line)
-        chunks = ["\n".join(imports)]
-        for local_index, name in enumerate(names):
-            token = hashlib.sha256(f"{index}:{local_index}:{name}".encode()).hexdigest()[:16]
-            marker = f"SQUAREICE_AUDIT_BOUNDARY_{token}"
-            body = "\n".join(sources[name])
-            chunks.append(
-                "section\n"
-                f"run_cmd Lean.logInfo m!\"{marker}_BEGIN_{local_index}\"\n"
-                f"{body}\n"
-                f"run_cmd Lean.logInfo m!\"{marker}_END_{local_index}\"\n"
-                "end")
-        (work / f"bundle-{index:04d}.lean").write_text("\n\n".join(chunks) + "\n")
-
-    def run_originals(names):
-        outputs = {}
-        returncode = 0
-        for name in names:
-            code, stdout = invoke(audit_path(name), env)
-            outputs[name] = stdout
-            if code and not returncode:
-                returncode = code
-        return returncode, outputs, len(names), True
-
     def run_item(item):
         kind, index, names = item
         cached_group = cached.get((kind, tuple(names)))
@@ -806,64 +497,8 @@ def main():
                 item=item, returncode=0, cached=True, fallback=False,
                 outputs={name: cached_blob(cache_dir, cached_group["logs"][name]).decode()
                          for name in names}, processes=0)
-        if kind == "single":
-            returncode, stdout = invoke(audit_path(names[0]), env)
-            return SimpleNamespace(item=item, returncode=returncode,
-                                   outputs={names[0]: stdout}, processes=1)
-        path = work / f"bundle-{index:04d}.lean"
-        returncode, stdout = invoke(path, env)
-        (work / f"bundle-{index:04d}.log").write_text(stdout)
-        if returncode:
-            code, outputs, processes, _ = run_originals(names)
-            return SimpleNamespace(item=item, returncode=code, outputs=outputs,
-                                   processes=1 + processes, fallback=True)
-        try:
-            lines = stdout.splitlines(keepends=True)
-            positions = {}
-            for line_index, line in enumerate(lines):
-                match = re.fullmatch(
-                    r"SQUAREICE_AUDIT_BOUNDARY_([0-9a-f]{16})_(BEGIN|END)_(\d+)\n?", line)
-                if match:
-                    token, boundary, local = match.groups()
-                    marker = (token, boundary, int(local))
-                    if marker in positions:
-                        raise ValueError(f"duplicate output boundary: {marker}")
-                    positions[marker] = line_index
-            outputs = {}
-            for local_index, name in enumerate(names):
-                token = hashlib.sha256(
-                    f"{index}:{local_index}:{name}".encode()).hexdigest()[:16]
-                begin = positions[(token, "BEGIN", local_index)]
-                end = positions[(token, "END", local_index)]
-                if end <= begin:
-                    raise ValueError("out-of-order boundary")
-                for other_local, other_name in enumerate(names):
-                    if other_local <= local_index:
-                        continue
-                    other_token = hashlib.sha256(
-                        f"{index}:{other_local}:{other_name}".encode()).hexdigest()[:16]
-                    if positions[(other_token, "BEGIN", other_local)] < end:
-                        raise ValueError("nested boundary")
-                outputs[name] = "".join(lines[begin + 1:end])
-            expected_markers = 2 * len(names)
-            if len(positions) != expected_markers:
-                raise ValueError(f"expected {expected_markers} boundaries, got {len(positions)}")
-            leading = "".join(lines[:positions[(hashlib.sha256(
-                f"{index}:0:{names[0]}".encode()).hexdigest()[:16], "BEGIN", 0)]])
-            trailing = "".join(lines[positions[(hashlib.sha256(
-                f"{index}:{len(names)-1}:{names[-1]}".encode()).hexdigest()[:16],
-                "END", len(names)-1)] + 1:])
-            if leading or trailing:
-                raise ValueError("unexpected output outside audit boundaries")
-            return SimpleNamespace(item=item, returncode=0, outputs=outputs,
-                                   processes=1, fallback=False)
-        except (KeyError, ValueError) as error:
-            (work / f"bundle-{index:04d}.boundary-error").write_text(str(error) + "\n")
-            code, outputs, processes, _ = run_originals(names)
-            return SimpleNamespace(item=item, returncode=code, outputs=outputs,
-                                   processes=1 + processes, fallback=True)
+        return plan.run(item)
 
-    allowed = {"propext", "Classical.choice", "Quot.sound"}
     process_count = 0
     fallbacks = 0
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
@@ -884,30 +519,16 @@ def main():
             stdout = result.outputs[name]
             returncode = result.returncode
             (logs / log_name(name)).write_text(stdout)
-            (logs / log_name(name)).write_text(stdout)
             print(stdout, end="")
             if returncode:
-                raise SystemExit(f"Lean failed for {audit_path(name).relative_to(ROOT)} "
+                raise SystemExit(f"Lean failed for {audit_path(name, ROOT).relative_to(ROOT)} "
                                  f"({returncode})")
-            if "declaration uses 'sorry'" in stdout:
-                raise SystemExit(f"Placeholder in {audit_path(name).relative_to(ROOT)}")
-            for group in re.findall(r"depends on axioms: \[(.*?)\]", stdout, re.S):
-                used = {s.strip().removesuffix(".{u}")
-                        for s in group.replace("\n", " ").split(",") if s.strip()}
-                if not used <= allowed:
-                    raise SystemExit(f"Nonstandard axioms in {name}: {sorted(used - allowed)}")
+            try:
+                check_output(stdout, name)
+            except ValueError as error:
+                raise SystemExit(str(error)) from error
 
-    local_sources = [*ROOT.glob("SquareIce/**/*.lean"), *ROOT.glob("Carleson/**/*.lean"),
-                     *ROOT.glob("PicksTheorem/**/*.lean"), ROOT / "SquareIce.lean"]
-    for path in local_sources:
-        source = path.read_text()
-        for number, line in enumerate(code_only(source).splitlines(), 1):
-            placeholder = re.search(r"\b(sorry|admit|axiom)\b", line)
-            unsafe = re.match(
-                r"^\s*(?:(?:private|protected|public|noncomputable)\s+)*unsafe\b", line)
-            if placeholder or unsafe:
-                raise SystemExit(
-                    f"Placeholder or declaration at {path.relative_to(ROOT)}:{number}: {line}")
+    local_sources = scan_sources(ROOT)
     scanned = sorted(path.relative_to(ROOT).as_posix() for path in local_sources)
     if scanned != state["scanned_sources"]:
         raise SystemExit("the source-scan universe changed while the registry ran")
@@ -921,8 +542,8 @@ def main():
         print(f"Selected {len(audits)} of {len(registered)} registered audits.")
     print(f"Verified {len(audits)} audits and scanned {len(local_sources)} local Lean source files.")
     print("Only propext, Classical.choice and Quot.sound occur in audited declarations.")
-    print(f"Batched {len(simple)} safe audits into {len(bundles)} bundles; "
-          f"{len(complex_audits)} audits ran independently; {fallbacks} bundles replayed.")
+    print(f"Batched {plan.grouped} safe audits into {plan.bundles} bundles; "
+          f"{plan.singles} audits ran independently; {fallbacks} bundles replayed.")
     print(f"Fresh audit Lean invocations including fallback: {process_count}; "
           f"required private library builds are separate.")
     print(f"Execution-group receipt: {cache_dir / 'receipt.json'}")

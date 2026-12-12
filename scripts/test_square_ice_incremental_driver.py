@@ -1,11 +1,13 @@
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
 
+import verify_square_ice_additions_batched as batch
 import verify_square_ice_additions_incremental as inc
 
 OK = b"'X' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
@@ -204,6 +206,74 @@ class CacheTests(unittest.TestCase):
         self.assertEqual(receipt['reused_count'], 3)
         self.assertFalse(receipt['reused_count_is_elaboration_claim'])
         self.assertTrue(receipt['not_a_new_full_fresh_elaboration_when_reused'])
+
+
+class AuditTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Fixture(Path(tmp.name) / 'repo').root
+        self.work = self.root / 'work'
+        self.work.mkdir()
+        self.names = ['One.lean', 'Two.lean']
+
+    def test_scan_preserves_lines_and_rejects_live_placeholders(self):
+        path = self.root / 'SquareIce/C.lean'
+        header = ('/- block /- sorry -/ axiom -/\n'
+                  'def s := "unsafe \\" admit" -- sorry\n')
+        path.write_text(header)
+        self.assertIn(path, batch.scan_sources(self.root))
+        for code in ['axiom a : Prop', 'theorem t : True := by sorry',
+                     'example : True := by admit', 'private unsafe def a := 0']:
+            with self.subTest(code=code):
+                path.write_text(header + code)
+                with self.assertRaisesRegex(SystemExit, 'C.lean:3:'):
+                    batch.scan_sources(self.root)
+
+    def test_custom_declarations_remain_independent(self):
+        path = batch.audit_path(self.names[1], self.root)
+        path.write_text(path.read_text() + 'example : True := by trivial\n')
+        plan = batch.prepare_audits(self.root, self.names, 32, self.work)
+        self.assertEqual([item[0] for item in plan.items], ['bundle', 'single'])
+        self.assertEqual((plan.grouped, plan.singles), (1, 1))
+
+    def test_audit_results_and_replay(self):
+        plan = batch.prepare_audits(self.root, self.names, 32, self.work)
+        text = (self.work / 'bundle-0000.lean').read_text()
+        marks = re.findall(r'"(SQUAREICE_AUDIT_BOUNDARY_\w+)"', text)
+        self.assertEqual(len(marks), 4)
+        output = '\n'.join([marks[0], 'one', marks[1], marks[2], 'two', marks[3], ''])
+        with mock.patch.object(batch, 'invoke', return_value=(0, output)):
+            result = plan.run(plan.items[0])
+        self.assertEqual(result.outputs, {'One.lean': 'one\n', 'Two.lean': 'two\n'})
+        self.assertFalse(result.fallback)
+        for invalid in [(1, ''), (0, output + marks[0] + '\n'),
+                        (0, output.replace(marks[2], 'unexpected\n' + marks[2])),
+                        (0, output.replace(marks[1], ''))]:
+            with mock.patch.object(batch, 'invoke', side_effect=[
+                    invalid, (0, 'first'), (1, 'second')]):
+                replay = plan.run(plan.items[0])
+            self.assertTrue(replay.fallback)
+            self.assertEqual(replay.processes, 3)
+            self.assertEqual(replay.returncode, 1)
+            self.assertEqual(replay.outputs, {'One.lean': 'first', 'Two.lean': 'second'})
+
+    def test_both_drivers_reject_placeholder_warnings_and_unapproved_axioms(self):
+        for bad in ["declaration uses `sorry`", "declaration uses 'sorry'",
+                    "depends on axioms: [propext,\n sorryAx]", "depends on axioms:\n[extra]"]:
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    batch.check_output(bad, "test")
+                with self.assertRaises(ValueError):
+                    inc.validate_output(bad.encode(), "test")
+        self.assertEqual(batch.check_output(OK.decode(), "test"), 1)
+
+    def test_duplicate_registry_names_rejected(self):
+        path = self.root / 'scripts/verify_square_ice_additions.py'
+        path.write_text('AUDITS = ["One.lean", "One.lean"]\n')
+        with self.assertRaises(ValueError):
+            batch.audit_names(path)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
