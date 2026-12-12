@@ -153,6 +153,14 @@ import SquareIce.Analysis.PlanarLocalMean
 import SquareIce.Analysis.PlanarLocalExtension
 import SquareIce.Analysis.PlanarLocalEstimates
 import SquareIce.Analysis.PlanarLocalLimit
+import SquareIce.Analysis.PlanarOccupationGrid
+import SquareIce.Analysis.PlanarOccupationVariance
+import SquareIce.Analysis.PlanarOccupationTruncation
+import SquareIce.Analysis.PlanarOccupationOffset
+import SquareIce.Analysis.PlanarLocalObservables
+import SquareIce.Analysis.PlanarOccupationDensities
+import SquareIce.Analysis.PlanarDriftOffset
+import SquareIce.Analysis.PlanarDriftEnergy
 import SquareIce.Analysis.PlanarOccupationScalesBase
 import SquareIce.Analysis.PlanarOccupationScales
 import SquareIce.Analysis.PlanarOccupationScalesSpacing
