@@ -134,28 +134,6 @@ manuscript hashes and compiles the LaTeX source.
 main results. The build also checks the separate modules under `SquareIce/`
 for the cited results.
 
-In the [Whitt folder](SquareIce/Probability/Whitt/), we prove the
-[scalar functional limit theorem](SquareIce/Probability/Whitt/Scalar/Path.lean)
-on $[0,1]$ and [construct standard planar Brownian motion](SquareIce/Probability/Whitt/PlanarBrownian.lean).
-We also prove the [planar case of the martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L72-L75)
-used in Theorem 1.1. Under the jump and covariation hypotheses for square-integrable
-martingales with continuous predictable covariations and limiting covariance $tI_2$,
-we prove [joint convergence in the Skorokhod $J_1$ topology](SquareIce/Probability/Whitt/Planar/Path.lean)
-on every bounded time interval. See Whitt, §2, [Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1),
-hypotheses [(4)–(6)](https://arxiv.org/html/0712.1929v2#S2.E4), pp. 270–271,
-and conclusion [(7)–(8)](https://arxiv.org/html/0712.1929v2#S2.E7), p. 271.
-
-In the [Ray–Spinka folder](SquareIce/RaySpinka/), using the finite exploration estimates,
-we prove [weak convergence of the uniform colourings on diamonds](SquareIce/RaySpinka/Limit/DiamondLimit.lean#L214-L242)
-as in Ray–Spinka, [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2),
-p. 3, and the [argument after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5.
-On a square of side length $m+1$, we bound the [entropy deficit](SquareIce/RaySpinka/Limit/DiamondMass.lean#L187-L199)
-by $8(m+1)\log 3$. For a translation-invariant limit, we then prove
-[maximal entropy](SquareIce/RaySpinka/Limit/DiamondMass.lean#L203-L221).
-For the [counting argument](SquareIce/RaySpinka/Limit/DiamondCount.lean#L137),
-see Galvin, Kahn, Randall and Sorkin, [§5, Lemma 5.1](https://arxiv.org/html/1210.4232v1#S5)
-and [(31)–(34)](https://arxiv.org/html/1210.4232v1#S5.E31), pp. 22–24.
-
 ## External assumptions
 
 We assume the following results for the same square-ice law $\pi$ in Theorem 1.1
