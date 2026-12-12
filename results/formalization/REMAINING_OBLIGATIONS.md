@@ -41,12 +41,18 @@ up to an error of order $u^{7/4}$, where $u$ is the cell coefficient at
 the chosen cutoff. The constants and the lower threshold for the side
 are uniform over each compact interval of sufficiently large rates.
 
-For [Proposition 6.9](../../SquareIce/Analysis/PlanarRateComparison.lean)
-we retain the balanced plane limit, the unpinned DKKLM source, the
-conditional component-sign law, the uniform signed circuit estimate and
-conditional local mixing. We prove the bound at rate one at the least
-dyadic cutoff in the manuscript, including the bound on the scalar
-coefficient and the defect. In [Lemma 6.10](../../SquareIce/Analysis/GridComplexCellBound.lean)
+For [Proposition 6.9](../../SquareIce/Analysis/PlanarRateLimit.lean)
+we take the unrestricted rectangular torus limit, uniqueness of the
+colouring law of maximal entropy, the Ray–Spinka colouring limit and
+finite exploration estimates, and the DKKLM crossing, arm and signed
+circuit estimates as inputs. We derive the conditional sign law and
+local mixing for that same limit. We apply the [signed circuit bound](../../SquareIce/Analysis/PlanarUnpinnedCircuit.lean)
+on the unpinned spin law. Reanchoring preserves the event that the two
+circuits have opposite signs. We prove the [matrix and scalar estimates
+at rate one](../../SquareIce/Analysis/PlanarRateComparison.lean) at the
+least dyadic cutoff in the manuscript.
+
+In [Lemma 6.10](../../SquareIce/Analysis/GridComplexCellBound.lean)
 we prove the bound on compact subsets of the right half-plane uniformly
 over all rectangles, real streams and real data.
 

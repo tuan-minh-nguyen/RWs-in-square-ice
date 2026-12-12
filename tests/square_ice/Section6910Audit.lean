@@ -1,9 +1,13 @@
-import SquareIce.Analysis.PlanarRateComparison
+import SquareIce.Analysis.PlanarRateLimit
 
 set_option autoImplicit false
 set_option warningAsError true
 
 -- Proposition 6.9
+#print axioms SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.coherentSigns_of_evenTorusLimit
+#print axioms SquareIce.FiniteCell.ShortInterval.OppositeCircuitBound.of_actual
+#print axioms SquareIce.FiniteCell.ShortInterval.OppositeCircuitBound.mass_toReal_pos
+#print axioms SquareIce.FiniteCell.ShortInterval.OppositeCircuitBound.of_unpinned
 #print axioms SquareIce.FiniteCell.ShortInterval.planarCumulativeEnergy_sub
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_energy_increment
 #print axioms SquareIce.FiniteCell.ShortInterval.abs_transverseEnergy_sub_le
@@ -22,6 +26,7 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.planar_rate_defect
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_common_rate_bound
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_one
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_rectangular_rate_one
 
 -- Lemma 6.10
 #print axioms SquareIce.Analysis.ComplexCellContinuation.exists_residual_bound

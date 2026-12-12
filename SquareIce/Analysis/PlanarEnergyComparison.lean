@@ -19,7 +19,6 @@ open SquareIce.Analysis.RealPlanarRadiusSpectral SquareIce.Analysis.RealRadiusCu
 open SquareIce.Analysis.RealPlanarTransverseScale
 open SquareIce.Analysis.NonperiodicWalkEnergy SquareIce.Analysis.O2AveragingWeights
 open SquareIce.Analysis.O2ActualBandLowFrequency
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 
 namespace SquareIce.FiniteCell.ShortInterval
 
@@ -163,7 +162,7 @@ theorem exists_planar_long_radius_comparison_energy
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     : ∃ c₀ C₀ : ℝ, 0 < c₀ ∧ 0 < C₀ ∧ ∀ {c₁ C₁ : ℝ}, 0 < c₁ → 0 < C₁ →
       ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ C M s₀ : ℝ, 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧

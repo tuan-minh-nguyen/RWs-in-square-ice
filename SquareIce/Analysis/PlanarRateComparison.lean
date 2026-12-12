@@ -15,7 +15,6 @@ open SquareIce.FiniteCell.Grid
 open SquareIce.TorusLimit SquareIce.Components
 open SquareIce.ComponentBandBridge SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 
 namespace SquareIce.FiniteCell.ShortInterval
 
@@ -74,7 +73,7 @@ theorem planar_rate_defect (plane : E1.BalancedPlaneLimit) {r : ℕ} (hr : 0 < r
 variable {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (hS : CoherentE3Input plane.model) (P : ActualUniformDKKLMCircuitInput plane.model)
+    (hS : CoherentE3Input plane.model) (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
 
 include S hS P hmix

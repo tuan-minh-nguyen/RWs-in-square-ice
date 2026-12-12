@@ -100,6 +100,7 @@ import SquareIce.Analysis.PlanarEnergyComparison
 import SquareIce.Analysis.PlanarEnergyIncrement
 import SquareIce.Analysis.PlanarLongCellComparison
 import SquareIce.Analysis.PlanarLongTransverseEnergy
+import SquareIce.Analysis.PlanarCircuitProbability
 import SquareIce.Analysis.PlanarLongBandMoment
 import SquareIce.Analysis.PlanarLongRegularization
 import SquareIce.Analysis.PlanarLongStationaryComparison
@@ -140,7 +141,9 @@ import SquareIce.Analysis.PlanarMassiveTail
 import SquareIce.Analysis.PlanarOriginalRateBound
 import SquareIce.Analysis.PlanarRateComparison
 import SquareIce.Analysis.PlanarRateGauge
+import SquareIce.Analysis.PlanarRateLimit
 import SquareIce.Analysis.PlanarRateScales
+import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison
 import SquareIce.Analysis.PlanarScaleGrowth
 import SquareIce.Analysis.PlanarScaleIdentification
@@ -2764,6 +2767,7 @@ import SquareIce.Components.O1ExactCrossingSourceTransfer
 import SquareIce.Probability.DKKLMSeparatedGridTail
 import SquareIce.Probability.DKKLMAnnulusLocalCrossings
 import SquareIce.Probability.DKKLMAnnulusAlternatingSubpaths
+import SquareIce.Probability.DKKLMAnnulusCircuitBlocking
 import SquareIce.Probability.DKKLMAnnulusScaleProduct
 import SquareIce.Probability.DKKLMAnnulusArmCapacity
 import SquareIce.Probability.DKKLMRectanglePathOrder

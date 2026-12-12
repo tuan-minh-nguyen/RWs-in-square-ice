@@ -11,6 +11,7 @@ open scoped BigOperators ENNReal NNReal InnerProduct Matrix Matrix.Norms.L2Opera
 
 namespace SquareIce.Analysis.RealPlanarRadiusSpectral
 
+open SquareIce.FiniteCell.ShortInterval
 open SquareIce.CellGrid SquareIce.CellGrid.Rect SquareIce.FiniteCell.Perturbation
 open SquareIce.Components SquareIce.TorusLimit CelisoTranspose
 open SquareIce.InfiniteVolume PhaseAugmented PhaseAugmented.StreamResolvent
@@ -23,7 +24,7 @@ open ComponentBandBridge ComponentBandBridge.RealRadiusCutoff ComponentBandBridg
 open ComponentBandBridge.CompatibleO1.CoherentConsumer
 open NonperiodicWalkEnergy O2AveragingWeights O2ActualBandLowFrequency RealRadiusCutoffSpectral
 open SquareIce.Analysis.O3CelwideScalarTrial O3CelwideScalarRealInput
-open SquareIce.FiniteCell.ScaleIteration O2NativeCelwideFixedRatioProbability
+open SquareIce.FiniteCell.ScaleIteration
 
 noncomputable section
 
@@ -81,7 +82,7 @@ theorem exists_long_planar_scalar_comparison_with_width
     (S : UnpinnedDKKLM.SourceInput D μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : TorusLimit.O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (ht : MeasurePreserving transposeEnvironment D.π D.π)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
@@ -189,7 +190,7 @@ theorem exists_long_planar_scalar_comparison
     (S : UnpinnedDKKLM.SourceInput D μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : TorusLimit.O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (ht : MeasurePreserving transposeEnvironment D.π D.π)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)

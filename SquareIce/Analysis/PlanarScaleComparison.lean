@@ -17,7 +17,6 @@ open SquareIce.FiniteCell.Grid SquareIce.FiniteCell.ScaleIteration
 open SquareIce.TorusLimit SquareIce.Components
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 open SquareIce.Analysis.RealPlanarTransverseScale
 
 namespace SquareIce.FiniteCell.ShortInterval
@@ -42,7 +41,7 @@ theorem exists_planar_uniform_cell_identification
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
+    (P : OppositeCircuitBound plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
     ∀ xMin : ℕ, ∃ x ≥ xMin, ∃ ν₀ ≥ (1 : ℝ), ∀ T : ℝ, ν₀ ≤ T →
       ∃ K > (0 : ℝ), ∃ k₁ : ℕ, ∀ k ≥ k₁, ∀ {ν : ℝ} (hν : 1 ≤ ν), ν₀ ≤ ν → ν ≤ T → ∃ n : ℕ,
         let r : ℕ := 3 ^ k
@@ -145,7 +144,7 @@ theorem exists_planar_eventually_cell_bounds
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
+    (P : OppositeCircuitBound plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
     ∀ xMin : ℕ, ∃ x ≥ xMin, ∃ ν₀ ≥ (1 : ℝ), ∀ {ν : ℝ} (hν : 1 ≤ ν), ν₀ ≤ ν →
       ∃ K > (0 : ℝ), ∃ k₁ : ℕ, ∀ k ≥ k₁, ∃ n : ℕ,
         let r : ℕ := 3 ^ k

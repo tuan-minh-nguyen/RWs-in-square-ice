@@ -11,6 +11,7 @@ open scoped BigOperators ENNReal InnerProduct Pointwise
 
 namespace SquareIce.Analysis.RealPlanarRadiusSpectral
 
+open SquareIce.FiniteCell.ShortInterval
 open InfiniteVolume PhaseAugmented
 open InfiniteVolume.PhaseAugmented.StreamResolvent
 open O2AveragingWeights O2ExplicitAveraging O2ActualBandLowFrequency O2DyadicSummation
@@ -18,7 +19,6 @@ open NonperiodicWalkEnergy RealRadiusCutoffSpectral
 open SquareIce.Components SquareIce.TorusLimit CelisoTranspose
 open ComponentBandBridge.RealRadiusCutoff ComponentBandBridge.RealPlanarRadiusCutoff
 open ComponentBandBridge.CompatibleO1.CoherentConsumer
-open O2NativeCelwideFixedRatioProbability
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionErrors
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2GeneralVectorProjection
@@ -250,7 +250,7 @@ theorem exists_long_planar_projectedVariance
     (S : UnpinnedDKKLM.SourceInput D μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : TorusLimit.O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (ht : MeasurePreserving transposeEnvironment D.π D.π)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta)
     (x b : ℕ) {c₁ : ℝ} (hc₁ : 0 < c₁) :

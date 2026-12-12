@@ -17,7 +17,6 @@ open NonperiodicWalkEnergy RealRadiusCutoffSpectral
 open SquareIce.Components SquareIce.TorusLimit
 open ComponentBandBridge.RealRadiusCutoff ComponentBandBridge.RealPlanarRadiusCutoff
 open ComponentBandBridge.CompatibleO1.CoherentConsumer
-open O2NativeCelwideFixedRatioProbability
 open SquareIce.FiniteCell.ShortInterval
 
 noncomputable section
@@ -30,7 +29,7 @@ theorem exists_uniform_planar_leading_bounds
     (S : UnpinnedDKKLM.SourceInput D μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (x b : ℕ) {c₁ : ℝ}, 0 < c₁ →
       ∃ s₀ M : ℝ, 0 < s₀ ∧ 0 < M ∧

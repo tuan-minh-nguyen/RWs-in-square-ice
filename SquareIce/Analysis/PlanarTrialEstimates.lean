@@ -38,7 +38,7 @@ theorem exists_planar_scalar_and_insertion
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     (a B b : ℕ) (ha : 1 ≤ a) (hap : 3296 ≤ (a : ℝ) * S.beta)
     (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)

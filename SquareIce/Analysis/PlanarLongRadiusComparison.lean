@@ -24,7 +24,6 @@ open SquareIce.Analysis.RealPlanarRadiusSpectral SquareIce.Analysis.O3CelwideSca
 open SquareIce.Analysis.RealRadiusCutoffSpectral
 open SquareIce.Analysis.O3WideCorrectorNativeBoundaryTransport
 open SquareIce.Analysis.O3WideCorrectorMacroMoments
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 open SquareIce.Analysis.NonperiodicWalkEnergy SquareIce.Analysis.O2AveragingWeights
 open SquareIce.Analysis.O2ActualBandLowFrequency O2StationaryComparison
 
@@ -86,7 +85,7 @@ theorem exists_planar_long_radius_comparison_with_trials
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     (a B b : ℕ) (ha : 1 ≤ a) (hap : 3296 ≤ (a : ℝ) * S.beta)
     (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
@@ -316,7 +315,7 @@ theorem exists_planar_long_radius_comparison_uniform
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     : ∃ c₀ C₀ : ℝ, 0 < c₀ ∧ 0 < C₀ ∧ ∀ {c₁ C₁ : ℝ}, 0 < c₁ → 0 < C₁ →
       ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ C M s₀ : ℝ, 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧
@@ -368,7 +367,7 @@ theorem exists_planar_long_radius_comparison_of_balanced_limit
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     {c₁ C₁ : ℝ} (hc₁ : 0 < c₁) (hC₁ : 0 < C₁) :
     ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ c C M s₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < M ∧ 1 ≤ s₀ ∧

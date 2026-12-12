@@ -17,7 +17,6 @@ open SquareIce.FiniteCell.Grid SquareIce.FiniteCell.Response
 open SquareIce.TorusLimit SquareIce.Components
 open SquareIce.ComponentBandBridge SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 open SquareIce.CelisoDuality.AEChangingCellResidual
 
 namespace SquareIce.FiniteCell.ShortInterval
@@ -132,7 +131,7 @@ theorem exists_planar_eventually_massive_comparison
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
+    (P : OppositeCircuitBound plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
     ∀ xMin : ℕ, ∃ x ≥ xMin, ∃ ν₀ ≥ (1 : ℝ), ∀ {ν : ℝ} (hν : 1 ≤ ν), ν₀ ≤ ν →
       ∃ K > (0 : ℝ), ∃ C > (0 : ℝ), ∃ k₀ : ℕ, ∀ k ≥ k₀, ∃ n : ℕ,
         let D := plane.model

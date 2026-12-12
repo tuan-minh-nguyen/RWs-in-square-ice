@@ -224,7 +224,6 @@ theorem norm_planar_long_mean_le_with_insertion_errors
 
 open SquareIce.Components SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
 open SquareIce.Analysis SquareIce.Analysis.RealRadiusCutoffSpectral
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 open SquareIce.Analysis.NonperiodicWalkEnergy
 open SquareIce.Analysis.O2AveragingWeights SquareIce.Analysis.O2ActualBandLowFrequency
 open PhaseAugmented.StreamResolvent.O2StationaryComparison
@@ -238,7 +237,7 @@ theorem exists_planar_long_matrix_estimate_with_insertion_errors
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
     (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
     {c₁ : ℝ} (hc₁ : 0 < c₁) :

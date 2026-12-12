@@ -23,7 +23,7 @@ open PhaseAugmented
 
 noncomputable section
 
-private theorem coherentSigns_of_evenTorusLimit {D : StationaryModel}
+theorem coherentSigns_of_evenTorusLimit {D : StationaryModel}
     (hπ : Tendsto evenTorusProbability atTop
       (𝓝 (⟨D.π, inferInstance⟩ : ProbabilityMeasure Environment))) :
     CoherentConsumer.CoherentE3Input D := by

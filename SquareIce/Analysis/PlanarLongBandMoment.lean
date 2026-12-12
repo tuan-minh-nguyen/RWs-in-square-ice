@@ -1,3 +1,4 @@
+import SquareIce.Analysis.PlanarCircuitProbability
 import SquareIce.Analysis.O2NativeCelwideCircuitMoment
 import SquareIce.Analysis.PlanarLongTransverseEnergy
 import SquareIce.Analysis.CellScaleIteration
@@ -16,6 +17,7 @@ open SquareIce.Components InfiniteVolume PhaseAugmented ComponentBandBridge
 open ComponentNormalized CompatibleO1.CoherentConsumer
 open RealPlanarRadiusCutoff RealRadiusCutoffSpectral
 open CumulativePhysicalOrthogonality
+open SquareIce.FiniteCell.ShortInterval
 open O2NativeCelwideFixedRatioSecondMoment O2NativeCelwideFixedRatioProbability
 
 noncomputable section
@@ -75,21 +77,35 @@ private theorem norm_dyadic_sq_phase_average (D : StationaryModel)
 
 private theorem ratio128_moment_le_sum (D : StationaryModel) (S : CoherentE3Input D)
     (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
-    (P : ActualUniformDKKLMCircuitInput D) (k : ℕ) (hk : 5 ≤ k) :
+    (P : OppositeCircuitBound D) (k : ℕ) (hk : 5 ≤ k) :
     4 * P.mass.toReal ^ 2 ≤ ∑ q ∈ Finset.Ico k (k + 7), ‖dyadicObservable D hf q‖ ^ 2 := by
   simp_rw [norm_dyadic_sq_phase_average D hf]
   rw [← integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   calc
     _ = ∫ _ : Phase, (4 * P.mass.toReal ^ 2 : ℝ) ∂phaseLaw := by simp
-    _ ≤ _ := integral_mono (integrable_const _) Integrable.of_finite fun σ =>
-      four_mul_represented_mass_toReal_sq_le_sum_integral_original S hf P.toRepresented k hk (0 - phaseAnchor σ)
+    _ ≤ _ := by
+      apply integral_mono (integrable_const _) Integrable.of_finite
+      intro σ
+      let z := 0 - phaseAnchor σ
+      have hA : 4 ≤ 2 * ratio128Scale k := by
+        have := sixteen_le_ratio128Scale k hk
+        omega
+      have hmass : P.mass.toReal ^ 2 ≤
+          D.π.real (actualFixedRatioTwoOrientationCircuitEvent z (ratio128Scale k)) := by
+        rw [← ENNReal.toReal_pow]
+        exact ENNReal.toReal_mono (measure_ne_top _ _) (P.mass_sq_le z _ hA)
+      refine ((mul_le_mul_of_nonneg_left hmass (by norm_num : (0 : ℝ) ≤ 4)).trans
+        (four_mul_measureReal_le_sum_integral_ratio128_physical hf k hk z)).trans_eq ?_
+      apply Finset.sum_congr rfl
+      intro q _
+      exact (coherent_integral_originalSecondMoment_eq_physical S hf q z).symm
 
 /-- The complete ratio-128 intervals contained in the actual planar radius
 interval give a logarithmic lower bound on its squared L² norm. -/
 theorem planarInterval_norm_sq_log_lower {D : StationaryModel}
     (S : CoherentE3Input D)
     (hf : ∀ i : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt i.1 ω)
-    (P : ActualUniformDKKLMCircuitInput D) {n m M : ℕ} (hn : 5 ≤ n) (hnm : n < m)
+    (P : OppositeCircuitBound D) {n m M : ℕ} (hn : 5 ≤ n) (hnm : n < m)
     (hM : (2 : ℝ) ^ m - 2 ≤ (M : ℝ) + 1) :
     let c := 4 * P.mass.toReal ^ 2
     c / Real.log 128 * Real.log ((2 : ℝ) ^ m / 2 ^ n) - c ≤
@@ -164,7 +180,7 @@ theorem exists_transverseEnergy_planarAverages_log_comparison
     (S : UnpinnedDKKLM.SourceInput D μ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : TorusLimit.O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta)
     (K : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (N₀ : ℕ)
     (hη : ∀ j ≥ N₀, ∀ z ∈ K j, 0 ≤ η j z)
@@ -200,7 +216,7 @@ theorem exists_transverseEnergy_planarAverages_log_comparison
     S a ha hpower K η N₀ hη hsum hsupport (by positivity) (by positivity) h₂ h₄
   let c₀ := 4 * P.mass.toReal ^ 2
   let b := c₀ / Real.log 128
-  have hc₀ : 0 < c₀ := mul_pos (by norm_num) (sq_pos_of_pos (represented_mass_toReal_pos P.toRepresented 0))
+  have hc₀ : 0 < c₀ := mul_pos (by norm_num) (sq_pos_of_pos P.mass_toReal_pos)
   have hb : 0 < b := div_pos hc₀ (Real.log_pos (by norm_num))
   have hlog₂ := Real.log_pos (show (1 : ℝ) < 2 by norm_num)
   let H := max 1 (4 * (c₀ + 1 + 8 * A₁ ^ 2) / b)
@@ -256,7 +272,7 @@ theorem exists_long_planar_transverseEnergy
     (S : UnpinnedDKKLM.SourceInput D μ arrows height)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : TorusLimit.O1AECount.AEInterface D E) (hS : CoherentE3Input D)
-    (P : ActualUniformDKKLMCircuitInput D)
+    (P : OppositeCircuitBound D)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 8 ≤ (a : ℝ) * S.beta)
     (K : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (N₀ : ℕ)
     (hη : ∀ j ≥ N₀, ∀ z ∈ K j, 0 ≤ η j z)

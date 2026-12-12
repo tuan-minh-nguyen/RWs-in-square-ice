@@ -12,6 +12,7 @@ open scoped BigOperators ENNReal NNReal InnerProduct Matrix Matrix.Norms.L2Opera
 
 namespace SquareIce.Analysis.RealPlanarRadiusSpectral
 
+open SquareIce.FiniteCell.ShortInterval
 open SquareIce.CellGrid SquareIce.CellGrid.Rect SquareIce.FiniteCell.Perturbation
 open SquareIce.Components SquareIce.TorusLimit CelisoTranspose
 open SquareIce.InfiniteVolume PhaseAugmented PhaseAugmented.StreamResolvent
@@ -24,7 +25,7 @@ open ComponentBandBridge ComponentBandBridge.RealRadiusCutoff ComponentBandBridg
 open ComponentBandBridge.CompatibleO1.CoherentConsumer
 open NonperiodicWalkEnergy O2AveragingWeights O2ActualBandLowFrequency RealRadiusCutoffSpectral
 open SquareIce.Analysis.O3CelwideScalarTrial O3CelwideScalarRealInput
-open SquareIce.FiniteCell.ScaleIteration O2NativeCelwideFixedRatioProbability
+open SquareIce.FiniteCell.ScaleIteration
 
 noncomputable section
 
@@ -35,7 +36,7 @@ theorem exists_planar_scalar_at_width
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
     (hS : CoherentE3Input plane.model)
-    (P : ActualUniformDKKLMCircuitInput plane.model)
+    (P : OppositeCircuitBound plane.model)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
     {c₁ : ℝ} (hc₁ : 0 < c₁) :
