@@ -1,3 +1,4 @@
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Analysis.PlanarLongRadiusComparison
 import SquareIce.Analysis.PlanarTrialSymmetry
 import SquareIce.Analysis.PlanarTrialCutoffComparison
@@ -85,8 +86,7 @@ theorem exists_planar_trial_insertion
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     (a B b : ℕ) (ha : 1 ≤ a) (hap : 3296 ≤ (a : ℝ) * S.beta)
@@ -124,6 +124,9 @@ theorem exists_planar_trial_insertion
             let z := ![p 0, p 1, q 0, q 1]
             z ⬝ᵥ (A' *ᵥ z) ≤ planarTrialEnergy plane.model U a n m l w μ s p q +
               C * (d + Real.log s / (ν * s)) := by
+  let E := UnpinnedDKKLM.toCrossingArmTails S
+  have hcross := O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface S
+    (SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S)
   obtain ⟨N,hlower⟩ := exists_planar_trial_cutoff_comparison S E hcross hS a ha
     (by linarith only [hap])
   obtain ⟨_,_,_,_,hupper⟩ := exists_planar_long_radius_comparison_with_trials

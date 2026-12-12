@@ -1,3 +1,4 @@
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Analysis.PlanarMassiveResolvent
 import SquareIce.Analysis.PlanarMassiveResponseBound
 import SquareIce.Analysis.PlanarMassiveEnergy
@@ -74,8 +75,7 @@ theorem exists_planar_massive_comparison
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     {K a : ℝ} (hK : 0 < K) (ha : 0 < a) (hβ : 824 ≤ a * S.beta)
     (x : ℕ) (hx : a + 1 ≤ (x : ℝ)) :
     ∃ C > (0 : ℝ), ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ (n : ℕ) {ν : ℝ} (hν : 1 ≤ ν),
@@ -96,6 +96,8 @@ theorem exists_planar_massive_comparison
         |D.scaledMassiveResponse hν₀.le (half_pos hm) (D.driftXi p.ofLp) - (s - ν)| ≤
           C * (s * Real.sqrt d + 1) := by
   have hf := RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S
+  let E := UnpinnedDKKLM.toCrossingArmTails S
+  have hcross := O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface S hf
   obtain ⟨M, hM, k₀, hscale⟩ := exists_planar_massive_scale_bounds hK ha x hx
   obtain ⟨B, hB, hdisc⟩ := exists_planar_massive_discrepancy plane S E hcross hS hf hM ha hβ
   obtain ⟨C, hC, hbound⟩ := exists_planar_massive_response_bound hB
@@ -129,8 +131,7 @@ theorem exists_planar_eventually_massive_comparison
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
     ∀ xMin : ℕ, ∃ x ≥ xMin, ∃ ν₀ ≥ (1 : ℝ), ∀ {ν : ℝ} (hν : 1 ≤ ν), ν₀ ≤ ν →
       ∃ K > (0 : ℝ), ∃ C > (0 : ℝ), ∃ k₀ : ℕ, ∀ k ≥ k₀, ∃ n : ℕ,
@@ -155,13 +156,13 @@ theorem exists_planar_eventually_massive_comparison
   have ha : 0 < a := div_pos (by norm_num) S.beta_pos
   have hβ : 824 ≤ a * S.beta := (div_le_iff₀ S.beta_pos).1 le_rfl
   obtain ⟨x, hx, ν₀, hν₀, hcells⟩ :=
-    exists_planar_eventually_cell_bounds plane S E hcross hS P hmix (max xMin ⌈a + 1⌉₊)
+    exists_planar_eventually_cell_bounds plane S hS P hmix (max xMin ⌈a + 1⌉₊)
   have hx' : a + 1 ≤ (x : ℝ) :=
     (Nat.le_ceil (a + 1)).trans (by exact_mod_cast (le_max_right _ _).trans hx)
   refine ⟨x, (le_max_left _ _).trans hx, ν₀, hν₀, ?_⟩
   intro ν hν hν'
   obtain ⟨K, hK, k₁, hcell⟩ := hcells hν hν'
-  obtain ⟨C, hC, k₂, hcmp⟩ := exists_planar_massive_comparison plane S E hcross hS hK ha hβ x hx'
+  obtain ⟨C, hC, k₂, hcmp⟩ := exists_planar_massive_comparison plane S hS hK ha hβ x hx'
   refine ⟨K, hK, C, hC, max k₁ k₂, ?_⟩
   intro k hk
   obtain ⟨hk₁, hk₂⟩ := max_le_iff.mp hk

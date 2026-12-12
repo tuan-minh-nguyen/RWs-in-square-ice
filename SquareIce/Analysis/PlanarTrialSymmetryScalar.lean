@@ -1,3 +1,4 @@
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Analysis.PlanarTrialSymmetry
 
 /-! # The two planar scalar trials for arbitrary unit data (Lemma 6.4) -/
@@ -42,8 +43,7 @@ theorem exists_long_planar_scalar_comparison_all_data
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : TorusLimit.O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
@@ -86,6 +86,9 @@ theorem exists_long_planar_scalar_comparison_all_data
             (1 + V / s ^ 2) * ((p 0) ^ 2 + (p 1) ^ 2) +
               (1 + V / s ^ 2)⁻¹ * ((q 0) ^ 2 + (q 1) ^ 2) +
               C * (h ^ 2 / s ^ 4 + Real.log s / s ^ 2) := by
+  let E := UnpinnedDKKLM.toCrossingArmTails S
+  have hcross := O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface S
+    (SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S)
   obtain ⟨c, C, s₀, M₀, hc, hC, hs₀, hM₀, hcomp⟩ :=
     exists_long_planar_scalar_comparison_with_width S E hcross hS P plane.measurePreserving_transpose
       a ha hpower x B b hB hb hc₁

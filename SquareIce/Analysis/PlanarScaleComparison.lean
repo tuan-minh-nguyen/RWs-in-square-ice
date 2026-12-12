@@ -1,3 +1,4 @@
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Analysis.PlanarScaleIteration
 import SquareIce.Analysis.PlanarLongInitial
 import SquareIce.Analysis.PlanarLongRadiusComparison
@@ -37,8 +38,7 @@ theorem exists_planar_eventually_cell_bounds
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model) (hmix : RaySpinka.ConditionalLocalMixing plane.model) :
     ∀ xMin : ℕ, ∃ x ≥ xMin, ∃ ν₀ ≥ (1 : ℝ), ∀ {ν : ℝ} (hν : 1 ≤ ν), ν₀ ≤ ν →
       ∃ K > (0 : ℝ), ∃ k₁ : ℕ, ∀ k ≥ k₁, ∃ n : ℕ,
@@ -56,6 +56,8 @@ theorem exists_planar_eventually_cell_bounds
   intro xMin
   let D := plane.model
   have hf := ComponentBandBridge.RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S
+  let E := UnpinnedDKKLM.toCrossingArmTails S
+  have hcross := O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface S hf
   obtain ⟨a, b, ha, hb, hl⟩ := exists_planar_long_radius_comparison_uniform plane S E hcross hS P hmix
   obtain ⟨c, C, hc, hC, hit⟩ := exists_uniform_scale_iteration ha hb
   obtain ⟨x₀, hx₀⟩ := hl hc (zero_lt_one.trans_le hC)

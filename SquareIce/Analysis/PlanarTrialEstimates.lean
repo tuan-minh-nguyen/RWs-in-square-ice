@@ -37,8 +37,7 @@ theorem exists_planar_scalar_and_insertion
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model)
     (hmix : RaySpinka.ConditionalLocalMixing plane.model)
     (a B b : ℕ) (ha : 1 ≤ a) (hap : 3296 ≤ (a : ℝ) * S.beta)
@@ -81,12 +80,12 @@ theorem exists_planar_scalar_and_insertion
                 (1 + V / s ^ 2)⁻¹ * (q 0 ^ 2 + q 1 ^ 2) +
                 C * (h ^ 2 / s ^ 4 + Real.log s / s ^ 2) ∧
             z ⬝ᵥ (A' *ᵥ z) ≤ Y + C' * (d + Real.log s / (ν * s)) := by
-  obtain ⟨x₀,hi⟩ := exists_planar_trial_insertion plane S E hcross hS P hmix
+  obtain ⟨x₀,hi⟩ := exists_planar_trial_insertion plane S hS P hmix
     a B b ha hap hB hb hc₁ hC₁
   refine ⟨x₀,fun x hx => ?_⟩
   obtain ⟨C',M',s',hC',hM',hs',hins⟩ := hi x hx
   obtain ⟨c,C,M,s₀,hc,hC,hM,_,hscalar⟩ := exists_planar_scalar_at_width
-    plane S E hcross hS P a ha (by linarith only [hap]) x B b hB hb hc₁
+    plane S hS P a ha (by linarith only [hap]) x B b hB hb hc₁
   refine ⟨c,C,C',max M M',max s₀ s',hc,hC,hC',hM.trans_le (le_max_left _ _),
     hs'.trans (le_max_right _ _),?_⟩
   intro k n k' l ν hν r R L R' h Q U hν₀ g g' A s d A' hs hd hscale hscale' hr hr' hL hL' hh hh'

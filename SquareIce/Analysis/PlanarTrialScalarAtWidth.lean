@@ -1,3 +1,4 @@
+import SquareIce.Components.O1PhysicalCrossingInterface
 import SquareIce.Analysis.PlanarTrialSymmetryScalar
 import SquareIce.Analysis.PlanarLongLeading
 
@@ -33,8 +34,7 @@ theorem exists_planar_scalar_at_width
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
-    (E : CrossingArmTails Environment Lattice Lattice plane.model.π)
-    (hcross : TorusLimit.O1AECount.AEInterface plane.model E) (hS : CoherentE3Input plane.model)
+    (hS : CoherentE3Input plane.model)
     (P : ActualUniformDKKLMCircuitInput plane.model)
     (a : ℕ) (ha : 1 ≤ a) (hpower : 16 ≤ (a : ℝ) * S.beta)
     (x B b : ℕ) (hB : 4 ≤ B) (hb : 4 * B + 4 ≤ 2 * b)
@@ -72,6 +72,9 @@ theorem exists_planar_scalar_at_width
           (1 + V / s ^ 2) * ((p 0) ^ 2 + (p 1) ^ 2) +
             (1 + V / s ^ 2)⁻¹ * ((q 0) ^ 2 + (q 1) ^ 2) +
             C * (h ^ 2 / s ^ 4 + Real.log s / s ^ 2) := by
+  let E := UnpinnedDKKLM.toCrossingArmTails S
+  have hcross := O1PhysicalNesting.CommonPlane.UnpinnedSource.aeInterface S
+    (SquareIce.ComponentBandBridge.RealPlanarRadiusCutoff.ae_finiteComponentAt_of_source S)
   obtain ⟨c, C₀, hc, hC₀, hlead⟩ :=
     exists_uniform_planar_leading_bounds S E hcross hS P a ha (by linarith only [hpower])
   obtain ⟨s₁, M₁, _, _, hproj⟩ := hlead x b hc₁
