@@ -209,6 +209,16 @@ import SquareIce.Analysis.PlanarCovarianceMoments
 import SquareIce.Analysis.PlanarCovarianceIsometry
 import SquareIce.Analysis.PlanarCovarianceComparison
 import SquareIce.Analysis.PlanarCovariance
+import SquareIce.Analysis.PlanarCorrectorMaximum
+import SquareIce.Analysis.PlanarCorrectorSummability
+import SquareIce.Analysis.PlanarCorrectorExit
+import SquareIce.Analysis.PlanarCorrectorComparison
+import SquareIce.Analysis.PlanarCurrentClock
+import SquareIce.Analysis.PlanarCurrentExponential
+import SquareIce.Analysis.PlanarCurrentMaximal
+import SquareIce.Analysis.PlanarCurrentReversal
+import SquareIce.Analysis.PlanarCurrentCrossing
+import SquareIce.Analysis.PlanarCurrentCommon
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison
@@ -696,6 +706,7 @@ import SquareIce.Probability.IndependentClockSkeleton
 import SquareIce.Probability.RateTwoFixedTime
 import SquareIce.Probability.ErlangArrivalLaws
 import SquareIce.Probability.ExponentialMean
+import SquareIce.Probability.StoppedExponential
 import SquareIce.Probability.ExponentialRestart
 import SquareIce.Probability.TiledCorrectorIndependentExpDynkin
 import SquareIce.Probability.SubordinatedFixedTimeMartingale

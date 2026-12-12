@@ -1866,9 +1866,16 @@ for the three directions and the off-diagonal entry. We identify
 clock and prove the [fourth-moment series and maximal jump limit](../../SquareIce/Analysis/PlanarJumpSummability.lean).
 We check these results in [PlanarMainAudit](../../tests/square_ice/PlanarMainAudit.lean).
 
-The remaining drift estimate concerns the supremum of the integrated
-divergence. The time integral is signed, so the monotonicity argument
-for the bracket does not apply.
+We prove the [maximal exponential inequality](../../SquareIce/Analysis/PlanarCurrentCrossing.lean)
+for the integrated divergence on a grid and [transfer it to the common law](../../SquareIce/Analysis/PlanarCurrentCommon.lean).
+We integrate the exponential over each holding time, stop at the first
+crossing, and account for crossings between successive jumps. We still
+need to sum the bounds after truncating the residual and drift currents.
+
+We prove the [almost sure spatial bound](../../SquareIce/Analysis/PlanarCorrectorSummability.lean)
+and [compare the paths up to the first exit](../../SquareIce/Analysis/PlanarCorrectorComparison.lean).
+For removal of the corrector we require the compensated maximum to be
+bounded in probability and the scaled drift to vanish in probability.
 
 ### O7 — Whitt-internal tightness, optional Aldous alternative and J1 corrector conversion
 
@@ -2000,7 +2007,7 @@ scope record is not a Lean proof of the input.
 
 ## 6. Immediate implementation targets
 
-1. In [Step 1 of Theorem 1.1](../../paper/main.tex#L4203), prove the summability of the drift error on the common probability space. This requires maximal control of the divergence integrals and a concentration estimate for the bounded part of the residual, or equivalent bounds.
+1. In [Step 1 of Theorem 1.1](../../paper/main.tex#L4203), prove the summability of the drift error on the common probability space. Apply the maximal inequality in O6 to the truncated current and control the remainder.
 2. Identify the predictable covariations of the quenched corrected martingales with the three occupation integrals whose summability we prove in O6.
 3. Verify the hypotheses of the martingale limit theorem. Remove the corrector, disintegrate over the auxiliary variables and extend convergence from dyadic times to all times.
 

@@ -4,6 +4,8 @@ import SquareIce.Analysis.PlanarOmittedSummability
 import SquareIce.Analysis.PlanarBracketQuenched
 import SquareIce.Analysis.PlanarJumpSummability
 import SquareIce.Analysis.PlanarLocalLimit
+import SquareIce.Analysis.PlanarCorrectorComparison
+import SquareIce.Analysis.PlanarCurrentCommon
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -108,3 +110,49 @@ set_option warningAsError true
 
 -- PlanarLocalLimit
 #print axioms SquareIce.FiniteCell.ShortInterval.rectangular_annealed_second_moments
+
+-- PlanarCorrectorMaximum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCorrectorEvent_le
+
+-- PlanarCorrectorSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_corrector_event
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_corrector_maximum
+
+-- PlanarCorrectorExit
+#print axioms SquareIce.FiniteCell.ShortInterval.commonVector_qmart
+#print axioms SquareIce.FiniteCell.ShortInterval.common_exit_subset
+#print axioms SquareIce.FiniteCell.ShortInterval.common_walk_comparison
+
+-- PlanarCorrectorComparison
+#print axioms SquareIce.FiniteCell.ShortInterval.eventually_one_le_planarSpatialScale
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_walk_comparison
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_remove_corrector
+
+-- PlanarCurrentClock
+#print axioms SquareIce.FiniteCell.ShortInterval.currentScore_at_time
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_currentScore_of_forward_excess
+
+-- PlanarCurrentExponential
+#print axioms SquareIce.FiniteCell.ShortInterval.current_exponential_step
+#print axioms SquareIce.FiniteCell.ShortInterval.currentScore_one_le
+
+-- PlanarCurrentMaximal
+#print axioms SquareIce.FiniteCell.ShortInterval.currentScore_crossing_le
+
+-- PlanarCurrentReversal
+#print axioms SquareIce.FiniteCell.ShortInterval.lintegral_backward_endpoint_bracket_le_adjoint
+#print axioms SquareIce.FiniteCell.ShortInterval.backward_bracket_crossing_le
+#print axioms SquareIce.FiniteCell.ShortInterval.divergence_bracket_crossing_le
+
+-- PlanarCurrentCrossing
+#print axioms SquareIce.FiniteCell.ShortInterval.forward_current_exponential_le
+#print axioms SquareIce.FiniteCell.ShortInterval.divergence_bracket_exponential_le
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_qfreed
+
+-- PlanarCurrentCommon
+#print axioms SquareIce.FiniteCell.ShortInterval.common_qfreed
+
+-- Exponential holding times and first crossings
+#print axioms SquareIce.Probability.expMeasure_laplace
+#print axioms SquareIce.Probability.stoppedExponential_step
+#print axioms SquareIce.Probability.exponential_crossing_le

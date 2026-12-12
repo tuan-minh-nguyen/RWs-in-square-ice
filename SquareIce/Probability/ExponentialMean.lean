@@ -146,6 +146,24 @@ theorem integral_id_expMeasure_two :
 theorem integrable_id_expMeasure_two : Integrable id (expMeasure (2 : ℝ)) :=
   integrable_id_expMeasure_of_pos (by norm_num)
 
+/-- Laplace transform of a holding time. The parameter may be negative
+as long as the resulting exponential rate stays positive. -/
+theorem expMeasure_laplace {r c : ℝ} (hr : 0 < r) (hc : 0 < r + c) :
+    Integrable (fun x => exp (-(c * x))) (expMeasure r) ∧
+      (∫ x, exp (-(c * x)) ∂expMeasure r) = r / (r + c) := by
+  have h : (∫ x, exp (-(c * x)) ∂expMeasure r) = r / (r + c) := by
+    have h₁ := integral_pow_expMeasure_of_pos hc 0
+    rw [integral_expMeasure_eq_setIntegral_aux hc] at h₁
+    simp only [pow_zero, mul_one, Nat.factorial_zero, Nat.cast_one, div_one] at h₁
+    rw [integral_expMeasure_eq_setIntegral_aux hr]
+    have he (x : ℝ) : r * exp (-(r * x)) * exp (-(c * x)) =
+        r / (r + c) * ((r + c) * exp (-((r + c) * x))) := by
+      rw [mul_assoc, ← exp_add, ← neg_add, ← add_mul]
+      field_simp
+    simp_rw [he]
+    rw [integral_const_mul, h₁, mul_one]
+  exact ⟨Integrable.of_integral_ne_zero (by rw [h]; exact (div_pos hr hc).ne'), h⟩
+
 end
 
 end SquareIce.Probability
