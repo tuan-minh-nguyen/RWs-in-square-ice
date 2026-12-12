@@ -28,6 +28,32 @@ lemma eq_zero_or_one_of_two_mul_eq_even {s : ℝ} {m : ℤ}
     norm_num at heq
     linarith
 
+private lemma unit_step_bounds {a b : ℤ} {s : ℝ}
+    (hab : b = a + 1 ∨ b = a - 1) (hs : 0 < s) (hs' : s < 1) :
+    (min a b : ℤ) < (1 - s) * a + s * b ∧
+      (1 - s) * a + s * b < ((min a b + 1 : ℤ) : ℝ) := by
+  rcases hab with h | h <;> subst b
+  · rw [min_eq_left (by omega : a ≤ a + 1)]
+    push_cast
+    rw [show (1 - s) * (a : ℝ) + s * (a + 1) = a + s by ring]
+    exact ⟨lt_add_of_pos_right _ hs, add_lt_add_right hs' _⟩
+  · rw [min_eq_right (by omega : a - 1 ≤ a)]
+    push_cast
+    rw [show (1 - s) * (a : ℝ) + s * (a - 1) = a - s by ring, sub_add_cancel]
+    exact ⟨sub_lt_sub_left hs' _, sub_lt_self _ hs⟩
+
+private lemma unit_step_sum_eq {a b c d : ℤ} {s t : ℝ}
+    (hab : b = a + 1 ∨ b = a - 1) (hcd : d = c + 1 ∨ d = c - 1)
+    (hs : 0 < s) (hs' : s < 1) (ht : 0 < t) (ht' : t < 1)
+    (heq : (1 - s) * a + s * b = (1 - t) * c + t * d) :
+    a + b = c + d := by
+  have h := unit_step_bounds hab hs hs'
+  have k := unit_step_bounds hcd ht ht'
+  rw [heq] at h
+  have h₁ : min a b < min c d + 1 := by exact_mod_cast h.1.trans k.2
+  have h₂ : min c d < min a b + 1 := by exact_mod_cast k.1.trans h.2
+  omega
+
 lemma eq_endpoint_of_even_mem_diagonal_segment {p u z : ℤ × ℤ}
     (huz : DiagonalAdjacent u z) (hu : EvenFace u) (hp : EvenFace p)
     (hmem : Pick.toReal p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z)) :
@@ -47,52 +73,31 @@ lemma eq_endpoint_of_even_mem_diagonal_segment {p u z : ℤ × ℤ}
   have hesumNeg : Even (u.1 + u.2 - (p.1 + p.2)) := by
     simpa only [neg_sub] using hesum.neg
   have hedifNeg : Even (u.1 - u.2 - (p.1 - p.2)) := by
-    rw [show u.1 - u.2 - (p.1 - p.2) = -(p.1 - p.2 - (u.1 - u.2)) by ring]
-    exact hedif.neg
-  rcases huz with ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩
-  all_goals
-    rw [huz1] at hx
-    rw [huz2] at hy
-    have hs01 : s = 0 ∨ s = 1 := by
-      first
-      | (apply eq_zero_or_one_of_two_mul_eq_even
-          (m := p.1 + p.2 - (u.1 + u.2)) hesum hs
-         push_cast at hx hy ⊢
-         nlinarith)
-      | (apply eq_zero_or_one_of_two_mul_eq_even
-          (m := u.1 + u.2 - (p.1 + p.2)) hesumNeg hs
-         push_cast at hx hy ⊢
-         nlinarith)
-      | (apply eq_zero_or_one_of_two_mul_eq_even
-          (m := p.1 - p.2 - (u.1 - u.2)) hedif hs
-         push_cast at hx hy ⊢
-         nlinarith)
-      | (apply eq_zero_or_one_of_two_mul_eq_even
-          (m := u.1 - u.2 - (p.1 - p.2)) hedifNeg hs
-         push_cast at hx hy ⊢
-         nlinarith)
-  all_goals
-    rcases hs01 with hs0 | hs1
-    · left
-      apply Prod.ext
-      · have hx0 : (p.1 : ℝ) = u.1 := by rw [hs0] at hx; push_cast at hx ⊢; nlinarith
-        exact_mod_cast hx0
-      · have hy0 : (p.2 : ℝ) = u.2 := by rw [hs0] at hy; push_cast at hy ⊢; nlinarith
-        exact_mod_cast hy0
-    · right
-      apply Prod.ext
-      · have hx1 : (p.1 : ℝ) = z.1 := by
-          rw [hs1] at hx
-          rw [huz1]
-          push_cast at hx ⊢
-          nlinarith
-        exact_mod_cast hx1
-      · have hy1 : (p.2 : ℝ) = z.2 := by
-          rw [hs1] at hy
-          rw [huz2]
-          push_cast at hy ⊢
-          nlinarith
-        exact_mod_cast hy1
+    simpa only [neg_sub] using hedif.neg
+  have hs01 : s = 0 ∨ s = 1 := by
+    rcases huz with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
+    all_goals
+      rw [h₁] at hx
+      rw [h₂] at hy
+      push_cast at hx hy
+    · apply eq_zero_or_one_of_two_mul_eq_even hesum hs
+      push_cast
+      linear_combination hx + hy
+    · apply eq_zero_or_one_of_two_mul_eq_even hesumNeg hs
+      push_cast
+      linear_combination -hx - hy
+    · apply eq_zero_or_one_of_two_mul_eq_even hedif hs
+      push_cast
+      linear_combination hx - hy
+    · apply eq_zero_or_one_of_two_mul_eq_even hedifNeg hs
+      push_cast
+      linear_combination hy - hx
+  rcases hs01 with h | h
+  · left
+    simpa [h, Pick.toReal, Prod.ext_iff] using heq.symm
+  · right
+    simpa [h, Pick.toReal, Prod.ext_iff] using heq.symm
+
 lemma coord_eq_of_sub_parameter {a b : ℤ} {s t : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
     (h : ((a - b : ℤ) : ℝ) = s - t ∨ ((a - b : ℤ) : ℝ) = t - s) :
@@ -190,55 +195,11 @@ lemma even_diagonal_segment_intersection_eq_endpoint_or_same
   have hy := congrArg Prod.snd heq
   simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
     Prod.smul_snd, smul_eq_mul] at hx hy
+  refine Or.inr (Or.inr (eq_or_swap_of_diagonal_midpoint huz hvw hu hv ?_))
   rw [diagonalAdjacent_iff_coords] at huz hvw
-  obtain ⟨a, ha⟩ := hu
-  obtain ⟨b, hb⟩ := hv
-  rcases huz with ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ <;>
-    rcases hvw with ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩
-  all_goals
-    rw [huz1, hvw1] at hx
-    rw [huz2, hvw2] at hy
-    first
-    | (have h1 : u.1 = v.1 := coord_eq_of_sub_parameter hslo hslt htlo htlt (by
-          first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-       have h2 : u.2 = v.2 := coord_eq_of_sub_parameter hslo hslt htlo htlt (by
-          first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-       have huv : u = v := Prod.ext h1 h2
-       have hzw : z = w := Prod.ext (by omega) (by omega)
-       exact Or.inr (Or.inr (Or.inl ⟨huv, hzw⟩)))
-    | (have h1 : z.1 = v.1 := by
-        first
-        | (have h1' : v.1 - u.1 = 1 := coord_sub_eq_one_of_add_parameter
-            hslo hslt htlo htlt (by push_cast at hx hy ⊢; nlinarith)
-           omega)
-        | (have h1' : u.1 - v.1 = 1 := coord_sub_eq_one_of_neg_add_parameter
-            hslo hslt htlo htlt (by push_cast at hx hy ⊢; nlinarith)
-           omega)
-       have h2 : z.2 = v.2 := by
-        first
-        | (have h2' : v.2 - u.2 = 1 := coord_sub_eq_one_of_add_parameter
-            hslo hslt htlo htlt (by push_cast at hx hy ⊢; nlinarith)
-           omega)
-        | (have h2' : u.2 - v.2 = 1 := coord_sub_eq_one_of_neg_add_parameter
-            hslo hslt htlo htlt (by push_cast at hx hy ⊢; nlinarith)
-           omega)
-       have hzv : z = v := Prod.ext h1 h2
-       have huw : u = w := Prod.ext (by omega) (by omega)
-       exact Or.inr (Or.inr (Or.inr ⟨huw, hzv⟩)))
-    | (exfalso
-       first
-       | (have h1 : u.1 = v.1 := coord_eq_of_sub_parameter hslo hslt htlo htlt (by
-             first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-          have h2 := coord_diff_eq_one_of_add_parameter
-            (a := v.2) (b := u.2) hslo hslt htlo htlt (by
-              first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-          omega)
-       | (have h1 : u.2 = v.2 := coord_eq_of_sub_parameter hslo hslt htlo htlt (by
-             first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-          have h2 := coord_diff_eq_one_of_add_parameter
-            (a := v.1) (b := u.1) hslo hslt htlo htlt (by
-              first | (left; push_cast at hx hy ⊢; nlinarith) | (right; push_cast at hx hy ⊢; nlinarith))
-          omega))
+  apply Prod.ext
+  · exact unit_step_sum_eq (by omega) (by omega) hslo hslt htlo htlt hx
+  · exact unit_step_sum_eq (by omega) (by omega) hslo hslt htlo htlt hy
 
 /-- Two same-parity diagonal segments meeting at all have a common endpoint. -/
 lemma common_endpoint_of_even_diagonal_segment_intersection
@@ -332,7 +293,7 @@ namespace SquareIce
 lemma agreementCircuitPolygon_injectiveDiagonalCycle {h : ℤ × ℤ → ℤ} {κ : ℤ}
     {γ : List (ℤ × ℤ)} (C : SignedAgreementCircuit h κ γ) :
     InjectiveDiagonalCycle (agreementCircuitPolygon C) := by
-  letI : NeZero γ.dropLast.length := ⟨by
+  let : NeZero γ.dropLast.length := ⟨by
     simp only [List.length_dropLast, ne_eq]
     have := C.2.2.2
     omega⟩
@@ -374,7 +335,7 @@ lemma exists_original_edge_of_mem_agreementCircuitPolygon_boundary
     (hp : p ∈ (agreementCircuitPolygon C).boundary) :
     ∃ k : ℕ, ∃ hk : k + 1 < γ.length,
       p ∈ segment ℝ (Pick.toReal γ[k]) (Pick.toReal γ[k + 1]) := by
-  letI : NeZero γ.dropLast.length := ⟨by
+  let : NeZero γ.dropLast.length := ⟨by
     simp only [List.length_dropLast, ne_eq]
     have := C.2.2.2
     omega⟩
@@ -464,7 +425,7 @@ lemma winding_eq_zero_of_outside_source
     (C : SignedAgreementCircuit h κ γ) (hann : CircuitInAnnulus seed r R γ)
     {z : ℤ × ℤ} (hz : z ∉ centeredFaceBox seed R) :
     (agreementCircuitPolygon C).winding (Pick.toReal z) = 0 := by
-  letI : NeZero γ.dropLast.length := ⟨by
+  let : NeZero γ.dropLast.length := ⟨by
     simp only [List.length_dropLast, ne_eq]
     have := C.2.2.2
     omega⟩
