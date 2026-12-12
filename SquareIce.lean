@@ -96,6 +96,7 @@ import SquareIce.Analysis.CellCenteredStreamEnergy
 import SquareIce.Analysis.LocalRegularizationMoment
 import SquareIce.Analysis.RealPlanarBandRegularization
 import SquareIce.Analysis.PlanarShortRadiusComparison
+import SquareIce.Analysis.PlanarEnergyIncrement
 import SquareIce.Analysis.PlanarLongCellComparison
 import SquareIce.Analysis.PlanarLongTransverseEnergy
 import SquareIce.Analysis.PlanarLongBandMoment
@@ -135,6 +136,7 @@ import SquareIce.Analysis.PlanarMassiveScales
 import SquareIce.Analysis.PlanarMassiveStencil
 import SquareIce.Analysis.PlanarMassiveSummation
 import SquareIce.Analysis.PlanarMassiveTail
+import SquareIce.Analysis.PlanarRateGauge
 import SquareIce.Analysis.PlanarScaleComparison
 import SquareIce.Analysis.PlanarScaleGrowth
 import SquareIce.Analysis.PlanarScaleIteration
@@ -765,7 +767,9 @@ import SquareIce.Analysis.RowBandPhysicalResponse
 import SquareIce.Probability.CompletedArrivalStoppedModulus
 import SquareIce.Probability.BoundedFreedmanRunningMaximum
 import SquareIce.Analysis.ComplexCellContinuation
+import SquareIce.Analysis.ComplexCellUniformBound
 import SquareIce.Analysis.GridComplexCellContinuation
+import SquareIce.Analysis.GridComplexCellBound
 import SquareIce.Probability.PhysicalNormalizedDiagonalBracket
 import SquareIce.Components.ComponentNormalizedGlobalGradient
 import SquareIce.InfiniteVolume.PhaseNormClosureTransference

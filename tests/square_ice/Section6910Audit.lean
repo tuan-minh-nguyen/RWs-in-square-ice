@@ -1,0 +1,18 @@
+import SquareIce.Analysis.PlanarEnergyIncrement
+import SquareIce.Analysis.PlanarRateGauge
+import SquareIce.Analysis.GridComplexCellBound
+
+set_option autoImplicit false
+set_option warningAsError true
+
+-- Proposition 6.9
+#print axioms SquareIce.FiniteCell.ShortInterval.planarCumulativeEnergy_sub
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_energy_increment
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_gauge
+
+-- Lemma 6.10
+#print axioms SquareIce.Analysis.ComplexCellContinuation.exists_residual_bound
+#print axioms SquareIce.Analysis.ComplexCellContinuation.realDatumForm_le
+#print axioms SquareIce.Analysis.GridComplexCellContinuation.gridDatumForm_differentiableOn
+#print axioms SquareIce.Analysis.GridComplexCellContinuation.gridDatumForm_ofReal
+#print axioms SquareIce.Analysis.GridComplexCellContinuation.gridCoarseContinuation_uniform_bound
