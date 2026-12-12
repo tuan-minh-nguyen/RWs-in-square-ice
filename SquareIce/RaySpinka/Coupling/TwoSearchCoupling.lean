@@ -46,9 +46,9 @@ def independent (D E : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height0
   (PMF.uniformOfFintype (Height01 D)).bind fun h =>
     (PMF.uniformOfFintype (Height01 E)).map fun k => (h,k)
 
-/-- Both height marginals, the exterior independence required for the
-colourings, and the agreement event refer to the same sample. -/
-structure JointLaw (D E : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)]
+/-- We record both marginal laws and independence from the signed exterior
+after averaging over the first observation. -/
+structure ExteriorLaw (D E : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)]
     [Fintype (Height01 E)] [Nonempty (Height01 E)]
     (hE : FiniteSimplyConnected E) (ha : a ∉ E) (root : Lattice) where
   law : PMF (Height01 D × Height01 E)
@@ -68,6 +68,12 @@ structure JointLaw (D E : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Heig
   domain_independence :
     law.map (fun z => (firstDomain hE ha root z.1, z.2)) =
       (independent D E).map (fun z => (firstDomain hE ha root z.1, z.2))
+
+/-- For the single attempt we also have agreement inside a zero boundary. -/
+structure JointLaw (D E : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)]
+    [Fintype (Height01 E)] [Nonempty (Height01 E)]
+    (hE : FiniteSimplyConnected E) (ha : a ∉ E) (root : Lattice)
+    extends ExteriorLaw D E hE ha root where
   agree : ∀ z ∈ law.support, ∀ I, covers root I (firstDomain hE ha root z.1, z.2) →
     ∀ v ∈ I, extendColor D (heightToColor D z.1) v = extendColor E (heightToColor E z.2) v
 
@@ -84,7 +90,7 @@ theorem nonempty_jointLaw (hED : E ⊆ D) (hD : ExteriorConnected D)
   obtain ⟨hl, hr, _⟩ := continuationLaw_marginals hE haE root next h₁ h₂
   obtain ⟨hL, hR, hInd⟩ := continuationLaw_color_marginals hE haE root hD hExt
     a ha haE E (Set.Subset.refl _) next h₁ h₂
-  refine ⟨⟨continuationLaw hE haE root next, hl, hr, hL, hR, hInd, ?_, ?_⟩⟩
+  refine ⟨⟨⟨continuationLaw hE haE root next, hl, hr, hL, hR, hInd, ?_⟩, ?_⟩⟩
   · rw [continuationLaw_observation hE haE root next h₁ h₂ (fun ρ => ρ.1.1)
       (firstDomain hE haE root) (recorded_domain hE haE root)]
     simp only [independent, PMF.map_bind, PMF.bind_map, PMF.map_comp, Function.comp_def]

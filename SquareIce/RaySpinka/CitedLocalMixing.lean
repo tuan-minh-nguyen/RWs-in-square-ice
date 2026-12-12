@@ -1,9 +1,10 @@
+import SquareIce.RaySpinka.Finite.ExplorationLaw
 import SquareIce.RaySpinka.Finite.SourceDiamonds
 
 /-! # From finite exploration to the whole-box estimate
 
-We follow Ray–Spinka, §4.2, equations (4.7) and (4.8). We assume the
-finite exploration, exterior independence and two conditional estimates.
+We follow Ray–Spinka, §4.2, equations (4.7) and (4.8). We require both
+conditional estimates for the same finite exploration.
 We prove the power bound on disagreement and pass to the full-plane law
 whenever the larger diamond laws converge. -/
 
@@ -21,38 +22,10 @@ open ProtectedIteration.ProcessInputs
 
 noncomputable section
 
-/-- The finite source experiment on the two constant-even-boundary diamonds.
-The filtration is on the exploration history, which carries the retained
-domains and the first common-interior success. -/
-structure RaySpinkaExploration (t n N C₀ : ℕ) (C c b : ℝ) where
-  law : PMF (Fin N)
-  large : Fin N → Coloring (squareLatticeModel (largeSourceDomain t n) 0 1)
-  small : Fin N → Coloring (squareLatticeModel (smallSourceDomain t) 0 1)
-  large_marginal : law.map large = squareLatticeUniformLaw (largeSourceDomain t n)
-    (by decide : (0 : ZMod 3) ≠ 1)
-  small_marginal : law.map small = squareLatticeUniformLaw (smallSourceDomain t)
-    (by decide : (0 : ZMod 3) ≠ 1)
-  exterior_independence :
-    ∀ (f : (↥((↑(largeSourceDomain t n) : Set Lattice) \
-          ↑(smallSourceDomain t)) → ZMod 3) → ℝ)
-      (g : Coloring (squareLatticeModel (smallSourceDomain t) 0 1) → ℝ),
-      Coupling.expect law (fun ω => f (fun z =>
-        extendColor (largeSourceDomain t n) (large ω) z.1) * g (small ω)) =
-      Coupling.expect law (fun ω => f (fun z =>
-        extendColor (largeSourceDomain t n) (large ω) z.1)) *
-      Coupling.expect law (fun ω => g (small ω))
-  history : Filtration ℕ (inferInstance : MeasurableSpace (Fin N))
-  retained : ℕ → Fin N → Option (Finset Lattice)
-  success : ℕ → Fin N → Prop
-  initial : ∀ ω, retained 0 ω = some (smallSourceDomain t)
-  nested : ∀ i ω D, retained (i + 1) ω = some D →
-    ∃ E, retained i ω = some E ∧ D ⊆ E
-  retained_measurable : ∀ (i : ℕ) (A : Set (Option (Finset Lattice))),
-    MeasurableSet[history i] (retained i ⁻¹' A)
-  success_measurable : ∀ i, MeasurableSet[history i] {ω | success i ω}
-  common_interior : ∀ i ω D, success i ω → retained i ω = some D →
-    ∀ z ∈ D, extendColor (largeSourceDomain t n) (large ω) z =
-      extendColor (smallSourceDomain t) (small ω) z
+/-- For the two diamonds we require the conditional bounds on loss of
+scale and on success within two iterations for one exploration law. -/
+structure RaySpinkaExploration (t n N C₀ : ℕ) (C c b : ℝ)
+    extends ExplorationLaw (largeSourceDomain t n) (smallSourceDomain t) N where
   loss_bound : ∀ i, ∀ᵐ ω ∂(law.toMeasure.trim (history.le i)), ∀ u : ℕ,
     (condExpKernel law.toMeasure (history i) ω).real
       {ω' | 2 * u + 1 ≤ sourceLoss 0 retained i ω'} ≤ C * Real.exp (-c * u)

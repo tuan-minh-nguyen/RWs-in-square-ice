@@ -85,7 +85,7 @@ We use Lean 4.33.1 with the dependencies pinned in
 | [Proposition 3.9 · Band moments](paper/main.tex#L1294) | **Formalised from cited inputs.** We prove the $2p$-moment bounds for real bands and cumulative cutoffs of the filled planar region, with constants uniform over all faces. [Lean](SquareIce/Components/RealPlanarRadiusMoments.lean) |
 | [Corollary 3.10 · Cutoff covariance range](paper/main.tex#L1327) | **Formalised for the square-ice limit.** Using invariance under bounded-component flips, we prove that the conditional and unconditional mean of the product vanish at separations greater than the planar-radius cutoff. [Lean](SquareIce/Components/EvenTorusPlanarRadiusIndependence.lean) |
 | [Proposition 3.11 · Local reconstruction](paper/main.tex#L1460) | **Formalised from cited inputs.** We recover the real-annulus event and, on that event, the planar component, its fill, its radius and its potential from the phase and the arrows in the observation box. We obtain the conditional failure bound at either phase from the cited continuous arm estimate. [Lean](SquareIce/Components/PhaseLocalReconstruction.lean) |
-| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from cited inputs.** Using the finite Ray–Spinka exploration and its conditional estimates, we prove agreement on the whole observation box with polynomial error, pass to the rectangular-limit law, and obtain the conditional covariance bound for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean) · [Ray–Spinka, §4.2](https://arxiv.org/html/2004.00028v1#S4.SS2) |
+| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from cited inputs.** We construct the [finite exploration](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L125-L127). Using the two conditional estimates, we prove agreement on the whole observation box with polynomial error, pass to the rectangular-limit law, and obtain the conditional covariance bound for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean) · [Ray–Spinka, §4.2](https://arxiv.org/html/2004.00028v1#S4.SS2) |
 | [Proposition 4.1 · Resolvent representation of the massive response](paper/main.tex#L1692) | **Formalised for a stationary arrow law with almost surely finite components.** We identify the full corrector on the checkerboard-phase law with the lift of the resolvent corrector and obtain the factor of two in the response. [Lean](SquareIce/InfiniteVolume/PhaseFullMassiveResponse.lean) |
 | [Proposition 4.2 · Massive response](paper/main.tex#L1716) | **Formalised on the checkerboard-phase law.** We prove the variational formula and inverse-square-root bound for the bounded skew-adjoint operators in the proposition. From the masked height increments of Section 3, we obtain strong convergence of the planar-radius stream operators and convergence of the forcing and response at fixed positive mass. [Response](SquareIce/InfiniteVolume/PhaseMassiveStreamResponse.lean) · [Planar-radius limit](SquareIce/InfiniteVolume/PlanarRadiusMassiveStreamLimit.lean) |
 | [Lemma 4.3 · Two stream estimates](paper/main.tex#L1752) | **Formalised on the checkerboard-phase law.** We prove the centered-height and height-increment bounds for fourth-integrable inputs. The operator agrees with the bounded-stream definition on their common domain. [Lean](SquareIce/InfiniteVolume/PhaseStreamEstimates.lean) |
@@ -180,10 +180,8 @@ and Corollary 1.2.
 | [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean#L476-L479) | Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), §2.1, [Definition 2.1](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault1), [(3)](https://arxiv.org/html/2603.06268v1#S2.E3), p. 7, and the [paragraph after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2), p. 8. | We assume weak convergence to $\pi$ of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
 | [Translation invariance of the colouring limit](SquareIce/RaySpinka/Section3ColoringLimit.lean#L28-L32) | Ray–Spinka, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [argument for lattice automorphisms following the theorem](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume that the weak limit of the uniform colourings on diamonds of radius $2(n+2)$ with boundary colour $0$ is invariant under lattice translations. |
 | [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws of maximal entropy, with the entropy criterion stated in [Lean](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). |
-| [Finite exploration](SquareIce/RaySpinka/CitedLocalMixing.lean#L27-L55) | Ray–Spinka, [§4.2, proof of Theorem 3.1](https://arxiv.org/html/2004.00028v1#S4.SS2), pp. 15–16, [Step 1](https://arxiv.org/html/2004.00028v1#S4.SS2.p4), [Step 2](https://arxiv.org/html/2004.00028v1#S4.SS2.p5) and [Step 3](https://arxiv.org/html/2004.00028v1#S4.SS2.p6). | We assume a coupling of the two uniform laws with nested domains and agreement on the common interior at success. |
-| [Independence from the exterior](SquareIce/RaySpinka/CitedLocalMixing.lean#L35-L43) | Ray–Spinka, §4.2, [Step 1](https://arxiv.org/html/2004.00028v1#S4.SS2.p4), p. 16, and the [independence argument](https://arxiv.org/html/2004.00028v1#S4.SS2.p9) before [(4.6)](https://arxiv.org/html/2004.00028v1#S4.E6), p. 17. | We assume that the colouring on the smaller domain is independent of the colours revealed outside it in the larger domain. |
-| [Decrease of the dyadic scale](SquareIce/RaySpinka/CitedLocalMixing.lean#L56-L58) | Ray–Spinka, [Corollary 4.2](https://arxiv.org/html/2004.00028v1#S4.Thmthm2), p. 9, and §4.2, [proof](https://arxiv.org/html/2004.00028v1#S4.SS2.p11.2) of [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7), p. 17. | Given the exploration up to iteration $i$, we assume that the probability of a decrease of at least $2u+1$ in the next iteration is at most $B e^{-cu}$ for every integer $u\ge0$. |
-| [Success within two iterations](SquareIce/RaySpinka/CitedLocalMixing.lean#L59-L62) | Ray–Spinka, [Corollary 4.3](https://arxiv.org/html/2004.00028v1#S4.Thmthm3), p. 10, and [§4.2, two successive iterations](https://arxiv.org/html/2004.00028v1#S4.SS2.p12), pp. 17–18, especially [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8) and the [following paragraph](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2), p. 18. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a conditional probability of success of at least $b$ within the next two iterations. |
+| [Decrease of the dyadic scale](SquareIce/RaySpinka/CitedLocalMixing.lean#L29-L31) | Ray–Spinka, [Corollary 4.2](https://arxiv.org/html/2004.00028v1#S4.Thmthm2), p. 9, and §4.2, [proof](https://arxiv.org/html/2004.00028v1#S4.SS2.p11.2) of [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7), p. 17. | Given the exploration up to iteration $i$, we assume that the probability of a decrease of at least $2u+1$ in the next iteration is at most $B e^{-cu}$ for every integer $u\ge0$. |
+| [Success within two iterations](SquareIce/RaySpinka/CitedLocalMixing.lean#L32-L35) | Ray–Spinka, [Corollary 4.3](https://arxiv.org/html/2004.00028v1#S4.Thmthm3), p. 10, and [§4.2, two successive iterations](https://arxiv.org/html/2004.00028v1#S4.SS2.p12), pp. 17–18, especially [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8) and the [following paragraph](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2), p. 18. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a conditional probability of success of at least $b$ within the next two iterations. |
 | [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L39-L43) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
 | [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L44-L50) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
 
@@ -201,20 +199,23 @@ For the underlying results, see Sheffield, *Random Surfaces*,
 and Chandgotia, Peled, Sheffield and Tassy,
 [Theorem 1.2, p. 4](https://arxiv.org/html/1810.10124v4#S1.Thmthm2).
 
-**Finite exploration.** For [one coupling attempt](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L70)
-we prove both uniform marginals, independence from the exterior and a
-[bound on disagreement](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L39-L50).
-For the repeated exploration we assume all four properties in the table
-for one coupling at the origin on two nested diamonds of radii
-$2\lfloor t/8\rfloor$ and $2(t+n+2)$, with $t\ge16$ and $n\ge0$.
-The constants $B\ge1$, $c>0$, $N_0\ge1$ and $0<b<1$ are uniform in $t,n$.
-We measure the dyadic scale
-by $1+\max j$ over integers $j\ge0$ for which the retained domain contains
-the box of radius $2^j$ centred at the origin. We set the scale to zero if no such box exists.
-In [§4.2, p. 15](https://arxiv.org/html/2004.00028v1#S4.SS2.p1), Ray and Spinka
-choose the smaller domain $\Lambda_n^{\mathrm e}$. We assume the adaptation
-of their construction to these diamonds. In Lean we prove the estimate for
-the entire box and local mixing for the rectangular limit.
+**Finite exploration.** We [construct the repeated exploration](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L125-L127)
+at the origin on two diamonds of radii $2\lfloor t/8\rfloor$ and $2(t+n+2)$.
+We prove [both uniform marginals, independence from the exterior, nesting
+and agreement on the common interior](SquareIce/RaySpinka/Finite/ExplorationLaw.lean#L15-L43).
+See Ray–Spinka, [§4.2, Steps 1–3](https://arxiv.org/html/2004.00028v1#S4.SS2.p4),
+pp. 15–16, and the [independence argument](https://arxiv.org/html/2004.00028v1#S4.SS2.p9),
+p. 17. We also prove a [lower bound for success at time two](SquareIce/RaySpinka/Coupling/FirstPair.lean#L82-L84)
+in terms of two independent heights.
+
+For Proposition 3.12 we still assume that, for every $t\ge16$ and $n\ge0$,
+there is [one exploration law satisfying both conditional estimates](SquareIce/RaySpinka/CitedLocalMixing.lean#L27-L35)
+in the table. The constants $B\ge1$, $c>0$, $N_0\ge1$ and $0<b<1$ are uniform in $t,n$.
+We measure the dyadic scale by $1+\max j$ over integers $j\ge0$ for which
+the retained domain contains the box of radius $2^j$ centred at the origin.
+We set the scale to zero if no such box exists. In [§4.2, p. 15](https://arxiv.org/html/2004.00028v1#S4.SS2.p1),
+Ray and Spinka choose the smaller domain $\Lambda_n^{\mathrm e}$.
+We require the estimates for the two diamonds above.
 
 ### Crossing and arm estimates
 

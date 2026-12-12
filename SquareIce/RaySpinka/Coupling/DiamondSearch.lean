@@ -1,5 +1,5 @@
-import SquareIce.RaySpinka.Coupling.TwoSearchCoupling
-import SquareIce.RaySpinka.Exploration.ActualInitialDomains
+import SquareIce.RaySpinka.Coupling.ExplorationHistory
+import SquareIce.RaySpinka.Coupling.InitialLoopPosteriorClient
 import SquareIce.RaySpinka.Finite.SourceDiamonds
 
 set_option warningAsError true
@@ -7,7 +7,8 @@ set_option warningAsError true
 /-!
 # Coupling the two diamonds in Proposition 3.12
 
-For one attempt in the exploration of Ray–Spinka, §4.2, we reduce the
+We construct the repeated exploration at the origin in Ray–Spinka, §4.2.
+For the single attempt with a zero boundary, we reduce the
 probability of disagreement to probabilities for individual height laws.
 The intermediate set can be any deterministic subset of the smaller diamond.
 -/
@@ -17,6 +18,8 @@ namespace SquareIce.RaySpinka.TwoSearchCoupling
 
 open FiniteHeight EvenDomainPadding Coupling SignedExteriorInitiation
 open ProtectedIteration.SourceProcess
+open NestedSearch (height_nonempty)
+open InitialLoopPosterior.Client (diamond_vertexConnected diamond_complement_vertexConnected)
 
 private theorem probability_product {X Y : Type} [Fintype X] [Fintype Y]
     (p : PMF X) (q : PMF Y) (A : Set X) (B : Set Y) :
@@ -61,38 +64,78 @@ theorem JointLaw.disagreement_le_one_sub_mul {D E : Finset Lattice} {a root : La
   rw [probability_product] at h
   exact le_of_eq (eq_sub_of_add_eq' h)
 
-private theorem height_nonempty (D : Finset Lattice) : Nonempty (Height01 D) :=
-  ⟨⟨fun v => height01 v.1, fun v w h =>
-    (isHeight_iff_adjacent height01).mp height01_isHeight v.1 w.1 h, fun _ _ => rfl⟩⟩
+private theorem connected (n : ℕ) : FiniteAlternating.FiniteSimplyConnected (diamond n) :=
+  ⟨diamond_vertexConnected n, diamond_complement_vertexConnected n⟩
+
+private theorem outside (n : ℕ) : ExteriorConnected (diamond n) := by
+  intro x y hx hy
+  exact (diamond_complement_vertexConnected n).2 x hx y hy
+
+private theorem small_even (t : ℕ) : EvenBoundary (smallSourceDomain t) := by
+  intro v hv
+  obtain ⟨w, hw, hadj⟩ := exists_adjacent_outside_of_mem_boundary v hv
+  have hr := mem_repeatedCircuit_iff.mp (mem_repeatedCircuit_of_inside_outside
+    (n := 2 * (t / 8)) v.2 hw hadj)
+  have he : Even (latticeRadius v.1) := by rw [hr]; exact even_two_mul _
+  simpa only [latticeRadius, EvenVertex, Nat.even_add, Int.natAbs_even, Int.even_add] using he
 
 /-- The two domains and the origin are the ones used in the local mixing
 argument. No exterior independence or continuation law is assumed here. -/
 theorem source_diamonds (t n : ℕ) :
     let D := largeSourceDomain t n
     let E := smallSourceDomain t
-    let b := (sourceLargeDiamond t n).exterior
-    let hbD : b ∉ D := (sourceLargeDiamond t n).exterior_not_mem
+    let b := (repeatedGeometry (2 * (t + n + 2))).exterior
+    let hbD : b ∉ D := (repeatedGeometry (2 * (t + n + 2))).exterior_not_mem
     let hbE : b ∉ E := fun h => hbD ((smallSourceDomain_strictly_inside t n).1 h)
     letI := height01Fintype D b hbD
     letI := height01Fintype E b hbE
     letI := height_nonempty D
     letI := height_nonempty E
-    Nonempty (JointLaw D E (sourceDiamond_finiteSimplyConnected (2 * (t / 8))) hbE 0) := by
-  let b := (sourceLargeDiamond t n).exterior
-  have hbD : b ∉ largeSourceDomain t n := (sourceLargeDiamond t n).exterior_not_mem
+    Nonempty (JointLaw D E (connected (2 * (t / 8))) hbE 0) := by
+  let b := (repeatedGeometry (2 * (t + n + 2))).exterior
+  have hbD : b ∉ largeSourceDomain t n := (repeatedGeometry (2 * (t + n + 2))).exterior_not_mem
   have hbE : b ∉ smallSourceDomain t := fun h => hbD ((smallSourceDomain_strictly_inside t n).1 h)
   let _ := height01Fintype (largeSourceDomain t n) b hbD
   let _ := height01Fintype (smallSourceDomain t) b hbE
   let _ := height_nonempty (largeSourceDomain t n)
   let _ := height_nonempty (smallSourceDomain t)
   dsimp only
-  refine nonempty_jointLaw (smallSourceDomain_strictly_inside t n).1
-    (sourceDiamond_exteriorConnected (2 * (t + n + 2)))
-    (sourceDiamond_finiteSimplyConnected (2 * (t / 8)))
-    (sourceDiamond_exteriorConnected (2 * (t / 8))) ?_
-    (sourceLargeDiamond t n).exterior_not_mem 0
-  have h := sourceDiamond_initialBoundary (show Even (2 * (t / 8)) from ⟨t / 8, by omega⟩)
-  intro v hv
-  exact h.2 v.1 ((h.1 ⟨v.1,v.2⟩).mpr hv)
+  exact nonempty_jointLaw (smallSourceDomain_strictly_inside t n).1
+    (outside (2 * (t + n + 2)))
+    (connected (2 * (t / 8)))
+    (outside (2 * (t / 8))) (small_even t) hbD 0
+
+/-- For two independent uniform heights we first search in the larger
+height. Inside the selected domain we search in the smaller height.
+We ask that both searches succeed and the second boundary have height zero. -/
+noncomputable def firstZeroProbability (t n : ℕ) : ℝ :=
+  let b := (repeatedGeometry (2 * (t + n + 2))).exterior
+  let hbD : b ∉ largeSourceDomain t n := (repeatedGeometry (2 * (t + n + 2))).exterior_not_mem
+  let hbE : b ∉ smallSourceDomain t := fun hv => hbD ((smallSourceDomain_strictly_inside t n).1 hv)
+  letI := height01Fintype (largeSourceDomain t n) b hbD
+  letI := height01Fintype (smallSourceDomain t) b hbE
+  letI := height_nonempty (largeSourceDomain t n)
+  letI := height_nonempty (smallSourceDomain t)
+  probability (independent (largeSourceDomain t n) (smallSourceDomain t))
+    {z | IteratedCoupling.firstZero 0 b (firstDomain (connected (2 * (t / 8))) hbE 0 z.1, z.2)}
+
+/-- We construct the finite exploration on the two diamonds of Proposition
+3.12, with its filtration, exterior independence and agreement at every
+successful time. The conditional probability estimates are separate. -/
+theorem repeated_diamonds (t n : ℕ) :
+    ∃ (N : ℕ) (P : ExplorationLaw (largeSourceDomain t n) (smallSourceDomain t) N),
+      firstZeroProbability t n ≤ probability P.law {ω | P.success 2 ω} := by
+  let b := (repeatedGeometry (2 * (t + n + 2))).exterior
+  have hbD : b ∉ largeSourceDomain t n := (repeatedGeometry (2 * (t + n + 2))).exterior_not_mem
+  have hED := (smallSourceDomain_strictly_inside t n).1
+  let _ := height01Fintype (largeSourceDomain t n) b hbD
+  let _ := height01Fintype (smallSourceDomain t) b (fun hv => hbD (hED hv))
+  let _ := height_nonempty (largeSourceDomain t n)
+  let _ := height_nonempty (smallSourceDomain t)
+  obtain ⟨q⟩ := IteratedCoupling.nonempty_repeatedLaw hED
+    (outside (2 * (t + n + 2)))
+    (connected (2 * (t / 8)))
+    (outside (2 * (t / 8))) (small_even t) hbD 0
+  exact q.exploration hED
 
 end SquareIce.RaySpinka.TwoSearchCoupling
