@@ -12,142 +12,78 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 defaults:
   run:
     shell: bash
 
 jobs:
+  base:
+    name: Shared imports and incremental verification
+    uses: ./.github/workflows/lean.yml
+    with:
+      stage: 0
+
+  wave1:
+    name: Lean stage 1
+    needs: base
+    if: needs.base.outputs.complete == 'false'
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2, 3]
+    uses: ./.github/workflows/lean.yml
+    with:
+      worker: ${{ matrix.worker }}
+      stage: 1
+
+  wave2:
+    name: Lean stage 2
+    needs: wave1
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2, 3]
+    uses: ./.github/workflows/lean.yml
+    with:
+      worker: ${{ matrix.worker }}
+      stage: 2
+
+  wave3:
+    name: Lean stage 3
+    needs: wave2
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2, 3]
+    uses: ./.github/workflows/lean.yml
+    with:
+      worker: ${{ matrix.worker }}
+      stage: 3
+
+  wave4:
+    name: Lean stage 4
+    needs: wave3
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2, 3]
+    uses: ./.github/workflows/lean.yml
+    with:
+      worker: ${{ matrix.worker }}
+      stage: 4
+
   lean:
     name: Lean build and manuscript proofs
-    runs-on: ubuntu-24.04
-    timeout-minutes: 360
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-
-      - name: Install the pinned Lean toolchain
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
-
-      - name: Fetch the pinned Lake dependencies
-        run: |
-          df -h .
-          lake env true
-          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
-          python3 scripts/check_pinned_dependencies.py
-
-      - name: Prepare runner disk and record resource limits
-        run: |
-          mkdir -p "$RUNNER_TEMP/square-ice-ci"
-          {
-            df -h . "$RUNNER_TEMP"
-            free -m
-            lean --version
-            lake --version
-            # These preinstalled SDKs are unrelated to this Linux Lean build.
-            for dir in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
-              if [ -d "$dir" ]; then
-                sudo du -sh "$dir" || true
-                sudo rm -rf "$dir"
-              fi
-            done
-            df -h . "$RUNNER_TEMP"
-          } 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/resources.log"
-
-      - name: Record dependency and project inputs
-        id: import-inventory
-        run: |
-          python3 scripts/mathlib_imports.py > "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt"
-          digest="$(sha256sum "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt" | cut -d' ' -f1)"
-          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
-          # Include paths as well as contents. Documentation and tests do not
-          # change the compiled library. Each module is still checked on restore.
-          sources="$(git ls-files --stage -z -- SquareIce.lean \
-            ':(glob)SquareIce/**/*.lean' ':(glob)Carleson/**/*.lean' \
-            ':(glob)PicksTheorem/**/*.lean' | sha256sum | cut -d' ' -f1)"
-          printf 'sources=%s\n' "$sources" >> "$GITHUB_OUTPUT"
-
-      - name: Restore compiled pinned dependencies
-        id: dependency-cache
-        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
-        with:
-          path: |
-            .lake/packages/*/.lake/build
-          key: square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ steps.import-inventory.outputs.digest }}
-          restore-keys: |
-            square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
-
-      - name: Download and verify the required Mathlib artifacts
-        env:
-          MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-mathlib-cache
-        timeout-minutes: 150
-        run: |
-          bash scripts/prepare_mathlib_ci.sh 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/mathlib.log"
-
-      - name: Save verified pinned dependencies
-        if: steps.dependency-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
-        with:
-          path: |
-            .lake/packages/*/.lake/build
-          key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
-
-      - name: Restore local Lean compilation
-        id: local-build-cache
-        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
-        with:
-          path: .lake/build/lib/lean
-          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py', 'scripts/square_ice_module_artifacts.py') }}-${{ steps.import-inventory.outputs.sources }}
-          restore-keys: |
-            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py', 'scripts/square_ice_module_artifacts.py') }}-
-
-      - name: Compile the local Lean sources
-        run: |
-          lake env lean --version
-          # Retain the serial builder on smaller runners. The parallel
-          # builder uses the identical dependency-based cache keys.
-          mem_mib="$(awk '/MemTotal:/ {print int($2/1024)}' /proc/meminfo)"
-          if [ "$mem_mib" -ge 16000 ] && [ "$(nproc)" -ge 2 ]; then
-            lake env python3 scripts/build_square_ice_parallel.py --jobs 2 --memory-mib 14336 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/build.log"
-          else
-            lake env python3 scripts/build_square_ice.py --incremental 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/build.log"
-          fi
-
-      - name: Save successfully compiled local sources
-        if: steps.local-build-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
-        with:
-          path: .lake/build/lib/lean
-          key: ${{ steps.local-build-cache.outputs.cache-primary-key }}
-
-      - name: Check the circuit comparison and height proofs with warnings as errors
-        run: |
-          for file in \
-            SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
-            SquareIce/TorusLimit/E8PlanarHeightFibre.lean
-          do
-            lake env lean -DwarningAsError=true "$file"
-          done
-
-      - name: Check the main theorems and Sections 2–6
-        run: |
-          lake env python3 scripts/check_proofs.py 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/proofs.log"
-
-      - name: Preserve verification diagnostics
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: square-ice-lean-diagnostics-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/square-ice-ci/
-          if-no-files-found: warn
-          retention-days: 14
+    needs: [base, wave1, wave2, wave3, wave4]
+    if: >-
+      !cancelled() && needs.base.result == 'success' &&
+      needs.base.outputs.complete == 'false'
+    uses: ./.github/workflows/lean.yml
+    with:
+      stage: 5
+      collect_only: ${{ needs.wave4.result != 'success' }}
 
   manuscript:
     name: Manuscript hashes and LaTeX

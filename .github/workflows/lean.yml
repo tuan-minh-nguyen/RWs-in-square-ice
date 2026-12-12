@@ -1,0 +1,188 @@
+name: Compile Lean sources
+
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: number
+      worker:
+        default: 0
+        type: number
+      collect_only:
+        default: false
+        type: boolean
+    outputs:
+      complete:
+        value: ${{ jobs.build.outputs.complete }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      complete: ${{ steps.compile.outputs.complete }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Restore previous project compilation
+        if: inputs.stage == 0
+        id: local-cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: .lake/build/lib/lean
+          key: square-ice-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            square-ice-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ github.sha }}-
+            square-ice-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
+
+      - name: Install the pinned Lean toolchain
+        if: inputs.collect_only == false
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+
+      - name: Fetch the pinned Lake dependencies
+        if: inputs.collect_only == false
+        run: |
+          df -h .
+          lake env true
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          python3 scripts/check_pinned_dependencies.py
+
+      - name: Prepare runner disk and record resource limits
+        if: inputs.collect_only == false
+        run: |
+          mkdir -p "$RUNNER_TEMP/square-ice-ci"
+          {
+            df -h . "$RUNNER_TEMP"
+            free -m
+            lean --version
+            lake --version
+            # These preinstalled SDKs are unrelated to this Linux Lean build.
+            for dir in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [ "$(df -Pk . | awk 'END {print $4}')" -ge 14680064 ]; then break; fi
+              if [ -d "$dir" ]; then
+                sudo rm -rf "$dir"
+              fi
+            done
+            df -h . "$RUNNER_TEMP"
+          } 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/resources.log"
+
+      - name: Identify required Mathlib imports
+        if: inputs.collect_only == false
+        id: import-inventory
+        run: |
+          python3 scripts/mathlib_imports.py > "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt"
+          digest="$(sha256sum "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt" | cut -d' ' -f1)"
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Restore compiled pinned dependencies
+        if: inputs.collect_only == false
+        id: dependency-cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: |
+            .lake/packages/*/.lake/build
+          key: square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ steps.import-inventory.outputs.digest }}
+          restore-keys: |
+            square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
+
+      - name: Download and verify the required Mathlib artifacts
+        if: inputs.collect_only == false
+        env:
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-mathlib-cache
+        timeout-minutes: 150
+        run: |
+          bash scripts/prepare_mathlib_ci.sh 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/mathlib.log"
+
+      - name: Save verified pinned dependencies
+        if: inputs.stage == 0 && steps.dependency-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: |
+            .lake/packages/*/.lake/build
+          key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
+
+      - name: Retrieve compiled modules from earlier stages
+        if: inputs.stage > 0
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: objects-*
+          path: ${{ runner.temp }}/incoming
+          merge-multiple: false
+
+      - name: Compile the assigned Lean modules
+        id: compile
+        env:
+          STAGE: ${{ inputs.stage }}
+          WORKER: ${{ inputs.worker }}
+          COLLECT_ONLY: ${{ inputs.collect_only }}
+        run: |
+          if [[ "$COLLECT_ONLY" == true ]]; then
+            python3 scripts/build_square_ice.py --stage "$STAGE" --collect-only
+          else
+            lake env python3 scripts/build_square_ice.py --stage "$STAGE" --worker "$WORKER" \
+              2>&1 | tee "$RUNNER_TEMP/square-ice-ci/build.log"
+          fi
+
+      - name: Share successful modules with subsequent stages
+        if: >-
+          !cancelled() && inputs.stage < 5 && steps.compile.outputs.complete == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: objects-${{ inputs.stage }}-${{ inputs.worker }}
+          path: ${{ runner.temp }}/outgoing
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 2
+          overwrite: true
+
+      - name: Cache verified modules even if a later module failed
+        if: >-
+          !cancelled() && (inputs.stage == 5 ||
+          (inputs.stage == 0 && (steps.compile.outputs.complete == 'true' || failure()))) &&
+          hashFiles('.lake/build/lib/lean/square-ice-build-state.json') != ''
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: .lake/build/lib/lean
+          key: square-ice-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Report the failed stage after preserving completed work
+        if: inputs.collect_only
+        run: exit 1
+
+      - name: Check the circuit comparison and height proofs with warnings as errors
+        if: steps.compile.outputs.complete == 'true'
+        run: |
+          for file in \
+            SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
+            SquareIce/TorusLimit/E8PlanarHeightFibre.lean
+          do
+            lake env lean -DwarningAsError=true "$file"
+          done
+
+      - name: Check the main theorems and Sections 2–6
+        if: steps.compile.outputs.complete == 'true'
+        run: |
+          lake env python3 scripts/check_proofs.py 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/proofs.log"
+
+      - name: Preserve verification diagnostics
+        if: failure() && inputs.collect_only == false
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: diagnostics-${{ inputs.stage }}-${{ inputs.worker }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/square-ice-ci/
+          if-no-files-found: warn
+          retention-days: 14

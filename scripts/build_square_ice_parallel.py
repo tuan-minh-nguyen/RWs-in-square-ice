@@ -32,8 +32,16 @@ def discover(root):
         files.append(root / "SquareIce.lean")
     by_module = {".".join(p.relative_to(root).with_suffix("").parts): p for p in files}
     texts = {m: p.read_text() for m, p in by_module.items()}
-    local = {m: tuple(d for d in IMPORT.findall(texts[m]) if d in by_module)
-             for m in by_module}
+    local = {m: tuple(IMPORT.findall(text)) for m, text in texts.items()}
+    # Reject deleted imports even if their compiled objects survived in a cache.
+    for module, deps in local.items():
+        for dep in deps:
+            if dep not in by_module:
+                raise RuntimeError(f"{module}: missing local source for {dep}")
+    for test in (root / "tests").glob("*.lean"):
+        for dep in IMPORT.findall(test.read_text()):
+            if dep not in by_module:
+                raise RuntimeError(f"{test.name}: missing local source for {dep}")
     state, ordered = {}, []
 
     def visit(module):
