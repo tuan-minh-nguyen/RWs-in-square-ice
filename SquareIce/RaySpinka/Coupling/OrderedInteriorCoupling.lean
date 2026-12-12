@@ -57,28 +57,32 @@ theorem assemble (hM : ∀ h : Height01 D, ∀ v : D, |h.1 v| ≤ (M : ℤ))
     (hED : E ⊆ D) (hD : EvenBoundary D) (hE : EvenBoundary E)
     (k : Height01 E) (hF : FiniteSimplyConnected E) (a root : Lattice) (ha : a ∉ E)
     (p : ℤ → Prop) (R : Height01 D → Height01 D → Prop)
+    (K : PMF (Height01 D × Height01 D) → Prop)
+    (avg : ∀ (q : OrderedObservationState (D : Set Lattice) M → PMF (Height01 D × Height01 D)),
+      let μ := firstSearch hM hED hD hE k E hED hF a root ha (fun _ => True) p
+      (∀ s ∈ μ.support, K (q s)) → K (μ.bind q))
     (finish : ∀ s ∈ (firstSearch hM hED hD hE k E hED hF a root ha (fun _ => True) p).support,
       ∃ q : PMF (Height01 D × Height01 D),
         q.map (fun z => toAmbient hM z.1) = s.lowLaw ∧
         q.map (fun z => toAmbient hM z.2) = s.highLaw ∧
-        ∀ z ∈ q.support, R z.1 z.2) :
+        (∀ z ∈ q.support, R z.1 z.2) ∧ K q) :
     ∃ q : PMF (Height01 D × Height01 D),
       q.map Prod.fst = (PMF.uniformOfFintype (PaddedHeight D E)).map Subtype.val ∧
       q.map Prod.snd = PMF.uniformOfFintype (Height01 D) ∧
-      ∀ z ∈ q.support, R z.1 z.2 := by
+      (∀ z ∈ q.support, R z.1 z.2) ∧ K q := by
   classical
   let μ := firstSearch hM hED hD hE k E hED hF a root ha (fun _ => True) p
   let : Nonempty (PMF (Height01 D × Height01 D)) := ⟨PMF.pure (Classical.arbitrary _)⟩
   choose! q hq using finish
   have hm := firstSearch_marginals hM hED hD hE k E hED hF a root ha (fun _ => True) p
-  refine ⟨μ.bind q, recover_height hM ?_, recover_height hM ?_, ?_⟩
+  refine ⟨μ.bind q, recover_height hM ?_, recover_height hM ?_, ?_, avg q (fun s hs => (hq s hs).2.2.2)⟩
   · erw [PMF.map_comp, PMF.map_bind, PMF.map_comp]
     exact (bind_congr_support μ _ _ (fun s hs => (hq s hs).1)).trans hm.1
   · rw [PMF.map_comp, PMF.map_bind]
     exact (bind_congr_support μ _ _ (fun s hs => (hq s hs).2.1)).trans hm.2
   · intro z hz
     obtain ⟨s, hs, hz⟩ := (PMF.mem_support_bind_iff _ _ _).mp hz
-    exact (hq s hs).2.2 z hz
+    exact (hq s hs).2.2.1 z hz
 
 /-- We discard the exterior signs of the smaller height. The relation on
 the two original domains need only depend on the restriction of that height. -/
@@ -88,16 +92,21 @@ theorem unpad [Fintype (Height01 E)] [Nonempty (Height01 E)]
     (R : Height01 D → Height01 D → Prop) (T : Height01 E → Height01 D → Prop)
     (hRT : ∀ (x y : Height01 D) (w : Height01 E),
       (∀ v : E, w.1 v = x.1 ⟨v.1,hED v.2⟩) → R x y → T w y)
+    (K : PMF (Height01 D × Height01 D) → Prop)
+    (J : PMF (Height01 E × Height01 D) → Prop)
+    (keep : ∀ q : PMF (Height01 D × Height01 D),
+      q.map Prod.fst = (PMF.uniformOfFintype (PaddedHeight D E)).map Subtype.val →
+      K q → J (q.map (fun z => (project hED hE z.1, z.2))))
     (padded : ∃ q : PMF (Height01 D × Height01 D),
       q.map Prod.fst = (PMF.uniformOfFintype (PaddedHeight D E)).map Subtype.val ∧
       q.map Prod.snd = PMF.uniformOfFintype (Height01 D) ∧
-      ∀ z ∈ q.support, R z.1 z.2) :
+      (∀ z ∈ q.support, R z.1 z.2) ∧ K q) :
     ∃ q : PMF (Height01 E × Height01 D),
       q.map Prod.fst = PMF.uniformOfFintype (Height01 E) ∧
       q.map Prod.snd = PMF.uniformOfFintype (Height01 D) ∧
-      ∀ z ∈ q.support, T z.1 z.2 := by
-  obtain ⟨q, hl, hr, hagree⟩ := padded
-  refine ⟨q.map (fun z => (project hED hE z.1, z.2)), ?_, ?_, ?_⟩
+      (∀ z ∈ q.support, T z.1 z.2) ∧ J q := by
+  obtain ⟨q, hl, hr, hagree, hk⟩ := padded
+  refine ⟨q.map (fun z => (project hED hE z.1, z.2)), ?_, ?_, ?_, keep q hl hk⟩
   · rw [PMF.map_comp]
     change q.map (project hED hE ∘ Prod.fst) = _
     rw [← PMF.map_comp, hl]
@@ -137,7 +146,14 @@ theorem exists_coupling [Fintype (Height01 E)] [Nonempty (Height01 E)]
     ∀ v : D, v.1 ∈ H → (x.1 v : ZMod 3) = (y.1 v : ZMod 3)
   let T (x : Height01 E) (y : Height01 D) := ∀ H, admissible y H →
     ∀ v : E, v.1 ∈ H → (x.1 v : ZMod 3) = (y.1 ⟨v.1, hED v.2⟩ : ZMod 3)
-  refine unpad hED hD hE R T ?_ (assemble hM hED hD hE k hF a root ha p R ?_)
+  suffices ∃ q : PMF (Height01 E × Height01 D),
+      q.map Prod.fst = PMF.uniformOfFintype (Height01 E) ∧
+      q.map Prod.snd = PMF.uniformOfFintype (Height01 D) ∧
+      (∀ z ∈ q.support, T z.1 z.2) ∧ True by
+    obtain ⟨q, hl, hr, hs, _⟩ := this
+    exact ⟨q, hl, hr, hs⟩
+  refine unpad hED hD hE R T ?_ (fun _ => True) (fun _ => True) (fun _ _ _ => trivial)
+    (assemble hM hED hD hE k hF a root ha p R (fun _ => True) (fun _ _ => trivial) ?_)
   · intro x y w hw h H hH v hv
     rw [hw]
     exact h H hH ⟨v.1, hED v.2⟩ hv
@@ -152,7 +168,7 @@ theorem exists_coupling [Fintype (Height01 E)] [Nonempty (Height01 E)]
     intro x hx y hy
     exact firstSearch_common_zero_boundary hM hED hD hE k E hED hF a root ha P hs hG hx hy
   obtain ⟨q, hl, hr, hagree⟩ := TerminalCommonInterior.exists_law hM hD s hb sel hg
-  refine ⟨q, hl, hr, ?_⟩
+  refine ⟨q, hl, hr, ?_, trivial⟩
   intro z hz H hH v hv
   have hy : toAmbient hM z.2 ∈ s.highLaw.support := by
     rw [← hr]

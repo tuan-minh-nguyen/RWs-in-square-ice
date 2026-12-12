@@ -1,89 +1,115 @@
 # Local mixing of proper three-colourings
 
-We [construct the repeated exploration](Coupling/DiamondSearch.lean#L125-L127)
-on the two [diamonds](Finite/SourceDiamonds.lean#L17-L19) centred at the origin
-with radii $2(t+n+2)$ and $2\lfloor t/8\rfloor$. We prove
-[Proposition 3.12](Section3ColoringLimit.lean#L52) conditional on the two
-probability estimates below, translation invariance of the limiting
-colouring law and uniqueness of the translation-invariant law of maximal
-entropy. We follow Ray and Spinka,
+We prove [Proposition 3.12](../../paper/main.tex#L1503) from
+[two annulus estimates for a single uniform height](Section3ColoringLimit.lean#L76-L88),
+translation invariance of the diamond limit, uniqueness of the stationary
+colouring law of maximal entropy and the rectangular torus limit.
+We [construct one coupling satisfying both conditional estimates](Section3ColoringLimit.lean#L94-L101)
+in the finite exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
-[Theorem 3.1, p. 5](https://arxiv.org/html/2004.00028v1#S3.Thmthm1).
+[§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
+The [manuscript check](../../tests/Manuscript.lean#L81-L82) covers
+[the proof from the annulus estimates](Section3ColoringLimit.lean#L104-L112).
 
-## Repeated exploration
+## The two annulus estimates
 
-We sample uniform heights with zero boundary values and reduce them modulo
-three. We call a domain admissible if it contains the origin, is simply
-connected and has only even boundary vertices. At each search we select
-the largest admissible domain inside the current domain on whose boundary
-the specified height is constant and divisible by six.
+Write $Q_r=[-r,r]^2\cap\mathbb Z^2$. We consider the uniform height on a
+finite simply connected domain $D$ with even internal boundary and boundary
+height zero. We call a subdomain admissible if it is simply connected,
+contains the origin and has even internal boundary.
+We assume the following estimates with constants $C,c>0$.
 
-1. In the larger height we [record the signed exterior](Coupling/SignedExteriorInitiation.lean#L28-L37)
-   of the first domain inside the smaller diamond. We subtract its boundary
-   height. We [keep the smaller colouring independent of the exterior](Coupling/IteratedExterior.lean#L40-L61)
-   of the smaller diamond in the larger colouring.
-2. With the roles of the heights exchanged, we [reveal absolute heights in
-   order](Exploration/SixBoundarySearch.lean#L34) until we select a domain $G$.
-   On its boundary the absolute value of the translated first height is at most
-   that of the second height.
-   Inside $G$ we search in the first height for a domain $H$.
-3. If $H=G$, we sample one uniform interior. If $H$ is strictly contained
-   in $G$, we subtract the two boundary levels and [restart](Coupling/NestedRestart.lean#L98)
-   on $H$ and $G$. We stop if either search fails. At each restart the
-   smaller domain loses at least one vertex. By [induction on its size](Coupling/IteratedCoupling.lean#L114),
-   we prove both uniform height marginals.
+* For $k\ge 200$, $a\ge1$ and $n\ge Ca$, suppose that $Q_{k+1}\subseteq D$
+  and $Q_{2^a k}\nsubseteq D$. Starting with $D$, we [choose the largest
+  admissible subdomain](Estimates/AnnulusReflection.lean#L25-L31) on whose
+  boundary the height differs by two in absolute value from the previous
+  boundary height. We assume that the probability that [the first $n$ choices](Estimates/AnnulusCount.lean#L24-L28)
+  all contain $Q_{k+1}$ and have boundaries meeting $Q_{2^a k}\setminus Q_k$
+  is at most $\exp\{-cn\log(\min(n/a,k))\}$.
+* For $2^q\ge200$ and $u\ge1$, suppose that $Q_{2^{q+u}}\subseteq D$.
+  We assume that the probability that there is no sequence of
+  $\lfloor cu\rfloor+1$ [nested simple diagonal level loops](Estimates/LoopDomain.lean#L126-L132)
+  enclosing $Q_{2^q}$ inside $Q_{2^{q+u}}$, with successive heights
+  differing by two in absolute value, is at most $Ce^{-cu}$.
 
-We [record the smaller diamond at time zero](Exploration/NestedHistory.lean#L73-L80),
-the first selected domain at time one and the result of each subsequent
-pair of searches at the next time. We prove [nesting](Exploration/NestedHistory.lean#L131),
-[measurability with respect to the history](Exploration/RetainedFiltration.lean#L23-L41)
-and [agreement of the colourings throughout the common domain](Coupling/IteratedExterior.lean#L65).
-We [put these properties on one finite probability space](Coupling/ExplorationHistory.lean#L44).
-See Ray–Spinka, §4.2, [Step 1](https://arxiv.org/html/2004.00028v1#S4.SS2.p4),
-[Step 2](https://arxiv.org/html/2004.00028v1#S4.SS2.p5),
-[Step 3](https://arxiv.org/html/2004.00028v1#S4.SS2.p6), pp. 15–16,
-and the [independence argument](https://arxiv.org/html/2004.00028v1#S4.SS2.p9), p. 17.
+See Ray–Spinka, Proposition 4.1,
+[(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1) and
+[(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2).
+Both estimates remain hypotheses. In (4.1) Ray and Spinka count essential
+level loops. For the upper estimate we still need to compare the maximal
+domains above with the simple loops surrounding the origin. An internal
+boundary may touch itself.
 
-## Probability of success
+## From level loops to searches
 
-For two independent uniform heights, let $p_{t,n}$ be the
-[probability](Coupling/DiamondSearch.lean#L111-L121) that the initial search
-and the search for $G$ both succeed and that the second height is zero on
-the boundary of $G$. By the order of the absolute heights, the translated
-first height also vanishes there. Hence $H=G$. For the repeated coupling
-we [prove](Coupling/FirstPair.lean#L82-L84)
+For the lower estimate we [fill the component of the origin](Estimates/LoopDomain.lean#L135)
+inside each loop. We preserve nesting and the exact boundary levels.
+Using [nesting at distinct levels](Estimates/BoundaryNesting.lean#L79),
+we prove that $n+1$ such domains force [at least $n$ maximal choices](Estimates/AnnulusComparison.lean#L115)
+between the boxes. By [reflection inside the penultimate domain](Estimates/AnnulusReflection.lean#L246)
+we bound the probability that these $n$ choices exist and that their
+levels all avoid $6\mathbb Z$ by $2^{1-n}$.
+
+Let $A_{q,u}$ be the event that we find no admissible domain between
+$Q_{2^q}$ and $Q_{2^{q+u}}$ with boundary height in $6\mathbb Z$.
+For all $q,u\ge0$ with $Q_{2^{q+u}}\subseteq D$, we
+[prove](Estimates/AnnulusLower.lean#L41) the dyadic estimate of
+[Corollary 4.2](https://arxiv.org/html/2004.00028v1#S4.Thmthm2) with zero boundary data,
 
 $$
-\mathbb P(\text{success by time }2)\ge p_{t,n}.
+\mathbb P(A_{q,u})\le B e^{-du},\quad d=c\log 2,\quad B=(C+4)e^{8d}.
 $$
 
-For a [single attempt](Coupling/DiamondSearch.lean#L84) we also prove a
-[bound on disagreement](Coupling/DiamondSearch.lean#L42-L53) using any
-admissible zero boundary enclosing the test set. In the repeated exploration
-we need the first boundary selected at a multiple of six.
+We fix $u$ so that $B e^{-du}\le1/4$. A boundary at level $6m$
+enclosing $Q_{2^q}$ requires [at least $3|m|$ essential steps](Estimates/EnclosingBoundaries.lean#L190).
+Using the upper estimate with $k=2^{q-1}$ and $a=3u+2$, we
+[choose $M$](Estimates/AnnulusCount.lean#L89) so that the probability of
+such a boundary with $|m|>M$ is at most $1/4$ whenever $q\ge9$,
+$Q_{2^{q+u}}\subseteq D$ and $Q_{2^{q+3u+1}}\nsubseteq D$.
+For each remaining $m$, we [reflect at level $3m$](Estimates/SelectedReflection.lean#L150).
+We preserve the domain selected by the search at multiples of six and
+send the selected level $6m$ to zero. We thus [bound the probability of
+selecting zero](Estimates/SelectedZero.lean#L55) below by $1/(2(2M+1))$.
 
-## From the conditional estimates to Proposition 3.12
+## Conditional estimates and the infinite-volume limit
 
-We still assume the existence of [one law](Finite/ExplorationLaw.lean#L15-L43)
-satisfying [both conditional estimates](CitedLocalMixing.lean#L27-L35) with
-constants independent of $t,n$. We need an exponential upper bound on the
-conditional tail of the loss of dyadic scale. Before success, at even times
-when the retained domain contains a sufficiently large box, we also need
-a uniform positive lower bound on the conditional probability of success
-within two iterations.
-The estimate at time two above concerns only the initial searches.
-See Ray–Spinka, [Corollary 4.2, p. 9](https://arxiv.org/html/2004.00028v1#S4.Thmthm2),
-[Corollary 4.3, p. 10](https://arxiv.org/html/2004.00028v1#S4.Thmthm3),
-[(4.7), p. 17](https://arxiv.org/html/2004.00028v1#S4.E7) and the argument
-around [(4.8), pp. 17–18](https://arxiv.org/html/2004.00028v1#S4.E8).
+We start with [diamonds](Finite/SourceDiamonds.lean#L17-L19) of radii
+$2(t+n+2)$ and $2\lfloor t/8\rfloor$. We first search in the larger
+height inside the smaller diamond. At each later iteration we alternate
+the two heights in a pair of searches. We stop on failure or when the
+two searches select the same domain. At each [restart](Coupling/RestartLaw.lean#L35)
+we subtract the two selected multiples of six. We prove [uniformity of
+both marginal laws](Coupling/IteratedExterior.lean#L30-L41) after this
+translation and [agreement](Coupling/IteratedExterior.lean#L109) on the
+common domain after success.
 
-Using these hypotheses, we prove a [power bound for disagreement on a
-box](CitedLocalMixing.lean#L105) and [weak convergence on diamonds](Limit/DiamondLimit.lean#L216).
-Assuming [translation invariance](Section3ColoringLimit.lean#L28-L32), we
-prove [maximal entropy](Limit/DiamondMass.lean#L187-L221). Using
-[uniqueness](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35),
-we [identify the limit](Section3ColoringLimit.lean#L36) and prove
-[local mixing for the rectangular torus limit](Section3ColoringLimit.lean#L52).
-See Ray–Spinka, [§1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5),
-[Proposition 2.2, p. 3](https://arxiv.org/html/2004.00028v1#S2.Thmthm2)
-and the [paragraph after Theorem 3.1, p. 5](https://arxiv.org/html/2004.00028v1#S3.p4).
+Let $\mathcal F_i$ record the [retained domains and success indicators](Coupling/ConditionalExploration.lean#L60)
+through time $i$. Let $S_i$ be one plus the largest $j\ge0$ for which
+the retained domain contains $Q_{2^j}$, with $S_i=0$ if no such $j$ exists.
+Writing $\tau$ for the first success time, we prove the
+[loss bound](Estimates/RestartLoss.lean#L126) for every $v\ge0$,
+
+$$
+\mathbb P(S_i-S_{i+1}\ge 2v+1\mid\mathcal F_i)\le 2B e^{-dv}.
+$$
+
+On $\{\tau>i,\ S_i\ge 9+3u+1\}$ we also prove the
+[two-step success bound](Estimates/RestartSuccess.lean#L212),
+
+$$
+\mathbb P(\tau\le i+2\mid\mathcal F_i)\ge \frac{1}{4(2M+1)}.
+$$
+
+See Ray–Spinka, [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7)
+and the argument following [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8).
+Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L158),
+we prove the [power bound for disagreement on a box](CitedLocalMixing.lean#L105)
+and [weak convergence on diamonds](Limit/DiamondLimit.lean#L216).
+Assuming [translation invariance](Section3ColoringLimit.lean#L32-L36),
+we prove [maximal entropy](Limit/DiamondMass.lean#L187-L221).
+Using [uniqueness](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35),
+we [identify the limiting colouring law](Section3ColoringLimit.lean#L40)
+and deduce local mixing for the rectangular torus limit.
+See Ray–Spinka, [§1](https://arxiv.org/html/2004.00028v1#S1.p5),
+[Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2)
+and the [paragraph after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4).

@@ -21,6 +21,7 @@ open CommonDomainObservation OrderedMaximalSearch AdaptiveTerminalClient FirstSe
 open MaximalDomainSelectionFibre SearchExteriorPosterior
 open NestedSearch NestedRestart NestedPosterior OrderedInteriorCoupling SixBoundarySearch
 open SquareIce.RaySpinkaPlanarFKG
+open NestedHistory UnpadMarginal
 
 variable {D E : Finset Lattice} {M : ℕ}
 variable [Fintype (Height01 D)] [Nonempty (Height01 D)]
@@ -37,7 +38,8 @@ private theorem finish (hM : ∀ h : Height01 D, ∀ v : D, |h.1 v| ≤ (M : ℤ
     ∃ q : PMF (Height01 D × Height01 D),
       q.map (fun z => toAmbient hM z.1) = s.lowLaw ∧
       q.map (fun z => toAmbient hM z.2) = s.highLaw ∧
-      ∀ z ∈ q.support, Run root a hF ha z.1 z.2 := by
+      (∀ z ∈ q.support, Run root a hF ha z.1 z.2) ∧
+      RestartLaw root a E (q.map (tail ∘ path root hF ha)) := by
   classical
   have hb := firstSearch_outer_boundary hM hED hD hE k E hED hF a root ha (fun _ => True) hs
   let _ := s.low_nonempty
@@ -61,13 +63,13 @@ private theorem finish (hM : ∀ h : Height01 D, ∀ v : D, |h.1 v| ≤ (M : ℤ
     observedSignedLaw_eq_map hM hD s.observed s.high
       (fun v hv => (hb v hv).1) (fun v hv => (hb v hv).2.2)
   have sel := high_selection hM hED hD hE k hF a root ha hs
-  have law : Coupled (μ.map Subtype.val) (ν.map Subtype.val) (Run root a hF ha) := by
+  have law : Coupled root hF ha (μ.map Subtype.val) (ν.map Subtype.val) := by
     cases hsel : possible E hF a root ha (fun _ => True) (fun r => (6 : ℤ) ∣ r) s with
     | none =>
       apply independent
       intro _ _ _ hy
       obtain ⟨y, _, rfl⟩ := (PMF.mem_support_map_iff _ _ _).mp hy
-      exact .noOuter ((sel y).trans hsel)
+      exact ⟨.noOuter ((sel y).trans hsel), path_noOuter ((sel y).trans hsel)⟩
     | some G =>
       obtain ⟨hGE, _, hret⟩ := firstSearch_protection hM hED hD hE k E hED hF a root ha
         (fun _ => True) (Finset.Subset.refl E) hs hsel
@@ -75,14 +77,14 @@ private theorem finish (hM : ∀ h : Height01 D, ∀ v : D, |h.1 v| ≤ (M : ℤ
       have haG : a ∉ G := fun hv => ha (hGE hv)
       have ord := boundary_order hM hED hD hE k hF a root ha hs hsel
       have joint := mix μ ν (residual root hG haG s.observed s.low)
-        (residual root hF ha s.observed s.high) (Run root a hF ha)
+        (residual root hF ha s.observed s.high)
         (fun x y => restart ih hED hF ha hG haG hGE s.observed s.low s.high
           hret ord x y ((sel y).trans hsel))
       unfold μ ν at joint
       rw [mixture, mixture] at joint
       exact joint
-  obtain ⟨q, hq, hq', hrun⟩ := law
-  refine ⟨q, ?_, ?_, hrun⟩
+  obtain ⟨q, hq, hq', hrun, ht⟩ := law
+  refine ⟨q, ?_, ?_, hrun, ht⟩
   · change q.map (toAmbient hM ∘ Prod.fst) = _
     rw [← PMF.map_comp, hq, PMF.map_comp]
     exact hl.symm
@@ -95,8 +97,7 @@ variable [Fintype (Height01 E)] [Nonempty (Height01 E)]
 private theorem step (hED : E ⊆ D) (hD : EvenBoundary D) (hE : EvenBoundary E)
     (hF : FiniteSimplyConnected E) (a root : Lattice) (ha : a ∉ E)
     (ih : Smaller root a E) :
-    Coupled (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D))
-      (Run root a hF ha) := by
+    Coupled root hF ha (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D)) := by
   classical
   obtain ⟨M, hM⟩ := exists_height_bound (D := D)
   let h : Height01 D := Classical.arbitrary _
@@ -104,20 +105,32 @@ private theorem step (hED : E ⊆ D) (hD : EvenBoundary D) (hE : EvenBoundary E)
   let := Fintype.ofEquiv _ (paddingEquiv hED hD hE)
   let k : Height01 E := Classical.arbitrary _
   let : Nonempty (PaddedHeight D E) := ⟨pad hED hD hE k (fun _ => false)⟩
-  exact unpad hED hD hE (Run root a hF ha) (Run root a hF ha)
+  refine unpad hED hD hE (Run root a hF ha) (Run root a hF ha)
     (fun _ _ _ eq run => run.restrict hED eq)
+    (fun q => RestartLaw root a E (q.map (tail ∘ path root hF ha)))
+    (fun q => RestartLaw root a E (q.map (tail ∘ path root hF ha))) ?_
     (assemble hM hED hD hE k hF a root ha (fun r => (6 : ℤ) ∣ r)
-      (Run root a hF ha) (finish hM hED hD hE k hF a root ha ih))
+      (Run root a hF ha) _ (fun q => RestartLaw.average _ q)
+      (finish hM hED hD hE k hF a root ha ih))
+  intro q hl ht
+  rw [PMF.map_comp]
+  refine Eq.mp (congrArg (RestartLaw root a E) ?_) ht
+  apply map_eq
+  intro z hz
+  have hu : z.1 ∈ (q.map Prod.fst).support := (PMF.mem_support_map_iff _ _ _).mpr ⟨z, hz, rfl⟩
+  rw [hl] at hu
+  have hshift : Shift z.1 (project hED hE z.1) := by
+    refine ⟨0, fun v => ?_⟩
+    rw [extendHeight, dif_pos (hED v.2), project_apply hED hE hu, mul_zero, add_zero]
+  exact congrArg tail (path_shift hED hED (Finset.Subset.refl E) hED hshift (self_shift z.2))
 
 /-- We couple both uniform heights through all the successive searches,
 including unsuccessful searches. -/
 theorem exists_coupling (hED : E ⊆ D) (hD : EvenBoundary D) (hE : EvenBoundary E)
     (hF : FiniteSimplyConnected E) (a root : Lattice) (ha : a ∉ E) :
-    Coupled (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D))
-      (Run root a hF ha) := by
+    Coupled root hF ha (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D)) := by
   suffices ∀ n : ℕ, E.card ≤ n →
-      Coupled (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D))
-        (Run root a hF ha) from this E.card le_rfl
+      Coupled root hF ha (PMF.uniformOfFintype (Height01 E)) (PMF.uniformOfFintype (Height01 D)) from this E.card le_rfl
   intro n
   induction n generalizing D E with
   | zero =>

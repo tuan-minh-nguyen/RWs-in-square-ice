@@ -1,3 +1,6 @@
+import SquareIce.RaySpinka.Coupling.DiamondSearch
+import SquareIce.RaySpinka.Estimates.AnnulusCount
+import SquareIce.RaySpinka.Estimates.AnnulusLower
 import SquareIce.RaySpinka.Section3LocalMixing
 import SquareIce.RaySpinka.Limit.DiamondLimit
 import SquareIce.RaySpinka.Limit.DiamondMass
@@ -6,7 +9,8 @@ import SquareIce.TorusLimit.CommonLimit.MaximalColoringEntropy
 
 /-! # Identification of the limit in Proposition 3.12
 
-Using the finite exploration estimates, we prove convergence on diamonds.
+Using two estimates on finite height functions, we construct the exploration
+and prove convergence on diamonds.
 We assume translation invariance of the limit as in Ray–Spinka, after
 Theorem 3.1, and uniqueness of the stationary law of maximal entropy as
 in their introduction. We prove the entropy bound by counting colourings.
@@ -61,5 +65,50 @@ theorem conditionalLocalMixing_rectangularLimit
   dsimp only
   apply exists_conditional_covariance_of_RaySpinka _ _ hC₀ hC hc hb hb₁ hexplore
   exact tendsto_largeSourceDomain_shifted_rectangularLaw H U hstat hC₀ hC hc hb hb₁ hexplore
+
+open FiniteAlternating (FiniteSimplyConnected)
+open FiniteHeight EvenDomainPadding Coupling
+
+/- We state both estimates of Ray–Spinka, Proposition 4.1, in terms
+of finite domains. For (4.1) we need only the first n maximal choices
+enclosing the smaller box when the ambient domain misses part of the
+larger box. For (4.2) we require nested simple diagonal level loops. -/
+variable {C c : ℝ} (hC : 0 < C) (hc : 0 < c)
+    (htail : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
+      FiniteSimplyConnected D → EvenBoundary D →
+      ∀ k a n : ℕ, 200 ≤ k → 1 ≤ a → C * a ≤ (n : ℝ) →
+      vertexBox 0 (k + 1) ⊆ D → ¬ vertexBox 0 (2 ^ a * k) ⊆ D →
+      probability (PMF.uniformOfFintype (Height01 D))
+        {y | SelectedZero.IntersectsAnnulus k a y n D 0} ≤
+        Real.exp (-c * n * Real.log (min ((n : ℝ) / a) (k : ℝ))))
+    (hlower : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
+      FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, 200 ≤ 2 ^ q → 1 ≤ u →
+      vertexBox 0 (2 ^ (q + u)) ⊆ D →
+      probability (PMF.uniformOfFintype (Height01 D))
+        {y | ¬ SelectedZero.NestedLoops q u (⌊c * (u : ℝ)⌋₊ + 1) y} ≤ C * Real.exp (-c * u))
+
+include hC hc htail hlower
+
+/-- We construct the same exploration for the loss bound (4.7) and
+the two-iteration argument around (4.8), with uniform constants. -/
+theorem exists_exploration_of_annulus_estimates :
+    ∃ (C₀ : ℕ) (B d b : ℝ), 1 ≤ C₀ ∧ 1 ≤ B ∧ 0 < d ∧ 0 < b ∧ b < 1 ∧
+      ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ B d b) := by
+  obtain ⟨B, d, hB, hd, hmiss⟩ := SelectedZero.exists_miss_bound hC hc hlower
+  obtain ⟨C₀, b, hC₀, hb, hb₁, hexplore⟩ :=
+    TwoSearchCoupling.exists_exploration_of_height_estimates hB hd hmiss
+      (SelectedZero.exists_quarter hc htail)
+  exact ⟨C₀, 2 * B, d, b, hC₀, by linarith only [hB], hd, hb, hb₁, fun t n _ => hexplore t n⟩
+
+/-- Proposition 3.12 from the two annulus estimates for a single height. -/
+theorem conditionalLocalMixing_of_annulus_estimates
+    (H : RectangularTorusLimitInput)
+    (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hstat : DiamondLimitStationary) :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ConditionalLocalMixing D := by
+  obtain ⟨_, _, _, _, hC₀, hB, hd, hb, hb₁, hexplore⟩ :=
+    exists_exploration_of_annulus_estimates hC hc htail hlower
+  exact conditionalLocalMixing_rectangularLimit H U hstat hC₀ hB hd hb hb₁ hexplore
 
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

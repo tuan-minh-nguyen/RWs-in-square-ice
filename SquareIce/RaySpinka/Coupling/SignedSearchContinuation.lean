@@ -36,15 +36,20 @@ by adding a multiple of six. We retain the relation on the new samples. -/
 theorem exists_restart (hFD : F ⊆ D) (hFE : F ⊆ E)
     (hF : FiniteSimplyConnected F) (ha : a ∉ F) (root : Lattice)
     (R : ∀ G : Finset Lattice, Height01 G → Height01 E → Prop)
+    (K : Finset Lattice → PMF (Height01 D × Height01 E) → Prop)
     (ordered : ∀ (G : Finset Lattice) [Fintype (Height01 G)] [Nonempty (Height01 G)],
       G ⊆ E → EvenBoundary G → FiniteSimplyConnected G → a ∉ G →
         ∃ q : PMF (Height01 G × Height01 E),
           q.map Prod.fst = PMF.uniformOfFintype (Height01 G) ∧
           q.map Prod.snd = PMF.uniformOfFintype (Height01 E) ∧
-          ∀ z ∈ q.support, R G z.1 z.2) :
+          (∀ z ∈ q.support, R G z.1 z.2) ∧
+          ∀ restore : Height01 G → Height01 D, G ⊆ D →
+            (∀ u, NestedSearch.Shift (restore u) u) →
+            K G (q.map (fun z => (restore z.1, z.2)))) :
     ∃ next : SignedRecord (D := D) hF ha root → PMF (Height01 D × Height01 E),
       (∀ ρ, (next ρ).map Prod.fst = uniformPosterior (revealSignedExterior hF ha root) ρ) ∧
       (∀ ρ, (next ρ).map Prod.snd = PMF.uniformOfFintype (Height01 E)) ∧
+      (∀ ρ G, ρ.1.1 = some G → K G (next ρ)) ∧
       ∀ z ∈ (continuationLaw hF ha root next).support, ∀ G,
         NestedSearch.search root hF ha z.1 = some G →
           ∃ u : Height01 G, NestedSearch.Shift z.1 u ∧ R G u z.2 := by
@@ -54,6 +59,7 @@ theorem exists_restart (hFD : F ⊆ D) (hFE : F ⊆ E)
       ∃ p : PMF (Height01 D × Height01 E),
         p.map Prod.fst = uniformPosterior obs ρ ∧
         p.map Prod.snd = PMF.uniformOfFintype (Height01 E) ∧
+        (∀ G, ρ.1.1 = some G → K G p) ∧
         ∀ z ∈ p.support, ∀ G, ρ.1.1 = some G →
           ∃ u : Height01 G, NestedSearch.Shift z.1 u ∧ R G u z.2 := by
     obtain ⟨h, _, heq⟩ := Finset.mem_image.mp ρ.2
@@ -87,26 +93,30 @@ theorem exists_restart (hFD : F ⊆ D) (hFE : F ⊆ E)
           (isHeight_iff_adjacent height01).mp height01_isHeight v.1 w.1 hvw, fun _ _ => rfl⟩⟩
       obtain ⟨hGD, hG, L, hL, h6, hpost⟩ :=
         revealSignedExterior_posterior_of_selected hF ha hFD root h hs
-      obtain ⟨q, hq₁, hq₂, hR⟩ :=
+      obtain ⟨q, hq₁, hq₂, hR, hK⟩ :=
         ordered G (hadm.1.trans hFE) hG hadm.2.2.1 haG
       let restore (k : Height01 G) := (splice hGD hG h L hL k).1
-      refine ⟨q.map (fun z => (restore z.1, z.2)), ?_, ?_, ?_⟩
+      have shift (u : Height01 G) : NestedSearch.Shift (restore u) u := by
+        obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h6
+        subst L
+        exact NestedSearch.shift_splice hGD hG h k hL u
+      refine ⟨q.map (fun z => (restore z.1, z.2)), ?_, ?_, ?_, ?_⟩
       · rw [PMF.map_comp]
         change q.map (restore ∘ Prod.fst) = _
         rw [← PMF.map_comp, hq₁]
         exact hpost.symm
       · rw [PMF.map_comp]
         exact hq₂
+      · intro G' hG'
+        cases Option.some.inj hG'
+        exact hK restore hGD shift
       · intro z hz G' hG'
         obtain ⟨u, hu, rfl⟩ := (PMF.mem_support_map_iff _ _ _).mp hz
         have heqG := Option.some.inj hG'
         subst G'
-        refine ⟨u.1, ?_, hR u hu⟩
-        obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h6
-        subst L
-        exact NestedSearch.shift_splice hGD hG h k hL u.1
-  choose next hfirst hsecond hagree using branch
-  refine ⟨next, hfirst, hsecond, ?_⟩
+        exact ⟨u.1, shift u.1, hR u hu⟩
+  choose next hfirst hsecond hK hagree using branch
+  refine ⟨next, hfirst, hsecond, hK, ?_⟩
   intro z hz G hG
   obtain ⟨ρ, hρ, hnext⟩ := (PMF.mem_support_bind_iff _ _ _).mp hz
   obtain ⟨h, _, hr⟩ := (PMF.mem_support_map_iff _ _ _).mp hρ
@@ -156,7 +166,10 @@ theorem exists_continuation (hFD : F ⊆ D) (hFE : F ⊆ E)
         ∀ z ∈ q.support, R G z.1 z.2 := by
     obtain ⟨q, hl, hr, hagree⟩ := ordered G hGE he hG haG
     exact ⟨q, hl, hr, fun z hz H hH v _ hv => hagree z hz H hH v hv⟩
-  obtain ⟨next, hl, hr, hs⟩ := exists_restart hFD hFE hF ha root R step
+  obtain ⟨next, hl, hr, _, hs⟩ := exists_restart hFD hFE hF ha root R (fun _ _ => True)
+    (fun G _ _ hGE he hG haG => by
+      obtain ⟨q, hl, hr, hs⟩ := step G hGE he hG haG
+      exact ⟨q, hl, hr, hs, fun _ _ _ => trivial⟩)
   refine ⟨next, hl, hr, ?_⟩
   intro z hz G hG H hH v hd he hv
   obtain ⟨u, shift, hagree⟩ := hs z hz G hG

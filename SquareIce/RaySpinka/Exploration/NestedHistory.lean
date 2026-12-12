@@ -20,21 +20,21 @@ open FiniteHeight NestedSearch MaximalDomainSelectionFibre
 noncomputable section
 variable {D E F : Finset Lattice} {a : Lattice}
 
-private inductive Stage (a : Lattice) where
+inductive Stage (a : Lattice) where
   | failed
   | pending (F : Finset Lattice) (hF : FiniteSimplyConnected F) (ha : a ∉ F)
   | common (I : Finset Lattice)
 
-private def Stage.domain : Stage a → Option (Finset Lattice)
+def Stage.domain : Stage a → Option (Finset Lattice)
   | .failed => none
   | .pending F _ _ => some F
   | .common I => some I
 
-private def Stage.met : Stage a → Prop
+def Stage.met : Stage a → Prop
   | .common _ => True
   | _ => False
 
-private def select (root : Lattice) (hF : FiniteSimplyConnected F) (ha : a ∉ F)
+def select (root : Lattice) (hF : FiniteSimplyConnected F) (ha : a ∉ F)
     (x : Height01 D) (next : ∀ G, FiniteSimplyConnected G → a ∉ G → Stage a) : Stage a :=
   match hx : search root hF ha x with
   | none => .failed
@@ -42,7 +42,7 @@ private def select (root : Lattice) (hF : FiniteSimplyConnected F) (ha : a ∉ F
     next G (largestActual_some hF ha hx).1.2.2.1
       (fun hv => ha ((largestActual_some hF ha hx).1.1 hv))
 
-private theorem select_of_some {root : Lattice} {hF : FiniteSimplyConnected F} {ha : a ∉ F}
+theorem select_of_some {root : Lattice} {hF : FiniteSimplyConnected F} {ha : a ∉ F}
     {x : Height01 D} {G : Finset Lattice} (hG : FiniteSimplyConnected G) (haG : a ∉ G)
     (hx : search root hF ha x = some G) (next : ∀ I, FiniteSimplyConnected I → a ∉ I → Stage a) :
     select root hF ha x next = next G hG haG := by
@@ -51,7 +51,7 @@ private theorem select_of_some {root : Lattice} {hF : FiniteSimplyConnected F} {
   next h => rw [hx] at h; contradiction
   next _ h => cases Option.some.inj (hx.symm.trans h); rfl
 
-private def advance (root : Lattice) (x : Height01 D) (y : Height01 E) : Stage a → Stage a
+def advance (root : Lattice) (x : Height01 D) (y : Height01 E) : Stage a → Stage a
   | .failed => .failed
   | .common I => .common I
   | .pending _ hF ha =>
@@ -59,13 +59,41 @@ private def advance (root : Lattice) (x : Height01 D) (y : Height01 E) : Stage a
       select root hG haG x fun H hH haH =>
         if H = G then .common H else .pending H hH haH
 
+/-- The exploration started at a specified stage, including the current stage. -/
+def walk (root : Lattice) (x : Height01 D) (y : Height01 E) (s : Stage a) : ℕ → Stage a
+  | 0 => s
+  | i + 1 => walk root x y (advance root x y s) i
+
+theorem walk_succ (root : Lattice) (x : Height01 D) (y : Height01 E) (s : Stage a) (i : ℕ) :
+    walk root x y s (i + 1) = advance root x y (walk root x y s i) := by
+  induction i generalizing s with
+  | zero => rfl
+  | succ i ih => exact ih (advance root x y s)
+
+theorem select_of_none {root : Lattice} {hF : FiniteSimplyConnected F} {ha : a ∉ F}
+    {x : Height01 D} (hx : search root hF ha x = none)
+    (next : ∀ I, FiniteSimplyConnected I → a ∉ I → Stage a) :
+    select root hF ha x next = .failed := by
+  rw [select]
+  split
+  · rfl
+  next _ h => rw [hx] at h; contradiction
+
 variable (root : Lattice) (hE : FiniteSimplyConnected E) (ha : a ∉ E)
     (x : Height01 D) (y : Height01 E)
 
-private def stage : ℕ → Stage a
+def stage : ℕ → Stage a
   | 0 => .pending E hE ha
   | 1 => select root hE ha x Stage.pending
   | i + 2 => advance root x y (stage (i + 1))
+
+theorem stage_after_first :
+    (fun i => stage root hE ha x y (i + 1)) =
+      walk root x y (select root hE ha x Stage.pending) := by
+  funext i
+  induction i with
+  | zero => rfl
+  | succ i ih => rw [stage, walk_succ, ih]
 
 /-- At time zero we retain the smaller domain. At time one we retain
 the first selection in the larger height. We then record one pair of

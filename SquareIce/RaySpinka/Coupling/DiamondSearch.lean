@@ -1,4 +1,6 @@
-import SquareIce.RaySpinka.Coupling.ExplorationHistory
+import SquareIce.RaySpinka.Coupling.ConditionalExploration
+import SquareIce.RaySpinka.Estimates.RestartSuccess
+import SquareIce.RaySpinka.Estimates.EnclosingBoundaries
 import SquareIce.RaySpinka.Coupling.InitialLoopPosteriorClient
 import SquareIce.RaySpinka.Finite.SourceDiamonds
 
@@ -71,11 +73,11 @@ private theorem outside (n : ℕ) : ExteriorConnected (diamond n) := by
   intro x y hx hy
   exact (diamond_complement_vertexConnected n).2 x hx y hy
 
-private theorem small_even (t : ℕ) : EvenBoundary (smallSourceDomain t) := by
+private theorem diamond_even (n : ℕ) : EvenBoundary (diamond (2 * n)) := by
   intro v hv
   obtain ⟨w, hw, hadj⟩ := exists_adjacent_outside_of_mem_boundary v hv
   have hr := mem_repeatedCircuit_iff.mp (mem_repeatedCircuit_of_inside_outside
-    (n := 2 * (t / 8)) v.2 hw hadj)
+    (n := 2 * n) v.2 hw hadj)
   have he : Even (latticeRadius v.1) := by rw [hr]; exact even_two_mul _
   simpa only [latticeRadius, EvenVertex, Nat.even_add, Int.natAbs_even, Int.even_add] using he
 
@@ -103,7 +105,7 @@ theorem source_diamonds (t n : ℕ) :
   exact nonempty_jointLaw (smallSourceDomain_strictly_inside t n).1
     (outside (2 * (t + n + 2)))
     (connected (2 * (t / 8)))
-    (outside (2 * (t / 8))) (small_even t) hbD 0
+    (outside (2 * (t / 8))) (diamond_even (t / 8)) hbD 0
 
 /-- For two independent uniform heights we first search in the larger
 height. Inside the selected domain we search in the smaller height.
@@ -121,7 +123,7 @@ noncomputable def firstZeroProbability (t n : ℕ) : ℝ :=
 
 /-- We construct the finite exploration on the two diamonds of Proposition
 3.12, with its filtration, exterior independence and agreement at every
-successful time. The conditional probability estimates are separate. -/
+successful time. We compare success at time two with independent heights. -/
 theorem repeated_diamonds (t n : ℕ) :
     ∃ (N : ℕ) (P : ExplorationLaw (largeSourceDomain t n) (smallSourceDomain t) N),
       firstZeroProbability t n ≤ probability P.law {ω | P.success 2 ω} := by
@@ -135,7 +137,66 @@ theorem repeated_diamonds (t n : ℕ) :
   obtain ⟨q⟩ := IteratedCoupling.nonempty_repeatedLaw hED
     (outside (2 * (t + n + 2)))
     (connected (2 * (t / 8)))
-    (outside (2 * (t / 8))) (small_even t) hbD 0
+    (outside (2 * (t / 8))) (diamond_even (t / 8)) hbD 0
   exact q.exploration hED
+
+open FiniteAlternating (FiniteSimplyConnected)
+open NestedLoss SelectedZero
+
+/-- We choose a common width for the three annuli in two consecutive iterations. -/
+private theorem exists_width {C c : ℝ} (hc : 0 < c) :
+    ∃ u : ℕ, C * Real.exp (-c * u) ≤ 1 / 4 := by
+  obtain ⟨u, hu⟩ := exists_nat_gt (4 * C / c)
+  have h := (div_lt_iff₀ hc).mp hu
+  refine ⟨u, ?_⟩
+  rw [neg_mul, Real.exp_neg, ← div_eq_mul_inv, div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
+  linarith only [h, Real.add_one_le_exp (c * u)]
+
+/-- For every pair of diamonds we construct one exploration satisfying both
+conditional estimates. We assume only estimates on individual uniform
+heights. We choose all constants before choosing the two diamonds. -/
+theorem exists_exploration_of_height_estimates {C c : ℝ} (hC : 1 ≤ C) (hc : 0 < c)
+    (hmiss : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
+      FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, vertexBox 0 (2 ^ (q + u)) ⊆ D →
+      probability (PMF.uniformOfFintype (Height01 D)) {x | miss q u x} ≤ C * Real.exp (-c * u))
+    (hcount : ∀ u : ℕ, ∃ q₀ M : ℕ,
+      ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
+      FiniteSimplyConnected D → EvenBoundary D → ∀ q ≥ q₀, vertexBox 0 (2 ^ (q + u)) ⊆ D →
+      ¬ vertexBox 0 (2 ^ (q + 3 * u + 1)) ⊆ D →
+      probability (PMF.uniformOfFintype (Height01 D))
+        {y | HasEssentialBoundaries q y (3 * (M + 1)) D 0} ≤ 1 / 4) :
+    ∃ (C₀ : ℕ) (b : ℝ), 1 ≤ C₀ ∧ 0 < b ∧ b < 1 ∧
+      ∀ t n : ℕ, ∃ N, Nonempty (RaySpinkaExploration t n N C₀ (2 * C) c b) := by
+  obtain ⟨u, hu⟩ := exists_width (C := C) hc
+  obtain ⟨q₀, M, hM⟩ := hcount u
+  let b := 1 / (2 * (2 * (M : ℝ) + 1)) * (1 / 2)
+  have hb : 0 < b := by unfold b; positivity
+  have hb₁ : b < 1 := by
+    unfold b
+    rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+    linarith [Nat.cast_nonneg (α := ℝ) M]
+  have hC' : 0 ≤ C := zero_le_one.trans hC
+  refine ⟨2 ^ (q₀ + 3 * u), b, Nat.one_le_two_pow, hb, hb₁, ?_⟩
+  intro t n
+  let a := (repeatedGeometry (2 * (t + n + 2))).exterior
+  have ha : a ∉ largeSourceDomain t n := (repeatedGeometry (2 * (t + n + 2))).exterior_not_mem
+  have hED := (smallSourceDomain_strictly_inside t n).1
+  let _ := height01Fintype (largeSourceDomain t n) a ha
+  let _ := height01Fintype (smallSourceDomain t) a (fun hv => ha (hED hv))
+  let _ := height_nonempty (largeSourceDomain t n)
+  let _ := height_nonempty (smallSourceDomain t)
+  have hD : FiniteSimplyConnected (largeSourceDomain t n) := connected _
+  have heD : EvenBoundary (largeSourceDomain t n) := diamond_even _
+  have hE : FiniteSimplyConnected (smallSourceDomain t) := connected _
+  obtain ⟨r⟩ := IteratedCoupling.nonempty_repeatedLaw hED
+    (outside (2 * (t + n + 2))) hE (outside (2 * (t / 8))) (diamond_even (t / 8)) ha 0
+  apply r.conditional_exploration hED (mul_nonneg (by norm_num) hC') hb.le
+  · exact full_loss_bound hC' hmiss hD heD hE _ hED r.law r.large_height r.restarts
+  · have high_bound (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)]
+        (hs : FiniteSimplyConnected D) (he : EvenBoundary D) (q : ℕ) (hq : q₀ ≤ q)
+        (hin : vertexBox 0 (2 ^ (q + u)) ⊆ D) (hout : ¬ vertexBox 0 (2 ^ (q + 3 * u + 1)) ⊆ D) :
+        probability (PMF.uniformOfFintype (Height01 D)) {x | high q M x} ≤ 1 / 4 :=
+      (probability_high_le hs he q M).trans (hM D hs he q hq hin hout)
+    exact RestartSuccess.full_success_bound hC' hmiss hu high_bound hD heD hED r
 
 end SquareIce.RaySpinka.TwoSearchCoupling

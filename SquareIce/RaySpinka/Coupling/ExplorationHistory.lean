@@ -19,7 +19,7 @@ open FiniteAlternating (FiniteSimplyConnected)
 open FiniteHeight FiniteColoringModel EvenDomainPadding
 open ExactAbsoluteObservation Coupling TwoSearchCoupling
 
-private theorem enumerate {X : Type} [Fintype X] (q : PMF X) :
+theorem enumerate {X : Type} [Fintype X] (q : PMF X) :
     ∃ (N : ℕ) (p : PMF (Fin N)) (f : Fin N → X), p.map f = q ∧
       ∀ i, f i ∈ q.support := by
   classical
@@ -39,17 +39,15 @@ variable {D E : Finset Lattice} {a root : Lattice}
     [Fintype (Height01 D)] [Nonempty (Height01 D)]
     [Fintype (Height01 E)] [Nonempty (Height01 E)]
 
-/-- The original colourings, history and common interior all refer to
-one finite sample. -/
-theorem RepeatedLaw.exploration {hE : FiniteSimplyConnected E} {ha : a ∉ E}
-    (q : RepeatedLaw D E hE ha root) (hED : E ⊆ D) :
-    ∃ (N : ℕ) (P : ExplorationLaw D E N),
-      probability (independent D E) {z | firstZero root a (firstDomain hE ha root z.1, z.2)} ≤
-        probability P.law {ω | P.success 2 ω} := by
-  obtain ⟨N, p, f, hp, hf⟩ := enumerate q.law
+/-- We keep both colourings and the whole exploration on the same
+enumeration of the support. -/
+noncomputable def RepeatedLaw.onFinite {hE : FiniteSimplyConnected E} {ha : a ∉ E}
+    (q : RepeatedLaw D E hE ha root) (hED : E ⊆ D) {N : ℕ}
+    (p : PMF (Fin N)) (f : Fin N → Height01 D × Height01 E)
+    (hp : p.map f = q.law) (hf : ∀ i, f i ∈ q.law.support) : ExplorationLaw D E N := by
   let kept := fun i ω => NestedHistory.retained root hE ha (f ω).1 (f ω).2 i
   let success := fun i ω => NestedHistory.success root hE ha (f ω).1 (f ω).2 i
-  refine ⟨N, {
+  refine {
     law := p
     large := fun ω => heightToColor D (f ω).1
     small := fun ω => heightToColor E (f ω).2
@@ -64,7 +62,7 @@ theorem RepeatedLaw.exploration {hE : FiniteSimplyConnected E} {ha : a ∉ E}
     retained_measurable := RetainedFiltration.retained_measurable kept success
     success_measurable := RetainedFiltration.success_measurable kept success
     common_interior := ?_
-  }, ?_⟩
+  }
   · change p.map ((fun z : Height01 D × Height01 E => heightToColor D z.1) ∘ f) = _
     rw [← PMF.map_comp, hp]
     exact q.large_colour
@@ -83,10 +81,20 @@ theorem RepeatedLaw.exploration {hE : FiniteSimplyConnected E} {ha : a ∉ E}
     obtain ⟨G, hsel, hG, haG, m⟩ := NestedHistory.meets_of_success
       root hE ha (f ω).1 (f ω).2 i I hs hI
     exact q.agree hED (hf ω) hsel m
-  · let B := {z : Height01 D × Height01 E | NestedHistory.success root hE ha z.1 z.2 2}
-    refine (q.success_lower hED).trans_eq ?_
-    change probability q.law B = probability p (f ⁻¹' B)
-    rw [probability_eq_toOuterMeasure_toReal, probability_eq_toOuterMeasure_toReal,
-      ← PMF.toOuterMeasure_map_apply, hp]
+
+/-- The original colourings, history and common interior all refer to
+one finite sample. -/
+theorem RepeatedLaw.exploration {hE : FiniteSimplyConnected E} {ha : a ∉ E}
+    (q : RepeatedLaw D E hE ha root) (hED : E ⊆ D) :
+    ∃ (N : ℕ) (P : ExplorationLaw D E N),
+      probability (independent D E) {z | firstZero root a (firstDomain hE ha root z.1, z.2)} ≤
+        probability P.law {ω | P.success 2 ω} := by
+  obtain ⟨N, p, f, hp, hf⟩ := enumerate q.law
+  refine ⟨N, q.onFinite hED p f hp hf, ?_⟩
+  let B := {z : Height01 D × Height01 E | NestedHistory.success root hE ha z.1 z.2 2}
+  refine (q.success_lower hED).trans_eq ?_
+  change probability q.law B = probability p (f ⁻¹' B)
+  rw [probability_eq_toOuterMeasure_toReal, probability_eq_toOuterMeasure_toReal,
+    ← PMF.toOuterMeasure_map_apply, hp]
 
 end SquareIce.RaySpinka.IteratedCoupling
