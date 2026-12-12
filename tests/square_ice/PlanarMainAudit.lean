@@ -1,0 +1,110 @@
+import SquareIce.Analysis.PlanarDriftOffset
+import SquareIce.Analysis.PlanarOccupationScales
+import SquareIce.Analysis.PlanarOmittedSummability
+import SquareIce.Analysis.PlanarBracketQuenched
+import SquareIce.Analysis.PlanarJumpSummability
+import SquareIce.Analysis.PlanarLocalLimit
+
+set_option autoImplicit false
+set_option warningAsError true
+
+-- PlanarDriftOffset
+#print axioms SquareIce.FiniteCell.ShortInterval.bounded_planarDriftCurrent
+
+-- PlanarOccupationScales
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_occupationScale_rpow
+
+-- PlanarCommonStationary
+#print axioms SquareIce.FiniteCell.ShortInterval.stationary_arrows_of_integral
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonState
+
+-- PlanarDivergenceMoment
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonDivergence
+#print axioms SquareIce.FiniteCell.ShortInterval.common_divergence_second_moment
+#print axioms SquareIce.FiniteCell.ShortInterval.common_divergence_probability
+
+-- PlanarDivergenceEstimate
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDensity_integrable
+#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_current_integral_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_common_divergence_bound
+
+-- PlanarOmittedSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.commonOccupation_eighth_probability
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_omitted_forcing
+
+-- PlanarBracketBound
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracketDensity_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDensity_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracketError_le
+#print axioms SquareIce.FiniteCell.ShortInterval.monotone_commonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.commonOccupation_bracket_le
+
+-- PlanarBracketSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.common_bracket_fixed
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_bracket_cell_error
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_bracket_error
+
+-- PlanarBracketQuenched
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_summable_commonQuenchedLaw
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_summable_common_deviation
+#print axioms SquareIce.FiniteCell.ShortInterval.norm_sq_occupationDirection
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_bracket_polarization
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_summable_planar_brackets
+
+-- PlanarJumpStationary
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonStepState
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_jumpCount
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_sum_jumpCount
+#print axioms SquareIce.FiniteCell.ShortInterval.lintegral_commonStepState_sum
+
+-- PlanarJumpSum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonSignedJump_sq_sum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpDrift_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.commonSignedJump_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpSum_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.common_qmart
+
+-- PlanarJumpFourth
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonSignedJump
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonJumpDrift
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonStepJump
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonCompensatedSum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedPath_jump
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedPath_no_jump
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpSquare_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpSquare_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.commonFourthJumpSum_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonJumpSquare
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonFourthJumpSum
+#print axioms SquareIce.FiniteCell.ShortInterval.integrable_commonFourthJumpSum
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonFourthJumpSum_le
+
+-- PlanarJumpSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonMaxJumpSquare
+#print axioms SquareIce.FiniteCell.ShortInterval.commonMaxJumpSquare_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.planarJumpFourth_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.planarJumpMaximum_nonneg
+#print axioms SquareIce.FiniteCell.ShortInterval.planarJumpMaximum_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.integrable_planarJumpFourth
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_fourth_jump
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_jump_limit
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_jump_limit_all
+
+-- PlanarCovarianceMoments
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_of_nonneg_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonPotential_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_commonOmittedForcing_second
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_bracket_density
+#print axioms SquareIce.FiniteCell.ShortInterval.common_bracket_mean_bound
+
+-- PlanarCovarianceIsometry
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonCompensatedSum_sq
+
+-- PlanarCovarianceComparison
+#print axioms SquareIce.FiniteCell.ShortInterval.projectedPosition_second_bound
+
+-- PlanarCovariance
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_normalized_identity_covariance
+
+-- PlanarLocalLimit
+#print axioms SquareIce.FiniteCell.ShortInterval.rectangular_annealed_second_moments

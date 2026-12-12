@@ -157,24 +157,29 @@ theorem exists_planar_occupation_scales {A : ℝ} (hA : 0 < A) (x : ℕ) {J : �
     (mul_le_mul_of_nonneg_right hC₄ (Real.log_nonneg (by linarith only [hs])))
 
 
-/-- The probability bounds in Proposition 6.13 are summable. -/
-theorem summable_occupationScale_neg_twelve {A : ℝ} (hA : 0 < A) :
-    Summable (fun n : ℕ => occupationScale plane.model A n ^ (-12 : ℝ)) := by
+/-- By the comparison with $\sqrt n$, every power with exponent below
+$-2$ is summable. -/
+theorem summable_occupationScale_rpow {A p : ℝ} (hA : 0 < A) (hp : p < -2) :
+    Summable (fun n : ℕ => occupationScale plane.model A n ^ p) := by
   obtain ⟨c, _, hc, _, h⟩ := exists_planar_occupation_scales plane S hS P hmix hA 1 le_rfl
-  have hseries : Summable (fun n : ℕ => ((n : ℝ) ^ 6)⁻¹) :=
-    Real.summable_nat_pow_inv.mpr (by norm_num)
-  apply Summable.of_norm_bounded_eventually_nat (hseries.mul_left ((c ^ 6)⁻¹))
+  have hseries : Summable (fun n : ℕ => (n : ℝ) ^ (p / 2)) :=
+    Real.summable_nat_rpow.mpr (by linarith)
+  apply Summable.of_norm_bounded_eventually_nat (hseries.mul_left (c ^ (p / 2)))
   filter_upwards [h, eventually_ge_atTop 1] with n hn hn₁
   let s := occupationScale plane.model A n
-  have hs : 1 ≤ s := hn.1
-  have hc' : c * n ≤ s ^ 2 := hn.2.1
-  have h₀ := zero_le_one.trans hs
+  have hs : 0 ≤ s := zero_le_one.trans hn.1
   have hpos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n from hn₁)
-  change ‖s ^ (-12 : ℝ)‖ ≤ (c ^ 6)⁻¹ * ((n : ℝ) ^ 6)⁻¹
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg h₀ _), Real.rpow_neg h₀,
-    show (12 : ℝ) = ((2 * 6 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, pow_mul,
-    ← mul_inv, ← mul_pow]
-  exact (inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) hc' 6))
+  change ‖s ^ p‖ ≤ c ^ (p / 2) * (n : ℝ) ^ (p / 2)
+  rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg hs _), ← Real.mul_rpow hc.le hpos.le]
+  have he : (s ^ 2) ^ (p / 2) = s ^ p := by
+    rw [← Real.rpow_natCast_mul hs]
+    push_cast
+    ring_nf
+  exact he.symm.trans_le (Real.rpow_le_rpow_of_nonpos (by positivity) hn.2.1 (by linarith))
+
+theorem summable_occupationScale_neg_twelve {A : ℝ} (hA : 0 < A) :
+    Summable (fun n : ℕ => occupationScale plane.model A n ^ (-12 : ℝ)) :=
+  summable_occupationScale_rpow plane S hS P hmix hA (by norm_num)
 
 /-- We pass from the logarithmic rate in the density means to the deviation
 threshold in Proposition 6.13. -/

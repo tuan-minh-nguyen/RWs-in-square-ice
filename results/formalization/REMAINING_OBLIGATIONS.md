@@ -5,9 +5,11 @@
 We work with the cited estimates as explicit hypotheses. We record their
 application to the rectangular torus limit in the
 [verification table](../../README.md#verification-status).
-Theorem 1.1, Corollary 1.2 and the full moment statement remain open.
-The next steps concern the drift and bracket errors, the jump condition,
-the martingale limit and the passage to all times. We list the independent
+We prove [Corollary 1.2 and the full moment statement](../../SquareIce/Analysis/PlanarLocalLimit.lean)
+from the same cited inputs as Section 6. Theorem 1.1 remains open.
+We verify summability for the three bracket densities and for the fourth
+powers of the jumps. The maximal estimate for the drift, the martingale
+limit and the passage to all times remain open. We list the independent
 proofs of the cited estimates separately in Section 5.
 
 ### Section 6
@@ -1846,33 +1848,27 @@ Near-term tasks:
 **Completion test:** one B satisfying every covariation clause and its actual
 normalized deterministic limit `t` on diagonals and `0` off-diagonals.
 
-### O6 — qerr, qcur, qjump and changing-cell scale statistics
+### O6 — Drift, brackets and jumps on the common probability space
 
-**Status:** several conditional annealed and Tonelli jump/error mechanisms are
-available. The actual changing-cell scale, summable statistics, quenched
-selection and terminal moment control remain open.
+We prove the [second-moment bound for a divergence](../../SquareIce/Analysis/PlanarDivergenceMoment.lean)
+on the sequence of grids of Proposition 6.13. For unit directions we
+bound the second moment of the [integrated divergence of the two currents](../../SquareIce/Analysis/PlanarDivergenceEstimate.lean)
+at time $u$ by $Cu\bar{\mathbf s}_n^{1-\delta}$. We prove
+[summability for the omitted scalar forcing](../../SquareIce/Analysis/PlanarOmittedSummability.lean)
+uniformly over a bounded rescaled time interval.
 
-Tasks:
+We estimate [the bracket densities](../../SquareIce/Analysis/PlanarBracketSummability.lean)
+at a finite set of observation times and between consecutive observations.
+Using polarization and integration over the initial data, we prove
+[quenched summability](../../SquareIce/Analysis/PlanarBracketQuenched.lean)
+for the three directions and the off-diagonal entry. We identify
+[the jumps](../../SquareIce/Analysis/PlanarJumpFourth.lean) on the original
+clock and prove the [fourth-moment series and maximal jump limit](../../SquareIce/Analysis/PlanarJumpSummability.lean).
+We check these results in [PlanarMainAudit](../../tests/square_ice/PlanarMainAudit.lean).
 
-1. derive truncated current/drift error probabilities using the real
-   forward/backward decomposition, with genuinely applicable bounded-jump or
-   bracket assumptions, Freedman where permitted and explicit summability;
-2. establish full corrected fourth-jump series estimates with the native
-   `r_n²/T_n * sbar_n⁶` or exact corresponding physical normalization. Preserve
-   all sparse/dry change times and the eventual-dyadic subsequence;
-3. prove actual qsph/qh tail and changing-cell dominant potential moments rather
-   than substituting a bounded-observable polynomial or finite-band
-   counterexample;
-4. derive size/control of remaining finite-time bracket/current residue from
-   the same `celiso` and normalized coefficient recurrence. Different consumers
-   of these cell statistics are not interchangeable;
-5. pass annealed summability to a single AE quenched family covering all required
-   dyadic shifts and times. If terminal UI is used rather than direct $L^2$
-   residual removal, a bounded-observable or raw-count majorant cannot supply it.
-
-**Completion test:** explicit per-index bounds with quantitative summability or
-vanishing normalized limits at the physical scale, including all quenched/null
-selection and source/exponent requirements.
+The remaining drift estimate concerns the supremum of the integrated
+divergence. The time integral is signed, so the monotonicity argument
+for the bracket does not apply.
 
 ### O7 — Whitt-internal tightness, optional Aldous alternative and J1 corrector conversion
 
@@ -1931,46 +1927,23 @@ After quenched convergence, use `annealedLocalJ1Convergence_of_ae_quenched`
 and actual path strong measurability. The removed old `hpath` obstruction
 must not be reintroduced without necessity.
 
-For covariance, prefer the paper's direct terminal $L^2$ residual removal:
-prove corrected axis and $e_1+e_2$ moments and a vanishing normalized residual,
-then generalize `normalizedIdentityCovariance_of_corrected_polarized_L2` (or
-the full-product version `normalizedIdentityCovariance_of_corrected_L2`) from
-its fixed bounded observable to the actual changing augmented corrector family.
-Terminal-product UI is an optional alternative through
-`normalizedIdentityCovariance_of_terminal_product_sq_bounds`, not an extra
-premise of the direct proof. Raw Poisson count majorants diverge at the
-physical scale and serve neither route. `NormalizedIdentityCovariance` is an
-independent condition of QIP, not a substitute for it.
-
-**Completion test:** the exact three-part quenched-J1/annealed-J1/identity
-covariance theorem for the actual D and its physical slowly varying `sbar`,
-without having qip as a premise or relabelling it in a structure.
+For [Corollary 1.2](../../paper/main.tex#L329), we prove the
+[second-moment identity](../../SquareIce/Analysis/PlanarCovarianceIsometry.lean)
+for the compensated walk. We control the [mean square of the difference](../../SquareIce/Analysis/PlanarCovarianceComparison.lean)
+between its projection and the displacement. We keep the cell fixed while the
+terminal time varies over $[2^n,2^{n+1}]$. Using the two axes and the unit
+diagonal, we prove [entrywise convergence](../../SquareIce/Analysis/PlanarCovariance.lean)
+to the identity. The proof is independent of the functional limit theorem.
 
 ### O9 — Exact main moment statement
 
-**Status:** deterministic reductions are available; the physical small-mass
-gate and source identification remain open. QIP and moment assembly are not
-implicitly interchangeable.
-
-Required:
-
-1. use the actual `fullPlaneAnnealedSecondMoment D start`, matching normalized
-   height and actual scale, not a raw clock-count upper bound;
-2. identify the same plane model for `FullPlaneLaplaceGreenKuboIdentity`, all
-   mass/complex/real factors and the source spectral measure;
-3. supply both-sided `SmallMassMassiveResponseLogBounds` (or the proven scaled
-   equivalent) with a single `C > 1` and `lam0 ∈ (0,1/2]` under the exact
-   local definition;
-4. prove needed moment finite-boundedness and time-integrability, then apply
-   the deterministic Tauberian half-sums exactly, tracking positivity and rough
-   a-priori bounds;
-5. combine separate constants through `mainMomentStatement_of_separate_constants`
-   and the current native response bridge. Keep eventual-time positivity,
-   `C⁻¹*t*sqrt(log t)` below and `C*t*sqrt(log t)` above, not a type mismatch
-   hidden in handmade scalar scaling.
-
-Scalar Tauberian clients are useful only for constants. They do not prove the
-probabilistic logarithm that services the actual moment statement.
+We prove `rectangular_annealed_second_moments` in
+[PlanarLocalLimit](../../SquareIce/Analysis/PlanarLocalLimit.lean).
+Taking the trace, we obtain $a_T^{-2}\mathbf E|X_T|^2\to 2$.
+Using the bounds on the spatial scale and the
+[time and Laplace estimates](../../SquareIce/Probability/QipMainMomentAssembly.lean),
+we verify `MainMomentStatement` for the walk started at the origin.
+The independent proof by resolvent estimates in O4 remains open.
 
 ## 5. External input package: what still must be checked explicitly
 
@@ -2028,9 +2001,8 @@ scope record is not a Lean proof of the input.
 ## 6. Immediate implementation targets
 
 1. In [Step 1 of Theorem 1.1](../../paper/main.tex#L4203), prove the summability of the drift error on the common probability space. This requires maximal control of the divergence integrals and a concentration estimate for the bounded part of the residual, or equivalent bounds.
-2. Identify the martingale brackets on the same paths, prove summability of the bracket errors and check the jump condition. Retain the normalization and the three directions of Proposition 6.13.
+2. Identify the predictable covariations of the quenched corrected martingales with the three occupation integrals whose summability we prove in O6.
 3. Verify the hypotheses of the martingale limit theorem. Remove the corrector, disintegrate over the auxiliary variables and extend convergence from dyadic times to all times.
-4. For Corollary 1.2, control the second moments at each terminal time in $[2^n,2^{n+1}]$ and prove convergence of the normalized covariance matrix.
 
 ## 7. Acceptance, integration and reading rules
 

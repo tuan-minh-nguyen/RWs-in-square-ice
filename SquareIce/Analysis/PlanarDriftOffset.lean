@@ -283,6 +283,14 @@ theorem integral_planarDriftCurrent_sq_le (D : StationaryModel) (R : ℝ) (U : R
       (fun t => ‖t.1‖ ^ 2 * ‖localGradient U 1 one_pos t.2 P‖ ^ 2))
     (faceProduct_le R U P i)
 
+/-- At each fixed cutoff the current is bounded. The bound may depend on the cell. -/
+theorem bounded_planarDriftCurrent (D : StationaryModel) (R : ℝ) (U : Rect)
+    (P : Datum2) (i : Axis) : ∃ K : ℝ, ∀ a, |planarDriftCurrent R U P i a| ≤ K := by
+  let F := faceAtOffset U (faceProduct R U P i)
+  let Z := F.comp (augmentedJointTranslate U (driftOffset i))
+    (measurePreserving_augmentedCellJointTranslate D U _).measurable
+  rw [funext (drift_atOffset R U P i)]
+  exact (F.pair Z).bound_comp (fun t => (if i = 0 then (-1 : ℝ) else 1) * (t.1 + t.2))
 
 end
 end SquareIce.FiniteCell.ShortInterval

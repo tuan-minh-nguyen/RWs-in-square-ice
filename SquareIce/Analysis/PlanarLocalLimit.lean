@@ -1,4 +1,6 @@
 import SquareIce.Analysis.PlanarOccupationAndDrift
+import SquareIce.Analysis.PlanarCovariance
+import SquareIce.Probability.QipMainMomentAssembly
 import SquareIce.Analysis.PlanarNormalization
 import SquareIce.Analysis.PlanarRateLimit
 
@@ -8,7 +10,8 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open Filter MeasureTheory Set
-open scoped Topology Matrix Matrix.Norms.L2Operator
+open SquareIce.FullPlaneWalk
+open scoped NNReal Topology Matrix Matrix.Norms.L2Operator
 open SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume PhaseAugmented StationaryCellTrial
 open SquareIce.FiniteCell.Grid
@@ -113,5 +116,39 @@ theorem exists_rectangular_normalization :
     tendsto_planarSpatialScale_height plane S hS P hmix T₀,
     fun _ hA => ⟨tendsto_planarSpatialScale_dyadic plane S hS P hmix T₀ hA,
       tendstoUniformlyOn_planarSpatialScale_dyadic plane S hS P hmix T₀ hA⟩⟩
+
+/-- Corollary 1.2 on the rectangular torus limit. We prove entrywise
+convergence, the limit for the trace and the bounds in time and in the
+Laplace variable for the original walk started at the origin. -/
+theorem rectangular_annealed_second_moments :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    (∀ T₀ : ℝ, NormalizedIdentityCovariance D (planarAmplitude D T₀) 0 ∧
+      Tendsto (fun T : ℝ≥0 => (planarSpatialScale D T₀ T)⁻¹ ^ 2 *
+        fullPlaneAnnealedSecondMoment D 0 (T : ℝ)) atTop (𝓝 2)) ∧
+      MainMomentStatement (fullPlaneAnnealedSecondMoment D 0) := by
+  intro D
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+  rw [show D = plane.model from he.symm]
+  have hcov := planar_normalized_identity_covariance plane S hS P hmix
+  constructor
+  · intro T₀
+    refine ⟨hcov T₀, ?_⟩
+    simpa only [paperSpatialScale_planarAmplitude] using
+      tendsto_normalizedFullPlaneAnnealedSecondMoment _ _ _ (hcov T₀)
+  · obtain ⟨B', hB', h⟩ := exists_planar_real_energy_bounds plane S hS P hmix
+    obtain ⟨R, hR⟩ := eventually_atTop.1 h
+    obtain ⟨c', C', t, hc', hC', hscale⟩ :=
+      eventual_transverseSpatialScale_sq_bounds_of_log (planarCumulativeEnergy plane.model)
+        (R := R) (inv_pos.mpr hB') hB' (fun r hr =>
+          ⟨(inv_mul_le_iff₀ hB').2 (hR r hr).2.1, (hR r hr).2.2⟩)
+    refine mainMomentStatement_fullPlane_of_normalizedIdentityCovariance _ _ _
+      (T₀ := max 0 t) hc' hC' ?_ (hcov 0)
+    intro T hT
+    obtain ⟨ht, ht'⟩ := max_le_iff.mp hT
+    change c' * _ ≤ planarSpatialScale plane.model 0 T ^ 2 ∧
+      planarSpatialScale plane.model 0 T ^ 2 ≤ C' * _
+    rw [planarSpatialScale_eq _ ht ht]
+    exact hscale T ht'
 
 end SquareIce.FiniteCell.ShortInterval
