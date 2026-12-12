@@ -7,9 +7,9 @@ application to the rectangular torus limit in the
 [verification table](../../README.md#verification-status).
 We prove [Corollary 1.2 and the full moment statement](../../SquareIce/Analysis/PlanarLocalLimit.lean)
 from the same cited inputs as Section 6. Theorem 1.1 remains open.
-We verify summability for the three bracket densities and for the fourth
-powers of the jumps. The maximal estimate for the drift, the martingale
-limit and the passage to all times remain open. We list the independent
+We verify the drift, bracket and jump estimates of Steps 1 and 2, their
+quenched versions, and the spatial corrector bound in Step 4. The
+martingale limit and the passage to all times remain open. We list the independent
 proofs of the cited estimates separately in Section 5.
 
 ### Section 6
@@ -1869,13 +1869,19 @@ We check these results in [PlanarMainAudit](../../tests/square_ice/PlanarMainAud
 We prove the [maximal exponential inequality](../../SquareIce/Analysis/PlanarCurrentCrossing.lean)
 for the integrated divergence on a grid and [transfer it to the common law](../../SquareIce/Analysis/PlanarCurrentCommon.lean).
 We integrate the exponential over each holding time, stop at the first
-crossing, and account for crossings between successive jumps. We still
-need to sum the bounds after truncating the residual and drift currents.
+crossing, and account for crossings between successive jumps. We
+[truncate the sum of the two currents](../../SquareIce/Analysis/PlanarDriftMaximal.lean)
+at the level $a_T\bar{\mathbf s}^{-\delta}$. Using the fourth moment of
+the residual and the second moment of the other current, we control the
+[discarded part](../../SquareIce/Analysis/PlanarCurrentSummability.lean).
+We prove the [maximal drift series](../../SquareIce/Analysis/PlanarDriftSummability.lean)
+and its [quenched vector version](../../SquareIce/Analysis/PlanarDriftQuenched.lean)
+simultaneously for every positive horizon and tolerance.
 
 We prove the [almost sure spatial bound](../../SquareIce/Analysis/PlanarCorrectorSummability.lean)
 and [compare the paths up to the first exit](../../SquareIce/Analysis/PlanarCorrectorComparison.lean).
-For removal of the corrector we require the compensated maximum to be
-bounded in probability and the scaled drift to vanish in probability.
+For removal of the corrector we still need the compensated maximum to be
+bounded in probability.
 
 ### O7 — Whitt-internal tightness, optional Aldous alternative and J1 corrector conversion
 
@@ -2007,7 +2013,7 @@ scope record is not a Lean proof of the input.
 
 ## 6. Immediate implementation targets
 
-1. In [Step 1 of Theorem 1.1](../../paper/main.tex#L4203), prove the summability of the drift error on the common probability space. Apply the maximal inequality in O6 to the truncated current and control the remainder.
+1. In [Step 2 of Theorem 1.1](../../paper/main.tex#L4233), verify the real-time square-integrable martingale property for both components under the quenched law.
 2. Identify the predictable covariations of the quenched corrected martingales with the three occupation integrals whose summability we prove in O6.
 3. Verify the hypotheses of the martingale limit theorem. Remove the corrector, disintegrate over the auxiliary variables and extend convergence from dyadic times to all times.
 

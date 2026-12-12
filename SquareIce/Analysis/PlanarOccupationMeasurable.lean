@@ -21,7 +21,7 @@ local instance (U : Rect) : NeZero U.n := ⟨U.hn.ne'⟩
 
 /-- The number of completed jumps is measurable jointly in the path of
 the clock and the observation time, including the time of a jump. -/
-private theorem measurable_clock_count :
+theorem measurable_clock_count :
     Measurable (fun q : RateTwoClockSpace × ℝ => (realizedJumpClock q.1).count q.2) := by
   have hm (k : ℕ) : Measurable (fun q : RateTwoClockSpace × ℝ =>
       (realizedJumpClock q.1).jumpTime k) := (measurable_realizedJumpTime k).comp measurable_fst

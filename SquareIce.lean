@@ -219,6 +219,12 @@ import SquareIce.Analysis.PlanarCurrentMaximal
 import SquareIce.Analysis.PlanarCurrentReversal
 import SquareIce.Analysis.PlanarCurrentCrossing
 import SquareIce.Analysis.PlanarCurrentCommon
+import SquareIce.Analysis.PlanarCurrentTruncation
+import SquareIce.Analysis.PlanarCurrentSummability
+import SquareIce.Analysis.PlanarCurrentDecay
+import SquareIce.Analysis.PlanarDriftMaximal
+import SquareIce.Analysis.PlanarDriftSummability
+import SquareIce.Analysis.PlanarDriftQuenched
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison

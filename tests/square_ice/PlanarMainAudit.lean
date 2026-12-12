@@ -1,11 +1,7 @@
 import SquareIce.Analysis.PlanarDriftOffset
-import SquareIce.Analysis.PlanarOccupationScales
-import SquareIce.Analysis.PlanarOmittedSummability
-import SquareIce.Analysis.PlanarBracketQuenched
 import SquareIce.Analysis.PlanarJumpSummability
 import SquareIce.Analysis.PlanarLocalLimit
-import SquareIce.Analysis.PlanarCorrectorComparison
-import SquareIce.Analysis.PlanarCurrentCommon
+import SquareIce.Analysis.PlanarDriftQuenched
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -151,6 +147,35 @@ set_option warningAsError true
 
 -- PlanarCurrentCommon
 #print axioms SquareIce.FiniteCell.ShortInterval.common_qfreed
+
+-- PlanarCurrentTruncation
+#print axioms SquareIce.FiniteCell.ShortInterval.lintegral_commonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.common_occupation_max_le
+#print axioms SquareIce.FiniteCell.ShortInterval.common_truncation_probability
+#print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_energy_le
+#print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_energy_probability
+
+-- PlanarCurrentSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_current_tails
+
+-- PlanarCurrentDecay
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_occupationScale_exp_neg
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_qfreed
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_qfreed_energy
+
+-- PlanarDriftMaximal
+#print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_divergence_probability
+#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_max_probability
+
+-- PlanarDriftSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpDrift_coordinate
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_drift
+
+-- PlanarDriftQuenched
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_vector_drift
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_summable_planar_drift
+
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_clock_count
 
 -- Exponential holding times and first crossings
 #print axioms SquareIce.Probability.expMeasure_laplace
