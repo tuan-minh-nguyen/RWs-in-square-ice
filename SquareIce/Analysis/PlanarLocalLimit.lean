@@ -1,5 +1,5 @@
 import SquareIce.Analysis.PlanarOccupationAndDrift
-import SquareIce.Analysis.PlanarLocalEstimates
+import SquareIce.Analysis.PlanarNormalization
 import SquareIce.Analysis.PlanarRateLimit
 
 /-! # Propositions 6.12, 6.13 and Lemma 6.14 for the unrestricted rectangular torus limit -/
@@ -20,7 +20,8 @@ open SquareIce.OrderedRectangleCrossings
 open SquareIce.RaySpinka.FiniteNativeLawBridge
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
-open SquareIce.Analysis.RealPlanarTransverseScale
+open SquareIce.Analysis.RealPlanarTransverseScale SquareIce.Analysis.RealPlanarSourceNormalization
+open SquareIce.FullPlaneWalk.QuenchedJ1
 
 namespace SquareIce.FiniteCell.ShortInterval
 
@@ -85,5 +86,32 @@ theorem exists_rectangular_occupation_and_drift :
     hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
   rw [show D = plane.model from he.symm]
   exact planar_occupation_and_drift plane S hS P hmix
+
+/-- The deterministic scale on the rectangular limit, including the
+small-time convention and the uniform comparison for the second moments. -/
+theorem exists_rectangular_normalization :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ∃ T₀ C : ℝ, 2 ≤ T₀ ∧ 1 < C ∧
+      let a := planarSpatialScale D T₀
+      (∀ T : ℝ, 2 ≤ T → 0 < a T ∧
+        C⁻¹ * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ) ≤ a T ∧
+        a T ≤ C * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ)) ∧
+      (∀ K : Set ℝ, IsCompact K → K ⊆ Ioi 0 →
+        TendstoUniformlyOn (fun T c => a (c * T) / a T) Real.sqrt atTop K) ∧
+      Tendsto (fun T => a T / (Real.sqrt T *
+        manuscriptHeightEnergy D.π (Real.sqrt T) ^ (1 / 4 : ℝ))) atTop (𝓝 1) ∧
+      ∀ A : ℝ, 0 < A →
+        Tendsto (fun n : ℕ => (2 : ℝ) ^ n * occupationScale D A n / a (2 ^ n) ^ 2) atTop (𝓝 1) ∧
+        TendstoUniformlyOn (fun (n : ℕ) (c : ℝ) => a (c * 2 ^ n) ^ 2 /
+          (c * 2 ^ n * occupationScale D A n)) (fun _ => 1) atTop (Icc 1 2) := by
+  intro D
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+  rw [show D = plane.model from he.symm]
+  obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
+  exact ⟨T₀, C, hT, hC, h, fun _ => tendstoUniformlyOn_planarSpatialScale_ratio plane S hS P hmix T₀,
+    tendsto_planarSpatialScale_height plane S hS P hmix T₀,
+    fun _ hA => ⟨tendsto_planarSpatialScale_dyadic plane S hS P hmix T₀ hA,
+      tendstoUniformlyOn_planarSpatialScale_dyadic plane S hS P hmix T₀ hA⟩⟩
 
 end SquareIce.FiniteCell.ShortInterval

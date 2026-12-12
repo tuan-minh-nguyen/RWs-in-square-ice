@@ -40,18 +40,32 @@ def commonTranslate (U : ℕ → Rect) (z : Lattice) (a : CommonEnvironment U) :
     CommonEnvironment U :=
   (augTranslate z a.1, fun n => a.2 n - offsetCast (U n) z)
 
-theorem measurePreserving_commonTranslate (D : StationaryModel) (U : ℕ → Rect) (z : Lattice) :
-    MeasurePreserving (commonTranslate U z) (commonLaw D U) (commonLaw D U) := by
-  let S (n : ℕ) (θ : GridOffset (U n)) := θ - offsetCast (U n) z
-  have hs (n : ℕ) : MeasurePreserving (S n) (offsetLaw (U n)) (offsetLaw (U n)) :=
-    measurePreserving_offset_sub _ _
-  let ν := fun n => offsetLaw (U n)
-  have h : MeasurePreserving (fun (x : ∀ n, GridOffset (U n)) n => S n (x n))
+@[simp] theorem commonTranslate_zero (U : ℕ → Rect) (a : CommonEnvironment U) :
+    commonTranslate U 0 a = a := by
+  rcases a with ⟨a, θ⟩
+  simp [commonTranslate, offsetCast, ← Prod.zero_eq_mk]
+
+theorem commonTranslate_add (U : ℕ → Rect) (x y : Lattice) (a : CommonEnvironment U) :
+    commonTranslate U (x + y) a = commonTranslate U x (commonTranslate U y a) := by
+  apply Prod.ext
+  · exact augTranslate_add x y a.1
+  · funext n
+    apply Prod.ext <;> simp [commonTranslate, offsetCast, sub_eq_add_neg, add_assoc, add_comm]
+
+theorem measurePreserving_commonOffsets (U : ℕ → Rect) (z : Lattice) :
+    let ν := fun n => offsetLaw (U n)
+    MeasurePreserving (fun (θ : ∀ n, GridOffset (U n)) n => θ n - offsetCast (U n) z)
       (Measure.infinitePi ν) (Measure.infinitePi ν) := by
-    refine ⟨measurable_pi_lambda _ (fun n => (hs n).measurable.comp (measurable_pi_apply n)), ?_⟩
-    rw [Measure.infinitePi_map_pi ν (fun i => (hs i).measurable)]
-    exact congrArg Measure.infinitePi (funext fun i => (hs i).map_eq)
-  exact (measurePreserving_augTranslate D z).prod h
+  intro ν
+  have h (n) : MeasurePreserving (fun θ => θ - offsetCast (U n) z) (ν n) (ν n) :=
+    measurePreserving_offset_sub _ _
+  refine ⟨measurable_pi_lambda _ (fun n => (h n).measurable.comp (measurable_pi_apply n)), ?_⟩
+  rw [Measure.infinitePi_map_pi ν (fun n => (h n).measurable)]
+  exact congrArg Measure.infinitePi (funext fun n => (h n).map_eq)
+
+theorem measurePreserving_commonTranslate (D : StationaryModel) (U : ℕ → Rect) (z : Lattice) :
+    MeasurePreserving (commonTranslate U z) (commonLaw D U) (commonLaw D U) :=
+  (measurePreserving_augTranslate D z).prod (measurePreserving_commonOffsets U z)
 
 def commonProjection (U : ℕ → Rect) (n : ℕ) (a : CommonEnvironment U) :
     Ω × GridOffset (U n) := (a.1, a.2 n)

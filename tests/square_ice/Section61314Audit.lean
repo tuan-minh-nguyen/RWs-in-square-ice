@@ -1,6 +1,8 @@
 import SquareIce.Analysis.PlanarLocalLimit
 import SquareIce.Analysis.PlanarNormalization
 import SquareIce.Analysis.PlanarCommonBracket
+import SquareIce.Analysis.PlanarCommonStationary
+import SquareIce.Analysis.PlanarOccupationMeasurable
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -159,6 +161,9 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_occupation_parameters
 
 -- PlanarCommonEnvironment
+#print axioms SquareIce.FiniteCell.ShortInterval.commonTranslate_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.commonTranslate_add
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonOffsets
 #print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonTranslate
 #print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonProjection
 #print axioms SquareIce.FiniteCell.ShortInterval.commonProjection_translate
@@ -247,6 +252,7 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.commonBracket_translate
 #print axioms SquareIce.FiniteCell.ShortInterval.common_qbrack
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_commonBracketCurrent_sq_sum_le
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonResidual_fourth_sum_le
 
 -- PlanarNormalization
 #print axioms SquareIce.FiniteCell.ShortInterval.paperSpatialScale_planarAmplitude
@@ -263,5 +269,14 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planarSpatialScale_dyadic
 #print axioms SquareIce.FiniteCell.ShortInterval.tendstoUniformlyOn_planarSpatialScale_dyadic
 
+-- PlanarCommonStationary
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonTimeState
+
+-- PlanarOccupationMeasurable
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.continuousOn_commonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.measurableSet_occupationEvent
+
 -- PlanarLocalLimit
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_rectangular_occupation_and_drift
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_rectangular_normalization

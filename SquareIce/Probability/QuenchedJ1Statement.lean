@@ -429,11 +429,10 @@ theorem normalizedIdentityCovariance_of_axis_and_diagonalSum
     D start (fun T : ℝ≥0 => paperSpatialScale sbar T) (fun T => (T : ℝ))
     h0 h1 hdiag i j
 
-/-- **QIP path and covariance statement.** This is a definition, not a proof.
-`sbar r` is the paper's `bar{s}_r`; in
-particular `sbar r ^ 2` is `V(h_{≤r})`, so `paperSpatialScale` is exactly
-`sqrt T * V(h_{≤sqrt T})^(1/4)`.  The separate `qtime` scale bound is not included.
-The physical cutoff-energy function remains unproved, and no surrogate is supplied. -/
+/-- Quenched and annealed path convergence and convergence of the covariance.
+For the square-ice law we take `sbar` to be `planarAmplitude` from
+`SquareIce.Analysis.PlanarNormalization`. There we check the scale bound
+for all $T ≥ 2$ separately from this convergence statement. -/
 def qip (D : StationaryModel) (sbar : ℝ → ℝ) : Prop :=
   ∃ M : StandardPlanarBrownianModel,
     (∀ᵐ ω ∂D.π, QuenchedLocalJ1Convergence D sbar M ω 0) ∧

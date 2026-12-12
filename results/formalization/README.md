@@ -1,53 +1,16 @@
-**Publication status:** the consolidated **1,743-source / 1,111-audit** gate is
-complete. It adds the level-raised finite-height minimum, low-height and
-polar-support obstructions, DCKMO finite combinatorics, first-contact splices,
-and adaptive exterior geometry. See
-[SMX2ZTI86_INTEGRATION.md](SMX2ZTI86_INTEGRATION.md) for the exact bounded results
-and completed build/serial-audit evidence, and
-[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for the open obligations.
-DKKLM (331), the canonical highest crossing, the uniform positive fibre count,
-the adaptive decrement, `qip` and `thm:main` remain open. Earlier module/audit
-checkpoints are retained below as historical provenance.
-The earlier eight-module/259-declaration bridge integration is
-recorded in [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md),
-including the checked fixed-angle obstruction to the proposed arm-dyadic
-reduction. It includes the exact fixed-time backward residual/bracket comparison
-and its two hcur corollaries. They are proved from actual adjoint finite histories,
-not by assuming the backward comparison or a target-law reversal invariance.
-It also includes the exact ordered rectangle event, its zero-winding torus
-embedding, common-law clopen convergence and bounded-width packing estimate;
-see [HANDOFF_ORDERED_CROSSINGS.md](HANDOFF_ORDERED_CROSSINGS.md). The uniform
-successive-pair decrement and complete quadratic/rectangle crossing laws remain
-open on common `D`.
-The restricted bounded-component flip, aperiodicity and the established bounded
-third-wave packages remain available. `qip`, `MainMomentStatement`, `thm:main`,
-the coherent intended realization, physical response, full qcur, changing-cell
-statistics and projected bracket limits remain open. The exact scope and machine
-records are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md);
-earlier bounded packages are in [SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md)
-and [RAW_NATIVE_FLIP_INTEGRATION.md](RAW_NATIVE_FLIP_INTEGRATION.md).
-The immediate four pivotal gates and their completion contracts are in
-[HANDOFF_PIVOTAL_GATES.md](HANDOFF_PIVOTAL_GATES.md).
-The broader next obligations are in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
-Latest supplied source: `paper/main.tex`, byte-identical to attachment
-`main-6.tex`, with compiled `paper/main.pdf`. Older `main-5.tex`, `main-4.tex`
-and `main.tex` versions are retained for comparison. Sections 4 and 6 have
-substantive changes; see [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md) for the
-source-fidelity delta. Every later LaTeX update must synchronize both tracked
-files to GitHub, as specified in `paper/README.md`.
-Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
-and its stronger parent, the quenched invariance principle `qip`. Both remain
-unproved.
+# Square-ice formalisation
 
-## Trust boundary
+We maintain the [statement-by-statement status](../../README.md#verification-status)
+and the [remaining proof obligations](REMAINING_OBLIGATIONS.md) for the
+[current manuscript](../../paper/main.tex). For the pinned dependencies and
+build commands, see [Reproducing the checks](../../README.md#reproducing-the-checks).
 
-The exact statement schema `SquareIce.MainMomentStatement` is present, but the
-main theorem is **not proved**. No declaration or claim in this directory should
-be interpreted as a completed formalization merely because Lean compiles it.
-Every remaining statistical-mechanics and analytic input is listed in
-[DEPENDENCIES.md](DEPENDENCIES.md). The current full-QIP priority and route are
-in [QIP_STRATEGY.md](QIP_STRATEGY.md); older conditional-target notes are
-retained as scoped historical records.
+## Earlier component checks
+
+The following records concern earlier revisions. We keep the
+[original verification records](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/8ad9818a42f353e116bbda34a36276142ea06472/results/formalization/README.md) and the
+[earlier progress estimate](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/8ad9818a42f353e116bbda34a36276142ea06472/results/formalization/FORMALIZATION_PROGRESS.md) with
+the revisions they describe.
 
 Accepted and integrated bounded components:
 
@@ -191,9 +154,9 @@ These files were independently reviewed and compiled. Standard Lean logical
 axioms (`propext`, `Classical.choice`, `Quot.sound`) are expected; no custom
 axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
-## Current verified scope
+## Earlier verification runs
 
-The latest **completed global pipeline** checked **1,715 local Lean sources** and
+One earlier verification run checked **1,715 local Lean sources** and
 all **1,087 unique registered audits**, after merging the E8 exterior-fibre
 commit. All 1,715 local sources were scanned, with only `propext`,
 `Classical.choice`, and `Quot.sound` in audited declarations. See
@@ -420,84 +383,3 @@ checkpoints in [WAVE31.md](WAVE31.md) and [WAVE32.md](WAVE32.md).
 Infinite-volume CBC and uniform
 `eq:mul1`/`eq:mul3`, actual cell-response asymptotics, band-specific assembly
 and `thm:main` remain open.
-
-
-## Build
-
-The current verification gate is documented in
-[SMX6LQBE7_FULL_VERIFICATION.md](SMX6LQBE7_FULL_VERIFICATION.md): **2,137
-modules** and **1,331 registered audits** passed at source revision `94439ec`,
-with permitted axioms only. Its compressed full log, per-audit receipt and
-bounded mathematical scope are linked there. Earlier consolidation and
-verification records remain available. The build uses exact dependency-aware
-caches, not a cold-cache build; O1–O3 and the principal mathematical obligations
-remain open.
-
-From the repository root:
-
-```bash
-python3 scripts/build_square_ice.py
-```
-
-The script topologically sorts internal imports, uses the installed Lean 4.33.1
-and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
-change the installed Mathlib checkout.
-
-Earlier historical full pipeline: `Built 1208 local SquareIce/Carleson/JordanPick
-modules (using the verified local cache where eligible).`
-All **804** registered audit files passed, with **20,255** permitted axiom groups,
-**313 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1208_dependency_aware.log` and
-`verification/run-1208.log`; exact machine counts are in
-`verification/qip-four-support-1208-pass.json`. The root has 1,137 aggregate
-imports and 2,055 integrated probes, of which 1,997 names are distinct. The
-verifier accepts `--jobs N`; this gate used two jobs. Main probabilistic inputs
-remain undischarged. No from-empty-cache rebuild is claimed.
-
-An actual full-plane quenched skeleton and annealed joint law now exist for any
-supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
-annealed increment stationarity are also proved. These laws may use the actual
-weak-cluster stationary measures, but the DKKLM full-limit identification is
-not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
-`BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
-`BUILD_459.log` are historical checkpoints. Another completed historical
-checkpoint is `BUILD_1194_dependency_aware.log` with `verification/run-1194.log`; current counts are recorded above.
-[WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
-analytic/geometric extensions from `smwrkz6ad`: all
-finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),
-actual source-face `L²`, a finite two-step essential history, an exact legal
-four-torus count, AE mixed-cell cancellation, and an actual nonempty AE band
-with second moment `3/4`. Five directions were accepted and three abandoned;
-the coordinator additionally repaired and independently validated those three
-artifacts. None of this closes the vector multiplier, original-cell scalarity,
-statistical tails, `thm:main`, `celiso`, `celall`, or `qip`.
-
-
-Finite-torus trajectory and semigroup constructions remain separately
-parameterized. The statement module deliberately accepts the second-moment
-function as its
-parameter; this is an interface to be discharged, not a proof that the model
-satisfies the bounds.
-
-## Campaign status
-
-The initial `smwpwshfn` board closed as `solved` with seven accepted bounded
-modules integrated above; one analytic direction ended without a submission.
-That board status is **not** completion of the paper or of its theorem. The
-second `smwpx53da` board also closed with four accepted bounded analytic
-components: contraction resolvents, dissipative/skew variational bounds, the
-multi-tilt Hessian formula, and an independently proved proper-coloring lift
-plus an upstream no-Lean-code audit. The component board `smwpxo740` closed
-with four accepted finite/conditional modules; its `solved` state does not
-construct the actual DKKLM geometry, E5, or any main analytic estimate. Later
-specialists remain on finite-cell duality, quenched process instantiation, and
-the comparison/effective-coefficient chain. Accepted fragment counts are never
-a measure of proof completion; `thm:main` is complete only when its instantiated
-model-level declaration is checked and every model and analytic dependency is
-also proved, without imported axioms or placeholders.
-
-## Documentation recovery
-
-On 2026-11-21 a copy of the weak-limit submission's README overwrote this file.
-The main ledger was restored from the preserved pre-overwrite tool output; the
-submitted document is now `TORUS_LIMIT.md`. No Lean source was affected.

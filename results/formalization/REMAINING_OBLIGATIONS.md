@@ -1,37 +1,16 @@
 # Remaining formalisation obligations
 
-## Status and trust boundary
+## Current status
 
-This file lists the mathematics still needed for the attached square-ice
-paper. It is a work order, not a proof or an estimate of completion. The exact
-targets are the literal `qip`, full O1, `MainMomentStatement` and `thm:main`;
-all remain unproved. A closed Ultramath board, a compiling conditional module
-or a registered axiom audit is evidence only for the declarations and explicit
-hypotheses in that module, never for the main paper.
+We work with the cited estimates as explicit hypotheses. We record their
+application to the rectangular torus limit in the
+[verification table](../../README.md#verification-status).
+Theorem 1.1, Corollary 1.2 and the full moment statement remain open.
+The next steps concern the drift and bracket errors, the jump condition,
+the martingale limit and the passage to all times. We list the independent
+proofs of the cited estimates separately in Section 5.
 
-### Active milestone
-
-Prove the statements of the manuscript with its cited theorems as
-explicit Lean hypotheses. For each citation used this way, record the
-source theorem and its hypotheses, and prove that the invocation
-applies to the objects and laws in the manuscript. Keep the native
-proof of the cited theorem in the backlog.
-
-The immediate priority is the common full-plane law and the transfer
-of the required height estimates to that law. The paper's component
-and changing-cell estimates, physical response and second-moment
-bounds, and martingale convergence under the stated normalization
-remain proof obligations. In particular, a cited input about one torus
-ensemble does not supply a limit for a different ensemble, and a
-cited martingale limit theorem still requires its bracket and jump
-hypotheses on the manuscript's process.
-
-A result proved at this milestone is conditional on the cited
-hypotheses in its Lean statement. Record those hypotheses in the
-verification status. Section 5 keeps the source statements and
-the checks required to apply them.
-
-### Section 6 through Proposition 6.12
+### Section 6
 
 We prove the [long radius comparison](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean).
 For every unit datum we prove the [joint estimates of Lemmas 6.4 and 6.5](../../SquareIce/Analysis/PlanarTrialEstimates.lean).
@@ -69,61 +48,46 @@ we prove the stronger bound $Cr^2\bar{\mathbf s}_r^4$ and apply
 $\bar{\mathbf s}_r\ge 1$. We prove the [two divergence identities](../../SquareIce/Analysis/PlanarLocalExtension.lean)
 on the cell and at every lattice vertex. At fixed phase and offset we
 determine both base densities at the origin from the arrows in
-$Q_{7R_r}$. The occupation estimates of Proposition 6.13 remain open.
+$Q_{7R_r}$.
 
-The current [statement list](../../README.md#verification-status) and
-the audits for [6.1–6.3](../../tests/square_ice/Section613Audit.lean),
+We check the [normalization](../../SquareIce/Analysis/PlanarNormalization.lean)
+for every $T\ge 2$, including the convention at small times. We prove the
+height asymptotic and uniform regular variation on compact subsets of
+$(0,\infty)$. In the [joint statement](../../SquareIce/Analysis/PlanarOccupationAndDrift.lean)
+we fix the exponent and the least dyadic cutoff of Proposition 6.9
+before choosing the parameters in Proposition 6.13 and Lemma 6.14.
+
+For [Proposition 6.13](../../SquareIce/Analysis/PlanarOccupationEstimate.lean)
+we average a truncated local function over a full period of the offset
+and then over separated translates. We write the difference as a
+[divergence](../../SquareIce/Analysis/PlanarOccupationTransport.lean).
+Using the fixed-time second moment and monotonicity of the two occupation
+integrals between consecutive observation times, we prove the uniform
+probability bound. We check [measurability](../../SquareIce/Analysis/PlanarOccupationMeasurable.lean)
+and [summability of the six events](../../SquareIce/Analysis/PlanarOccupationSimultaneous.lean).
+The same phase is used at all scales. We check [stationarity](../../SquareIce/Analysis/PlanarCommonStationary.lean)
+under the joint law of the walk, the arrows, the phase and all offsets.
+
+For [Lemma 6.14](../../SquareIce/Analysis/PlanarDriftEstimate.lean)
+we take the omitted forcing before regularization. We subtract the
+height at the lower left corner of each cell in the current term.
+Using [directional averages](../../SquareIce/Analysis/PlanarDriftAverages.lean)
+over $\lceil\sqrt T\rceil$ steps, we prove the
+[maximal eighth-moment estimate](../../SquareIce/Analysis/PlanarDriftEighth.lean).
+We also verify the [incident-edge, residual and bracket identities](../../SquareIce/Analysis/PlanarCommonBracket.lean)
+and the fourth-moment estimates on the common probability space.
+
+We audit [6.1–6.3](../../tests/square_ice/Section613Audit.lean),
 [6.4–6.8](../../tests/square_ice/Section648Audit.lean),
-[6.9–6.10](../../tests/square_ice/Section6910Audit.lean) and
-[6.11–6.12](../../tests/square_ice/Section61112Audit.lean) supersede the
-historical entries below for these results. The proof of the quenched
-invariance principle remains open.
+[6.9–6.10](../../tests/square_ice/Section6910Audit.lean),
+[6.11–6.12](../../tests/square_ice/Section61112Audit.lean) and
+[6.13–6.14](../../tests/square_ice/Section61314Audit.lean).
+Some auxiliary estimates are proved only in the ranges needed for these
+statements. In particular, the
+[fixed-time bound](../../SquareIce/Analysis/PlanarOccupationCurrent.lean)
+does not by itself control the supremum of a signed divergence integral.
 
-### Ray–Spinka source-dependency review and current checkpoint
-
-The latest completed full gate, for the SMX8QPAWY integration on base
-`bc0dfbf1d2df29e819774c4d5fb53a78b61bf43d`, covers **2,353 modules and
-1,429 unique registered audits**. All 2,353 local sources were scanned, and only
-`propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
-All 1,422 reference-covered logs are byte-identical; the seven new audits were
-freshly elaborated, and five mismatches were repaired by independent replay.
-All 1,429 registered audit hashes verify. The scope, excluded m6 attempt and
-verified archive are in [SMX8QPAWY_INTEGRATION.md](SMX8QPAWY_INTEGRATION.md)
-and `verification/run-SMX8QPAWY-full-summary.log`.
-The immediately preceding full gate is SMX8MCK5S, on base
-`b2e12429353902792772cf7e92e9ff6f77793c05`, covering **2,338 modules and
-1,422 unique registered audits**. Its scope, bounded Abel-sheet result and
-archive are in [SMX8MCK5S_INTEGRATION.md](SMX8MCK5S_INTEGRATION.md) and
-`verification/run-SMX8MCK5S-full-summary.log`. The preceding full gate is
-SMX8IU94K, on base
-`b5f5230e506a617cf957d51be85ea87cee6cd50e`, covering **2,322 modules and
-1,414 unique registered audits**. Its scope, protected-namespace correction
-and archive are in [SMX8IU94K_INTEGRATION.md](SMX8IU94K_INTEGRATION.md) and
-`verification/run-SMX8IU94K-full-summary.log`.
-The preceding full gate is SMX8DNPET, on base
-`f6711346a601c16f025a342c5e0341edf6bba53d`, covering **2,306 modules and
-1,406 unique registered audits**. Its scope and evidence are in
-[SMX8DNPET_INTEGRATION.md](SMX8DNPET_INTEGRATION.md) and
-`verification/run-SMX8DNPET-full-summary.log`.
-The preceding full gate is SMX83RGLC, on base
-`cc5f9e2b330d2ec8f7bd4eab393a02a875023ad9`, covering **2,286 modules and
-1,398 unique registered audits**. Its scope and archive are in
-[SMX83RGLC_INTEGRATION.md](SMX83RGLC_INTEGRATION.md) and
-`verification/run-SMX83RGLC-full.log.xz`.
-The earlier full gate, at
-`7430355c2766aadcb424203dbe0f0bd0b637051a`, covers **2,266 modules and
-1,389 unique registered audits**. Its interrupted-and-resumed procedure is described in
-[SMX7SCNX7_FULL_VERIFICATION.md](SMX7SCNX7_FULL_VERIFICATION.md). The later
-focused scalar-trial increment covers 2,269 modules and 1,390 registered
-audits but is not a new complete registry. The previous full gate is
-[SMX7M124R_FULL_VERIFICATION.md](SMX7M124R_FULL_VERIFICATION.md). The earlier
-full 2,238-module/1,376-audit gate is
-[SMX7HNMD8_FULL_VERIFICATION.md](SMX7HNMD8_FULL_VERIFICATION.md). The earlier
-full 2,205-module/1,359-audit and 2,217-module/1,366-audit gates are preserved
-in [SMX75C2I1_FULL_VERIFICATION.md](SMX75C2I1_FULL_VERIFICATION.md) and
-[SMX79JSQ9_FULL_VERIFICATION.md](SMX79JSQ9_FULL_VERIFICATION.md). These are
-current verification counts, not proof completion or a claim that the older
-proof-scope checkpoints below describe the newest modules.
+### Historical notes on the cited inputs
 
 Two independently reviewed source routes are now recorded in
 [RS_SOURCE_DEPENDENCY_ROUTE_M1.md](RS_SOURCE_DEPENDENCY_ROUTE_M1.md) and
@@ -830,308 +794,9 @@ intended realization, changing-cell statistics, actual qcur, physical response,
 common predictable covariation, tightness, QIP, `MainMomentStatement` or
 `thm:main`, and it discharges none of the retained external/cited assumptions.
 
-### Earlier checkpoint (chronological provenance)
-
-The earlier completed global gate checked **1,615 local sources** and **1,024
-registered audits**, reporting **26,271 nonempty permitted-axiom groups** and
-**373 axiom-free reports**. The 135 new declarations have full-@/axiom
-coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
-`BUILD_1615_dependency_aware.log` and `verification/run-1615.log`; build plus
-serial registry took 2,488 seconds with unchanged frozen inputs and the
-verified cache, not from empty. Scope is documented in
-[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). These historical counts
-are not the current checkpoint and must not be substituted for it.
-
-
-Latest proof/scope records:
-
-- [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md): Sections 4 and 6 now contain
-  the exact massive-resolvent bridge, Lax--Milgram construction, symmetric
-  variational response, $L^4$ skew and uniform $L^p$ multiplier estimates,
-  detailed `celshort`/`celwide`/`celall`/`celmass2`, transverse-energy
-  comparison, matrix-valued inverse/Schur defects, symmetric-coefficient
-  analyticity and local occupation estimates. These sharpen the required Lean
-  targets; they are not kernel proofs or additional Lean assumptions.
-- `E8WindowCircuitComparison.lean`, `E8WindowAssociation.lean` and
-  `E8WindowMarkov.lean`: actual normalized both-zero law transfer,
-  prescribed-positive-open-contour exchange, and the homogeneous Markov
-  identity on the full exterior fibre. Connectivity, support, geometry and
-  positive conditioning-mass hypotheses remain explicit. They do not prove
-  actual geometric (330), nondegenerate (331), an adaptive decrement, QIP or
-  `thm:main`.
-- `GeometricPartialCircuitEvents.lean` and
-  `NondegenerateSurroundingCircuitBridge.lean`: genuine open circuits and the
-  Jordan/noncontractibility requirement. Agreement-only circuits are not the
-  DKKLM event; the nondegenerate example does not supply a positive bound.
-- `ExposedStartFibreObstruction.lean` and
-  `ExposedDomainStabilityObstruction.lean`: a genuinely nonempty odd-support
-  resampling region without a canonical all-positive-start blocker (hence
-  $\delta\le0$), and a stable one-path-cell correction with positive local
-  protective mass. Neither is a general adaptive exploration or decrement and
-  neither contradicts DKKLM.
-- `FiniteGeometricHighestPathCounterexample.lean` and
-  `ProjectedBothZeroFourPointObstruction.lean`: respectively rule out oriented
-  lexicographic code-minimality as the desired highest-path construction and
-  the generic projected both-zero four-point route, even on a positive-edge
-  cylinder. The latter is not a counterexample to DKKLM's particular (330).
-  Do not revive either disproved shortcut under a new name.
-
-
-- `SMX0LFCC5_INTEGRATION.md`: fair augmented fixed-cutoff residual statistics
-  with full current and N2/N4 premises retained; raw corrected-skeleton Freedman;
-  transverse/qtnorm to `qsize`; exact native flip escape correction conditional
-  on vanishing escape; clock integrability and mean-only occupation identities;
-  CPST fibre non-uniqueness; finite-period physical source zero-mode exclusion;
-  and an AE normalized cell-residual limit with qgood/tail inputs explicit.
-  None supplies changing-cell asymptotics, physical response, normalized
-  corrected-path convergence or QIP.
-- `SMX0N0OJN_INTEGRATION.md`: arrow-only fair marginal and `L²` residual transport
-  with explicit `hdecomp`/`hw`; harmonic fair scales and pointwise `qident`/`qadd`
-  bounds with actual qident/error convergence still missing; terminal
-  divergence-current probability summability with `qcur` as input; exact
-  positive nonzero modes at arbitrarily large periods; fourth-moment completed
-  clock occupation with spatial/unfinished/random-count inputs retained; and
-  two exact obstructions to literal all-time `hnull` and to vanishing native
-  escape on positive flat-star sectors. These are not counterexamples to the
-  paper, proofs of changing-cell/physical-response statistics, or QIP/results.
-- `SMX0OQWBB_INTEGRATION.md`: actual base corrector and omitted-dual operator bound,
-  with residual identification, N4/N2 and changing-cell statistics open;
-  conditional dyadic normalization convergence with explicit qadd/qident/log
-  inputs; two-cutoff cell gauge without probability or centred-sign inputs;
-  terminal current integrability without the linear qcur estimate; exact Poisson
-  spatial/unfinished occupation tails without qgood; restricted flat-family
-  flips without global invariance/positive-mass assumptions; and AE-completed
-  projected covariation without a common predictable path or bracket limit.
-- `SMX0T361C_INTEGRATION.md`: exact added-sign linear shear cancellation under E3,
-  residual covariance defect, qfb terminal/bracket algebra, normalized trial control,
-  regular/project bracket bridge and fourth covariance. E3 realization, residual
-  matching, changing-cell tail/contraction, qcur and projected limits remain open.
-- `SMX0URJY2_INTEGRATION.md`: exact added-sign linear shear cancellation under E3,
-  residual covariance defect, qfb terminal/bracket algebra, normalized trial control,
-  regular/project bracket bridge and fourth covariance. E3 realization, residual
-  matching, changing-cell tail/contraction, qcur and projected limits remain open.
-- `SMX0S4RGD_INTEGRATION.md`: trial-skew/residual comparison, persistent qcur
-  obstruction, exact global-reversal barrier for mixed shear, two-cutoff massive
-  estimate, changing-cell-free omitted tail convergence, completed regular
-  covariation under reconstruction, and bracket convergence under projected limits
-  plus a literal/projected defect. These remain conditional mechanisms; actual
-  residual factorization, changing-cell statistics, qcur assembly, physical
-  response and normalized bracket limits are still open.
-- `SMX0OQWBB_INTEGRATION.md`: base corrector/omitted residual and completed projected covariation.
-- `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
-  mass convergence without flip equimeasure; fixed-mass physical-source and
-  Laplace trace identities; fixed-cutoff tiled-cell reality; normalized
-  changing-path cell-residual probability summability under retained inputs;
-  CPST reflection/fibre non-identification; cumulative fixed-phase celiso; and
-  arbitrary bounded stopped lag bounds under supplied right-version/version
-  premises. No intended coherent realization, changing-cell statistic,
-  physical response or corrected-path convergence is constructed.
-- `SMX0G4ZWA_INTEGRATION.md`: restricted finite-cylinder flips and common-limit
-  marked signs; cumulative raw/normalized fixed-phase matrix normalization;
-  common-cutoff omitted tails; exact full/reversible gap identities and
-  arbitrary-mass response transport; abstract spectral obstruction to a
-  stand-alone reversible three-halves argument; arbitrary stopped-increment
-  identities and corrected-real covariation plus Whitt reduction. None of these
-  discharges changing-cell estimates, physical response, actual bracket
-  convergence or full realization/QIP.
-- `SMX0EMYPP_INTEGRATION.md`: actual finite-sector uniform-source identities,
-  per-atom and Shannon-entropy bounds, maximal-colouring recovery, the common
-  environment law and its balanced/both-zero-winding full convergence, one
-  balanced-plane model, and the DCHLRR-to-radius and both-axis `hMinusEnergy`
-  reduction. `RectangularTorusLimitInput`, maximal-entropy uniqueness and
-  positive-log DCHLRR remain the three explicit sourced inputs. This closes no
-  coherent-component, changing-cell, physical-response, process or QIP gate.
-- `SMX0ARC3O_PHASE1_INTEGRATION.md`: compact-window convergence in probability
-  for monotone diagonal bracket paths via a deterministic-limit/closed-set
-  argument and exact grid error. It requires the actual pointwise bracket
-  convergence and creates neither rates nor raw/corrected covariation.
-- `HANDOFF_COMMON_TORUS_LIMIT.md`: exact reflected-counting, entropy and
-  common-limit/reversible work order; explicit ray-Spinka uniqueness and DCHLRR
-  inputs are retained. This work is not yet proof of the common limit or main
-  theorem.
-
-- `SMX08TMG1_INTEGRATION.md`: the actual stopped-walk-radius conversion and four
-  conditional both-axis `hMinusEnergy`/`reversibleEnergy` clients, with the
-  original balanced-plane/DCHLRR/mass-window premises intact. The independently
-  reproduced counterexample rules out a constant-one metric shortcut. This is
-  not a construction of the height law or physical small-mass response.
-- `SMX0991ZQ_WINDING_AUDIT.md`: a balanced nonmaximal-complement witness at
-  every larger even torus, preventing reuse of the sharp two-torus striped
-  exhaustion; exact cardinal identities and an independent source/finite-count
-  scope audit. Neither requested probability-one limit nor a nonzero-density/
-  mixing premise is established, and finite counts are not extrapolated.
-
-- `SMX06OR8N_INTEGRATION.md`: exact square-axis environment, normalized-height
-  and unsigned physical-drift transport; an actual measure-preserving $L^2$
-  transpose unitary; reversible/full-resolvent transport under their respective
-  generator hypotheses; and conditional both-component reversible logarithmic
-  windows on a supplied balanced-plane model. Full-plane log-height statistics,
-  DCHLRR inputs, physical small-mass response, changing cells and QIP remain open.
-
-- `SMWZRQHOG_INTEGRATION.md`: grouped physical-component cumulative fourth
-  moments and linear complete old/new absolute-band bound with inverse-third-
-  log weighted summability, and exact reversible zero-mode/projections with
-  an explicit failure of the unprojected derivative-window shortcut. All
-  physical-response, projected-current and changing-scale premises remain.
-- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;
-  conditional reversible/physical response reductions retaining covariance and
-  dual-skew gaps; exact observed bracket-BV/mixed-lag identities; exact
-  width-two probabilities and growth; volume-changing conditioning separation;
-  and non-stoppingness of the literal arrival count. None of these closes the
-  common plane realization, lower-response or normalized-process convergence.
-- `SMWZP5SRS_INTEGRATION.md`: the genuine physical next-choice observable and
-  almost-everywhere càdlàg observed-arrival assembly; explicit unequal-scale
-  band joint budgets and weighted residuals under retained statistics;
-  exact nonperiodic covariance/Green and finite-range upper response windows;
-  exact larger-transverse width-two enumeration with balanced probability
-  uniformly at most $1/2$ on every even size at least four. None of these
-  results discharges the common intended realization, lower-response or
-  dual-skew bounds, corrected-process normalized convergence or QIP.
-- `SMWZNRTNP_INTEGRATION.md`: exact full-kernel projectivity and
-  normalized process/bracket law; nonperiodic box-Cesàro zero mode and zero
-  invariant observable; native absolute-band quadratic rate and inverse-
-  fourth-log summability; nonempty ordered two-row slices with floor 1/9.
-  No intended two-dimensional plane, small-mass logarithm or continuous/QIP
-  process is asserted.
-- `SMWZLU87A_INTEGRATION.md`: unconditional finite-cutoff native joint
-  moments; exact period-four source and bounded response; arbitrary-finite
-  observed-arrival process and compensated-square martingales; exact N×2
-  balanced enumeration. No cutoff-uniform rate, nonperiodic response,
-  continuous-time/coherent process or full rectangular realization is claimed.
-- `SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md`: a finite two-period predictable
-  martingale and compensated square on the actual finite observed kernel;
-  explicit old-minimizer absolute-face conversion; sharp actual two-torus
-  slices; exact periodic low/dyadic source bounds and response-amplitude
-  floors. Each has explicitly bounded scope. No all-arrival process, uniform
-  rectangle realization, small-mass logarithm or QIP conclusion is claimed.
-- `SMWZJ0CDN_INTEGRATION.md`: absolute-face L2 reduction for the complete
-  old-minimizer band source; evaluated unequal-cutoff finite-orbit mixed-input
-  obstruction; conditional coherent rectangular common-law and centred-height
-  transport. No absolute-band smallness, changing-cell statistical estimate,
-  unconditional intended realization, physical response or QIP is claimed.
-- `SMWZH0EHE_INTEGRATION.md`: full four-face weak-(1,1) endpoint with AE
-  genuine-corrector dictionary; massive band correction/residual/polarization
-  stability preserving B/B_F and integrability; capped current-holding and
-  unfinished/mixed brackets with nonzero normalized clients. No changing-cell,
-  continuous normalized/FCLT, small-mass or QIP conclusion is claimed.
-- `PIVOTAL_GATES.md`: prioritized contracts for coherent realization,
-  changing-cell/small-mass response, continuous compensated process and final
-  assembly. This is a work order, not a proof-completion assertion.
-- `SMWZFLIB6_ASSEMBLY_INTEGRATION.md`: actual normalized four-torus strict
-  flux/weak-equator obstruction; full massive-primal/polarization and matched
-  residual identities with a nonempty client; conditional residual-gap moments
-  on the original observed history-conditioned spatial kernel. No scale-decay,
-  physical response, spatial independence or QIP closure is claimed.
-- `SMWZFLIB6_INTEGRATION.md`: the two literal augmented B1A1 gradient
-  rows with both wnorm and HasWeakType mass-uniform bounds, and a nonzero
-  two-torus unit-L1 client. The full weak vector, B1A2/B2A1 and singular-
-  kernel transfer are not thereby proved, nor are the main paper's conclusions.
-- `SMWZENACD_INTEGRATION.md`: literal residual-current obstruction;
-  absolute-datum complete band-forcing comparison; two-scale equator/current;
-  arbitrary finite ordered clock paths; finite observed clock/choice kernels;
-  augmented massive-resolvent defect; and a conditional same-law centred-height
-  variance bridge. None proves physical response, changing-scale contraction,
-  omitted-tail smallness, discrete Mikhlin, optional stopping, DCHLRR/winding
-  inputs, E1, QIP or thm:main.
-- `SMWZDO27Z_INTEGRATION.md`: bounded-carrier Poincare/direct dual
-  estimates, exact changing-normalization defect/current identities, ordered
-  three-block whole-path clock law and a constant-field complete-band-forcing
-  obstruction. None supplies hEnergy, changing-cutoff equator control, actual
-  band smallness, an arbitrary n-block/optional-stopping law or QIP.
-- `SMWZBYIP3_INTEGRATION.md`: countable disjoint-union independence,
-  summable-limit void probability, raw/normalized fourfold mean-cell blocks,
-  exact skew-band coercivity and a direct mass/omitted-stream dual budget.
-  Band-smallness, full massive response, changing-cutoff defect decay and the
-  physical process/QIP conclusions remain unproved.
-- `SMWZ9QLA3_INTEGRATION.md`: literal bounded tiled potential and
-  finite-cutoff hU4, integrable successor-gradient response, exact cumulative
-  mean-cell pressure/inverse-flux correction, and finite-block clock
-  independence/product Poisson laws. No infinite-cutoff identification, matrix
-  ordering, response asymptotic, arbitrary-Borel PPP or QIP is claimed;
-- `SMWZ7AI10_INTEGRATION.md`: bounded augmented-cell covariance,
-  observable measurability and fourth-gradient statistics; full cumulative
-  raw/normalized excess; joint-carrier N2 and phase N4 at a common cutoff; the
-  rate-two whole-residual product law and strict-prefix independence, with an
-  exact one-interval Poisson law. Tiled U4, bounded/phase response,
-  multi-interval increments and actual real-path-prefix independence remain
-  outside the accepted scope;
-- `SMWZ6BCUU_INTEGRATION.md`: positive-cutoff raw/multiplicity moment
-  dictionary and nonzero client, joint phase-carrier native cutoff and omitted
-  increments, finite-range native-budget response assembly with exact carrier
-  obstruction, and the literal successor-corrector system/massive polarization.
-  E3, cumulative `celiso`, direct bounded/phase response and scale-dependent
-  defect control remain outside this proof scope;
-- `SMWZ4O153_INTEGRATION.md`: actual phase-joint Poincare and
-  massive-primal statistics, precise legacy-only equality with `celmass2Primal`,
-  residual current/seam/transverse assembly, and native raw/normalized
-  multiplicity with the exact cutoff-zero dictionary. Overlapping Poincare
-  proofs are retained only as independent cross-checks. Positive cutoffs,
-  `d≤1`, physical response and changing-scale/QIP conclusions remain open;
-- `SMWZ36K25_INTEGRATION.md`: actual fair-phase evaluation of the direct
-  residual defect, matched zero-boundary `celener` with explicit `d≤1`, and
-  exact two-axis seam/transverse residual decomposition. These retain the
-  `-2<p,q>` term and original product law. They prove neither strict residual
-  positivity, changing-scale smallness, E1 nor plane-law QIP;
-- `SMWZ230ND_INTEGRATION.md`: actual fair Young, duality and
-  zero-trial bounds, the fair native normalized diagonal matrix and the exact
-  matched-axis joint-cell `2*s+s*d/2` and `s*d/2` identities. The actual
-  `-2<p,q>` term is retained. These are finite normalized-cell statements,
-  not scale-uniform smallness, E1, changing-cell contraction or plane-law QIP;
-- `SMWZ10KWN_INTEGRATION.md`: complete-index saturated-field covariance,
-  native fixed-band scalar pp/qq blocks and the full `sbar`/`d` diagonal
-  normalization, with duality signs and a positive normalized-energy client.
-  This is not numerical asymptotics, changing-scale `celiso` or plane-law
-  realization; two overlapping covariance proofs were retained as independent
-  checks only;
-- `SMWYZZR70_INTEGRATION.md`: fixed-band mixed cancellation and one-phase
-  positivity/product bounds, same-marked scalarity criteria, and evaluated
-  four-observable fair response with exact local residual transport. No full
-  same-marked field covariance, numerical source response or scale estimate
-  is supplied;
-- `SMWYYLH49_INTEGRATION.md`: constructive proof of the previously retained
-  `hfair` compatibility, with an off-diagonal fixed/reindexed phase identity
-  and a nonzero augmented-law client. Three proof packages were replayed,
-  with one canonical package integrated;
-- `SMWYWDXRF_INTEGRATION.md`: exact native shear with nonzero finite clients,
-  adjacent-dyadic Young comparison, and an explicitly augmented transposition
-  construction with `hfair` still retained;
-- `SMWYV7HTP_INTEGRATION.md`: direct residual defect, actual positive-energy
-  dyadic client, and conditional scalar residual corollary, registered through
-  `AEChangingCellResidualDirectDefectAudit` with its own gate/hash records;
-- `SMWYSYL0N_REVIEW.md`: four bounded independently checked review bundles,
-  the raw/ordered/zero-winding distinction and Whitt/verification corrections;
-  these reviews establish no new main mathematical fragment;
-- `PROOF_BLUEPRINT.md`: detailed source-faithful chain from Gibbs/component
-  statistics through changing cells to response, quenched tightness and
-  covariance, with the required formulas and retained hypotheses;
-- `SMWYNA2VV_INTEGRATION.md`: direct unphased moments, two-cell fair-phase
-  residual gluing and exact diagonal-arrow Doob-grid brackets;
-- `SMWYKYR97_INTEGRATION.md`: phase-mean/odd decomposition and budgets,
-  sharp winding-conditioning gates, direct local residual dictionary, and a
-  deterministic covariation segment on diagonal-arrow data;
-- `SMWYISXFI_INTEGRATION.md`: a literal level-zero cumulative-phase
-  obstruction, the exact four-torus signed-sector law, covariance transport
-  between original and fourfold cell responses, and conditional all-axis
-  covariation with pathwise local bounded variation;
-- `SMWYHNISK_INTEGRATION.md`: phase-blindness of the scalar-promotion
-  interface, exact two-torus flat-sector masses, finite-stratum Hermitian
-  covariance and a nonzero fourfold AE mean-cell client;
-- `SMWYFGAM2_INTEGRATION.md`: same-law conditional signs, AE mean-cell duality,
-  phase-zero N2/N4 and projected moment bounds;
-- `SMWYEPGK3_INTEGRATION.md`: conditional four-block mean-cell assembly, weighted phase N4, finite parents and diagonal compensators;
-- `SMWYAACAG_INTEGRATION.md`: joint coherent-sign transport, phase cutoff
-  dictionary, scalar hN4, square-cell hU4 and the scalar-promotion obstruction;
-- `SMWYBBVKF_INTEGRATION.md`: finite flips, phase N2, mean-cell duality and
-  conditional diagonal convergence;
-- `SMWYCO4JC_PHASE_INTEGRATION.md`: projected joint-natural compensation,
-  restricted flat-sector limiting flips, nested parent geometry and phase L4;
-- `QIP_STRATEGY.md`: current critical path and distinctions between stages;
-- `DEPENDENCIES.md`: chronological provenance record;
-- `QIP_CONDITIONAL_TARGET.md` and `QIP_EXTERNAL_REMAINING.md`: retained
-  conditional programme and the status of cited mathematical inputs.
-
-Use the declarations in the current source, not historical descriptions of
-work in progress, when selecting a target.
+The [earlier verification records](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/8ad9818a42f353e116bbda34a36276142ea06472/results/formalization/REMAINING_OBLIGATIONS.md#earlier-checkpoint-chronological-provenance)
+remain available with their original source revisions. For the current
+conditional results we refer to the table above.
 
 ### Labels
 
@@ -2362,41 +2027,10 @@ scope record is not a Lean proof of the input.
 
 ## 6. Immediate implementation targets
 
-The active next directions, which are not being claimed as completed, are:
-
-1. realize one coherent intended model with common hfinite/sign/geometry,
-   radius/crossing data and the normalized cumulative/current dictionary;
-2. derive actual changing-cell error estimates with explicit mixed-scale terms
-   and their proper hfinite/source/spectral inputs, aiming at small-mass
-   response rather than more fixed-cell identities;
-3. bound absolute band/omitted-tail and glued current/seam/transverse statistics,
-   then join them to the normalized changing-cell and spectral response;
-4. extend finite compensator and capped-lag identities to common natural-time
-   predictive brackets and the Whitt/FCLT/jump/localization obligations;
-5. use the existing Tauberian and QIP interfaces for the true physical scale,
-   normalized covariance and final MainMomentStatement / thm:main.
-
-
-Subsequent high-value targets, in dependency order:
-
-5. intended E1/raw torus and exact diagonal convergence, with positive sector
-   mass and DLR/limit transport at the same law;
-6. generalized radius/parent and changing-cell statistical dictionaries,
-   leading to `celshort/celwide/celall` and physical-scale decay of the defect;
-7. nonperiodic source/spectral/cumulative comparisons and the actual physical
-   small-mass response;
-8. normalized qerr/qbrsum/qjump with a common physical normalization, and its
-   interaction with the projected compensator;
-9. the actual occupied-compensator/Whitt adapter, growing-corrector maximum
-   with the $n$-then-$L$ escape localization, and direct terminal-$L^2$
-   covariance generalization (UI only if the alternative route is chosen);
-10. faithful singular phase approximants and multiplier transference, choosing
-    specifically a route not refuted by the raw summable-norm obstruction.
-
-Whenever a target proves too strong as encoded, retain a checked obstruction
-and identify the precise extra geometric/statistical input. Do not weaken the
-paper's normalization, replace a finite field with an auxiliary i.i.d. model,
-or merely move the desired conclusion into a new hypothesis.
+1. In [Step 1 of Theorem 1.1](../../paper/main.tex#L4203), prove the summability of the drift error on the common probability space. This requires maximal control of the divergence integrals and a concentration estimate for the bounded part of the residual, or equivalent bounds.
+2. Identify the martingale brackets on the same paths, prove summability of the bracket errors and check the jump condition. Retain the normalization and the three directions of Proposition 6.13.
+3. Verify the hypotheses of the martingale limit theorem. Remove the corrector, disintegrate over the auxiliary variables and extend convergence from dyadic times to all times.
+4. For Corollary 1.2, control the second moments at each terminal time in $[2^n,2^{n+1}]$ and prove convergence of the normalized covariance matrix.
 
 ## 7. Acceptance, integration and reading rules
 
@@ -2447,19 +2081,3 @@ or merely move the desired conclusion into a new hypothesis.
   exact source path, license and source/toolchain compatibility. Read the proof body and
   retain its hypotheses. For mathematical sources, inspect the original
   statement in the manuscript rather than introducing its label as an axiom.
-
-### Start here
-
-Read the current integration records listed above, then the declarations
-named in this file and their actual clients in `SquareIce/` and
-`SquareIce/Probability/`. The newest supplied manuscript is `paper/main.tex`,
-byte-identical to the supplied `main-6.tex`; consult it before
-claiming a native theorem covers the paper. Sections 4 and 6 contain substantive
-changes, audited in [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md). The older
-`main-5.tex`, `main-4.tex` and `main.tex` are retained for comparison. In
-particular, do not rely on the old file's absent `qresp` label.
-For the next bounded task assigned to another agent, see also
-[HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md). Use
-`PUBLIC_REUSE_PLAYBOOK.md` only for previously reviewed source mechanisms; a
-search result or repository completion label is never proof that its native
-premises are available here.

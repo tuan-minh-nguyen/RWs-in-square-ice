@@ -1,6 +1,6 @@
 import SquareIce.Analysis.PlanarCommonDrift
 import SquareIce.Analysis.PlanarLocalBracket
-import SquareIce.InfiniteVolume.NativeO3QmomFourth
+import SquareIce.InfiniteVolume.NativeO3QmomResidualZ
 
 /-! # The residual and bracket identities on the common extension -/
 
@@ -137,6 +137,18 @@ open SquareIce.ComponentBandBridge.CumulativeFairResidual
 open SquareIce.InfiniteVolume.NativeO3QmomFourth
 open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial
 
+open SquareIce.InfiniteVolume.NativeO3QmomResidualZ
+
+private theorem integral_common_edge_fourth (D : StationaryModel)
+    (Φ : (Face (U n) → ℝ) → EdgeField (U n)) (i : Axis) :
+    let g := fun a => augmentedLocalEdgeValue (planarAugmentedFaceField R) (U n) Φ i a 0
+    (∫ a, g (commonProjection U n a) ^ 4 ∂commonLaw D U) =
+      ∫ a, g a ^ 4 ∂(law D).prod (offsetLaw (U n)) := by
+  intro g
+  have hp := measurePreserving_commonProjection D U n
+  have hm : Measurable g := (planar_edge_measurable_bounded R (U n) Φ i 0).1
+  rw [← hp.map_eq, integral_map hp.measurable.aemeasurable (hm.pow_const 4).aestronglyMeasurable]
+
 /-- For the bracket current we retain the fourth-moment constant in
 Proposition 6.12, with both directions included. -/
 theorem integral_commonBracketCurrent_sq_sum_le (D : StationaryModel)
@@ -157,10 +169,7 @@ theorem integral_commonBracketCurrent_sq_sum_le (D : StationaryModel)
       ∫ a, augmentedLocalEdgeValue G (U n) Φ i a 0 ^ 4 ∂(law D).prod (offsetLaw (U n)) := by
     unfold V
     simp_rw [commonBracketCurrent_sq]
-    have hp := measurePreserving_commonProjection D U n
-    have hm := (planar_edge_measurable_bounded R (U n) Φ i 0).1
-    rw [← hp.map_eq, integral_map hp.measurable.aemeasurable (hm.pow_const 4).aestronglyMeasurable]
-    rfl
+    exact integral_common_edge_fourth U n R D Φ i
   rw [he, he]
   refine (integral_augmentedLocalEdgeValue_fourth_sum_le D G
     (planarAugmentedFaceField_finite_range R) (U n) Φ 0).trans ?_
@@ -174,6 +183,36 @@ theorem integral_commonBracketCurrent_sq_sum_le (D : StationaryModel)
       unfold B Φ Ψ
       rw [hU]
       exact h.2.1
+
+/-- The two components of the weighted extension of $F-R_U$ satisfy
+the fourth-moment estimate of Proposition 6.12 with a factor eight. -/
+theorem integral_commonResidual_fourth_sum_le
+    (D : StationaryModel) {r : ℕ} (hr : 0 < r) (hU : U n = smallSquare r hr)
+    {s C ε : ℝ} {p : EuclideanSpace ℝ (Fin 2)} (h : PlanarLocalEstimates D hr R s C ε p) :
+    let Z := commonResidual U n R (pair p (s • p))
+    (∫ a, Z 0 a ^ 4 ∂commonLaw D U) + (∫ a, Z 1 a ^ 4 ∂commonLaw D U) ≤
+      8 * (C * (r : ℝ) ^ 2 * s ^ 8) := by
+  intro Z
+  let P := pair p (s • p)
+  let G := planarAugmentedFaceField R
+  let Φ := fun g => localDifference (U n) 1 one_pos g P
+  let B := fun g => fourthEnergy (U n) (nativePrimalField (U n) g P) +
+    fourthEnergy (U n) (nativeResidualField (U n) g P)
+  have he (i : Axis) :
+      (∫ a, Z i a ^ 4 ∂commonLaw D U) =
+      ∫ a, augmentedLocalEdgeValue G (U n) Φ i a 0 ^ 4 ∂(law D).prod (offsetLaw (U n)) := by
+    unfold Z commonResidual
+    simp_rw [commonResidual_eq_edge]
+    exact integral_common_edge_fourth U n R D Φ i
+  rw [he, he]
+  have hcell := integral_augmentedResidualZ_one_fourth_sum_le_cell D G
+    (planarAugmentedFaceField_finite_range R) (U n) P 0
+  simp_rw [← augmentedLocalEdgeValue_localDifference_eq_residualZ] at hcell
+  refine hcell.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
+  rw [planar_offset_mean_eq D R (U n) B]
+  unfold B
+  rw [hU]
+  exact h.2.1
 
 end
 end SquareIce.FiniteCell.ShortInterval

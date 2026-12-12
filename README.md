@@ -58,14 +58,14 @@ two-dimensional identity matrix. In particular,
 
 [![Lean and manuscript checks](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/actions/workflows/checks.yml)
 
-Lean 4.33.1; dependencies are pinned in
+We use Lean 4.33.1 with the dependencies pinned in
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
 
 ### Verification status
 
 | Manuscript statement | Lean status |
 | --- | --- |
-| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Open.** The bounded-horizon convergence and corrector-removal steps have Lean reductions. The required estimates on the manuscript’s walk remain open. [Lean](SquareIce/Probability/QuenchedJ1Statement.lean) |
+| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Open.** We prove the [normalization estimates](SquareIce/Analysis/PlanarNormalization.lean). The summable drift and bracket errors, the jump condition and the path convergence still require verification on the manuscript’s walk. [Lean](SquareIce/Probability/QuenchedJ1Statement.lean) |
 | [Corollary 1.2 · Annealed second moments](paper/main.tex#L329) | **Open.** The consequences of normalized covariance convergence are formalised. The covariance convergence for the manuscript’s walk remains open. [Lean](SquareIce/Probability/QipMainMomentAssembly.lean) |
 | [Section 2.1 · Finite-volume Gibbs measure](paper/main.tex#L406) | **Formalised.** We construct the weighted law on a finite domain with admissible boundary arrows and prove that unit weights give the uniform law. [Lean](SquareIce/FiniteVolumeGibbs.lean) |
 | [Proposition 2.1 · Logarithmic height variance](paper/main.tex#L429) | **Formalised from cited inputs.** We transfer the zero-winding torus bounds to the manuscript’s unrestricted rectangular limit using uniqueness of the proper-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/CommonLimitConstruction.lean#L317) |
@@ -103,7 +103,8 @@ Lean 4.33.1; dependencies are pinned in
 | [Lemma 6.10 · Dependence on the symmetric coefficient](paper/main.tex#L3564) | **Formalised.** We prove holomorphy on the right half-plane and the bound on each compact subset, uniformly over all rectangles, real streams and real data. [Proof](SquareIce/Analysis/GridComplexCellBound.lean) · [Uniform bound](SquareIce/Analysis/ComplexCellUniformBound.lean) · [Axiom checks](tests/square_ice/Section6910Audit.lean) |
 | [Lemma 6.11 · Maximum estimate](paper/main.tex#L3727) | **Formalised.** We bound the sum of the two separate suprema with universal constant $2^{12}$. We verify the adjacent face bound for the planar cutoff on every translated square. [Proof](SquareIce/Analysis/PlanarCellMaximum.lean) · [Adjacent faces](SquareIce/Analysis/PlanarCellAdjacent.lean) · [Axiom checks](tests/square_ice/Section61112Audit.lean) |
 | [Proposition 6.12 · Local energy densities and currents](paper/main.tex#L3813) | **Formalised from the cited inputs of Proposition 6.9.** At the same least dyadic cutoff we prove all six estimates, locality at fixed phase and offset, and both divergence identities on the cell and the lattice. [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Estimates](SquareIce/Analysis/PlanarLocalEstimates.lean) · [Moments](SquareIce/Analysis/PlanarLocalMoments.lean) · [Stationary extensions](SquareIce/Analysis/PlanarLocalExtension.lean) · [Axiom checks](tests/square_ice/Section61112Audit.lean) |
-| [Proposition 6.13 · Occupation estimates](paper/main.tex#L3948) | **Partial.** Occupation integrals and bracket identities are checked. The summable probability estimates for the chosen sequence of scales remain open. [Lean](SquareIce/Probability/TiledQuenchedOccupationClock.lean) |
+| [Proposition 6.13 · Occupation estimates](paper/main.tex#L3948) | **Formalised from the cited inputs of Proposition 6.9.** We prove the uniform probability bound $C_m\bar{\mathbf s}_n^{-12}$ for both densities and $\lVert p\rVert\le 2$. We prove summability and the simultaneous almost sure bounds for the three directions. [Proof](SquareIce/Analysis/PlanarOccupationEstimate.lean) · [Six events](SquareIce/Analysis/PlanarOccupationSimultaneous.lean) · [Common law](SquareIce/Analysis/PlanarCommonStationary.lean) |
+| [Lemma 6.14 · Decomposition of the drift](paper/main.tex#L4105) | **Formalised from the same cited inputs.** We prove the pointwise identity, the second-moment bound $C\bar{\mathbf s}_n^{-100}$ for the current and the maximal eighth-moment estimate for the omitted forcing. [Proof](SquareIce/Analysis/PlanarDriftEstimate.lean) · [Rectangular limit](SquareIce/Analysis/PlanarLocalLimit.lean) · [Axiom checks for both results](tests/square_ice/Section61314Audit.lean) |
 
 The Lean target `qip` in
 [QuenchedJ1Statement.lean](SquareIce/Probability/QuenchedJ1Statement.lean)

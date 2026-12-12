@@ -192,6 +192,8 @@ import SquareIce.Analysis.PlanarDriftEstimate
 import SquareIce.Analysis.PlanarOccupationAndDrift
 import SquareIce.Analysis.PlanarCommonBracket
 import SquareIce.Analysis.PlanarNormalization
+import SquareIce.Analysis.PlanarCommonStationary
+import SquareIce.Analysis.PlanarOccupationMeasurable
 import SquareIce.Analysis.PlanarLocalLimit
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
