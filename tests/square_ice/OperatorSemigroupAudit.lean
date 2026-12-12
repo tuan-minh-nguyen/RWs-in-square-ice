@@ -1,7 +1,0 @@
-import SquareIce.Analysis.OperatorBounds
-import SquareIce.Analysis.OperatorSemigroup
-#print axioms SquareIce.Analysis.resolventOperator_laplaceVector
-#print axioms SquareIce.Analysis.laplaceVector_resolventOperator
-#print axioms SquareIce.Analysis.BoundedContractionGenerator.inverse_resolvent_identity
-#print axioms SquareIce.Analysis.BoundedContractionGenerator.inverse_opNorm_le
-#print axioms SquareIce.Analysis.integral_inner_operatorSemigroup_eq_resolvent

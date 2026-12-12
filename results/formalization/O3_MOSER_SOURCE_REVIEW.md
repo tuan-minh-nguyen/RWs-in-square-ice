@@ -1,7 +1,0 @@
-# O3 source review and current proof scope
-
-The source target is Lemma `lem:cell.maximum` in [paper/main.tex](../../paper/main.tex), particularly equations `qjoin`, `qconv` and `qmax`. The two potentials must have the same boundary values; zero boundary values are not assumed. The same centred residual representative must work for every test.
-
-Fresh GitHub searches for Moser iteration and Sobolev mechanisms identified [qinz1yang/differential-geometry, Iteration.lean](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Analysis/Parabolic/Moser/Core/Iteration.lean). The inspected source is at commit `13c41a632efb8fbf93101c8a20f2a9214ab33240`, Git blob `a952a2d3816d41c1d8dff6395c2b190cddc7f9f8`, Apache-2.0, Lean 4.35.0-rc3. Inspection only: the continuous parabolic iteration uses real powers and geometric-series estimates, not the finite joined-cell source equation. No upstream code or compiled artifacts are imported. Pinned Mathlib and the native chain, edge-weight, source-absorption and finite-cell algebra suffice for the submitted natural-power argument.
-
-The new O3 modules and updated source-equation declaration await elaboration and registered audits. The remaining proof steps are the masked-height bound for the exact joined rates, the negative-potential application and full physical maximum estimate, integrability and changing-field estimates on the intended law, and the short/long/all-scale comparison propositions. No claim of O3 completion is made.

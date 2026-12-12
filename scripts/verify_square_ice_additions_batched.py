@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run safe audit groups in shared Lean processes and all others unchanged.
 
-This is a throughput counterpart to ``verify_square_ice_additions.py``. Only
+The registry in ``verify_square_ice_additions.py`` also calls this driver. Only
 imports, comments, options, ``#check``/``#print axioms``, ordinary one-token
 ``#print``, delimiter-balanced multiline ``#check``, and scoped
 ``open``/``namespace``/``section``/``variable``/``universe`` commands are
@@ -181,7 +181,7 @@ def main():
     parser.add_argument("--audit", action="append", metavar="NAME",
                         help="run only this registered audit; repeat for a targeted check")
     parser.add_argument("--logs", type=Path,
-                        default=ROOT / "results" / "formalization" / "verification",
+                        default=ROOT / ".lake" / "build" / "square-ice-audits",
                         help="recovered per-audit log directory")
     parser.add_argument("--work-dir", type=Path,
                         default=ROOT / ".lake" / "build" / "square-ice-audit-bundles",
@@ -227,8 +227,6 @@ def main():
                 if name not in reference_simple and batchable(name)]
     simple = reference_simple + appended
     complex_audits = [name for name in audits if name not in simple]
-    # Preserve the 31 measured bundles so the added print/check clients have
-    # their own A/B artifact. Registry-order output is unchanged either way.
     bundles = [reference_simple[i:i + args.batch_size]
                for i in range(0, len(reference_simple), args.batch_size)]
     bundles.extend(appended[i:i + args.batch_size]
@@ -240,42 +238,7 @@ def main():
     env["LEAN_PATH"] = (str(ROOT / ".lake/build/lib/lean") + ":" +
                         env.get("LEAN_PATH", ""))
 
-    # Keep the legacy development audit reproducible without promoting its
-    # older circuit API into the ordinary import graph.  Its qualified module
-    # name comes from the canonical directory under ROOT, not a guessed Lean
-    # installation search path.  Always rebuild this target privately.
-    if "DevelopmentO1O3Audit.lean" in audits:
-        relative = Path("development/O1O3/EnclosingCircuitProtection.lean")
-        source = ROOT / relative
-        if not source.is_file():
-            raise SystemExit(f"missing legacy development source: {source}")
-        legacy_lib = work / "legacy-lib"
-        artifact = legacy_lib / relative.with_suffix(".olean")
-        artifact.parent.mkdir(parents=True, exist_ok=True)
-        if artifact.exists() or artifact.is_symlink():
-            artifact.unlink()
-        legacy_build_log = work / "legacy-development-build.log"
-        build = subprocess.run(
-            ["lean", f"--root={ROOT}", "-DwarningAsError=true",
-             "-o", str(artifact), str(source)],
-            cwd=ROOT, env=env, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        legacy_build_log.write_text(build.stdout)
-        if build.returncode:
-            raise SystemExit(
-                f"legacy development build failed ({build.returncode}); "
-                f"see {legacy_build_log}")
-        if not artifact.is_file() or artifact.is_symlink() or artifact.stat().st_size == 0:
-            raise SystemExit(f"legacy development did not emit a regular olean: {artifact}")
-        env["LEAN_PATH"] = str(legacy_lib) + ":" + env["LEAN_PATH"]
-        print(f"Prepared private legacy development overlay for DevelopmentO1O3Audit: {legacy_lib}")
-
-    # Some registered audits import a local test-client library directly.
-    # These sources are intentionally outside the production umbrella and are
-    # therefore not built by build_square_ice_parallel.py.  Recreate every such
-    # required client afresh, with the same modular-artifact discipline, rather
-    # than trusting a deleted or stale legacy cache.  The separate legacy
-    # development overlay above retains its own explicit private root policy.
+    # Build the local test modules imported by registered audits.
     local_import = re.compile(r'^\s*(?:public\s+)?import\s+(\S+)\s*$')
     production_sources = [
         *ROOT.glob('SquareIce/**/*.lean'), *ROOT.glob('Carleson/**/*.lean'),
@@ -288,8 +251,6 @@ def main():
     def require_client(module: str) -> None:
         if module in production or module in required_clients:
             return
-        # The legacy development overlay is handled above.  Ordinary external
-        # imports are resolved by LEAN_PATH, not mapped into project sources.
         if not module.startswith('tests.square_ice.'):
             return
         source = ROOT.joinpath(*module.split('.')).with_suffix('.lean')

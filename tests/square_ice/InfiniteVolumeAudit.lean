@@ -1,9 +1,0 @@
-import SquareIce.InfiniteVolume.GreenKubo
-import SquareIce.InfiniteVolume.Auxiliary
-
-#print axioms SquareIce.InfiniteVolume.StationaryModel.G_one
-#print axioms SquareIce.InfiniteVolume.StationaryModel.expectation_G
-#print axioms SquareIce.InfiniteVolume.StationaryModel.mean_B_sub_C_correlation
-#print axioms SquareIce.InfiniteVolume.StationaryModel.mass_two
-#print axioms SquareIce.InfiniteVolume.StationaryModel.greenKubo_stationary_fullPlane
-#print axioms SquareIce.InfiniteVolume.Auxiliary.augG_arrowOnly

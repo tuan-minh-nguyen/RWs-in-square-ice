@@ -42,25 +42,10 @@ $$
 
 Both circuits lie in the annulus with radii $r$ and $2r$, where $r\ge4$.
 
-## References in the earlier notes
+## Deferred proofs
 
-We retain the following numbering for references in the
-[notes on external results](EXTERNAL_DKKLM_DCHLRR_INPUTS.md).
-Several of these results are now proved in the project. For their current
-status see the [verification table](../../README.md#verification-status).
-
-| ID | Result | Application |
-|---|---|---|
-| E1 | DKKLM Theorem 2.2 and discussion after (6): the full-plane square-ice state as a balanced-torus weak limit, with translation, lattice-isometry, and reversal symmetries | Definition of `pi`, drift centering, stationary environment, height variance limit |
-| E2 | DCHLRR Theorem 1.1: uniform logarithmic height-variance bounds | `prop:height.variance`; later transverse-energy normalization |
-| E3 | DKKLM Definitions 14.4--14.5, Theorem 17.1(i)--(ii), Lemmas 14.7 and 18.7(iii): bounded complementary components, conditional independent symmetric signs, and arrow-marginal identification | `prop:spin.rep` and all conditional cancellations |
-| E4 | DKKLM Definition 20.1 and Lemma 20.4(iv), plus Theorem 17.1 convergence: nested external boundaries and alternating selected signs | `lem:nested.external.circuits`, same-scale counting |
-| E5 | DKKLM Lemma 19.1 and Theorem 19.7: alternating rectangle-crossing and quadratic arm tails, including exponents `q_cr`, `beta` | `prop:DKKLM.crossing.arm.tails`, radius and count estimates |
-| E6 | Ray--Spinka Section 3.1, Proposition 2.2, Theorem 3.1, and Section 4.2 (4.7)--(4.8): height/proper-3-colouring correspondence, infinite-volume identification, and two-region coupling/mixing | Local reconstruction and `celmix` inputs to cell comparisons |
-| E7 | DKKLM Corollary 16.6 and Theorem 17.1(vi): opposite selected-spin circuit events with uniform positive probability | Lower comparison in `celwide` |
-| E8 | Discrete Mikhlin multiplier theorem (Amri--Kerfaf Theorem 2.8) and Calderon--Coifman--Weiss transference for the augmented measure-preserving `Z^2` action | `lem:mult` (1p estimates), hence `celmass2` |
-| E9 | Conditional Khintchine inequalities at finite moment order | `prop:band.moments` and later higher-moment/maximal bounds |
-| E10 | Planar circuit/Jordan and dual-lattice facts invoked as “planar duality” | Component potentials, fills, nesting, and circuit comparisons |
-
-We retain the [former proof plans and intermediate calculations](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/ded8618dc45198e06041f66be0aa27cc015b6561/results/formalization/DEPENDENCIES.md)
-with the corresponding revision.
+We record the [crossing and arm estimates](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/PROP34_COMPLETION_PLAN.md)
+and the [cylinder calculations](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/PROP34_BETHE_NORMALIZATION_20261209.md)
+for the later formalisation of the cited results.
+The [drafts on crossings and the Ray–Spinka coupling](../../development/SquareIce)
+are outside the verified proof of Theorem 1.1.

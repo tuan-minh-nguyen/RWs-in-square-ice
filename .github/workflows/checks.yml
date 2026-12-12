@@ -116,7 +116,7 @@ jobs:
           path: .lake/build/lib/lean
           key: ${{ steps.local-build-cache.outputs.cache-primary-key }}
 
-      - name: Check the new E8 modules and audits with warnings fatal
+      - name: Check the circuit comparison and height proofs with warnings as errors
         run: |
           for file in \
             SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
@@ -126,36 +126,6 @@ jobs:
           do
             lake env lean -DwarningAsError=true "$file"
           done
-
-      # This is a separate diagnostic, not a production verification gate.
-      # Keep failed drafts outside the canonical source and audit registry.
-      - name: Diagnose O1 development batch
-        id: o1-development
-        continue-on-error: true
-        timeout-minutes: 90
-        run: |
-          lake env python3 scripts/check_o1_development_batch.py \
-            --logs "$RUNNER_TEMP/square-ice-ci/o1-development" 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/o1-development.log"
-
-      - name: Report separate O1 development status
-        if: always()
-        run: |
-          echo "### O1 development diagnostic (not production verification)" >> "$GITHUB_STEP_SUMMARY"
-          echo "Outcome: ${{ steps.o1-development.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          if [ -f "$RUNNER_TEMP/square-ice-ci/o1-development/summary.json" ]; then
-            python3 -c 'import json,sys,collections; s=json.load(open(sys.argv[1])); print(s["source_commit"]); print(dict(collections.Counter(m["status"] for m in s["modules"].values())))' "$RUNNER_TEMP/square-ice-ci/o1-development/summary.json" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Preserve O1 development diagnostics before the full audit
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: square-ice-o1-development-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/square-ice-ci/o1-development/
-            ${{ runner.temp }}/square-ice-ci/o1-development.log
-          if-no-files-found: warn
-          retention-days: 14
 
       - name: Run the full registered audit suite
         run: |
@@ -185,9 +155,7 @@ jobs:
 
       - name: Verify the tracked manuscript hashes
         run: |
-          manifest="$(find results/formalization -maxdepth 1 -type f -name 'PAPER_SOURCE_MAIN*.sha256' | sort -V | tail -n 1)"
-          test -n "$manifest"
-          sha256sum --check --strict "$manifest"
+          sha256sum --check --strict paper/SHA256SUMS
 
       - name: Install LaTeX
         run: |

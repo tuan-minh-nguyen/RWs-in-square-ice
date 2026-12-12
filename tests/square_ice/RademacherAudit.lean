@@ -1,6 +1,0 @@
-import SquareIce.Probability.Rademacher
-#print axioms SquareIce.ComponentSigns.expect_monomial
-#print axioms SquareIce.ComponentSigns.expect_disjoint_band_observable_mul
-#print axioms SquareIce.ComponentSigns.choose_two_mul_mul_oddDF
-#print axioms SquareIce.ComponentSigns.expect_band_pow_two_mul_le
-#print axioms SquareIce.ComponentSigns.band_sdiff

@@ -1,7 +1,0 @@
-import SquareIce.Analysis.OperatorCompatibility
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.tiltGenerator_eq_canonicalMultiTilt
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.quenchedTiltOrbit_eq_multiTilt_semigroup
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.zeroTilt_orbit_one
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.greenKubo_stationary_semigroup
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.expectation_one
-#print axioms SquareIce.Environment.Torus.OperatorCompatibility.operatorExpectation_quenchedTiltOrbit_zero

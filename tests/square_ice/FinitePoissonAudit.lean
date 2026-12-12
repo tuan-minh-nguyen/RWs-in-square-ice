@@ -1,6 +1,0 @@
-import SquareIce.Analysis.FiniteLaplace
-#print axioms SquareIce.Analysis.FinitePoisson.poissonOrbit_eq_operatorSemigroup
-#print axioms SquareIce.Environment.Torus.pathCharacteristic_eq_tiltKernel_pow
-#print axioms SquareIce.Environment.Torus.quenchedSecondMoment_le
-#print axioms SquareIce.Environment.Torus.frozenMassLaplace_eq_integral_pathMixture
-#print axioms SquareIce.Environment.Torus.resolventOperator_frozenMassLaplace

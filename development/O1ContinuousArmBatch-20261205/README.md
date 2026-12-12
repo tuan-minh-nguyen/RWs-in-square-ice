@@ -1,9 +1,0 @@
-# O1 continuous arms and source transfer — development only
-
-Base 4bd7c7c4fc34678ec602196db05ec8d43b3949e1. These four modules are revised from the previous downloadable batch, with the actual height representative and measure pushforward client added. They have NOT been elaborated with Lean. The pinned dependencies and canonical imports are unchanged. The private diagnostic includes all four, audits their transitive assumptions, and does not promote them.
-
-The candidate definitions use exact real square boundaries, both signs, and the number of individual arms rather than pairs. Finite observation faces include the endpoints of every segment meeting the square. The nested-circuit predicate retains both full polygon boundaries. The sign-transfer proof splits according to the actual global sign of the unpinned height. No independence or normalized sign symmetry is assumed.
-
-The probability client transports the two orientation-specific source bounds by a union and the exact arrow marginal. DKKLM (arXiv:2603.06268v1), Definition 16.3, (334), Theorem 19.7 (342), gives the source estimate; exact equivalence of the source continuous paths and circuits with these predicates and the c=1 spin/edge law remain to be checked. The source bounds in the final declaration are explicit hypotheses, not proved facts. The proof also needs the source law identification from Lemma 18.7. Do not mark O1 complete. In particular, physical nesting and crossing assembly, the common-law E1/E3/E4/E5 realization, actual Ray–Spinka exploration and whole-box coupling, and conditional protective estimates remain open.
-
-The draft is based on the accepted ContinuousArmLocalSupport, ContinuousAlternatingArms, ContinuousSquareAnnulusPolygon, and HeightGauge modules. Run the private development diagnostic after the canonical build. Only migrate individual modules after successful Lean elaboration and recursive audit, with the exact source applicability independently checked.

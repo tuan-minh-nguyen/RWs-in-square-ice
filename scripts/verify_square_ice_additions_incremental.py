@@ -15,7 +15,7 @@ The first run has no artifact-bearing prior receipt and therefore elaborates
 all selected audits. ``--no-reuse`` also forces a fresh baseline. Successful
 receipts distinguish ``fresh-registry-baseline`` from
 ``incremental-revalidation``; reused results are never counted as fresh
-elaborations or Lean invocations. Required private client/legacy libraries
+elaborations or Lean invocations. Required test modules
 are still freshly built before every run and are reported separately. The
 unchanged full release gate remains available in
 ``verify_square_ice_additions_batched.py``.
@@ -175,7 +175,7 @@ def log_name(name):
     return f"{name.removesuffix('.lean')}.log"
 
 
-LOCAL_PREFIXES = ("SquareIce", "Carleson", "PicksTheorem", "tests.square_ice", "development.")
+LOCAL_PREFIXES = ("SquareIce", "Carleson", "PicksTheorem", "tests.square_ice")
 LOCAL_IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+(\S+)\s*$", re.MULTILINE)
 
 
@@ -216,19 +216,15 @@ def local_source_map(root):
     paths.update(root.glob("Carleson/**/*.lean"))
     paths.update(root.glob("PicksTheorem/**/*.lean"))
     paths.update(root.glob("tests/square_ice/**/*.lean"))
-    paths.update(root.glob("development/**/*.lean"))
     paths.add(root / "SquareIce.lean")
     modules = {".".join(path.relative_to(root).with_suffix("").parts): path
                for path in sorted(paths)}
     return sorted(paths), modules
 
 
-def artifact_snapshot(root, work, module, source, modular):
+def artifact_snapshot(root, module, modular):
     relative = Path(*module.split(".")).with_suffix(".olean")
-    if module.startswith("development."):
-        primary = work / "legacy-lib" / relative
-    else:
-        primary = root / ".lake/build/lib/lean" / relative
+    primary = root / ".lake/build/lib/lean" / relative
     result = {"supported": True, "complete": True, "files": {}}
     for path in artifact_paths(primary, modular):
         key = str(path)
@@ -339,7 +335,7 @@ def current_state(root, env, args, work, audits):
     records = {module: {
         "source": module_paths[module], "source_sha256": module_hashes[module],
         "cluster_sha256": clusters[module], "modular": modular[module],
-        "artifacts": artifact_snapshot(root, work, module, modules[module], modular[module]),
+        "artifacts": artifact_snapshot(root, module, modular[module]),
     } for module in sorted(needed)}
     return {
         "format": CACHE_FORMAT, "registered_audits": list(audits),
@@ -347,7 +343,7 @@ def current_state(root, env, args, work, audits):
         "source_universe": {path.relative_to(root).as_posix(): sha_file(path) for path in paths},
         "scanned_sources": sorted(
             path.relative_to(root).as_posix() for path in paths
-            if not path.relative_to(root).as_posix().startswith(("tests/", "development/"))),
+            if not path.relative_to(root).as_posix().startswith("tests/")),
         "source_universe_complete": True,
         "audit_inputs": audit_inputs, "modules": records,
     }
@@ -409,7 +405,7 @@ def previous_groups(cache_dir):
         raise ValueError("previous complete source universe is absent")
     scanned = receipt.get("scanned_sources")
     expected_scanned = sorted(path for path in universe
-                              if not path.startswith(("tests/", "development/")))
+                              if not path.startswith("tests/"))
     if scanned != expected_scanned or any(not re.fullmatch(r"[0-9a-f]{64}", value)
                                          for value in universe.values()):
         raise ValueError("previous source universe or scan coverage is incomplete")
@@ -604,7 +600,7 @@ def main():
     parser.add_argument("--audit", action="append", metavar="NAME",
                         help="run only this registered audit; repeat for a targeted check")
     parser.add_argument("--logs", type=Path,
-                        default=ROOT / "results" / "formalization" / "verification",
+                        default=ROOT / ".lake" / "build" / "square-ice-audits",
                         help="recovered per-audit log directory")
     parser.add_argument("--work-dir", type=Path,
                         default=ROOT / ".lake" / "build" / "square-ice-audit-bundles",
@@ -650,8 +646,6 @@ def main():
                 if name not in reference_simple and batchable(name)]
     simple = reference_simple + appended
     complex_audits = [name for name in audits if name not in simple]
-    # Preserve the 31 measured bundles so the added print/check clients have
-    # their own A/B artifact. Registry-order output is unchanged either way.
     bundles = [reference_simple[i:i + args.batch_size]
                for i in range(0, len(reference_simple), args.batch_size)]
     bundles.extend(appended[i:i + args.batch_size]
@@ -663,42 +657,7 @@ def main():
     env["LEAN_PATH"] = (str(ROOT / ".lake/build/lib/lean") + ":" +
                         env.get("LEAN_PATH", ""))
 
-    # Keep the legacy development audit reproducible without promoting its
-    # older circuit API into the ordinary import graph.  Its qualified module
-    # name comes from the canonical directory under ROOT, not a guessed Lean
-    # installation search path.  Always rebuild this target privately.
-    if "DevelopmentO1O3Audit.lean" in audits:
-        relative = Path("development/O1O3/EnclosingCircuitProtection.lean")
-        source = ROOT / relative
-        if not source.is_file():
-            raise SystemExit(f"missing legacy development source: {source}")
-        legacy_lib = work / "legacy-lib"
-        artifact = legacy_lib / relative.with_suffix(".olean")
-        artifact.parent.mkdir(parents=True, exist_ok=True)
-        if artifact.exists() or artifact.is_symlink():
-            artifact.unlink()
-        legacy_build_log = work / "legacy-development-build.log"
-        build = subprocess.run(
-            ["lean", f"--root={ROOT}", "-DwarningAsError=true",
-             "-o", str(artifact), str(source)],
-            cwd=ROOT, env=env, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        legacy_build_log.write_text(build.stdout)
-        if build.returncode:
-            raise SystemExit(
-                f"legacy development build failed ({build.returncode}); "
-                f"see {legacy_build_log}")
-        if not artifact.is_file() or artifact.is_symlink() or artifact.stat().st_size == 0:
-            raise SystemExit(f"legacy development did not emit a regular olean: {artifact}")
-        env["LEAN_PATH"] = str(legacy_lib) + ":" + env["LEAN_PATH"]
-        print(f"Prepared private legacy development overlay for DevelopmentO1O3Audit: {legacy_lib}")
-
-    # Some registered audits import a local test-client library directly.
-    # These sources are intentionally outside the production umbrella and are
-    # therefore not built by build_square_ice_parallel.py.  Recreate every such
-    # required client afresh, with the same modular-artifact discipline, rather
-    # than trusting a deleted or stale legacy cache.  The separate legacy
-    # development overlay above retains its own explicit private root policy.
+    # Build the local test modules imported by registered audits.
     local_import = re.compile(r'^\s*(?:public\s+)?import\s+(\S+)\s*$')
     production_sources = [
         *ROOT.glob('SquareIce/**/*.lean'), *ROOT.glob('Carleson/**/*.lean'),
@@ -711,8 +670,6 @@ def main():
     def require_client(module: str) -> None:
         if module in production or module in required_clients:
             return
-        # The legacy development overlay is handled above.  Ordinary external
-        # imports are resolved by LEAN_PATH, not mapped into project sources.
         if not module.startswith('tests.square_ice.'):
             return
         source = ROOT.joinpath(*module.split('.')).with_suffix('.lean')

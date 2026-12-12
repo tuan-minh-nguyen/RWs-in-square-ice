@@ -1,7 +1,0 @@
-import SquareIce.Analysis.GreenKuboBridge
-#print axioms FiniteGreenKubo.hasDerivAt_deriv_ringInverse
-#print axioms FiniteGreenKubo.hasDerivAt_deriv_tiltCharacteristic
-#print axioms FiniteGreenKubo.neg_deriv_deriv_markov_characteristic
-#print axioms FiniteGreenKubo.greenKubo_finite_coordinates_real
-#print axioms FiniteGreenKubo.FlatWalkExample.flatWalk_greenKubo
-#print axioms FiniteGreenKubo.isUnit_algebraMap_sub_generator_of_boundedContractionGenerator

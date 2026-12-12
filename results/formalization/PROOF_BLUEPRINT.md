@@ -120,6 +120,3 @@ where $e_1,e_2$ are the standard basis vectors of $\mathbb R^2$.
 By polarization we obtain [the matrix limit](../../SquareIce/Analysis/PlanarCovariance.lean).
 Taking the trace, we obtain $a_T^{-2}\mathbb E|X_T|^2\to2$.
 We prove this result independently of the martingale functional central limit theorem.
-
-We retain the [earlier calculations and proof plans](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/ded8618dc45198e06041f66be0aa27cc015b6561/results/formalization/PROOF_BLUEPRINT.md)
-with the corresponding revision.

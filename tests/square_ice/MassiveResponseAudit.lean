@@ -1,9 +1,0 @@
-import SquareIce.Analysis.MassiveResponseComparison
-import SquareIce.Analysis.AlternatingComparison
-
-#print axioms SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_isGreatest
-#print axioms SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_mass_comparison_factors
-#print axioms SquareIce.Analysis.DissipativeSkewPair.scaleSymmetric_resolventQuadratic_comparison
-#print axioms SquareIce.Analysis.DissipativeSkewPair.abs_hEnergy_sub_response_le
-#print axioms SquareIce.Analysis.CutoffComparison.cycle_growth_comparison
-#print axioms SquareIce.Analysis.CutoffComparison.affine_contraction_iter

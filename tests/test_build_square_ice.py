@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,8 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class BuildContentClusterTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="build-cluster-",
-                                                dir=ROOT / ".scratch")
+        self.temp = tempfile.TemporaryDirectory(prefix="build-cluster-")
         self.work = Path(self.temp.name)
         (self.work / "scripts").mkdir()
         (self.work / "SquareIce").mkdir()
@@ -40,7 +38,8 @@ class BuildContentClusterTests(unittest.TestCase):
         old_argv = sys.argv[:]
         try:
             sys.argv = [str(self.work / "scripts/build_square_ice.py"), *args]
-            with mock.patch("subprocess.run", side_effect=fake_run):
+            with mock.patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]), \
+                 mock.patch("subprocess.run", side_effect=fake_run):
                 script = self.work / "scripts/build_square_ice.py"
                 exec(compile(script.read_text(), str(script), "exec"),
                      {"__name__": "__main__", "__file__": str(script)})

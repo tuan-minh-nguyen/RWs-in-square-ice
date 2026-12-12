@@ -1,69 +1,6 @@
 #!/usr/bin/env python3
-"""Compile the integrated audits of the eighth specialist wave.
+"""Registered Lean audits. Run the same checks locally and in CI."""
 
-This checks compiled fragments, not the still-unproved main theorem. Run after
-``python3 scripts/build_square_ice.py`` succeeds. ``--jobs N`` controls the
-independent Lean invocations; ``--jobs 1`` is the serial compatibility mode.
-"""
-from pathlib import Path
-import argparse
-from concurrent.futures import ThreadPoolExecutor
-import os
-import re
-import subprocess
-
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def code_only(source: str) -> str:
-    """Blank nested block/line comments and strings, preserving positions."""
-    out = []
-    i = 0
-    depth = 0
-    string = False
-    while i < len(source):
-        if depth:
-            if source.startswith("/-", i):
-                depth += 1
-                out.extend("  ")
-                i += 2
-            elif source.startswith("-/", i):
-                depth -= 1
-                out.extend("  ")
-                i += 2
-            else:
-                out.append("\n" if source[i] == "\n" else " ")
-                i += 1
-        elif string:
-            char = source[i]
-            out.append("\n" if char == "\n" else " ")
-            if char == "\\" and i + 1 < len(source):
-                out.append(" ")
-                i += 2
-                continue
-            if char == '"':
-                string = False
-            i += 1
-        elif source.startswith("/-", i):
-            depth = 1
-            out.extend("  ")
-            i += 2
-        elif source.startswith("--", i):
-            while i < len(source) and source[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif source[i] == '"':
-            string = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(source[i])
-            i += 1
-    return "".join(out)
-
-
-LOGS = ROOT / "results" / "formalization" / "verification"
-LOGS.mkdir(parents=True, exist_ok=True)
 AUDITS = [
     "Section3CitedInputsAudit.lean",
     "Sections45Audit.lean",
@@ -438,7 +375,6 @@ AUDITS = [
     "RankOneKernelAudit.lean",
     "ClockBridgeAudit.lean",
     "KmtEndpointAudit.lean",
-    "EnvelopeMaxAudit.lean",
     "ComponentExteriorAudit.lean",
     "ZeroWindingClusterFKGAudit.lean",
     "PostStraddleCountAudit.lean",
@@ -834,7 +770,6 @@ AUDITS = [
     "ActualProtectiveCircuitOrientationAudit.lean",
     "ActualJordanCutArmBridgeAudit.lean",
     "AssignedSupportAudit.lean",
-    "EnclosingCircuitProbabilityAudit.lean",
     "DualBoundaryCycleAudit.lean",
     "PlanarExternalBoundaryConcreteAudit.lean",
     "ActualNormalizedSourceEnergyAudit.lean",
@@ -896,7 +831,6 @@ AUDITS = [
     "RaySpinkaFiniteNativeLawBridgeAudit.lean",
     "RaySpinkaRawSimpleCoverAudit.lean",
     "RaySpinkaSourceQuadPathNormalizationAudit.lean",
-    "SelectedFieldE3Audit.lean",
     "ActualE3ObstructionAudit.lean",
     "ActualCutArmNonvacuousAudit.lean",
     "BalancedPlaneHighProbabilityAudit.lean",
@@ -1191,7 +1125,6 @@ AUDITS = [
     "O3NestedPoincareAudit.lean",
     "O3FlattenedNestedPoincareAudit.lean",
     "O3LocalizedExpectationAudit.lean",
-    "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
     "CumulativeChangingCellProtectedComparisonAudit.lean",
     "CommonLawCoherentGeometryAudit.lean",
@@ -1301,7 +1234,6 @@ AUDITS = [
     "O2BackwardReversalObstructionAudit.lean",
     "O1AssignedStackAudit.lean",
     "O1M4StrengthenedAudit.lean",
-    "DevelopmentO1O3Audit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
     "CumulativeFairTrialNormalizedControlAudit.lean",
     "NativeComponentFourthCrossCovarianceAudit.lean",
@@ -1410,8 +1342,6 @@ AUDITS = [
     "DKKLMSquareEnclosureAudit.lean",
     "DKKLMSquareCircuitLawAudit.lean",
     "IntegratedAudit.lean",    "O2SpectralPackageAudit.lean",
-    "O2ProjectionPackageAudit.lean",
-    "O2ApplicationClientsAudit.lean",
     "O2ManuscriptMultiplierAudit.lean",
     "O2VerificationGate.lean",
     "ChangingPhysicalOccupationAudit.lean",
@@ -1670,52 +1600,12 @@ AUDITS = [
     "GateProvenanceAudit.lean",
     "LargeDiamondDLRGateAudit.lean",
     "LargeDiamondEvenTorusGateAudit.lean",
+    "BandAndCircuitAudit.lean",
+    "ProjectionAndMultiplierAudit.lean",
+    "CellAndComponentAudit.lean",
+    "WalkAndOperatorAudit.lean",
 ]
-assert len(AUDITS) == len(set(AUDITS))
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument(
-    "--jobs", type=int, default=2, metavar="N",
-    help="number of independent Lean audit processes (default: 2; use 1 for serial)")
-args = parser.parse_args()
-if args.jobs < 1:
-    parser.error("--jobs must be a positive integer")
 
-env = os.environ.copy()
-env["LEAN_PATH"] = str(ROOT / ".lake/build/lib/lean") + os.pathsep + env.get("LEAN_PATH", "")
-allowed = {"propext", "Classical.choice", "Quot.sound"}
-
-
-def run_audit(name):
-    """Elaborate one independent audit; each worker owns only its named log."""
-    src = ROOT / "tests/square_ice" / name
-    proc = subprocess.run(["lean", str(src)], cwd=ROOT, env=env,
-                          text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    (LOGS / f"{name.removesuffix('.lean')}.log").write_text(proc.stdout)
-    return name, src, proc
-
-
-with ThreadPoolExecutor(max_workers=args.jobs) as workers:
-    # Emit in registration order, not completion order, so the combined record
-    # remains reproducible while independent elaborations overlap.
-    for name, src, proc in workers.map(run_audit, AUDITS):
-        print(proc.stdout, end="")
-        if proc.returncode:
-            raise SystemExit(f"Lean failed for {src.relative_to(ROOT)} ({proc.returncode})")
-        if "declaration uses 'sorry'" in proc.stdout:
-            raise SystemExit(f"Placeholder in {src.relative_to(ROOT)}")
-        for group in re.findall(r"depends on axioms: \[(.*?)\]", proc.stdout, re.S):
-            used = {s.strip().removesuffix(".{u}") for s in group.replace("\n", " ").split(",") if s.strip()}
-            if not used <= allowed:
-                raise SystemExit(f"Nonstandard axioms in {name}: {sorted(used - allowed)}")
-
-sources = [*ROOT.glob("SquareIce/**/*.lean"), *ROOT.glob("Carleson/**/*.lean"),
-           *ROOT.glob("PicksTheorem/**/*.lean"), ROOT / "SquareIce.lean"]
-for path in sources:
-    source = path.read_text()
-    for n, line in enumerate(code_only(source).splitlines(), 1):
-        placeholder = re.search(r"\b(sorry|admit|axiom)\b", line)
-        unsafe = re.match(r"^\s*(?:(?:private|protected|public|noncomputable)\s+)*unsafe\b", line)
-        if placeholder or unsafe:
-            raise SystemExit(f"Placeholder or declaration at {path.relative_to(ROOT)}:{n}: {line}")
-print(f"Verified {len(AUDITS)} audits and scanned {len(sources)} local Lean source files.")
-print("Only propext, Classical.choice and Quot.sound occur in audited declarations.")
+if __name__ == "__main__":
+    from verify_square_ice_additions_batched import main
+    main()

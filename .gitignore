@@ -10,11 +10,6 @@ __pycache__/
 .DS_Store
 # Local attachments are not compilation dependencies
 attachments/
-# Reproducible verification evidence stays local; keep compact Markdown reports
-/results/formalization/**/*.log
-!/results/formalization/BUILD_ELABORATION_IMPORTS.log
-/results/formalization/**/*.out
-/results/formalization/**/*.xz
-/results/formalization/**/*.sha256
-!/results/formalization/PAPER_SOURCE_MAIN*.sha256
-/results/formalization/*_ARCHIVE.json
+# Local verification output
+*.log
+/results/formalization/verification/

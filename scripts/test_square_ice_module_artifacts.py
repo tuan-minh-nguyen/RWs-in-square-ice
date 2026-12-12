@@ -9,8 +9,6 @@ from square_ice_module_artifacts import (
     artifact_paths, complete_artifacts, generate_module_setup, is_module_source,
 )
 
-ROOT = Path(__file__).resolve().parent.parent
-
 
 class ModuleArtifactTests(unittest.TestCase):
     def test_module_header_detection(self):
@@ -21,7 +19,7 @@ class ModuleArtifactTests(unittest.TestCase):
         self.assertFalse(is_module_source("public import Mathlib\n"))
 
     def test_setup_and_artifact_set(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / ".scratch") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path = generate_module_setup("Carleson.ToMathlib.Data.ENNReal", True, root)
             setup = json.loads(path.read_text())
@@ -43,7 +41,7 @@ class ModuleArtifactTests(unittest.TestCase):
             self.assertFalse(complete_artifacts(output, True))
 
     def test_executor_companion_commit_and_cache(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / ".scratch") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / "out.olean"
 
@@ -64,7 +62,7 @@ class ModuleArtifactTests(unittest.TestCase):
             self.assertTrue(complete_artifacts(output, False))
 
     def test_missing_companion_fails_without_partial_output(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / ".scratch") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / "out.olean"
             output.write_text("stale main")
@@ -87,7 +85,7 @@ class ModuleArtifactTests(unittest.TestCase):
             self.assertEqual(list(root.glob(".*.tmp.*")), [])
 
     def test_no_shared_output_ownership(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / ".scratch") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             out = root / "out.olean"
             jobs = {

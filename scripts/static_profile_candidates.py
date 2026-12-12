@@ -140,8 +140,8 @@ def analyze(root: Path, log_path: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--log", type=Path,
-                        default=Path("results/formalization/BUILD_ELABORATION_IMPORTS.log"))
+    parser.add_argument("--log", type=Path, required=True,
+                        help="path to the current build log")
     parser.add_argument("--output", type=Path, help="optional private JSON output")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)

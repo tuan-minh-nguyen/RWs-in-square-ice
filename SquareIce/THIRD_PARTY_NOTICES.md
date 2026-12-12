@@ -42,8 +42,8 @@ attribution and specifically distinguish native re-elaboration from copied
 source/imported compilable source. They must be preserved and assessed on
 those exact source scopes, not treated as blanket imported-model hypotheses.
 Earlier `SuperdiffusionCLT`, `CoarseGraining` and `openai/math` sources remain
-documented in the retained Root `results/formalization/UPSTREAM.md` inspection
-ledger; no source code from those first two projects was imported. The
+documented in the [source record](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/UPSTREAM.md).
+No source code from those first two projects was imported. The
 Carleson and PicksTheorem vendored libraries retain their own separate licence
 files outside `SquareIce/`.
 
@@ -63,8 +63,8 @@ are separately reviewed, namespace-adapted ports of the corresponding
 headers record the changes. `Analysis/OperatorBounds.lean` adds a bundled
 contraction-generator interface, inverse bounds and the resolvent identity.
 The upstream licence and NOTICE-Lattice-Probability are retained verbatim below; build/test
-evidence and paper normalization are in `results/formalization/DISSIPATIVE_SKEW.md`
-and `results/formalization/OPERATOR_SEMIGROUP.md`.
+evidence and paper normalization are in [Dissipative operators](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/DISSIPATIVE_SKEW.md)
+and [Operator semigroups](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/OPERATOR_SEMIGROUP.md).
 
 Those adaptations rename the Poisson API and specialize it to explicit real
 power series. The Euclidean lattice/path interface and clock-mixture estimate
@@ -116,7 +116,7 @@ Lean 4.32.0), were inspection-only for this wave. No code was copied from the
 MIT file and no uniform-limit or filtration-right-continuity premise was
 inferred from it. The seven other new modules and the late corrected-
 right-continuity artifact use the native root and pinned Mathlib arguments
-described in their source comments and `results/formalization/WAVE78.md`.
+described in their source comments.
 
 # Wave 79 inspection boundaries (no new adapted text)
 
@@ -130,7 +130,7 @@ Apache-2.0). Their source bodies and toolchains remain separate. No Atlas/TauCet
 declaration was integrated to prove the missing J1 Borel identification, discrete
 Mikhlin multiplier or augmented transference theorem, and no foreign artifact
 was used. Exact hashes and native/inspection distinctions are in
-`results/formalization/QIP_PUBLIC_SOURCES.md` and `WAVE79.md`.
+the [source comparison](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/QIP_PUBLIC_SOURCES.md).
 
 # Wave 82 discrete-Lenglart source-level adaptation
 
