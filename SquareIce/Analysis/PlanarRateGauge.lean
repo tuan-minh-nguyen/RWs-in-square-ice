@@ -1,4 +1,7 @@
-import SquareIce.Analysis.PlanarMassiveScales
+import SquareIce.Components.O1PhysicalCrossingInterface
+import SquareIce.Analysis.PlanarLongGauge
+import SquareIce.Analysis.PlanarLongIntermediateScales
+import SquareIce.Analysis.PlanarLongCellComparison
 
 /-! # Comparison of the expected cell matrices at a common cutoff -/
 
@@ -13,8 +16,6 @@ open SquareIce.FiniteCell.Grid
 open SquareIce.TorusLimit SquareIce.Components
 open SquareIce.ComponentBandBridge SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
-open SquareIce.Analysis.RealPlanarRadiusSpectral
-open SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
 
 namespace SquareIce.FiniteCell.ShortInterval
 

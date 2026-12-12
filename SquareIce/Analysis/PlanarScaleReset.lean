@@ -162,8 +162,9 @@ private theorem short_step {x M : ℕ} {u d : ℕ → ℕ → ℝ} {c C K θ d�
   exact ⟨j, m, hkj, h3'.le.trans (by gcongr; norm_num),
     (sub_nonneg.mpr (hlog.trans (le_mul_of_one_le_left hlog' hm))).trans ha, hb.le, h2, h2', hcmp⟩
 
-/-- Comparison for the two normalized diagonal entries on long intervals. -/
-def LongComparison (u d : ℕ → ℕ → ℝ) (x : ℕ) (c C a b E H S ν : ℝ) : Prop :=
+/-- Comparison for the two normalized diagonal entries and the
+increment of the transverse energy on long intervals. -/
+def LongComparison (u d : ℕ → ℕ → ℝ) (P : ℕ → ℝ) (x : ℕ) (c C a b E H S ν : ℝ) : Prop :=
   ∀ k n j m : ℕ, let v := u k n
     let h := log ((2 : ℝ) ^ m / (2 : ℝ) ^ n)
     S ≤ v → d k n ≤ 1 / 4 →
@@ -172,7 +173,7 @@ def LongComparison (u d : ℕ → ℕ → ℝ) (x : ℕ) (c C a b E H S ν : ℝ
     v ^ x / 10 ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k → (2 : ℝ) ^ n / (3 : ℝ) ^ k ≤ 10 * v ^ x →
     v ^ x ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ j → (2 : ℝ) ^ m / (3 : ℝ) ^ j < 2 * v ^ x →
     H * log v ≤ h → h ≤ 2 * v ^ (7 / 4 : ℝ) →
-    ∃ V A B : ℝ, a * h ≤ V ∧ V ≤ b * h ∧
+    ∃ V A B : ℝ, a * h ≤ V ∧ V ≤ b * h ∧ |2 * V - (P m - P n)| ≤ E * log v ∧
       u j m = v * B⁻¹ ∧ d j m = 2 * (A * B - 1) ∧
       |A - (1 + V / v ^ 2)| ≤ E * (d k n + h ^ 2 / v ^ 4 + log v / (ν * v)) ∧
       |B - (1 + V / v ^ 2)⁻¹| ≤ E * (d k n + h ^ 2 / v ^ 4 + log v / (ν * v))

@@ -31,17 +31,31 @@ hypotheses in its Lean statement. Record those hypotheses in the
 verification status. Section 5 keeps the source statements and
 the checks required to apply them.
 
-### Proposition 6.2
+### Section 6 through Lemma 6.10
 
-We prove the long radius comparison for the balanced plane limit in
-[PlanarLongRadiusComparison.lean](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean#L37).
-We retain the full-plane source, the crossing and arm estimates, the
-conditional component-sign law, the uniform signed circuit estimate
-and conditional local mixing as explicit hypotheses. Using square
-symmetry, we only need the pure primal and flux tests. The statements
-of Lemmas 6.4 and 6.5 for arbitrary unit data and the application to
-Proposition 6.6 remain separate obligations. This updates the earlier
-entries below concerning `celwide`.
+We prove the [long radius comparison](../../SquareIce/Analysis/PlanarLongRadiusComparison.lean).
+For every unit datum we prove the [joint estimates of Lemmas 6.4 and 6.5](../../SquareIce/Analysis/PlanarTrialEstimates.lean).
+In the iteration for Proposition 6.6 we
+[identify the squared coefficient](../../SquareIce/Analysis/PlanarScaleComparison.lean)
+up to an error of order $u^{7/4}$, where $u$ is the cell coefficient at
+the chosen cutoff. The constants and the lower threshold for the side
+are uniform over each compact interval of sufficiently large rates.
+
+For [Proposition 6.9](../../SquareIce/Analysis/PlanarRateComparison.lean)
+we retain the balanced plane limit, the unpinned DKKLM source, the
+conditional component-sign law, the uniform signed circuit estimate and
+conditional local mixing. We prove the bound at rate one at the least
+dyadic cutoff in the manuscript, including the bound on the scalar
+coefficient and the defect. In [Lemma 6.10](../../SquareIce/Analysis/GridComplexCellBound.lean)
+we prove the bound on compact subsets of the right half-plane uniformly
+over all rectangles, real streams and real data.
+
+The current [statement list](../../README.md#verification-status) and
+the audits for [6.1–6.3](../../tests/square_ice/Section613Audit.lean),
+[6.4–6.8](../../tests/square_ice/Section648Audit.lean) and
+[6.9–6.10](../../tests/square_ice/Section6910Audit.lean) supersede the
+historical entries below for these results. The proof of the quenched
+invariance principle remains open.
 
 ### Ray–Spinka source-dependency review and current checkpoint
 

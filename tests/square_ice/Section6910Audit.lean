@@ -1,6 +1,4 @@
-import SquareIce.Analysis.PlanarEnergyIncrement
-import SquareIce.Analysis.PlanarRateGauge
-import SquareIce.Analysis.GridComplexCellBound
+import SquareIce.Analysis.PlanarRateComparison
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -8,7 +6,22 @@ set_option warningAsError true
 -- Proposition 6.9
 #print axioms SquareIce.FiniteCell.ShortInterval.planarCumulativeEnergy_sub
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_energy_increment
+#print axioms SquareIce.FiniteCell.ShortInterval.abs_transverseEnergy_sub_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_intermediate_energy_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_long_radius_comparison_energy
+#print axioms SquareIce.FiniteCell.ScaleIteration.exists_cell_bounds_with_invariant
+#print axioms SquareIce.FiniteCell.ScaleIteration.initial_identification
+#print axioms SquareIce.FiniteCell.ScaleIteration.cycle_identification
+#print axioms SquareIce.FiniteCell.ScaleIteration.intermediate_identification
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_uniform_cell_identification
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_least_rate_cutoff
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_scales
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_gauge
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_mean_datum_original_rate_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_original_rate_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_rate_defect
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_common_rate_bound
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_one
 
 -- Lemma 6.10
 #print axioms SquareIce.Analysis.ComplexCellContinuation.exists_residual_bound

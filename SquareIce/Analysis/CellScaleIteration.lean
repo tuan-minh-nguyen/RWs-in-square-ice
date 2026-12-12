@@ -207,8 +207,8 @@ scales needed for the pure scalar tests. -/
 theorem long_scalar_replacement_error_le
     {s L C C₀ w M I u v r : ℝ}
     (hs : 1 ≤ s) (hL : s ^ 4 ≤ L) (hC : 0 ≤ C) (hC₀ : 0 ≤ C₀)
-    (hw : 0 ≤ w) (hwL : w / L ≤ (s ^ 4)⁻¹)
-    (hM : 0 ≤ M) (hm : M ≤ (s ^ 4)⁻¹)
+    (_hw : 0 ≤ w) (hwL : w / L ≤ (s ^ 4)⁻¹)
+    (_hM : 0 ≤ M) (hm : M ≤ (s ^ 4)⁻¹)
     (hI : 0 ≤ I) (hi : I ≤ 144)
     (hu : 0 ≤ u) (hu' : u ≤ C * s) (hv : 0 ≤ v) (hv' : v ≤ C * s)
     (hr : r ≤ C / s) :
@@ -596,6 +596,282 @@ private lemma log_at_intermediate_scale {s k n j m : ℕ} {u : ℝ} (hu : 0 < u)
   simp only [log_pow] at h0 h1 h2 h3 ⊢
   refine ⟨?_, ?_, ?_⟩ <;> linarith [h0.1, h0.2]
 
+/-- Carry an extra estimate through the completed comparisons and through
+the final interpolation. Uniform bounds on the initial squared coefficient
+and the initial offset suffice for a common threshold in the side length. -/
+theorem exists_cell_bounds_with_invariant
+    (offset : ℝ → ℝ) (hoff : ∀ u, 1 ≤ u → 0 ≤ offset u)
+    (s : ℕ) (W O : ℝ) {A B c C D K₀ : ℝ}
+    (hW : 0 ≤ W) (hK₀ : 0 ≤ K₀) (hA : 0 < A) (hD : 0 ≤ D)
+    (hc : c ≤ 1 / 8) (hcA : c ≤ A / 2) (hC : max 1 B ≤ C) :
+    ∃ K ≥ K₀, 0 < K ∧ ∃ k₁ : ℕ,
+    ∀ (coefficient defect : ℕ → ℕ → ℝ) (Q Q' : ℕ → ℕ → Prop) (k₀ n₀ : ℕ) {S : ℝ},
+    2 ≤ S → S ≤ coefficient k₀ n₀ →
+    (coefficient k₀ n₀) ^ 2 ≤ W → offset (coefficient k₀ n₀) ≤ O →
+    ScaleBounds s k₀ n₀ (coefficient k₀ n₀) (defect k₀ n₀) →
+    (coefficient k₀ n₀) ^ (3 / 2 : ℝ) / 2 ≤ 1 + log ((2 : ℝ) ^ n₀) →
+    1 + log ((2 : ℝ) ^ n₀) ≤ (coefficient k₀ n₀) ^ 2 →
+    Q k₀ n₀ → (∀ k n, Q k n → Q' k n) →
+    (∀ k n, Q k n →
+      let u := coefficient k n
+      S ≤ u → ScaleBounds s k n u (defect k n) →
+      c * u ^ (3 / 2 : ℝ) ≤ 1 + log ((2 : ℝ) ^ n) →
+      1 + log ((2 : ℝ) ^ n) ≤ C * u ^ 2 →
+      ∃ k' n', let u' := coefficient k' n'
+        k < k' ∧ u ≤ u' ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
+        A * (u' ^ 2 - u ^ 2) ≤ log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ∧
+        log ((2 : ℝ) ^ n' / (2 : ℝ) ^ n) ≤ B * (u' ^ 2 - u ^ 2) ∧
+        log ((3 : ℝ) ^ k' / (3 : ℝ) ^ k) + offset u' + log 4 ≤ 2 * u ^ (7 / 4 : ℝ) ∧
+        ScaleBounds s k' n' u' (defect k' n') ∧ Q k' n') →
+    (∀ k n j m, Q k n →
+      let u := coefficient k n
+      S ≤ u → ScaleBounds s k n u (defect k n) →
+      c * u ^ (3 / 2 : ℝ) ≤ 1 + log ((2 : ℝ) ^ n) →
+      1 + log ((2 : ℝ) ^ n) ≤ C * u ^ 2 →
+      k < j → 0 < log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
+      offset u - log (5 / 2) ≤ log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
+      log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) ≤ 2 * u ^ (7 / 4 : ℝ) →
+      u ^ s ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ j →
+      (2 : ℝ) ^ m / (3 : ℝ) ^ j < 2 * u ^ s →
+      u / 2 ≤ coefficient j m ∧ coefficient j m ≤ 2 * u ∧
+        0 ≤ defect j m ∧ defect j m ≤ D * u ^ (-(1 / 2) : ℝ) ∧ Q' j m) →
+    ∀ k ≥ k₁, ∃ n : ℕ,
+      let u := coefficient k n
+      K⁻¹ * sqrt (log ((3 : ℝ) ^ k)) ≤ u ∧
+      u ≤ K * sqrt (log ((3 : ℝ) ^ k)) ∧
+      K⁻¹ * u ^ s ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k ∧
+      (2 : ℝ) ^ n / (3 : ℝ) ^ k ≤ K * u ^ s ∧
+      0 ≤ defect k n ∧ defect k n ≤ K * u ^ (-(1 / 2) : ℝ) ∧ Q' k n := by
+  classical
+  let J := 2 + (2 / A) * (A * W + (s : ℝ) + log (5 / 2) + 1)
+  let L := A / 2
+  let U := C + log 2 + 2
+  have hL : 0 < L := div_pos hA (by norm_num)
+  have hU : 0 < U := by
+    dsimp [U]
+    linarith [le_max_left 1 B, log_pos (by norm_num : (1 : ℝ) < 2)]
+  let K := K₀ + 1 + 2 * sqrt U + 2 / sqrt L + 5 * (2 : ℝ) ^ s + 2 * (D + 1)
+  have hK : 0 < K := by dsimp [K]; positivity
+  have hKK : K₀ ≤ K := by
+    dsimp only [K]
+    linarith only [sqrt_nonneg U, div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) (sqrt_nonneg L),
+      pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s, hD]
+  obtain ⟨l₀, hl₀⟩ := exists_nat_gt (max (W + log 2 + O) (U * J ^ 2) / log 3)
+  refine ⟨K, hKK, hK, l₀, ?_⟩
+  intro coefficient defect Q Q' k₀ n₀ S hS hstart hsq hoff₀ hbase hinitL hinitU hQ hQQ hstep hbetween
+  let u₀ := coefficient k₀ n₀
+  let L₀ := log ((2 : ℝ) ^ n₀)
+  have hu₀ : 1 ≤ u₀ := by dsimp [u₀]; linarith
+  let Good (p : ℕ × ℕ) : Prop :=
+    let u := coefficient p.1 p.2
+    u₀ ≤ u ∧ ScaleBounds s p.1 p.2 u (defect p.1 p.2) ∧
+      A * (u ^ 2 - u₀ ^ 2) ≤ log ((2 : ℝ) ^ p.2) - L₀ ∧
+      log ((2 : ℝ) ^ p.2) - L₀ ≤ B * (u ^ 2 - u₀ ^ 2) ∧ Q p.1 p.2
+  let Step (p q : ℕ × ℕ) : Prop :=
+    let u := coefficient p.1 p.2
+    let u' := coefficient q.1 q.2
+    p.1 < q.1 ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
+      log ((3 : ℝ) ^ q.1 / (3 : ℝ) ^ p.1) + offset u' + log 4 ≤ 2 * u ^ (7 / 4 : ℝ)
+  have hgood₀ : Good (k₀, n₀) := by
+    simp [Good, u₀, L₀, hbase, hQ]
+  have hwindow {p} (hp : Good p) := log_window hu₀ hp.1 hA hc hcA hC
+    hinitL hinitU hp.2.2.1 hp.2.2.2.1
+  have hnext (p : ℕ × ℕ) (hp : Good p) : ∃ q, Good q ∧ Step p q := by
+    obtain ⟨k', n', hk, hu, hinc, hl, hh, hgap, hnew, hQnew⟩ :=
+      hstep p.1 p.2 hp.2.2.2.2 (hstart.trans hp.1) hp.2.1 (hwindow hp).1 (hwindow hp).2
+    rw [log_div (by positivity) (by positivity)] at hl hh
+    refine ⟨(k', n'), ⟨hp.1.trans hu, hnew, ?_, ?_, hQnew⟩, hk, hinc, hgap⟩
+    · dsimp only
+      have h := hp.2.2.1
+      linarith
+    · dsimp only
+      have h := hp.2.2.2.1
+      linarith
+  let iteration : ℕ → {p : ℕ × ℕ // Good p} :=
+    Nat.rec ⟨(k₀, n₀), hgood₀⟩ fun _ p =>
+      ⟨(hnext p.1 p.2).choose, (hnext p.1 p.2).choose_spec.1⟩
+  let k (j : ℕ) := (iteration j).1.1
+  let n (j : ℕ) := (iteration j).1.2
+  let u (j : ℕ) := coefficient (k j) (n j)
+  have hgood (j : ℕ) : Good (k j, n j) := (iteration j).2
+  have hsteps (j : ℕ) : Step (k j, n j) (k (j + 1), n (j + 1)) := by
+    simpa only [k, n, Prod.eta] using (hnext (iteration j).1 (iteration j).2).choose_spec.2
+  have hkmono : StrictMono k := strictMono_nat_of_lt_succ fun j => (hsteps j).1
+  have hku (j : ℕ) : j ≤ k j := hkmono.id_le j
+  have hside {j l : ℕ} (hj : U * J ^ 2 ≤ log ((3 : ℝ) ^ l)) (hl : k j ≤ l) (hl' : log ((3 : ℝ) ^ l) ≤
+      log ((3 : ℝ) ^ k (j + 1)) + offset (u (j + 1))) :
+      L * (u j) ^ 2 ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) ≤ U * (u j) ^ 2 := by
+    have hu : 1 ≤ u j := hu₀.trans (hgood j).1
+    have hu' : 0 < u j := by linarith
+    have hlog := log_cutoff_bounds hu' (hgood j).2.1.radius_lower
+      (hgood j).2.1.radius_upper
+    have hL₀ : 0 ≤ L₀ := log_nonneg (one_le_pow₀ (by norm_num))
+    have hlogu : log (u j) ≤ u j := by linarith [log_le_sub_one_of_pos hu']
+    have hscaled := mul_le_mul_of_nonneg_left hlogu (Nat.cast_nonneg s)
+    have hupp : log ((3 : ℝ) ^ l) ≤ U * (u j) ^ 2 := by
+      refine hl'.trans ?_
+      have hup := (hwindow (hgood j)).2
+      have hgap := (hsteps j).2.2
+      rw [log_div (by positivity) (by positivity)] at hgap
+      have h7 := rpow_le_sq (u := u j) hu (by norm_num : (7 / 4 : ℝ) ≤ 2)
+      have hslog : 0 ≤ (s : ℝ) * log (u j) := mul_nonneg (by positivity) (log_nonneg hu)
+      have hlog2 := log_pos (by norm_num : (1 : ℝ) < 2)
+      have hu2 : 1 ≤ (u j) ^ 2 := one_le_pow₀ hu
+      have h2 := mul_le_mul_of_nonneg_left hu2 hlog2.le
+      dsimp only [U]
+      linarith [hlog.1, log_nonneg (by norm_num : (1 : ℝ) ≤ 4)]
+    have huJ : J ≤ u j := le_of_pow_le_pow_left₀ (by decide : (2 : ℕ) ≠ 0)
+      hu'.le (le_of_mul_le_mul_left (hj.trans hupp) hU)
+    have hnon : 0 ≤ A * W + log (5 / 2) + 1 := by positivity
+    have hterm := mul_le_mul_of_nonneg_right hu hnon
+    have hJ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left huJ (by positivity : 0 ≤ A / 2)) hu'.le
+    have hid : (A / 2) * J = A + (A * W + (s : ℝ) + log (5 / 2) + 1) := by
+      dsimp only [J]
+      field_simp [hA.ne']
+    rw [hid] at hJ
+    have hextra := mul_nonneg hA.le hu'.le
+    have hcomparison := (hgood j).2.2.1
+    have hlower : L * (u j) ^ 2 ≤ log ((3 : ℝ) ^ k j) := by
+      dsimp only [L]
+      nlinarith only [hlog.2, hcomparison, hJ, hterm, hextra, hscaled, hL₀, hu,
+        mul_le_mul_of_nonneg_left hsq hA.le]
+    have h₁ := log_le_log (show 0 < (3 : ℝ) ^ k j by positivity)
+      (pow_le_pow_right₀ (by norm_num) hl)
+    exact ⟨hlower.trans h₁, hupp⟩
+  let side (j : ℕ) := log ((3 : ℝ) ^ k j) + offset (u j)
+  have hside_ge (j : ℕ) : log ((3 : ℝ) ^ j) ≤ side j :=
+    (log_le_log (by positivity) (pow_le_pow_right₀ (by norm_num) (hku j))).trans
+      (le_add_of_nonneg_right (hoff _ (hu₀.trans (hgood j).1)))
+  intro l hl
+  have hlarge : max (W + log 2 + O) (U * J ^ 2) ≤ log ((3 : ℝ) ^ l) := by
+    rw [log_pow]
+    exact (div_le_iff₀ (log_pos (by norm_num : (1 : ℝ) < 3))).mp
+      (hl₀.le.trans (by exact_mod_cast hl))
+  have hcover : ∃ j, side j ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) < side (j + 1) := by
+    have hl' : side 0 ≤ log ((3 : ℝ) ^ l) := by
+      change log ((3 : ℝ) ^ k₀) + offset u₀ ≤ _
+      have hcut := log_cutoff_bounds (zero_lt_one.trans_le hu₀)
+        hbase.radius_lower hbase.radius_upper
+      have hbase' : 1 + log ((2 : ℝ) ^ n₀) ≤ W := hinitU.trans hsq
+      linarith only [hcut.1, mul_nonneg (Nat.cast_nonneg s) (log_nonneg hu₀),
+        hbase', hoff₀, (le_max_left _ _).trans hlarge]
+    have h : ∃ j, log ((3 : ℝ) ^ l) < side j := by
+      refine ⟨l + 1, lt_of_lt_of_le ?_ (hside_ge (l + 1))⟩
+      exact log_lt_log (by positivity) (pow_lt_pow_right₀ (by norm_num) (by omega))
+    have hmin := Nat.find_spec h
+    have hn : Nat.find h ≠ 0 := by
+      intro he
+      rw [he] at hmin
+      exact (not_lt.mpr hl') hmin
+    obtain ⟨i, hi⟩ := Nat.exists_eq_succ_of_ne_zero hn
+    refine ⟨i, le_of_not_gt (Nat.find_min h (show i < Nat.find h by omega)), ?_⟩
+    simpa only [hi, Nat.succ_eq_add_one, Nat.add_assoc] using hmin
+  obtain ⟨j, hgap, hlj'⟩ := hcover
+  have hu : 1 ≤ u j := hu₀.trans (hgood j).1
+  have hlj : k j ≤ l := by
+    by_contra! hk
+    have hlt := log_lt_log (by positivity : 0 < (3 : ℝ) ^ l)
+      (pow_lt_pow_right₀ (by norm_num) hk)
+    exact (not_lt.mpr hgap) (hlt.trans_le (le_add_of_nonneg_right (hoff _ hu)))
+  have hs0 := hside ((le_max_right _ _).trans hlarge) hlj hlj'.le
+  have hdata : ∃ m, let v := coefficient l m
+      u j / 2 ≤ v ∧ v ≤ 2 * u j ∧
+      (u j) ^ s / 2 ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ l ∧
+      (2 : ℝ) ^ m / (3 : ℝ) ^ l ≤ (5 / 2) * (u j) ^ s ∧
+      0 ≤ defect l m ∧ defect l m ≤ (D + 1) * (u j) ^ (-(1 / 2) : ℝ) ∧ Q' l m := by
+    rcases hlj.eq_or_lt with hEq | hlt
+    · subst l
+      have hg := (hgood j).2.1
+      refine ⟨n j, by dsimp [u]; linarith, by dsimp [u]; linarith,
+        hg.radius_lower, hg.radius_upper.le, hg.defect_nonneg, hg.defect_le.trans ?_,
+        hQQ _ _ (hgood j).2.2.2.2⟩
+      exact le_mul_of_one_le_left (rpow_nonneg (by linarith) _) (by linarith)
+    · obtain ⟨m, hrl, hrh⟩ := exists_dyadic_cutoff l s hu
+      have hmc := log_at_intermediate_scale (show 0 < u j by linarith) hlt
+        (hgood j).2.1.radius_lower (hgood j).2.1.radius_upper hrl hrh
+      have hupp := (hsteps j).2.2
+      have hside' : log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) + log 4 ≤ 2 * u j ^ (7 / 4 : ℝ) := by
+        rw [log_div (by positivity) (by positivity)] at hupp ⊢
+        dsimp only [side] at hlj'
+        linarith only [hupp, hlj']
+      have hlow : offset (u j) ≤ log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) := by
+        rw [log_div (by positivity) (by positivity)]
+        dsimp only [side] at hgap
+        linarith only [hgap]
+      have hwin := hwindow (hgood j)
+      have h := hbetween (k j) (n j) l m (hgood j).2.2.2.2 (hstart.trans (hgood j).1) (hgood j).2.1
+        hwin.1 hwin.2 hlt hmc.1 (by linarith only [hlow, hmc.2.2])
+        (hmc.2.1.le.trans hside') hrl hrh
+      refine ⟨m, h.1, h.2.1, ?_, ?_, h.2.2.1, h.2.2.2.1.trans ?_, h.2.2.2.2⟩
+      · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
+      · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
+      · exact mul_le_mul_of_nonneg_right (by linarith) (rpow_nonneg (by linarith) _)
+  obtain ⟨m, hv, hv', hr, hr', hd, hd', hQ'⟩ := hdata
+  refine ⟨m, ?_⟩
+  let v := coefficient l m
+  change u j / 2 ≤ v at hv
+  change v ≤ 2 * u j at hv'
+  have hv0 : 0 < v := by linarith
+  have hu0 : 0 ≤ u j := by linarith
+  have hLsqrt := sqrt_pos.2 hL
+  have hrootU := sqrt_le_sqrt hs0.2
+  have hrootL := sqrt_le_sqrt hs0.1
+  rw [sqrt_mul hU.le, sqrt_sq hu0] at hrootU
+  rw [sqrt_mul hL.le, sqrt_sq hu0] at hrootL
+  have hK1 : 2 * sqrt U ≤ K := by
+    dsimp [K]
+    linarith [div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le,
+      pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
+  have hK2 : 2 / sqrt L ≤ K := by
+    dsimp [K]
+    linarith [sqrt_nonneg U, pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
+  have hK3 : 5 * (2 : ℝ) ^ s ≤ K := by
+    dsimp [K]
+    linarith [sqrt_nonneg U, div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le]
+  have hK4 : 2 * (D + 1) ≤ K := by
+    dsimp [K]
+    linarith [sqrt_nonneg U, div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le,
+      pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
+  have hscomp : v ^ s ≤ (2 : ℝ) ^ s * (u j) ^ s := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ hv0.le hv' _
+  have hscomp' : (u j) ^ s ≤ (2 : ℝ) ^ s * v ^ s := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ hu0 (by linarith) _
+  have hpow : (u j) ^ (-(1 / 2) : ℝ) ≤ 2 * v ^ (-(1 / 2) : ℝ) := by
+    have h := rpow_le_rpow_of_nonpos hv0 hv' (by norm_num : (-(1 / 2) : ℝ) ≤ 0)
+    rw [mul_rpow (by norm_num) hu0] at h
+    have hc : 1 / 2 ≤ (2 : ℝ) ^ (-(1 / 2) : ℝ) := by
+      rw [rpow_neg (by norm_num : (0 : ℝ) ≤ 2), inv_eq_one_div,
+        le_div_iff₀ (rpow_pos_of_pos (by norm_num) _)]
+      have htwo := (rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+        (show (1 / 2 : ℝ) ≤ 1 by norm_num)).trans_eq (rpow_one _)
+      linarith
+    have hh := mul_le_mul_of_nonneg_right hc (rpow_nonneg hu0 (-(1 / 2) : ℝ))
+    linarith
+  refine ⟨?_, ?_, ?_, ?_, hd, ?_, hQ'⟩
+  · rw [inv_mul_eq_div, div_le_iff₀ hK]
+    have h := mul_le_mul_of_nonneg_right hK1 hv0.le
+    have h' := mul_le_mul_of_nonneg_left hv (sqrt_nonneg U)
+    nlinarith only [hrootU, h, h']
+  · have h := (div_le_iff₀ hLsqrt).mp hK2
+    have h' := mul_le_mul_of_nonneg_right h (show 0 ≤ u j by linarith)
+    have h'' := mul_le_mul_of_nonneg_left hrootL hK.le
+    nlinarith only [hv', h', h'']
+  · rw [inv_mul_eq_div, div_le_iff₀ hK]
+    have h := mul_le_mul_of_nonneg_right (show 2 * (2 : ℝ) ^ s ≤ K by linarith)
+      (show 0 ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ l by positivity)
+    have h' := mul_le_mul_of_nonneg_left hr (show 0 ≤ (2 : ℝ) ^ s by positivity)
+    nlinarith only [hscomp, h, h']
+  · have h := mul_le_mul_of_nonneg_left hscomp' (show 0 ≤ (5 / 2 : ℝ) by norm_num)
+    have h' := mul_le_mul_of_nonneg_right (show (5 / 2 : ℝ) * 2 ^ s ≤ K by linarith)
+      (pow_nonneg hv0.le s)
+    nlinarith only [hr', h, h']
+  · exact hd'.trans ((mul_le_mul_of_nonneg_left hpow (by linarith)).trans (by
+      rw [← mul_assoc, mul_comm (D + 1)]
+      exact mul_le_mul_of_nonneg_right hK4 (rpow_nonneg hv0.le _)))
+
+
 /-- Iterate the completed comparisons and choose a cutoff at every sufficiently
 large triadic side. The two comparison estimates are local in the indices.
 The hypothesis on the intermediate side is the consequence of comparing a
@@ -639,237 +915,13 @@ theorem exists_eventually_cell_bounds_of_offset
       K⁻¹ * u ^ s ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k ∧
       (2 : ℝ) ^ n / (3 : ℝ) ^ k ≤ K * u ^ s ∧
       0 ≤ defect k n ∧ defect k n ≤ K * u ^ (-(1 / 2) : ℝ) := by
-  classical
-  let u₀ := coefficient k₀ n₀
-  let L₀ := log ((2 : ℝ) ^ n₀)
-  have hu₀ : 1 ≤ u₀ := by dsimp [u₀]; linarith
-  let Good (p : ℕ × ℕ) : Prop :=
-    let u := coefficient p.1 p.2
-    u₀ ≤ u ∧ ScaleBounds s p.1 p.2 u (defect p.1 p.2) ∧
-      A * (u ^ 2 - u₀ ^ 2) ≤ log ((2 : ℝ) ^ p.2) - L₀ ∧
-      log ((2 : ℝ) ^ p.2) - L₀ ≤ B * (u ^ 2 - u₀ ^ 2)
-  let Step (p q : ℕ × ℕ) : Prop :=
-    let u := coefficient p.1 p.2
-    let u' := coefficient q.1 q.2
-    p.1 < q.1 ∧ 1 ≤ u' ^ 2 - u ^ 2 ∧
-      log ((3 : ℝ) ^ q.1 / (3 : ℝ) ^ p.1) + offset u' + log 4 ≤ 2 * u ^ (7 / 4 : ℝ)
-  have hgood₀ : Good (k₀, n₀) := by
-    simp [Good, u₀, L₀, hbase]
-  have hwindow {p} (hp : Good p) := log_window hu₀ hp.1 hA hc hcA hC
-    hinitL hinitU hp.2.2.1 hp.2.2.2
-  have hnext (p : ℕ × ℕ) (hp : Good p) : ∃ q, Good q ∧ Step p q := by
-    obtain ⟨k', n', hk, hu, hinc, hl, hh, hgap, hnew⟩ :=
-      hstep p.1 p.2 (hstart.trans hp.1) hp.2.1 (hwindow hp).1 (hwindow hp).2
-    rw [log_div (by positivity) (by positivity)] at hl hh
-    refine ⟨(k', n'), ⟨hp.1.trans hu, hnew, ?_, ?_⟩, hk, hinc, hgap⟩
-    · dsimp only
-      have h := hp.2.2.1
-      linarith
-    · dsimp only
-      have h := hp.2.2.2
-      linarith
-  let iteration : ℕ → {p : ℕ × ℕ // Good p} :=
-    Nat.rec ⟨(k₀, n₀), hgood₀⟩ fun _ p =>
-      ⟨(hnext p.1 p.2).choose, (hnext p.1 p.2).choose_spec.1⟩
-  let k (j : ℕ) := (iteration j).1.1
-  let n (j : ℕ) := (iteration j).1.2
-  let u (j : ℕ) := coefficient (k j) (n j)
-  have hgood (j : ℕ) : Good (k j, n j) := (iteration j).2
-  have hsteps (j : ℕ) : Step (k j, n j) (k (j + 1), n (j + 1)) := by
-    simpa only [k, n, Prod.eta] using (hnext (iteration j).1 (iteration j).2).choose_spec.2
-  have hkmono : StrictMono k := strictMono_nat_of_lt_succ fun j => (hsteps j).1
-  have hku (j : ℕ) : j ≤ k j := hkmono.id_le j
-  have hugrow (j : ℕ) : (j : ℝ) ≤ (u j) ^ 2 := by
-    induction j with
-    | zero => simpa only [Nat.cast_zero] using sq_nonneg (u 0)
-    | succ j hj =>
-      rw [Nat.cast_succ]
-      have h := (hsteps j).2.1
-      change 1 ≤ (u (j + 1)) ^ 2 - (u j) ^ 2 at h
-      linarith
-  let J := 2 + (2 / A) * (A * u₀ ^ 2 + (s : ℝ) + log (5 / 2) + 1)
-  have hJ₀ : 1 ≤ J := by
-    have h : 0 ≤ (2 / A) * (A * u₀ ^ 2 + (s : ℝ) + log (5 / 2) + 1) := by positivity
-    dsimp [J]
-    linarith
-  obtain ⟨j₀, hj₀⟩ := exists_nat_gt (J ^ 2)
-  have hularge {j : ℕ} (hj : j₀ ≤ j) : J ≤ u j := by
-    have h := (hj₀.le.trans (by exact_mod_cast hj)).trans (hugrow j)
-    exact le_of_pow_le_pow_left₀ (by norm_num : (2 : ℕ) ≠ 0) (show 0 ≤ u j by
-      have hu : u₀ ≤ u j := (hgood j).1
-      linarith) h
-  let L := A / 2
-  let U := C + log 2 + 2
-  have hL : 0 < L := div_pos hA (by norm_num)
-  have hU : 0 < U := by
-    dsimp [U]
-    linarith [le_max_left 1 B, log_pos (by norm_num : (1 : ℝ) < 2)]
-  have hside {j l : ℕ} (hj : j₀ ≤ j) (hl : k j ≤ l) (hl' : log ((3 : ℝ) ^ l) ≤
-      log ((3 : ℝ) ^ k (j + 1)) + offset (u (j + 1))) :
-      L * (u j) ^ 2 ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) ≤ U * (u j) ^ 2 := by
-    have hu : 1 ≤ u j := hu₀.trans (hgood j).1
-    have hu' : 0 < u j := by linarith
-    have hlog := log_cutoff_bounds hu' (hgood j).2.1.radius_lower
-      (hgood j).2.1.radius_upper
-    have hL₀ : 0 ≤ L₀ := log_nonneg (one_le_pow₀ (by norm_num))
-    have hlogu : log (u j) ≤ u j := by linarith [log_le_sub_one_of_pos hu']
-    have hscaled := mul_le_mul_of_nonneg_left hlogu (Nat.cast_nonneg s)
-    have huJ := hularge hj
-    have hnon : 0 ≤ A * u₀ ^ 2 + log (5 / 2) + 1 := by positivity
-    have hterm := mul_le_mul_of_nonneg_right hu hnon
-    have hJ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left huJ (by positivity : 0 ≤ A / 2)) hu'.le
-    have hid : (A / 2) * J = A + (A * u₀ ^ 2 + (s : ℝ) + log (5 / 2) + 1) := by
-      dsimp only [J]
-      field_simp [hA.ne']
-    rw [hid] at hJ
-    have hextra := mul_nonneg hA.le hu'.le
-    have hcomparison := (hgood j).2.2.1
-    have hlower : L * (u j) ^ 2 ≤ log ((3 : ℝ) ^ k j) := by
-      dsimp only [L]
-      nlinarith only [hlog.2, hcomparison, hJ, hterm, hextra, hscaled, hL₀, hu]
-    have h₁ := log_le_log (show 0 < (3 : ℝ) ^ k j by positivity)
-      (pow_le_pow_right₀ (by norm_num) hl)
-    refine ⟨hlower.trans h₁, hl'.trans ?_⟩
-    have hup := (hwindow (hgood j)).2
-    have hgap := (hsteps j).2.2
-    rw [log_div (by positivity) (by positivity)] at hgap
-    have h7 := rpow_le_sq (u := u j) hu (by norm_num : (7 / 4 : ℝ) ≤ 2)
-    have hslog : 0 ≤ (s : ℝ) * log (u j) := mul_nonneg (by positivity) (log_nonneg hu)
-    have hlog2 := log_pos (by norm_num : (1 : ℝ) < 2)
-    have hu2 : 1 ≤ (u j) ^ 2 := one_le_pow₀ hu
-    have h2 := mul_le_mul_of_nonneg_left hu2 hlog2.le
-    dsimp only [U]
-    linarith [hlog.1, log_nonneg (by norm_num : (1 : ℝ) ≤ 4)]
-  let side (j : ℕ) := log ((3 : ℝ) ^ k j) + offset (u j)
-  have hside_ge (j : ℕ) : log ((3 : ℝ) ^ j) ≤ side j :=
-    (log_le_log (by positivity) (pow_le_pow_right₀ (by norm_num) (hku j))).trans
-      (le_add_of_nonneg_right (hoff _ (hu₀.trans (hgood j).1)))
-  obtain ⟨l₀, hl₀⟩ := exists_nat_gt (side j₀ / log 3)
-  have hcover {l : ℕ} (hl : l₀ ≤ l) :
-      ∃ j ≥ j₀, side j ≤ log ((3 : ℝ) ^ l) ∧ log ((3 : ℝ) ^ l) < side (j + 1) := by
-    have hl' : side j₀ ≤ log ((3 : ℝ) ^ l) := by
-      rw [log_pow]
-      exact (div_le_iff₀ (log_pos (by norm_num : (1 : ℝ) < 3))).mp
-        (hl₀.le.trans (by exact_mod_cast hl))
-    have h : ∃ j, log ((3 : ℝ) ^ l) < side (j₀ + j) := by
-      refine ⟨l + 1, lt_of_lt_of_le ?_ (hside_ge (j₀ + (l + 1)))⟩
-      exact log_lt_log (by positivity) (pow_lt_pow_right₀ (by norm_num) (by omega))
-    have hmin := Nat.find_spec h
-    have hn : Nat.find h ≠ 0 := by
-      intro he
-      rw [he, Nat.add_zero] at hmin
-      exact (not_lt.mpr hl') hmin
-    obtain ⟨i, hi⟩ := Nat.exists_eq_succ_of_ne_zero hn
-    refine ⟨j₀ + i, by omega, le_of_not_gt (Nat.find_min h (show i < Nat.find h by omega)), ?_⟩
-    simpa only [hi, Nat.succ_eq_add_one, Nat.add_assoc] using hmin
-  let K := 1 + 2 * sqrt U + 2 / sqrt L + 5 * (2 : ℝ) ^ s + 2 * (D + 1)
-  have hK : 0 < K := by dsimp [K]; positivity
-  refine ⟨K, hK, l₀, ?_⟩
-  intro l hl
-  obtain ⟨j, hj, hgap, hlj'⟩ := hcover hl
-  have hu : 1 ≤ u j := hu₀.trans (hgood j).1
-  have hlj : k j ≤ l := by
-    by_contra! hk
-    have hlt := log_lt_log (by positivity : 0 < (3 : ℝ) ^ l)
-      (pow_lt_pow_right₀ (by norm_num) hk)
-    exact (not_lt.mpr hgap) (hlt.trans_le (le_add_of_nonneg_right (hoff _ hu)))
-  have hs0 := hside hj hlj hlj'.le
-  have hdata : ∃ m, let v := coefficient l m
-      u j / 2 ≤ v ∧ v ≤ 2 * u j ∧
-      (u j) ^ s / 2 ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ l ∧
-      (2 : ℝ) ^ m / (3 : ℝ) ^ l ≤ (5 / 2) * (u j) ^ s ∧
-      0 ≤ defect l m ∧ defect l m ≤ (D + 1) * (u j) ^ (-(1 / 2) : ℝ) := by
-    rcases hlj.eq_or_lt with hEq | hlt
-    · subst l
-      have hg := (hgood j).2.1
-      refine ⟨n j, by dsimp [u]; linarith, by dsimp [u]; linarith,
-        hg.radius_lower, hg.radius_upper.le, hg.defect_nonneg, hg.defect_le.trans ?_⟩
-      exact le_mul_of_one_le_left (rpow_nonneg (by linarith) _) (by linarith)
-    · obtain ⟨m, hrl, hrh⟩ := exists_dyadic_cutoff l s hu
-      have hmc := log_at_intermediate_scale (show 0 < u j by linarith) hlt
-        (hgood j).2.1.radius_lower (hgood j).2.1.radius_upper hrl hrh
-      have hupp := (hsteps j).2.2
-      have hside' : log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) + log 4 ≤ 2 * u j ^ (7 / 4 : ℝ) := by
-        rw [log_div (by positivity) (by positivity)] at hupp ⊢
-        dsimp only [side] at hlj'
-        linarith only [hupp, hlj']
-      have hlow : offset (u j) ≤ log ((3 : ℝ) ^ l / (3 : ℝ) ^ k j) := by
-        rw [log_div (by positivity) (by positivity)]
-        dsimp only [side] at hgap
-        linarith only [hgap]
-      have hwin := hwindow (hgood j)
-      have h := hbetween (k j) (n j) l m (hstart.trans (hgood j).1) (hgood j).2.1
-        hwin.1 hwin.2 hlt hmc.1 (by linarith only [hlow, hmc.2.2])
-        (hmc.2.1.le.trans hside') hrl hrh
-      refine ⟨m, h.1, h.2.1, ?_, ?_, h.2.2.1, h.2.2.2.trans ?_⟩
-      · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
-      · linarith [pow_nonneg (show 0 ≤ u j by linarith) s]
-      · exact mul_le_mul_of_nonneg_right (by linarith) (rpow_nonneg (by linarith) _)
-  obtain ⟨m, hv, hv', hr, hr', hd, hd'⟩ := hdata
-  refine ⟨m, ?_⟩
-  let v := coefficient l m
-  change u j / 2 ≤ v at hv
-  change v ≤ 2 * u j at hv'
-  have hv0 : 0 < v := by linarith
-  have hu0 : 0 ≤ u j := by linarith
-  have hLsqrt := sqrt_pos.2 hL
-  have hrootU := sqrt_le_sqrt hs0.2
-  have hrootL := sqrt_le_sqrt hs0.1
-  rw [sqrt_mul hU.le, sqrt_sq hu0] at hrootU
-  rw [sqrt_mul hL.le, sqrt_sq hu0] at hrootL
-  have hK1 : 2 * sqrt U ≤ K := by
-    dsimp [K]
-    linarith [div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le,
-      pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
-  have hK2 : 2 / sqrt L ≤ K := by
-    dsimp [K]
-    linarith [sqrt_nonneg U, pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
-  have hK3 : 5 * (2 : ℝ) ^ s ≤ K := by
-    dsimp [K]
-    linarith [sqrt_nonneg U, div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le]
-  have hK4 : 2 * (D + 1) ≤ K := by
-    dsimp [K]
-    linarith [sqrt_nonneg U, div_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hLsqrt.le,
-      pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) s]
-  have hscomp : v ^ s ≤ (2 : ℝ) ^ s * (u j) ^ s := by
-    rw [← mul_pow]
-    exact pow_le_pow_left₀ hv0.le hv' _
-  have hscomp' : (u j) ^ s ≤ (2 : ℝ) ^ s * v ^ s := by
-    rw [← mul_pow]
-    exact pow_le_pow_left₀ hu0 (by linarith) _
-  have hpow : (u j) ^ (-(1 / 2) : ℝ) ≤ 2 * v ^ (-(1 / 2) : ℝ) := by
-    have h := rpow_le_rpow_of_nonpos hv0 hv' (by norm_num : (-(1 / 2) : ℝ) ≤ 0)
-    rw [mul_rpow (by norm_num) hu0] at h
-    have hc : 1 / 2 ≤ (2 : ℝ) ^ (-(1 / 2) : ℝ) := by
-      rw [rpow_neg (by norm_num : (0 : ℝ) ≤ 2), inv_eq_one_div,
-        le_div_iff₀ (rpow_pos_of_pos (by norm_num) _)]
-      have htwo := (rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
-        (show (1 / 2 : ℝ) ≤ 1 by norm_num)).trans_eq (rpow_one _)
-      linarith
-    have hh := mul_le_mul_of_nonneg_right hc (rpow_nonneg hu0 (-(1 / 2) : ℝ))
-    linarith
-  refine ⟨?_, ?_, ?_, ?_, hd, ?_⟩
-  · rw [inv_mul_eq_div, div_le_iff₀ hK]
-    have h := mul_le_mul_of_nonneg_right hK1 hv0.le
-    have h' := mul_le_mul_of_nonneg_left hv (sqrt_nonneg U)
-    nlinarith only [hrootU, h, h']
-  · have h := (div_le_iff₀ hLsqrt).mp hK2
-    have h' := mul_le_mul_of_nonneg_right h (show 0 ≤ u j by linarith)
-    have h'' := mul_le_mul_of_nonneg_left hrootL hK.le
-    nlinarith only [hv', h', h'']
-  · rw [inv_mul_eq_div, div_le_iff₀ hK]
-    have h := mul_le_mul_of_nonneg_right (show 2 * (2 : ℝ) ^ s ≤ K by linarith)
-      (show 0 ≤ (2 : ℝ) ^ m / (3 : ℝ) ^ l by positivity)
-    have h' := mul_le_mul_of_nonneg_left hr (show 0 ≤ (2 : ℝ) ^ s by positivity)
-    nlinarith only [hscomp, h, h']
-  · have h := mul_le_mul_of_nonneg_left hscomp' (show 0 ≤ (5 / 2 : ℝ) by norm_num)
-    have h' := mul_le_mul_of_nonneg_right (show (5 / 2 : ℝ) * 2 ^ s ≤ K by linarith)
-      (pow_nonneg hv0.le s)
-    nlinarith only [hr', h, h']
-  · exact hd'.trans ((mul_le_mul_of_nonneg_left hpow (by linarith)).trans (by
-      rw [← mul_assoc, mul_comm (D + 1)]
-      exact mul_le_mul_of_nonneg_right hK4 (rpow_nonneg hv0.le _)))
-
+  obtain ⟨K, _, hK, l₀, hr⟩ := exists_cell_bounds_with_invariant offset hoff s
+    ((coefficient k₀ n₀) ^ 2) (offset (coefficient k₀ n₀)) (by positivity) (le_refl (0 : ℝ))
+    hA hD hc hcA hC
+  have h := hr coefficient defect (fun _ _ => True) (fun _ _ => True) k₀ n₀ hS hstart
+    le_rfl le_rfl hbase hinitL hinitU trivial (fun _ _ h => h)
+  simp only [true_implies, and_true] at h
+  exact ⟨K, hK, l₀, h hstep hbetween⟩
 
 /-- Iterate the completed comparisons and choose a cutoff at every sufficiently
 large triadic side. The two comparison estimates are local in the indices.

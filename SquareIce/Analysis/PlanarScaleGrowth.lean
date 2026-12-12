@@ -33,17 +33,47 @@ private theorem normalized_error_le {z ν h d : ℝ} (hz : 1 ≤ z) (hν : 1 ≤
   simp only [div_eq_mul_inv] at hlog hpow ⊢
   linarith
 
-theorem long_numeric {z ν h d a b E A B V : ℝ} (hz : 2 ≤ z) (hν : 1 ≤ ν)
+/-- The error in the squared coefficient is quadratic in its increment,
+apart from the error in the normalized comparison. -/
+private theorem squared_increment_error {z w V P b E : ℝ}
+    (hz : 1 ≤ z) (hE : 0 < E) (hzE : 54 * E ≤ z)
+    (hV : 0 ≤ V) (hVhi : V / z ^ 4 ≤ 2 * b * z ^ 3)
+    (hinc : |w - z ^ 4 - V / z ^ 4| ≤ 27 * E * z ^ 2)
+    (hP : |2 * V - P| ≤ E * log (z ^ 4)) :
+    |w ^ 2 - (z ^ 4) ^ 2 - P| ≤ ((2 * b + 1) ^ 2 + 58 * E) * z ^ 6 := by
+  have hz₀ := zero_lt_one.trans_le hz
+  have hw : |w - z ^ 4| ≤ (2 * b + 1) * z ^ 3 := by
+    have h := abs_sub_le (w - z ^ 4) (V / z ^ 4) 0
+    rw [sub_zero, sub_zero, abs_of_nonneg (div_nonneg hV (by positivity))] at h
+    linarith only [h, hinc, hVhi, mul_le_mul_of_nonneg_right hzE (sq_nonneg z),
+      mul_nonneg hE.le (sq_nonneg z)]
+  have hsq := pow_le_pow_left₀ (abs_nonneg _) hw 2
+  rw [sq_abs] at hsq
+  have hp := hP.trans (mul_le_mul_of_nonneg_left (log_fourth_le hz) hE.le)
+  have he : w ^ 2 - (z ^ 4) ^ 2 - P =
+      (w - z ^ 4) ^ 2 + 2 * z ^ 4 * (w - z ^ 4 - V / z ^ 4) + (2 * V - P) := by
+    field_simp
+    ring
+  rw [he]
+  apply (abs_add_le _ _).trans
+  apply (add_le_add (abs_add_le _ _) hp).trans
+  rw [abs_of_nonneg (sq_nonneg _), abs_mul, abs_of_pos (by positivity : 0 < 2 * z ^ 4)]
+  have h₁ : z ≤ z ^ 6 := by simpa using pow_le_pow_right₀ hz (by decide : 1 ≤ 6)
+  linarith only [hsq, mul_le_mul_of_nonneg_left hinc (by positivity : 0 ≤ 2 * z ^ 4),
+    mul_le_mul_of_nonneg_left h₁ hE.le]
+
+theorem long_numeric {z ν h d a b E A B V P : ℝ} (hz : 2 ≤ z) (hν : 1 ≤ ν)
     (ha : 0 < a) (hb : 0 < b) (hE : 0 < E)
     (hzE : 54 * E ≤ z) (hzb : 4 * b ≤ z) (hza : 108 * E / a ≤ z)
     (hd : d ≤ (z ^ 2)⁻¹) (hl : 0 ≤ h) (hu : h ≤ 2 * z ^ 7)
-    (hV : a * h ≤ V) (hV' : V ≤ b * h)
+    (hV : a * h ≤ V) (hV' : V ≤ b * h) (hP : |2 * V - P| ≤ E * log (z ^ 4))
     (hA : |A - (1 + V / (z ^ 4) ^ 2)| ≤
       E * (d + h ^ 2 / (z ^ 4) ^ 4 + log (z ^ 4) / (ν * z ^ 4)))
     (hB : |B - (1 + V / (z ^ 4) ^ 2)⁻¹| ≤
       E * (d + h ^ 2 / (z ^ 4) ^ 4 + log (z ^ 4) / (ν * z ^ 4))) :
     z ^ 4 / 2 ≤ z ^ 4 * B⁻¹ ∧ z ^ 4 * B⁻¹ ≤ 2 * z ^ 4 ∧
     2 * (A * B - 1) ≤ 54 * E * (z ^ 2)⁻¹ ∧
+    |(z ^ 4 * B⁻¹) ^ 2 - (z ^ 4) ^ 2 - P| ≤ ((2 * b + 1) ^ 2 + 58 * E) * z ^ 6 ∧
     (z ^ 7 / 2 ≤ h →
       a / 4 * z ^ 3 ≤ z ^ 4 * B⁻¹ - z ^ 4 ∧ z ^ 4 * B⁻¹ - z ^ 4 ≤ (2 * b + 1) * z ^ 3) := by
   have hz₁ : 1 ≤ z := by linarith
@@ -62,28 +92,29 @@ theorem long_numeric {z ν h d a b E A B V : ℝ} (hz : 2 ≤ z) (hν : 1 ≤ ν
   have hq₀ : 1 / 2 ≤ B⁻¹ := by
     linarith only [(abs_le.mp hdiff).1, hε, div_nonneg hV₀ (sq_nonneg (z ^ 4))]
   have hq₁ : B⁻¹ ≤ 2 := by linarith only [(abs_le.mp hdiff).2, hε, ht]
-  refine ⟨by linarith only [mul_le_mul_of_nonneg_left hq₀ (pow_nonneg hz₀.le 4)],
-    by linarith only [mul_le_mul_of_nonneg_left hq₁ (pow_nonneg hz₀.le 4)],
-    hd'.trans_eq (by ring), ?_⟩
-  intro hstrong
   have hinc : |z ^ 4 * B⁻¹ - z ^ 4 - V / z ^ 4| ≤ 27 * E * z ^ 2 := by
     rw [show z ^ 4 * B⁻¹ - z ^ 4 - V / z ^ 4 =
       z ^ 4 * (B⁻¹ - (1 + V / (z ^ 4) ^ 2)) by field_simp; ring,
       abs_mul, abs_of_pos (pow_pos hz₀ 4)]
     exact (mul_le_mul_of_nonneg_left hdiff (pow_nonneg hz₀.le 4)).trans_eq (by field_simp; norm_num)
-  have hVlo : a / 2 * z ^ 3 ≤ V / z ^ 4 := by
-    rw [le_div_iff₀ (by positivity)]
-    linarith only [hV, mul_le_mul_of_nonneg_left hstrong ha.le]
   have hVhi : V / z ^ 4 ≤ 2 * b * z ^ 3 := by
     rw [div_le_iff₀ (by positivity)]
     linarith only [hV₂]
+  refine ⟨by linarith only [mul_le_mul_of_nonneg_left hq₀ (pow_nonneg hz₀.le 4)],
+    by linarith only [mul_le_mul_of_nonneg_left hq₁ (pow_nonneg hz₀.le 4)],
+    hd'.trans_eq (by ring),
+    squared_increment_error hz₁ hE hzE hV₀ hVhi hinc hP, ?_⟩
+  intro hstrong
+  have hVlo : a / 2 * z ^ 3 ≤ V / z ^ 4 := by
+    rw [le_div_iff₀ (by positivity)]
+    linarith only [hV, mul_le_mul_of_nonneg_left hstrong ha.le]
   exact ⟨by linarith only [hVlo, (abs_le.mp hinc).1,
     mul_le_mul_of_nonneg_right ((div_le_iff₀ ha).mp hza) (sq_nonneg z)],
     by linarith only [hVhi, (abs_le.mp hinc).2, mul_le_mul_of_nonneg_right hzE (sq_nonneg z),
       mul_nonneg hE.le (sq_nonneg z)]⟩
 
-theorem long_step {u d : ℕ → ℕ → ℝ} {x : ℕ} {c C a b E H S ν : ℝ}
-    (h : LongComparison u d x c C a b E H S ν) (ha : 0 < a) (hb : 0 < b)
+theorem long_step {u d : ℕ → ℕ → ℝ} {P : ℕ → ℝ} {x : ℕ} {c C a b E H S ν : ℝ}
+    (h : LongComparison u d P x c C a b E H S ν) (ha : 0 < a) (hb : 0 < b)
     (hE : 0 < E) (hν : 1 ≤ ν) {k n : ℕ} {z : ℝ}
     (he : u k n = z ^ 4) (hz : 2 ≤ z) (hzE : 54 * E ≤ z)
     (hzb : 4 * b ≤ z) (hza : 108 * E / a ≤ z)
@@ -98,6 +129,7 @@ theorem long_step {u d : ℕ → ℕ → ℝ} {x : ℕ} {c C a b E H S ν : ℝ}
     (h₂ : log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) ≤ 2 * (u k n) ^ (7 / 4 : ℝ)) :
     z ^ 4 / 2 ≤ u j m ∧ u j m ≤ 2 * z ^ 4 ∧
     d j m ≤ 54 * E * (z ^ 2)⁻¹ ∧
+    |u j m ^ 2 - (z ^ 4) ^ 2 - (P m - P n)| ≤ ((2 * b + 1) ^ 2 + 58 * E) * z ^ 6 ∧
     (z ^ 7 / 2 ≤ log ((2 : ℝ) ^ m / (2 : ℝ) ^ n) →
       a / 4 * z ^ 3 ≤ u j m - z ^ 4 ∧ u j m - z ^ 4 ≤ (2 * b + 1) * z ^ 3) := by
   have hz₀ : 0 < z := by linarith
@@ -107,13 +139,13 @@ theorem long_step {u d : ℕ → ℕ → ℝ} {x : ℕ} {c C a b E H S ν : ℝ}
   have hds : d k n ≤ 1 / 4 :=
     hd.trans (by rw [← one_div]; gcongr; nlinarith only [pow_le_pow_left₀ (by norm_num) hz 2])
   have hp : 0 ≤ u k n ^ x := by rw [he]; positivity
-  obtain ⟨V, A, B, hV, hV', hA, hB, hA', hB'⟩ := h k n j m hS hds hlo hhi
+  obtain ⟨V, A, B, hV, hV', hP, hA, hB, hA', hB'⟩ := h k n j m hS hds hlo hhi
     (by linarith only [hbounds.radius_lower, hp]) (by linarith only [hbounds.radius_upper, hp])
     hl hh h₁ h₂
   rw [he, hpos] at h₂
-  rw [he] at hA hA' hB'
+  rw [he] at hP hA hA' hB'
   rw [hA, hB]
-  exact long_numeric hz hν ha hb hE hzE hzb hza hd h₀ h₂ hV hV' hA' hB'
+  exact long_numeric hz hν ha hb hE hzE hzb hza hd h₀ h₂ hV hV' hP hA' hB'
 
 theorem choose_long_step {x k n : ℕ} {z H : ℝ} (hz : 2 ≤ z) (hH : 0 < H)
     (hHz : 8 * H ≤ z) (hlo : (z ^ 4) ^ x / 2 ≤ (2 : ℝ) ^ n / (3 : ℝ) ^ k)
@@ -150,7 +182,7 @@ theorem cycle_numeric {z v w a b F H h g : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hwl : a / 4 * z ^ 3 ≤ w - z ^ 4) (hwh : w - z ^ 4 ≤ (2 * b + 1) * z ^ 3)
     (hd : |v - w| ≤ F * z ^ 2) (hv : v ≤ 5 / 4 * z ^ 4)
     (h₁ : z ^ 7 / 2 ≤ h) (h₂ : h ≤ z ^ 7 + F * z ^ 2) (hg : g ≤ z ^ 7 + F * z ^ 2) :
-    z ^ 4 ≤ v ∧ 1 ≤ v ^ 2 - (z ^ 4) ^ 2 ∧
+    a / 8 * z ^ 3 ≤ v - z ^ 4 ∧ z ^ 4 ≤ v ∧ 1 ≤ v ^ 2 - (z ^ 4) ^ 2 ∧
     1 / (12 * (b + 1)) * (v ^ 2 - (z ^ 4) ^ 2) ≤ h ∧
     h ≤ 16 / a * (v ^ 2 - (z ^ 4) ^ 2) ∧
     g + (H * log v + log (5 / 2)) + log 4 ≤ 2 * z ^ 7 := by
@@ -177,7 +209,7 @@ theorem cycle_numeric {z v w a b F H h g : ℝ} (ha : 0 < a) (hb : 0 < b)
     have he := log_le_log hv' hv
     rw [log_mul (by norm_num) (by positivity)] at he
     linarith only [he, log_fourth_le hzz, log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 5 / 4), hz]
-  refine ⟨hv₀, ?_, ?_, ?_, ?_⟩
+  refine ⟨hi, hv₀, ?_, ?_, ?_, ?_⟩
   · linarith only [hsq, mul_le_mul_of_nonneg_right ((div_le_iff₀ ha).mp hz₁) (pow_nonneg hz₀.le 6),
       mul_nonneg hF.le (pow_nonneg hz₀.le 6), one_le_pow₀ hzz (n := 6)]
   · rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
