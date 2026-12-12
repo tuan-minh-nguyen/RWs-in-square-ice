@@ -1,34 +1,5 @@
-import SquareIce.Analysis.PlanarLongMatrixEstimate
-import SquareIce.Analysis.PlanarTrialLowerCutoff
-import SquareIce.Analysis.PlanarTrialLowerMoment
-import SquareIce.Analysis.PlanarTrialCutoffComparison
-import SquareIce.Analysis.PlanarTrialInsertion
-import SquareIce.Analysis.PlanarMassiveResolvent
-import SquareIce.Analysis.PlanarMassiveResponseBound
-import SquareIce.Analysis.PlanarMassivePairing
-import SquareIce.Analysis.PlanarLongScalarScales
-import SquareIce.Analysis.PlanarTrialSymmetryScalar
-import SquareIce.Analysis.PlanarTrialOrthogonality
-import SquareIce.Analysis.PlanarMassiveScales
-import SquareIce.Analysis.PlanarMassiveBoundary
-import SquareIce.Analysis.PlanarMassiveStencil
-import SquareIce.Analysis.PlanarScaleReset
-import SquareIce.Analysis.PlanarScaleGrowth
-import SquareIce.Analysis.PlanarScaleIteration
-import SquareIce.Analysis.PlanarScaleComparison
-import SquareIce.Analysis.PlanarMassiveCellMoments
-import SquareIce.Analysis.PlanarMassiveTail
-import SquareIce.Analysis.PlanarMassiveFlux
-import SquareIce.Analysis.PlanarTrialSymmetryStationary
-import SquareIce.Analysis.PlanarTrialSymmetryGrid
-import SquareIce.Analysis.PlanarTrialSymmetryEnergy
-import SquareIce.Analysis.PlanarTrialSymmetry
-import SquareIce.Analysis.PlanarLongTrialMeasurability
-import SquareIce.Analysis.PlanarTrialCentering
-import SquareIce.Analysis.PlanarShortRadiusComparison
-import SquareIce.Analysis.PlanarLongRadiusComparison
-import SquareIce.Analysis.PlanarLongInitial
-import SquareIce.Analysis.PlanarMassiveCellEnergy
+import SquareIce.Analysis.PlanarTrialEstimates
+import SquareIce.Analysis.PlanarMassiveComparison
 
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_short_radius_comparison_above
 #print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_uniform_planar_leading_bounds
@@ -59,3 +30,16 @@ import SquareIce.Analysis.PlanarMassiveCellEnergy
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_massive_response_bound
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_massiveTest_gradient
 #print axioms SquareIce.FiniteCell.ShortInterval.integral_massiveTest_corner
+#print axioms SquareIce.Analysis.RealPlanarRadiusSpectral.exists_planar_scalar_at_width
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_scalar_and_insertion
+#print axioms SquareIce.FiniteCell.ShortInterval.abs_massiveEnergy_sub_le
+#print axioms SquareIce.FiniteCell.ShortInterval.massive_vertex_error_le
+#print axioms SquareIce.FiniteCell.ShortInterval.massive_gradient_error_le
+#print axioms SquareIce.FiniteCell.ShortInterval.massive_test_norm_le
+#print axioms SquareIce.FiniteCell.ShortInterval.massive_vertex_pairing_le
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_massiveTest_weak
+#print axioms SquareIce.FiniteCell.ShortInterval.massive_energy_difference_identity
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_massive_discrepancy
+#print axioms SquareIce.FiniteCell.ShortInterval.scaledMassiveResponse_eq_fullForcing_inverse
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_massive_comparison
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_eventually_massive_comparison

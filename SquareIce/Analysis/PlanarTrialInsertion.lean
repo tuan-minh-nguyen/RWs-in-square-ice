@@ -119,7 +119,7 @@ theorem exists_planar_trial_insertion
           0 < w ∧ ((3 * w + 3 : ℕ) : ℝ) ≤ (L : ℝ) / s ^ B ∧
           1 ≤ Real.log s ∧
           let μ := (L : ℝ)⁻¹ ^ 2 * s ^ (4 * B)
-          0 < μ ∧ ((w : ℝ)⁻¹) ^ 2 * μ⁻¹ ≤ 144 ∧
+          0 < μ ∧ ((w : ℝ)⁻¹) ^ 2 * μ⁻¹ ≤ 144 / s ^ (2 * B) ∧
           ∀ p q : Fin 2 → ℝ, (p 0 ^ 2 + p 1 ^ 2) + (q 0 ^ 2 + q 1 ^ 2) = 1 →
             let z := ![p 0, p 1, q 0, q 1]
             z ⬝ᵥ (A' *ᵥ z) ≤ planarTrialEnergy plane.model U a n m l w μ s p q +
@@ -139,7 +139,8 @@ theorem exists_planar_trial_insertion
   let μ := (L : ℝ)⁻¹ ^ 2 * s ^ (4 * B)
   have hs' : 0 < s := hν₀.trans_le hνs
   have hμ : 0 < μ := by unfold μ; positivity
-  obtain ⟨hp,hq⟩ := hlo hn hni him hml U hw hμ hs' hlog hI hgap hpr hfl
+  obtain ⟨hp,hq⟩ := hlo hn hni him hml U hw hμ hs' hlog
+    (hI.trans (div_le_self (by norm_num) (one_le_pow₀ (hν.trans hνs)))) hgap hpr hfl
   have ep := replace_trial_entry hν hνs hd₀ hC hK h₀ hp
   have eq := replace_trial_entry hν hνs hd₀ hC hK h₂ hq
   refine ⟨m,w,hni.trans him,hml,hm₀,hm₁,hw,hwL,hlog,hμ,hI,?_⟩

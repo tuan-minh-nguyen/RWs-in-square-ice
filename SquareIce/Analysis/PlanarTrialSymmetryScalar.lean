@@ -26,7 +26,7 @@ open SquareIce.FiniteCell.ScaleIteration O2NativeCelwideFixedRatioProbability
 
 noncomputable section
 
-private theorem weighted_trials {p q A B t C u v : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+theorem weighted_trials {p q A B t C u v : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     (h : p + q = 1) (hA : A ≤ 1 + t + C * (u + v)) (hB : B ≤ (1 + t)⁻¹ + C * (u + v)) :
     p * A + q * B ≤ (1 + t) * p + (1 + t)⁻¹ * q + C * (v + u) := by
   refine (add_le_add (mul_le_mul_of_nonneg_left hA hp)

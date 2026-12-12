@@ -27,7 +27,7 @@ open SquareIce.FiniteCell.ScaleIteration O2NativeCelwideFixedRatioProbability
 
 noncomputable section
 
-private theorem dyadic_count_le {n l : ℕ} (hn : n ≤ l) {t H : ℝ}
+theorem dyadic_count_le {n l : ℕ} (hn : n ≤ l) {t H : ℝ}
     (ht : 1 ≤ t) (hh : Real.log ((2 : ℝ) ^ l / 2 ^ n) ≤ H * t) :
     2 + ((l - n : ℕ) : ℝ) ≤ (2 + H / Real.log 2) * t := by
   have h₂ : 0 < Real.log 2 := Real.log_pos (by norm_num)
@@ -35,7 +35,7 @@ private theorem dyadic_count_le {n l : ℕ} (hn : n ≤ l) {t H : ℝ}
   rw [Nat.cast_sub hn, add_mul, div_mul_eq_mul_div]
   exact add_le_add (by linarith only [ht]) ((le_div_iff₀ h₂).2 hh)
 
-private theorem coeff_le_dyadic_index {s c₁ : ℝ} {n : ℕ} (hc₁ : 0 < c₁)
+theorem coeff_le_dyadic_index {s c₁ : ℝ} {n : ℕ} (hc₁ : 0 < c₁)
     (hs : 1 ≤ s) (hs' : ((1 + Real.log 2) / c₁) ^ 2 ≤ s)
     (hR : c₁ * s ^ (3 / 2 : ℝ) ≤ 1 + Real.log ((2 : ℝ) ^ n)) :
     s ≤ (n : ℝ) := by
@@ -49,7 +49,7 @@ private theorem coeff_le_dyadic_index {s c₁ : ℝ} {n : ℕ} (hc₁ : 0 < c₁
   apply le_of_mul_le_mul_right _ h₂
   nlinarith only [hR, hx, hs]
 
-private theorem exists_long_trial_width {s L : ℝ} {B D m : ℕ} (hs : 12 ≤ s)
+theorem exists_long_trial_width {s L : ℝ} {B D m : ℕ} (hs : 12 ≤ s)
     (hB : 4 ≤ B) (hD : 4 * B + 4 ≤ 2 * D) (hm : (2 : ℝ) ^ m ≤ L / s ^ D) :
     let μ := L⁻¹ ^ 2 * s ^ (4 * B)
     s ^ 4 ≤ L ∧ 0 < μ ∧ μ * ((2 : ℝ) ^ m) ^ 2 ≤ (s ^ 4)⁻¹ ∧

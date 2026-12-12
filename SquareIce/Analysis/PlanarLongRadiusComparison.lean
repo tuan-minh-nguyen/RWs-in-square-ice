@@ -134,7 +134,7 @@ theorem exists_planar_long_radius_comparison_with_trials
             (t • j ω) ∂law D
           let Efl := ∫ ω, Perturbation.streamEnergy s (streamOperator U (G ω)) (t • (s⁻¹ • f ω))
             (Real.sqrt s • e) ∂law D
-          ((w : ℝ)⁻¹) ^ 2 * μ⁻¹ ≤ 144 ∧ c₀ * h ≤ V ∧ V ≤ C₀ * h ∧
+          ((w : ℝ)⁻¹) ^ 2 * μ⁻¹ ≤ 144 / s ^ (2 * B) ∧ c₀ * h ≤ V ∧ V ≤ C₀ * h ∧
           Epr ≤ C ∧ Efl ≤ C ∧
           A' 0 0 ≤ Epr + C * (d + Real.log s / (ν * s)) ∧
           A' 2 2 ≤ Efl + C * (d + Real.log s / (ν * s)) ∧
@@ -305,7 +305,7 @@ theorem exists_planar_long_radius_comparison_with_trials
     (inv_le_one_of_one_le₀ (le_add_of_nonneg_right (by positivity))).trans (by norm_num)
   obtain ⟨he₀, hbound₀⟩ := sharp_trial_error hν hνs hlog hd₀ hh'₀ (hh'.trans hh₁) hC.le hT ha hpr hp hi₀
   obtain ⟨he₂, hbound₂⟩ := sharp_trial_error hν hνs hlog hd₀ hh'₀ (hh'.trans hh₁) hC.le hT hb' hfl hq hi₂
-  exact ⟨hwidth, hV, hV', he₀, he₂, hbound₀, hbound₂, hnorm.trans hfin⟩
+  exact ⟨hi, hV, hV', he₀, he₂, hbound₀, hbound₂, hnorm.trans hfin⟩
 
 /-- Proposition 6.2 for the planar cutoff fields. The exponent can be
 chosen arbitrarily large. All constants precede the choice of the two
