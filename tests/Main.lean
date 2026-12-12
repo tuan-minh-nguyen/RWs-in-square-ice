@@ -5,6 +5,8 @@ import SquareIce.Analysis.PlanarLocalLimit
 set_option autoImplicit false
 set_option warningAsError true
 
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.exists_diamond_limit
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.isMaxEntropyColoringLaw_diamond_limit
 #print axioms SquareIce.Whitt.exists_standardPlanarBrownianModel
 #print axioms SquareIce.FiniteCell.ShortInterval.whittPlanarFCLT
 #print axioms SquareIce.FiniteCell.ShortInterval.rectangular_quenched_invariance_principle
@@ -32,9 +34,7 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    (μ : ProbabilityMeasure ProperColoring)
-    (hμ : IsMaxEntropyColoringLaw boxTopologicalEntropy μ)
-    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    (hstat : DiamondLimitStationary)
     {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
     (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
@@ -51,7 +51,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+include U hstat hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
 
 -- Theorem 1.1 and the covariance limit under the same hypotheses and normalisation.
 example :
@@ -71,7 +71,7 @@ example :
         atTop (𝓝 (if i = j then 1 else 0)) := by
   intro D
   obtain ⟨T₀, C, _, hC, hbnd, ⟨M, hq, ha⟩, ⟨_, _, _, hcov⟩⟩ :=
-    rectangular_quenched_invariance_principle H U μ hμ hlim hN₀ hB hc hb hb₁
+    rectangular_quenched_invariance_principle H U hstat hN₀ hB hc hb hb₁
       hexplore hp hβ hcross harm
   refine ⟨planarSpatialScale D T₀, C, M, hC, hbnd, hq, ha, ?_⟩
   intro i j
@@ -83,7 +83,7 @@ example :
     ∀ T₀ : ℝ, NormalizedIdentityCovariance D (planarAmplitude D T₀) 0 ∧
       Tendsto (fun T : ℝ≥0 => (planarSpatialScale D T₀ T)⁻¹ ^ 2 *
         fullPlaneAnnealedSecondMoment D 0 (T : ℝ)) atTop (𝓝 2) :=
-  (rectangular_annealed_second_moments H U μ hμ hlim hN₀ hB hc hb hb₁
+  (rectangular_annealed_second_moments H U hstat hN₀ hB hc hb hb₁
     hexplore hp hβ hcross harm).1
 
 end SquareIce.FiniteCell.ShortInterval

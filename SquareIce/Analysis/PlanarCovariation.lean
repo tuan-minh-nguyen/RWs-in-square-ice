@@ -1,7 +1,7 @@
 import SquareIce.Analysis.PlanarCompensatedPath
 import SquareIce.Analysis.PlanarBracketQuenched
 import SquareIce.Analysis.PlanarMartingalePath
-import SquareIce.Probability.WhittCorrectedBrownianApplication
+import SquareIce.Probability.Whitt.Planar.Conditions
 
 /-! # The normalized covariation integrals -/
 
@@ -13,7 +13,7 @@ open scoped NNReal ENNReal Topology
 open SquareIce.CellGrid SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume PhaseAugmented StationaryCellTrial
 open SquareIce.FullPlaneWalk RealTimeCountDeconditioning QuenchedJ1
-open SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication
+open SquareIce.Whitt.Planar
 
 namespace SquareIce.FiniteCell.ShortInterval
 

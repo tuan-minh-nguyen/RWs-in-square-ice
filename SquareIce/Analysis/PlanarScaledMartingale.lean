@@ -16,7 +16,7 @@ open MeasureTheory ProbabilityTheory
 open scoped NNReal
 open SquareIce.CellGrid SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume PhaseAugmented StationaryCellTrial
-open SquareIce.FullPlaneWalk RealTimeCountDeconditioning WhittCoordinateJump
+open SquareIce.FullPlaneWalk RealTimeCountDeconditioning QuenchedJ1
 
 namespace SquareIce.FiniteCell.ShortInterval
 

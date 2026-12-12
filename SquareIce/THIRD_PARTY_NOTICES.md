@@ -146,16 +146,13 @@ No foreign compiled artifacts or toolchain dependencies were added.
 
 # Additional Wave 78 source-level adaptation
 
-`Probability/CorrectedArrivalJumpDictionary.lean` natively re-elaborates the
-finite-window monotone-arrival enumeration mechanism reviewed in
-`LevyStochCalc/Poisson/JumpTimes.lean` from
+The arrival-time arguments in `Probability/CorrectedArrivalJumpDictionary.lean`
+were developed after consulting `LevyStochCalc/Poisson/JumpTimes.lean` from
 <https://github.com/cgarryZA/LevyStochCalc>, immutable commit
 `59d2f3a8da3b6bb807e595b26721177099622dc3`, source SHA-256
 `9d24dfeaafaa38933c5271462af30abcfeb5c6588bbdc888a0e1ed39c9087466`.
 Copyright Christian Garry, Apache License 2.0, upstream toolchain 4.32.0.
-The source header preserves that attribution. The choice-free `Fin` indexing,
-all count/window arithmetic and the complete corrected-path discontinuity
-results were elaborated here under 4.33.1. No upstream compiled artifact,
+No upstream compiled artifact,
 stopping conclusion or spatial-future independence theorem was imported.
 
 The same repository's cadlag-jump, finite-jump-sum and modified-martingale

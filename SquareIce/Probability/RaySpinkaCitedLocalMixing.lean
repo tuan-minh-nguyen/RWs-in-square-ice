@@ -1,11 +1,11 @@
 import SquareIce.Probability.RaySpinkaSourceDiamonds
 
-/-! We use the finite exploration in Ray–Spinka, arXiv:2004.00028v1,
-Section 4.2 and their proper-colouring limit (Proposition 2.2 and
-Theorem 3.1). We use maximal entropy and its uniqueness as recalled in
-their introduction. The external estimates concern the scale decrement in the
-proof of (4.7) and the two-iteration success probability after (4.8).
-We prove the whole-box estimate and the full-plane coupling from them. -/
+/-! # From finite exploration to the whole-box estimate
+
+We follow Ray–Spinka, §4.2, equations (4.7) and (4.8). We assume the
+finite exploration, exterior independence and two conditional estimates.
+We prove the power bound on disagreement and pass to the full-plane law
+whenever the larger diamond laws converge. -/
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -127,18 +127,17 @@ private theorem RaySpinkaExploration.box_disagreement_le
     obtain ⟨s, hs, hD⟩ := dyadicScaleGate_some.mp hg
     exact dyadicScaleGate_some.mpr ⟨s, (Nat.mul_le_mul_left C₀ hr).trans hs, hD⟩
 
-/-- For large scale ratios we use the actual finite diamonds, then resample
-the larger colouring and pass to the square-ice limit. -/
-theorem exists_properColoringCoupling_of_RaySpinka
-    (ν : ProbabilityMeasure ProperColoring)
-    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 ν))
+/-- A common power bound on the probability of disagreement on a box
+for all pairs of diamonds. The constants do not depend on their radii. -/
+theorem exists_diamond_disagreement_bound
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
-    (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) :
-    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ r t : ℕ, 1 ≤ r → 128 * (C₀ * r) ≤ t →
-      Nonempty (ProperInteriorExteriorCoupling ν
-        (Set.univ \ (↑(vertexBox 0 t) : Set Lattice)) (vertexBox 0 r)
-        (A * ((r : ℝ) / t) ^ α)) := by
+    (hb : 0 < b) (hb₁ : b < 1) :
+    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ {t n N r : ℕ}, 1 ≤ r → 128 * (C₀ * r) ≤ t →
+      ∀ P : RaySpinkaExploration t n N C₀ C c b,
+        P.law.toMeasure.real {ω |
+          (extendColor (largeSourceDomain t n) (P.large ω),
+            extendColor (smallSourceDomain t) (P.small ω)) ∈
+            interiorDisagreement (vertexBox 0 r)} ≤ A * ((r : ℝ) / t) ^ α := by
   let θ := c / 8
   have hθ : 0 < θ := by dsimp [θ]; positivity
   have hθc : θ < c / 4 := by dsimp [θ]; linarith
@@ -152,8 +151,25 @@ theorem exists_properColoringCoupling_of_RaySpinka
   obtain ⟨ε, hε, hεM⟩ := exists_source_horizon_parameter hθ hM
   let K := Real.log (128 * (C₀ : ℝ)) / Real.log 2
   let A := protectedPowerConstant θ b ε K
-  refine ⟨protectedPowerAlpha θ b ε, 2 * A, protectedPowerAlpha_pos hθ hb hb₁ hε,
+  refine ⟨protectedPowerAlpha θ b ε, A, protectedPowerAlpha_pos hθ hb hb₁ hε,
     by unfold A protectedPowerConstant; positivity, ?_⟩
+  intro t n N r hr ht P
+  exact P.box_disagreement_le hr ht hC₀ hC hc hθ hθc hb hb₁ hε hεM
+
+/-- For large scale ratios we use the actual finite diamonds, then resample
+the larger colouring and pass to the square-ice limit. -/
+theorem exists_properColoringCoupling_of_RaySpinka
+    (ν : ProbabilityMeasure ProperColoring)
+    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 ν))
+    {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
+    (hb : 0 < b) (hb₁ : b < 1)
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) :
+    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ r t : ℕ, 1 ≤ r → 128 * (C₀ * r) ≤ t →
+      Nonempty (ProperInteriorExteriorCoupling ν
+        (Set.univ \ (↑(vertexBox 0 t) : Set Lattice)) (vertexBox 0 r)
+        (A * ((r : ℝ) / t) ^ α)) := by
+  obtain ⟨α, A, hα, hA, hpow⟩ := exists_diamond_disagreement_bound hC₀ hC hc hb hb₁
+  refine ⟨α, 2 * A, hα, by positivity, ?_⟩
   intro r t hr ht
   have ht' : 16 ≤ t := by
     have hscale : 1 ≤ C₀ * r := Nat.mul_pos hC₀ hr
@@ -177,7 +193,7 @@ theorem exists_properColoringCoupling_of_RaySpinka
     (smallSourceDomain_strictly_inside t)
     (fun n => (P n).some.law) (fun n => (P n).some.large) (fun n => (P n).some.small)
     (fun n => (P n).some.large_marginal) ν (vertexBox 0 t)
-    (vertexBox 0 r) (A * ((r : ℝ) / t) ^ protectedPowerAlpha θ b ε) hμ
+    (vertexBox 0 r) (A * ((r : ℝ) / t) ^ α) hμ
     (largeSourceDomain_exhausts t)
   · intro n f g
     let restrict (v : ↥((D n : Set Lattice) \ (E : Set Lattice)) → ZMod 3)
@@ -185,7 +201,7 @@ theorem exists_properColoringCoupling_of_RaySpinka
       v ⟨z.1, z.2.1, fun he => z.2.2 (hsub he)⟩
     exact (P n).some.exterior_independence (f ∘ restrict) g
   · exact Filter.Eventually.of_forall fun n =>
-      (P n).some.box_disagreement_le hr ht hC₀ hC hc hθ hθc hb hb₁ hε hεM
+      hpow hr ht (P n).some
 
 end
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

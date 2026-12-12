@@ -1,5 +1,5 @@
 import SquareIce.Probability.RaySpinkaActualInitialDomains
-import SquareIce.Probability.RaySpinkaProperLimitIdentification
+import SquareIce.Probability.RaySpinkaDiamondLimit
 import SquareIce.Probability.RaySpinkaSourceProcessEstimate
 
 set_option warningAsError true
@@ -26,136 +26,12 @@ open SquareIce.RaySpinka.FiniteNativeLawBridge
 open SquareIce.RaySpinka.SecondLargeDomain
 open SquareIce.RaySpinka.SecondLargeDomain.Client
 open SquareIce.RaySpinka.WholeInteriorLimit
-open SquareIce.RaySpinka.ProperLimitIdentification
 open SquareIce.RaySpinka.ProtectedIteration
 open SquareIce.TorusLimit.M7
 open SquareIce.RaySpinka.InitialLoopPosterior
 open LoopGeometry
 
 noncomputable section
-
-/-- The raw alternating extension of the genuine alternating-boundary uniform
-finite source law. -/
-private noncomputable def rawLargeLaw (D : Finset Lattice) :
-    ProbabilityMeasure (Lattice → ZMod 3) :=
-  (extendedColoringProbability D).map measurable_subtype_coe.aemeasurable
-
-/-- Elementary total-variation comparison from two set inclusions. -/
-private lemma dist_measureReal_le_of_agree_off
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
-    (s t u : Set Ω) (hst : s ⊆ t ∪ u) (hts : t ⊆ s ∪ u) :
-    dist (μ.real s) (μ.real t) ≤ μ.real u := by
-  have h₁ : μ.real s ≤ μ.real t + μ.real u :=
-    (measureReal_mono hst).trans (measureReal_union_le _ _)
-  have h₂ : μ.real t ≤ μ.real s + μ.real u :=
-    (measureReal_mono hts).trans (measureReal_union_le _ _)
-  have hu : 0 ≤ μ.real u := measureReal_nonneg
-  rw [Real.dist_eq, abs_le]
-  constructor <;> linarith
-
-/-- One history gives a total-variation comparison of the exact large and
-small finite laws on every fixed finite cylinder.  Its right side is the
-single whole-observation disagreement event, not a sum over coordinates. -/
-private theorem rawCylinder_dist_le_history
-    {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]
-    (D E : Finset Lattice)
-    [MeasurableSpace (Coloring (squareLatticeModel D 0 1))]
-    [MeasurableSingletonClass (Coloring (squareLatticeModel D 0 1))]
-    [MeasurableSpace (Coloring (squareLatticeModel E 0 1))]
-    [MeasurableSingletonClass (Coloring (squareLatticeModel E 0 1))]
-    (law : PMF Ω)
-    (f : Ω → Coloring (squareLatticeModel D 0 1))
-    (g : Ω → Coloring (squareLatticeModel E 0 1))
-    (hf : law.map f = squareLatticeUniformLaw D (by decide : (0 : ZMod 3) ≠ 1))
-    (hg : law.map g = squareLatticeUniformLaw E (by decide : (0 : ZMod 3) ≠ 1))
-    (I : Finset Lattice) (A : Set (I → ZMod 3)) :
-    dist ((rawLargeLaw D : Measure (Lattice → ZMod 3)).real ((cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)))
-        ((rawLargeLaw E : Measure (Lattice → ZMod 3)).real ((cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A))) ≤
-      law.toMeasure.real {ω |
-        (extendColor D (f ω), extendColor E (g ω)) ∈ interiorDisagreement I} := by
-  let F : Ω → (Lattice → ZMod 3) := fun ω => extendColor D (f ω)
-  let G : Ω → (Lattice → ZMod 3) := fun ω => extendColor E (g ω)
-  let U : Set Ω := {ω | (F ω, G ω) ∈ interiorDisagreement I}
-  have hclopen : IsClopen (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A) := by
-    change IsClopen ((I.restrict (π := fun _ : Lattice => ZMod 3)) ⁻¹' A)
-    exact (isClopen_discrete A).preimage (Finset.continuous_restrict I)
-  have hcy : MeasurableSet (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A) :=
-    hclopen.1.measurableSet
-  have hraw (F₀ : Finset Lattice)
-      [MeasurableSpace (Coloring (squareLatticeModel F₀ 0 1))]
-      [MeasurableSingletonClass (Coloring (squareLatticeModel F₀ 0 1))] :
-      Measure.map (extendColor F₀)
-          (squareLatticeUniformLaw F₀ (by decide : (0 : ZMod 3) ≠ 1)).toMeasure =
-        (rawLargeLaw F₀ : Measure (Lattice → ZMod 3)) := by
-    exact congrArg ProbabilityMeasure.toMeasure
-      (raw_uniformColoringProbability_eq F₀)
-  have hf' := congrArg (fun p : PMF (Coloring (squareLatticeModel D 0 1)) => p.toMeasure) hf
-  have hmap : Measure.map (F) law.toMeasure = (rawLargeLaw D : Measure _) := by
-    change Measure.map (extendColor D ∘ f) law.toMeasure = _
-    rw [← Measure.map_map (measurable_of_finite _) (measurable_of_finite _),
-      PMF.toMeasure_map f law (measurable_of_finite _), hf']
-    exact hraw D
-  have hg' := congrArg (fun p : PMF (Coloring (squareLatticeModel E 0 1)) => p.toMeasure) hg
-  have hmapG : Measure.map (G) law.toMeasure = (rawLargeLaw E : Measure _) := by
-    change Measure.map (extendColor E ∘ g) law.toMeasure = _
-    rw [← Measure.map_map (measurable_of_finite _) (measurable_of_finite _),
-      PMF.toMeasure_map g law (measurable_of_finite _), hg']
-    exact hraw E
-  have hlarge : (rawLargeLaw D : Measure _).real ((cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) =
-      law.toMeasure.real (F ⁻¹' (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) := by
-    rw [← hmap, Measure.real, Measure.map_apply (measurable_of_finite _) hcy,
-      Measure.real]
-  have hsmall : (rawLargeLaw E : Measure _).real ((cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) =
-      law.toMeasure.real (G ⁻¹' (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) := by
-    rw [← hmapG, Measure.real, Measure.map_apply (measurable_of_finite _) hcy,
-      Measure.real]
-  rw [hlarge, hsmall]
-  apply dist_measureReal_le_of_agree_off law.toMeasure _ _ U
-  · intro ω hω
-    by_cases hU : ω ∈ U
-    · exact Or.inr hU
-    · apply Or.inl
-      have hagree : I.restrict (F ω) = I.restrict (G ω) := by
-        funext z
-        by_contra hne
-        apply hU
-        exact mem_interiorDisagreement_iff.mpr ⟨z.1, z.2, hne⟩
-      change I.restrict (G ω) ∈ A
-      rw [← hagree]
-      exact hω
-  · intro ω hω
-    by_cases hU : ω ∈ U
-    · exact Or.inr hU
-    · apply Or.inl
-      have hagree : I.restrict (G ω) = I.restrict (F ω) := by
-        funext z
-        by_contra hne
-        apply hU
-        exact mem_interiorDisagreement_iff.mpr ⟨z.1, z.2, Ne.symm hne⟩
-      change I.restrict (F ω) ∈ A
-      rw [← hagree]
-      exact hω
-
-/-- Every finite observation set is contained in some positive-radius source
-observation box. -/
-private lemma exists_positive_vertexBox_cover (v : Lattice) (I : Finset Lattice) :
-    ∃ ρ : ℕ, 0 < ρ ∧ (I : Set Lattice) ⊆ vertexBox v ρ := by
-  classical
-  let R : ℕ := I.sup fun z => (z.1 - v.1).natAbs + (z.2 - v.2).natAbs
-  refine ⟨R + 1, Nat.zero_lt_succ _, ?_⟩
-  intro z hz
-  have hR : (z.1 - v.1).natAbs + (z.2 - v.2).natAbs ≤ R :=
-    Finset.le_sup (f := fun z : Lattice => (z.1 - v.1).natAbs + (z.2 - v.2).natAbs) hz
-  have hx : |(z.1 - v.1 : ℤ)| ≤ (R : ℤ) := by
-    rw [← Int.natCast_natAbs]
-    omega
-  have hy : |(z.2 - v.2 : ℤ)| ≤ (R : ℤ) := by
-    rw [← Int.natCast_natAbs]
-    omega
-  change z ∈ (((Finset.Icc (v.1 - ((R + 1 : ℕ) : ℤ)) (v.1 + ((R + 1 : ℕ) : ℤ))) ×ˢ
-    (Finset.Icc (v.2 - ((R + 1 : ℕ) : ℤ)) (v.2 + ((R + 1 : ℕ) : ℤ)))) : Finset Lattice)
-  simp only [Finset.mem_product, Finset.mem_Icc]
-  exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
 
 /-- The actual smaller diamond is eventually strictly included in the actual
 larger diamond, with every nearest neighbour retained. -/
@@ -171,119 +47,6 @@ private lemma eventually_strict_small_large (k : ℕ) :
   rw [hdiv]
   simp only [zero_add]
   exact strictColoringDomainInclusion_diamond (by omega)
-
-/-- Positive powers of the exact protected ratio vanish along the outer source
-scale. -/
-private lemma tendsto_protectedRate {P α : ℝ} (hα : 0 < α) (ρ : ℕ) :
-    Tendsto (fun k : ℕ => P * ((ρ : ℝ) / k) ^ α) atTop (𝓝 0) := by
-  have hratio : Tendsto (fun k : ℕ => (ρ : ℝ) / k) atTop (𝓝 0) :=
-    tendsto_const_div_atTop_nhds_zero_nat (ρ : ℝ)
-  have hpow := (Real.continuous_rpow_const hα.le).tendsto 0 |>.comp hratio
-  have hmul := hpow.const_mul P
-  simpa only [Function.comp_apply, Real.zero_rpow (ne_of_gt hα), mul_zero] using hmul
-
-/-- Uniform whole-observation comparisons of actual histories force one weak
-limit of the larger finite proper laws.  This theorem is used only after its
-comparison premise has been derived from the literal protected-process inputs. -/
-private theorem exists_properLargeLawLimit_of_historyComparisons
-    {Ω : ℕ → ℕ → ℕ → Type*}
-    [∀ ρ k n, Fintype (Ω ρ k n)] [∀ ρ k n, MeasurableSpace (Ω ρ k n)]
-    [∀ ρ k n, MeasurableSingletonClass (Ω ρ k n)]
-    (D : ℕ → Finset Lattice) (E : ℕ → Finset Lattice)
-    [∀ n, MeasurableSpace (Coloring (squareLatticeModel (D n) 0 1))]
-    [∀ n, MeasurableSingletonClass (Coloring (squareLatticeModel (D n) 0 1))]
-    [∀ k, MeasurableSpace (Coloring (squareLatticeModel (E k) 0 1))]
-    [∀ k, MeasurableSingletonClass (Coloring (squareLatticeModel (E k) 0 1))]
-    (law : ∀ ρ k n, PMF (Ω ρ k n))
-    (f : ∀ ρ k n, Ω ρ k n → Coloring (squareLatticeModel (D n) 0 1))
-    (g : ∀ ρ k n, Ω ρ k n → Coloring (squareLatticeModel (E k) 0 1))
-    (hf : ∀ ρ k n, (law ρ k n).map (f ρ k n) =
-      squareLatticeUniformLaw (D n) (by decide : (0 : ZMod 3) ≠ 1))
-    (hg : ∀ ρ k n, (law ρ k n).map (g ρ k n) =
-      squareLatticeUniformLaw (E k) (by decide : (0 : ZMod 3) ≠ 1))
-    (v : Lattice) (δ : ℕ → ℕ → ℝ)
-    (hδ : ∀ ρ, 0 < ρ → Tendsto (δ ρ) atTop (𝓝 0))
-    (hδ0 : ∀ ρ, 0 < ρ → ∀ᶠ k in atTop, 0 ≤ δ ρ k)
-    (hbound : ∀ (I : Finset Lattice) {ρ : ℕ}, 0 < ρ →
-      (I : Set Lattice) ⊆ vertexBox v ρ → ∀ᶠ k in atTop, ∀ᶠ n in atTop,
-        (law ρ k n).toMeasure.real {ω |
-          (extendColor (D n) (f ρ k n ω), extendColor (E k) (g ρ k n ω)) ∈
-            interiorDisagreement I} ≤ δ ρ k) :
-    ∃ μ : ProbabilityMeasure ProperColoring,
-      Tendsto (fun n => extendedColoringProbability (D n)) atTop (𝓝 μ) := by
-  classical
-  have hcy (I : Finset Lattice) (A : Set (I → ZMod 3)) :
-      CauchySeq (fun n => (rawLargeLaw (D n) : Measure (Lattice → ZMod 3)).real
-        (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) := by
-    rw [Metric.cauchySeq_iff]
-    intro ε hε
-    obtain ⟨ρ, hρ, hIρ⟩ := exists_positive_vertexBox_cover v I
-    have hε4 : 0 < ε / 4 := by positivity
-    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (hδ ρ hρ) (ε / 4) hε4
-    have hsmall : ∀ᶠ k in atTop, dist (δ ρ k) 0 < ε / 4 := by
-      apply eventually_atTop.mpr
-      exact ⟨N, hN⟩
-    have hgood : ∀ᶠ k in atTop, 0 ≤ δ ρ k ∧ dist (δ ρ k) 0 < ε / 4 ∧
-        ∀ᶠ n in atTop, (law ρ k n).toMeasure.real {ω |
-          (extendColor (D n) (f ρ k n ω), extendColor (E k) (g ρ k n ω)) ∈
-            interiorDisagreement I} ≤ δ ρ k := by
-      filter_upwards [hδ0 ρ hρ, hsmall, hbound I hρ hIρ] with k h0 hk hb
-      exact ⟨h0, hk, hb⟩
-    obtain ⟨k, hk0, hk, hb⟩ := hgood.exists
-    obtain ⟨N₀, hN₀⟩ := eventually_atTop.1 hb
-    refine ⟨N₀, fun n hn m hm => ?_⟩
-    have hnB := hN₀ n hn
-    have hmB := hN₀ m hm
-    have hDn := rawCylinder_dist_le_history (D n) (E k) (law ρ k n)
-      (f ρ k n) (g ρ k n) (hf ρ k n) (hg ρ k n) I A
-    have hDm := rawCylinder_dist_le_history (D m) (E k) (law ρ k m)
-      (f ρ k m) (g ρ k m) (hf ρ k m) (hg ρ k m) I A
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg hk0] at hk
-    calc
-      dist ((rawLargeLaw (D n) : Measure _).real
-          (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A))
-          ((rawLargeLaw (D m) : Measure _).real
-          (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) ≤
-          dist ((rawLargeLaw (D n) : Measure _).real
-            (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A))
-            ((rawLargeLaw (E k) : Measure _).real
-              (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) +
-          dist ((rawLargeLaw (E k) : Measure _).real
-            (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A))
-            ((rawLargeLaw (D m) : Measure _).real
-              (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A)) :=
-        dist_triangle _ _ _
-      _ ≤ δ ρ k + δ ρ k := by
-        apply add_le_add
-        · exact hDn.trans hnB
-        · simpa only [dist_comm] using hDm.trans hmB
-      _ < ε := by linarith
-  obtain ⟨π, -, hπ⟩ := (isCompact_univ :
-    IsCompact (Set.univ : Set (ProbabilityMeasure (Lattice → ZMod 3)))).exists_mapClusterPt
-      (f := atTop) (u := fun n => rawLargeLaw (D n)) (by simp)
-  have hraw : Tendsto (fun n => rawLargeLaw (D n)) atTop (𝓝 π) := by
-    apply tendsto_nhds_of_unique_mapClusterPt
-    intro τ hτ
-    apply ProbabilityMeasure.toMeasure_injective
-    refine MeasureTheory.ext_of_generate_finite
-      (measurableCylinders (fun _ : Lattice => ZMod 3))
-      generateFrom_measurableCylinders.symm isPiSystem_measurableCylinders ?_ ?_
-    · intro S hS
-      obtain ⟨I, A, hA, rfl⟩ := (mem_measurableCylinders _).mp hS
-      apply (measureReal_eq_measureReal_iff).mp
-      obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (hcy I A)
-      have hvalue (η : ProbabilityMeasure (Lattice → ZMod 3))
-          (hη : MapClusterPt η atTop (fun n => rawLargeLaw (D n))) :
-          (η : Measure (Lattice → ZMod 3)).real
-            (cylinder (ι := Lattice) (α := fun _ => ZMod 3) I A) = L := by
-        obtain ⟨ψ, hψη, hψtop⟩ := hη.exists_seq_tendsto
-        exact tendsto_nhds_unique
-          (tendsto_real_cylinder_of_tendsto hψη A) (hL.comp hψtop)
-      exact (hvalue τ hτ).trans (hvalue π hπ).symm
-    · simp
-  obtain ⟨μ, hμ, -⟩ := exists_properColoringLimit_of_tendsto_map_val
-    (fun n => extendedColoringProbability (D n)) (by simpa only [rawLargeLaw] using hraw)
-  exact ⟨μ, hμ⟩
 
 /-- The geometry and conditional estimates for one retained exploration. -/
 structure ProtectedHistoryInput
@@ -480,21 +243,12 @@ theorem exists_properLimit_and_protectedHistoryCouplings
   let E : ℕ → Finset Lattice := fun k => (sourceSmallDiamond (8 * k)).enclosed
   let δ : ℕ → ℕ → ℝ := fun ρ k => P * ((ρ : ℝ) / k) ^ α
   have hα : 0 < α := protectedPowerAlpha_pos hθ hb0 hb1 hepsilon
-  have hP : 0 ≤ P := by
-    dsimp only [P, protectedPowerConstant]
-    positivity
   have hC₀pos : 0 < (C₀ : ℝ) := by exact_mod_cast (show 0 < C₀ by omega)
   have hA : 0 < A :=
     (Real.rpow_pos_of_pos (mul_pos (by norm_num) hC₀pos) α).trans_le (le_max_right _ _)
   have hδ : ∀ ρ, 0 < ρ → Tendsto (δ ρ) atTop (𝓝 0) := by
     intro ρ _hρ
     exact tendsto_protectedRate (P := P) hα ρ
-  have hδ0 : ∀ ρ, 0 < ρ → ∀ᶠ k in atTop, 0 ≤ δ ρ k := by
-    intro ρ _hρ
-    apply Filter.Eventually.of_forall
-    intro k
-    exact mul_nonneg hP (Real.rpow_nonneg
-      (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) _)
   have hfailure (I : Finset Lattice) {ρ k : ℕ} (hρ : 0 < ρ)
       (hlarge : 128 * (C₀ * ρ) ≤ k)
       (hI : (I : Set Lattice) ⊆ vertexBox v ρ) : ∀ᶠ n in atTop,
@@ -512,15 +266,15 @@ theorem exists_properLimit_and_protectedHistoryCouplings
     filter_upwards [hdata ρ k hρ hlarge] with n H
     exact disagreement_le_of_protectedHistoryInput (law ρ k n).toMeasure (ℱ ρ k n)
       H hI hC₀ hρ hk hC hc hθ hθc hb0 hb1 hepsilon hepsM hlog
-  have hbound : ∀ (I : Finset Lattice) {ρ : ℕ}, 0 < ρ →
-      (I : Set Lattice) ⊆ vertexBox v ρ → ∀ᶠ k in atTop, ∀ᶠ n in atTop,
-        (law ρ k n).toMeasure.real {ω |
-          (extendColor (D n) (f ρ k n ω), extendColor (E k) (g ρ k n ω)) ∈
-            interiorDisagreement I} ≤ δ ρ k := by
-    intro I ρ hρ hI
-    exact eventually_atTop.mpr ⟨128 * (C₀ * ρ), fun k hk => hfailure I hρ hk hI⟩
-  obtain ⟨μ, hμ⟩ := exists_properLargeLawLimit_of_historyComparisons
-    D E law f g hf hg v δ hδ hδ0 hbound
+  have hlimit : ∃ μ : ProbabilityMeasure ProperColoring,
+      Tendsto (fun n => extendedColoringProbability (D n)) atTop (𝓝 μ) := by
+    apply exists_properLargeLawLimit_of_comparisons D E v δ hδ
+    intro I F ρ hρ hI
+    filter_upwards [eventually_ge_atTop (128 * (C₀ * ρ))] with k hk
+    filter_upwards [hfailure I hρ hk hI] with n hn
+    exact (rawCylinder_dist_le_history (D n) (E k) (law ρ k n) (f ρ k n) (g ρ k n)
+      (hf ρ k n) (hg ρ k n) I F).trans hn
+  obtain ⟨μ, hμ⟩ := hlimit
   refine ⟨μ, hμ, hα, hA, ?_⟩
   intro ρ hρ
   constructor

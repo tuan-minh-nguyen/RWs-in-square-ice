@@ -32,9 +32,7 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    (μ : ProbabilityMeasure ProperColoring)
-    (hμ : IsMaxEntropyColoringLaw boxTopologicalEntropy μ)
-    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    (hstat : DiamondLimitStationary)
     {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
     (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
@@ -51,7 +49,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+include U hstat hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
 
 /-- We use the same DKKLM and Ray–Spinka inputs as in Proposition 6.9.
 We derive the local bounds on the rectangular limit without assuming
@@ -73,7 +71,7 @@ theorem exists_rectangular_local_estimates :
           ∀ p : EuclideanSpace ℝ (Fin 2), ‖p‖ ≤ 2 →
             PlanarLocalEstimates D (r := r) (by positivity) R s C (Real.log r ^ (-a)) p := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact exists_planar_local_estimates plane S hS P hmix
@@ -84,7 +82,7 @@ theorem exists_rectangular_occupation_and_drift :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     PlanarOccupationAndDrift D := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact planar_occupation_and_drift plane S hS P hmix
@@ -107,7 +105,7 @@ theorem exists_rectangular_normalization :
         TendstoUniformlyOn (fun (n : ℕ) (c : ℝ) => a (c * 2 ^ n) ^ 2 /
           (c * 2 ^ n * occupationScale D A n)) (fun _ => 1) atTop (Icc 1 2) := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
@@ -126,7 +124,7 @@ theorem rectangular_annealed_second_moments :
         fullPlaneAnnealedSecondMoment D 0 (T : ℝ)) atTop (𝓝 2)) ∧
       MainMomentStatement (fullPlaneAnnealedSecondMoment D 0) := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   have hcov := planar_normalized_identity_covariance plane S hS P hmix
@@ -163,7 +161,7 @@ theorem rectangular_quenched_invariance_principle :
       InfiniteHorizonQIP D (planarSpatialScale D T₀) ∧
       qip D (planarAmplitude D T₀) := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix

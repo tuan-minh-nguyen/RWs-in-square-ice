@@ -10,8 +10,8 @@ import SquareIce.TorusLimit.CommonLimitConstruction
 We apply the crossing and arm estimates of DKKLM, Lemma 19.1 and
 Theorem 19.7, on the same unpinned spin law. Taking the first threshold
 in equation (342), we prove the signed circuit bound. For local mixing we
-retain the colouring limit and finite exploration estimates of Ray–Spinka
-as in the proof of Proposition 3.12.
+apply Proposition 3.12 with the finite exploration estimates and
+translation invariance of the colouring limit.
 -/
 
 set_option autoImplicit false
@@ -38,9 +38,7 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    (μ : ProbabilityMeasure ProperColoring)
-    (hμ : IsMaxEntropyColoringLaw boxTopologicalEntropy μ)
-    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    (hstat : DiamondLimitStationary)
     {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
     (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
@@ -57,7 +55,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+include U hstat hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
 
 /-- The four inputs to the planar comparisons hold for the same rectangular limit. -/
 theorem rectangular_section_six_inputs :
@@ -80,7 +78,7 @@ theorem rectangular_section_six_inputs :
   have hS := ComponentBandBridge.RealPlanarRadiusCutoff.coherentSigns_of_evenTorusLimit
     (D := D) H.evenTorus_tendsto
   let P := OppositeCircuitBound.of_unpinned (D := D) hδ hcircuit
-  have hmix := conditionalLocalMixing_rectangularLimit H U μ hμ hlim hN₀ hB hc hb hb₁ hexplore
+  have hmix := conditionalLocalMixing_rectangularLimit H U hstat hN₀ hB hc hb hb₁ hexplore
   exact ⟨plane, rfl, ⟨S⟩, hS, ⟨P⟩, hmix⟩
 
 /-- We derive the balanced limit, conditional sign law, local mixing and
@@ -90,7 +88,7 @@ theorem exists_rectangular_rate_one :
     ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
       PlanarRateOne D x C C₀ a := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact exists_planar_rate_one plane S hS P hmix

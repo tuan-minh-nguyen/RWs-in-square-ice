@@ -131,8 +131,9 @@ lake env python3 scripts/check_proofs.py
 ```
 
 In [Main.lean](tests/Main.lean) we check the two main statements with the same
-normalisation. We also check the construction of standard planar Brownian motion
-and the planar martingale functional central limit theorem.
+normalisation. We also check convergence of the diamond laws, the entropy bound,
+the construction of standard planar Brownian motion and the planar martingale
+functional central limit theorem.
 In [Manuscript.lean](tests/Manuscript.lean) we check the proofs of the numbered
 results in Sections 2–6. We allow only `propext`, `Classical.choice` and
 `Quot.sound` as axioms. The [cited inputs](#external-assumptions)
@@ -148,7 +149,7 @@ for the cited results.
 In the [Whitt folder](SquareIce/Probability/Whitt/), we prove the
 [scalar functional limit theorem](SquareIce/Probability/Whitt/Scalar/Path.lean)
 on $[0,1]$ and [construct standard planar Brownian motion](SquareIce/Probability/Whitt/PlanarBrownian.lean).
-We also prove the [planar case of the martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L74-L77)
+We also prove the [planar case of the martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L72-L75)
 used in Theorem 1.1. Under the jump and covariation hypotheses for square-integrable
 martingales with continuous predictable covariations and limiting covariance $tI_2$,
 we prove [joint convergence in the Skorokhod $J_1$ topology](SquareIce/Probability/Whitt/Planar/Path.lean)
@@ -156,8 +157,15 @@ on every bounded time interval. See Whitt, §2, [Theorem 2.1(ii)](https://arxiv.
 hypotheses [(4)–(6)](https://arxiv.org/html/0712.1929v2#S2.E4), pp. 270–271,
 and conclusion [(7)–(8)](https://arxiv.org/html/0712.1929v2#S2.E7), p. 271.
 
-The [partial proofs](development/SquareIce) outside
-the build concern the crossing estimates and the colouring coupling.
+Using the finite exploration estimates, we prove [weak convergence of the uniform colourings on diamonds](SquareIce/Probability/RaySpinkaDiamondLimit.lean#L214-L242)
+as in Ray–Spinka, [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2),
+p. 3, and the [argument after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5.
+On a square of side length $m+1$, we bound the [entropy deficit](SquareIce/Probability/RaySpinkaDiamondMass.lean#L187-L199)
+by $8(m+1)\log 3$. For a translation-invariant limit, we then prove
+[maximal entropy](SquareIce/Probability/RaySpinkaDiamondMass.lean#L203-L221).
+For the [counting argument](SquareIce/Probability/RaySpinkaDiamondCount.lean#L137),
+see Galvin, Kahn, Randall and Sorkin, [§5, Lemma 5.1](https://arxiv.org/html/1210.4232v1#S5)
+and [(31)–(34)](https://arxiv.org/html/1210.4232v1#S5.E31), pp. 22–24.
 
 ## External assumptions
 
@@ -167,15 +175,14 @@ and Corollary 1.2.
 | Assumption | Reference | Form used in Lean |
 | --- | --- | --- |
 | [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean#L476-L479) | Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), §2.1, [Definition 2.1](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault1), [(3)](https://arxiv.org/html/2603.06268v1#S2.E3), p. 7, and the [paragraph after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2), p. 8. | We assume weak convergence to $\pi$ of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
-| [Limit of proper three-colourings](SquareIce/Analysis/PlanarLocalLimit.lean#L35-L37) | Ray–Spinka, [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2), p. 3, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [deduction of convergence](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume weak convergence to $\mu$ of the uniform colouring laws on diamonds of $\ell^1$-radius $2(n+2)$ with boundary colour $0$, as $n\to\infty$. |
-| [Maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27) of $\mu$ | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), and the [paragraph after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. See also Galvin, Kahn, Randall and Sorkin, [§5, proof of Theorem 1.2](https://arxiv.org/html/1210.4232v1#S5), [(31)–(34)](https://arxiv.org/html/1210.4232v1#S5.E31), pp. 22–24. | We assume translation invariance and the entropy bound. On every finite square the entropy per site under $\mu$ is at least the topological entropy per site. |
-| [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws satisfying the preceding entropy bound. |
+| [Translation invariance of the colouring limit](SquareIce/Probability/Section3ColoringLimit.lean#L28-L32) | Ray–Spinka, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [argument for lattice automorphisms following the theorem](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume that the weak limit of the uniform colourings on diamonds of radius $2(n+2)$ with boundary colour $0$ is invariant under lattice translations. |
+| [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws of maximal entropy, with the entropy criterion stated in [Lean](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). |
 | [Finite exploration](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L27-L55) | Ray–Spinka, [§4.2, proof of Theorem 3.1](https://arxiv.org/html/2004.00028v1#S4.SS2), pp. 15–16, [Step 1](https://arxiv.org/html/2004.00028v1#S4.SS2.p4), [Step 2](https://arxiv.org/html/2004.00028v1#S4.SS2.p5) and [Step 3](https://arxiv.org/html/2004.00028v1#S4.SS2.p6). | We assume a coupling of the two uniform laws with nested domains and agreement on the common interior at success. |
 | [Independence from the exterior](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L35-L43) | Ray–Spinka, §4.2, [Step 1](https://arxiv.org/html/2004.00028v1#S4.SS2.p4), p. 16, and the [independence argument](https://arxiv.org/html/2004.00028v1#S4.SS2.p9) before [(4.6)](https://arxiv.org/html/2004.00028v1#S4.E6), p. 17. | We assume that the colouring on the smaller domain is independent of the colours revealed outside it in the larger domain. |
 | [Decrease of the dyadic scale](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L56-L58) | Ray–Spinka, [Corollary 4.2](https://arxiv.org/html/2004.00028v1#S4.Thmthm2), p. 9, and §4.2, [proof](https://arxiv.org/html/2004.00028v1#S4.SS2.p11.2) of [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7), p. 17. | Given the exploration up to iteration $i$, we assume that the probability of a decrease of at least $2u+1$ in the next iteration is at most $B e^{-cu}$ for every integer $u\ge0$. |
 | [Success within two iterations](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L59-L62) | Ray–Spinka, [Corollary 4.3](https://arxiv.org/html/2004.00028v1#S4.Thmthm3), p. 10, and [§4.2, two successive iterations](https://arxiv.org/html/2004.00028v1#S4.SS2.p12), pp. 17–18, especially [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8) and the [following paragraph](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2), p. 18. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a conditional probability of success of at least $b$ within the next two iterations. |
-| [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L41-L45) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
-| [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L46-L52) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
+| [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L39-L43) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
+| [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L44-L50) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
 
 **Torus side lengths.** In [Theorem 2.2, p. 8](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault2),
 DKKLM condition on balance and take the limits successively. They state the

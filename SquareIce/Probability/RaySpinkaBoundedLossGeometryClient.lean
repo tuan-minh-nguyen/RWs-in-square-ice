@@ -3,8 +3,8 @@ import SquareIce.Probability.RaySpinkaCor43SourceGeometry
 
 set_option warningAsError true
 
-/-! Unelaborated candidate: realize the literal geometry of (4.8)
-from the bounded loss of the actual stopped transition. -/
+/-! We verify the geometric conditions in Ray–Spinka (4.8)
+from the bound on the dyadic scale decrease at the stopping time. -/
 
 open SquareIce.RaySpinka
 namespace SquareIce.RaySpinka.Equation47M5

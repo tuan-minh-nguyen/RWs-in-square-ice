@@ -1,4 +1,4 @@
-import SquareIce.Probability.WhittCompactBracketWindow
+import SquareIce.Probability.Whitt.Planar.Conditions
 import SquareIce.Probability.Whitt.Planar.Clock
 import SquareIce.Probability.Whitt.Planar.Path
 import SquareIce.Probability.Whitt.PlanarBrownian
@@ -19,7 +19,7 @@ open MeasureTheory Filter Set
 open scoped NNReal Topology
 open SquareIce.InfiniteVolume
 open SquareIce.FullPlaneWalk QuenchedJ1
-open SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication
+open SquareIce.Whitt.Planar
 
 namespace SquareIce.FiniteCell.ShortInterval
 
@@ -32,8 +32,8 @@ def WhittPlanarFCLT (M : StandardPlanarBrownianModel) : Prop :=
     (B : ℕ → Axis → Axis → ℝ≥0 → Ω → ℝ),
     (∀ n z, X n 0 z = 0) →
     (∀ n z, JumpClock.IsCadlagPath (fun t => X n t z)) →
-    (∀ n i, Martingale (fun (t : ℝ≥0) z => WhittCoordinateJump.planarCoordinate i (X n t z)) (N n) μ) →
-    (∀ n i (t : ℝ≥0), MemLp (fun z => WhittCoordinateJump.planarCoordinate i (X n t z)) 2 μ) →
+    (∀ n i, Martingale (fun (t : ℝ≥0) z => QuenchedJ1.planarCoordinate i (X n t z)) (N n) μ) →
+    (∀ n i (t : ℝ≥0), MemLp (fun z => QuenchedJ1.planarCoordinate i (X n t z)) 2 μ) →
     (∀ n i j,
       (∀ t, Integrable (B n i j t) μ) ∧
       IsStronglyPredictable (N n) (B n i j) ∧
@@ -41,7 +41,7 @@ def WhittPlanarFCLT (M : StandardPlanarBrownianModel) : Prop :=
       (∀ z, Continuous (fun t => B n i j t z)) ∧
       (∀ z, B n i j 0 z = 0) ∧
       Martingale (fun (t : ℝ≥0) z =>
-        WhittCoordinateJump.planarCoordinate i (X n t z) * WhittCoordinateJump.planarCoordinate j (X n t z) - B n i j t z) (N n) μ) →
+        QuenchedJ1.planarCoordinate i (X n t z) * QuenchedJ1.planarCoordinate j (X n t z) - B n i j t z) (N n) μ) →
     (∀ n i j T, Integrable (fun z => realPathMaxJump (fun t => B n i j t z) T) μ) →
     (∀ (i j : Axis) (T : ℝ≥0), 0 < T → Tendsto (fun n =>
       ∫ z, realPathMaxJump (fun t => B n i j t z) T ∂μ) atTop (𝓝 0)) →
@@ -56,20 +56,18 @@ def WhittPlanarFCLT (M : StandardPlanarBrownianModel) : Prop :=
       (∀ n z t, Y n z t = X n t.1 z) → (∀ n, StronglyMeasurable (Y n)) →
       TendstoInDistribution Y atTop (M.path H) (fun _ => μ) M.P
 
-open SquareIce.Whitt.Planar
-
 private lemma projection_continuous (i : Axis) :
-    Continuous (WhittCoordinateJump.planarCoordinate i) := by
+    Continuous (QuenchedJ1.planarCoordinate i) := by
   fin_cases i
   · exact WithLp.continuous_fst 2 ℝ ℝ
   · exact WithLp.continuous_snd 2 ℝ ℝ
 
 private lemma projection_dist_le (i : Axis) (x y : WithLp 2 (ℝ × ℝ)) :
-    |WhittCoordinateJump.planarCoordinate i x - WhittCoordinateJump.planarCoordinate i y|
+    |QuenchedJ1.planarCoordinate i x - QuenchedJ1.planarCoordinate i y|
       ≤ ‖x - y‖ := by
   fin_cases i
-  · simpa [WhittCoordinateJump.planarCoordinate, Real.norm_eq_abs] using WithLp.norm_fst_le ℝ (x - y)
-  · simpa [WhittCoordinateJump.planarCoordinate, Real.norm_eq_abs] using WithLp.norm_snd_le ℝ (x - y)
+  · simpa [QuenchedJ1.planarCoordinate, Real.norm_eq_abs] using WithLp.norm_fst_le ℝ (x - y)
+  · simpa [QuenchedJ1.planarCoordinate, Real.norm_eq_abs] using WithLp.norm_snd_le ℝ (x - y)
 
 /-- Whitt, Theorem 2.1(ii), in the planar case used in Theorem 1.1.
 We take a strictly positive integer horizon containing the observation
@@ -82,7 +80,7 @@ theorem whittPlanarFCLT (W : StandardPlanarBrownianModel) : WhittPlanarFCLT W :=
   have hT : 0 < T := Nat.cast_pos.mpr hk
   have hle : H ≤ T := (Nat.le_ceil H).trans (Nat.cast_le.mpr (Nat.le_succ _))
   let U (i : Axis) (n : ℕ) (t : ℝ≥0) (ω : Ω) :=
-    WhittCoordinateJump.planarCoordinate i (X n t ω)
+    QuenchedJ1.planarCoordinate i (X n t ω)
   let V (i j : Axis) (n : ℕ) := B n i j
   obtain ⟨hA, hD, hS⟩ := brackets_of_products (F := N) (P := μ) hT U V hM h2
     (fun n i j => (hB n i j).2.2.2.2.2)
@@ -104,7 +102,7 @@ theorem whittPlanarFCLT (W : StandardPlanarBrownianModel) : WhittPlanarFCLT W :=
     hA hD hS ?_ (J := fun n ω => q * J n ω) (fun n => (hJ.1 n).const_mul q)
     (fun n ω => mul_nonneg (sq_nonneg _) (hJn n ω)) ?_ ?_ Y hY ?_
   · intro i n ω
-    simp [scaled, U, hzero, WhittCoordinateJump.planarCoordinate]
+    simp [scaled, U, hzero, QuenchedJ1.planarCoordinate]
   · simp only [integral_const_mul]
     simpa using hJ.2.const_mul q
   · intro i n ω
@@ -119,7 +117,7 @@ theorem whittPlanarFCLT (W : StandardPlanarBrownianModel) : WhittPlanarFCLT W :=
     have hs : √(T : ℝ) ≠ 0 := (Real.sqrt_pos.mpr ht).ne'
     change X n t.1 ω = WithLp.toLp 2
       (√(T : ℝ) * scaled T (U 0) n s ω, √(T : ℝ) * scaled T (U 1) n s ω)
-    simp only [scaled, U, ht', WhittCoordinateJump.planarCoordinate, ↓reduceIte,
+    simp only [scaled, U, ht', QuenchedJ1.planarCoordinate, ↓reduceIte,
       one_ne_zero, mul_inv_cancel_left₀ hs]
     rfl
 

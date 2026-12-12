@@ -15,7 +15,7 @@ open SquareIce.RaySpinka.ExactAbsoluteObservation
 noncomputable section
 local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
-variable {X Y R : Type*} [Fintype X] [Fintype Y] [Fintype R] [Nonempty X]
+variable {X Y R : Type*}
 
 /-- Retain the first configuration and its actual signed exterior data. -/
 def exteriorJoint (μ : PMF X) (e : X → R) : PMF (X × R) :=
@@ -31,6 +31,8 @@ lemma exteriorJoint_snd (μ : PMF X) (e : X → R) :
   rw [exteriorJoint,PMF.map_comp]
   rfl
 
+variable [Fintype X] [Fintype R] [Nonempty X]
+
 /-- A sample from a charged conditional first law retains exactly the
 signed data that were revealed before coupling. -/
 lemma conditionalFirst_retains (μ : PMF X) (e : X → R) {r : R}
@@ -43,7 +45,7 @@ lemma conditionalFirst_retains (μ : PMF X) (e : X → R) {r : R}
     intro hz
     apply ((conditionalFirst (exteriorJoint μ e) r).mem_support_iff x).mp hx
     rw [conditionalFirst_apply_of_ne_zero _ hf, hz,zero_mul]
-  obtain ⟨w,_,hw⟩ := PMF.mem_support_map_iff.mp
+  obtain ⟨w,_,hw⟩ := (PMF.mem_support_map_iff _ _ _).mp
     (((exteriorJoint μ e).mem_support_iff (x,r)).mpr hp)
   have hwx : w = x := congrArg Prod.fst hw
   have hwr : e w = r := congrArg Prod.snd hw
@@ -86,7 +88,9 @@ lemma charged_continuation_retains (μ : PMF X) (e : X → R)
     e z.1 = r := by
   apply conditionalFirst_retains μ e hr
   rw [← hf r hr]
-  exact PMF.mem_support_map_iff.mpr ⟨z,hz,rfl⟩
+  exact (PMF.mem_support_map_iff _ _ _).mpr ⟨z,hz,rfl⟩
+
+variable [Fintype Y]
 
 /-- The entire first exterior is independent of the entire second sample,
 not just its restrictions to a finite observation set. -/
@@ -106,7 +110,7 @@ theorem initialCoupling_factorization (μ : PMF X) (ν : PMF Y) (e : X → R)
         apply Finset.sum_congr rfl
         intro z _
         by_cases hz : z ∈ (q r).support
-        · rw [charged_continuation_retains μ e q hf hr hz]
+        · simp only [charged_continuation_retains μ e q hf hr hz]
         · simp [((q r).apply_eq_zero_iff z).mpr hz]
       _ = f r * Coupling.expect (q r) (fun z => g z.2) := by
         unfold Coupling.expect
