@@ -130,10 +130,15 @@ def main():
                 valid[m] = digest
 
     with BuildLock(out / "square-ice-parallel-build.lock"):
-        if args.incremental or stage is not None:
+        if args.incremental or stage == 0:
             restore(out)
         if stage:
-            for part in sorted((temp / "incoming").glob("objects-*-*")):
+            # download-artifact extracts a single match directly into the
+            # destination and multiple matches into named subdirectories.
+            incoming = temp / "incoming"
+            if (incoming / STATE).is_file():
+                restore(incoming)
+            for part in sorted(incoming.glob("objects-*-*")):
                 if int(part.name.split("-")[1]) < stage:
                     restore(part)
         # A consumer with an absent prerequisite cannot be reused, even if
