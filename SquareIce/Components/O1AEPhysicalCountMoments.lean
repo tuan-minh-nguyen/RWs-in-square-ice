@@ -5,9 +5,9 @@ import SquareIce.Components.ActualComponentCountMoments
 set_option warningAsError true
 set_option maxHeartbeats 800000
 
-/-! Development candidate. The deterministic component geometry need
-hold only on the common probability-one finite-component event.
-All conclusions refer to the original actual count and band fields. -/
+/-! We prove the moment bounds for the component counts and the band
+fields on the common event of probability one on which every component
+is finite. -/
 
 open scoped BigOperators ENNReal NNReal Topology ProbabilityTheory
 open MeasureTheory ProbabilityTheory Filter Set TopologicalSpace

@@ -4,10 +4,9 @@ import SquareIce.TorusLimit.SmallScaleCircuitWitnesses
 
 set_option warningAsError true
 
-/-! Development candidate: the two linear isometries required by the
-published rectangle orientations and the connected portion of a clean
-crossing after the first edge midpoint. No change to the actual lattice
-height or the crossing order is made. -/
+/-! We define the two linear isometries for the orientations of the
+rectangle and identify the connected part of the crossing after the
+midpoint of the first edge. -/
 
 open Set Classical
 open SquareIce SquareIce.Components SquareIce.InfiniteVolume

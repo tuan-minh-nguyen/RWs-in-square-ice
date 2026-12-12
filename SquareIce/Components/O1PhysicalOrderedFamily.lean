@@ -9,17 +9,9 @@ set_option warningAsError true
 
 open SquareIce.InfiniteVolume
 
-/-! New Target G ordered physical assembly. The already reviewed actual
-CleanCrossing and rectangle rectification definitions are shared imports. -/
-
-/-! BEGIN copied candidate dependency: O1OuterCleanCrossing. -/
-
-
-
-/-! Development candidate. Extend a clean crossing to an enclosing actual
-signed circuit, preserving strict start order in the published direction.
-The previously constructed return arc is pulled back to the original
-lattice before the actual signed path is cut. -/
+/-! We extend a crossing to an enclosing signed circuit, preserving
+the strict order of the starting points. We map the return arc back to
+the original lattice before restricting the signed path. -/
 
 open Set Classical
 open SquareIce SquareIce.Components SquareIce.InfiniteVolume
@@ -210,8 +202,6 @@ theorem exists_minimal_cleanCrossing
 
 end
 end SquareIce.O1CrossingWinding
-
-/-! END copied candidate dependency: O1OuterCleanCrossing. -/
 
 
 /-! BEGIN new Target G ordered physical assembly. -/

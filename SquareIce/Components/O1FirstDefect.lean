@@ -4,10 +4,9 @@ import SquareIce.Components.O1SmallExponentIncrementTail
 
 set_option warningAsError true
 
-/-! Development candidate. The radius/count and whole-region consumers
-need the first defect, not the full continuum arm count. The auxiliary
-zero-one variable below is NOT the manuscript's K. It permits reuse of
-the old algebraic tail record without any equality to a rounded arm count. -/
+/-! For the radius and component count estimates we only need the
+event that the first defect occurs. We apply the tail bound to its
+indicator, keeping the arm count of the manuscript separate. -/
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Set Classical

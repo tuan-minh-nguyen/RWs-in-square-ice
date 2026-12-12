@@ -5,11 +5,9 @@ import SquareIce.TorusLimit.PolarGeometry
 
 set_option warningAsError true
 
-/-! Development candidate. Strengthen the already verified canonical
-rectangle extraction to retain the actual extracted signed list and strict
-interior progress. This is needed to iterate the winding argument on the
-same physical circuits; an existential CrossesFrom alone loses that data.
-The contact selection proof is reused from ActualCircuitRectangleExtraction. -/
+/-! We retain the signed path and the strict order of the points
+where it enters the rectangle. We need both to iterate the winding
+argument on the same circuits. -/
 
 open SquareIce Components SquareIce.InfiniteVolume
 

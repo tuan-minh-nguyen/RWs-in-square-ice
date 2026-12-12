@@ -1,19 +1,11 @@
 import SquareIce.RaySpinka.Finite.Finite
 
 /-!
-# Alternating-boundary finite height/coloring correspondence
+# Finite height functions and proper three-colourings
 
-Ray--Spinka, Proper 3-colorings of Z² are Bernoulli, Section 3.1.
-https://arxiv.org/abs/2004.00028
-
-This repaired candidate has been elaborated in a private, non-integrated
-copy. The exterior connectivity hypothesis is nearest-neighbour connectivity
-of the complement. The finite 0/1 height law is the one in Section 3.1.
-It still does not prove the arbitrary-boundary simply connected lifting
-theorem, Theorem 3.1, or the full-plane law identification. The separately
-accepted FiniteAlternating version strengthens the domain hypothesis to
-connectedness of both the domain and its complement.
-
+We prove the correspondence in Ray–Spinka, §3.1, for alternating boundary
+colours. We assume nearest-neighbour connectivity of the complement.
+In `FiniteAlternating` we also require connectivity of the domain.
 -/
 
 open scoped BigOperators ENNReal

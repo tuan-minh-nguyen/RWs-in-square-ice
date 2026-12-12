@@ -6,10 +6,9 @@ import SquareIce.RaySpinka.Estimates.Equation47UniformTailM5
 
 set_option warningAsError true
 
-/-! Development candidate. Use the conditional decrement and two-iteration
-success assertions proved in Ray--Spinka, Section 4.2, pp. 17--18, as cited
-inputs. The internal protected whole-region argument is independent of the
-choice of an implementation of their adaptive exploration. -/
+/-! We formulate the bounds on the decrease of the dyadic scale
+and the probability of success in two iterations from Ray–Spinka, §4.2,
+pp. 17–18. -/
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Set Real

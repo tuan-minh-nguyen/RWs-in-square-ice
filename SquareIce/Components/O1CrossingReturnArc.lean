@@ -3,10 +3,9 @@ import SquareIce.Components.O1CrossingWinding
 
 set_option warningAsError true
 
-/-! Unelaborated candidate. Close an actual finite polygon excursion by
-its straight endpoint segment, and compute its winding. The closure is
-only used for the deterministic separation argument; it is not asserted
-to be a signed agreement circuit. -/
+/-! We join the endpoints of a polygonal excursion by a straight
+segment and compute the winding number of the resulting polygon for the
+separation argument. -/
 
 open scoped BigOperators
 open Set Classical Pick Pick.LatticePolygon

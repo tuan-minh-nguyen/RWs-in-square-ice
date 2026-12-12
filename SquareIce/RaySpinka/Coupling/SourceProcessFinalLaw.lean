@@ -3,10 +3,9 @@ import SquareIce.RaySpinka.Coupling.SecondLargeDomainResamplingClient
 
 set_option warningAsError true
 
-/-! Development candidate. Pass the final output law from the finite
-exploration probability space to the existing second-resampling client.
-There is no assumption that the random exploration can be recovered
-from the final pair of colorings. -/
+/-! We take the joint law of the two colourings at the end of the
+exploration and resample the larger domain conditional on the smaller one.
+We do not need to recover the exploration from the two colourings. -/
 
 open scoped BigOperators ENNReal Topology
 open MeasureTheory ProbabilityTheory Filter Set TopologicalSpace

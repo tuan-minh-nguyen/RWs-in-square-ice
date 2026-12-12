@@ -4,11 +4,9 @@ import PicksTheorem.Winding
 
 set_option warningAsError true
 
-/-! Unelaborated O1 development candidate.
-Extract an excursion of the actual cyclic polygon from its nonzero winding,
-using a telescoping sum rather than an assumed ordered family of crossings.
-The return-arc argument uses the same winding number on a closed polygon
-obtained by adding a straight segment on the entry side. -/
+/-! Using a telescoping sum and the nonzero winding number, we extract
+an excursion of the polygon. We close the excursion by a straight segment
+on the entry side to compute the winding number of the return arc. -/
 
 open scoped BigOperators
 open Set Classical Pick Pick.LatticePolygon

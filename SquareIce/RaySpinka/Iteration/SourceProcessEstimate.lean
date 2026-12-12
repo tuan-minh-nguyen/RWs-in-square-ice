@@ -5,8 +5,8 @@ import Mathlib.Data.ZMod.Basic
 
 set_option warningAsError true
 
-/-! Development candidate. Extend the cited fixed-target process to
-one whole-box disagreement event on its final output pair. -/
+/-! We control the probability of disagreement anywhere in the
+observation box during the finite exploration of Ray–Spinka, §4.2. -/
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Set Real

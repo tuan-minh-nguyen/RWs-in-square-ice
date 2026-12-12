@@ -5,11 +5,9 @@ import SquareIce.TorusLimit.ActualComponentPotentialValues
 
 set_option warningAsError true
 
-/-! Development candidate. Replace the old radius-moment and candidate-box
-loss in the actual dyadic increment tail by the coherent physical-count
-moments and the single protective circuit probability. This route needs
-only a positive arm exponent. The external first-defect probability and
-actual radius/count geometry are kept explicit. -/
+/-! Using the moment bounds for the component counts and the
+probability of a protective circuit, we estimate the tail of the dyadic
+increment for every positive arm exponent. -/
 
 open scoped BigOperators ENNReal NNReal Topology
 open MeasureTheory ProbabilityTheory Filter Set
