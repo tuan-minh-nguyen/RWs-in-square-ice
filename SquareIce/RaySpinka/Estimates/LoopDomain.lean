@@ -32,17 +32,18 @@ private theorem fill_mono {a : Lattice} (h : I ⊆ J) : fill D I a ⊆ fill D J 
     | tail _ e ih => exact ih.tail ⟨e.1, fun hi => e.2.1 (h hi), fun hi => e.2.2 (h hi)⟩
   exact lift he.2
 
-/-- Among vertices outside the box, we maximise $|x_1|$. We can then
+/-- Among vertices outside the box, we maximise $|x_1-z_1|$. We can then
 step horizontally out of the domain. -/
-private theorem subset_box {r : ℕ} (hb : bd I ⊆ vertexBox 0 r) : I ⊆ vertexBox 0 r := by
+theorem subset_box {z : Lattice} {r : ℕ} (hb : bd I ⊆ vertexBox z r) : I ⊆ vertexBox z r := by
   classical
   by_contra hn
-  obtain ⟨⟨x, y⟩, h, hm⟩ := Finset.exists_max_image (I \ vertexBox 0 r)
-    (fun v => v.1.natAbs) (Finset.sdiff_nonempty.mpr hn)
+  let d := fun v : Lattice => (v.1 - z.1).natAbs
+  obtain ⟨⟨x, y⟩, h, hm⟩ := Finset.exists_max_image (I \ vertexBox z r) d
+    (Finset.sdiff_nonempty.mpr hn)
   obtain ⟨hi, ho⟩ := Finset.mem_sdiff.mp h
-  have hs : ∃ v : Lattice, ColoringAdjacent (x, y) v ∧ v ∉ vertexBox 0 r ∧ x.natAbs < v.1.natAbs := by
-    simp only [vertexBox, Finset.mem_product, Finset.mem_Icc, Prod.fst_zero, Prod.snd_zero] at ho ⊢
-    by_cases hx : x < 0
+  have hs : ∃ v : Lattice, ColoringAdjacent (x, y) v ∧ v ∉ vertexBox z r ∧ d (x, y) < d v := by
+    simp only [d, vertexBox, Finset.mem_product, Finset.mem_Icc] at ho ⊢
+    by_cases hx : x < z.1
     · exact ⟨(x - 1, y), Or.inr (Or.inl (by simp [east])), by dsimp; omega⟩
     · exact ⟨(x + 1, y), Or.inl rfl, by dsimp; omega⟩
   obtain ⟨v, he, hv, hd⟩ := hs
@@ -82,20 +83,13 @@ private theorem first_contained
     obtain ⟨γ, K, he, hs, hγ⟩ := ih hn
     exact ⟨γ, K, he, hs.trans ho.1.sub, hγ⟩
 
-private theorem drop_one {P : DiagonalLoop → Prop} (h : CountAtLeast P x n I L) :
-    CountAtLeast P x (n - 1) I L := by
-  induction h with
-  | zero => exact .zero
-  | take ho _ ht _ => exact .skip ho ht
-  | skip ho _ ih => exact .skip ho ih
-
 /-- In the common ambient domain the boundary of the filled enclosure
 is a subset of the original level loop. -/
-private theorem admissible_fill {a : Lattice} {γ : DiagonalLoop}
-    (hD : FiniteSimplyConnected D) (ha : a ∉ D) (hi : γ.enclosed ⊆ D)
-    (hz : 0 ∈ γ.enclosed) (hs : fill D γ.enclosed a ⊆ J)
+theorem admissible_fill {E : Finset Lattice} {a : Lattice} {γ : DiagonalLoop}
+    (hD : FiniteSimplyConnected E) (ha : a ∉ E) (hi : γ.enclosed ⊆ E)
+    (hz : 0 ∈ γ.enclosed) (hs : fill E γ.enclosed a ⊆ J)
     (hl : ∀ z ∈ γ.walk.support, extendHeight D x (corner z) = K) :
-    Admissible J 0 (fun v => extendHeight D x v = K) (fill D γ.enclosed a) := by
+    Admissible J 0 (fun v => extendHeight D x v = K) (fill E γ.enclosed a) := by
   refine ⟨hs, subset_fill hi a hz, simplyConnected_fill hi hD (connected hz) ha, ?_⟩
   intro v hv
   obtain ⟨z, hz', rfl⟩ := γ.boundary (bd_fill_subset hi hD.complement ha hv)
@@ -120,7 +114,7 @@ private theorem further_of_count {a : Lattice} (hD : FiniteSimplyConnected D) (h
     | take ho hp ht => exact step ho (inner_box ho.1.origin hp) ht
     | skip ho ht =>
       obtain ⟨_, _, _, hs, hb', _⟩ := first_contained ht (Nat.succ_pos _)
-      exact step ho (hb'.trans hs) (drop_one ht)
+      exact step ho (hb'.trans hs) (ht.mono (Nat.le_succ _) (fun _ h => h))
 
 /-- We pass from the number of essential loops contained in the
 annulus to a sequence of nested admissible domains of the same length. -/
@@ -136,5 +130,28 @@ theorem nestedBoundaries_of_loops (hD : FiniteSimplyConnected D)
       (bd_subset γ.enclosed)).trans ho)
     exact ⟨_, K, he, admissible_fill hD ha hs (hb (center_mem_vertexBox _ _)) hs' hl,
       further_of_count hD ha hs hb ht⟩
+
+open EvenDomainPadding
+
+/-- A simple diagonal loop of height $2$ or $-2$ surrounds the box of
+radius $2^q$ inside the domain. -/
+def Surrounds (q : ℕ) {D : Finset Lattice} (y : Height01 D) : Prop :=
+  ∃ (γ : DiagonalLoop) (K : ℤ), |K| = 2 ∧ γ.enclosed ⊆ D ∧
+    vertexBox 0 (2 ^ q) ⊆ γ.enclosed ∧
+    ∀ z ∈ γ.walk.support, extendHeight D y (corner z) = K
+
+/-- We fill the loop in $D$ and select an essential domain enclosing it. -/
+theorem Surrounds.first {y : Height01 D} (s : Surrounds q y) (hD : FiniteSimplyConnected D)
+    (he : EvenBoundary D) : HasEssentialBoundaries q y 1 D 0 := by
+  obtain ⟨γ, K, hk, hi, hb, hl⟩ := s
+  obtain ⟨a, ha⟩ := hD.complement.1
+  have hg := admissible_fill hD ha hi (hb (center_mem_vertexBox _ _)) (fill_subset _ _ _) hl
+  have hz (v : Lattice) (hv : v ∈ bd D) : extendHeight D y v = 0 := by
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
+    rw [extendHeight, dif_pos w.2]
+    exact height_boundary_zero he y w hw
+  obtain ⟨B, H, s, hs⟩ := next_enclosing hD (Finset.Subset.refl _) Even.zero hz hg
+    (by rw [sub_zero, hk])
+  exact ⟨B, H, s, hb.trans ((subset_fill hi a).trans hs)⟩
 
 end SquareIce.RaySpinka.SelectedZero

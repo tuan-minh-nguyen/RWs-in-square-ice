@@ -37,7 +37,7 @@ private theorem Next.adm (s : Next x D L J K) :
   dsimp only
   rw [(h.2.2.2 v hv).2, s.jump]
 
-private theorem Next.unique (s : Next x D L J K) (t : Next x D L F H) :
+theorem Next.unique (s : Next x D L J K) (t : Next x D L F H) :
     J = F ∧ K = H := by
   have he := Finset.Subset.antisymm (t.largest _ s.adm) (s.largest _ t.adm)
   subst F
@@ -45,17 +45,17 @@ private theorem Next.unique (s : Next x D L J K) (t : Next x D L F H) :
   have hb : v.1 ∈ bd J := Finset.mem_image.mpr ⟨v, hv, rfl⟩
   exact ⟨rfl, (s.level.2.2.2 _ hb).2.symm.trans (t.level.2.2.2 _ hb).2⟩
 
-private def Agrees (x y : Height01 E) (J : Finset Lattice) : Prop :=
+def Agrees (x y : Height01 E) (J : Finset Lattice) : Prop :=
   ∀ v, v ∉ J ∨ v ∈ bd J → extendHeight E y v = extendHeight E x v
 
-private theorem Agrees.mono (h : Agrees x y J) (hs : J ⊆ D) : Agrees x y D := by
+theorem Agrees.mono (h : Agrees x y J) (hs : J ⊆ D) : Agrees x y D := by
   rintro v (hv | hv)
   · exact h _ (Or.inl fun he => hv (hs he))
   · exact h _ (query_preserves_interior hs hv)
 
 /-- If we change only the interior of $J$, we retain maximality by
 taking the filled union of $J$ and any new candidate. -/
-private theorem Next.stable (s : Next x D L J K) (h : Agrees x y J) : Next y D L J K := by
+theorem Next.stable (s : Next x D L J K) (h : Agrees x y J) : Next y D L J K := by
   obtain ⟨a, ha⟩ := s.parent.complement.1
   have he : Admissible D 0 (fun v => extendHeight E y v = K) J := by
     have t := s.level

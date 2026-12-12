@@ -79,7 +79,7 @@ set_option warningAsError true
 #print axioms SquareIce.TorusLimit.measure_phaseConditional_protectiveEvent_compl_le_of_source
 
 -- Proposition 3.12
-#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.conditionalLocalMixing_of_annulus_estimates
+#print axioms SquareIce.RaySpinka.ProtectedIteration.SourceProcess.conditionalLocalMixing_of_level_loops
 
 -- Proposition 4.1
 #print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFullMassiveStreamCorrector_eq_evenLift

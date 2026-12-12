@@ -19,7 +19,7 @@ variable {E D : Finset Lattice} {k a n q : ℕ} {L : ℤ}
 
 open DiagonalLoop
 
-private theorem contains_box {y : Height01 E} (h : HasEssentialBoundaries q y n D L) :
+theorem contains_box {y : Height01 E} (h : HasEssentialBoundaries q y n D L) :
     vertexBox 0 (2 ^ q) ⊆ D := by
   induction n generalizing D L with
   | zero => exact h
@@ -29,7 +29,7 @@ private theorem contains_box {y : Height01 E} (h : HasEssentialBoundaries q y n 
 
 /-- The next domain cannot cross the extracted loop. At a first
 intersection its boundary height would equal the preceding height. -/
-private theorem next_inside {y : Height01 E} {B F : Finset Lattice} {K H : ℤ}
+theorem next_inside {y : Height01 E} {B F : Finset Lattice} {K H : ℤ}
     {γ : DiagonalLoop} (s : Next y D L B K) (t : Next y B K F H)
     (ho : 0 ∈ γ.enclosed) (hs : ∀ z ∈ γ.walk.support, corner z ∈ bd B) :
     F ⊆ γ.enclosed := by

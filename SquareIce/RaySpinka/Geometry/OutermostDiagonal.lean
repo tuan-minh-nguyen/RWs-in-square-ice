@@ -233,6 +233,18 @@ def Intersects (r R : ℕ) (γ : DiagonalLoop) : Prop :=
 def Contained (r R : ℕ) (γ : DiagonalLoop) : Prop :=
   ∀ z ∈ γ.walk.support, corner z ∈ vertexBox 0 R ∧ corner z ∉ vertexBox 0 r
 
+/-- We may decrease the required count and enlarge the class of loops. -/
+theorem CountAtLeast.mono {P Q : DiagonalLoop → Prop} {D I : Finset Lattice}
+    {x : Height01 D} {m n : ℕ} {K : ℤ} (h : CountAtLeast P x n I K)
+    (hm : m ≤ n) (hp : ∀ γ, P γ → Q γ) : CountAtLeast Q x m I K := by
+  induction h generalizing m with
+  | zero => obtain rfl := Nat.eq_zero_of_le_zero hm; exact .zero
+  | take ho hg _ ih =>
+    cases m with
+    | zero => exact .zero
+    | succ m => exact .take ho (hp _ hg) (ih (Nat.le_of_succ_le_succ hm))
+  | skip ho _ ih => exact .skip ho (ih hm)
+
 end DiagonalLoop
 
 theorem box_connected (r : ℕ) :

@@ -1,4 +1,4 @@
-import SquareIce.RaySpinka.Estimates.TwoStep
+import SquareIce.RaySpinka.Exploration.GenuineTrace
 import SquareIce.RaySpinka.Estimates.RepeatedOuterLoss
 
 set_option maxHeartbeats 800000
@@ -13,11 +13,59 @@ the sum of the successive dyadic decrements equals the enclosed dyadic
 exponent of the initial diamond.
 -/
 
-open scoped BigOperators ENNReal
-open MeasureTheory ProbabilityTheory
 namespace SquareIce.RaySpinka
-open FiniteColoringModel SquareIce LoopGeometry
+open SquareIce LoopGeometry
 noncomputable section
+
+/-- If one eligible domain contains all the others, every choice
+of a domain of maximal cardinality agrees with it. -/
+lemma outermostEssentialGeometry?_enclosed_eq_of_maximum {h : ℤ × ℤ → ℤ}
+    {G : Finset (LoopGeometry 0)} {parent : EssentialLoopDatum h 0}
+    {θ γ : LoopGeometry 0}
+    (hθ : θ ∈ essentialChildren G parent)
+    (hmax : ∀ δ ∈ essentialChildren G parent, δ.enclosed ⊆ θ.enclosed)
+    (hγ : outermostEssentialGeometry? G parent = some γ) :
+    γ.enclosed = θ.enclosed := by
+  unfold outermostEssentialGeometry? at hγ
+  split at hγ
+  · rename_i hC
+    have hspec := Classical.choose_spec ((essentialChildren G parent).exists_max_image
+      (fun δ => δ.enclosed.card) hC)
+    simp only [Option.some.injEq] at hγ
+    subst γ
+    exact Finset.eq_of_subset_of_card_le (hmax _ hspec.1) (hspec.2 θ hθ)
+  · contradiction
+
+lemma genuineOutermostEssentialGeometry?_enclosed_eq_of_maximum {h : ℤ × ℤ → ℤ}
+    {parent : EssentialLoopDatum h 0} {θ γ : LoopGeometry 0}
+    (hθ : EssentialChildGeometry θ parent)
+    (hmax : ∀ δ : LoopGeometry 0, EssentialChildGeometry δ parent →
+      δ.enclosed ⊆ θ.enclosed)
+    (hγ : genuineOutermostEssentialGeometry? parent = some γ) :
+    γ.enclosed = θ.enclosed := by
+  obtain ⟨ε, hε, hdom⟩ := completeEssentialChildren_domainExhaustive parent θ hθ
+  rw [hdom]
+  exact outermostEssentialGeometry?_enclosed_eq_of_maximum hε (by
+    intro δ hδ
+    rw [← hdom]
+    exact hmax δ (essentialChildGeometry_of_mem_completeEssentialChildren
+      (mem_essentialChildren.mp hδ).1)) hγ
+
+lemma enclosedDyadicExponent_diamond_two :
+    enclosedDyadicExponent (diamond 2) 0 = 0 :=
+  enclosedDyadicExponent_diamond_of_bounds (k := 0) (by decide) (by decide)
+
+lemma enclosedDyadicExponent_singleton_zero :
+    enclosedDyadicExponent ({0} : Finset (ℤ × ℤ)) 0 = 0 := by
+  unfold enclosedDyadicExponent
+  apply Nat.findGreatest_eq_zero_iff.mpr
+  intro n _ _ hsub
+  have hp : 0 < (2 : ℕ) ^ n := by positivity
+  have h := hsub (show ((1, 0) : ℤ × ℤ) ∈ vertexBox 0 (2 ^ n) by
+    simp only [vertexBox, Finset.mem_product, Finset.mem_Icc,
+      Prod.fst_zero, Prod.snd_zero]
+    omega)
+  norm_num at h
 
 /-- Agreement with the radius-`R` unit-step cone on its observed diamond. -/
 def MultiscaleConeAgreement (R : ℕ) (h : ℤ × ℤ → ℤ) : Prop :=

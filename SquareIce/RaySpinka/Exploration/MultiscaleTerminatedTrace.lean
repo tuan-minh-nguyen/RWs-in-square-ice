@@ -1,3 +1,4 @@
+import SquareIce.RaySpinka.Exploration.LatticePaths
 import SquareIce.RaySpinka.Exploration.MultiscaleStoppedLaw
 import SquareIce.RaySpinka.Geometry.Proposition41StoppedApplicability
 
@@ -35,58 +36,21 @@ noncomputable section
 local instance multiscaleTerminatedTracePropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
 
-private lemma avoidingReach_symm_terminated {C : List (ℤ × ℤ)} {z w : ℤ × ℤ}
-    (h : Relation.ReflTransGen (AvoidingColoringStep C) z w) :
-    Relation.ReflTransGen (AvoidingColoringStep C) w z := by
-  induction h with
-  | refl => exact .refl
-  | tail hab hbc ih =>
-      exact Relation.ReflTransGen.head
-        ⟨coloringAdjacent_symm hbc.1, hbc.2.2, hbc.2.1⟩ ih
-
-private lemma avoidingReach_mono_terminated {C : List (ℤ × ℤ)} {z w : ℤ × ℤ}
-    (hc : ∀ x ∈ C, latticeRadius x = 0)
-    (h : Relation.ReflTransGen (AvoidingColoringStep (repeatedCircuit 0)) z w) :
-    Relation.ReflTransGen (AvoidingColoringStep C) z w := by
-  induction h with
-  | refl => exact .refl
-  | tail hab hbc ih =>
-      apply ih.tail
-      refine ⟨hbc.1, ?_, ?_⟩
-      · intro hz
-        exact hbc.2.1 (mem_repeatedCircuit_iff.mpr (hc _ hz))
-      · intro hw
-        exact hbc.2.2 (mem_repeatedCircuit_iff.mpr (hc _ hw))
-
 private lemma eq_zero_of_mem_diamond_zero {z : ℤ × ℤ} (hz : z ∈ diamond 0) : z = 0 := by
   rw [mem_diamond] at hz
   have hx : z.1 = 0 := by omega
   have hy : z.2 = 0 := by omega
   exact Prod.ext hx hy
 
-/-- A certified circuit on the zero-radius boundary cannot enclose any nonzero
-point.  The argument uses its literal Jordan separation field and the public
-exterior reachability theorem; simplicity of the list is not assumed. -/
+/-- A circuit on the zero-radius boundary can enclose only the origin. -/
 theorem enclosed_subset_diamond_zero_of_circuit_radius_zero {δ : LoopGeometry 0}
     (hc : ∀ z ∈ δ.circuit, latticeRadius z = 0) : δ.enclosed ⊆ diamond 0 := by
-  have he : δ.exterior ∉ diamond 0 := by
-    intro he
-    have he0 : δ.exterior = 0 := eq_zero_of_mem_diamond_zero he
-    apply δ.exterior_not_mem
-    simpa only [he0] using δ.target_mem
-  intro z hz
-  by_contra hzD
-  have hreachRepeated :
-      Relation.ReflTransGen (AvoidingColoringStep (repeatedCircuit 0)) z δ.exterior := by
-    have hzReach := reach_repeated_exterior_of_not_mem_diamond (n := 0) hzD
-    have heReach := reach_repeated_exterior_of_not_mem_diamond (n := 0) he
-    exact hzReach.trans (avoidingReach_symm_terminated heReach)
-  have hreach : Relation.ReflTransGen (AvoidingColoringStep δ.circuit) z δ.exterior :=
-    avoidingReach_mono_terminated hc hreachRepeated
-  rcases (δ.separates z).mp hz with hzc | hnreach
-  · exact hzD (repeatedCircuit_subset_diamond
-      (mem_repeatedCircuit_iff.mpr (hc z hzc)))
-  · exact hnreach hreach
+  have hall (v : ℤ × ℤ) (hv : v ∈ δ.circuit) : v = 0 :=
+    eq_zero_of_mem_diamond_zero (mem_diamond_iff_latticeRadius.mpr (hc v hv).le)
+  have hz := List.head_mem δ.circuit_ne
+  have h0 : (0 : ℤ × ℤ) ∈ δ.circuit := by simpa only [hall _ hz] using hz
+  rw [enclosed_singleton_of_circuit_origin δ h0 hall]
+  exact Finset.singleton_subset_iff.mpr (by simp [mem_diamond])
 
 /-- At the radius-two cone parent, every eligible competitor is enclosed in the
 zero diamond.  This is the genuinely new terminal-domain estimate. -/

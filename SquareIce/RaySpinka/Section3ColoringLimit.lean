@@ -1,5 +1,5 @@
 import SquareIce.RaySpinka.Coupling.DiamondSearch
-import SquareIce.RaySpinka.Estimates.AnnulusCount
+import SquareIce.RaySpinka.Estimates.Proposition41
 import SquareIce.RaySpinka.Estimates.AnnulusLower
 import SquareIce.RaySpinka.Section3LocalMixing
 import SquareIce.RaySpinka.Limit.DiamondLimit
@@ -73,6 +73,8 @@ open FiniteHeight EvenDomainPadding Coupling SelectedZero.DiagonalLoop
 the annulus in (4.1) and those entirely inside it in (4.2). We start
 after the initial boundary. In (4.2) the outer box lies in the domain,
 so the entire boundary cannot lie in the annulus. -/
+section Annulus
+
 variable {C c : ℝ} (hC : 0 < C) (hc : 0 < c)
     (htail : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
       FiniteSimplyConnected D → EvenBoundary D →
@@ -110,6 +112,38 @@ theorem conditionalLocalMixing_of_annulus_estimates
     ConditionalLocalMixing D := by
   obtain ⟨_, _, _, _, hC₀, hB, hd, hb, hb₁, hexplore⟩ :=
     exists_exploration_of_annulus_estimates hC hc htail hlower
+  exact conditionalLocalMixing_rectangularLimit H U hstat hC₀ hB hd hb hb₁ hexplore
+
+end Annulus
+
+open SelectedZero
+
+/-- We derive both conditional estimates for one exploration from
+Ray–Spinka, Corollary 4.8 and Lemma 4.9, via Proposition 4.1. -/
+theorem exists_exploration_of_level_loops (hs : SurroundingLoopEstimate)
+    (hx : HeightTwoCrossingEstimate) :
+    ∃ (C₀ : ℕ) (B d b : ℝ), 1 ≤ C₀ ∧ 1 ≤ B ∧ 0 < d ∧ 0 < b ∧ b < 1 ∧
+      ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ B d b) := by
+  obtain ⟨C, c, hC, hc, h⟩ := proposition41 hs hx
+  refine exists_exploration_of_annulus_estimates hC hc ?_ ?_
+  · intro D _ _ hD he k a n hk ha hn _ _
+    refine le_trans (probability_mono ?_) ((h D hD he k a hk ha).1 n hn)
+    exact fun _ t => CountAtLeast.mono t (Nat.sub_le _ _) (fun _ g => g)
+  · intro D _ _ hD he q u hq hu
+    rw [pow_add, mul_comm ((2 : ℕ) ^ q)]
+    exact (h D hD he _ _ hq hu).2
+
+/-- Proposition 3.12 for the rectangular limit from two estimates for
+a single uniform height with zero boundary data. -/
+theorem conditionalLocalMixing_of_level_loops
+    (H : RectangularTorusLimitInput)
+    (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hstat : DiamondLimitStationary)
+    (hs : SurroundingLoopEstimate) (hx : HeightTwoCrossingEstimate) :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ConditionalLocalMixing D := by
+  obtain ⟨_, _, _, _, hC₀, hB, hd, hb, hb₁, hexplore⟩ :=
+    exists_exploration_of_level_loops hs hx
   exact conditionalLocalMixing_rectangularLimit H U hstat hC₀ hB hd hb hb₁ hexplore
 
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

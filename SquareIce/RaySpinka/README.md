@@ -1,42 +1,70 @@
 # Local mixing of proper three-colourings
 
-We prove [Proposition 3.12](../../paper/main.tex#L1503) from
-[two annulus estimates for a single uniform height](Section3ColoringLimit.lean#L76-L89),
-translation invariance of the diamond limit, uniqueness of the stationary
-colouring law of maximal entropy and the rectangular torus limit.
-We [construct one coupling satisfying both conditional estimates](Section3ColoringLimit.lean#L95-L102)
-in the finite exploration of Ray and Spinka,
+We prove [Proposition 3.12](../../paper/main.tex#L1503) from two finite
+height estimates, translation invariance of the diamond limit,
+uniqueness of the stationary colouring law of maximal entropy and the
+rectangular torus limit. We [construct one coupling satisfying both
+conditional estimates](Section3ColoringLimit.lean#L123) in the finite
+exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
-The [manuscript check](../../tests/Manuscript.lean#L81-L82) covers
-[the proof from the annulus estimates](Section3ColoringLimit.lean#L105-L113).
+The [manuscript check](../../tests/Manuscript.lean#L82) covers
+[the proof from the two height estimates](Section3ColoringLimit.lean#L138).
 
 ## The two annulus estimates
 
-Write $Q_r=[-r,r]^2\cap\mathbb Z^2$. We consider a uniform height on a
-finite simply connected domain $D$ with even internal boundary and
-boundary height zero. Starting at level zero, we take the [outermost
-simple diagonal loop](Geometry/OutermostDiagonal.lean#L78-L92) around
-the origin in the current domain whose height differs by two in absolute
-value from the preceding level. We then continue inside this loop.
+Write $Q_b(z)=z+([-b,b]^2\cap\mathbb Z^2)$ and $Q_b=Q_b(0)$.
+We consider a uniform height $h$ on a finite simply connected domain $D$
+with even internal boundary and boundary height zero. We assume the
+following two cases of Ray–Spinka, [§4.1.2](https://arxiv.org/html/2004.00028v1#S4.SS1.SSS2).
+The positive constants $d_1,d_2$ are uniform in the domain and the radii.
 
-For $A=Q_{2^a k}\setminus Q_k$, we
-[count the loops](Geometry/OutermostDiagonal.lean#L221-L234) that meet
-$A$ and those contained in $A$. We denote the two counts by $N'$ and
-$N$, respectively. For constants $C,c>0$ we assume the following cases
-of Ray–Spinka, Proposition 4.1.
+* In [Corollary 4.8](https://arxiv.org/html/2004.00028v1#S4.Thmthm8),
+  for $2^q\ge200$, $u\ge1$ and $Q_{2^{q+u}}\subseteq D$, we assume
+  that the probability of [no loop of height $2$ or $-2$ surrounding
+  $Q_{2^q}$](Estimates/Proposition41.lean#L27) is at most $e^{-d_1u}$.
+* In [Lemma 4.9](https://arxiv.org/html/2004.00028v1#S4.Thmthm9),
+  for $b\ge100$, $r\ge1$ and $z\in\mathbb Z^2$, we assume that the
+  probability of a [diagonal path at height two](Estimates/CloseLoop.lean#L111)
+  inside $D$ from $Q_b(z)$ to the complement of $Q_{2^r b}(z)$ is
+  [at most $e^{-d_2r}$](Estimates/Proposition41.lean#L36).
+  We allow $z$ outside $D$.
 
-* In [(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1), for $k\ge200$,
-  $a\ge1$, $n\ge Ca$, $Q_{k+1}\subseteq D$ and $Q_{2^a k}\nsubseteq D$,
-  we assume $\mathbb P(N'\ge n)\le \exp\{-cn\log(\min(n/a,k))\}$.
-* In [(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2), for $k=2^q\ge200$,
-  $a=u\ge1$ and $Q_{2^a k}\subseteq D$, we assume
-  $\mathbb P(N\le cu)\le Ce^{-cu}$.
+Starting at level zero, we take the [outermost simple diagonal
+loop](Geometry/OutermostDiagonal.lean#L78) around the origin in the
+current domain whose height differs by two in absolute value from the
+preceding level. We then continue inside this loop. In
+$A=Q_{2^a k}\setminus Q_k$, we [count the loops](Geometry/OutermostDiagonal.lean#L221)
+that meet $A$ and those contained in $A$. We denote these counts by
+$N'$ and $N$, respectively, starting after the initial boundary.
 
-We start counting after the initial boundary of $D$. For (4.1) we can
-only decrease the count by this convention. In (4.2) the boundary
-cannot lie entirely in $Q_{2^a k}$. Indeed, otherwise $D=Q_{2^a k}$,
-whose boundary contains odd vertices.
+We prove [both estimates in Proposition 4.1](Estimates/Proposition41.lean#L102)
+with the same constants $C,c>0$ for all integers $k\ge200$ and $a\ge1$.
+
+* For [(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1), for every $D$ and $n\ge Ca$,
+  we prove $\mathbb P(N'+1\ge n)\le\exp\{-cn\log(\min(n/a,k))\}$.
+* For [(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2), if $Q_{2^a k}\subseteq D$,
+  we prove $\mathbb P(N\le ca)\le Ce^{-ca}$.
+
+In the upper bound we allow one additional loop for the initial
+boundary. Counting that boundary can only decrease the probability
+in the lower bound.
+
+For (4.1), we [restart](Estimates/EssentialRestart.lean#L126) at the
+[first domain missing part of the next dyadic box](Estimates/UpperSteps.lean#L213).
+At a small decrease in the radius of the largest centred box, we
+[locate a crossing](Estimates/CloseLoop.lean#L99) about an exterior
+vertex fixed before the next step. By [sign symmetry](Estimates/CloseLoop.lean#L147)
+we need only the estimate at height two. We [sum over successive
+steps](Estimates/UpperTail.lean#L93) and [choose the radii](Estimates/UpperExponents.lean#L130).
+
+For (4.2), we first [bound the probability of too few surrounding
+boundaries](Estimates/EnclosingTail.lean#L59). To count only loops
+contained in $A$, we [separate the loops extending beyond the outer
+box](Estimates/FirstBelow.lean#L153), apply (4.1) over two dyadic
+scales, and [sum over the possible entrance scales](Estimates/AnnulusTail.lean#L106).
+We [pass to arbitrary integer radii](Estimates/AnnulusTail.lean#L154)
+by decreasing the width by one dyadic scale.
 
 ## From level loops to searches
 
@@ -55,7 +83,7 @@ at either possible height. We prove [uniqueness of the enclosure, level
 and vertex set](Geometry/OutermostDiagonal.lean#L96). We [compare the successive choices](Estimates/AnnulusCount.lean#L71)
 with the count $N'$.
 
-For (4.2), we [fill the enclosures](Estimates/LoopDomain.lean#L127)
+For (4.2), we [fill the enclosures](Estimates/LoopDomain.lean#L121)
 in a common ambient domain. Between successive counted loops we retain
 the intervening essential loops. We preserve nesting, both box constraints
 and the exact boundary levels.

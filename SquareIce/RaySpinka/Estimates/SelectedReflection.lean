@@ -107,7 +107,7 @@ private theorem reflect_dvd (m : ℤ) (x : Height01 E) (v : E) :
   rw [dvd_abs, dvd_abs, reflect_apply]
   split <;> omega
 
-private theorem uniform_preimage {X : Type} [Fintype X] [Nonempty X] (e : X ≃ X) (A : Set X) :
+theorem uniform_preimage {X : Type} [Fintype X] [Nonempty X] (e : X ≃ X) (A : Set X) :
     probability (PMF.uniformOfFintype X) (e ⁻¹' A) = probability (PMF.uniformOfFintype X) A := by
   unfold probability
   rw [← Equiv.sum_comp e (fun z => A.indicator (fun w => (PMF.uniformOfFintype X w).toReal) z)]
