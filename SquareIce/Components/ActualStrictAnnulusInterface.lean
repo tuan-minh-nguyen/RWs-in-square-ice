@@ -209,4 +209,29 @@ theorem measure_protective_compl_le_of_strictJordanCutArmTails
     B S hinner (Nat.lt_succ_self _) houter hroot hp hscale
   exact measure_twoOrientation_compl_le_of_strictJordanCutArmTails D E hK a hr hrR
 
+namespace Analysis.O1ActualUniformDKKLMCircuitRealization
+
+/-- The natural selected-face radius casts to the source `ℓ∞` radius. -/
+lemma cast_latticeRadius (seed z : Lattice) :
+    (latticeRadius seed z : ℝ) =
+      max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| := by
+  rw [latticeRadius, Nat.cast_max]
+  congr 1
+  · rw [← Int.cast_sub, ← Int.cast_abs, Int.abs_eq_natAbs]
+    simp only [Nat.cast_natAbs]
+    norm_cast
+  · rw [← Int.cast_sub, ← Int.cast_abs, Int.abs_eq_natAbs]
+    simp only [Nat.cast_natAbs]
+    norm_cast
+
+/-- Exact `ℓ∞` conversion at a lattice point. -/
+lemma toReal_mem_realSquareAnnulus_iff {seed z : Lattice} {r R : ℝ} :
+    Pick.toReal z ∈ realSquareAnnulus (Pick.toReal seed) r R ↔
+      r < (latticeRadius seed z : ℝ) ∧ (latticeRadius seed z : ℝ) ≤ R := by
+  change r < max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| ∧
+    max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| ≤ R ↔ _
+  rw [← cast_latticeRadius]
+
+end Analysis.O1ActualUniformDKKLMCircuitRealization
+
 end SquareIce

@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.E8WindowMarkov
 import SquareIce.TorusLimit.E8WindowReveal
-import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.DKKLM.Circuit.PolarMarkov
 import SquareIce.TorusLimit.ProjectedSignedAssociation
 
 /-!

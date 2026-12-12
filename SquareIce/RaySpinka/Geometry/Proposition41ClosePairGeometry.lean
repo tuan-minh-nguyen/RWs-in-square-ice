@@ -1,7 +1,7 @@
 import SquareIce.RaySpinka.Geometry.Proposition41SelectedRadii
 import SquareIce.RaySpinka.Estimates.TentaclesConditionalDecay
 import SquareIce.RaySpinka.Geometry.SimpleDiagonalGeometry
-import SquareIce.Probability.DCKMOBoundaryPushing
+import SquareIce.DCKMO.BoundaryPushing
 
 set_option warningAsError true
 

@@ -1,5 +1,5 @@
-import SquareIce.TorusLimit.DKKLMSmallWidthGeometry
-import SquareIce.TorusLimit.DKKLMRectangleExteriorFiniteEnergy
+import SquareIce.DKKLM.FiniteEnergy.SmallWidthGeometry
+import SquareIce.DKKLM.FiniteEnergy.RectangleExteriorFiniteEnergy
 import SquareIce.TorusLimit.FlatStarComponentSigns
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
 import SquareIce.Components.ContinuousArmSignTransfer
-import SquareIce.Components.DKKLMCrossingArmInput
+import SquareIce.DKKLM.Crossings.CrossingArmInput
 import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.InfiniteVolume.PhaseConditioning
 

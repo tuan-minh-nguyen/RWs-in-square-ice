@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.PolarGeometry
-import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.DKKLM.Circuit.PolarMarkov
 import SquareIce.TorusLimit.FiniteComponentFlipDLR
 import SquareIce.Components.ZeroEvenCircuit
 

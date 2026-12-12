@@ -1,6 +1,5 @@
 import SquareIce.Components.O1ExactCrossingSourceTransfer
 import SquareIce.Components.ActualStrictAnnulusInterface
-import SquareIce.Analysis.O1ActualUniformDKKLMCircuitRealization
 import SquareIce.TorusLimit.PlanarComponentRadius
 
 set_option autoImplicit false

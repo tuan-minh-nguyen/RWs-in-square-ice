@@ -1,5 +1,5 @@
 import SquareIce.SixVertexCylinderSwitch
-import SquareIce.Probability.DCKMOHighHeightCombinatorics
+import SquareIce.DCKMO.Circuit.HighHeightCombinatorics
 
 set_option warningAsError true
 

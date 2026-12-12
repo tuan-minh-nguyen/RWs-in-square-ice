@@ -3,7 +3,7 @@ import SquareIce.TorusLimit.PlanarExternalEnclosure
 import SquareIce.TorusLimit.PlanarExternalNoncrossing
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
 import SquareIce.TorusLimit.AgreementPlanarGeometry
-import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometry
+import SquareIce.DKKLM.Circuit.IntermediateLevelGeometry
 
 /-!
 # Exact two-annulus component localization ingredients

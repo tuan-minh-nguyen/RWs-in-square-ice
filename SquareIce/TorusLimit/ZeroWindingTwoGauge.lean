@@ -1,7 +1,7 @@
 import SquareIce.TorusLimit.OrderedRectangleCrossings
 import SquareIce.TorusLimit.TorusHeightFKG
 import SquareIce.TorusLimit.HeightCylinderIdentification
-import SquareIce.TorusLimit.DKKLMPlaneSpinFlip
+import SquareIce.DKKLM.Plane.SpinFlip
 
 /-!
 # The two spin gauges on the both-zero-winding torus

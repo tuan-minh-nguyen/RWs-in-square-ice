@@ -6,6 +6,8 @@ Lean formalisation of Theorem 1.1 and Corollary 1.2 of the manuscript
 
 [LaTeX source of the manuscript](paper/main.tex) · [PDF](paper/main.pdf)
 
+Proof guides · [DCKMO](SquareIce/DCKMO/README.md) · [DKKLM](SquareIce/DKKLM/README.md) · [Ray–Spinka](SquareIce/RaySpinka/README.md) · [Whitt](SquareIce/Probability/Whitt/README.md)
+
 ## Model
 
 We consider the uniform six-vertex model on $\mathbb Z^2$ (square ice).
@@ -199,8 +201,11 @@ For the underlying results, see Sheffield, *Random Surfaces*,
 and Chandgotia, Peled, Sheffield and Tassy,
 [Theorem 1.2, p. 4](https://arxiv.org/html/1810.10124v4#S1.Thmthm2).
 
-**Finite exploration.** We assume all four exploration properties for
-one coupling at the origin on two nested diamonds of radii
+**Finite exploration.** For [one coupling attempt](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L70)
+we prove both uniform marginals, independence from the exterior and a
+[bound on disagreement](SquareIce/RaySpinka/Coupling/DiamondSearch.lean#L39-L50).
+For the repeated exploration we assume all four properties in the table
+for one coupling at the origin on two nested diamonds of radii
 $2\lfloor t/8\rfloor$ and $2(t+n+2)$, with $t\ge16$ and $n\ge0$.
 The constants $B\ge1$, $c>0$, $N_0\ge1$ and $0<b<1$ are uniform in $t,n$.
 We measure the dyadic scale

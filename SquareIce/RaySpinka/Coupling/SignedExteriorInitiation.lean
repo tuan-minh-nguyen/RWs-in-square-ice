@@ -157,9 +157,46 @@ def continuationLaw (hF : FiniteSimplyConnected F) (ha : a ∉ F) (root : Lattic
     PMF (Height01 D × Height01 E) :=
   ((PMF.uniformOfFintype (Height01 D)).map (revealSignedExterior hF ha root)).bind next
 
+/-- The smaller sample is independent of every function of the signed
+exterior record, including the selected domain. -/
+theorem continuationLaw_observation {A : Type*} (hF : FiniteSimplyConnected F) (ha : a ∉ F) (root : Lattice)
+    (next : SignedRecord (D := D) hF ha root → PMF (Height01 D × Height01 E))
+    (hfirst : ∀ ρ, (next ρ).map Prod.fst = uniformPosterior (revealSignedExterior hF ha root) ρ)
+    (hsecond : ∀ ρ, (next ρ).map Prod.snd = PMF.uniformOfFintype (Height01 E))
+    (read : SignedRecord (D := D) hF ha root → A)
+    (f : Height01 D → A) (hf : ∀ h, read (revealSignedExterior hF ha root h) = f h) :
+    (continuationLaw hF ha root next).map (fun q => (f q.1, q.2)) =
+      ((PMF.uniformOfFintype (Height01 D)).map f).bind fun c =>
+        (PMF.uniformOfFintype (Height01 E)).map (fun y => (c, y)) := by
+  classical
+  let obs := revealSignedExterior (D := D) hF ha root
+  have hbranch (ρ : SignedRecord (D := D) hF ha root) :
+      (next ρ).map (fun q => (f q.1, q.2)) =
+        (PMF.uniformOfFintype (Height01 E)).map (fun y => (read ρ, y)) := by
+    rw [← hsecond ρ, PMF.map_comp, ← PMF.bind_pure_comp, ← PMF.bind_pure_comp]
+    apply bind_congr_support
+    intro q hq
+    have hmem : q.1 ∈ (uniformPosterior obs ρ).support := by
+      rw [← hfirst ρ, PMF.mem_support_map_iff]
+      exact ⟨q, hq, rfl⟩
+    have hne : Nonempty {h // obs h = ρ} := by
+      obtain ⟨h, hh⟩ := revealSignedExterior_surjective (D := D) hF ha root ρ
+      exact ⟨⟨h, hh⟩⟩
+    have heq : obs q.1 = ρ := by
+      by_contra h
+      exact (show uniformPosterior obs ρ q.1 ≠ 0 from hmem)
+        ((uniformPosterior_apply obs ρ hne q.1).trans (if_neg h))
+    have hc := hf q.1
+    change read (obs q.1) = f q.1 at hc
+    simp only [Function.comp_apply, ← hc, heq]
+  simp only [continuationLaw, PMF.map_bind, PMF.bind_map]
+  apply congrArg ((PMF.uniformOfFintype (Height01 D)).bind)
+  funext h
+  exact (hbranch _).trans (by simp only [Function.comp_apply, hf])
+
 /-- When the two continuation marginals are the exact larger posterior and the
 uniform smaller law, the resulting pair has the original uniform marginals.
-Moreover the signed exterior observation and the entire smaller height have
+Moreover the exterior colours and the entire smaller height have
 their product law. -/
 theorem continuationLaw_marginals (hF : FiniteSimplyConnected F) (ha : a ∉ F) (root : Lattice)
     (next : SignedRecord (D := D) hF ha root → PMF (Height01 D × Height01 E))
@@ -175,33 +212,11 @@ theorem continuationLaw_marginals (hF : FiniteSimplyConnected F) (ha : a ∉ F) 
   · simp only [continuationLaw, PMF.map_bind, hfirst]
     exact bind_uniformPosterior (revealSignedExterior hF ha root)
   · simp only [continuationLaw, PMF.map_bind, hsecond, PMF.bind_const]
-  · let obs := revealSignedExterior (D := D) hF ha root
-    have hbranch (ρ : SignedRecord (D := D) hF ha root) :
-        (next ρ).map (fun q => (exteriorColors F q.1, q.2)) =
-          (PMF.uniformOfFintype (Height01 E)).map (fun y => (recordColors ρ, y)) := by
-      rw [← hsecond ρ, PMF.map_comp, ← PMF.bind_pure_comp, ← PMF.bind_pure_comp]
-      apply bind_congr_support
-      intro q hq
-      have hmem : q.1 ∈ (uniformPosterior obs ρ).support := by
-        rw [← hfirst ρ, PMF.mem_support_map_iff]
-        exact ⟨q, hq, rfl⟩
-      have hne : Nonempty {h // obs h = ρ} := by
-        obtain ⟨h, hh⟩ := revealSignedExterior_surjective (D := D) hF ha root ρ
-        exact ⟨⟨h, hh⟩⟩
-      have heq : obs q.1 = ρ := by
-        by_contra h
-        exact (show uniformPosterior obs ρ q.1 ≠ 0 from hmem)
-          ((uniformPosterior_apply obs ρ hne q.1).trans (if_neg h))
-      have hc := recordColors_reveal hF ha root q.1
-      change recordColors (obs q.1) = exteriorColors F q.1 at hc
-      simp only [Function.comp_apply, ← hc, heq]
-    simp only [continuationLaw, PMF.map_bind, PMF.bind_map]
-    apply congrArg ((PMF.uniformOfFintype (Height01 D)).bind)
-    funext h
-    exact (hbranch _).trans (by simp only [Function.comp_apply, recordColors_reveal])
+  · exact continuationLaw_observation hF ha root next hfirst hsecond recordColors
+      (exteriorColors F) (recordColors_reveal hF ha root)
 
 
-private theorem expect_product {A B : Type*} [Fintype A] [Fintype B]
+theorem expect_product {A B : Type*} [Fintype A] [Fintype B]
     (p : PMF A) (q : PMF B) (f : A → ℝ) (g : B → ℝ) :
     Coupling.expect (p.bind fun a => q.map fun b => (a, b)) (fun z => f z.1 * g z.2) =
       Coupling.expect p f * Coupling.expect q g := by

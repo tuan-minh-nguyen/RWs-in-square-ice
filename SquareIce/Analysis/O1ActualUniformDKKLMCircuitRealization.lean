@@ -186,27 +186,6 @@ theorem circuit_intersection_mass_le (S : NormalizedRealAnnulusCircuitSource D)
 
 end NormalizedRealAnnulusCircuitSource
 
-/-- The natural selected-face radius casts to the source `ℓ∞` radius. -/
-lemma cast_latticeRadius (seed z : Lattice) :
-    (latticeRadius seed z : ℝ) =
-      max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| := by
-  rw [latticeRadius, Nat.cast_max]
-  congr 1
-  · rw [← Int.cast_sub, ← Int.cast_abs, Int.abs_eq_natAbs]
-    simp only [Nat.cast_natAbs]
-    norm_cast
-  · rw [← Int.cast_sub, ← Int.cast_abs, Int.abs_eq_natAbs]
-    simp only [Nat.cast_natAbs]
-    norm_cast
-
-/-- Exact `ℓ∞` conversion at a lattice point. -/
-lemma toReal_mem_realSquareAnnulus_iff {seed z : Lattice} {r R : ℝ} :
-    Pick.toReal z ∈ realSquareAnnulus (Pick.toReal seed) r R ↔
-      r < (latticeRadius seed z : ℝ) ∧ (latticeRadius seed z : ℝ) ≤ R := by
-  change r < max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| ∧
-    max |(z.1 : ℝ) - (seed.1 : ℝ)| |(z.2 : ℝ) - (seed.2 : ℝ)| ≤ R ↔ _
-  rw [← cast_latticeRadius]
-
 /-- The native box membership is the natural-radius inequality. -/
 lemma mem_centeredFaceBox_iff_latticeRadius_le_realization
     {seed z : Lattice} {B : ℕ} :

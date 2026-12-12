@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.TorusLimit.PlanarExternalNoncrossing
 import SquareIce.TorusLimit.PlaneAgreementComponents
-import SquareIce.TorusLimit.DKKLMIntermediateLevelNesting
+import SquareIce.DKKLM.Circuit.IntermediateLevelNesting
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 import SquareIce.Components.EnclosingCircuitGeometry
 import SquareIce.TorusLimit.PartialCircuitBlocking

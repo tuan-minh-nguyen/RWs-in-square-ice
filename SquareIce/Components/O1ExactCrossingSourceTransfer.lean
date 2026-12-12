@@ -1,4 +1,4 @@
-import SquareIce.Components.DKKLMCrossingArmInput
+import SquareIce.DKKLM.Crossings.CrossingArmInput
 import SquareIce.Components.ActualOrderedCrossingStatistics
 import SquareIce.Components.ContinuousArmSourceProbability
 import SquareIce.Components.ActualSameScaleCrossingBridge

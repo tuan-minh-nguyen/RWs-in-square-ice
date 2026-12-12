@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.DKKLMPlaneOddBranches
+import SquareIce.DKKLM.Plane.OddBranches
 import SquareIce.TorusLimit.RectangularLimitColoringParityInvariant
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
 import SquareIce.TorusLimit.OddFaceInPlanarComponent

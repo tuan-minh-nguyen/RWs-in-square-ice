@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.DKKLMSpinLaw
+import SquareIce.DKKLM.Spin.SpinLaw
 import SquareIce.HeightColoring
 
 /-!

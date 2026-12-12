@@ -1,5 +1,5 @@
-import SquareIce.TorusLimit.DKKLMSignedEdgeLaws
-import SquareIce.TorusLimit.DKKLMConditionalTower
+import SquareIce.DKKLM.Spin.SignedEdgeLaws
+import SquareIce.DKKLM.Spin.ConditionalTower
 
 /-!
 # The actual even-spin/signed-edge projection of the reveal-conditioned E8 law

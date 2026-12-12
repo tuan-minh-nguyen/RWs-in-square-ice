@@ -1,4 +1,4 @@
-import SquareIce.Components.DKKLMCrossingArmInput
+import SquareIce.DKKLM.Crossings.CrossingArmInput
 import SquareIce.Components.ContinuousArmSignTransfer
 
 set_option warningAsError true

@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.E8WindowWeight
-import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.DKKLM.Circuit.PolarMarkov
 
 /-!
 # Planar height extensions on the both-zero exterior fibre

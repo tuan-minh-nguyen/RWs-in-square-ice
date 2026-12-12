@@ -1,5 +1,5 @@
 import SquareIce.Analysis.PlanarCircuitProbability
-import SquareIce.Probability.DKKLMAnnulusCircuitTail
+import SquareIce.DKKLM.Annulus.CircuitTail
 import SquareIce.Components.O1UnpinnedContinuousNesting
 import SquareIce.Components.O1SpinFlipSourceInput
 

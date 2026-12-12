@@ -1,7 +1,7 @@
 import SquareIce.Components.EnclosingCircuitGeometry
-import SquareIce.TorusLimit.DKKLMPolarWeight
+import SquareIce.DKKLM.Circuit.PolarWeight
 import SquareIce.TorusLimit.PartialCircuitBlocking
-import SquareIce.TorusLimit.DKKLMOddGraphs
+import SquareIce.DKKLM.Spin.OddGraphs
 
 set_option linter.style.haveILetI false
 

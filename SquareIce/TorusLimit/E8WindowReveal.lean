@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.E8WindowWeight
-import SquareIce.TorusLimit.DKKLMReveal
+import SquareIce.DKKLM.Spin.Reveal
 
 /-!
 # The connected homogeneous boundary reveal

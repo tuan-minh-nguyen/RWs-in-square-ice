@@ -1,7 +1,7 @@
 import SquareIce.TorusLimit.SurroundingCircuit
-import SquareIce.TorusLimit.DKKLMCircuitBoundReduction
+import SquareIce.DKKLM.Circuit.CircuitBoundReduction
 import SquareIce.TorusLimit.ProjectedSignedLaw
-import SquareIce.TorusLimit.DKKLMLemma18_5Transport
+import SquareIce.DKKLM.Crossings.Lemma18_5Transport
 
 set_option warningAsError true
 

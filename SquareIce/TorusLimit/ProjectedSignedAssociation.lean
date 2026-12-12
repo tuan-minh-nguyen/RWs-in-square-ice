@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.ProjectedSignedLaw
-import SquareIce.TorusLimit.DKKLMLemma18_5Transport
+import SquareIce.DKKLM.Crossings.Lemma18_5Transport
 
 /-!
 # Association for the actual reveal-conditioned projected signed law

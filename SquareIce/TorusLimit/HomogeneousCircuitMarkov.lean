@@ -1,6 +1,6 @@
-import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.DKKLM.Circuit.PolarMarkov
 import SquareIce.TorusLimit.WiredRadiusCalibration
-import SquareIce.TorusLimit.DKKLMOddGraphs
+import SquareIce.DKKLM.Spin.OddGraphs
 
 /-!
 # Homogeneous-boundary exchange on the both-zero-winding carrier

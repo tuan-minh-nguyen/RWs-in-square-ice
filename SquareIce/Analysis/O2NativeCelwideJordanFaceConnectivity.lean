@@ -1,7 +1,7 @@
 import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 import SquareIce.TorusLimit.PolarGeometry
-import SquareIce.TorusLimit.DKKLMIntermediateLevelGeometry
+import SquareIce.DKKLM.Circuit.IntermediateLevelGeometry
 
 /-!
 # Ordinary face connectivity on the two sides of a signed Jordan circuit

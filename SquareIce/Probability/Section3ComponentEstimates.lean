@@ -1,5 +1,5 @@
 import SquareIce.Probability.Section3CrossingArmTails
-import SquareIce.TorusLimit.DKKLMPlaneSpinFlip
+import SquareIce.DKKLM.Plane.SpinFlip
 import SquareIce.Components.O1SpinFlipSourceInput
 
 /-! We use the same DKKLM estimates of Proposition 3.4 for the component

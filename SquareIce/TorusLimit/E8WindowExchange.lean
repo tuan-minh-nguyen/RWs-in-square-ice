@@ -1,6 +1,6 @@
-import SquareIce.TorusLimit.DKKLMPolarDomain
-import SquareIce.TorusLimit.DKKLMSpinLaw
-import SquareIce.TorusLimit.DKKLMModEightForward
+import SquareIce.DKKLM.Circuit.PolarDomain
+import SquareIce.DKKLM.Spin.SpinLaw
+import SquareIce.DKKLM.Spin.ModEightForward
 
 /-!
 # Homogeneous-boundary height exchange in the E8 sector

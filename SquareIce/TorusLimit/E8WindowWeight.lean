@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.E8WindowExchange
-import SquareIce.TorusLimit.DKKLMPolarWeight
+import SquareIce.DKKLM.Circuit.PolarWeight
 
 /-!
 # Weighted exchange with a homogeneous E8 boundary

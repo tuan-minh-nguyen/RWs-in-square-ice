@@ -1,6 +1,6 @@
-import SquareIce.TorusLimit.DKKLMOddSpinCompletionCount
-import SquareIce.TorusLimit.DKKLMReveal
-import SquareIce.TorusLimit.DKKLMTorusIsingFactors
+import SquareIce.DKKLM.Spin.OddSpinCompletionCount
+import SquareIce.DKKLM.Spin.Reveal
+import SquareIce.DKKLM.Spin.TorusIsingFactors
 
 /-!
 # Actual E8 projected even-spin and signed-edge weights

@@ -1,5 +1,5 @@
 import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
-import SquareIce.TorusLimit.DKKLMPlaneSpinLaw
+import SquareIce.DKKLM.Plane.SpinLaw
 
 /-! # Opposite signed circuits on the unpinned spin law -/
 

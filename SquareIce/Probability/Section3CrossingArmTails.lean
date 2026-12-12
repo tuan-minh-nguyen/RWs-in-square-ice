@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.DKKLMPlaneSpinLaw
+import SquareIce.DKKLM.Plane.SpinLaw
 import SquareIce.Components.ActualContinuousCircuitDefect
 import SquareIce.Components.OrderedRectangleCrossings
 
