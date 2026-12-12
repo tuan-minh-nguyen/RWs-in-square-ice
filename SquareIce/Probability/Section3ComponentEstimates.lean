@@ -20,7 +20,7 @@ the precise rectangles and continuous annuli used in the component arguments. -/
 noncomputable def section3SourceInputOfDKKLM
     (D : StationaryModel) {c β : ℝ}
     (hc : c ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
-    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 1 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
+    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
       ∀ m : ℕ, (planeSpinLaw ⟨D.π, inferInstance⟩ : Measure PlaneSpinState)
         {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
         ENNReal.ofReal ((1 - c ^ (ℓ / w)) ^ m))
@@ -44,8 +44,8 @@ noncomputable def section3SourceInputOfDKKLM
     cases g <;> simp [twoGaugeOffset]
   · intro x t d m ht
     let n := crossingN t
-    have hn : 1 ≤ n := Nat.le_floor (by linarith)
-    have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    have hn : 2 ≤ n := Nat.le_floor (by linarith)
+    have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
     let a : ℝ := (crossingProgress d x + crossingStart n d : ℤ)
     let b : ℝ := (crossingOrder d x - 24 * (n : ℤ) : ℤ)
     have heq : (48 * (n : ℝ)) / n = 48 := by

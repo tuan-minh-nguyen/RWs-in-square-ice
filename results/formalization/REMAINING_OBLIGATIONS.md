@@ -1,17 +1,12 @@
-# Remaining formalisation obligations
+# Section 6 and the main results
 
 ## Current status
 
-We work with the cited estimates as explicit hypotheses. We record their
-application to the rectangular torus limit in the
-[verification table](../../README.md#verification-status).
-We prove [Corollary 1.2 and the full moment statement](../../SquareIce/Analysis/PlanarLocalLimit.lean)
-from the same cited inputs as Section 6. Theorem 1.1 remains open.
-We verify the drift, bracket and jump estimates of Steps 1 and 2, their
-quenched versions, and the uniform approximation in Step 4. We prove
-[Steps 4 and 5](../../SquareIce/Analysis/PlanarCorrectorRemoval.lean) conditional on
-the compensated path limit in Step 3. We still have to verify the
-martingale hypotheses of Whitt's Theorem 2.1(ii) for these paths.
+We prove [Theorem 1.1 and Corollary 1.2](../../SquareIce/Analysis/PlanarLocalLimit.lean)
+on the unrestricted rectangular torus limit, under the [external assumptions](DEPENDENCIES.md).
+We prove Corollary 1.2 independently of the martingale functional central
+limit theorem. We record all [main proof checks](../../tests/square_ice/PlanarMainAudit.lean)
+separately from the checks for Section 6.
 
 ### Section 6
 
@@ -26,9 +21,10 @@ are uniform over each compact interval of sufficiently large rates.
 For [Proposition 6.9](../../SquareIce/Analysis/PlanarRateLimit.lean)
 we take the unrestricted rectangular torus limit, uniqueness of the
 colouring law of maximal entropy, the Ray–Spinka colouring limit and
-finite exploration estimates, and the DKKLM crossing, arm and signed
-circuit estimates as inputs. We derive the conditional sign law and
-local mixing for that same limit. We apply the [signed circuit bound](../../SquareIce/Analysis/PlanarUnpinnedCircuit.lean)
+finite exploration estimates, and the DKKLM crossing and conditional arm
+bounds as inputs. We derive the conditional sign law and local mixing
+for that same limit. Taking the first threshold in DKKLM (342), we prove
+the [signed circuit bound](../../SquareIce/Analysis/PlanarUnpinnedCircuit.lean)
 on the unpinned spin law. Reanchoring preserves the event that the two
 circuits have opposite signs. We prove the [matrix and scalar estimates
 at rate one](../../SquareIce/Analysis/PlanarRateComparison.lean) at the
@@ -127,11 +123,28 @@ martingale limit theorem.
 
 We verify [strong measurability](../../SquareIce/Analysis/PlanarCompensatedPath.lean)
 of the compensated paths, including the random integrated drift.
-Starting from the dyadic Brownian limit for these paths, we prove
+For each fixed augmented environment, we take the [history of the clock
+and choices](../../SquareIce/Analysis/PlanarRealTimeFiltration.lean) up to each
+time. We prove the [martingale and square martingale identities](../../SquareIce/Analysis/PlanarMartingale.lean).
+Using polarization, we verify [the compensated products](../../SquareIce/Analysis/PlanarScaledMartingale.lean).
+We check [predictability](../../SquareIce/Analysis/PlanarPredictable.lean),
+[convergence of the continuous covariations](../../SquareIce/Analysis/PlanarCovariation.lean)
+and [convergence of the expected maximal squared jump](../../SquareIce/Analysis/PlanarMartingalePath.lean).
+Applying [Whitt, Theorem 2.1(ii)](https://doi.org/10.1214/07-PS122),
+we obtain [the dyadic Brownian limit](../../SquareIce/Analysis/PlanarInvariancePrinciple.lean).
+
+Using the uniform approximation, we prove
 [the limit for the original walk](../../SquareIce/Analysis/PlanarCorrectorRemoval.lean).
 We [extend convergence to arbitrary times](../../SquareIce/Analysis/PlanarDyadicTransfer.lean)
 and [integrate out the phase and the offsets](../../SquareIce/Analysis/PlanarQipTransfer.lean).
 We then deduce the annealed limit by integration over the arrow law.
+
+We prove both limits on [the half-line](../../SquareIce/Analysis/PlanarInfiniteLimit.lean).
+For every path outside a closed set we [separate its restrictions](../../SquareIce/Analysis/PlanarHalfLine.lean)
+from the restrictions of the closed set for all sufficiently large integer
+horizons. Using the [closed-set inequality](../../SquareIce/Analysis/PlanarProjectiveLimit.lean)
+on these intervals, we obtain convergence on $D([0,\infty),\mathbb R^2)$.
+The proof allows jumps at integer endpoints.
 
 ### Corollary 1.2
 
@@ -150,45 +163,13 @@ Using the bounds on the spatial scale and the
 [time and Laplace estimates](../../SquareIce/Probability/QipMainMomentAssembly.lean),
 we verify `MainMomentStatement` for the walk started at the origin.
 
-## Remaining work
+## Remaining external results
 
-1. Prove the martingale and product martingale identities for the same
-   real-time filtration. Check square integrability and predictability.
-2. Apply [Whitt, Theorem 2.1(ii)](../../paper/main.tex#L4282) to the two
-   compensated components, with the actual integrated covariations.
-3. For an independent formalisation of external results we retain the
-   [source list](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/6dc3fb7b9fc05fbd96b2ef4ade5b1557a2c6d2bf/results/formalization/REMAINING_OBLIGATIONS.md#L1961) and the
-   [technical notes on the cited inputs](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/6dc3fb7b9fc05fbd96b2ef4ade5b1557a2c6d2bf/results/formalization/REMAINING_OBLIGATIONS.md#L92).
-   The [earlier proof routes](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/6dc3fb7b9fc05fbd96b2ef4ade5b1557a2c6d2bf/results/formalization/REMAINING_OBLIGATIONS.md#L818)
-   include results on the finite cells, the component laws and alternative
-   approaches to the main theorems. We keep the old work lists with
-   that revision.
+For unconditional statements we still need to prove the [external assumptions](DEPENDENCIES.md).
+We retain the [technical notes on the cited inputs](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/6dc3fb7b9fc05fbd96b2ef4ade5b1557a2c6d2bf/results/formalization/REMAINING_OBLIGATIONS.md#L92)
+with the revision they describe.
 
 ## Verification
 
-1. Rewrite bare imports to canonical `SquareIce.*` names. Remove any root
-  umbrella import from a source/client before adding that client to the root
-  umbrella: otherwise root self-import obscures the dependency graph. Keep
-  such imports only in private aggregate replay files.
-2. Avoid overwriting a module or duplicating named instances. Use private
-  helpers where practical. Add one independent audit in `tests/square_ice/`,
-  register it once in `scripts/verify_square_ice_additions.py`, and retain
-  original `SOLUTION.md`, reproduction source and manifest hashes.
-3. Run the complete build and registry:
-
-   ```bash
-   export TMPDIR="$PWD/.scratch/tmp"
-   python3 scripts/build_square_ice.py --incremental
-   python3 scripts/verify_square_ice_additions.py --jobs 2
-   ```
-
-   Read actual exit codes and diagnostics; empty output alone is not success.
-   Keep failed logs and identify fixes. An intermediate passing count must not
-   be reported after a later integration failed.
-4. Use only Lean 4.33.1 and pinned Mathlib
-   `0df444a360eaa60ab8c11dca51a86af692955474`. Do not upgrade or use foreign
-   OLEans. Every cached build is labelled cache-assisted, never from-empty.
-5. For ported public source, record repository, immutable 40-character commit,
-  exact source path, license and source/toolchain compatibility. Read the proof body and
-  retain its hypotheses. For mathematical sources, inspect the original
-  statement in the manuscript rather than introducing its label as an axiom.
+We describe the pinned dependencies and the complete checks in the
+[build instructions](../../README.md#reproducing-the-checks).

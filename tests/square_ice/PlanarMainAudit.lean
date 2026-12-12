@@ -1,6 +1,5 @@
 import SquareIce.Analysis.PlanarDriftOffset
 import SquareIce.Analysis.PlanarLocalLimit
-import SquareIce.Analysis.PlanarCorrectorRemoval
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -106,26 +105,6 @@ set_option warningAsError true
 -- PlanarCovariance
 #print axioms SquareIce.FiniteCell.ShortInterval.planar_normalized_identity_covariance
 
--- PlanarLocalLimit
-#print axioms SquareIce.FiniteCell.ShortInterval.rectangular_annealed_second_moments
-
--- PlanarCorrectorMaximum
-#print axioms SquareIce.FiniteCell.ShortInterval.commonCorrectorEvent_le
-
--- PlanarCorrectorSummability
-#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_corrector_event
-#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_corrector_maximum
-
--- PlanarCorrectorExit
-#print axioms SquareIce.FiniteCell.ShortInterval.commonVector_qmart
-#print axioms SquareIce.FiniteCell.ShortInterval.common_exit_subset
-#print axioms SquareIce.FiniteCell.ShortInterval.common_walk_comparison
-
--- PlanarCorrectorComparison
-#print axioms SquareIce.FiniteCell.ShortInterval.eventually_one_le_planarSpatialScale
-#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_walk_comparison
-#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_remove_corrector
-
 -- PlanarCurrentClock
 #print axioms SquareIce.FiniteCell.ShortInterval.currentScore_at_time
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_currentScore_of_forward_excess
@@ -157,6 +136,10 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_energy_le
 #print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_energy_probability
 
+-- PlanarDriftMaximal
+#print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_divergence_probability
+#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_max_probability
+
 -- PlanarCurrentSummability
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_current_tails
 
@@ -165,13 +148,26 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_qfreed
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_qfreed_energy
 
--- PlanarDriftMaximal
-#print axioms SquareIce.FiniteCell.ShortInterval.common_clipped_divergence_probability
-#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_max_probability
-
 -- PlanarDriftSummability
 #print axioms SquareIce.FiniteCell.ShortInterval.commonJumpDrift_coordinate
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_drift
+
+-- PlanarCorrectorExit
+#print axioms SquareIce.FiniteCell.ShortInterval.commonVector_qmart
+#print axioms SquareIce.FiniteCell.ShortInterval.common_exit_subset
+#print axioms SquareIce.FiniteCell.ShortInterval.common_walk_comparison
+
+-- PlanarCorrectorMaximum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCorrectorEvent_le
+
+-- PlanarCorrectorSummability
+#print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_corrector_event
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_corrector_maximum
+
+-- PlanarCorrectorComparison
+#print axioms SquareIce.FiniteCell.ShortInterval.eventually_one_le_planarSpatialScale
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_walk_comparison
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_planar_remove_corrector
 
 -- PlanarDriftQuenched
 #print axioms SquareIce.FiniteCell.ShortInterval.summable_planar_vector_drift
@@ -206,6 +202,78 @@ set_option warningAsError true
 -- PlanarCorrectorRemoval
 #print axioms SquareIce.FiniteCell.ShortInterval.qip_of_compensated_limit
 
+-- PlanarCompensatedAdd
+#print axioms SquareIce.FiniteCell.ShortInterval.commonGradient_add
+#print axioms SquareIce.FiniteCell.ShortInterval.commonSignedJump_add
+#print axioms SquareIce.FiniteCell.ShortInterval.commonJumpDrift_add
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedSum_add
+#print axioms SquareIce.FiniteCell.ShortInterval.diagonal_jumpDatum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedSum_diagonal
+
+-- PlanarCovariation
+#print axioms SquareIce.FiniteCell.ShortInterval.continuous_dyadicCovariation
+#print axioms SquareIce.FiniteCell.ShortInterval.dyadicCovariation_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.variation_dyadicCovariation
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_dyadicCovariation
+#print axioms SquareIce.FiniteCell.ShortInterval.dyadicCovariation_jump_condition
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_dyadicCovariation_convergence
+
+-- PlanarMartingalePath
+#print axioms SquareIce.FiniteCell.ShortInterval.continuous_commonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.commonCompensatedPath_cadlag
+#print axioms SquareIce.FiniteCell.ShortInterval.dyadicMartingale_zero
+#print axioms SquareIce.FiniteCell.ShortInterval.dyadicMartingale_cadlag
+#print axioms SquareIce.FiniteCell.ShortInterval.dyadicMaxJumpSquare_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_dyadic_jump_limit_all
+
+-- PlanarRealTimeFiltration
+#print axioms SquareIce.FullPlaneWalk.realTimeStratumPast_eq_completedJump
+#print axioms SquareIce.FullPlaneWalk.realTimePreStoppingMeasurableSpace_mono
+#print axioms SquareIce.FullPlaneWalk.stronglyMeasurable_realTimeWalk_of_strata
+
+-- PlanarRealTimeProjection
+#print axioms SquareIce.FullPlaneWalk.martingale_realTimeWalk_of_projection
+
+-- PlanarCurrentMartingale
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.stronglyAdapted_qfbForwardResidual
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbForwardResidual_zero
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.memLp_qfbForwardResidual
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.martingale_qfbForwardResidual
+
+-- PlanarStoppedSquare
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.integrable_qfbStoppedSquare
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.qfbStoppedSquare_eq_condExp_terminal
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.integrable_qfbForwardResidual_sq_sub
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.condExp_qfbStoppedSquare_sub
+
+-- PlanarCurrentSquare
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.stronglyAdapted_qfbCurrentOccupation
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.martingale_qfbForwardResidual_sq_sub
+
+-- PlanarMartingale
+#print axioms SquareIce.FiniteCell.ShortInterval.martingale_commonCompensatedSum
+#print axioms SquareIce.FiniteCell.ShortInterval.memLp_commonCompensatedSum
+#print axioms SquareIce.FiniteCell.ShortInterval.martingale_commonCompensatedSum_sq_sub
+
+-- PlanarScaledMartingale
+#print axioms SquareIce.FiniteCell.ShortInterval.planarCoordinate_dyadicMartingale
+#print axioms SquareIce.FiniteCell.ShortInterval.martingale_dyadicMartingale
+#print axioms SquareIce.FiniteCell.ShortInterval.memLp_dyadicMartingale
+#print axioms SquareIce.FiniteCell.ShortInterval.martingale_dyadicMartingale_mul_sub
+#print axioms SquareIce.FiniteCell.ShortInterval.integrable_dyadicCovariation
+#print axioms SquareIce.FiniteCell.ShortInterval.stronglyAdapted_dyadicCovariation
+
+-- PlanarPredictable
+#print axioms SquareIce.FullPlaneWalk.isStronglyPredictable_of_continuous
+
+-- PlanarInvariancePrinciple
+#print axioms SquareIce.FiniteCell.ShortInterval.ae_compensated_brownian_limit
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_invariance_principle
+
+-- PlanarLocalLimit
+#print axioms SquareIce.FiniteCell.ShortInterval.rectangular_annealed_second_moments
+#print axioms SquareIce.FiniteCell.ShortInterval.rectangular_quenched_invariance_principle
+
 #print axioms SquareIce.FiniteCell.ShortInterval.measurable_clock_count
 #print axioms SquareIce.FiniteCell.ShortInterval.phaseOffsetMap_surjective
 #print axioms SquareIce.FiniteCell.ShortInterval.measurable_phaseOffsetMap
@@ -214,3 +282,82 @@ set_option warningAsError true
 #print axioms SquareIce.Probability.expMeasure_laplace
 #print axioms SquareIce.Probability.stoppedExponential_step
 #print axioms SquareIce.Probability.exponential_crossing_le
+
+-- Full paths and the hypotheses used on the rectangular limit
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.extendTimeChange_apply
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.extendTimeChange_of_lt
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.edist_toNNReal_horizon
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.restrict_scaledInfinitePath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.restrict_infinitePath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.InfinitePath.eventually_notMem_closure_restrict
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_of_restrictions
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_infinitePath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.infiniteHorizonQIP_of_qip
+#print axioms SquareIce.FiniteCell.ShortInterval.OppositeCircuitBound.signed_circuit_of_arm_bound
+
+-- We check the conclusion of Theorem 1.1 and the entries in Corollary 1.2
+-- directly with a single function of the real time parameter.
+open Filter MeasureTheory Set
+open SquareIce.FullPlaneWalk
+open scoped NNReal Topology Matrix Matrix.Norms.L2Operator
+open SquareIce.CellGrid.Rect
+open SquareIce.InfiniteVolume PhaseAugmented StationaryCellTrial
+open SquareIce.FiniteCell.Grid
+open SquareIce.TorusLimit SquareIce.TorusLimit.M7 SquareIce.TorusLimit.Entropy
+open SquareIce.TorusLimit.CommonLimitConstruction
+open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
+open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
+open SquareIce.OrderedRectangleCrossings
+open SquareIce.RaySpinka.FiniteNativeLawBridge
+open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
+open SquareIce.ComponentBandBridge.RealRadiusCutoff
+open SquareIce.Analysis.RealPlanarTransverseScale SquareIce.Analysis.RealPlanarSourceNormalization
+open SquareIce.FullPlaneWalk.QuenchedJ1
+
+namespace SquareIce.FiniteCell.ShortInterval
+
+example
+    (H : RectangularTorusLimitInput)
+    (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (μ : ProbabilityMeasure ProperColoring)
+    (hμ : IsMaxEntropyColoringLaw boxTopologicalEntropy μ)
+    (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
+    (hb : 0 < b) (hb₁ : b < 1)
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
+    {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
+    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
+      ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
+        {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
+        ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ m))
+    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
+        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
+          (planeSpinLaw H.law : Measure PlaneSpinState) E)
+    (hWhitt : ∃ M, WhittPlanarFCLT M) :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ∃ (a : ℝ → ℝ) (C : ℝ) (M : StandardPlanarBrownianModel), 1 < C ∧
+      (∀ T : ℝ, 2 ≤ T → 0 < a T ∧
+        C⁻¹ * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ) ≤ a T ∧
+        a T ≤ C * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ)) ∧
+      (∀ᵐ ω ∂(H.law : Measure Environment), TendstoInDistribution
+        (fun (T : ℝ≥0) z => scaledInfinitePath T (a T) 0 z)
+        atTop M.infinitePath (fun _ => independentQuenchedLaw ω 0) M.P) ∧
+      TendstoInDistribution
+        (fun (T : ℝ≥0) z => scaledInfinitePath T (a T) 0 (z.1, z.2.2))
+        atTop M.infinitePath (fun _ => independentAnnealedLaw D 0) M.P ∧
+      ∀ i j, Tendsto (fun T : ℝ≥0 =>
+        normalizedFullPlaneAnnealedSecondMomentEntry D 0 (a T) T i j)
+        atTop (𝓝 (if i = j then 1 else 0)) := by
+  intro D
+  obtain ⟨T₀, C, _, hC, hbnd, ⟨M, hq, ha⟩, ⟨_, _, _, hcov⟩⟩ :=
+    rectangular_quenched_invariance_principle H U μ hμ hlim hN₀ hB hc hb hb₁
+      hexplore hp hβ hcross harm hWhitt
+  refine ⟨planarSpatialScale D T₀, C, M, hC, hbnd, hq, ha, ?_⟩
+  intro i j
+  simpa only [paperSpatialScale_planarAmplitude] using hcov i j
+
+end SquareIce.FiniteCell.ShortInterval

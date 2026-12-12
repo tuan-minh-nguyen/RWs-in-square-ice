@@ -1,10 +1,11 @@
-import SquareIce.Analysis.PlanarOccupationAndDrift
+import SquareIce.Analysis.PlanarInfiniteLimit
+import SquareIce.Analysis.PlanarInvariancePrinciple
 import SquareIce.Analysis.PlanarCovariance
 import SquareIce.Probability.QipMainMomentAssembly
 import SquareIce.Analysis.PlanarNormalization
 import SquareIce.Analysis.PlanarRateLimit
 
-/-! # Propositions 6.12, 6.13 and Lemma 6.14 for the unrestricted rectangular torus limit -/
+/-! # The main theorems and Section 6 on the rectangular torus limit -/
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -37,22 +38,20 @@ variable
     {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
     (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
-    {p β δ : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β) (hδ : 0 < δ)
-    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 1 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
+    {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
+    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
       ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
         {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
         ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ m))
     (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
-      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ), (planeSpinLaw H.law : Measure PlaneSpinState)
-        {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)} ≤
-        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)))
-    (hcircuit : ∀ (x : ℝ × ℝ) (a : ℝ), 4 ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
-      ∀ E : Set PlaneSpinState,
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
-        ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
-          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ))
+      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
+        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
+          (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
 
 /-- We use the same DKKLM and Ray–Spinka inputs as in Proposition 6.9.
 We derive the local bounds on the rectangular limit without assuming
@@ -75,7 +74,7 @@ theorem exists_rectangular_local_estimates :
             PlanarLocalEstimates D (r := r) (by positivity) R s C (Real.log r ^ (-a)) p := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
-    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact exists_planar_local_estimates plane S hS P hmix
 
@@ -86,7 +85,7 @@ theorem exists_rectangular_occupation_and_drift :
     PlanarOccupationAndDrift D := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
-    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact planar_occupation_and_drift plane S hS P hmix
 
@@ -109,7 +108,7 @@ theorem exists_rectangular_normalization :
           (c * 2 ^ n * occupationScale D A n)) (fun _ => 1) atTop (Icc 1 2) := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
-    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
   exact ⟨T₀, C, hT, hC, h, fun _ => tendstoUniformlyOn_planarSpatialScale_ratio plane S hS P hmix T₀,
@@ -128,7 +127,7 @@ theorem rectangular_annealed_second_moments :
       MainMomentStatement (fullPlaneAnnealedSecondMoment D 0) := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
-    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   have hcov := planar_normalized_identity_covariance plane S hS P hmix
   constructor
@@ -150,5 +149,28 @@ theorem rectangular_annealed_second_moments :
       planarSpatialScale plane.model 0 T ^ 2 ≤ C' * _
     rw [planarSpatialScale_eq _ ht ht]
     exact hscale T ht'
+
+/-- Theorem 1.1 on the rectangular torus limit. We choose a single
+deterministic scale for the quenched limit, the annealed limit and the
+covariance in Corollary 1.2. In addition to the inputs of Section 6 we
+assume the martingale functional central limit theorem of Whitt. -/
+theorem rectangular_quenched_invariance_principle
+    (hWhitt : ∃ M, WhittPlanarFCLT M) :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ∃ T₀ C : ℝ, 2 ≤ T₀ ∧ 1 < C ∧
+      (∀ T : ℝ, 2 ≤ T → 0 < planarSpatialScale D T₀ T ∧
+        C⁻¹ * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ) ≤ planarSpatialScale D T₀ T ∧
+        planarSpatialScale D T₀ T ≤ C * Real.sqrt T * Real.log T ^ (1 / 4 : ℝ)) ∧
+      InfiniteHorizonQIP D (planarSpatialScale D T₀) ∧
+      qip D (planarAmplitude D T₀) := by
+  intro D
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+  rw [show D = plane.model from he.symm]
+  obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
+  obtain ⟨M, whitt⟩ := hWhitt
+  have hq := planar_invariance_principle plane S hS P hmix M whitt T₀
+  exact ⟨T₀, C, hT, hC, h,
+    infiniteHorizonQIP_of_qip hq (paperSpatialScale_planarAmplitude plane.model T₀), hq⟩
 
 end SquareIce.FiniteCell.ShortInterval
