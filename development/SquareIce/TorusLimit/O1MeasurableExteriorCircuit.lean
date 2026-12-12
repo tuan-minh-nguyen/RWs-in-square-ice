@@ -2,6 +2,7 @@ import SquareIce.TorusLimit.O1ExteriorComponentInvariance
 import SquareIce.TorusLimit.O1PhysicalNesting
 import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
 import SquareIce.TorusLimit.MeasurableFiniteCircuitParent
+import SquareIce.TorusLimit.MeasurablePlanarExteriorSelection
 
 /-!
 Unelaborated source draft. A valid ordered exterior list is a finite-height

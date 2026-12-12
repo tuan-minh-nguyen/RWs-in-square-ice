@@ -1,4 +1,5 @@
 import SquareIce.TorusLimit.DKKLMIntermediateLevelSeparation
+import SquareIce.TorusLimit.PartialCircuitBlocking
 import SquareIce.Components.ActualContinuousCircuitDefect
 
 /-! # Exterior selection of a positive circuit

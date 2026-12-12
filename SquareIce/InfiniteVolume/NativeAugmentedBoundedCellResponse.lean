@@ -34,7 +34,6 @@ open SquareIce.InfiniteVolume.StationaryModel
 open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier
 open SquareIce.InfiniteVolume.PhaseAugmented
 open SquareIce.InfiniteVolume.StationaryCellTrial
-open SquareIce.Probability
 open CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response CellGrid.Rect
 open SquareIce.InfiniteVolume.StationaryCellTrial.NativeTiledTrialU4
 

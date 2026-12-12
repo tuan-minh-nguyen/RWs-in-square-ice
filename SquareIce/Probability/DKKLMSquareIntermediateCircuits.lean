@@ -5,6 +5,8 @@ import SquareIce.Analysis.ReversibleHeightSource
 import SquareIce.Components.ActualContinuousCircuitDefect
 import SquareIce.TorusLimit.PlanarLocality
 import SquareIce.TorusLimit.E8PlanarHeightFibre
+import SquareIce.TorusLimit.SignedCircuitEvents
+import SquareIce.TorusLimit.WiredRadiusCalibration
 import SquareIce.Components.ComponentTranslation
 import Mathlib.Topology.Homeomorph.Lemmas
 
