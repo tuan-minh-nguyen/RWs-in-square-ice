@@ -1,25 +1,16 @@
 import SquareIce.RaySpinka.Exploration.GenuineExplorationLawM2
-import SquareIce.RaySpinka.Exploration.PositiveSecondChildTrace
 import SquareIce.RaySpinka.FiniteAlternating
 
 /-!
-# Initial-domain conditioning for a genuine revealed outermost loop
+# Conditioning on the first outermost loop
 
-This module identifies Ray--Spinka's finite alternating-boundary height law
-with the uniform interior law on a source boundary circuit.  It then
-conditions that actual initial law on the complete observation consisting of
-an outermost eligible circuit, its integer level, and the fixed remaining
-shell.  Restriction to the free child interior uses the existing
-`shellChildEquiv` without modification.
+Using the alternating boundary condition, we identify the initial
+height law with the uniform law in the interior. We condition on the
+first outermost loop, its height and all values outside its interior.
+We assume that this loop remains outermost at the same level after
+every admissible resampling of the interior.
 
-A fibre-stability hypothesis is kept explicit: after arbitrary admissible
-resampling of the child interior, the specified circuit must remain an
-outermost eligible child at the same level.  No reflection argument is used to
-justify it.  The companion client proves this hypothesis for a nontrivial
-radius-six/radius-four source configuration.
-
-Primary source: Ray--Spinka, arXiv:2004.00028v1, Section 3.1
-(`3color_bernoulli.tex`, lines 465--471) and Section 4.1 (lines 553--565).
+See Ray–Spinka, arXiv:2004.00028v1, §§3.1 and 4.1.
 -/
 
 open scoped BigOperators ENNReal
@@ -101,8 +92,8 @@ theorem uniformHeight01Law_map_initialInteriorEquiv
     [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)] :
     (uniformHeight01Law γ.enclosed hD).map (initialInteriorEquiv γ a ha hγ) =
       interiorUniformLaw γ a 0 := by
-  letI := height01Fintype γ.enclosed hD
-  letI : Nonempty (Height01 γ.enclosed) :=
+  let := height01Fintype γ.enclosed hD
+  let : Nonempty (Height01 γ.enclosed) :=
     ⟨(heightColorEquiv γ.enclosed hD).symm
       (alternatingSquareLatticeColoring γ.enclosed (by decide))⟩
   let e := initialInteriorEquiv γ a ha hγ
@@ -345,8 +336,8 @@ lemma uniformPmfMeasure_map_subtype_condition
       (PMF.uniformOfFintype α).toMeasure[|{x | p x}] := by
   classical
   ext s hs
-  letI := Fintype.ofFinite (Subtype.val ⁻¹' s : Set (Subtype p))
-  letI := Fintype.ofFinite (({x | p x} ∩ s : Set α))
+  let := Fintype.ofFinite (Subtype.val ⁻¹' s : Set (Subtype p))
+  let := Fintype.ofFinite (({x | p x} ∩ s : Set α))
   rw [Measure.map_apply hval hs]
   rw [PMF.toMeasure_uniformOfFintype_apply _ (hs.preimage hval)]
   rw [ProbabilityTheory.cond_apply hp]
@@ -394,8 +385,8 @@ theorem revealedLoopConditionedLaw_toMeasure
     (revealedLoopConditionedLaw γ δ a ha hγ h₀ hδ).toMeasure =
       (uniformHeight01Law γ.enclosed hD).toMeasure[|
         {h | RevealedOuterLoop γ δ a ha hγ h₀ hδ h}] := by
-  letI := height01Fintype γ.enclosed hD
-  letI : Nonempty (Height01 γ.enclosed) :=
+  let := height01Fintype γ.enclosed hD
+  let : Nonempty (Height01 γ.enclosed) :=
     ⟨(heightColorEquiv γ.enclosed hD).symm
       (alternatingSquareLatticeColoring γ.enclosed (by decide))⟩
   have hval : Measurable (Subtype.val : RevealedFiber γ δ a ha hγ h₀ hδ →

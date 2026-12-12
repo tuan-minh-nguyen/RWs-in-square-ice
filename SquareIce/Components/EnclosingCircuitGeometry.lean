@@ -104,7 +104,7 @@ lemma toReal_mem_agreementCircuitPolygon_boundary_of_mem
     {h : Lattice → ℤ} {κ : ℤ} {γ : List Lattice}
     (C : SignedAgreementCircuit h κ γ) {z : Lattice} (hz : z ∈ γ) :
     Pick.toReal z ∈ (agreementCircuitPolygon C).boundary := by
-  letI : NeZero γ.dropLast.length := ⟨by
+  let : NeZero γ.dropLast.length := ⟨by
     simp only [List.length_dropLast, ne_eq]
     have := C.2.2.2
     omega⟩

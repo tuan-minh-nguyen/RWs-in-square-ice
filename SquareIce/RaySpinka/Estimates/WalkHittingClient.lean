@@ -67,13 +67,5 @@ theorem firstInsideZeroHeightProbability_lower (N' : ℕ) :
       exact (uniformWalkLaw (zeroHeightWalkLength N')).toOuterMeasure.mono
         (walkReturn_subset_firstInsideZeroHeightEvent N')
 
-/-- A nontrivial finite instance: with `N' = 2`, the corrected time is four,
-and the strong first-inside exact-zero event has probability at least `1/4`. -/
-theorem firstInsideZeroHeightProbability_two :
-    (1 : ℝ) / 4 ≤ firstInsideZeroHeightProbability 2 := by
-  have h := firstInsideZeroHeightProbability_lower 2
-  norm_num [zeroHeightWalkLength] at h ⊢
-  exact h
-
 end
 end SquareIce.RaySpinka

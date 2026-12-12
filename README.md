@@ -83,7 +83,7 @@ We use Lean 4.33.1 with the dependencies pinned in
 | [Proposition 3.9 · Band moments](paper/main.tex#L1294) | **Formalised from cited inputs.** We prove the $2p$-moment bounds for real bands and cumulative cutoffs of the filled planar region, with constants uniform over all faces. [Lean](SquareIce/Components/RealPlanarRadiusMoments.lean) |
 | [Corollary 3.10 · Cutoff covariance range](paper/main.tex#L1327) | **Formalised for the square-ice limit.** Using invariance under bounded-component flips, we prove that the conditional and unconditional mean of the product vanish at separations greater than the planar-radius cutoff. [Lean](SquareIce/Components/EvenTorusPlanarRadiusIndependence.lean) |
 | [Proposition 3.11 · Local reconstruction](paper/main.tex#L1460) | **Formalised from cited inputs.** We recover the real-annulus event and, on that event, the planar component, its fill, its radius and its potential from the phase and the arrows in the observation box. We obtain the conditional failure bound at either phase from the cited continuous arm estimate. [Lean](SquareIce/Components/PhaseLocalReconstruction.lean) |
-| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from explicit inputs.** Using [two annulus estimates for a single height](SquareIce/RaySpinka/Section3ColoringLimit.lean#L76-L88), we construct one exploration satisfying both conditional bounds and prove the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L104-L112) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
+| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from explicit inputs.** Using [two annulus estimates for a single height](SquareIce/RaySpinka/Section3ColoringLimit.lean#L76-L89), we construct one exploration satisfying both conditional bounds and prove the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L105-L113) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
 | [Proposition 4.1 · Resolvent representation of the massive response](paper/main.tex#L1692) | **Formalised for a stationary arrow law with almost surely finite components.** We identify the full corrector on the checkerboard-phase law with the lift of the resolvent corrector and obtain the factor of two in the response. [Lean](SquareIce/InfiniteVolume/PhaseFullMassiveResponse.lean) |
 | [Proposition 4.2 · Massive response](paper/main.tex#L1716) | **Formalised on the checkerboard-phase law.** We prove the variational formula and inverse-square-root bound for the bounded skew-adjoint operators in the proposition. From the masked height increments of Section 3, we obtain strong convergence of the planar-radius stream operators and convergence of the forcing and response at fixed positive mass. [Response](SquareIce/InfiniteVolume/PhaseMassiveStreamResponse.lean) · [Planar-radius limit](SquareIce/InfiniteVolume/PlanarRadiusMassiveStreamLimit.lean) |
 | [Lemma 4.3 · Two stream estimates](paper/main.tex#L1752) | **Formalised on the checkerboard-phase law.** We prove the centered-height and height-increment bounds for fourth-integrable inputs. The operator agrees with the bounded-stream definition on their common domain. [Lean](SquareIce/InfiniteVolume/PhaseStreamEstimates.lean) |
@@ -165,13 +165,13 @@ and Chandgotia, Peled, Sheffield and Tassy,
 
 **Finite exploration.** For Theorem 1.1 and Corollary 1.2 we accept the two
 conditional bounds in the table for one exploration with uniform constants.
-For Proposition 3.12 we [derive both bounds](SquareIce/RaySpinka/Section3ColoringLimit.lean#L94-L101)
+For Proposition 3.12 we [derive both bounds](SquareIce/RaySpinka/Section3ColoringLimit.lean#L95-L102)
 from [two annulus estimates](SquareIce/RaySpinka/README.md#the-two-annulus-estimates)
 corresponding to Ray–Spinka, Proposition 4.1,
 [(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1) and
 [(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2).
-For the upper bound we still need to compare the maximal domains in Lean
-with the simple level loops in (4.1).
+We prove the comparisons for [loops meeting the annulus](SquareIce/RaySpinka/Estimates/AnnulusCount.lean#L71)
+and [loops contained in the annulus](SquareIce/RaySpinka/Estimates/LoopDomain.lean#L127).
 
 ### Crossing and arm estimates
 

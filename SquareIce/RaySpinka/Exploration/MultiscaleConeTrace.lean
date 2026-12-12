@@ -1,4 +1,5 @@
-import SquareIce.RaySpinka.Estimates.RepeatedOuterLossFiber
+import SquareIce.RaySpinka.Estimates.TwoStep
+import SquareIce.RaySpinka.Estimates.RepeatedOuterLoss
 
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
@@ -6,14 +7,10 @@ set_option maxRecDepth 4000
 /-!
 # Arbitrarily long genuine cone traces and their exact scale loss
 
-The radius-ten calculation in `RaySpinkaRepeatedOuterLoss` is generalized to
-an arbitrary observed Manhattan cone.  At radius `2*N`, the genuine recursive
-outermost trace has `N-1` children, with enclosed diamonds of radii
-`2*N-2, ..., 2`.  The sum of the actual dyadic-domain decrements along this
-chain is exactly the parent's enclosed dyadic exponent.
-
-This is deterministic full-plane height geometry.  No probability law,
-independence statement, or arm upper bound is asserted here.
+For a Manhattan cone of radius $2N$, we identify the first $N-1$
+children as the diamonds of radii $2N-2, \ldots, 2$. We prove that
+the sum of the successive dyadic decrements equals the enclosed dyadic
+exponent of the initial diamond.
 -/
 
 open scoped BigOperators ENNReal

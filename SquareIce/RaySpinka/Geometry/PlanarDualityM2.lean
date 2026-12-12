@@ -107,7 +107,7 @@ lemma ordinaryAdjacent_iff_coords {v w : Vertex} : OrdinaryAdjacent v w ↔
     (w.1 = v.1 + 1 ∧ w.2 = v.2) ∨ (v.1 = w.1 + 1 ∧ v.2 = w.2) ∨
     (w.1 = v.1 ∧ w.2 = v.2 + 1) ∨ (v.1 = w.1 ∧ v.2 = w.2 + 1) := by
   simp only [OrdinaryAdjacent, SquareIce.ColoringAdjacent, SquareIce.east,
-    SquareIce.north, Prod.ext_iff, Prod.fst_add, Prod.snd_add]
+    SquareIce.north, Prod.ext_iff]
   omega
 
 lemma eq_zero_or_one_of_int_eq_pm {a : ℤ} {t : ℝ} (ht : t ∈ Set.Icc 0 1)
@@ -217,7 +217,7 @@ theorem eq_cross_endpoint_of_mem_segment_of_integral_coordinate
     simp [ht0]
   · right
     apply Prod.ext <;>
-      simp_all [toPlane, Prod.fst_add, Prod.snd_add, smul_eq_mul]
+      simp_all [toPlane]
 
 /-- An ordinary unit segment and a diagonal unit segment meet only at a
  diagonal endpoint. This is the local non-crossing part of DCHLRR duality. -/
@@ -513,14 +513,14 @@ theorem crossingIn_gt_iff_ge_succ {V : Type*} (D A B : Set V)
     (r : V → V → Prop) (h : V → ℤ) (m : ℤ) :
     CrossingIn D A B r h {t | m < t} ↔
       CrossingIn D A B r h {t | m + 1 ≤ t} :=
-  crossingIn_congr (fun t => by simp only [Set.mem_setOf_eq]; omega)
+  crossingIn_congr (fun t => by simp only [Set.mem_ofPred_eq]; omega)
 
 /-- Integer strict-threshold rewrite `h < m ↔ h ≤ m-1`. -/
 theorem crossingIn_lt_iff_le_pred {V : Type*} (D A B : Set V)
     (r : V → V → Prop) (h : V → ℤ) (m : ℤ) :
     CrossingIn D A B r h {t | t < m} ↔
       CrossingIn D A B r h {t | t ≤ m - 1} :=
-  crossingIn_congr (fun t => by simp only [Set.mem_setOf_eq]; omega)
+  crossingIn_congr (fun t => by simp only [Set.mem_ofPred_eq]; omega)
 
 /-- The boundary inequalities in Lemma 2.4(ii), at a fixed configuration and
 integer `k`. The four arcs retain their separate names, including endpoints. -/
@@ -535,7 +535,7 @@ theorem horizontalGe_one_mem_iff {V : Type*} [Fintype V]
     h ∈ horizontalGe (M := M) Q 1 ↔
       CrossingIn Q.D Q.ab Q.cd Q.horizontalRel h.1 {t : ℤ | 0 < t} := by
   unfold horizontalGe HeightCrossing CrossingIn
-  exact crossingIn_congr (fun t => by simp only [Set.mem_ofPred_eq])
+  exact crossingIn_congr (fun t => Iff.rfl)
 
 /-- At level zero `verticalLe 0` needs no threshold change. -/
 theorem verticalLe_zero_mem_iff {V : Type*} [Fintype V]
@@ -804,7 +804,7 @@ def diamondQuad : Quad DiamondVertex where
 lemma diamond_boundarySeparated_zero :
     BoundarySeparated diamondQuad diamondHom.1 0 := by
   constructor <;> intro v hv <;> fin_cases v <;>
-    simp_all [BoundarySeparated, diamondQuad, diamondHom, diamondHeight,
+    simp_all [diamondQuad, diamondHom, diamondHeight,
       da, db, dc, dd, du, do', dw, dv]
 
 /-- The concrete diagonal crossing is `u → o → w`, all of height two. -/
@@ -868,6 +868,6 @@ theorem diamond_level_collapse_needs_parity :
   refine ⟨diamond_admissible, diamond_boundarySeparated_zero, by decide, ?_,
     diamond_not_diagonal_eq_one_crossing⟩
   have hc := diamond_diagonal_gt_zero_crossing
-  exact (crossingIn_congr (fun t : ℤ => by simp only [Set.mem_setOf_eq]; omega)).mp hc
+  exact (crossingIn_congr (fun t : ℤ => by simp only [Set.mem_ofPred_eq]; omega)).mp hc
 
 end SquareIce.RaySpinka.PlanarDuality

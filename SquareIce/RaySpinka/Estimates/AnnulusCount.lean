@@ -1,4 +1,4 @@
-import SquareIce.RaySpinka.Estimates.EnclosingBoundaries
+import SquareIce.RaySpinka.Geometry.OutermostDiagonal
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -6,9 +6,8 @@ set_option warningAsError true
 /-!
 # Essential boundaries intersecting a dyadic annulus
 
-We assume the bound in Ray–Spinka, Proposition 4.1, (4.1), for the first $n$
-maximal essential boundaries. We need only the case where all these
-boundaries intersect the annulus.
+We compare the successive maximal domains with the outermost simple
+diagonal level loops in Ray–Spinka, Proposition 4.1, (4.1).
 -/
 
 open SquareIce InfiniteVolume ProbabilityTheory
@@ -18,57 +17,61 @@ open FiniteHeight FiniteColoringModel MaximalEvenDomain Coupling EvenDomainPaddi
 
 variable {E D : Finset Lattice} {k a n q : ℕ} {L : ℤ}
 
-/-- We count the first $n$ successive maximal boundaries, requiring each
-one to enclose the box of radius $k+1$ and meet the annulus of radii
-$k$ and $2^a k$. -/
-def IntersectsAnnulus (k a : ℕ) (y : Height01 E) : ℕ → Finset Lattice → ℤ → Prop
-  | 0, _, _ => True
-  | n + 1, D, L => ∃ J K, Next y D L J K ∧ vertexBox 0 (k + 1) ⊆ J ∧
-      (∃ z ∈ bd J, z ∈ vertexBox 0 (2 ^ a * k) ∧ z ∉ vertexBox 0 k) ∧
-      IntersectsAnnulus k a y n J K
+open DiagonalLoop
 
-private theorem boundary_meets {r R : ℕ} (hkr : k < r) (hin : vertexBox 0 r ⊆ D)
-    (hout : ¬ vertexBox 0 R ⊆ D) :
-    ∃ v ∈ bd D, v ∈ vertexBox 0 R ∧ v ∉ vertexBox 0 k := by
-  classical
-  let S := vertexBox 0 R \ D
-  let dist := fun z : Lattice => z.1.natAbs + z.2.natAbs
-  have hS : S.Nonempty := by
-    obtain ⟨w, hw, hn⟩ := Finset.not_subset.mp hout
-    exact ⟨w, Finset.mem_sdiff.mpr ⟨hw, hn⟩⟩
-  obtain ⟨⟨x, y⟩, hw, hm⟩ := Finset.exists_min_image S dist hS
-  obtain ⟨ho, hd⟩ := Finset.mem_sdiff.mp hw
-  have hi : (x, y) ∉ vertexBox 0 r := fun h => hd (hin h)
-  have hp : ∃ v : Lattice, ColoringAdjacent v (x, y) ∧ v ∈ vertexBox 0 R ∧
-      v ∉ vertexBox 0 k ∧ dist v < dist (x, y) := by
-    simp only [dist, vertexBox, Finset.mem_product, Finset.mem_Icc,
-      Prod.fst_zero, Prod.snd_zero] at ho hi ⊢
-    rcases lt_trichotomy x 0 with hx | hx | hx
-    · exact ⟨(x + 1, y), Or.inr (Or.inl rfl), by dsimp; omega⟩
-    · by_cases hy : y < 0
-      · exact ⟨(x, y + 1), Or.inr (Or.inr (Or.inr rfl)), by dsimp; omega⟩
-      · exact ⟨(x, y - 1), Or.inr (Or.inr (Or.inl (by simp [north]))), by dsimp; omega⟩
-    · exact ⟨(x - 1, y), Or.inl (by simp [east]), by dsimp; omega⟩
-  obtain ⟨v, he, hv, hv', hdist⟩ := hp
-  have hvD : v ∈ D := by
-    by_contra hn
-    exact hdist.not_ge (hm v (Finset.mem_sdiff.mpr ⟨hv, hn⟩))
-  exact ⟨v, mem_bd_iff.mpr ⟨hvD, _, hd, he⟩, hv, hv'⟩
-
-/-- If the last domain contains the larger inner box, then all previous
-boundaries intersect the annulus. -/
-private theorem meets {y : Height01 E} (hkr : k < 2 ^ q)
-    (hout : ¬ vertexBox 0 (2 ^ a * k) ⊆ D) (h : HasEssentialBoundaries q y n D L) :
-    vertexBox 0 (2 ^ q) ⊆ D ∧ IntersectsAnnulus k a y n D L := by
+private theorem contains_box {y : Height01 E} (h : HasEssentialBoundaries q y n D L) :
+    vertexBox 0 (2 ^ q) ⊆ D := by
   induction n generalizing D L with
-  | zero => exact ⟨h, trivial⟩
+  | zero => exact h
   | succ n ih =>
-    obtain ⟨J, K, s, hnext⟩ := h
-    have hg := s.level
-    have hJ : ¬ vertexBox 0 (2 ^ a * k) ⊆ J := fun he => hout (he.trans hg.1)
-    obtain ⟨hi, ht⟩ := ih hJ hnext
-    exact ⟨hi.trans hg.1, J, K, s,
-      (vertexBox_subset_vertexBox 0 hkr).trans hi, boundary_meets hkr hi hJ, ht⟩
+    obtain ⟨B, K, s, hnext⟩ := h
+    exact (ih hnext).trans s.level.1
+
+/-- The next domain cannot cross the extracted loop. At a first
+intersection its boundary height would equal the preceding height. -/
+private theorem next_inside {y : Height01 E} {B F : Finset Lattice} {K H : ℤ}
+    {γ : DiagonalLoop} (s : Next y D L B K) (t : Next y B K F H)
+    (ho : 0 ∈ γ.enclosed) (hs : ∀ z ∈ γ.walk.support, corner z ∈ bd B) :
+    F ⊆ γ.enclosed := by
+  intro v hv
+  by_contra hn
+  obtain ⟨w, hw, hF⟩ := hit_boundary t.level.2.2.1.domain t.level.2.1 hv ho hn
+  obtain ⟨z, hz, rfl⟩ := γ.boundary hw
+  have hb := hs z hz
+  obtain ⟨_, u, hu, e⟩ := mem_bd_iff.mp hb
+  have hf : corner z ∈ bd F := mem_bd_iff.mpr ⟨hF, u, fun h => hu (t.level.1 h), e⟩
+  have heq := (t.level.2.2.2 _ hf).2.symm.trans (s.level.2.2.2 _ hb).2
+  have hj := t.jump
+  rw [heq, sub_self, abs_zero] at hj
+  contradiction
+
+/-- We keep the previous loop enclosure $A$ inside its maximal domain
+$D$. At each step the next maximal domain is still contained in $A$. -/
+private theorem meets {y : Height01 E} {A : Finset Lattice} (hkr : k < 2 ^ q)
+    (hout : ¬ vertexBox 0 (2 ^ a * k) ⊆ D) (h : HasEssentialBoundaries q y n D L)
+    (had : A ⊆ D) (hcap : ∀ B K, Next y D L B K → B ⊆ A) :
+    CountAtLeast (Intersects k (2 ^ a * k)) y n A L := by
+  induction n generalizing D A L with
+  | zero => exact .zero
+  | succ n ih =>
+    obtain ⟨B, K, s, hnext⟩ := h
+    have hi := (vertexBox_subset_vertexBox 0 hkr).trans (contains_box hnext)
+    obtain ⟨γ, ho, hγ, hs⟩ := DiagonalLoop.exists_outermost s (hcap _ _ s) had
+      ((vertexBox_subset_vertexBox 0 (show 1 ≤ k + 1 by omega)).trans hi)
+    refine .take ho ?_ (ih (fun he => hout (he.trans s.level.1)) hnext hγ
+      (fun _ _ t => next_inside s t ho.1.origin hs))
+    obtain ⟨w, hw, hn⟩ := Finset.not_subset.mp hout
+    obtain ⟨v, hv, hv'⟩ := hit_boundary (box_connected _) (center_mem_vertexBox 0 _) hw
+      ho.1.origin (fun h => hn (s.level.1 (hγ h)))
+    obtain ⟨z, hz, rfl⟩ := γ.boundary hv
+    exact ⟨z, hz, hv', outside_inner_box (hs z hz) hi⟩
+
+/-- When the last domain encloses the larger inner box, the first $n$
+outermost simple loops all intersect the annulus. -/
+theorem essentialIntersections_of_boundaries {y : Height01 E} (hkr : k < 2 ^ q)
+    (hout : ¬ vertexBox 0 (2 ^ a * k) ⊆ D) (h : HasEssentialBoundaries q y n D L) :
+    CountAtLeast (Intersects k (2 ^ a * k)) y n D L :=
+  meets hkr hout h (Finset.Subset.refl _) (fun _ _ s => s.level.1)
 
 private theorem quarter {c : ℝ} (hc : 0 < c) (hk : 200 ≤ k) (ha : 1 ≤ a)
     (hna : 2 * (a : ℝ) ≤ n) (hn : Real.log 4 / (c * Real.log 2) ≤ n) :
@@ -92,7 +95,7 @@ theorem exists_quarter {C c : ℝ} (hc : 0 < c)
       ∀ k a n : ℕ, 200 ≤ k → 1 ≤ a → C * a ≤ (n : ℝ) →
       vertexBox 0 (k + 1) ⊆ D → ¬ vertexBox 0 (2 ^ a * k) ⊆ D →
       probability (PMF.uniformOfFintype (Height01 D))
-        {y | IntersectsAnnulus k a y n D 0} ≤
+        {y | CountAtLeast (Intersects k (2 ^ a * k)) y n D 0} ≤
         Real.exp (-c * n * Real.log (min ((n : ℝ) / a) (k : ℝ)))) (u : ℕ) :
     ∃ q₀ M : ℕ, ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
       FiniteSimplyConnected D → EvenBoundary D → ∀ q ≥ q₀, vertexBox 0 (2 ^ (q + u)) ⊆ D →
@@ -120,6 +123,6 @@ theorem exists_quarter {C c : ℝ} (hc : 0 < c)
   refine (probability_mono ?_).trans ((htail D hD he k a n hk ha hC
     ((vertexBox_subset_vertexBox 0 (hr.trans_le
       (Nat.pow_le_pow_right (by decide) (Nat.le_add_right q u)))).trans hi) hout).trans (quarter hc hk ha hn h₂))
-  exact fun y hy => (meets hr hout hy).2
+  exact fun y hy => essentialIntersections_of_boundaries hr hout hy
 
 end SquareIce.RaySpinka.SelectedZero

@@ -18,7 +18,7 @@ open FiniteHeight FiniteColoringModel MaximalEvenDomain Coupling
 
 variable {D I J : Finset Lattice} {h : Lattice → ℤ} {K L : ℤ}
 
-private theorem hit_boundary {S : Set Lattice} (hs : VertexConnected S)
+theorem hit_boundary {S : Set Lattice} (hs : VertexConnected S)
     {v w : Lattice} (hv : v ∈ S) (hw : w ∈ S) (hvi : v ∈ I) (hwi : w ∉ I) :
     ∃ z ∈ bd I, z ∈ S := by
   have p := hs.2 v hv w hw

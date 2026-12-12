@@ -1,36 +1,36 @@
-import SquareIce.RaySpinka.Exploration.SurvivingReturnFibres
+import SquareIce.RaySpinka.Exploration.GenuineExplorationHistory
 import SquareIce.RaySpinka.Geometry.StrictDiagonalNesting
 
 set_option warningAsError true
 
 /-!
-# Raw stopped-history geometry that does not require simple representatives
+# Strict containment along a surviving exploration
 
-The raw `LoopGeometry` catalogue allows disconnected and non-simple lists.
-This module proves strict interior avoidance directly from separation and the
-outward-neighbour property of the initial boundary.  No source-simple cover,
-canonical representative, envelope hypothesis, or survival-length argument is
-used for a nonfinal child.
-
-The last theorem specializes the result to every surviving height on the
-actual radius-ten Manhattan carrier, at every positive nonfinal stage.
+We assume that each vertex of the initial circuit has an outward
+neighbour. Using separation and the change of level at the first
+step, we prove that all subsequent domains avoid the initial circuit.
 -/
 
-open scoped BigOperators ENNReal
-open MeasureTheory ProbabilityTheory
+namespace SquareIce.RaySpinka
 
-namespace SquareIce.RaySpinka.RawStoppedGeometry
+open SquareIce GenuineExplorationLawM2 GenuineExplorationHistory StrictNesting LoopGeometry
 
-open SquareIce SquareIce.RaySpinka SquareIce.RaySpinkaGeneralHeight
-open SquareIce.RaySpinka.GenuineExplorationLawM2
-open SquareIce.RaySpinka.GenuineExplorationHistory
-open SquareIce.RaySpinka.StrictNesting
-open LoopGeometry
+/-- Every shorter prefix of a surviving genuine trace survives. -/
+def SurvivingReturnFibres.survivingExtensionPrefix {v : ℤ × ℤ} (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (H : ℤ) (hH : H % 2 = 0)
+    {m n : ℕ} (hmn : m ≤ n) (h : SurvivingExtension γ a H hH n) :
+    SurvivingExtension γ a H hH m := by
+  refine ⟨h.1, ?_⟩
+  let root := interiorRoot γ a H hH h.1
+  have ht := genuineEssentialTrace_take_add m (n - m) root
+  have hadd : m + (n - m) = n := Nat.add_sub_of_le hmn
+  rw [hadd] at ht
+  change (genuineEssentialTrace m root).length = m
+  rw [← ht, List.length_take_of_le]
+  rw [show (genuineEssentialTrace n root).length = n from h.2]
+  exact hmn
 
-noncomputable section
-
-local instance rawStoppedGeometryPropDecidable (p : Prop) : Decidable p :=
-  Classical.propDecidable p
+namespace RawStoppedGeometry
 
 variable {v : ℤ × ℤ}
 
@@ -115,15 +115,12 @@ theorem strictStageInterior_of_outward (γ : LoopGeometry v)
       let root := interiorRoot γ a H hH h.1
       cases hnext : genuineOutermostEssentialGeometry? root with
       | none =>
-          cases n with
-          | zero => omega
-          | succ m =>
-              have hnil : genuineEssentialTrace (m + 1) root = [] :=
-                genuineEssentialTrace_eq_nil_of_none hnext
-              have hl := h.2
-              change (genuineEssentialTrace (m + 1) root).length = m + 1 at hl
-              rw [hnil] at hl
-              simp at hl
+          have hl := (SurvivingReturnFibres.survivingExtensionPrefix γ a H hH
+            (show 1 ≤ n by omega) h).2
+          change (genuineEssentialTrace 1 root).length = 1 at hl
+          rw [show genuineEssentialTrace 1 root = [] from
+            genuineEssentialTrace_eq_nil_of_none hnext] at hl
+          cases hl
       | some δ =>
           have hfirst : EssentialChildGeometry δ root :=
             genuineOutermostEssentialGeometry?_eligible hnext
@@ -138,22 +135,5 @@ theorem strictStageInterior_of_outward (γ : LoopGeometry v)
             fun hzP => hzδ (hsub hzP)
           exact stageReflectedHeight_of_not_mem γ a H hH (r + 1) h.1 hzP
 
-/-- The concrete radius-ten Manhattan boundary has outward neighbours with the
-orientation required by `BoundaryHasOutwardNeighbours`. -/
-theorem repeatedTen_outward : BoundaryHasOutwardNeighbours (repeatedGeometry 10) := by
-  intro z hz
-  obtain ⟨w, hw, hzw⟩ := exists_adjacent_outside_diamond_of_mem_repeatedCircuit hz
-  exact ⟨w, hw, coloringAdjacent_symm hzw⟩
-
-open SquareIce.RaySpinka.SurvivingReturnFibres
-
-/-- Unconditional strict interior on the complete radius-ten survival fibre,
-for every positive nonfinal stage and every admissible surviving height. -/
-theorem repeatedTen_strictStageInterior (n k : ℕ) (hk : k < n) :
-    StrictStageInterior (repeatedGeometry 10) repeatedTenAnchor 0
-      repeatedTenZeroEven n k :=
-  strictStageInterior_of_outward (repeatedGeometry 10) repeatedTenAnchor 0
-    repeatedTenZeroEven n k hk repeatedTen_outward
-
-end
-end SquareIce.RaySpinka.RawStoppedGeometry
+end RawStoppedGeometry
+end SquareIce.RaySpinka

@@ -1,6 +1,5 @@
 import SquareIce.RaySpinka.Geometry.Proposition41StoppedApplicability
 import SquareIce.RaySpinka.Exploration.MultiscaleConeTrace
-import SquareIce.RaySpinka.Coupling.InitialLoopPosteriorClient
 
 set_option warningAsError true
 set_option maxHeartbeats 800000
@@ -25,7 +24,6 @@ open SquareIce SquareIce.RaySpinka
 open SquareIce.RaySpinka.Proposition41StoppedApplicability
 open SquareIce.RaySpinka.Cor43SourceGeometry
 open SquareIce.RaySpinka.FiniteAlternating
-open SquareIce.RaySpinka.InitialLoopPosterior.Client
 open LoopGeometry
 
 noncomputable section

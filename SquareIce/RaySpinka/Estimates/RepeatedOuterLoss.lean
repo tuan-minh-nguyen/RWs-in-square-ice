@@ -1,30 +1,59 @@
-import SquareIce.RaySpinka.Exploration.PositiveSecondChildTrace
+import SquareIce.RaySpinka.Finite.ActualReflection
+import SquareIce.RaySpinka.Finite.LatticeDiamonds
 
+set_option warningAsError true
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
 
 /-!
-# Repeated positive loss in the genuine outermost recursion
+# Essential domains of Manhattan cones
 
-A radius-ten unit-step Manhattan cone has four forced domain-complete
-outermost children, with domains `8, 6, 4, 2`.  Their successive dyadic
-losses are `0, 1, 0, 1`.  The proof first constructs complete Manhattan
-circuits and proves the maximum-domain statement for every eligible child;
-it does not supply a preferred nested chain to the selector.
-
-The finite-probability companion will put this trace on a non-singleton
-stopped proper-three-colouring fibre.  No scale-uniform recursion or
-infinite-volume conclusion is asserted here.
+For the height $R-|x|-|y|$ on the diamond of radius $n+2$, we prove
+that each eligible child lies in the diamond of radius $n$ when $n>0$.
 -/
 
-open scoped BigOperators ENNReal
-open MeasureTheory ProbabilityTheory
 namespace SquareIce.RaySpinka
-open FiniteColoringModel SquareIce LoopGeometry
+open SquareIce LoopGeometry
 noncomputable section
 
-local instance repeatedLossPropDecidable (p : Prop) : Decidable p :=
-  Classical.propDecidable p
+/-- A nonzero lattice point has an inward neighbour whose radius drops by one. -/
+lemma exists_adjacent_toOrigin_of_ne_zero {z : ℤ × ℤ} (hz : z ≠ 0) :
+    ∃ w, ColoringAdjacent z w ∧ latticeRadius w + 1 = latticeRadius z := by
+  rcases z with ⟨x, y⟩
+  by_cases hxpos : 0 < x
+  · refine ⟨(x - 1, y), Or.inr (Or.inl (by simp [east])), ?_⟩
+    simp only [latticeRadius]
+    omega
+  by_cases hxneg : x < 0
+  · refine ⟨(x + 1, y), Or.inl (by simp [east]), ?_⟩
+    simp only [latticeRadius]
+    omega
+  have hx : x = 0 := by omega
+  subst x
+  by_cases hypos : 0 < y
+  · refine ⟨(0, y - 1), Or.inr (Or.inr (Or.inr (by simp [north]))), ?_⟩
+    simp only [latticeRadius]
+    omega
+  by_cases hyneg : y < 0
+  · refine ⟨(0, y + 1), Or.inr (Or.inr (Or.inl (by simp [north]))), ?_⟩
+    simp only [latticeRadius]
+    omega
+  have hy : y = 0 := by omega
+  subst y
+  exact (hz rfl).elim
+
+/-- Every lattice point has an outward neighbour whose radius grows by one. -/
+lemma exists_adjacent_fromOrigin (z : ℤ × ℤ) :
+    ∃ w, ColoringAdjacent z w ∧ latticeRadius z + 1 = latticeRadius w := by
+  rcases z with ⟨x, y⟩
+  by_cases hx : 0 ≤ x
+  · refine ⟨(x + 1, y), Or.inl rfl, ?_⟩
+    simp only [latticeRadius]
+    omega
+  · have hx' : x < 0 := by omega
+    refine ⟨(x - 1, y), Or.inr (Or.inl (by simp [east])), ?_⟩
+    simp only [latticeRadius]
+    omega
 
 /-- The complete Manhattan boundary of the radius-`n` diamond. -/
 def repeatedCircuit (n : ℕ) : List (ℤ × ℤ) :=
@@ -72,14 +101,6 @@ private lemma repeated_mem_diamond_of_outside_reach {n : ℕ} {z w : ℤ × ℤ}
   | @head a b hab hbw ih =>
       exact ih (repeated_mem_diamond_of_adjacent_of_not_circuit hz hzc hab.1) hab.2.2
 
-private lemma repeatedColoringAdjacent_symm {z w : ℤ × ℤ}
-    (h : ColoringAdjacent z w) : ColoringAdjacent w z := by
-  rcases h with h | h | h | h
-  · exact Or.inr (Or.inl h.symm)
-  · exact Or.inl h.symm
-  · exact Or.inr (Or.inr (Or.inr h.symm))
-  · exact Or.inr (Or.inr (Or.inl h.symm))
-
 private lemma repeatedAvoidingReach_symm {C : List (ℤ × ℤ)} {z w : ℤ × ℤ}
     (h : Relation.ReflTransGen (AvoidingColoringStep C) z w) :
     Relation.ReflTransGen (AvoidingColoringStep C) w z := by
@@ -87,7 +108,7 @@ private lemma repeatedAvoidingReach_symm {C : List (ℤ × ℤ)} {z w : ℤ × �
   | refl => exact .refl
   | tail hzw hxy ih =>
       exact Relation.ReflTransGen.head
-        ⟨repeatedColoringAdjacent_symm hxy.1, hxy.2.2, hxy.2.1⟩ ih
+        ⟨coloringAdjacent_symm hxy.1, hxy.2.2, hxy.2.1⟩ ih
 
 private lemma avoidingRepeatedReach_of_circuit_subset {n : ℕ} {C : List (ℤ × ℤ)}
     (hDC : ∀ z ∈ C, z ∈ repeatedCircuit n) {z w : ℤ × ℤ}
@@ -133,7 +154,7 @@ lemma exists_adjacent_outside_diamond_of_mem_repeatedCircuit {n : ℕ} {z : ℤ 
     (hz : z ∈ repeatedCircuit n) :
     ∃ w, w ∉ diamond n ∧ ColoringAdjacent w z := by
   obtain ⟨w, hzw, hr⟩ := exists_adjacent_fromOrigin z
-  refine ⟨w, ?_, repeatedColoringAdjacent_symm hzw⟩
+  refine ⟨w, ?_, coloringAdjacent_symm hzw⟩
   rw [mem_repeatedCircuit_iff] at hz
   rw [mem_diamond_iff_latticeRadius]
   omega
@@ -428,24 +449,16 @@ lemma repeated_enclosed_subset_of_circuit_mem {n : ℕ} (hn : 0 < n)
 def repeatedConeHeight (R : ℕ) (z : ℤ × ℤ) : ℤ :=
   (R : ℤ) - (z.1.natAbs : ℤ) - (z.2.natAbs : ℤ)
 
-lemma repeatedConeHeight_isHeight (R : ℕ) : IsHeight (repeatedConeHeight R) := by
-  intro z
-  constructor
-  · simp only [repeatedConeHeight, east, Int.natCast_natAbs]
-    have heq : (R : ℤ) - |z.1 + 1| - |z.2| -
-        ((R : ℤ) - |z.1| - |z.2|) = -(|z.1 + 1| - |z.1|) := by ring
-    rw [heq, abs_neg]
-    exact abs_abs_add_one_sub z.1
-  · simp only [repeatedConeHeight, north, Int.natCast_natAbs]
-    have heq : (R : ℤ) - |z.1| - |z.2 + 1| -
-        ((R : ℤ) - |z.1| - |z.2|) = -(|z.2 + 1| - |z.2|) := by ring
-    rw [heq, abs_neg]
-    exact abs_abs_add_one_sub z.2
-
 lemma repeatedConeHeight_eq (R : ℕ) (z : ℤ × ℤ) :
     repeatedConeHeight R z = (R : ℤ) - (latticeRadius z : ℤ) := by
   simp only [repeatedConeHeight, latticeRadius, Nat.cast_add, Int.natCast_natAbs]
   ring
+
+lemma repeatedConeHeight_isHeight (R : ℕ) : IsHeight (repeatedConeHeight R) := by
+  rw [isHeight_iff_adjacent]
+  intro z w h
+  rw [repeatedConeHeight_eq, repeatedConeHeight_eq, abs_eq (by decide : (0 : ℤ) ≤ 1)]
+  rcases latticeRadius_adjacent h with h | h <;> omega
 
 lemma repeatedConeHeight_on_circuit {R n : ℕ} {z : ℤ × ℤ}
     (hz : z ∈ repeatedCircuit n) :
@@ -457,11 +470,6 @@ lemma repeatedConeHeight_on_own_circuit {R : ℕ} {z : ℤ × ℤ}
     (hz : z ∈ repeatedCircuit R) : repeatedConeHeight R z = 0 := by
   rw [repeatedConeHeight_on_circuit hz]
   simp
-
-/-- Agreement on the radius-ten observation, with no constraint on the
-height outside the revealed finite volume. -/
-def RepeatedConeAgreement (h : ℤ × ℤ → ℤ) : Prop :=
-  ∀ z, z ∈ diamond 10 → h z = repeatedConeHeight 10 z
 
 /-- The complete radius-`n` circuit is an eligible child of any parent with
 radius `n+2` and the corresponding Manhattan-cone level. -/
@@ -530,166 +538,26 @@ lemma repeated_eligible_enclosed_subset {R n : ℕ} (hn : 0 < n) {h : ℤ × ℤ
   apply repeated_enclosed_subset_of_circuit_mem hn
   exact fun z hz => repeated_eligible_circuit_mem hdom hheight hcone hδ hz
 
-/-- One actual fresh domain-complete selection, transported to any height
-that agrees with the radius-ten cone on the observation.  Both the selected
-geometry and its exact next level are determined. -/
-theorem repeated_next_of_agrees {n : ℕ} (hn : 0 < n) (hsub : n + 2 ≤ 10)
-    {h : ℤ × ℤ → ℤ} (hh : RepeatedConeAgreement h)
-    {mid : EssentialLoopDatum h 0}
-    (hdom : mid.certificate.enclosed = diamond (n + 2))
-    (hheight : mid.height = (10 : ℤ) - (n : ℤ) - 2)
-    (hlevel : ((10 : ℤ) - (n : ℤ) - 2) % 2 = 0) :
-    ∃ γ : LoopGeometry 0, genuineOutermostEssentialGeometry? mid = some γ ∧
-      γ.enclosed = diamond n ∧ circuitHeight γ h = (10 : ℤ) - (n : ℤ) := by
-  let standard : EssentialLoopDatum (repeatedConeHeight 10) 0 := {
-    certificate := (repeatedGeometry (n + 2)).recertify (repeatedConeHeight 10) (by
-      intro z hz
-      rw [repeatedConeHeight_on_circuit hz]
-      have hval : (10 : ℤ) - (((n + 2 : ℕ) : ℤ)) = (10 : ℤ) - (n : ℤ) - 2 := by
-        push_cast
-        ring
-      norm_num only [Nat.cast_ofNat]
-      rw [hval]
-      exact hlevel)
-    height := (10 : ℤ) - (n : ℤ) - 2
-    exact_level := by
-      intro z hz
-      rw [repeatedConeHeight_on_circuit hz]
-      push_cast
-      ring }
-  have hstdDom : standard.certificate.enclosed = diamond (n + 2) := rfl
-  have hstdHeight : standard.height = (10 : ℤ) - (n : ℤ) - 2 := rfl
-  have hagreeMid : ∀ z ∈ mid.certificate.enclosed, h z = repeatedConeHeight 10 z := by
-    intro z hz
-    apply hh
-    apply diamond_mono hsub
-    rwa [← hdom]
-  have hagreeStd : ∀ z ∈ standard.certificate.enclosed,
-      repeatedConeHeight 10 z = h z := by
-    intro z hz
-    symm
-    apply hh
-    apply diamond_mono hsub
-    exact hz
-  have toStandard {δ : LoopGeometry 0} (hδ : EssentialChildGeometry δ mid) :
-      EssentialChildGeometry δ standard :=
-    essentialChildGeometry_of_localAgreement (p := mid) (q := standard)
-      hdom hheight hagreeMid hδ
-  have fromStandard {δ : LoopGeometry 0} (hδ : EssentialChildGeometry δ standard) :
-      EssentialChildGeometry δ mid :=
-    essentialChildGeometry_of_localAgreement (p := standard) (q := mid)
-      (hstdDom.trans hdom.symm) hheight.symm hagreeStd hδ
-  have hconeStd : ∀ z ∈ standard.certificate.enclosed,
-      repeatedConeHeight 10 z = repeatedConeHeight 10 z := fun _ _ => rfl
-  have hcandidateStd : EssentialChildGeometry (repeatedGeometry n) standard :=
-    repeatedGeometry_child hstdDom hstdHeight hconeStd
-  have hcandidate : EssentialChildGeometry (repeatedGeometry n) mid :=
-    fromStandard hcandidateStd
-  cases hnext : genuineOutermostEssentialGeometry? mid with
-  | none =>
-      have hno := (genuineOutermostEssentialGeometry?_none_iff mid).mp hnext
-      exact (hno (repeatedGeometry n) hcandidate).elim
-  | some γ =>
-      refine ⟨γ, rfl, ?_, ?_⟩
-      · exact genuineOutermostEssentialGeometry?_enclosed_eq_of_maximum
-          hcandidate (fun δ hδ => repeated_eligible_enclosed_subset hn hstdDom
-            hstdHeight hconeStd (toStandard hδ)) hnext
-      · have hγ := genuineOutermostEssentialGeometry?_eligible hnext
-        have hγstd := toStandard hγ
-        have hzhead : (γ.circuit.head γ.circuit_ne) ∈ repeatedCircuit n :=
-          repeated_eligible_circuit_mem hstdDom hstdHeight hconeStd hγstd
-            (List.head_mem γ.circuit_ne)
-        have hzparent : (γ.circuit.head γ.circuit_ne) ∈ mid.certificate.enclosed :=
-          hγ.1 (γ.circuit_subset _ (List.head_mem γ.circuit_ne))
-        change h (γ.circuit.head γ.circuit_ne) = (10 : ℤ) - (n : ℤ)
-        rw [hagreeMid _ hzparent]
-        exact repeatedConeHeight_on_circuit hzhead
-
-/-- The radius-ten parent carried by any locally agreeing full-plane height. -/
-noncomputable def repeatedConeParentOf (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) : EssentialLoopDatum h 0 where
-  certificate := (repeatedGeometry 10).recertify h (by
-    intro z hz
-    rw [hh _ (repeatedCircuit_subset_diamond hz), repeatedConeHeight_on_own_circuit hz]
-    norm_num)
-  height := 0
-  exact_level := by
-    intro z hz
-    rw [hh _ (repeatedCircuit_subset_diamond hz)]
-    exact repeatedConeHeight_on_own_circuit hz
-
-@[simp] lemma repeatedConeParentOf_enclosed (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) :
-    (repeatedConeParentOf h hh).certificate.enclosed = diamond 10 := rfl
-
-/-- Four fresh selections form the exact radius-ten prefix.  In particular,
-this is not a list of manually certified geometries: every cons comes from
-`genuineEssentialTrace_eq_cons` applied to the preceding genuine maximum. -/
-theorem repeated_genuineEssentialTrace_four (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) :
-    ∃ a b c d : EssentialLoopDatum h 0,
-      genuineEssentialTrace 4 (repeatedConeParentOf h hh) = [a, b, c, d] ∧
-      a.certificate.enclosed = diamond 8 ∧ b.certificate.enclosed = diamond 6 ∧
-      c.certificate.enclosed = diamond 4 ∧ d.certificate.enclosed = diamond 2 ∧
-      a.height = 2 ∧ b.height = 4 ∧ c.height = 6 ∧ d.height = 8 := by
-  obtain ⟨γ, hγ, hγdom, hγheight⟩ := repeated_next_of_agrees
-    (n := 8) (by omega) (by omega) hh (mid := repeatedConeParentOf h hh)
-    rfl (by norm_num [repeatedConeParentOf]) (by norm_num)
-  let a := EssentialLoopDatum.ofGeometry γ (repeatedConeParentOf h hh)
-    (genuineOutermostEssentialGeometry?_eligible hγ)
-  have haDom : a.certificate.enclosed = diamond 8 := hγdom
-  have haHeight : a.height = 2 := by
-    change circuitHeight γ h = 2
-    norm_num at hγheight ⊢
-    exact hγheight
-  obtain ⟨δ, hδ, hδdom, hδheight⟩ := repeated_next_of_agrees
-    (n := 6) (by omega) (by omega) hh (mid := a) haDom
-    (by norm_num; exact haHeight) (by norm_num)
-  let b := EssentialLoopDatum.ofGeometry δ a
-    (genuineOutermostEssentialGeometry?_eligible hδ)
-  have hbDom : b.certificate.enclosed = diamond 6 := hδdom
-  have hbHeight : b.height = 4 := by
-    change circuitHeight δ h = 4
-    norm_num at hδheight ⊢
-    exact hδheight
-  obtain ⟨ε, hε, hεdom, hεheight⟩ := repeated_next_of_agrees
-    (n := 4) (by omega) (by omega) hh (mid := b) hbDom
-    (by norm_num; exact hbHeight) (by norm_num)
-  let c := EssentialLoopDatum.ofGeometry ε b
-    (genuineOutermostEssentialGeometry?_eligible hε)
-  have hcDom : c.certificate.enclosed = diamond 4 := hεdom
-  have hcHeight : c.height = 6 := by
-    change circuitHeight ε h = 6
-    norm_num at hεheight ⊢
-    exact hεheight
-  obtain ⟨ζ, hζ, hζdom, hζheight⟩ := repeated_next_of_agrees
-    (n := 2) (by omega) (by omega) hh (mid := c) hcDom
-    (by norm_num; exact hcHeight) (by norm_num)
-  let d := EssentialLoopDatum.ofGeometry ζ c
-    (genuineOutermostEssentialGeometry?_eligible hζ)
-  have hdDom : d.certificate.enclosed = diamond 2 := hζdom
-  have hdHeight : d.height = 8 := by
-    change circuitHeight ζ h = 8
-    norm_num at hζheight ⊢
-    exact hζheight
-  refine ⟨a, b, c, d, ?_, haDom, hbDom, hcDom, hdDom,
-    haHeight, hbHeight, hcHeight, hdHeight⟩
-  rw [genuineEssentialTrace_eq_cons (fuel := 3) hγ]
-  rw [genuineEssentialTrace_eq_cons (fuel := 2) hδ]
-  rw [genuineEssentialTrace_eq_cons (fuel := 1) hε]
-  rw [genuineEssentialTrace_eq_cons (fuel := 0) hζ,
-    genuineEssentialTrace_zero]
-
-/-- Domain-only form of the same genuine four-stage trace. -/
-theorem repeated_genuineDomainTrace_four (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) :
-    genuineDomainTrace 4 (repeatedConeParentOf h hh) =
-      [diamond 8, diamond 6, diamond 4, diamond 2] := by
-  obtain ⟨a, b, c, d, ht, ha, hb, hc, hd, _⟩ :=
-    repeated_genuineEssentialTrace_four h hh
-  unfold genuineDomainTrace
-  rw [ht]
-  simp [essentialDomains, ha, hb, hc, hd]
+/-- Transport eligibility between two locally identical heights and parents.
+Only enclosed domains, parent heights, and circuit values enter. -/
+lemma essentialChildGeometry_of_localAgreement
+    {h k : ℤ × ℤ → ℤ} {p : EssentialLoopDatum h 0}
+    {q : EssentialLoopDatum k 0}
+    (hpq : p.certificate.enclosed = q.certificate.enclosed)
+    (hheight : p.height = q.height)
+    (hagree : ∀ z ∈ p.certificate.enclosed, h z = k z)
+    {γ : LoopGeometry 0} (hγ : EssentialChildGeometry γ p) :
+    EssentialChildGeometry γ q := by
+  have hc : circuitHeight γ h = circuitHeight γ k := by
+    apply hagree
+    exact hγ.1 (γ.circuit_subset _ (List.head_mem γ.circuit_ne))
+  refine ⟨hpq ▸ hγ.1, ?_, ?_⟩
+  · rw [← hc, ← hheight]
+    exact hγ.2.1
+  · intro z hz
+    have hzp : z ∈ p.certificate.enclosed :=
+      hγ.1 (γ.circuit_subset z hz)
+    rw [← hagree z hzp, hγ.2.2 z hz, hc]
 
 /-- Compute an enclosed exponent from the last admissible corner and the
 first inadmissible one. -/
@@ -706,124 +574,6 @@ lemma enclosedDyadicExponent_diamond_of_bounds {n k : ℕ}
   have hn : n < 2 * 2 ^ m := hnext.trans_le (Nat.mul_le_mul_left 2 hpow)
   have hm := (vertexBox_subset_diamond_iff (2 ^ m) n).mp hsub
   omega
-
-theorem enclosedDyadicExponent_diamond_ten :
-    enclosedDyadicExponent (diamond 10) 0 = 2 :=
-  enclosedDyadicExponent_diamond_of_bounds (k := 2) (by norm_num) (by norm_num)
-
-theorem enclosedDyadicExponent_diamond_eight :
-    enclosedDyadicExponent (diamond 8) 0 = 2 :=
-  enclosedDyadicExponent_diamond_of_bounds (k := 2) (by norm_num) (by norm_num)
-
-theorem enclosedDyadicExponent_diamond_six_new :
-    enclosedDyadicExponent (diamond 6) 0 = 1 :=
-  enclosedDyadicExponent_diamond_of_bounds (k := 1) (by norm_num) (by norm_num)
-
-/-- The four actual entries of any locally agreeing height's radius-ten trace. -/
-noncomputable def repeatedFirstOf (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) :
-    EssentialLoopDatum h 0 :=
-  (genuineEssentialTrace 4 (repeatedConeParentOf h hh)).headD (repeatedConeParentOf h hh)
-
-noncomputable def repeatedSecondOf (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) :
-    EssentialLoopDatum h 0 :=
-  ((genuineEssentialTrace 4 (repeatedConeParentOf h hh)).tail).headD
-    (repeatedFirstOf h hh)
-
-noncomputable def repeatedThirdOf (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) :
-    EssentialLoopDatum h 0 :=
-  (((genuineEssentialTrace 4 (repeatedConeParentOf h hh)).tail).tail).headD
-    (repeatedSecondOf h hh)
-
-noncomputable def repeatedFourthOf (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) :
-    EssentialLoopDatum h 0 :=
-  ((((genuineEssentialTrace 4 (repeatedConeParentOf h hh)).tail).tail).tail).headD
-    (repeatedThirdOf h hh)
-
-theorem repeated_genuineEssentialTrace (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) :
-    genuineEssentialTrace 4 (repeatedConeParentOf h hh) =
-      [repeatedFirstOf h hh, repeatedSecondOf h hh,
-        repeatedThirdOf h hh, repeatedFourthOf h hh] := by
-  obtain ⟨a, b, c, d, ht, _⟩ := repeated_genuineEssentialTrace_four h hh
-  have ha : repeatedFirstOf h hh = a := by simp [repeatedFirstOf, ht]
-  have hb : repeatedSecondOf h hh = b := by
-    simp [repeatedSecondOf, repeatedFirstOf, ht]
-  have hc : repeatedThirdOf h hh = c := by
-    simp [repeatedThirdOf, repeatedSecondOf, repeatedFirstOf, ht]
-  have hd : repeatedFourthOf h hh = d := by
-    simp [repeatedFourthOf, repeatedThirdOf, repeatedSecondOf, repeatedFirstOf, ht]
-  simpa [ha, hb, hc, hd] using ht
-
-theorem repeated_children_spec (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) :
-    (repeatedFirstOf h hh).certificate.enclosed = diamond 8 ∧
-      (repeatedSecondOf h hh).certificate.enclosed = diamond 6 ∧
-      (repeatedThirdOf h hh).certificate.enclosed = diamond 4 ∧
-      (repeatedFourthOf h hh).certificate.enclosed = diamond 2 ∧
-      (repeatedFirstOf h hh).height = 2 ∧ (repeatedSecondOf h hh).height = 4 ∧
-      (repeatedThirdOf h hh).height = 6 ∧ (repeatedFourthOf h hh).height = 8 := by
-  obtain ⟨a, b, c, d, ht, haD, hbD, hcD, hdD, haH, hbH, hcH, hdH⟩ :=
-    repeated_genuineEssentialTrace_four h hh
-  have ha : repeatedFirstOf h hh = a := by simp [repeatedFirstOf, ht]
-  have hb : repeatedSecondOf h hh = b := by
-    simp [repeatedSecondOf, repeatedFirstOf, ht]
-  have hc : repeatedThirdOf h hh = c := by
-    simp [repeatedThirdOf, repeatedSecondOf, repeatedFirstOf, ht]
-  have hd : repeatedFourthOf h hh = d := by
-    simp [repeatedFourthOf, repeatedThirdOf, repeatedSecondOf, repeatedFirstOf, ht]
-  exact ⟨by simpa [ha] using haD, by simpa [hb] using hbD,
-    by simpa [hc] using hcD, by simpa [hd] using hdD,
-    by simpa [ha] using haH, by simpa [hb] using hbH,
-    by simpa [hc] using hcH, by simpa [hd] using hdH⟩
-
-/-- The four consecutive literal dyadic decrements. -/
-def repeatedFirstScaleLoss (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) : ℕ :=
-  dyadicRadiusDecrement (repeatedConeParentOf h hh).certificate.enclosed
-    (repeatedFirstOf h hh).certificate.enclosed 0
-
-def repeatedSecondScaleLoss (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) : ℕ :=
-  dyadicRadiusDecrement (repeatedFirstOf h hh).certificate.enclosed
-    (repeatedSecondOf h hh).certificate.enclosed 0
-
-def repeatedThirdScaleLoss (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) : ℕ :=
-  dyadicRadiusDecrement (repeatedSecondOf h hh).certificate.enclosed
-    (repeatedThirdOf h hh).certificate.enclosed 0
-
-def repeatedFourthScaleLoss (h : ℤ × ℤ → ℤ) (hh : RepeatedConeAgreement h) : ℕ :=
-  dyadicRadiusDecrement (repeatedThirdOf h hh).certificate.enclosed
-    (repeatedFourthOf h hh).certificate.enclosed 0
-
-theorem repeatedFirstScaleLoss_eq_zero (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) : repeatedFirstScaleLoss h hh = 0 := by
-  rw [repeatedFirstScaleLoss, repeatedConeParentOf_enclosed,
-    (repeated_children_spec h hh).1, dyadicRadiusDecrement,
-    enclosedDyadicExponent_diamond_ten, enclosedDyadicExponent_diamond_eight]
-
-theorem repeatedSecondScaleLoss_eq_one (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) : repeatedSecondScaleLoss h hh = 1 := by
-  rw [repeatedSecondScaleLoss, (repeated_children_spec h hh).1,
-    (repeated_children_spec h hh).2.1, dyadicRadiusDecrement,
-    enclosedDyadicExponent_diamond_eight, enclosedDyadicExponent_diamond_six]
-
-theorem repeatedThirdScaleLoss_eq_zero (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) : repeatedThirdScaleLoss h hh = 0 := by
-  rw [repeatedThirdScaleLoss, (repeated_children_spec h hh).2.1,
-    (repeated_children_spec h hh).2.2.1, dyadicRadiusDecrement,
-    enclosedDyadicExponent_diamond_six, enclosedDyadicExponent_diamond_four]
-
-theorem repeatedFourthScaleLoss_eq_one (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) : repeatedFourthScaleLoss h hh = 1 := by
-  rw [repeatedFourthScaleLoss, (repeated_children_spec h hh).2.2.1,
-    (repeated_children_spec h hh).2.2.2.1, dyadicRadiusDecrement,
-    enclosedDyadicExponent_diamond_four, enclosedDyadicExponent_diamond_two]
-
-/-- The sum of the four consecutive decrements is exactly two, with positive
-contributions at the second and fourth genuine transitions. -/
-theorem repeatedScaleLosses_sum_eq_two (h : ℤ × ℤ → ℤ)
-    (hh : RepeatedConeAgreement h) :
-    repeatedFirstScaleLoss h hh + repeatedSecondScaleLoss h hh +
-      repeatedThirdScaleLoss h hh + repeatedFourthScaleLoss h hh = 2 := by
-  rw [repeatedFirstScaleLoss_eq_zero, repeatedSecondScaleLoss_eq_one,
-    repeatedThirdScaleLoss_eq_zero, repeatedFourthScaleLoss_eq_one]
 
 end
 end SquareIce.RaySpinka

@@ -1,7 +1,7 @@
 import SquareIce.RaySpinka.Coupling.ConditionalExploration
 import SquareIce.RaySpinka.Estimates.RestartSuccess
 import SquareIce.RaySpinka.Estimates.EnclosingBoundaries
-import SquareIce.RaySpinka.Coupling.InitialLoopPosteriorClient
+import SquareIce.RaySpinka.Finite.DiamondConnectivity
 import SquareIce.RaySpinka.Finite.SourceDiamonds
 
 set_option warningAsError true
@@ -21,7 +21,7 @@ namespace SquareIce.RaySpinka.TwoSearchCoupling
 open FiniteHeight EvenDomainPadding Coupling SignedExteriorInitiation
 open ProtectedIteration.SourceProcess
 open NestedSearch (height_nonempty)
-open InitialLoopPosterior.Client (diamond_vertexConnected diamond_complement_vertexConnected)
+open DiamondConnectivity (diamond_vertexConnected diamond_complement_vertexConnected)
 
 private theorem probability_product {X Y : Type} [Fintype X] [Fintype Y]
     (p : PMF X) (q : PMF Y) (A : Set X) (B : Set Y) :

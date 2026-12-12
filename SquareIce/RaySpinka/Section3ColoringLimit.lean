@@ -67,25 +67,26 @@ theorem conditionalLocalMixing_rectangularLimit
   exact tendsto_largeSourceDomain_shifted_rectangularLaw H U hstat hC₀ hC hc hb hb₁ hexplore
 
 open FiniteAlternating (FiniteSimplyConnected)
-open FiniteHeight EvenDomainPadding Coupling
+open FiniteHeight EvenDomainPadding Coupling SelectedZero.DiagonalLoop
 
-/- We state both estimates of Ray–Spinka, Proposition 4.1, in terms
-of finite domains. For (4.1) we need only the first n maximal choices
-enclosing the smaller box when the ambient domain misses part of the
-larger box. For (4.2) we require nested simple diagonal level loops. -/
+/- In Ray–Spinka, Proposition 4.1, we count essential loops intersecting
+the annulus in (4.1) and those entirely inside it in (4.2). We start
+after the initial boundary. In (4.2) the outer box lies in the domain,
+so the entire boundary cannot lie in the annulus. -/
 variable {C c : ℝ} (hC : 0 < C) (hc : 0 < c)
     (htail : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
       FiniteSimplyConnected D → EvenBoundary D →
       ∀ k a n : ℕ, 200 ≤ k → 1 ≤ a → C * a ≤ (n : ℝ) →
       vertexBox 0 (k + 1) ⊆ D → ¬ vertexBox 0 (2 ^ a * k) ⊆ D →
       probability (PMF.uniformOfFintype (Height01 D))
-        {y | SelectedZero.IntersectsAnnulus k a y n D 0} ≤
+        {y | CountAtLeast (Intersects k (2 ^ a * k)) y n D 0} ≤
         Real.exp (-c * n * Real.log (min ((n : ℝ) / a) (k : ℝ))))
     (hlower : ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
       FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, 200 ≤ 2 ^ q → 1 ≤ u →
       vertexBox 0 (2 ^ (q + u)) ⊆ D →
       probability (PMF.uniformOfFintype (Height01 D))
-        {y | ¬ SelectedZero.NestedLoops q u (⌊c * (u : ℝ)⌋₊ + 1) y} ≤ C * Real.exp (-c * u))
+        {y | ¬ CountAtLeast (Contained (2 ^ q) (2 ^ (q + u))) y
+          (⌊c * (u : ℝ)⌋₊ + 1) D 0} ≤ C * Real.exp (-c * u))
 
 include hC hc htail hlower
 

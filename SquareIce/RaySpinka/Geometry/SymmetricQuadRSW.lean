@@ -91,7 +91,7 @@ theorem toKappa_injective (hfrozen : ∀ v, v ∈ M.frozen) :
 /-- A completely constrained, pointwise-finite boundary condition is
 admissible after supplying one height. This is a convenient executable
 sufficient condition, not an assumption hidden in the general law. -/
-@[instance_reducible] noncomputable def finiteOfAllFrozen [∀ v, Finite (M.κ v)]
+theorem finiteOfAllFrozen [∀ v, Finite (M.κ v)]
     (hfrozen : ∀ v, v ∈ M.frozen) : Finite (Hom M) :=
   Finite.of_injective (M.toKappa hfrozen) (M.toKappa_injective hfrozen)
 
@@ -204,6 +204,7 @@ private lemma isChain_map (e : V ≃ V) (r : V → V → Prop) :
       refine ⟨?_, isChain_map e r (b :: γ) h.2⟩
       simpa only [Equiv.symm_apply_apply] using h.1
 
+omit [Fintype V] in
 /-- Genuine paths, including both endpoints and every intermediate vertex,
 transport under the spatial equivalence. -/
 lemma isCrossingPath_map (e : V ≃ V) {D A B : Set V}
@@ -224,8 +225,8 @@ lemma isCrossingPath_map (e : V ≃ V) {D A B : Set V}
     have hw' := hmem w hw
     exact ⟨⟨w, hw'.1, rfl⟩, by simpa only [Equiv.symm_apply_apply] using hw'.2⟩
 
-/-- Existence of a crossing transports with the path, not merely a trace or
-vertex-set statistic. -/
+omit [Fintype V] in
+/-- We transport a crossing by mapping its entire path. -/
 lemma crossing_map (e : V ≃ V) {D A B : Set V}
     {r : V → V → Prop} {P : V → Prop} :
     Crossing D A B r P →

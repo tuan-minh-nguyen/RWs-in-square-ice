@@ -29,6 +29,7 @@ local instance adaptiveExteriorConditionalPropDecidable1 (p : Prop) : Decidable 
 
 variable {V W H K : Type*} [Fintype V] [Fintype W] [Fintype K]
 
+omit [Fintype K] in
 /-- Stopping compatibility identifies a realized adaptive-summary event with
 its literal observed-pattern extension fibre. -/
 theorem adaptiveExteriorSummary_eq_observedPattern_iff

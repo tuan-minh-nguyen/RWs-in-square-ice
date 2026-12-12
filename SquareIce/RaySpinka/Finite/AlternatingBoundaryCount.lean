@@ -1,4 +1,5 @@
 import SquareIce.RaySpinka.Exploration.ActualInitialDomains
+import SquareIce.TorusLimit.CommonLimit.BoxCover
 import SquareIce.TorusLimit.Entropy.FiniteBox
 
 set_option warningAsError true
@@ -126,37 +127,24 @@ def lowerCone (e z : (ℤ × ℤ)) : ℤ :=
 def upperCone (e z : (ℤ × ℤ)) : ℤ :=
   height01 e + (latticeRadius (z - e) : ℤ)
 
+private lemma translated_radius_step (e : ℤ × ℤ) {z w : ℤ × ℤ}
+    (h : ColoringAdjacent z w) :
+    latticeRadius (w - e) + 1 = latticeRadius (z - e) ∨
+      latticeRadius (z - e) + 1 = latticeRadius (w - e) := by
+  rw [sub_eq_add_neg, sub_eq_add_neg]
+  exact latticeRadius_adjacent ((M7.coloringAdjacent_add (-e) z w).mpr h)
+
 lemma lowerCone_isHeight (e : (ℤ × ℤ)) : IsHeight (lowerCone e) := by
-  intro z
-  constructor
-  · simp only [lowerCone, east, latticeRadius, Nat.cast_add, Int.natCast_natAbs, Prod.fst_sub, Prod.snd_sub]
-    have heq : height01 e - (|z.1 + 1 - e.1| + |z.2 - e.2|) -
-        (height01 e - (|z.1 - e.1| + |z.2 - e.2|)) =
-        -(|z.1 - e.1 + 1| - |z.1 - e.1|) := by ring
-    rw [heq, abs_neg]
-    exact abs_abs_add_one_sub (z.1 - e.1)
-  · simp only [lowerCone, north, latticeRadius, Nat.cast_add, Int.natCast_natAbs, Prod.fst_sub, Prod.snd_sub]
-    have heq : height01 e - (|z.1 - e.1| + |z.2 + 1 - e.2|) -
-        (height01 e - (|z.1 - e.1| + |z.2 - e.2|)) =
-        -(|z.2 - e.2 + 1| - |z.2 - e.2|) := by ring
-    rw [heq, abs_neg]
-    exact abs_abs_add_one_sub (z.2 - e.2)
+  rw [isHeight_iff_adjacent]
+  intro z w h
+  rw [lowerCone, lowerCone, abs_eq (by decide : (0 : ℤ) ≤ 1)]
+  rcases translated_radius_step e h with h | h <;> omega
 
 lemma upperCone_isHeight (e : (ℤ × ℤ)) : IsHeight (upperCone e) := by
-  intro z
-  constructor
-  · simp only [upperCone, east, latticeRadius, Nat.cast_add, Int.natCast_natAbs, Prod.fst_sub, Prod.snd_sub]
-    have heq : height01 e + (|z.1 + 1 - e.1| + |z.2 - e.2|) -
-        (height01 e + (|z.1 - e.1| + |z.2 - e.2|)) =
-        |z.1 - e.1 + 1| - |z.1 - e.1| := by ring
-    rw [heq]
-    exact abs_abs_add_one_sub (z.1 - e.1)
-  · simp only [upperCone, north, latticeRadius, Nat.cast_add, Int.natCast_natAbs, Prod.fst_sub, Prod.snd_sub]
-    have heq : height01 e + (|z.1 - e.1| + |z.2 + 1 - e.2|) -
-        (height01 e + (|z.1 - e.1| + |z.2 - e.2|)) =
-        |z.2 - e.2 + 1| - |z.2 - e.2| := by ring
-    rw [heq]
-    exact abs_abs_add_one_sub (z.2 - e.2)
+  rw [isHeight_iff_adjacent]
+  intro z w h
+  rw [upperCone, upperCone, abs_eq (by decide : (0 : ℤ) ≤ 1)]
+  rcases translated_radius_step e h with h | h <;> omega
 
 private lemma coordinate_mod_two_eq_height01 (z : ℤ × ℤ) :
     (z.1 + z.2) % 2 = height01 z := by

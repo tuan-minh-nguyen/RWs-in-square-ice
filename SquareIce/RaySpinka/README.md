@@ -1,49 +1,64 @@
 # Local mixing of proper three-colourings
 
 We prove [Proposition 3.12](../../paper/main.tex#L1503) from
-[two annulus estimates for a single uniform height](Section3ColoringLimit.lean#L76-L88),
+[two annulus estimates for a single uniform height](Section3ColoringLimit.lean#L76-L89),
 translation invariance of the diamond limit, uniqueness of the stationary
 colouring law of maximal entropy and the rectangular torus limit.
-We [construct one coupling satisfying both conditional estimates](Section3ColoringLimit.lean#L94-L101)
+We [construct one coupling satisfying both conditional estimates](Section3ColoringLimit.lean#L95-L102)
 in the finite exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
 The [manuscript check](../../tests/Manuscript.lean#L81-L82) covers
-[the proof from the annulus estimates](Section3ColoringLimit.lean#L104-L112).
+[the proof from the annulus estimates](Section3ColoringLimit.lean#L105-L113).
 
 ## The two annulus estimates
 
-Write $Q_r=[-r,r]^2\cap\mathbb Z^2$. We consider the uniform height on a
-finite simply connected domain $D$ with even internal boundary and boundary
-height zero. We call a subdomain admissible if it is simply connected,
-contains the origin and has even internal boundary.
-We assume the following estimates with constants $C,c>0$.
+Write $Q_r=[-r,r]^2\cap\mathbb Z^2$. We consider a uniform height on a
+finite simply connected domain $D$ with even internal boundary and
+boundary height zero. Starting at level zero, we take the [outermost
+simple diagonal loop](Geometry/OutermostDiagonal.lean#L78-L92) around
+the origin in the current domain whose height differs by two in absolute
+value from the preceding level. We then continue inside this loop.
 
-* For $k\ge 200$, $a\ge1$ and $n\ge Ca$, suppose that $Q_{k+1}\subseteq D$
-  and $Q_{2^a k}\nsubseteq D$. Starting with $D$, we [choose the largest
-  admissible subdomain](Estimates/AnnulusReflection.lean#L25-L31) on whose
-  boundary the height differs by two in absolute value from the previous
-  boundary height. We assume that the probability that [the first $n$ choices](Estimates/AnnulusCount.lean#L24-L28)
-  all contain $Q_{k+1}$ and have boundaries meeting $Q_{2^a k}\setminus Q_k$
-  is at most $\exp\{-cn\log(\min(n/a,k))\}$.
-* For $2^q\ge200$ and $u\ge1$, suppose that $Q_{2^{q+u}}\subseteq D$.
-  We assume that the probability that there is no sequence of
-  $\lfloor cu\rfloor+1$ [nested simple diagonal level loops](Estimates/LoopDomain.lean#L126-L132)
-  enclosing $Q_{2^q}$ inside $Q_{2^{q+u}}$, with successive heights
-  differing by two in absolute value, is at most $Ce^{-cu}$.
+For $A=Q_{2^a k}\setminus Q_k$, we
+[count the loops](Geometry/OutermostDiagonal.lean#L221-L234) that meet
+$A$ and those contained in $A$. We denote the two counts by $N'$ and
+$N$, respectively. For constants $C,c>0$ we assume the following cases
+of Ray–Spinka, Proposition 4.1.
 
-See Ray–Spinka, Proposition 4.1,
-[(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1) and
-[(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2).
-Both estimates remain hypotheses. In (4.1) Ray and Spinka count essential
-level loops. For the upper estimate we still need to compare the maximal
-domains above with the simple loops surrounding the origin. An internal
-boundary may touch itself.
+* In [(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1), for $k\ge200$,
+  $a\ge1$, $n\ge Ca$, $Q_{k+1}\subseteq D$ and $Q_{2^a k}\nsubseteq D$,
+  we assume $\mathbb P(N'\ge n)\le \exp\{-cn\log(\min(n/a,k))\}$.
+* In [(4.2)](https://arxiv.org/html/2004.00028v1#S4.E2), for $k=2^q\ge200$,
+  $a=u\ge1$ and $Q_{2^a k}\subseteq D$, we assume
+  $\mathbb P(N\le cu)\le Ce^{-cu}$.
+
+We start counting after the initial boundary of $D$. For (4.1) we can
+only decrease the count by this convention. In (4.2) the boundary
+cannot lie entirely in $Q_{2^a k}$. Indeed, otherwise $D=Q_{2^a k}$,
+whose boundary contains odd vertices.
 
 ## From level loops to searches
 
-For the lower estimate we [fill the component of the origin](Estimates/LoopDomain.lean#L135)
-inside each loop. We preserve nesting and the exact boundary levels.
+We call a subdomain admissible if it is simply connected, contains the
+origin and has even internal boundary. We [choose the largest admissible
+subdomain](Estimates/AnnulusReflection.lean#L25-L31) with absolute height
+difference two on its boundary at each step.
+
+For (4.1), the internal boundary of such a domain can touch itself.
+We [rotate the grid](Geometry/DiagonalCells.lean#L20-L52) and
+[extract a simple cycle of exposed sides](../DCKMO/Geometry/BoundaryCycle.lean#L79)
+around a cell adjacent to the origin. Using [connectivity of the cells
+inside a simple cycle](../DCKMO/Geometry/CycleConnectivity.lean#L349),
+we prove that the extracted loop [encloses every competing loop](Geometry/OutermostDiagonal.lean#L193)
+at either possible height. We prove [uniqueness of the enclosure, level
+and vertex set](Geometry/OutermostDiagonal.lean#L96). We [compare the successive choices](Estimates/AnnulusCount.lean#L71)
+with the count $N'$.
+
+For (4.2), we [fill the enclosures](Estimates/LoopDomain.lean#L127)
+in a common ambient domain. Between successive counted loops we retain
+the intervening essential loops. We preserve nesting, both box constraints
+and the exact boundary levels.
 Using [nesting at distinct levels](Estimates/BoundaryNesting.lean#L79),
 we prove that $n+1$ such domains force [at least $n$ maximal choices](Estimates/AnnulusComparison.lean#L115)
 between the boxes. By [reflection inside the penultimate domain](Estimates/AnnulusReflection.lean#L246)
@@ -63,7 +78,7 @@ $$
 We fix $u$ so that $B e^{-du}\le1/4$. A boundary at level $6m$
 enclosing $Q_{2^q}$ requires [at least $3|m|$ essential steps](Estimates/EnclosingBoundaries.lean#L190).
 Using the upper estimate with $k=2^{q-1}$ and $a=3u+2$, we
-[choose $M$](Estimates/AnnulusCount.lean#L89) so that the probability of
+[choose $M$](Estimates/AnnulusCount.lean#L92) so that the probability of
 such a boundary with $|m|>M$ is at most $1/4$ whenever $q\ge9$,
 $Q_{2^{q+u}}\subseteq D$ and $Q_{2^{q+3u+1}}\nsubseteq D$.
 For each remaining $m$, we [reflect at level $3m$](Estimates/SelectedReflection.lean#L150).

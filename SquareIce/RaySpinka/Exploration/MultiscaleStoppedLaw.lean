@@ -1,27 +1,19 @@
+import SquareIce.Probability.GenuineStoppingExploration
 import SquareIce.RaySpinka.Exploration.MultiscaleConeTrace
 
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
 
 /-!
-# An unbounded family of actual stopped cone laws and exact exponential loss
+# Exact loss of scale for stopped cone heights
 
-For every even radius `R`, the positive radius-`R` cone is spliced to the
-frozen alternating proper three-colouring outside its diamond.  The finite
-model lives on `diamond (R+2)`.  Its adaptive rule reveals the whole volume at
-a zero-centre fallback and otherwise reveals exactly `diamond R`.
-
-On the saturated successful fibre, every sample has its own full-plane height
-agreeing with the cone.  `RaySpinkaMultiscaleConeTrace` therefore gives the
-actual `N-1` successive genuine outermost children at radius `R=2*N`, and the
-sum of their dyadic losses is exactly the parent exponent.  The expectation
-of `exp (t * loss)` is computed under the actual stopped extension-fibre
-resampling law on the original finite colourings, not merely on an abstract
-index or on the two previously formalized radii.
-
-These are finite-volume conditional laws.  The result does not construct a
-joint full-plane Gibbs law, prove independence between scales, or give a
-polynomial arm-probability estimate.
+For $R=2N$ we extend the positive cone on the diamond of radius $R$
+by the alternating colouring on the diamond of radius $R+2$. We
+observe the entire domain when the colour at the origin is zero and
+the inner diamond otherwise. On the event of agreement with the cone,
+we follow the $N-1$ successive outermost loops and compute the
+exponential moment of the total decrease in dyadic scale under the
+conditional law.
 -/
 
 open scoped BigOperators ENNReal

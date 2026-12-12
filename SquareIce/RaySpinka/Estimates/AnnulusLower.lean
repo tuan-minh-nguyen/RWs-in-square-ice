@@ -15,7 +15,7 @@ open SquareIce InfiniteVolume ProbabilityTheory
 namespace SquareIce.RaySpinka.SelectedZero
 
 open FiniteAlternating (FiniteSimplyConnected)
-open FiniteHeight EvenDomainPadding NestedLoss Coupling
+open FiniteHeight EvenDomainPadding NestedLoss Coupling DiagonalLoop
 
 private theorem inverse_pow (c : ℝ) (u : ℕ) :
     2 / (2 ^ ⌊c * (u : ℝ)⌋₊ : ℝ) ≤ 4 * Real.exp (-(c * Real.log 2) * u) := by
@@ -43,7 +43,8 @@ theorem exists_miss_bound {C c : ℝ} (hC : 0 < C) (hc : 0 < c)
       FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, 200 ≤ 2 ^ q → 1 ≤ u →
       vertexBox 0 (2 ^ (q + u)) ⊆ D →
       probability (PMF.uniformOfFintype (Height01 D))
-        {y | ¬ NestedLoops q u (⌊c * (u : ℝ)⌋₊ + 1) y} ≤ C * Real.exp (-c * u)) :
+        {y | ¬ CountAtLeast (Contained (2 ^ q) (2 ^ (q + u))) y
+          (⌊c * (u : ℝ)⌋₊ + 1) D 0} ≤ C * Real.exp (-c * u)) :
     ∃ B d : ℝ, 1 ≤ B ∧ 0 < d ∧
       ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
         FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, vertexBox 0 (2 ^ (q + u)) ⊆ D →
@@ -78,7 +79,7 @@ theorem exists_miss_bound {C c : ℝ} (hC : 0 < C) (hc : 0 < c)
     refine (probability_miss_le_nested hD he (q + 8) v ⌊c * (v : ℝ)⌋₊ hbox').trans
       (add_le_add ((probability_mono ?_).trans
         (ht.trans (mul_le_mul_of_nonneg_left hcomp hC.le))) (inverse_pow c v))
-    exact fun _ hn hl => hn (nestedBoundaries_of_loops hD hbox' hl)
+    exact fun _ hn hl => hn (nestedBoundaries_of_loops hD hl)
   · have hu' : (u : ℝ) ≤ 8 := by exact_mod_cast (show u ≤ 8 by omega)
     exact (probability_le_one _ _).trans (one_le_mul_of_one_le_of_one_le hC'
       (Real.one_le_exp_iff.mpr (by linarith only [mul_le_mul_of_nonneg_left hu' hd.le])))

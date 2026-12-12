@@ -1,4 +1,6 @@
-import SquareIce.RaySpinka.Coupling.InitialLoopPosteriorClient
+import SquareIce.RaySpinka.Coupling.InitialLoopPosterior
+import SquareIce.RaySpinka.Geometry.SimpleDiagonalGeometry
+import SquareIce.RaySpinka.Finite.DiamondConnectivity
 import SquareIce.TorusLimit.SmallScaleCircuitWitnesses
 import SquareIce.RaySpinka.Coupling.ActualFiniteHistoryLaw
 import SquareIce.RaySpinka.Estimates.SourceScaleChoice
@@ -15,7 +17,7 @@ namespace SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 
 open SquareIce SquareIce.RaySpinka SquareIce.InfiniteVolume
 open SquareIce.RaySpinka.InitialLoopPosterior
-open SquareIce.RaySpinka.InitialLoopPosterior.Client
+open SquareIce.RaySpinka.DiamondConnectivity
 open SquareIce.RaySpinka.SimpleDiagonalGeometry
 open SquareIce.RaySpinka.FiniteAlternating
 open SquareIce.RaySpinka.GenuineExplorationLawM2
