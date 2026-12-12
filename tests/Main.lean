@@ -5,6 +5,8 @@ import SquareIce.Analysis.PlanarLocalLimit
 set_option autoImplicit false
 set_option warningAsError true
 
+#print axioms SquareIce.Whitt.exists_standardPlanarBrownianModel
+#print axioms SquareIce.FiniteCell.ShortInterval.whittPlanarFCLT
 #print axioms SquareIce.FiniteCell.ShortInterval.rectangular_quenched_invariance_principle
 #print axioms SquareIce.FiniteCell.ShortInterval.rectangular_annealed_second_moments
 
@@ -51,8 +53,8 @@ variable
 
 include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
 
--- Theorem 1.1 and the covariance limit with the same normalisation.
-example (hWhitt : ∃ M, WhittPlanarFCLT M) :
+-- Theorem 1.1 and the covariance limit under the same hypotheses and normalisation.
+example :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     ∃ (a : ℝ → ℝ) (C : ℝ) (M : StandardPlanarBrownianModel), 1 < C ∧
       (∀ T : ℝ, 2 ≤ T → 0 < a T ∧
@@ -70,7 +72,7 @@ example (hWhitt : ∃ M, WhittPlanarFCLT M) :
   intro D
   obtain ⟨T₀, C, _, hC, hbnd, ⟨M, hq, ha⟩, ⟨_, _, _, hcov⟩⟩ :=
     rectangular_quenched_invariance_principle H U μ hμ hlim hN₀ hB hc hb hb₁
-      hexplore hp hβ hcross harm hWhitt
+      hexplore hp hβ hcross harm
   refine ⟨planarSpatialScale D T₀, C, M, hC, hbnd, hq, ha, ?_⟩
   intro i j
   simpa only [paperSpatialScale_planarAmplitude] using hcov i j

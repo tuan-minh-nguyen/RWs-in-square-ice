@@ -152,10 +152,9 @@ theorem rectangular_annealed_second_moments :
 
 /-- Theorem 1.1 on the rectangular torus limit. We choose a single
 deterministic scale for the quenched limit, the annealed limit and the
-covariance in Corollary 1.2. In addition to the inputs of Section 6 we
-assume the martingale functional central limit theorem of Whitt. -/
-theorem rectangular_quenched_invariance_principle
-    (hWhitt : ∃ M, WhittPlanarFCLT M) :
+covariance in Corollary 1.2. We construct standard planar Brownian motion
+and apply the planar martingale functional central limit theorem. -/
+theorem rectangular_quenched_invariance_principle :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     ∃ T₀ C : ℝ, 2 ≤ T₀ ∧ 1 < C ∧
       (∀ T : ℝ, 2 ≤ T → 0 < planarSpatialScale D T₀ T ∧
@@ -168,8 +167,8 @@ theorem rectangular_quenched_invariance_principle
     hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
-  obtain ⟨M, whitt⟩ := hWhitt
-  have hq := planar_invariance_principle plane S hS P hmix M whitt T₀
+  obtain ⟨M⟩ := SquareIce.Whitt.exists_standardPlanarBrownianModel
+  have hq := planar_invariance_principle plane S hS P hmix M T₀
   exact ⟨T₀, C, hT, hC, h,
     infiniteHorizonQIP_of_qip hq (paperSpatialScale_planarAmplitude plane.model T₀), hq⟩
 

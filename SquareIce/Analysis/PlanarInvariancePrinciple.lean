@@ -37,7 +37,7 @@ theorem ae_compensated_brownian_limit {C C₀ a K γ A δ : ℝ} {x : ℕ}
     (hocc : PlanarOccupationEstimate plane.model x C₀ a γ)
     (hγ : 0 < γ) (hγ₁ : γ < 1) (hA : 100 < γ * (A - x))
     (hδ : 0 < δ) (hδa : δ < a) (hδ' : δ < 1 / 8) (T₀ : ℝ)
-    (M : StandardPlanarBrownianModel) (whitt : WhittPlanarFCLT M) :
+    (M : StandardPlanarBrownianModel) :
     let D := plane.model
     ∀ᵐ w ∂commonLaw D (occupationCells D A), ∀ H : ℝ≥0,
       TendstoInDistribution (dyadicCompensatedPath D x C₀ A T₀ w H)
@@ -48,7 +48,7 @@ theorem ae_compensated_brownian_limit {C C₀ a K γ A δ : ℝ} {x : ℕ}
       hγ hγ₁ hA hδ hδa hδ' T₀] with w hB hJ
   intro H
   have hj := dyadicCovariation_jump_condition D x C₀ A T₀ w
-  refine whitt (independentQuenchedLaw w.1.1 0) dyadicFiltration
+  refine whittPlanarFCLT M (independentQuenchedLaw w.1.1 0) dyadicFiltration
     (dyadicMartingale D x C₀ A T₀ w) (dyadicCovariation D x C₀ A T₀ w)
     (dyadicMartingale_zero D x C₀ A T₀ w) (dyadicMartingale_cadlag D x C₀ A T₀ w)
     (martingale_dyadicMartingale D x C₀ A T₀ w) (memLp_dyadicMartingale D x C₀ A T₀ w)
@@ -71,7 +71,7 @@ theorem ae_compensated_brownian_limit {C C₀ a K γ A δ : ℝ} {x : ℕ}
 /-- We choose the exponents in Section 6 once, for the drift, jumps,
 quadratic covariations and spatial corrector. -/
 theorem planar_invariance_principle (M : StandardPlanarBrownianModel)
-    (whitt : WhittPlanarFCLT M) (T₀ : ℝ) :
+    (T₀ : ℝ) :
     qip plane.model (planarAmplitude plane.model T₀) := by
   obtain ⟨x, _, _, C, C₀, a, K, hC, _, ha, hK, _, hparam⟩ :=
     exists_planar_occupation_parameters plane S hS P hmix
@@ -89,7 +89,7 @@ theorem planar_invariance_principle (M : StandardPlanarBrownianModel)
     planar_drift_estimate plane S hS ha hK hparam hγ hγ₁
   exact qip_of_compensated_limit plane S hS P hmix hC hK hparam hocc hd hγ hγ₁ hA
     hδ hδa hδ₁ T₀ M (ae_compensated_brownian_limit plane S hS P hmix hC hparam hocc
-      hγ hγ₁ hA hδ hδa hδ₁ T₀ M whitt)
+      hγ hγ₁ hA hδ hδa hδ₁ T₀ M)
 
 end
 end SquareIce.FiniteCell.ShortInterval

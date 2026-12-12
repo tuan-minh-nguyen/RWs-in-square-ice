@@ -21,7 +21,7 @@ open Scalar
 variable {Ω Ω' I : Type*} {m : MeasurableSpace Ω} [MeasurableSpace Ω']
   {μ : Measure Ω} {Q : Measure Ω'} [IsProbabilityMeasure μ] [Fintype I]
 
-private lemma tendstoInMeasure_scale {f : ℕ → Ω → ℝ} {x : ℝ}
+lemma tendstoInMeasure_scale {f : ℕ → Ω → ℝ} {x : ℝ}
     (h : TendstoInMeasure μ f atTop (fun _ ↦ x)) (c : ℝ) :
     TendstoInMeasure μ (fun n ω ↦ c * f n ω) atTop (fun _ ↦ c * x) := by
   rw [tendstoInMeasure_iff_measureReal_dist] at h ⊢
@@ -34,7 +34,21 @@ private lemma tendstoInMeasure_scale {f : ℕ → Ω → ℝ} {x : ℝ}
   rw [Set.mem_ofPred_eq, Real.dist_eq, div_le_iff₀' hc]
   exact hω.trans (mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _))
 
-private lemma tendstoInMeasure_finiteSum {f : I → ℕ → Ω → ℝ} {x : I → ℝ}
+lemma tendstoInMeasure_add_const {f g : ℕ → Ω → ℝ} {x y : ℝ}
+    (hf : TendstoInMeasure μ f atTop (fun _ ↦ x)) (hg : TendstoInMeasure μ g atTop (fun _ ↦ y)) :
+    TendstoInMeasure μ (fun n ω ↦ f n ω + g n ω) atTop (fun _ ↦ x + y) := by
+  rw [tendstoInMeasure_iff_measureReal_dist] at hf hg ⊢
+  intro ε hε
+  have h' := (hf (ε / 2) (by positivity)).add (hg (ε / 2) (by positivity))
+  rw [zero_add] at h'
+  refine squeeze_zero (fun _ ↦ measureReal_nonneg) (fun n ↦
+    le_trans (measureReal_mono ?_) (measureReal_union_le _ _)) h'
+  intro ω hω
+  simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
+  by_contra! hbad
+  exact hω.not_gt ((dist_add_add_le _ _ _ _).trans_lt (by linarith [hbad.1, hbad.2]))
+
+lemma tendstoInMeasure_finiteSum {f : I → ℕ → Ω → ℝ} {x : I → ℝ}
     (h : ∀ i, TendstoInMeasure μ (f i) atTop (fun _ ↦ x i)) :
     TendstoInMeasure μ (fun n ω ↦ ∑ i, f i n ω) atTop (fun _ ↦ ∑ i, x i) := by
   classical
@@ -48,19 +62,10 @@ private lemma tendstoInMeasure_finiteSum {f : I → ℕ → Ω → ℝ} {x : I �
     simp [hε.not_ge]
   | @insert i s hi ih =>
     simp only [Finset.sum_insert hi]
-    rw [tendstoInMeasure_iff_measureReal_dist] at ih ⊢
-    intro ε hε
-    have h' := ((tendstoInMeasure_iff_measureReal_dist.mp (h i)) (ε / 2) (by positivity)).add
-      (ih (ε / 2) (by positivity))
-    rw [zero_add] at h'
-    refine squeeze_zero (fun _ ↦ measureReal_nonneg) (fun n ↦
-      le_trans (measureReal_mono ?_) (measureReal_union_le _ _)) h'
-    intro ω hω
-    simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
-    by_contra! hbad
-    exact hω.not_gt ((dist_add_add_le _ _ _ _).trans_lt (by linarith [hbad.1, hbad.2]))
+    exact tendstoInMeasure_add_const (h i) ih
 
-private noncomputable def weight (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k j : ℕ) : ℝ :=
+/-- The coefficient of the increment at index `j` in a linear combination of partial sums. -/
+noncomputable def weight (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k j : ℕ) : ℝ :=
   ∑ i, if j < ⌊(k : ℝ) * (t i).1⌋₊ then c i else 0
 
 private lemma sum_weight (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k m : ℕ) (f : ℕ → ℝ) :
@@ -75,7 +80,7 @@ private lemma sum_weight (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k m : 
     simp only [Finset.mem_filter, Finset.mem_range, lt_min_iff]
   simp only [ite_mul, zero_mul, ← Finset.sum_filter, hh, Finset.mul_sum]
 
-private lemma sum_weight_full (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k : ℕ) (f : ℕ → ℝ) :
+lemma sum_weight_full (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k : ℕ) (f : ℕ → ℝ) :
     ∑ j ∈ Finset.range k, weight t c k j * f j =
       ∑ i, c i * ∑ j ∈ Finset.range ⌊(k : ℝ) * (t i).1⌋₊, f j := by
   rw [sum_weight]
@@ -86,18 +91,19 @@ private lemma sum_weight_full (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k
       _ = k := by simp
   rw [min_eq_right hk]
 
-private lemma sum_weight_sq (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ) (k : ℕ) (f : ℕ → ℝ) :
-    ∑ j ∈ Finset.range k, weight t c k j ^ 2 * f j =
-      ∑ i, ∑ l, c i * c l *
+lemma sum_weight_mul (t : I → Set.Icc (0 : ℝ) 1) (c d : I → ℝ) (k : ℕ) (f : ℕ → ℝ) :
+    ∑ j ∈ Finset.range k, weight t c k j * weight t d k j * f j =
+      ∑ i, ∑ l, c i * d l *
         ∑ j ∈ Finset.range ⌊(k : ℝ) * min (t i).1 (t l).1⌋₊, f j := by
-  simp only [sq, mul_assoc]
-  rw [sum_weight_full t c k (fun j ↦ weight t c k j * f j)]
+  simp only [mul_assoc]
+  rw [sum_weight_full t c k (fun j ↦ weight t d k j * f j)]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [sum_weight, Finset.mul_sum]
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   rw [mul_min_of_nonneg _ _ (by positivity), Nat.floor_mono.map_min]
 
-private noncomputable def scaleArray (A : MartDiffArray μ) (a : ℕ → ℕ → ℝ) :
+/-- Predictable scaling by deterministic coefficients. -/
+noncomputable def scaleArray (A : MartDiffArray μ) (a : ℕ → ℕ → ℝ) :
     MartDiffArray μ where
   𝓕 := A.𝓕
   k := A.k
@@ -109,7 +115,7 @@ private noncomputable def scaleArray (A : MartDiffArray μ) (a : ℕ → ℕ →
     filter_upwards [A.mgdiff n j] with ω hω
     rw [hω, Pi.zero_apply, mul_zero]
 
-private lemma scaleArray_lindeberg (A : MartDiffArray μ) (a : ℕ → ℕ → ℝ)
+lemma scaleArray_lindeberg (A : MartDiffArray μ) (a : ℕ → ℕ → ℝ)
     {K : ℝ} (hK : 0 < K) (ha : ∀ n j, |a n j| ≤ K)
     (hL : ∀ ε, 0 < ε → TendstoInMeasure μ (fun n ↦ A.lindeberg n ε) atTop 0) :
     ∀ ε, 0 < ε → TendstoInMeasure μ (fun n ↦ (scaleArray A a).lindeberg n ε) atTop 0 := by
@@ -149,7 +155,7 @@ private lemma scaleArray_lindeberg (A : MartDiffArray μ) (a : ℕ → ℕ → �
   rw [MartDiffArray.lindeberg, MartDiffArray.lindeberg, Finset.mul_sum]
   exact Finset.sum_le_sum fun j _ ↦ hω j
 
-private lemma tendstoInMeasure_weighted_variance (A : MartDiffArray μ)
+lemma tendstoInMeasure_weighted_variance (A : MartDiffArray μ)
     (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ)
     (hQV : ∀ x ∈ Set.Icc (0 : ℝ) 1, TendstoInMeasure μ
       (fun n ↦ A.partialVar n ⌊(A.k n : ℝ) * x⌋₊) atTop (fun _ ↦ x)) :
@@ -167,8 +173,22 @@ private lemma tendstoInMeasure_weighted_variance (A : MartDiffArray μ)
   filter_upwards [ae_all_iff.mpr he] with ω hω
   change (∑ i, ∑ l, c i * c l *
     A.partialVar n ⌊(A.k n : ℝ) * min (t i).1 (t l).1⌋₊ ω) = B.predVar n ω
-  exact (sum_weight_sq t c (A.k n) (fun j ↦ A.condVar n j ω)).symm.trans
+  simp only [sq] at hω
+  exact (sum_weight_mul t c c (A.k n) (fun j ↦ A.condVar n j ω)).symm.trans
     (Finset.sum_congr rfl fun j _ ↦ (hω j).symm)
+
+lemma scaleArray_weight_lindeberg (A : MartDiffArray μ)
+    (t : I → Set.Icc (0 : ℝ) 1) (c : I → ℝ)
+    (hL : ∀ ε, 0 < ε → TendstoInMeasure μ (fun n ↦ A.lindeberg n ε) atTop 0) :
+    ∀ ε, 0 < ε → TendstoInMeasure μ
+      (fun n ↦ (scaleArray A (fun m ↦ weight t c (A.k m))).lindeberg n ε) atTop 0 := by
+  let a (n : ℕ) := weight t c (A.k n)
+  let K := (∑ i, |c i|) + 1
+  have hK : 0 < K := by unfold K; positivity
+  refine scaleArray_lindeberg A a hK (fun n j ↦ ?_) hL
+  refine (Finset.abs_sum_le_sum_abs _ _).trans
+    (le_trans (Finset.sum_le_sum fun i _ ↦ ?_) (le_add_of_nonneg_right zero_le_one))
+  split_ifs <;> simp
 
 /-- We prove joint convergence of the partial sums at finitely many times in the
 unit interval. We assume convergence in probability of the predictable quadratic
@@ -196,11 +216,6 @@ theorem tendstoInDistribution_partialSums [IsProbabilityMeasure Q]
   simp_rw [hcov] at hv ⊢
   refine B.mart_clt hv ⟨measurable_id.aemeasurable, Measure.map_id⟩
     (tendstoInMeasure_weighted_variance A t c hQV) ?_
-  let K := (∑ i, |c i|) + 1
-  have hK : 0 < K := by unfold K; positivity
-  refine scaleArray_lindeberg A a hK (fun n j ↦ ?_) hL
-  refine (Finset.abs_sum_le_sum_abs _ _).trans
-    (le_trans (Finset.sum_le_sum fun i _ ↦ ?_) (le_add_of_nonneg_right zero_le_one))
-  split_ifs <;> simp
+  exact scaleArray_weight_lindeberg A t c hL
 
 end SquareIce.Whitt

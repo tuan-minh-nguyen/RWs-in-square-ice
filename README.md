@@ -65,7 +65,7 @@ We use Lean 4.33.1 with the dependencies pinned in
 
 | Manuscript statement | Lean status |
 | --- | --- |
-| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Formalised from cited inputs.** We prove the [quenched and annealed limits](SquareIce/Analysis/PlanarLocalLimit.lean) as $T\to\infty$ in [the Skorokhod space on the half-line](SquareIce/Analysis/PlanarInfiniteLimit.lean). We verify the [martingale hypotheses](SquareIce/Analysis/PlanarInvariancePrinciple.lean) and assume [Whitt’s Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1) in addition to the [inputs of Section 6](#external-assumptions). [Axiom checks](tests/Main.lean) |
+| [Theorem 1.1 · Quenched invariance principle](paper/main.tex#L314) | **Formalised from the [cited inputs of Section 6](#external-assumptions).** We prove the [quenched and annealed limits](SquareIce/Analysis/PlanarLocalLimit.lean) as $T\to\infty$ in [the Skorokhod space on the half-line](SquareIce/Analysis/PlanarInfiniteLimit.lean). We [verify the martingale hypotheses](SquareIce/Analysis/PlanarInvariancePrinciple.lean) and apply the [planar martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean) proved in Lean. [Axiom checks](tests/Main.lean) |
 | [Corollary 1.2 · Annealed second moments](paper/main.tex#L329) | **Formalised from the cited inputs of Section 6.** We prove the [normalised covariance limit](SquareIce/Analysis/PlanarCovariance.lean) for all times, the trace limit $2$ and the time and Laplace bounds on the [rectangular torus limit](SquareIce/Analysis/PlanarLocalLimit.lean). [Axiom checks](tests/Main.lean) |
 | [Section 2.1 · Finite-volume Gibbs measure](paper/main.tex#L406) | **Formalised.** We construct the weighted law on a finite domain with admissible boundary arrows and prove that unit weights give the uniform law. [Lean](SquareIce/FiniteVolumeGibbs.lean) |
 | [Proposition 2.1 · Logarithmic height variance](paper/main.tex#L429) | **Formalised from cited inputs.** We transfer the zero-winding torus bounds to the manuscript’s unrestricted rectangular limit using uniqueness of the proper-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/CommonLimitConstruction.lean#L317) |
@@ -131,7 +131,8 @@ lake env python3 scripts/check_proofs.py
 ```
 
 In [Main.lean](tests/Main.lean) we check the two main statements with the same
-normalisation. We also check Corollary 1.2 independently of Whitt’s theorem.
+normalisation. We also check the construction of standard planar Brownian motion
+and the planar martingale functional central limit theorem.
 In [Manuscript.lean](tests/Manuscript.lean) we check the proofs of the numbered
 results in Sections 2–6. We allow only `propext`, `Classical.choice` and
 `Quot.sound` as axioms. The [cited inputs](#external-assumptions)
@@ -142,17 +143,26 @@ manuscript hashes and compiles the LaTeX source.
 
 [SquareIce.lean](SquareIce.lean) imports the proofs for Sections 2–6 and both
 main results. The build also checks the separate modules under `SquareIce/`
-for the cited results. In the [Whitt folder](SquareIce/Probability/Whitt/),
-we prove the [one-dimensional martingale functional central limit theorem](SquareIce/Probability/Whitt/Scalar/Path.lean)
-on $[0,1]$ for continuous nondecreasing brackets and
-[construct standard planar Brownian motion](SquareIce/Probability/Whitt/PlanarBrownian.lean).
+for the cited results.
+
+In the [Whitt folder](SquareIce/Probability/Whitt/), we prove the
+[scalar functional limit theorem](SquareIce/Probability/Whitt/Scalar/Path.lean)
+on $[0,1]$ and [construct standard planar Brownian motion](SquareIce/Probability/Whitt/PlanarBrownian.lean).
+We also prove the [planar case of the martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L74-L77)
+used in Theorem 1.1. Under the jump and covariation hypotheses for square-integrable
+martingales with continuous predictable covariations and limiting covariance $tI_2$,
+we prove [joint convergence in the Skorokhod $J_1$ topology](SquareIce/Probability/Whitt/Planar/Path.lean)
+on every bounded time interval. See Whitt, §2, [Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1),
+hypotheses [(4)–(6)](https://arxiv.org/html/0712.1929v2#S2.E4), pp. 270–271,
+and conclusion [(7)–(8)](https://arxiv.org/html/0712.1929v2#S2.E7), p. 271.
+
 The [partial proofs](development/SquareIce) outside
 the build concern the crossing estimates and the colouring coupling.
 
 ## External assumptions
 
 We assume the following results for the same square-ice law $\pi$ in Theorem 1.1
-and Corollary 1.2. We assume Whitt’s theorem only for Theorem 1.1.
+and Corollary 1.2.
 
 | Assumption | Reference | Form used in Lean |
 | --- | --- | --- |
@@ -166,7 +176,6 @@ and Corollary 1.2. We assume Whitt’s theorem only for Theorem 1.1.
 | [Success within two iterations](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L59-L62) | Ray–Spinka, [Corollary 4.3](https://arxiv.org/html/2004.00028v1#S4.Thmthm3), p. 10, and [§4.2, two successive iterations](https://arxiv.org/html/2004.00028v1#S4.SS2.p12), pp. 17–18, especially [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8) and the [following paragraph](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2), p. 18. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a conditional probability of success of at least $b$ within the next two iterations. |
 | [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L41-L45) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
 | [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L46-L52) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
-| [Martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L26-L54) | Whitt, §2, [Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1), hypotheses [(4)–(6)](https://arxiv.org/html/0712.1929v2#S2.E4), pp. 270–271, and conclusion [(7)–(8)](https://arxiv.org/html/0712.1929v2#S2.E7), p. 271. | We assume convergence to standard planar Brownian motion in the Skorokhod $J_1$ topology on bounded intervals, with continuous predictable covariations and limiting covariance $tI_2$. We verify the hypotheses for the compensated walk. |
 
 **Torus side lengths.** In [Theorem 2.2, p. 8](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault2),
 DKKLM condition on balance and take the limits successively. They state the

@@ -20,7 +20,7 @@ variable {Ω : Type*}
 def gridPolygon (M : ℝ≥0 → Ω → ℝ) (k : ℕ) :=
   arrayPolygon k (fun i => M (regularGrid 1 k (i + 1)) - M (regularGrid 1 k i))
 
-private theorem gridPolygon_error {M : ℝ≥0 → Ω → ℝ} {ω : Ω} {J : ℝ}
+theorem gridPolygon_error {M : ℝ≥0 → Ω → ℝ} {ω : Ω} {J : ℝ}
     (h0 : M 0 ω = 0)
     (hr : ∀ t, ContinuousWithinAt (fun s => M s ω) (Ioi t) t)
     (hl : ∀ t, ∃ l, Tendsto (fun s => M s ω) (𝓝[<] t) (𝓝 l))
@@ -57,21 +57,16 @@ private theorem gridPolygon_error {M : ℝ≥0 → Ω → ℝ} {ω : Ω} {J : �
 
 variable [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- The grid may be refined further to meet the variance and Lindeberg
-conditions. We only require measurability for the distance at each fixed mesh. -/
-theorem exists_grid_approximation {M : ℕ → ℝ≥0 → Ω → ℝ}
-    (h0 : ∀ n, M n 0 =ᵐ[P] 0)
-    (hr : ∀ n, ∀ᵐ ω ∂P, ∀ s, ContinuousWithinAt (fun u => M n u ω) (Ioi s) s)
-    (hl : ∀ n, ∀ᵐ ω ∂P, ∀ s, ∃ l, Tendsto (fun u => M n u ω) (𝓝[<] s) (𝓝 l))
-    {J : ℕ → Ω → ℝ}
+/-- We choose a deterministic grid in each row from a pathwise
+bound on the squared distance. The bound may hold only on sufficiently
+fine grids, with the threshold depending on the sample point. -/
+theorem exists_grid_distance {J : ℕ → Ω → ℝ}
     (hJ : ∀ n, Integrable (J n) P) (hJ0 : ∀ n, 0 ≤ᵐ[P] J n)
-    (hj : ∀ n, ∀ᵐ ω ∂P, ∀ s ∈ Ioc (0 : ℝ≥0) 1,
-      (M n s ω - Function.leftLim (fun u => M n u ω) s) ^ 2 ≤ J n ω)
     (hlim : Tendsto (fun n => ∫ ω, J n ω ∂P) atTop (𝓝 0))
     (D : ℕ → ℕ → Ω → ℝ) (hDm : ∀ n k, Measurable (D n k))
     (hD : ∀ n k ω, D n k ω ∈ Icc (0 : ℝ) 1)
-    (hbound : ∀ n k ω c, 0 ≤ c → (∀ t : Set.Icc (0 : ℝ) 1,
-      |M n ⟨t.val, t.property.1⟩ ω - gridPolygon (M n) k ω t| ≤ c) → D n k ω ≤ c) :
+    (herr : ∀ n, ∀ᵐ ω ∂P, ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ k in atTop, D n k ω ^ 2 < 16 * J n ω + ε) :
     ∃ R : ℕ → ℕ, ∀ r : ℕ → ℕ, (∀ n, R n ≤ r n) →
       ∀ ε : ℝ, 0 < ε → Tendsto (fun n => P.real {ω | ε ≤ D n (r n) ω}) atTop (𝓝 0) := by
   let X n k ω := max ((D n k ω) ^ 2 - 16 * J n ω) 0
@@ -89,14 +84,10 @@ theorem exists_grid_approximation {M : ℕ → ℝ≥0 → Ω → ℝ}
       exact max_le ((sub_le_self _ (mul_nonneg (by norm_num) h)).trans
         (pow_le_one₀ (hD n k ω).1 (hD n k ω).2)) zero_le_one
     have ht : ∀ᵐ ω ∂P, Tendsto (fun k => X n k ω) atTop (𝓝 0) := by
-      filter_upwards [h0 n, hr n, hl n, hJ0 n, hj n] with ω hzero hright hleft hpos hjump
+      filter_upwards [herr n] with ω hω
       refine tendsto_order.mpr ⟨fun a ha => Eventually.of_forall fun k =>
         ha.trans_le (le_max_right _ _), fun ε hε => ?_⟩
-      change 0 ≤ J n ω at hpos
-      filter_upwards [gridPolygon_error (M := M n) (ω := ω) hzero hright hleft hpos hjump
-        (show 0 < ε / 8 by positivity)] with k hk
-      have hs := pow_le_pow_left₀ (hD n k ω).1 (hbound n k ω _ (by positivity) hk) 2
-      rw [mul_pow, Real.sq_sqrt (by positivity)] at hs
+      filter_upwards [hω ε hε] with k hk
       exact max_lt (by linarith) hε
     simpa using tendsto_integral_of_dominated_convergence (F := X n) (f := fun _ => 0)
       (fun _ => 1) (fun k => (hXi n k).aestronglyMeasurable) (integrable_const _) hb ht
@@ -120,6 +111,33 @@ theorem exists_grid_approximation {M : ℕ → ℝ≥0 → Ω → ℝ}
     _ ≤ _ := by
       rw [integral_add (hXi n _) ((hJ n).const_mul 16), integral_const_mul]
       exact add_le_add_left (hR n _ (hr' n)).le _
+
+/-- The grid may be refined further to meet the variance and Lindeberg
+conditions. We only require measurability for the distance at each fixed mesh. -/
+theorem exists_grid_approximation {M : ℕ → ℝ≥0 → Ω → ℝ}
+    (h0 : ∀ n, M n 0 =ᵐ[P] 0)
+    (hr : ∀ n, ∀ᵐ ω ∂P, ∀ s, ContinuousWithinAt (fun u => M n u ω) (Ioi s) s)
+    (hl : ∀ n, ∀ᵐ ω ∂P, ∀ s, ∃ l, Tendsto (fun u => M n u ω) (𝓝[<] s) (𝓝 l))
+    {J : ℕ → Ω → ℝ}
+    (hJ : ∀ n, Integrable (J n) P) (hJ0 : ∀ n, 0 ≤ᵐ[P] J n)
+    (hj : ∀ n, ∀ᵐ ω ∂P, ∀ s ∈ Ioc (0 : ℝ≥0) 1,
+      (M n s ω - Function.leftLim (fun u => M n u ω) s) ^ 2 ≤ J n ω)
+    (hlim : Tendsto (fun n => ∫ ω, J n ω ∂P) atTop (𝓝 0))
+    (D : ℕ → ℕ → Ω → ℝ) (hDm : ∀ n k, Measurable (D n k))
+    (hD : ∀ n k ω, D n k ω ∈ Icc (0 : ℝ) 1)
+    (hbound : ∀ n k ω c, 0 ≤ c → (∀ t : Set.Icc (0 : ℝ) 1,
+      |M n ⟨t.val, t.property.1⟩ ω - gridPolygon (M n) k ω t| ≤ c) → D n k ω ≤ c) :
+    ∃ R : ℕ → ℕ, ∀ r : ℕ → ℕ, (∀ n, R n ≤ r n) →
+      ∀ ε : ℝ, 0 < ε → Tendsto (fun n => P.real {ω | ε ≤ D n (r n) ω}) atTop (𝓝 0) := by
+  refine exists_grid_distance hJ hJ0 hlim D hDm hD fun n => ?_
+  filter_upwards [h0 n, hr n, hl n, hJ0 n, hj n] with ω hzero hright hleft hpos hjump
+  intro ε hε
+  change 0 ≤ J n ω at hpos
+  filter_upwards [gridPolygon_error (M := M n) (ω := ω) hzero hright hleft hpos hjump
+    (show 0 < ε / 8 by positivity)] with k hk
+  have hs := pow_le_pow_left₀ (hD n k ω).1 (hbound n k ω _ (by positivity) hk) 2
+  rw [mul_pow, Real.sq_sqrt (by positivity)] at hs
+  linarith
 
 end
 end SquareIce.Whitt.Scalar
