@@ -153,6 +153,17 @@ import SquareIce.Analysis.PlanarLocalMean
 import SquareIce.Analysis.PlanarLocalExtension
 import SquareIce.Analysis.PlanarLocalEstimates
 import SquareIce.Analysis.PlanarLocalLimit
+import SquareIce.Analysis.PlanarOccupationScalesBase
+import SquareIce.Analysis.PlanarOccupationScales
+import SquareIce.Analysis.PlanarOccupationScalesSpacing
+import SquareIce.Analysis.PlanarOccupationMixing
+import SquareIce.Analysis.PlanarOccupationAverage
+import SquareIce.Analysis.PlanarLocalGradient
+import SquareIce.Analysis.PlanarLocalBracketIncidence
+import SquareIce.Analysis.PlanarLocalBracket
+import SquareIce.Analysis.PlanarDriftHeight
+import SquareIce.Analysis.PlanarDriftCurrent
+import SquareIce.Analysis.PlanarDriftTail
 import SquareIce.Analysis.PlanarRateScales
 import SquareIce.Analysis.PlanarUnpinnedCircuit
 import SquareIce.Analysis.PlanarScaleComparison

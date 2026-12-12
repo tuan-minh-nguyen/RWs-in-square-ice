@@ -1182,6 +1182,7 @@ AUDITS = [
     "Section648Audit.lean",
     "Section6910Audit.lean",
     "Section61112Audit.lean",
+    "Section61314Audit.lean",
     "O3SingleScaleContractionAudit.lean",
     "O3PolynomialCutoffAudit.lean",
     "O3CutoffEnergyComparisonAudit.lean",
