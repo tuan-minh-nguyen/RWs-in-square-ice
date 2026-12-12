@@ -56,12 +56,18 @@ jobs:
             df -h . "$RUNNER_TEMP"
           } 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/resources.log"
 
-      - name: Record external import inventory
+      - name: Record dependency and project inputs
         id: import-inventory
         run: |
           python3 scripts/mathlib_imports.py > "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt"
           digest="$(sha256sum "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt" | cut -d' ' -f1)"
           printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          # Include paths as well as contents. Documentation and tests do not
+          # change the compiled library. Each module is still checked on restore.
+          sources="$(git ls-files --stage -z -- SquareIce.lean \
+            ':(glob)SquareIce/**/*.lean' ':(glob)Carleson/**/*.lean' \
+            ':(glob)PicksTheorem/**/*.lean' | sha256sum | cut -d' ' -f1)"
+          printf 'sources=%s\n' "$sources" >> "$GITHUB_OUTPUT"
 
       - name: Restore compiled pinned dependencies
         id: dependency-cache
@@ -93,9 +99,9 @@ jobs:
         uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
         with:
           path: .lake/build/lib/lean
-          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py') }}-${{ github.sha }}
+          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py', 'scripts/square_ice_module_artifacts.py') }}-${{ steps.import-inventory.outputs.sources }}
           restore-keys: |
-            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py') }}-
+            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py', 'scripts/square_ice_module_artifacts.py') }}-
 
       - name: Compile the local Lean sources
         run: |
@@ -130,8 +136,8 @@ jobs:
       - name: Run the full registered audit suite
         run: |
           lake env python3 scripts/verify_square_ice_additions_batched.py \
-            --jobs 1 --batch-size 16 \
-            --logs "$RUNNER_TEMP/square-ice-audits" \
+            --jobs 1 --batch-size 32 --quiet \
+            --logs "$RUNNER_TEMP/square-ice-ci/audits" \
             --work-dir "$RUNNER_TEMP/square-ice-audit-bundles" 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/audits.log"
 
       - name: Preserve verification diagnostics
