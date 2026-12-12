@@ -1,3 +1,4 @@
+import SquareIce.Probability.Whitt.Brownian.Existence
 import SquareIce.Probability.QuenchedJ1AnnealedEndpointMoments
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 
@@ -60,7 +61,7 @@ private lemma hasGaussianLaw_pullback {Ω Ω' E : Type*}
     {μ : Measure Ω} {ν : Measure Ω'} {Z : Ω' → Ω}
     (hZ : MeasurePreserving Z ν μ) {X : Ω → E} (hX : HasGaussianLaw X μ) :
     HasGaussianLaw (X ∘ Z) ν := by
-  letI : IsGaussian (μ.map X) := hX.isGaussian_map
+  let _ : IsGaussian (μ.map X) := hX.isGaussian_map
   exact (((⟨hX.aemeasurable, rfl⟩ : HasLaw X (μ.map X) μ).comp
     hZ.hasLaw)).hasGaussianLaw
 
@@ -71,7 +72,7 @@ theorem isGaussianProcess_planarProductProcess {Ω T : Type*}
     [MeasurableSpace Ω] {B : T → Ω → ℝ} {P : Measure Ω}
     (hB : IsGaussianProcess B P) :
     IsGaussianProcess (planarProductProcess B) (P.prod P) := by
-  letI : IsProbabilityMeasure P := hB.isProbabilityMeasure
+  let _ : IsProbabilityMeasure P := hB.isProbabilityMeasure
   refine ⟨fun I => ?_⟩
   classical
   let S : Finset T := I.image Prod.snd
@@ -112,7 +113,7 @@ theorem isStandardPlanarBrownian_planarProductProcess {Ω : Type*}
       (fun i t => planarProductProcess (continuousVersion B) (i, t)) (P.prod P) := by
   let C := continuousVersion B
   have hC : IsBrownianReal C P := isBrownianReal_continuousVersion hB
-  letI : IsProbabilityMeasure P := hC.isGaussianProcess.isProbabilityMeasure
+  let _ : IsProbabilityMeasure P := hC.isGaussianProcess.isProbabilityMeasure
   refine
     { gaussian := isGaussianProcess_planarProductProcess hC.isGaussianProcess
       mean := ?_
@@ -194,7 +195,7 @@ theorem hasLaw_standardPlanarBrownianModelOfReal_eval {Ω : Type}
       (gaussianReal 0 t) (standardPlanarBrownianModelOfReal B P hB).P := by
   let C := continuousVersion B
   have hC : IsBrownianReal C P := isBrownianReal_continuousVersion hB
-  letI : IsProbabilityMeasure P := hC.isGaussianProcess.isProbabilityMeasure
+  let _ : IsProbabilityMeasure P := hC.isGaussianProcess.isProbabilityMeasure
   fin_cases i
   · exact (hC.hasLaw_eval t).comp
       (measurePreserving_fst (μ := P) (ν := P)).hasLaw
@@ -203,3 +204,16 @@ theorem hasLaw_standardPlanarBrownianModelOfReal_eval {Ω : Type}
 
 end
 end SquareIce.FullPlaneWalk.QuenchedJ1.BrownianClient
+
+open SquareIce.FullPlaneWalk.QuenchedJ1
+
+namespace SquareIce.Whitt
+
+/-- We construct the planar Brownian motion in the statement of the
+martingale functional central limit theorem from two independent copies
+of a real Brownian motion. -/
+theorem exists_standardPlanarBrownianModel : Nonempty StandardPlanarBrownianModel := by
+  obtain ⟨P, B, hB, -, -⟩ := Brownian.exists_isBrownianReal
+  exact ⟨BrownianClient.standardPlanarBrownianModelOfReal B P hB⟩
+
+end SquareIce.Whitt

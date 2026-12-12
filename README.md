@@ -142,7 +142,11 @@ manuscript hashes and compiles the LaTeX source.
 
 [SquareIce.lean](SquareIce.lean) imports the proofs for Sections 2–6 and both
 main results. The build also checks the separate modules under `SquareIce/`
-for the cited results. The [partial proofs](development/SquareIce) outside
+for the cited results. In the [Whitt folder](SquareIce/Probability/Whitt/),
+we prove the [one-dimensional martingale functional central limit theorem](SquareIce/Probability/Whitt/Scalar/Path.lean)
+on $[0,1]$ for continuous nondecreasing brackets and
+[construct standard planar Brownian motion](SquareIce/Probability/Whitt/PlanarBrownian.lean).
+The [partial proofs](development/SquareIce) outside
 the build concern the crossing estimates and the colouring coupling.
 
 ## External assumptions
@@ -150,7 +154,7 @@ the build concern the crossing estimates and the colouring coupling.
 We assume the following results for the same square-ice law $\pi$ in Theorem 1.1
 and Corollary 1.2. We assume Whitt’s theorem only for Theorem 1.1.
 
-| Assumption | Precise reference | Form used in Lean |
+| Assumption | Reference | Form used in Lean |
 | --- | --- | --- |
 | [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean#L476-L479) | Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), §2.1, [Definition 2.1](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault1), [(3)](https://arxiv.org/html/2603.06268v1#S2.E3), p. 7, and the [paragraph after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2), p. 8. | We assume weak convergence to $\pi$ of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
 | [Limit of proper three-colourings](SquareIce/Analysis/PlanarLocalLimit.lean#L35-L37) | Ray–Spinka, [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2), p. 3, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [deduction of convergence](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume weak convergence to $\mu$ of the uniform colouring laws on diamonds of $\ell^1$-radius $2(n+2)$ with boundary colour $0$, as $n\to\infty$. |

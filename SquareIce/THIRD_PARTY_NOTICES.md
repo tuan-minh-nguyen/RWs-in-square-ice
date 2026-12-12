@@ -47,6 +47,55 @@ No source code from those first two projects was imported. The
 Carleson and PicksTheorem vendored libraries retain their own separate licence
 files outside `SquareIce/`.
 
+## Martingale limit theorems and Brownian motion
+
+All local paths in the tables are relative to `SquareIce/Probability/Whitt/`.
+We adapted the indicated proofs and checked them under Lean 4.33.1 and
+[Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474).
+We compile the Lean sources locally without importing upstream compiled modules.
+
+### Scalar martingale central limit theorem
+
+[Rémy Degenne, Yagouti2026Response](https://github.com/RemyDegenne/Yagouti2026Response/tree/f2dc9ff7e3f13296be80e8cbf9edfef608fe9189),
+commit `f2dc9ff7e3f13296be80e8cbf9edfef608fe9189`,
+[Lean 4.36.0-rc2](https://github.com/RemyDegenne/Yagouti2026Response/blob/f2dc9ff7e3f13296be80e8cbf9edfef608fe9189/lean-toolchain).
+Copyright (c) 2026 Rémy Degenne. All rights reserved.
+The [Apache License 2.0](https://github.com/RemyDegenne/Yagouti2026Response/blob/f2dc9ff7e3f13296be80e8cbf9edfef608fe9189/LICENSE)
+is reproduced verbatim below in `LICENSE-FEJER_PROJECT` and `LICENSE-POTTS_DISCONTINUITY`.
+
+| Local file | Upstream source | Scope |
+| --- | --- | --- |
+| `Scalar/MartingaleCLTIngredients.lean` | [MartingaleCLTIngredients.lean, lines 39–503](https://github.com/RemyDegenne/Yagouti2026Response/blob/f2dc9ff7e3f13296be80e8cbf9edfef608fe9189/AlphaRAR/ForLMLExplore/Probability/Martingale/MartingaleCLTIngredients.lean#L39-L503) | Taylor estimates for characteristic functions, conditional expectation bounds and convergence in probability. |
+| `Scalar/MartingaleCLT.lean` | [MartingaleCLT.lean, selected proofs through `mart_clt`](https://github.com/RemyDegenne/Yagouti2026Response/blob/f2dc9ff7e3f13296be80e8cbf9edfef608fe9189/AlphaRAR/ForLMLExplore/Probability/Martingale/MartingaleCLT.lean#L72-L1235) | Martingale difference arrays, truncation at a predictable variance bound and the scalar central limit theorem under the conditional Lindeberg condition. |
+
+### Tightness, interpolation and Brownian motion
+
+[Meta, facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/tree/5faf17acdf1a0302c05c508b386ff2b86804bebd),
+commit `5faf17acdf1a0302c05c508b386ff2b86804bebd`,
+[Lean 4.36.0](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/lean-toolchain).
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+The [licence](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/LICENSE),
+including the opening notice on machine learning and the Apache License 2.0,
+is reproduced verbatim below in `LICENSE-ATLAS`. See also the
+[upstream attribution notices](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/NOTICE).
+
+| Local file | Upstream source | Scope |
+| --- | --- | --- |
+| `Brownian/KolmogorovExtension.lean` | [KolmogorovExtension.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/KolmogorovExtension.lean#L38-L325) | Daniell–Kolmogorov extension of projective families on products of Polish spaces. |
+| `Brownian/KolmogorovContinuity.lean` | [KolmogorovContinuity.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/KolmogorovContinuity.lean#L90-L933) | Dyadic approximation, chaining and the almost sure Hölder estimate on dyadic times. |
+| `Brownian/ContinuousModification.lean` | [KolmogorovContinuousModification.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/KolmogorovContinuousModification.lean#L37-L491) | Construction of a continuous modification on the nonnegative half-line with measurable evaluations. |
+| `Brownian/Existence.lean` | [BrownianQuadraticVariation.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/BrownianQuadraticVariation.lean#L76-L108), [OrnsteinUhlenbeck.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/OrnsteinUhlenbeck.lean#L273-L278), [BrownianMotionExistence.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/BrownianMotionExistence.lean#L63-L126) | Fourth Gaussian moment, Brownian finite-dimensional laws on path space and existence of a real Brownian motion. |
+| `Aldous.lean` | MartingaleTightness.lean [362–366](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L362-L366), [416–423](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L416-L423), [938–1081](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L938-L1081) | Aldous’s condition from convergence of the predictable quadratic variation, for arbitrary deterministic row lengths tending to infinity. |
+| `ContinuousTightness.lean` | [ContinuousTightness.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/ContinuousTightness.lean#L68-L363) | Compactness and tightness from the modulus of continuity for real paths starting at zero. |
+| `Polygon.lean` | [Donsker.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Donsker.lean#L55-L140), [MartingaleTightness.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L113-L711) | Interpolation weights, oscillation times and tightness of the polygonal paths for variable row lengths. |
+| `ContinuousLimit.lean` | [ContinuousPathConvergence.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/ContinuousPathConvergence.lean#L43-L180) | Identification of subsequential limits by finite evaluations, extended to compact metric time sets and complete separable metric state spaces. |
+| `FunctionalCLT.lean` | [MartingaleTightness.lean](https://github.com/facebookresearch/atlas-lean/blob/5faf17acdf1a0302c05c508b386ff2b86804bebd/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L1195-L1222) | Estimate of the interpolation error at a finite family of times. |
+
+We prove the Cramér–Wold criterion in `Joint.lean`, joint convergence of the
+partial sums in `PartialSums.lean` and control of the largest increment under
+the conditional Lindeberg condition in `Scalar/SmallSteps.lean`. The earlier
+Atlas source for `Lenglart.lean` is recorded separately below.
+
 # Prior source-specific notices
 
 
@@ -134,19 +183,18 @@ the [source comparison](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/bl
 
 # Wave 82 discrete-Lenglart source-level adaptation
 
-`Probability/FiniteGridLenglartStoppedIncrement.lean` adapts the conditional-
-expectation product identity, predictable indicator Itô isometry, truncation
-arithmetic and stopped-window inequality from
-`MathlibExt/Probability/Martingale/MartingaleTightness.lean` in
-<https://github.com/facebookresearch/atlas-lean>, immutable commit
-`47c3de095f794cbbc4a749c1cacedb091bee7fe2`, upstream toolchain Lean 4.36.0.
+`Probability/Whitt/Lenglart.lean` adapts the [stopped-increment estimate and
+its supporting lemmas](https://github.com/facebookresearch/atlas-lean/blob/47c3de095f794cbbc4a749c1cacedb091bee7fe2/MathlibExt/Probability/Martingale/MartingaleTightness.lean#L717-L931)
+from `facebookresearch/atlas-lean`, commit
+`47c3de095f794cbbc4a749c1cacedb091bee7fe2`,
+[Lean 4.36.0](https://github.com/facebookresearch/atlas-lean/blob/47c3de095f794cbbc4a749c1cacedb091bee7fe2/lean-toolchain).
 Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
-The opening upstream ML-use restriction notice is retained verbatim at the
-start of `THIRD_PARTY_NOTICES.md`, followed by the complete Apache License 2.0. This
-adaptation is independently re-elaborated under the project's Lean 4.33.1 and
-Mathlib pin, renamed where needed, and specialized to the native square-ice
-predictable variation. The public process and normalized-path wrappers are
-new. No foreign compiled artifact or additional mathematical axiom is used.
+The [upstream licence](https://github.com/facebookresearch/atlas-lean/blob/47c3de095f794cbbc4a749c1cacedb091bee7fe2/LICENSE)
+is reproduced verbatim below in `LICENSE-ATLAS`, including the opening notice
+on machine learning. We adapted the conditional expectation identity, the
+isometry for predictable indicators, the truncation argument and the discrete
+Lenglart inequality for two ordered bounded stopping times. We checked these
+proofs with Lean 4.33.1 and the project’s pinned Mathlib.
 
 # Further Wave 82 source-level adaptations
 
