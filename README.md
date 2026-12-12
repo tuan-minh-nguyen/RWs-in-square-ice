@@ -4,7 +4,7 @@ Lean formalisation of Theorem 1.1 and Corollary 1.2 of the manuscript
 *Superdiffusive invariance principle for random walks in square ice* by
 [Tuan-Minh Nguyen](https://sites.google.com/site/minhbsu/).
 
-[LaTeX source of the manuscript](paper/main.tex)
+[LaTeX source of the manuscript](paper/main.tex) · [PDF](paper/main.pdf)
 
 ## Model
 
