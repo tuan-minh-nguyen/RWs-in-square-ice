@@ -147,34 +147,78 @@ the build concern the crossing estimates and the colouring coupling.
 
 ## External assumptions
 
-We state both results in [PlanarLocalLimit.lean](SquareIce/Analysis/PlanarLocalLimit.lean).
-We quantify over the same probability law and assume the following results.
+We state the [common hypotheses](SquareIce/Analysis/PlanarLocalLimit.lean#L32-L52) of
+[Theorem 1.1](SquareIce/Analysis/PlanarLocalLimit.lean#L153-L165) and
+[Corollary 1.2](SquareIce/Analysis/PlanarLocalLimit.lean#L119-L127) for the same square-ice law $\pi$.
+We assume Whitt’s theorem only for Theorem 1.1.
 
-| Assumption | Role in the proof |
-| --- | --- |
-| [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean) | Following [DKKLM, discussion after (6)](https://arxiv.org/pdf/2603.06268#page=8), we assume convergence of the unrestricted rectangular torus laws as both sides tend to infinity. |
-| [Proper three-colourings](SquareIce/Probability/Section3ColoringLimit.lean) | We assume uniqueness of the translation-invariant law of maximal entropy and convergence of the finite-domain colouring laws to a law of maximal entropy. |
-| [Ray–Spinka](paper/main.tex#L4396) | We assume the finite exploration with its conditional estimates, uniformly in the scales. |
-| [Duminil-Copin, Kozlowski, Lammers and Manolescu](paper/main.tex#L4379) | We assume the ordered crossing bound in [Lemma 19.1](https://arxiv.org/pdf/2603.06268#page=76) and the conditional quadratic arm bound in [Theorem 19.7](https://arxiv.org/pdf/2603.06268#page=79) for the unpinned spin law. |
-| [Whitt, Theorem 2.1(ii)](https://doi.org/10.1214/07-PS122) | For Theorem 1.1 alone we assume the [planar martingale functional central limit theorem](SquareIce/Analysis/PlanarMartingaleFCLT.lean) with a standard Brownian motion as limit. |
+We use the page numbers of
+[Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), arXiv:2603.06268v1](https://arxiv.org/abs/2603.06268v1),
+[Ray and Spinka, *Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*, arXiv:2004.00028v1](https://arxiv.org/abs/2004.00028)
+and [Whitt, *Proofs of the martingale FCLT*, Probability Surveys 4 (2007), 268–302](https://arxiv.org/abs/0712.1929).
 
-We state the first four assumptions with all quantifiers in
-[PlanarRateLimit.lean](SquareIce/Analysis/PlanarRateLimit.lean).
-Using these assumptions, we prove the conditional component-sign law, the
-mixing estimate and the required bounds on the cells of Section 6.
-In [PlanarInvariancePrinciple.lean](SquareIce/Analysis/PlanarInvariancePrinciple.lean)
-we verify the hypotheses of Whitt’s theorem for the compensated walk.
-We prove Corollary 1.2 independently of Whitt's theorem.
+| Assumption | Precise reference | Form used in Lean |
+| --- | --- | --- |
+| [Rectangular torus limit](https://arxiv.org/pdf/2603.06268v1#page=8) | DKKLM, §2.1, [Definition 2.1, (3), p. 7](https://arxiv.org/pdf/2603.06268v1#page=7) and the paragraph following (6), p. 8. | We assume [weak convergence to $\pi$](SquareIce/TorusLimit/RectangularTorus.lean#L474-L479) of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
+| [Limit of proper three-colourings](https://arxiv.org/pdf/2004.00028#page=5) | Ray–Spinka, [Proposition 2.2, p. 3](https://arxiv.org/pdf/2004.00028#page=3), Theorem 3.1 and the paragraph beginning “Together with Proposition 2.2”, p. 5. | We assume [weak convergence to $\mu$](SquareIce/Analysis/PlanarLocalLimit.lean#L35-L37) of the uniform colouring laws on diamonds of $\ell^1$-radius $2(n+2)$ with boundary colour $0$, as $n\to\infty$. |
+| [Maximal entropy of $\mu$](https://arxiv.org/pdf/2004.00028#page=2) | Ray–Spinka, §1, p. 2, first paragraph, and [p. 5](https://arxiv.org/pdf/2004.00028#page=5) for translation invariance. See also Galvin, Kahn, Randall and Sorkin, [proof of Theorem 1.2, §5, (31)–(34), pp. 22–24](https://arxiv.org/pdf/1210.4232#page=22). | We assume [translation invariance and the entropy bound](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). On every finite square the entropy per site under $\mu$ is at least the topological entropy per site. |
+| [Uniqueness of the law of maximal entropy](https://arxiv.org/pdf/2004.00028#page=2) | Ray–Spinka, §1, p. 2, first paragraph, unnumbered statement on uniqueness. | We assume [uniqueness](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) among translation-invariant proper three-colouring laws satisfying the preceding entropy bound. |
+| [Finite exploration](https://arxiv.org/pdf/2004.00028#page=15) | Ray–Spinka, §4.2, proof of Theorem 3.1, pp. 15–16, especially [Steps 1–3, p. 16](https://arxiv.org/pdf/2004.00028#page=16). | We assume a [coupling of the two uniform laws](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L27-L34) with [nested domains and agreement on the common interior at success](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L44-L55). |
+| [Independence from the exterior](https://arxiv.org/pdf/2004.00028#page=17) | Ray–Spinka, §4.2, [Step 1, p. 16](https://arxiv.org/pdf/2004.00028#page=16) and the independence argument before (4.6), p. 17. | We assume that the colouring on the smaller domain is [independent](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L35-L43) of the colours revealed outside it in the larger domain. |
+| [Decrease of the dyadic scale](https://arxiv.org/pdf/2004.00028#page=17) | Ray–Spinka, [Corollary 4.2, p. 9](https://arxiv.org/pdf/2004.00028#page=9) and §4.2, proof of (4.7), p. 17. | Given the exploration up to iteration $i$, we assume that the probability of a [decrease](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L56-L58) of at least $2u+1$ in the next iteration is at most $B e^{-cu}$ for every integer $u\ge0$. |
+| [Success within two iterations](https://arxiv.org/pdf/2004.00028#page=18) | Ray–Spinka, [Corollary 4.3, p. 10](https://arxiv.org/pdf/2004.00028#page=10) and §4.2, pp. 17–18, especially (4.8) and the paragraph following it. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a [conditional probability of success](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L59-L62) of at least $b$ within the next two iterations. |
+| [Ordered alternating crossings](https://arxiv.org/pdf/2603.06268v1#page=76) | DKKLM, [Definition 16.3, (289)–(291), p. 67](https://arxiv.org/pdf/2603.06268v1#page=67) and §19.1, Lemma 19.1, (325), p. 76. | Taking $E=\Omega$, we assume the [crossing bound](SquareIce/Analysis/PlanarRateLimit.lean#L47-L51) $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
+| [Conditional quadratic arm bound](https://arxiv.org/pdf/2603.06268v1#page=79) | DKKLM, §19.2, [definition of $K_{R,r,x}$ in (334), p. 78](https://arxiv.org/pdf/2603.06268v1#page=78) and Theorem 19.7, (342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the [bound](SquareIce/Analysis/PlanarRateLimit.lean#L52-L58) $\mathbf P(E\cap\{K_{R,r,x}\ge m\})\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
+| [Martingale functional central limit theorem](https://arxiv.org/pdf/0712.1929#page=3) | Whitt, §2, Theorem 2.1(ii), hypotheses (4)–(6), pp. 270–271, and [conclusion (7)–(8), p. 271](https://arxiv.org/pdf/0712.1929#page=4). | We assume [convergence to standard planar Brownian motion](SquareIce/Analysis/PlanarMartingaleFCLT.lean#L26-L54) in the Skorokhod $J_1$ topology on bounded intervals, with continuous predictable covariations and limiting covariance $tI_2$. We [verify the hypotheses](SquareIce/Analysis/PlanarInvariancePrinciple.lean#L35-L69) for the compensated walk. |
+
+**Torus side lengths.** In [Theorem 2.2, p. 8](https://arxiv.org/pdf/2603.06268v1#page=8),
+DKKLM condition on balance and take the limits successively. They state the
+unconditioned joint limit after (6), with $L$ even by the convention above
+the theorem. By interchanging the axes we cover either even side length.
+We retain the case of two odd side lengths as an additional assumption.
+
+**Uniqueness for colourings.** Ray and Spinka specify that the passage from heights
+and gradients to uniqueness for colourings requires additional arguments.
+For the underlying results, see Sheffield, *Random Surfaces*,
+[Theorem 8.6.2, p. 117](https://arxiv.org/pdf/math/0304049#page=119) and
+[Theorem 9.1.1, p. 132](https://arxiv.org/pdf/math/0304049#page=134),
+and Chandgotia, Peled, Sheffield and Tassy,
+[Theorem 1.2, p. 4](https://arxiv.org/pdf/1810.10124#page=4).
+
+**Finite exploration.** We assume all four exploration properties for
+[one coupling](SquareIce/Analysis/PlanarRateLimit.lean#L44-L46) at the origin on
+[two nested diamonds](SquareIce/Probability/RaySpinkaSourceDiamonds.lean#L17-L19)
+of radii $2\lfloor t/8\rfloor$ and $2(t+n+2)$, with $t\ge16$ and $n\ge0$.
+The constants $B\ge1$, $c>0$, $N_0\ge1$ and $0<b<1$ are uniform in $t,n$.
+We measure the [dyadic scale](SquareIce/Probability/RaySpinkaSourceScale.lean#L25-L30)
+by $1+\max j$ over integers $j\ge0$ for which the retained domain contains
+the box of radius $2^j$ centred at the origin. We set the scale to zero if no such box exists.
+In [§4.2, p. 15](https://arxiv.org/pdf/2004.00028#page=15), Ray and Spinka
+choose the smaller domain $\Lambda_n^{\mathrm e}$. We assume the adaptation
+of their construction to these diamonds. We prove the
+[whole-box estimate](SquareIce/Probability/RaySpinkaCitedLocalMixing.lean#L64-L75)
+and [local mixing for the rectangular limit](SquareIce/Probability/Section3ColoringLimit.lean#L35-L46) in Lean.
 
 ### Crossing and arm estimates
 
+We take the square-ice weights $\mathsf a=\mathsf b=\mathsf c=1$.
+For both estimates we use the [unpinned spin law](SquareIce/TorusLimit/DKKLMPlaneSpinLaw.lean#L24-L38).
+We add an independent uniform element of $\{0,2\}$ to the height anchored at the origin.
+For the full-plane spin law and its arrow marginal, see DKKLM,
+[Theorem 17.1, (306), p. 71](https://arxiv.org/pdf/2603.06268v1#page=71)
+and [Lemma 18.7(iii), (321), pp. 74–75](https://arxiv.org/pdf/2603.06268v1#page=75).
+
 In [Proposition 3.4](SquareIce/Probability/Section3CrossingArmTails.lean)
-we use the full width $w$ of a rectangle. In [DKKLM, (278)](https://arxiv.org/pdf/2603.06268#page=65)
-the width parameter is $w/2$. We apply Lemma 19.1 for $w\ge2$.
+we use the full width $w$ of a rectangle. In [DKKLM, (278)](https://arxiv.org/pdf/2603.06268v1#page=65)
+the width parameter is $w/2$. We apply Lemma 19.1 for $w\ge2$ with aspect
+ratio $\ell/w$. In both estimates we take $m$ to be a nonnegative integer.
 For $1\le w<2$, we have at most $48$ starting vertices in an alternating
-family of even length. Taking $q=\max\{1-c^{48},47/48\}$, we have
+family of even length. Taking $q=\max\{1-p^{48},47/48\}$, we have
 $2q^m\ge1$ for $m\le24$. For $m>24$ the event is empty.
 
+We define [$K_{R,r,x}$](SquareIce/Components/ActualContinuousCircuitDefect.lean#L102-L105)
+as the maximum of the alternating arm count between radii $r+1$ and $R-1$
+and the indicator that the prescribed pair of circuits is absent between radii $r$ and $R$.
 We take the exterior event to be the entire space in (342) for the
 unconditional arm estimate. For the [signed circuit estimate](SquareIce/Analysis/PlanarUnpinnedCircuit.lean)
 we take $R=2r$ and $m=1$ in the same inequality. On the event $K_{2r,r,x}=0$
