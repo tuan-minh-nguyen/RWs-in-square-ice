@@ -137,7 +137,7 @@ private theorem qfbCurrentOccupation_add {U : Rect}
   exact integral_add (integrableOn_qfbCurrentOccupand U Φ a start z)
     (integrableOn_qfbCurrentOccupand U Ψ a start z)
 
-private theorem qfbCurrentOccupation_half {U : Rect}
+theorem qfbCurrentOccupation_half {U : Rect}
     (Φ : Environment × GridOffset U → ℝ)
     (a : Environment × GridOffset U) (start : Lattice) (T : ℝ)
     (z : QuenchedSpace) :
@@ -148,7 +148,7 @@ private theorem qfbCurrentOccupation_half {U : Rect}
 
 /-- Continuity in time reduces the path supremum to a countable dense one,
 hence makes it measurable jointly in the annealed data. -/
-private theorem measurable_iSup_qfbCurrentOccupation_pow_eight {U : Rect}
+theorem measurable_iSup_qfbCurrentOccupation_pow_eight {U : Rect}
     (Φ : Environment × GridOffset U → ℝ)
     (hΦ : Measurable Φ) (start : Lattice) {T : ℝ} :
     Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
@@ -182,7 +182,7 @@ private theorem measurable_iSup_qfbCurrentOccupation_pow_eight {U : Rect}
 
 /-- A common measurable-supremum form of the elementary two-term eighth-power
 combination.  The coefficient is exactly `2^(8-1) = 128`. -/
-private theorem lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
+theorem lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
     (D : StationaryModel) (U : Rect) (Φ Ψ : Environment × GridOffset U → ℝ)
     (hΦ : Measurable Φ) (hΨ : Measurable Ψ) (start : Lattice) {T : ℝ} :
     (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,

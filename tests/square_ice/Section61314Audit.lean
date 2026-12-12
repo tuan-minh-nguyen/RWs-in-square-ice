@@ -1,27 +1,20 @@
-import SquareIce.Analysis.PlanarOccupationScalesBase
-import SquareIce.Analysis.PlanarOccupationScales
-import SquareIce.Analysis.PlanarOccupationScalesSpacing
-import SquareIce.Analysis.PlanarOccupationMixing
-import SquareIce.Analysis.PlanarOccupationAverage
-import SquareIce.Analysis.PlanarLocalGradient
-import SquareIce.Analysis.PlanarLocalBracketIncidence
-import SquareIce.Analysis.PlanarLocalBracket
-import SquareIce.Analysis.PlanarMassiveTail
-import SquareIce.Analysis.PlanarDriftHeight
-import SquareIce.Analysis.PlanarDriftCurrent
-import SquareIce.Analysis.PlanarDriftTail
-import SquareIce.Analysis.PlanarRateComparison
-import SquareIce.Analysis.PlanarOccupationGrid
-import SquareIce.Analysis.PlanarOccupationVariance
-import SquareIce.Analysis.PlanarOccupationTruncation
-import SquareIce.Analysis.PlanarOccupationOffset
-import SquareIce.Analysis.PlanarLocalObservables
-import SquareIce.Analysis.PlanarOccupationDensities
-import SquareIce.Analysis.PlanarDriftOffset
-import SquareIce.Analysis.PlanarDriftEnergy
+import SquareIce.Analysis.PlanarLocalLimit
+import SquareIce.Analysis.PlanarNormalization
+import SquareIce.Analysis.PlanarCommonBracket
 
 set_option autoImplicit false
 set_option warningAsError true
+
+-- PlanarMassiveTail
+#print axioms SquareIce.FiniteCell.ShortInterval.lpNorm_fourth_pow
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_lpNorm_planar_massive_tail
+
+-- PlanarRateComparison
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_common_rate_bound_large
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_one_large
+
+-- PlanarRateLimit
+#print axioms SquareIce.FiniteCell.ShortInterval.rectangular_section_six_inputs
 
 -- PlanarOccupationScalesBase
 #print axioms SquareIce.FiniteCell.ShortInterval.occupationSide_isLeast
@@ -81,11 +74,6 @@ set_option warningAsError true
 #print axioms SquareIce.FiniteCell.ShortInterval.planar_qbrack
 #print axioms SquareIce.FiniteCell.ShortInterval.planar_bracket_translate
 
--- PlanarMassiveTail
-#print axioms SquareIce.FiniteCell.ShortInterval.lpNorm_fourth_pow
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_lpNorm_planar_massive_tail
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_lpNorm_planar_massive_tail_four
-
 -- PlanarDriftHeight
 #print axioms SquareIce.FiniteCell.ShortInterval.omittedHeight_translate
 #print axioms SquareIce.FiniteCell.ShortInterval.eventual_omitted_cell_zero
@@ -98,13 +86,6 @@ set_option warningAsError true
 -- PlanarDriftTail
 #print axioms SquareIce.FiniteCell.ShortInterval.omittedCellMap_sub_le
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_omittedCell_lpNorm_bound
-
--- PlanarRateComparison
-#print axioms SquareIce.FiniteCell.ShortInterval.planar_rate_defect
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_common_rate_bound_large
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_common_rate_bound
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_one_large
-#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_rate_one
 
 -- PlanarOccupationGrid
 #print axioms SquareIce.FiniteCell.ShortInterval.occupation_grid_le
@@ -148,3 +129,139 @@ set_option warningAsError true
 
 -- PlanarDriftEnergy
 #print axioms SquareIce.FiniteCell.ShortInterval.exists_integral_planarDriftCurrent_sq_bound
+
+-- PlanarOccupationScalar
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.pathIntegral_add
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.pathIntegral_const
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.pathIntegral_mono
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.pathIntegral_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.pathIntegral_integrable
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.integral_pathIntegral
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.scalar_second_moment
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.scalar_abs_moment
+
+-- PlanarOccupationCurrent
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.integral_add_sq_le
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.divergence_second_moment
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.integral_of_divergence
+
+-- PlanarOccupationTransport
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.segmentSum_sub
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.segmentSum_measurable
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.segmentSum_abs
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.segmentSum_sq
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.exists_transport_current
+
+-- PlanarOccupationBound
+#print axioms SquareIce.FiniteCell.ShortInterval.Occupation.exists_local_occupation_bound
+
+-- PlanarOccupationParameters
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_occupation_parameters
+
+-- PlanarCommonEnvironment
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonTranslate
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonProjection
+#print axioms SquareIce.FiniteCell.ShortInterval.commonProjection_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.commonWalk_apply
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_walkProjection
+#print axioms SquareIce.FiniteCell.ShortInterval.singleWalk_apply
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_commonProjectionPath
+#print axioms SquareIce.FiniteCell.ShortInterval.measurePreserving_phaseOffsetPath
+
+-- PlanarCommonOccupation
+#print axioms SquareIce.FiniteCell.ShortInterval.measure_phaseOffsetPath
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDensity_mean
+#print axioms SquareIce.FiniteCell.ShortInterval.common_projection_occupation
+#print axioms SquareIce.FiniteCell.ShortInterval.common_occupation_le
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDensity_bounds
+#print axioms SquareIce.FiniteCell.ShortInterval.common_occupation_good
+
+-- PlanarOccupationEstimate
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_occupation_estimate
+
+-- PlanarDriftScales
+#print axioms SquareIce.FiniteCell.ShortInterval.one_le_log_two_add_scale
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_drift_scales
+
+-- PlanarDriftBand
+#print axioms SquareIce.FiniteCell.ShortInterval.drift_lpNorm_eighth
+#print axioms SquareIce.FiniteCell.ShortInterval.driftBand_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_driftBand_bound
+
+-- PlanarDriftIncrement
+#print axioms SquareIce.FiniteCell.ShortInterval.omittedIncrement_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_omittedIncrement_bound
+
+-- PlanarDriftAverages
+#print axioms SquareIce.FiniteCell.ShortInterval.planarOmittedForcing_eq_average
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarOmittedForcing_decomposition
+
+-- PlanarDriftEighth
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_phase_occupation_eighth
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_planarOmittedForcing
+#print axioms SquareIce.FiniteCell.ShortInterval.planarOmittedForcing_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planarOmittedForcing_eighth
+
+-- PlanarCommonPhase
+#print axioms SquareIce.FiniteCell.ShortInterval.common_phase_eighth
+
+-- PlanarOccupationSimultaneous
+#print axioms SquareIce.FiniteCell.ShortInterval.norm_occupationDirection_le
+#print axioms SquareIce.FiniteCell.ShortInterval.PlanarOccupationEstimate.simultaneous
+
+-- PlanarCommonDrift
+#print axioms SquareIce.FiniteCell.ShortInterval.commonPotential_eq_sum
+#print axioms SquareIce.FiniteCell.ShortInterval.commonPotential_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.commonResidual_eq_edge
+#print axioms SquareIce.FiniteCell.ShortInterval.commonResidual_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDriftCurrent_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.common_corrected_drift
+#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_decomposition_linear
+#print axioms SquareIce.FiniteCell.ShortInterval.common_drift_decomposition
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonProjection
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonPotential
+#print axioms SquareIce.FiniteCell.ShortInterval.commonPotential_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonResidual
+#print axioms SquareIce.FiniteCell.ShortInterval.commonResidual_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonDriftCurrent
+#print axioms SquareIce.FiniteCell.ShortInterval.commonDriftCurrent_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonDriftCurrent_sq
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonOmittedForcing
+#print axioms SquareIce.FiniteCell.ShortInterval.commonOmittedForcing_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_commonDriftCurrent_bound
+
+-- PlanarDriftEstimate
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_drift_estimate
+
+-- PlanarOccupationAndDrift
+#print axioms SquareIce.FiniteCell.ShortInterval.planar_occupation_and_drift
+
+-- PlanarCommonBracket
+#print axioms SquareIce.FiniteCell.ShortInterval.commonGradient_eq_potential
+#print axioms SquareIce.FiniteCell.ShortInterval.commonGradient_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonGradient
+#print axioms SquareIce.FiniteCell.ShortInterval.measurable_commonBracketCurrent
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracketCurrent_sq
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracketCurrent_memLp
+#print axioms SquareIce.FiniteCell.ShortInterval.common_qz
+#print axioms SquareIce.FiniteCell.ShortInterval.commonBracket_translate
+#print axioms SquareIce.FiniteCell.ShortInterval.common_qbrack
+#print axioms SquareIce.FiniteCell.ShortInterval.integral_commonBracketCurrent_sq_sum_le
+
+-- PlanarNormalization
+#print axioms SquareIce.FiniteCell.ShortInterval.paperSpatialScale_planarAmplitude
+#print axioms SquareIce.FiniteCell.ShortInterval.planarSpatialScale_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.eventually_planarSpatialScale_eq
+#print axioms SquareIce.FiniteCell.ShortInterval.planarSpatialScale_of_lt
+#print axioms SquareIce.FiniteCell.ShortInterval.planarSpatialScale_of_le
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_planar_spatial_scale
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planar_energy
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planar_energy_ratio
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planarSpatialScale_ratio
+#print axioms SquareIce.FiniteCell.ShortInterval.tendstoUniformlyOn_planarSpatialScale_ratio
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planarSpatialScale_height
+#print axioms SquareIce.FiniteCell.ShortInterval.tendsto_planarSpatialScale_dyadic
+#print axioms SquareIce.FiniteCell.ShortInterval.tendstoUniformlyOn_planarSpatialScale_dyadic
+
+-- PlanarLocalLimit
+#print axioms SquareIce.FiniteCell.ShortInterval.exists_rectangular_occupation_and_drift

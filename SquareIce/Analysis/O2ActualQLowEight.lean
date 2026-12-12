@@ -41,57 +41,6 @@ open SquareIce.Analysis.CumulativePhysicalOrthogonality
 
 noncomputable section
 
-private theorem qfbCurrentOccupation_add {U : Rect}
-    (Φ Ψ : Environment × GridOffset U → ℝ)
-    (a : Environment × GridOffset U) (start : Lattice) (T : ℝ)
-    (z : QuenchedSpace) :
-    qfbCurrentOccupation U (fun a => Φ a + Ψ a) a start T z =
-      qfbCurrentOccupation U Φ a start T z +
-        qfbCurrentOccupation U Ψ a start T z := by
-  unfold qfbCurrentOccupation
-  exact integral_add (integrableOn_qfbCurrentOccupand U Φ a start z)
-    (integrableOn_qfbCurrentOccupand U Ψ a start z)
-
-private theorem qfbCurrentOccupation_half {U : Rect}
-    (Φ : Environment × GridOffset U → ℝ)
-    (a : Environment × GridOffset U) (start : Lattice) (T : ℝ)
-    (z : QuenchedSpace) :
-    qfbCurrentOccupation U (fun a => (1 / 2 : ℝ) * Φ a) a start T z =
-      (1 / 2 : ℝ) * qfbCurrentOccupation U Φ a start T z := by
-  unfold qfbCurrentOccupation
-  exact integral_const_mul (1 / 2 : ℝ) _
-
-private theorem measurable_iSup_qfbCurrentOccupation_pow_eight {U : Rect}
-    (Φ : Environment × GridOffset U → ℝ)
-    (hΦ : Measurable Φ) (start : Lattice) (T : ℝ) :
-    Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
-      ⨆ t : Set.Icc (0 : ℝ) T, ENNReal.ofReal
-        (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8)) := by
-  let θ := Set.Icc (0 : ℝ) T
-  let G : ((Environment × GridOffset U) × QuenchedSpace) → θ → ℝ≥0∞ := fun q t =>
-    ENNReal.ofReal (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8)
-  obtain ⟨S, hS_count, hS_dense⟩ := TopologicalSpace.exists_countable_dense θ
-  have hcontinuous (q : (Environment × GridOffset U) × QuenchedSpace) : Continuous (G q) := by
-    let path : ℝ → Environment × GridOffset U := fun u =>
-      tiledClockSkeletonState U q.1 start ((realizedJumpClock q.2.1).count u, q.2.2)
-    have hI : IntegrableOn (fun u => Φ (path u)) (Set.Icc 0 T) := by
-      apply (integrableOn_Icc_iff_integrableOn_Ioc).2
-      exact integrableOn_qfbCurrentOccupand U Φ q.1 start q.2
-    have hc : ContinuousOn (fun t => qfbCurrentOccupation U Φ q.1 start t q.2)
-        (Set.Icc 0 T) := intervalIntegral.continuousOn_primitive hI
-    exact ENNReal.continuous_ofReal.comp
-      ((continuousOn_iff_continuous_domRestrict.mp hc).pow 8)
-  have hsup (q : (Environment × GridOffset U) × QuenchedSpace) :
-      (⨆ t : θ, G q t) = ⨆ s : S, G q s :=
-    (hS_dense.ciSup' (hcontinuous q)).symm
-  change Measurable (fun q => ⨆ t : θ, G q t)
-  simp_rw [hsup]
-  let _ : Countable S := hS_count.to_subtype
-  apply Measurable.iSup
-  intro s
-  exact ENNReal.measurable_ofReal.comp
-    ((measurable_qfbCurrentOccupation Φ hΦ start s.val.property.1).pow_const 8)
-
 /-- The uncoupled two-term whole-horizon estimate used below. Its horizon is
 independent of every mass parameter occurring in `Φ` or `Ψ`. -/
 theorem lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
@@ -108,47 +57,9 @@ theorem lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
     (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
       ⨆ t : Set.Icc (0 : ℝ) T, ENNReal.ofReal
         (qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)
-      ∂tiledAugmentedQuenchedLaw D U start)) := by
-  let μ := tiledAugmentedQuenchedLaw D U start
-  let F : ((Environment × GridOffset U) × QuenchedSpace) → ℝ≥0∞ := fun q =>
-    ⨆ t : Set.Icc (0 : ℝ) T, ENNReal.ofReal
-      (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8)
-  let G : ((Environment × GridOffset U) × QuenchedSpace) → ℝ≥0∞ := fun q =>
-    ⨆ t : Set.Icc (0 : ℝ) T, ENNReal.ofReal
-      (qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)
-  have hF : Measurable F := measurable_iSup_qfbCurrentOccupation_pow_eight Φ hΦ start T
-  calc
-    _ ≤ ∫⁻ q, 128 * (F q + G q) ∂μ := by
-      apply lintegral_mono
-      intro q
-      apply iSup_le
-      intro t
-      rw [qfbCurrentOccupation_add]
-      calc
-        _ ≤ ENNReal.ofReal (128 * (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8 +
-            qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)) := by
-          apply ENNReal.ofReal_le_ofReal
-          have hpow := (show Even 8 by norm_num).add_pow_le
-            (a := qfbCurrentOccupation U Φ q.1 start t.val q.2)
-            (b := qfbCurrentOccupation U Ψ q.1 start t.val q.2)
-          norm_num at hpow
-          exact hpow
-        _ = 128 * (ENNReal.ofReal (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8) +
-            ENNReal.ofReal (qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)) := by
-          rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 128),
-            ENNReal.ofReal_add (by positivity) (by positivity)]
-          norm_num
-        _ ≤ 128 * (F q + G q) := by
-          simpa only [mul_comm] using mul_le_mul_left (add_le_add
-            (le_iSup (fun t : Set.Icc (0 : ℝ) T => ENNReal.ofReal
-              (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8)) t)
-            (le_iSup (fun t : Set.Icc (0 : ℝ) T => ENNReal.ofReal
-              (qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)) t)) 128
-    _ = 128 * ∫⁻ q, F q + G q ∂μ :=
-      lintegral_const_mul 128 (hF.add
-        (measurable_iSup_qfbCurrentOccupation_pow_eight Ψ hΨ start T))
-    _ = 128 * ((∫⁻ q, F q ∂μ) + ∫⁻ q, G q ∂μ) := by
-      rw [lintegral_add_left hF]
+      ∂tiledAugmentedQuenchedLaw D U start)) :=
+  O2ActualJointOccupation.lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
+    D U Φ Ψ hΦ hΨ start (T := T)
 
 private theorem measurable_phaseScalarRep' (D : StationaryModel)
     (w : Lp ℂ 8 (law D)) : Measurable (phaseScalarRep D w) := by
@@ -275,7 +186,7 @@ theorem exists_massiveDirichletPhase_occupation_eighth_moment_le_of_horizon
   have hΨ : Measurable (fun a => (1 / 2 : ℝ) *
       phaseDirichletRep D w (phaseStateOfOffset a)) :=
     measurable_const.mul (hdirrep.comp (measurePreserving_phaseStateOfOffset D).measurable)
-  have hcombined := lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
+  have hcombined := O2ActualQLowEight.lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
     D phaseRect (massivePhaseScalar D w T)
     (fun a => (1 / 2 : ℝ) * phaseDirichletRep D w (phaseStateOfOffset a))
     hΦ hΨ start H

@@ -22,6 +22,7 @@ open scoped Topology Matrix Matrix.Norms.L2Operator
 open SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume PhaseAugmented StationaryCellTrial
 open SquareIce.FiniteCell.Grid
+open SquareIce.Components SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
 open SquareIce.TorusLimit SquareIce.TorusLimit.M7 SquareIce.TorusLimit.Entropy
 open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
@@ -34,9 +35,7 @@ open SquareIce.Analysis.RealPlanarTransverseScale
 
 namespace SquareIce.FiniteCell.ShortInterval
 
-/-- We derive the balanced limit, conditional sign law, local mixing and
-the lower bound for opposite circuits for one and the same arrow law. -/
-theorem exists_rectangular_rate_one
+variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (μ : ProbabilityMeasure ProperColoring)
@@ -58,22 +57,18 @@ theorem exists_rectangular_rate_one
       ∀ E : Set PlaneSpinState,
         MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
         ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
-          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ)) :
+          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ))
+
+include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+
+/-- The four inputs to the planar comparisons hold for the same rectangular limit. -/
+theorem rectangular_section_six_inputs :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
-    ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
-      ∃ k₀ : ℕ, ∀ k ≥ k₀,
-        let r : ℕ := 3 ^ k
-        let s := Real.sqrt (planarCumulativeEnergy D r)
-        0 < s ∧ ∃ L : ℝ,
-          IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ C₀ * r * s ^ x ≤ v} L ∧
-          let Q := smallSquare r (by positivity)
-          let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
-          let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) 1 one_pos i j ∂law D
-          let u := (A 2 2)⁻¹
-          let d := 2 * (A 0 0 * A 2 2 - 1)
-          let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) 1 one_pos
-            (Real.sqrt s)⁻¹ i j ∂law D
-          ‖B - 1‖ ≤ C * Real.log r ^ (-a) ∧ |u / s - 1| + d ≤ C * Real.log r ^ (-a) := by
+    ∃ plane : E1.BalancedPlaneLimit, plane.model = D ∧
+      Nonempty (UnpinnedDKKLM.SourceInput plane.model
+        (planeSpinLaw H.law : Measure PlaneSpinState) Prod.fst planeHeight) ∧
+      CoherentE3Input plane.model ∧ Nonempty (OppositeCircuitBound plane.model) ∧
+      RaySpinka.ConditionalLocalMixing plane.model := by
   intro D
   have hbal := (balanced_zeroWinding_tendsto_of_evenTorus H.evenTorus_tendsto U).1
   have ht := measurePreserving_transpose_of_torus_cluster (φ := id) (π := H.law)
@@ -84,6 +79,18 @@ theorem exists_rectangular_rate_one
     (D := D) H.evenTorus_tendsto
   let P := OppositeCircuitBound.of_unpinned (D := D) hδ hcircuit
   have hmix := conditionalLocalMixing_rectangularLimit H U μ hμ hlim hN₀ hB hc hb hb₁ hexplore
+  exact ⟨plane, rfl, ⟨S⟩, hS, ⟨P⟩, hmix⟩
+
+/-- We derive the balanced limit, conditional sign law, local mixing and
+the lower bound for opposite circuits for one and the same arrow law. -/
+theorem exists_rectangular_rate_one :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
+      PlanarRateOne D x C C₀ a := by
+  intro D
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+  rw [show D = plane.model from he.symm]
   exact exists_planar_rate_one plane S hS P hmix
 
 end SquareIce.FiniteCell.ShortInterval

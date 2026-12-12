@@ -70,6 +70,37 @@ theorem planar_rate_defect (plane : E1.BalancedPlaneLimit) {r : ℕ} (hr : 0 < r
   rw [show s⁻¹ * (u * (1 + d / 2)) * (s * u⁻¹) = 1 + d / 2 by field_simp] at hp
   linarith only [hp, hr', hε, mul_le_mul_of_nonneg_left hε' hε]
 
+/-- The uniform matrix bound on the compact interval of symmetric rates. -/
+def PlanarRateInterval (D : StationaryModel) (x : ℕ) (J ν₀ C : ℝ) : Prop :=
+  ∃ k₀ : ℕ, ∀ k ≥ k₀,
+    let r : ℕ := 3 ^ k
+    let s := Real.sqrt (planarCumulativeEnergy D r)
+    let ε := C * Real.log r ^ (-(1 / 8) : ℝ)
+    0 < s ∧ 0 < ε ∧ ε ≤ 1 ∧ ∃ L : ℝ,
+      IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ J * r * s ^ x ≤ v} L ∧
+      let Q := smallSquare r (by positivity)
+      let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
+      ∀ ν ∈ Icc ν₀ (ν₀ + 1), ∀ hν : 0 < ν,
+        let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) ν hν
+          (Real.sqrt s)⁻¹ i j ∂law D
+        ‖B - 1‖ ≤ ε
+
+/-- The matrix and scalar bounds at rate one and the least dyadic cutoff. -/
+def PlanarRateOne (D : StationaryModel) (x : ℕ) (C C₀ a : ℝ) : Prop :=
+  ∃ k₀ : ℕ, ∀ k ≥ k₀,
+    let r : ℕ := 3 ^ k
+    let s := Real.sqrt (planarCumulativeEnergy D r)
+    0 < s ∧ ∃ L : ℝ,
+      IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ C₀ * r * s ^ x ≤ v} L ∧
+      let Q := smallSquare r (by positivity)
+      let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
+      let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) 1 one_pos i j ∂law D
+      let u := (A 2 2)⁻¹
+      let d := 2 * (A 0 0 * A 2 2 - 1)
+      let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) 1 one_pos
+        (Real.sqrt s)⁻¹ i j ∂law D
+      ‖B - 1‖ ≤ C * Real.log r ^ (-a) ∧ |u / s - 1| + d ≤ C * Real.log r ^ (-a)
+
 variable {Ω₀ : Type*} [MeasurableSpace Ω₀] (plane : E1.BalancedPlaneLimit) {μ₀ : Measure Ω₀}
     {arrows : Ω₀ → Environment} {height : Ω₀ → Lattice → ℤ}
     (S : UnpinnedDKKLM.SourceInput plane.model μ₀ arrows height)
@@ -83,18 +114,7 @@ At each sufficiently large side we then take the least admissible dyadic
 integer, common to the whole interval. -/
 theorem exists_planar_common_rate_bound_large :
     ∃ x : ℕ, 3296 / S.beta + 1 ≤ (x : ℝ) ∧ 1 ≤ x ∧ ∃ J ν₀ C : ℝ, 1 ≤ J ∧ 2 ≤ ν₀ ∧ 0 < C ∧
-      ∃ k₀ : ℕ, ∀ k ≥ k₀,
-        let r : ℕ := 3 ^ k
-        let s := Real.sqrt (planarCumulativeEnergy plane.model r)
-        let ε := C * Real.log r ^ (-(1 / 8) : ℝ)
-        0 < s ∧ 0 < ε ∧ ε ≤ 1 ∧ ∃ L : ℝ,
-          IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ J * r * s ^ x ≤ v} L ∧
-          let Q := smallSquare r (by positivity)
-          let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
-          ∀ ν ∈ Icc ν₀ (ν₀ + 1), ∀ hν : 0 < ν,
-            let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) ν hν
-              (Real.sqrt s)⁻¹ i j ∂law plane.model
-            ‖B - 1‖ ≤ ε := by
+      PlanarRateInterval plane.model x J ν₀ C := by
   let a := 3296 / S.beta
   have ha : 0 < a := div_pos (by norm_num) S.beta_pos
   have hβ : 3296 ≤ a * S.beta := (div_le_iff₀ S.beta_pos).1 le_rfl
@@ -148,18 +168,7 @@ theorem exists_planar_common_rate_bound_large :
 
 theorem exists_planar_common_rate_bound :
     ∃ x : ℕ, 1 ≤ x ∧ ∃ J ν₀ C : ℝ, 1 ≤ J ∧ 2 ≤ ν₀ ∧ 0 < C ∧
-      ∃ k₀ : ℕ, ∀ k ≥ k₀,
-        let r : ℕ := 3 ^ k
-        let s := Real.sqrt (planarCumulativeEnergy plane.model r)
-        let ε := C * Real.log r ^ (-(1 / 8) : ℝ)
-        0 < s ∧ 0 < ε ∧ ε ≤ 1 ∧ ∃ L : ℝ,
-          IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ J * r * s ^ x ≤ v} L ∧
-          let Q := smallSquare r (by positivity)
-          let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
-          ∀ ν ∈ Icc ν₀ (ν₀ + 1), ∀ hν : 0 < ν,
-            let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) ν hν
-              (Real.sqrt s)⁻¹ i j ∂law plane.model
-            ‖B - 1‖ ≤ ε := by
+      PlanarRateInterval plane.model x J ν₀ C := by
   obtain ⟨x, _, h⟩ := exists_planar_common_rate_bound_large plane S hS P hmix
   exact ⟨x, h⟩
 
@@ -168,19 +177,7 @@ matrix converges to the identity in operator norm. We also bound the
 coefficient ratio and the defect at the same least dyadic cutoff. -/
 theorem exists_planar_rate_one_large :
     ∃ x : ℕ, 3296 / S.beta + 1 ≤ (x : ℝ) ∧ 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
-      ∃ k₀ : ℕ, ∀ k ≥ k₀,
-        let r : ℕ := 3 ^ k
-        let s := Real.sqrt (planarCumulativeEnergy plane.model r)
-        0 < s ∧ ∃ L : ℝ,
-          IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ C₀ * r * s ^ x ≤ v} L ∧
-          let Q := smallSquare r (by positivity)
-          let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
-          let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) 1 one_pos i j ∂law plane.model
-          let u := (A 2 2)⁻¹
-          let d := 2 * (A 0 0 * A 2 2 - 1)
-          let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) 1 one_pos
-            (Real.sqrt s)⁻¹ i j ∂law plane.model
-          ‖B - 1‖ ≤ C * Real.log r ^ (-a) ∧ |u / s - 1| + d ≤ C * Real.log r ^ (-a) := by
+      PlanarRateOne plane.model x C C₀ a := by
   obtain ⟨x, hxβ, hx, C₀, ν₀, D, hC₀, hν₀, hD, i, hi⟩ := exists_planar_common_rate_bound_large plane S hS P hmix
   obtain ⟨θ, K, hθ, hK, hcont⟩ := exists_planar_original_rate_bound plane hν₀
   let a := θ / 8
@@ -216,19 +213,7 @@ theorem exists_planar_rate_one_large :
 
 theorem exists_planar_rate_one :
     ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
-      ∃ k₀ : ℕ, ∀ k ≥ k₀,
-        let r : ℕ := 3 ^ k
-        let s := Real.sqrt (planarCumulativeEnergy plane.model r)
-        0 < s ∧ ∃ L : ℝ,
-          IsLeast {v : ℝ | (∃ m : ℕ, v = 2 ^ m) ∧ C₀ * r * s ^ x ≤ v} L ∧
-          let Q := smallSquare r (by positivity)
-          let g := cellData (Iic (L - 2)) ⌈L⌉₊ (Iic_subset_Iic.mpr (by linarith [Nat.le_ceil L])) Q 0
-          let A : Mat := fun i j => ∫ ω, rawCellMatrix4 Q (g.toFun ω) 1 one_pos i j ∂law plane.model
-          let u := (A 2 2)⁻¹
-          let d := 2 * (A 0 0 * A 2 2 - 1)
-          let B : Mat := fun i j => ∫ ω, normalizedCellMatrix4 Q (g.toFun ω) 1 one_pos
-            (Real.sqrt s)⁻¹ i j ∂law plane.model
-          ‖B - 1‖ ≤ C * Real.log r ^ (-a) ∧ |u / s - 1| + d ≤ C * Real.log r ^ (-a) := by
+      PlanarRateOne plane.model x C C₀ a := by
   obtain ⟨x, _, h⟩ := exists_planar_rate_one_large plane S hS P hmix
   exact ⟨x, h⟩
 

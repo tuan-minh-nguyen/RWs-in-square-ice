@@ -1,7 +1,8 @@
+import SquareIce.Analysis.PlanarOccupationAndDrift
 import SquareIce.Analysis.PlanarLocalEstimates
 import SquareIce.Analysis.PlanarRateLimit
 
-/-! # Proposition 6.12 for the unrestricted rectangular torus limit -/
+/-! # Propositions 6.12, 6.13 and Lemma 6.14 for the unrestricted rectangular torus limit -/
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -23,10 +24,7 @@ open SquareIce.Analysis.RealPlanarTransverseScale
 
 namespace SquareIce.FiniteCell.ShortInterval
 
-/-- We use the same DKKLM and Ray–Spinka inputs as in Proposition 6.9.
-We derive the local bounds on the rectangular limit without assuming
-any moment or maximum estimate for the cell. -/
-theorem exists_rectangular_local_estimates
+variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (μ : ProbabilityMeasure ProperColoring)
@@ -48,7 +46,14 @@ theorem exists_rectangular_local_estimates
       ∀ E : Set PlaneSpinState,
         MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
         ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
-          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ)) :
+          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ))
+
+include U μ hμ hlim hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+
+/-- We use the same DKKLM and Ray–Spinka inputs as in Proposition 6.9.
+We derive the local bounds on the rectangular limit without assuming
+any moment or maximum estimate for the cell. -/
+theorem exists_rectangular_local_estimates :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
       ∃ k₀ : ℕ, ∀ k ≥ k₀,
@@ -65,15 +70,20 @@ theorem exists_rectangular_local_estimates
           ∀ p : EuclideanSpace ℝ (Fin 2), ‖p‖ ≤ 2 →
             PlanarLocalEstimates D (r := r) (by positivity) R s C (Real.log r ^ (-a)) p := by
   intro D
-  have hbal := (balanced_zeroWinding_tendsto_of_evenTorus H.evenTorus_tendsto U).1
-  have ht := measurePreserving_transpose_of_torus_cluster (φ := id) (π := H.law)
-    (by simpa only [Function.comp_id] using H.torus_tendsto)
-  let plane := E1.BalancedPlaneLimit.of_balancedLimit_and_transpose H.law hbal ht
-  let S := section3SourceInputOfDKKLM D hp hβ hcross harm
-  have hS := ComponentBandBridge.RealPlanarRadiusCutoff.coherentSigns_of_evenTorusLimit
-    (D := D) H.evenTorus_tendsto
-  let P := OppositeCircuitBound.of_unpinned (D := D) hδ hcircuit
-  have hmix := conditionalLocalMixing_rectangularLimit H U μ hμ hlim hN₀ hB hc hb hb₁ hexplore
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+  rw [show D = plane.model from he.symm]
   exact exists_planar_local_estimates plane S hS P hmix
+
+/-- Proposition 6.13 and Lemma 6.14 with the exponents and cutoff of
+Proposition 6.9 on the unrestricted rectangular torus limit. -/
+theorem exists_rectangular_occupation_and_drift :
+    let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
+    PlanarOccupationAndDrift D := by
+  intro D
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U μ hμ hlim
+    hN₀ hB hc hb hb₁ hexplore hp hβ hδ hcross harm hcircuit
+  rw [show D = plane.model from he.symm]
+  exact planar_occupation_and_drift plane S hS P hmix
 
 end SquareIce.FiniteCell.ShortInterval
