@@ -44,6 +44,13 @@ private lemma e8PMF_one_apply (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnviron
     auxiliaryWeight_one (evenAgreements_union_oddAgreements _) _]
   split <;> simp
 
+/-- At square ice every agreeing even diagonal is open on the E8 support. -/
+theorem e8PMF_one_edges_of_mem_support {L : ℕ} [NeZero L] [Nonempty (ZeroWindingEnvironment L)]
+    {a : State L} (ha : a ∈ (e8PMF L 1 le_rfl).support) :
+    a.2 = evenAgreements a.1.1.1 := by
+  by_contra h
+  exact ((PMF.mem_support_iff _ _).mp ha) (by simp [e8PMF_one_apply, h])
+
 /-- Forgetting the auxiliary edges at square ice gives the uniform law on
 the full E8 sector with its Boolean gauge. -/
 theorem e8PMF_one_map_fst (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnvironment L)] :

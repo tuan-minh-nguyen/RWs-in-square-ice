@@ -107,6 +107,26 @@ theorem measurableSet_planeAnnularCircuitEvent (x : ℝ × ℝ) (r R : ℝ) (κ 
     MeasurableSet (planeAnnularCircuitEvent x r R κ) :=
   (isClopen_planeAnnularCircuitEvent x r R κ).1.measurableSet
 
+/-- A circuit is preserved when its face spins are changed to the prescribed sign. -/
+theorem planeAnnularCircuitEvent_of_evenSpin_imp {x : ℝ × ℝ} {r R : ℝ} {κ τ : ℤ}
+    {s t : PlaneSpinState}
+    (h : ∀ z ∈ annulusEvenFaces x r R, evenSpin (planeHeight s) z = κ →
+      evenSpin (planeHeight t) z = τ) (hs : s ∈ planeAnnularCircuitEvent x r R κ) :
+    t ∈ planeAnnularCircuitEvent x r R τ := by
+  obtain ⟨γ, C, hC, hx⟩ := hs
+  have hs' : ∀ z ∈ γ, EvenFace z ∧ evenSpin (planeHeight t) z = τ := by
+    intro z hz
+    obtain ⟨he, hv⟩ := List.forall_iff_forall_mem.mp C.path.1 z hz
+    have hzA := hC (toReal_mem_agreementCircuitPolygon_boundary_of_mem C hz)
+    change r < squareDistance x (Pick.toReal z) ∧ squareDistance x (Pick.toReal z) ≤ R at hzA
+    rw [squareDistance_eq_dist] at hzA
+    exact ⟨he, h z ((mem_annulusEvenFaces _ _ _ _).mpr ⟨he, hzA.1.le, hzA.2⟩) hv⟩
+  have D : SignedAgreementCircuit (planeHeight t) τ γ := by
+    refine ⟨⟨List.forall_iff_forall_mem.mpr hs', ?_⟩, C.2.1, C.2.2.1, C.2.2.2⟩
+    exact C.path.2.imp_of_mem_imp (fun u v hu hv huv =>
+      ⟨huv.1, (hs' u hu).1, (hs' u hu).2.trans (hs' v hv).2.symm⟩)
+  exact ⟨γ, D, hC, hx⟩
+
 /-- A circuit event in a disjoint band can be used as a test event for an
 exterior estimate. -/
 theorem measurableSet_planeAnnularCircuitEvent_of_disjoint (D : Finset Lattice)

@@ -433,11 +433,11 @@ theorem exists_squareIntermediateLevelFamily_of_height100 {n : ℕ} (hn : 0 < n)
 
 private lemma boundary_subset_realSquareAnnulus_of_margins
     {h : Lattice → ℤ} {k : ℤ} {γ : List Lattice} (C : SignedAgreementCircuit h k γ)
-    {n : ℕ} {r : ℝ} (hr : (n : ℝ) - 1 < r) (hr' : r ≤ n)
+    {n : ℕ} {r R : ℝ} (hr : r ≤ n) (hR : 2 * (n : ℝ) - 7 ≤ R)
     {x : ℝ × ℝ} (hx : dist x 0 ≤ 2)
     (hγ : ∀ u ∈ γ, latticeRadius (0 : Lattice) u + 10 ≤ 2 * n ∧
       n + 4 ≤ latticeRadius (0 : Lattice) u) :
-    (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r (2 * r) := by
+    (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R := by
   intro z hz
   obtain ⟨j, hj, hz⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hz
   let u := γ[j]'(by omega)
@@ -460,13 +460,14 @@ private lemma boundary_subset_realSquareAnnulus_of_margins
   have hzo := dist_triangle z x 0
   rw [dist_comm (0 : ℝ × ℝ) x] at hzx
   rw [dist_comm (Pick.toReal u) z] at hu0
-  have hz' : r < dist z x ∧ dist z x ≤ 2 * r := ⟨by linarith, by linarith⟩
+  have hz' : r < dist z x ∧ dist z x ≤ R := ⟨by linarith, by linarith⟩
   simpa only [realSquareAnnulus, mem_ofPred_eq, Prod.dist_eq, Real.dist_eq] using hz'
 
 /-- The first two exact levels give the alternating pair in the real
-annulus of DKKLM (297) for the nearby centre and rounded radius. -/
-theorem continuousNestedCircuit_of_square_height100 {n : ℕ}
-    {r : ℝ} (hr₀ : 4 ≤ r) (hr : (n : ℝ) - 1 < r) (hr' : r ≤ n)
+annulus of DKKLM (297). The outer radius can be smaller than twice the
+inner radius, so that the real annulus fits inside the even square. -/
+theorem continuousNestedCircuit_of_square_height100_of_outer_margin {n : ℕ}
+    {r R : ℝ} (hr₀ : 4 ≤ r) (hr : r ≤ n) (hR : 2 * (n : ℝ) - 7 ≤ R)
     {x : ℝ × ℝ} (hx : dist x 0 ≤ 2)
     (g : SignedHom (squareEvenZeroBoundary (-2 * (n : ℤ) - 1) (4 * (n : ℤ) + 1)).data)
     (hg : g.1 ∈ positiveSquareAnnulusCircuitEvent
@@ -475,15 +476,15 @@ theorem continuousNestedCircuit_of_square_height100 {n : ℕ}
     {h : Lattice → ℤ}
     (hh : ∀ u (hu : u ∈ squareEvenDomainFaces (-2 * (n : ℤ) - 1) (4 * (n : ℤ) + 1)),
       h u = g.1.1 ⟨u, hu⟩) :
-    continuousNestedCircuit h x r (2 * r) 1 (-1) := by
+    continuousNestedCircuit h x r R 1 (-1) := by
   have hn : 0 < n := by
     have hn' : 0 < (n : ℝ) := by linarith
     exact_mod_cast hn'
   obtain ⟨F, hF, hmargin⟩ := exists_squareIntermediateLevelFamily_of_height100 hn g hg hh
   let A := F.toNestedAlternatingCircuits hF
-  have ho := boundary_subset_realSquareAnnulus_of_margins A.outer_signed hr hr' hx
+  have ho := boundary_subset_realSquareAnnulus_of_margins A.outer_signed hr hR hx
     (fun u hu => ⟨(hmargin 0 u hu).1, (hmargin 0 u hu).2 (by decide)⟩)
-  have hi := boundary_subset_realSquareAnnulus_of_margins A.inner_signed hr hr' hx
+  have hi := boundary_subset_realSquareAnnulus_of_margins A.inner_signed hr hR hx
     (fun u hu => ⟨(hmargin 1 u hu).1, (hmargin 1 u hu).2 (by decide)⟩)
   let P := agreementCircuitPolygon A.inner_signed
   have hoff : segment ℝ (0 : ℝ × ℝ) x ⊆ P.boundaryᶜ := by
@@ -535,7 +536,7 @@ theorem squareHeight100_event_subset_continuousNestedCircuit {n : ℕ} {r : ℝ}
       ((n : ℝ) - 1 / 2) (2 * (n : ℝ)) 100) ⊆
         squareContinuousNestedCircuitEvent n x r := by
   intro g hg
-  exact continuousNestedCircuit_of_square_height100 hr₀ hr hr' hx g hg
+  exact continuousNestedCircuit_of_square_height100_of_outer_margin hr₀ hr' (by linarith) hx g hg
     (fun _ hu => squareHeightExtension_eq g hu)
 
 open ComponentTranslation

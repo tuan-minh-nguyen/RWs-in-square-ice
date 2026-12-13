@@ -115,25 +115,6 @@ private theorem planeAnnularCircuitEvent_of_perimeterCentre
   · intro z hlo hhi
     exact exists_perimeterCentre_of_dist x (Pick.toReal z) (by linarith) hlo hhi
 
-private theorem planeAnnularCircuitEvent_mono_sign {x : ℝ × ℝ} {r R : ℝ} {κ : ℤ}
-    {s t : PlaneSpinState}
-    (h : ∀ z ∈ annulusEvenFaces x r R, evenSpin (planeHeight s) z = κ →
-      evenSpin (planeHeight t) z = κ) (hs : s ∈ planeAnnularCircuitEvent x r R κ) :
-    t ∈ planeAnnularCircuitEvent x r R κ := by
-  obtain ⟨γ, C, hC, hx⟩ := hs
-  have hs' : ∀ z ∈ γ, EvenFace z ∧ evenSpin (planeHeight t) z = κ := by
-    intro z hz
-    obtain ⟨he, hv⟩ := List.forall_iff_forall_mem.mp C.path.1 z hz
-    have hzA := hC (toReal_mem_agreementCircuitPolygon_boundary_of_mem C hz)
-    change r < squareDistance x (Pick.toReal z) ∧ squareDistance x (Pick.toReal z) ≤ R at hzA
-    rw [squareDistance_eq_dist] at hzA
-    exact ⟨he, h z ((mem_annulusEvenFaces _ _ _ _).mpr ⟨he, hzA.1.le, hzA.2⟩) hv⟩
-  have D : SignedAgreementCircuit (planeHeight t) κ γ := by
-    refine ⟨⟨List.forall_iff_forall_mem.mpr hs', ?_⟩, C.2.1, C.2.2.1, C.2.2.2⟩
-    exact C.path.2.imp_of_mem_imp (fun u v hu hv huv =>
-      ⟨huv.1, (hs' u hu).1, (hs' u hu).2.trans (hs' v hv).2.symm⟩)
-  exact ⟨γ, D, hC, hx⟩
-
 private theorem pow_mul_le_measureReal_inter_biInter {ι : Type*} {E : Set PlaneSpinState}
     (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] {δ : ℝ} (hδ : 0 ≤ δ)
     (A : ι → Set PlaneSpinState) (s : Finset ι)
@@ -199,7 +180,7 @@ theorem measure_planeAnnularCircuitEvent_lower_of_doubling
   have hmono (i : Bool × Bool × Fin 65) (s t : PlaneSpinState)
       (h : ∀ z ∈ S, planeSpin s z = decide (κ = 1) → planeSpin t z = decide (κ = 1))
       (hs : s ∈ A i) : t ∈ A i := by
-    apply planeAnnularCircuitEvent_mono_sign _ hs
+    apply planeAnnularCircuitEvent_of_evenSpin_imp _ hs
     intro z hz hsκ
     obtain ⟨hzE, _, hzD⟩ := (mem_annulusEvenFaces _ _ _ _).mp hz
     have hzS := hS i ((mem_annulusEvenFaces _ _ _ _).mpr ⟨hzE, dist_nonneg, hzD⟩)
@@ -214,79 +195,25 @@ theorem measure_planeAnnularCircuitEvent_lower_of_doubling
       simp only [mem_ofPred_eq, mem_iInter]]
     exact isClopen_biInter_finset (fun j _ => hclopen j)
   obtain ⟨B, hB, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hE
-  apply mul_measureReal_exterior_le_inter_of_cylinders μ S
+  apply mul_measureReal_exterior_le_inter_of_patternCells μ S
     (measurableSet_planeAnnularCircuitEvent _ _ _ _) (by positivity)
     (pow_le_one₀ hδ.le hδ₁) _ hB
-  intro I F
-  let C (ξ : I → Bool) : Set PlaneSpinState := exteriorEvenSpinField S ⁻¹' cylinder I {ξ}
-  have hC (ξ : I → Bool) : MeasurableSet[annulusExteriorSigma S] (C ξ) :=
-    MeasurableSpace.measurableSet_comap.mpr ⟨_, MeasurableSet.cylinder _ MeasurableSet.of_discrete, rfl⟩
-  have hCa (ξ : I → Bool) : MeasurableSet (C ξ) :=
-    measurable_exteriorEvenSpinField S (MeasurableSet.cylinder _ MeasurableSet.of_discrete)
-  let J : Finset Lattice := I.image Subtype.val
-  let e : I ≃ J := Equiv.ofBijective
-    (fun z : I => ⟨z.1.1, Finset.mem_image_of_mem _ z.2⟩)
-    ⟨by
-      intro v w h
-      apply Subtype.ext
-      apply Subtype.ext
-      exact congrArg (fun z : J => z.1) h, by
-      intro z
-      obtain ⟨v, hv, hvz⟩ := Finset.mem_image.mp z.2
-      exact ⟨⟨v, hv⟩, Subtype.ext hvz⟩⟩
-  have hJ (z : Lattice) (hz : z ∈ J) : EvenFace z := by
-    obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hz
-    exact v.2.1
-  have hpinned (ξ : I → Bool) : C ξ = planePatternCell J (ξ ∘ e.symm) := by
-    ext ω
-    change I.restrict (exteriorEvenSpinField S ω) = ξ ↔ finitePlaneObservation J ω = ξ ∘ e.symm
-    rw [funext_iff, funext_iff]
-    constructor
-    · intro h z
-      have hz := h (e.symm z)
-      have he := congrArg Subtype.val (e.apply_symm_apply z)
-      change (e.symm z).1.1 = z.1 at he
-      simpa only [finitePlaneObservation, Function.comp_apply, Finset.restrict, exteriorEvenSpinField,
-        he] using hz
-    · intro h z
-      change planeSpin ω z.1.1 = ξ z
-      have he : (e z).1 = z.1.1 := rfl
-      simpa only [finitePlaneObservation, Function.comp_apply, Equiv.symm_apply_apply, he] using h (e z)
-  have hfkg (ξ : I → Bool) (i : Bool × Bool × Fin 65) (t : Finset (Bool × Bool × Fin 65)) :
-      μ.real (C ξ ∩ A i) * μ.real (C ξ ∩ {ω | ∀ j ∈ t, ω ∈ A j}) ≤
-        μ.real (C ξ) * μ.real (C ξ ∩ (A i ∩ {ω | ∀ j ∈ t, ω ∈ A j})) := by
-    rw [hpinned ξ]
-    exact planeSpinLaw_evenSpin_association H U J S hJ
-      (fun z hz => (mem_annulusEvenFaces _ _ _ _).mp hz |>.1) (ξ ∘ e.symm) (decide (κ = 1))
+  intro J hJ hdis ξ
+  let E := planePatternCell J ξ
+  have hE : MeasurableSet[annulusExteriorSigma S] E :=
+    measurableSet_planePatternCell_comap_exterior S J hJ hdis ξ
+  have hfkg (i : Bool × Bool × Fin 65) (t : Finset (Bool × Bool × Fin 65)) :
+      μ.real (E ∩ A i) * μ.real (E ∩ {ω | ∀ j ∈ t, ω ∈ A j}) ≤
+        μ.real E * μ.real (E ∩ (A i ∩ {ω | ∀ j ∈ t, ω ∈ A j})) :=
+    planeSpinLaw_evenSpin_association H U J S hJ
+      (fun z hz => (mem_annulusEvenFaces _ _ _ _).mp hz |>.1) ξ (decide (κ = 1))
       (hclopen i) (hclopenInter t) (hmono i)
       (fun s t h hs j hj => hmono j s t h (hs j hj))
-  have hatom (ξ : I → Bool) : δ ^ (260 : ℕ) * μ.real (C ξ) ≤ μ.real (C ξ ∩ T) := by
-    have hprod := pow_mul_le_measureReal_inter_biInter μ hδ.le A Finset.univ
-      (fun i => hcircuits _ a ha κ hκ _ (annulusExteriorSigma_antitone (hS i) _ (hC ξ)))
-      (hfkg ξ)
-    have hsubset : {ω | ∀ j ∈ (Finset.univ : Finset (Bool × Bool × Fin 65)), ω ∈ A j} ⊆ T := by
-      simpa only [Finset.mem_univ, true_implies] using planeAnnularCircuitEvent_of_perimeterCentre x hr κ
-    rw [Finset.card_univ, Fintype.card_prod, Fintype.card_prod, Fintype.card_bool, Fintype.card_fin] at hprod
-    exact hprod.trans (measureReal_mono (μ := μ) (inter_subset_inter_right (C ξ) hsubset))
-  let f := F.toFinite.toFinset
-  have hu : exteriorEvenSpinField S ⁻¹' cylinder I F = ⋃ ξ ∈ f, C ξ := by
-    ext ω
-    simp [C, f, cylinder]
-  have hdis : PairwiseDisjoint (↑f) C := by
-    intro ξ _ ζ _ hne
-    apply disjoint_left.mpr
-    intro ω hω hω'
-    apply hne
-    have h1 := show (I.restrict (exteriorEvenSpinField S ω)) = ξ by simpa [C, cylinder] using hω
-    have h2 := show (I.restrict (exteriorEvenSpinField S ω)) = ζ by simpa [C, cylinder] using hω'
-    exact h1.symm.trans h2
-  have hdis' : PairwiseDisjoint (↑f) (fun ξ => C ξ ∩ T) :=
-    fun i hi j hj hij => (hdis hi hj hij).mono inter_subset_left inter_subset_left
-  rw [hu]
-  simp_rw [iUnion_inter]
-  rw [measureReal_biUnion_finset hdis (fun ξ _ => hCa ξ),
-    measureReal_biUnion_finset hdis' (fun ξ _ => (hCa ξ).inter
-      (measurableSet_planeAnnularCircuitEvent _ _ _ _)), Finset.mul_sum]
-  exact Finset.sum_le_sum fun ξ _ => hatom ξ
+  have hprod := pow_mul_le_measureReal_inter_biInter μ hδ.le A Finset.univ
+    (fun i => hcircuits _ a ha κ hκ _ (annulusExteriorSigma_antitone (hS i) _ hE)) hfkg
+  have hsubset : {ω | ∀ j ∈ (Finset.univ : Finset (Bool × Bool × Fin 65)), ω ∈ A j} ⊆ T := by
+    simpa only [Finset.mem_univ, true_implies] using planeAnnularCircuitEvent_of_perimeterCentre x hr κ
+  rw [Finset.card_univ, Fintype.card_prod, Fintype.card_prod, Fintype.card_bool, Fintype.card_fin] at hprod
+  exact hprod.trans (measureReal_mono (μ := μ) (inter_subset_inter_right E hsubset))
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior

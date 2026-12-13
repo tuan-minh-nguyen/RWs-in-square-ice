@@ -302,6 +302,83 @@ theorem mul_measureReal_exterior_le_inter_of_cylinders
   have herr := mul_le_mul_of_nonneg_right hδ₁ (show 0 ≤ ε / 2 by positivity)
   linarith
 
+/-- It suffices to prove the exterior bound for a single finite pattern.
+Each cylinder is a finite disjoint union of such pattern cells. -/
+theorem mul_measureReal_exterior_le_inter_of_patternCells
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (S : Finset Lattice)
+    {T : Set PlaneSpinState} (hT : MeasurableSet T) {δ : ℝ} (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1)
+    (hCell : ∀ (J : Finset Lattice), (∀ z ∈ J, EvenFace z) → Disjoint J S → ∀ ξ : J → Bool,
+      δ * μ.real (planePatternCell J ξ) ≤ μ.real (planePatternCell J ξ ∩ T))
+    {B : Set ({z : Lattice // EvenFace z ∧ z ∉ S} → Bool)} (hB : MeasurableSet B) :
+    δ * μ.real (exteriorEvenSpinField S ⁻¹' B) ≤ μ.real (exteriorEvenSpinField S ⁻¹' B ∩ T) := by
+  apply mul_measureReal_exterior_le_inter_of_cylinders μ S hT hδ hδ₁ _ hB
+  intro I F
+  let J : Finset Lattice := I.image Subtype.val
+  let e : I ≃ J := Equiv.ofBijective
+    (fun z : I => ⟨z.1.1, Finset.mem_image_of_mem _ z.2⟩)
+    ⟨by
+      intro v w h
+      apply Subtype.ext
+      apply Subtype.ext
+      exact congrArg (fun z : J => z.1) h, by
+      intro z
+      obtain ⟨v, hv, hvz⟩ := Finset.mem_image.mp z.2
+      exact ⟨⟨v, hv⟩, Subtype.ext hvz⟩⟩
+  have hJ (z : Lattice) (hz : z ∈ J) : EvenFace z ∧ z ∉ S := by
+    obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hz
+    exact v.2
+  let C (ξ : I → Bool) : Set PlaneSpinState := exteriorEvenSpinField S ⁻¹' cylinder I {ξ}
+  have hC (ξ : I → Bool) : MeasurableSet (C ξ) :=
+    measurable_exteriorEvenSpinField S (MeasurableSet.cylinder _ MeasurableSet.of_discrete)
+  have hcell (ξ : I → Bool) : C ξ = planePatternCell J (ξ ∘ e.symm) := by
+    ext ω
+    change I.restrict (exteriorEvenSpinField S ω) = ξ ↔ finitePlaneObservation J ω = ξ ∘ e.symm
+    rw [funext_iff, funext_iff]
+    constructor
+    · intro h z
+      have hz := h (e.symm z)
+      have he := congrArg Subtype.val (e.apply_symm_apply z)
+      change (e.symm z).1.1 = z.1 at he
+      simpa only [finitePlaneObservation, Function.comp_apply, Finset.restrict, exteriorEvenSpinField,
+        he] using hz
+    · intro h z
+      change planeSpin ω z.1.1 = ξ z
+      have he : (e z).1 = z.1.1 := rfl
+      simpa only [finitePlaneObservation, Function.comp_apply, Equiv.symm_apply_apply, he] using h (e z)
+  let f := F.toFinite.toFinset
+  have hu : exteriorEvenSpinField S ⁻¹' cylinder I F = ⋃ ξ ∈ f, C ξ := by
+    ext ω
+    simp [C, f, cylinder]
+  have hdis : PairwiseDisjoint (↑f) C := by
+    intro ξ _ ζ _ hne
+    apply disjoint_left.mpr
+    intro ω hω hω'
+    apply hne
+    have h1 := show (I.restrict (exteriorEvenSpinField S ω)) = ξ by simpa [C, cylinder] using hω
+    have h2 := show (I.restrict (exteriorEvenSpinField S ω)) = ζ by simpa [C, cylinder] using hω'
+    exact h1.symm.trans h2
+  have hdis' : PairwiseDisjoint (↑f) (fun ξ => C ξ ∩ T) :=
+    fun i hi j hj hij => (hdis hi hj hij).mono inter_subset_left inter_subset_left
+  rw [hu]
+  simp_rw [iUnion_inter]
+  rw [measureReal_biUnion_finset hdis (fun ξ _ => hC ξ),
+    measureReal_biUnion_finset hdis' (fun ξ _ => (hC ξ).inter hT), Finset.mul_sum]
+  refine Finset.sum_le_sum fun ξ _ => ?_
+  rw [hcell ξ]
+  exact hCell J (fun z hz => (hJ z hz).1) (Finset.disjoint_left.mpr fun z hz => (hJ z hz).2) _
+
+/-- A pattern on even faces disjoint from the prescribed set is an
+exterior-measurable event. -/
+theorem measurableSet_planePatternCell_comap_exterior (S J : Finset Lattice)
+    (hJ : ∀ z ∈ J, EvenFace z) (hdis : Disjoint J S) (ξ : J → Bool) :
+    MeasurableSet[MeasurableSpace.comap (exteriorEvenSpinField S) inferInstance] (planePatternCell J ξ) := by
+  let j (z : J) : {z : Lattice // EvenFace z ∧ z ∉ S} :=
+    ⟨z.1, hJ z.1 z.2, Finset.disjoint_left.mp hdis z.2⟩
+  refine MeasurableSpace.measurableSet_comap.mpr ⟨⋂ z : J, (fun f => f (j z)) ⁻¹' {ξ z},
+    MeasurableSet.iInter (fun z => measurable_pi_apply (j z) (measurableSet_singleton _)), ?_⟩
+  ext ω
+  simp only [mem_preimage, mem_iInter, mem_singleton_iff, planePatternCell, mem_ofPred_eq, funext_iff]
+  rfl
 
 /-- In an even E8 plane limit at `c = 1`, the probability of any prescribed
 finite even-spin pattern, given any event measurable in the exterior even

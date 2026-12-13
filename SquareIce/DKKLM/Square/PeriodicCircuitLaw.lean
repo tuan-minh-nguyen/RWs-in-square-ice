@@ -217,12 +217,12 @@ theorem flatSquareCircuitProbability_le_periodicExterior_alternatingCircuits
     (hs : twoGaugeHeight s = flatOddHeight)
     (hbox : ∀ v ∈ squareEvenDomainFaces (-2 * (n : ℤ) - 1 + t) (4 * (n : ℤ) + 1),
       1 ≤ v.1 ∧ v.1 ≤ (L : ℤ) - 2 ∧ 1 ≤ v.2 ∧ v.2 ≤ (L : ℤ) - 2)
-    {r : ℝ} (hr₀ : 4 ≤ r) (hr : (n : ℝ) - 1 < r) (hr' : r ≤ n)
+    {r R : ℝ} (hr₀ : 4 ≤ r) (hr : r ≤ n) (hR : 2 * (n : ℝ) - 7 ≤ R)
     {x : ℝ × ℝ} (hx : dist x 0 ≤ 2) :
     let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
     let F := polarExteriorFibre D (squareIceAuxiliaryState s)
     let E := {b : ZeroWindingState L | continuousNestedCircuit
-      (fun z => twoGaugeHeight b.1 (z + (t, t))) x r (2 * r) 1 (-1)}
+      (fun z => twoGaugeHeight b.1 ((t, t) + z)) x r R 1 (-1)}
     flatSquareCircuitProbability (-2 * (n : ℤ) - 1) (4 * (n : ℤ) + 1) (by omega)
       ((n : ℝ) - 1 / 2) (2 * (n : ℝ)) 102 ≤ (p (E ∩ F) / p F).toReal := by
   let a : ℤ := -2 * (n : ℤ) - 1
@@ -233,7 +233,7 @@ theorem flatSquareCircuitProbability_le_periodicExterior_alternatingCircuits
   let μ := zeroWindingPMF L 1 le_rfl
   let F := polarExteriorFibre D (squareIceAuxiliaryState s)
   let E := {b : ZeroWindingState L | continuousNestedCircuit
-    (fun z => twoGaugeHeight b.1 (z + (t, t))) x r (2 * r) 1 (-1)}
+    (fun z => twoGaugeHeight b.1 ((t, t) + z)) x r R 1 (-1)}
   let C := positiveSquareAnnulusCircuitEvent (squareEvenDomainFaces a m)
     ((n : ℝ) - 1 / 2) (2 * (n : ℝ)) 100
   let A : Set (SignedHom (squareEvenZeroBoundary a m).data) := (fun g => g.1) ⁻¹' C
@@ -241,9 +241,10 @@ theorem flatSquareCircuitProbability_le_periodicExterior_alternatingCircuits
   have hsub : (completionState hD s ∘ e) '' A ⊆ E ∩ F := by
     rintro _ ⟨g, hg, rfl⟩
     refine ⟨?_, completionState_mem_exteriorFibre hD s (e g)⟩
-    apply continuousNestedCircuit_of_square_height100 hr₀ hr hr' hx g hg
+    apply continuousNestedCircuit_of_square_height100_of_outer_margin hr₀ hr hR hx g hg
     intro u hu
-    change twoGaugeHeight (completionState hD s (e g)).1 (u + diagonalShift t) = _
+    change twoGaugeHeight (completionState hD s (e g)).1 (diagonalShift t + u) = _
+    rw [add_comm (diagonalShift t) u]
     rw [twoGaugeHeight_completionState, period_rep_of_square_face hbox hu,
       squareHeightFibreShiftEquiv_apply hm s hI hs g u]
     exact squareHeightOf_eq hm g hu

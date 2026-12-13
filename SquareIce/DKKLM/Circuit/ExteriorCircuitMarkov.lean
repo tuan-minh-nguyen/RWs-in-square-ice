@@ -700,6 +700,7 @@ theorem exists_flat_covering_window_negativeCircuit_ge
     ∃ (β : List Lattice) (B : PolarDomain L),
       annulusExteriorCircuit? flatOddHeight x r R = some β ∧
       InteriorInFundamentalSquare B ∧ CircuitBoundaryGeometry B β ∧
+      (∀ v ∈ B.interior, dist (Pick.toReal (vertexRep L v)) x ≤ R) ∧
       let p := (zeroWindingPMF L 1 le_rfl).toOuterMeasure
       let A : Set (ZeroWindingState L) :=
         {a | continuousNestedCircuit (gaugeHeight (includeZeroWinding a).1) x r R 1 (-1)}
@@ -711,7 +712,10 @@ theorem exists_flat_covering_window_negativeCircuit_ge
   have hg (u : Lattice) (hu : EvenFace u) : evenSpin flatOddHeight u = 1 := by
     simp [evenSpin, flatOddHeight_apply, hu]
   obtain ⟨β, _, hβ, hcover⟩ := exists_annulusExteriorCircuit_cover_of_all_positive hg hsel
-  obtain ⟨B, _, hB, H, _, hBrep⟩ := exists_window_of_annulusExteriorCircuit hL hbox hβ
+  obtain ⟨B, C, hB, H, _, hBrep⟩ := exists_window_of_annulusExteriorCircuit hL hbox hβ
+  have hBann : (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R := by
+    obtain ⟨_, hAnn⟩ := annulusExteriorCircuit_spec hβ
+    exact hAnn
   have hw (γ : List Lattice) (hγ : some γ ∈ annulusSelectionValues L x r R) :
       ∃ (D : PolarDomain L) (h : Lattice → ℤ) (A : SignedAgreementCircuit h 1 γ),
         InteriorInFundamentalSquare D ∧ CircuitBoundaryGeometry D γ ∧ IsE8WindowExteriorEvent D E ∧
@@ -730,7 +734,7 @@ theorem exists_flat_covering_window_negativeCircuit_ge
       exact (hBrep v).mpr (hcover A ha ((hRep v).mp hv))
   let D (γ : List Lattice) : PolarDomain L :=
     if hγ : some γ ∈ annulusSelectionValues L x r R then Classical.choose (hw γ hγ) else B
-  refine ⟨β, B, hβ, hB, H, ?_⟩
+  refine ⟨β, B, hβ, hB, H, fun v hv => dist_le_outer_of_mem_agreementCircuitInterior C hBann ((hBrep v).mp hv), ?_⟩
   apply zeroWindingPMF_one_continuousNestedCircuit_le_covering_negativeCircuit hL x r R hr hB H D E
   intro γ hγ
   simpa only [D, dif_pos hγ] using Classical.choose_spec (hw γ hγ)
@@ -799,7 +803,7 @@ theorem exists_flat_covering_window_of_alternating_pair_bound
       exact ⟨⟨hb, (positiveBoundaryPreimage_iff_windowBoundary_on_support hL G hs).mp hq⟩, hs⟩
   have hden : p V = p Q := by simpa only [Set.univ_inter] using hmass Set.univ
   have hV : 0 < p V := hden.symm ▸ hApos.trans_le (measure_mono inter_subset_right)
-  obtain ⟨β, B, hβ, hB, H, hcompare⟩ := exists_flat_covering_window_negativeCircuit_ge hL hr hbox E hE hsel
+  obtain ⟨β, B, hβ, hB, H, _, hcompare⟩ := exists_flat_covering_window_negativeCircuit_ge hL hr hbox E hE hsel
   have hle := hcompare hV
   change p (A ∩ V) / p V ≤ _ at hle
   rw [hmass A, hden] at hle

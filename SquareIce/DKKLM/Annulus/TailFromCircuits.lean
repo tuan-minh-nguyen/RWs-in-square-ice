@@ -1,4 +1,5 @@
 import SquareIce.DKKLM.Annulus.AnnularGluing
+import SquareIce.DKKLM.Annulus.CircuitBoundFromDCKMO
 import SquareIce.DKKLM.Crossings.DoublingAnnulusRectangleTail
 import SquareIce.DKKLM.Plane.BoundedRadiusArms
 
@@ -338,5 +339,43 @@ theorem exists_rectangularLimit_unpinned_tails_of_doubling_circuits
   obtain ⟨q', hq', hq'₁, hcross'⟩ := exists_buffered_crossing_tail_of_large_widths H U W hq hq₁ hcross
   obtain ⟨p, hp, hpCross⟩ := exists_unpinned_real_crossing_tail_of_buffered_bound H.law hq' hq'₁ hcross'
   exact ⟨p, β, hp, hβ, hpCross, harm⟩
+
+/-- The DCKMO height estimate supplies the single-circuit input of the
+unpinned tails. The large-width buffered rectangle estimate remains an input. -/
+theorem exists_rectangularLimit_unpinned_tails_of_dckmo
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hDCKMO : RaySpinka.DCKMOBoundaryPushing.GeneratedApplication.DCKMOGeneratedDomainCircuitInput)
+    (W : ℕ) {q : ℝ} (hq : 0 < q) (hq₁ : q < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), W < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+            ENNReal.ofReal q ^ k * (planeSpinLaw H.law : Measure PlaneSpinState) E) :
+    ∃ p β : ℝ, p ∈ Ioo (0 : ℝ) 1 ∧ 0 < β ∧
+      (∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w → ∀ k : ℕ,
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          {ω | 2 * k ≤ realOrderedCrossingCount (planeHeight ω) d a b w ℓ} ≤
+            ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ k)) ∧
+      ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+        ∀ (hshift : r + 1 ≤ R - 1) (k : ℕ) (E : Set PlaneSpinState),
+          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+            ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2)) * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
+  obtain ⟨N, δ, hδ, hcircuits⟩ := exists_measure_planeAnnularCircuitEvent_lower_of_dckmo H U hDCKMO
+  exact exists_rectangularLimit_unpinned_tails_of_doubling_circuits H U W N hq hq₁ hδ.1 hδ.2 hcross hcircuits
+
+/-- The DCKMO height estimate and finite energy give one exterior-conditional
+lower bound for both signs at every inner radius at least four. -/
+theorem exists_rectangularLimit_circuit_bound_of_dckmo
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hDCKMO : RaySpinka.DCKMOBoundaryPushing.GeneratedApplication.DCKMOGeneratedDomainCircuitInput) :
+    ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧
+      ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+        ∀ E : Set PlaneSpinState, MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+          let μ : Measure PlaneSpinState := planeSpinLaw H.law
+          ENNReal.ofReal δ * μ E ≤ μ (E ∩ planeAnnularCircuitEvent x r (2 * r) κ) := by
+  obtain ⟨N, δ, hδ, hcircuits⟩ := exists_measure_planeAnnularCircuitEvent_lower_of_dckmo H U hDCKMO
+  exact exists_doubling_circuit_bound_of_large_radii H U N hδ.1 hδ.2 hcircuits
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
