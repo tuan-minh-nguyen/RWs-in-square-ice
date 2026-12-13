@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.StreamResolventMultiplier
-import SquareIce.Analysis.MassiveFirstFamilyCoefficientRepresentations
+import SquareIce.Analysis.Multipliers.MassiveFirstFamilyCoefficientRepresentations
 
 /-!
 # Matrix-valued coefficients for the gradient of the scalar stream correctors

@@ -106,10 +106,10 @@ swarm member from `LatticeProb/Prob/PoissonClock.lean` in
 Ahmed Bou-Rabee. The upstream file identifies additional earlier provenance in
 `manhattan-formalization`. See the source header and the full licence texts below..
 
-`Analysis/DissipativeSkewOperator.lean` and `Analysis/OperatorSemigroup.lean`
+`Analysis/Resolvent/DissipativeSkewOperator.lean` and `Analysis/Resolvent/OperatorSemigroup.lean`
 are separately reviewed, namespace-adapted ports of the corresponding
 `LatticeProb/Analysis/` modules from the same repository and commit. Their
-headers record the changes. `Analysis/OperatorBounds.lean` adds a bundled
+headers record the changes. `Analysis/Resolvent/OperatorBounds.lean` adds a bundled
 contraction-generator interface, inverse bounds and the resolvent identity.
 The upstream licence and NOTICE-Lattice-Probability are retained verbatim below; build/test
 evidence and paper normalization are in [Dissipative operators](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/blob/d42de99b7d9b7a818c4437dadd746578165faafb/results/formalization/DISSIPATIVE_SKEW.md)

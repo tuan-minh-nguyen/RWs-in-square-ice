@@ -1,5 +1,5 @@
 import SquareIce.Components.CumulativeSameField
-import SquareIce.Analysis.CellGlobalAverage
+import SquareIce.Analysis.FiniteCell.CellGlobalAverage
 import SquareIce.TorusLimit.RootedComponentVolumeFromRadius
 
 set_option maxHeartbeats 800000

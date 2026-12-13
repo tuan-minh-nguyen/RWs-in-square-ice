@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.FirstDiagonalFinitePPhaseRows
-import SquareIce.Analysis.StreamGradientB2A1VectorLp
+import SquareIce.Analysis.Multipliers.StreamGradientB2A1VectorLp
 
 /-!
 # Mixed finite-`p` vector assembly for the stream correctors

@@ -1,6 +1,6 @@
 import SquareIce.InfiniteVolume.StationaryStreamEstimates
 import SquareIce.InfiniteVolume.TiledResidualDual
-import SquareIce.Analysis.CellMassiveResidual
+import SquareIce.Analysis.FiniteCell.CellMassiveResidual
 
 /-!
 # Exact scaled stream residual and its massive dual energy

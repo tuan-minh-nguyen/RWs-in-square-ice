@@ -1,7 +1,7 @@
 import SquareIce.InfiniteVolume.MassiveB1A2UntruncatedL2
-import SquareIce.Analysis.B1A1RawL2
-import SquareIce.Analysis.B2A2RawL2
-import SquareIce.Analysis.StreamGradientB1A2VectorLp
+import SquareIce.Analysis.Multipliers.B1A1RawL2
+import SquareIce.Analysis.Multipliers.B2A2RawL2
+import SquareIce.Analysis.Multipliers.StreamGradientB1A2VectorLp
 
 /-!
 # Untruncated phase-action `L²` correctors for the B1A1/B2A2 rows

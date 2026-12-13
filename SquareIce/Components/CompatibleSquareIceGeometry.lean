@@ -2,7 +2,7 @@ import SquareIce.TorusLimit.BalancedPlaneE1
 import SquareIce.Components.ComponentRadiusTopMoments
 import SquareIce.Components.ComponentNormalizedGlobalGradient
 import SquareIce.Components.ComponentNormalizedOmittedRadius
-import SquareIce.Analysis.CumulativeNonperiodicSpectral
+import SquareIce.Analysis.HeightSpectrum.CumulativeNonperiodicSpectral
 
 /-!
 # Bounded native geometry on one E1-compatible square-ice law

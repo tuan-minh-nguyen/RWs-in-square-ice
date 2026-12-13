@@ -2,7 +2,7 @@ import SquareIce.DKKLM.Crossings.CrossingArmInput
 import SquareIce.Components.ActualOrderedCrossingStatistics
 import SquareIce.Components.ContinuousArmSourceProbability
 import SquareIce.Components.ActualSameScaleCrossingBridge
-import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
+import SquareIce.Analysis.Circuits.FixedRatioProbability
 
 set_option warningAsError true
 

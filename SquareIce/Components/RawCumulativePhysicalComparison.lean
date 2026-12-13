@@ -3,7 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Components.RawComponentIntegratedComparison
-import SquareIce.Analysis.CumulativeNonperiodicSpectral
+import SquareIce.Analysis.HeightSpectrum.CumulativeNonperiodicSpectral
 
 /-!
 # Cumulative raw/normalized covariance comparison

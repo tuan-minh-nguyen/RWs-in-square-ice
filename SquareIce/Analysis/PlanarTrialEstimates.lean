@@ -1,5 +1,5 @@
-import SquareIce.Analysis.PlanarTrialInsertion
-import SquareIce.Analysis.PlanarTrialScalarAtWidth
+import SquareIce.Analysis.Comparison.TrialInsertion
+import SquareIce.Analysis.Comparison.TrialScalarAtWidth
 
 /-! # Lemmas 6.4 and 6.5 at the same scales -/
 

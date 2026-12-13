@@ -5,7 +5,7 @@ operators, not their drift difference. Everything in this file is
 finite-volume; no infinite-volume statement is implied.
 -/
 import SquareIce.Environment.Finite
-import SquareIce.Analysis.FiniteResolvent
+import SquareIce.Analysis.Resolvent.FiniteResolvent
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section

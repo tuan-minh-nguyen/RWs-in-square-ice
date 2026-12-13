@@ -1,7 +1,7 @@
 import SquareIce.DKKLM.Square.CircuitLaw
 import SquareIce.DKKLM.Square.Enclosure
 import SquareIce.DKKLM.Circuit.IntermediateLevelSeparation
-import SquareIce.Analysis.ReversibleHeightSource
+import SquareIce.Analysis.Reversible.ReversibleHeightSource
 import SquareIce.Components.ActualContinuousCircuitDefect
 import SquareIce.TorusLimit.PlanarLocality
 import SquareIce.TorusLimit.E8PlanarHeightFibre

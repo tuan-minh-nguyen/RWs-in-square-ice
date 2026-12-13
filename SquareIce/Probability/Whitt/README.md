@@ -1,7 +1,7 @@
 # Planar martingale functional central limit theorem
 
-We [prove in Lean](../../Analysis/PlanarMartingaleFCLT.lean#L72-L88) the
-[planar case](../../Analysis/PlanarMartingaleFCLT.lean#L29-L57) of
+We [prove in Lean](../../Analysis/Martingale/MartingaleFCLT.lean#L72-L88) the
+[planar case](../../Analysis/Martingale/MartingaleFCLT.lean#L29-L57) of
 W. Whitt, *Proofs of the martingale FCLT*, Probability Surveys **4** (2007),
 §2, [Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1),
 pp. 270–271, used in [Theorem 1.1](../../Analysis/PlanarLocalLimit.lean#L151-L171).
@@ -51,10 +51,10 @@ in the Skorokhod $J_1$ topology on $[0,H]$, as in
 ## Application to Theorem 1.1
 
 For almost every augmented environment we [verify the hypotheses for the
-compensated walk](../../Analysis/PlanarInvariancePrinciple.lean#L35-L68).
-We then [remove the corrector](../../Analysis/PlanarCorrectorRemoval.lean#L71-L103),
-pass from [dyadic to arbitrary times](../../Analysis/PlanarDyadicTransfer.lean#L66-L78)
-and prove the [quenched and annealed limits on the half-line](../../Analysis/PlanarInfiniteLimit.lean#L29-L51).
+compensated walk](../../Analysis/InvariancePrinciple/InvariancePrinciple.lean#L35-L68).
+We then [remove the corrector](../../Analysis/InvariancePrinciple/CorrectorRemoval.lean#L71-L103),
+pass from [dyadic to arbitrary times](../../Analysis/InvariancePrinciple/DyadicTransfer.lean#L66-L78)
+and prove the [quenched and annealed limits on the half-line](../../Analysis/InvariancePrinciple/InfiniteLimit.lean#L29-L51).
 
 See the [axiom checks](../../../tests/Main.lean#L10-L12) and
 [sources of the adapted Lean proofs](../../THIRD_PARTY_NOTICES.md#martingale-limit-theorems-and-brownian-motion).

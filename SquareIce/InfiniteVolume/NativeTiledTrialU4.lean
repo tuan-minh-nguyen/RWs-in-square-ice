@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.Celmass2LocalStatistics
-import SquareIce.Analysis.CellDirichletSobolevL4
+import SquareIce.Analysis.FiniteCell.CellDirichletSobolevL4
 
 /-!
 # Explicit `hU4` for the actual tiled finite-cell trial

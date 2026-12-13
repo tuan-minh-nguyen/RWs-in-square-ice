@@ -1,4 +1,4 @@
-import SquareIce.Analysis.SecondFamilyUniformHeatKernel
+import SquareIce.Analysis.Heat.SecondFamilyUniformHeatKernel
 import SquareIce.InfiniteVolume.PhaseStreamResolvent
 
 /-!

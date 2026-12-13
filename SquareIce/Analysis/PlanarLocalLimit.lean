@@ -1,9 +1,6 @@
-import SquareIce.Analysis.PlanarInfiniteLimit
-import SquareIce.Analysis.PlanarInvariancePrinciple
-import SquareIce.Analysis.PlanarCovariance
-import SquareIce.Probability.QipMainMomentAssembly
-import SquareIce.Analysis.PlanarNormalization
-import SquareIce.Analysis.PlanarRateLimit
+import SquareIce.Analysis.InvariancePrinciple.InfiniteLimit
+import SquareIce.Analysis.InvariancePrinciple.InvariancePrinciple
+import SquareIce.Analysis.Normalization.RateLimit
 
 /-! # The main theorems and Section 6 on the rectangular torus limit -/
 

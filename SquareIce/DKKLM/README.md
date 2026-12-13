@@ -51,9 +51,9 @@ We [transfer both tails to the anchored height](../Probability/Section3CrossingA
 with a factor of two. For $1\le w\le\ell\le48w$ we bound the crossing
 probability by $2q^m$ with $q=\max\lbrace 1-p^{48},47/48\rbrace$.
 Taking $R=2r$ and $m=1$, we obtain a
-[conditional lower bound](../Analysis/PlanarUnpinnedCircuit.lean#L59-L76)
+[conditional lower bound](../Analysis/Circuits/UnpinnedCircuit.lean#L59-L76)
 of $1-2^{-\beta}$ for a circuit of either prescribed sign. We therefore
-need no separate circuit hypothesis in [Section 6](../Analysis/PlanarRateLimit.lean#L61-L82).
+need no separate circuit hypothesis in [Section 6](../Analysis/Normalization/RateLimit.lean#L61-L82).
 
 Under the torus limit and [uniqueness of the colouring law of maximal
 entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)

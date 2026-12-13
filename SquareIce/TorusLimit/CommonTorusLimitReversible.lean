@@ -1,7 +1,7 @@
 import SquareIce.TorusLimit.BalancedPlaneHighProbability
 import SquareIce.TorusLimit.DCHLRRLogConversion
 import SquareIce.TorusLimit.StoppedWalkHeightVariance
-import SquareIce.Analysis.BalancedPlaneReversibleTranspose
+import SquareIce.Analysis.Reversible.BalancedPlaneReversibleTranspose
 
 /-!
 # Common square-ice torus limit: reversible assembly

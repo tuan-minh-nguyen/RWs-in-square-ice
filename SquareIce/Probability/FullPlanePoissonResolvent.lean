@@ -1,6 +1,6 @@
 import SquareIce.Probability.FullPlaneFiniteJoint
 import SquareIce.Probability.FullPlaneStationaryResponse
-import SquareIce.Analysis.FinitePoisson
+import SquareIce.Analysis.Resolvent.FinitePoisson
 
 /-!
 # All-order outgoing-skeleton iterates on the full plane

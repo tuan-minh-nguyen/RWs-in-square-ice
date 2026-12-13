@@ -1,6 +1,6 @@
-import SquareIce.Analysis.MassiveMatrixCoefficients
-import SquareIce.Analysis.MassiveResolventGenerating
-import SquareIce.Analysis.MassiveWalkHeatEquation
+import SquareIce.Analysis.Multipliers.MassiveMatrixCoefficients
+import SquareIce.Analysis.Heat.MassiveResolventGenerating
+import SquareIce.Analysis.Heat.MassiveWalkHeatEquation
 import SquareIce.InfiniteVolume.PhaseFaceGradient
 
 /-! # The massive stream response on the phase-augmented law -/

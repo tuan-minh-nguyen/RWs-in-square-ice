@@ -1,7 +1,7 @@
 import SquareIce.InfiniteVolume.GeneralPPhaseConvolutionTransference
-import SquareIce.Analysis.B1A1B2A2FullRangeLp
-import SquareIce.Analysis.StreamGradientB1A2VectorLp
-import SquareIce.Analysis.StreamGradientEqMul1FinitePBudget
+import SquareIce.Analysis.Multipliers.B1A1B2A2FullRangeLp
+import SquareIce.Analysis.Multipliers.StreamGradientB1A2VectorLp
+import SquareIce.Analysis.Multipliers.StreamGradientEqMul1FinitePBudget
 
 /-!
 # Literal B1A1/B2A2 rows at finite positive `p`

@@ -1,5 +1,5 @@
 import SquareIce.Components.ActualBandTranspose
-import SquareIce.Analysis.GridTranspose
+import SquareIce.Analysis.FiniteCell.GridTranspose
 import SquareIce.Components.PhaseReflectedDataCell
 
 /-!

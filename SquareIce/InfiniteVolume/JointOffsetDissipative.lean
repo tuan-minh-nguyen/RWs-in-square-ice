@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.AugmentedTrialEnergy
-import SquareIce.Analysis.MassiveResponseComparison
+import SquareIce.Analysis.MassiveResponse.MassiveResponseComparison
 
 /-!
 # Actual dissipative/skew generator on the environment/offset space

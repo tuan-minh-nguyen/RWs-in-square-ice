@@ -1,4 +1,5 @@
-import SquareIce.Analysis.O2NativeCelwideFixedRatioSecondMoment
+import SquareIce.Analysis.Circuits.CircuitMoment
+import SquareIce.Analysis.Circuits.LogAssembly
 import SquareIce.Components.O1PhysicalOrderedFamily
 
 set_option warningAsError true

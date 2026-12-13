@@ -1,8 +1,6 @@
-import SquareIce.Components.O1PhysicalCrossingInterface
-import SquareIce.Analysis.PlanarMassiveResolvent
-import SquareIce.Analysis.PlanarMassiveResponseBound
-import SquareIce.Analysis.PlanarMassiveEnergy
-import SquareIce.Analysis.PlanarMassiveDiscrepancy
+import SquareIce.Analysis.MassiveResponse.MassiveResolvent
+import SquareIce.Analysis.MassiveResponse.MassiveResponseBound
+import SquareIce.Analysis.MassiveResponse.MassiveDiscrepancy
 
 /-! # Proposition 6.7. Comparison of the cell and massive responses -/
 

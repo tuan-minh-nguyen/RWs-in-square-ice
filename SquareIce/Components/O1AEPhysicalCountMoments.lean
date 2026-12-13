@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2CoherentBandMoments
+import SquareIce.Analysis.Circuits.CoherentBandMoments
 import SquareIce.Components.ActualOrderedCrossingStatistics
 import SquareIce.Components.ActualComponentCountMoments
 

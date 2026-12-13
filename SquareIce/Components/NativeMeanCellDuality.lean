@@ -1,5 +1,5 @@
 import SquareIce.Components.PhaseCellReversal
-import SquareIce.Analysis.CellIsotropicFiniteTrial
+import SquareIce.Analysis.FiniteCell.CellIsotropicFiniteTrial
 
 set_option maxHeartbeats 800000
 

@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.StreamGradientEqMul1RawStrongVector
-import SquareIce.Analysis.B1A1MassUniformLpFromSwap
+import SquareIce.Analysis.Multipliers.B1A1MassUniformLpFromSwap
 
 /-!
 # Mass-uniform finite-`p` gradient-vector `eq:mul1`

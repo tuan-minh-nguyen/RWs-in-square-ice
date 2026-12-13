@@ -1,5 +1,5 @@
-import SquareIce.Analysis.O3FixedCutoffUniform
-import SquareIce.Analysis.O3MeasurableFixedCutoff
+import SquareIce.Analysis.Contraction.FixedCutoffUniform
+import SquareIce.Analysis.Contraction.MeasurableFixedCutoff
 
 /-!
 # Uniform fixed-cutoff contraction for stationary height data

@@ -1,6 +1,6 @@
 import SquareIce.Components.RealPlanarRadiusCutoff
 import SquareIce.Components.ComponentNormalizedGlobalGradient
-import SquareIce.Analysis.LocalRegularizationMoment
+import SquareIce.Analysis.Contraction.LocalRegularizationMoment
 
 /-!
 # Height increments of planar radius cutoffs

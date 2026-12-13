@@ -1,4 +1,4 @@
-import SquareIce.Analysis.FiniteResolvent
+import SquareIce.Analysis.Resolvent.FiniteResolvent
 import SquareIce.InfiniteVolume.LocalOperators
 
 /-!

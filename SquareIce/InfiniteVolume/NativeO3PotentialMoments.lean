@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.NativeO3MaximumMoments
-import SquareIce.Analysis.CellCanonicalResidual
+import SquareIce.Analysis.JoinedCell.CanonicalResidual
 
 /-!
 # Potential maximum moments on the actual cell law

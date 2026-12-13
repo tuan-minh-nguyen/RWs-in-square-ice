@@ -7,7 +7,7 @@ displacement constructed in `TorusWalk`.  This file proves finite-volume
 statements only.
 -/
 import SquareIce.Probability.TorusWalk
-import SquareIce.Analysis.Tauberian
+import SquareIce.Analysis.Resolvent.Tauberian
 
 set_option maxHeartbeats 800000
 

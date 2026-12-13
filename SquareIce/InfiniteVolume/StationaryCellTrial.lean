@@ -1,4 +1,4 @@
-import SquareIce.Analysis.CellResponse
+import SquareIce.Analysis.FiniteCell.CellResponse
 import SquareIce.InfiniteVolume.PhaseAugmented
 
 /-!

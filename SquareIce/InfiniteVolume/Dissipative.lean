@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.GreenKubo
-import SquareIce.Analysis.MassiveResponseComparison
+import SquareIce.Analysis.MassiveResponse.MassiveResponseComparison
 
 /-!
 # Dissipative/skew decomposition of the actual full-plane generator

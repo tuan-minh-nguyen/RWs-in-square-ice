@@ -6,7 +6,7 @@ import SquareIce.Probability.BoundedFreedmanRunningMaximum
 import SquareIce.Probability.TiledCorrectorSkeletonMartingale
 import SquareIce.Probability.CompletedArrivalOptionalStopping
 import SquareIce.Probability.GlobalUnfinishedJumpDeconditioning
-import SquareIce.Analysis.ActualTiledAxisResidual
+import SquareIce.Analysis.MassiveResponse.ActualTiledAxisResidual
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

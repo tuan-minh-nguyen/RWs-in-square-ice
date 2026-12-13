@@ -1,8 +1,8 @@
 import SquareIce.InfiniteVolume.NativeAbsoluteBandKhintchineRate
 import SquareIce.Components.CumulativeFairResidual
-import SquareIce.Analysis.CumulativeSpectralGradient
-import SquareIce.Analysis.CellLocalEnergyMoments
-import SquareIce.Analysis.CellJoinedPhysicalSource
+import SquareIce.Analysis.HeightSpectrum.CumulativeSpectralGradient
+import SquareIce.Analysis.JoinedCell.LocalEnergyMoments
+import SquareIce.Analysis.JoinedCell.PhysicalSource
 
 /-!
 # Native O3 local moments on the common fair-phase law

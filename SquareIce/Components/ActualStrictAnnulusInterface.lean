@@ -27,16 +27,24 @@ namespace SquareIce
 open Components ComponentBandBridge InfiniteVolume TorusLimit Metric
 open ComponentBandBridge.ComponentNormalized.ProtectiveTail
 
-private theorem mem_centeredFaceBox_iff_latticeRadius_le {seed z : Lattice} {R : ℕ} :
-    z ∈ centeredFaceBox seed R ↔ latticeRadius seed z ≤ R := by
+namespace Analysis.O1ActualUniformDKKLMCircuitRealization
+
+/-- The lattice radius characterises membership in a centred box. -/
+lemma mem_centeredFaceBox_iff_latticeRadius_le_realization
+    {seed z : Lattice} {B : ℕ} :
+    z ∈ centeredFaceBox seed B ↔ latticeRadius seed z ≤ B := by
   constructor
   · intro hz
     rw [mem_centeredFaceBox] at hz
-    have h1 : |z.1 - seed.1| ≤ (R : ℤ) := abs_le.mpr ⟨hz.1.1, hz.1.2⟩
-    have h2 : |z.2 - seed.2| ≤ (R : ℤ) := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
+    have h1 : |z.1 - seed.1| ≤ (B : ℤ) := abs_le.mpr ⟨hz.1.1, hz.1.2⟩
+    have h2 : |z.2 - seed.2| ≤ (B : ℤ) := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
     rw [Int.abs_eq_natAbs] at h1 h2
     exact max_le (by exact_mod_cast h1) (by exact_mod_cast h2)
   · exact mem_centeredFaceBox_of_latticeRadius_le
+
+end Analysis.O1ActualUniformDKKLMCircuitRealization
+
+open Analysis.O1ActualUniformDKKLMCircuitRealization
 
 /-- Exact support dictionary for the manuscript's open inner square and closed
 outer square.  Both inequalities concern the literal selected-face `ℓ∞`
@@ -50,12 +58,12 @@ theorem circuitInAnnulus_floor_add_one_floor_iff
   constructor
   · intro h z hz
     have hz' := h z hz
-    rw [mem_centeredFaceBox_iff_latticeRadius_le] at hz'
+    rw [mem_centeredFaceBox_iff_latticeRadius_le_realization] at hz'
     exact ⟨(Nat.le_floor_iff hR).mp hz'.1,
       (Nat.floor_lt hr).mp (by omega : ⌊r⌋₊ < latticeRadius seed z)⟩
   · intro h z hz
     have hz' := h z hz
-    rw [mem_centeredFaceBox_iff_latticeRadius_le]
+    rw [mem_centeredFaceBox_iff_latticeRadius_le_realization]
     exact ⟨(Nat.le_floor_iff hR).mpr hz'.1,
       by have := (Nat.floor_lt hr).mpr hz'.2; omega⟩
 

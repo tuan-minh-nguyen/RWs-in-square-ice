@@ -1,4 +1,4 @@
-import SquareIce.Analysis.ActionTransference
+import SquareIce.Analysis.Multipliers.ActionTransference
 import SquareIce.InfiniteVolume.PhaseAugmented
 
 /-!

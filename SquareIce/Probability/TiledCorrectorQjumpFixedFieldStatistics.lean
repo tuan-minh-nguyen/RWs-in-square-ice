@@ -1,5 +1,5 @@
 import SquareIce.Probability.TiledCorrectorQjumpCellSummability
-import SquareIce.Analysis.GridTranspose
+import SquareIce.Analysis.FiniteCell.GridTranspose
 
 /-!
 # Fixed-field cell statistics for the dyadic `qjump` reduction

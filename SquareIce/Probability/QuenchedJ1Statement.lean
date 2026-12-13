@@ -431,7 +431,7 @@ theorem normalizedIdentityCovariance_of_axis_and_diagonalSum
 
 /-- Quenched and annealed path convergence and convergence of the covariance.
 For the square-ice law we take `sbar` to be `planarAmplitude` from
-`SquareIce.Analysis.PlanarNormalization`. There we check the scale bound
+`SquareIce.Analysis.Normalization.Normalization`. There we check the scale bound
 for all $T ≥ 2$ separately from this convergence statement. -/
 def qip (D : StationaryModel) (sbar : ℝ → ℝ) : Prop :=
   ∃ M : StandardPlanarBrownianModel,

@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.NativeBoundedCumulativeCutoffBridge
-import SquareIce.Analysis.CumulativeSpectralGradient
+import SquareIce.Analysis.HeightSpectrum.CumulativeSpectralGradient
 
 /-!
 # Native cumulative cutoff dictionary on the checkerboard-phase action

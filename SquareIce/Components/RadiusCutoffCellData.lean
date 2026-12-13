@@ -1,5 +1,5 @@
 import SquareIce.Components.RealRadiusCutoff
-import SquareIce.Analysis.O3FixedCutoffUniform
+import SquareIce.Analysis.Contraction.FixedCutoffUniform
 
 /-!
 # Cell data of a bounded radius cutoff

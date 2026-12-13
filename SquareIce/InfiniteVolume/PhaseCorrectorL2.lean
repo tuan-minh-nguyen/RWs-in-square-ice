@@ -1,5 +1,5 @@
-import SquareIce.Analysis.RawConvolutionYoung
-import SquareIce.Analysis.StreamGradientB2A1VectorLp
+import SquareIce.Analysis.Multipliers.RawConvolutionYoung
+import SquareIce.Analysis.Multipliers.StreamGradientB2A1VectorLp
 import SquareIce.InfiniteVolume.PhaseTwoIndexTransference
 
 /-!

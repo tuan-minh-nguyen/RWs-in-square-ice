@@ -6,7 +6,7 @@ import SquareIce.Components.CumulativeChangingCellProtection
 import SquareIce.Components.AEChangingCellResidualConstantShear
 import SquareIce.Components.ComponentNormalizedProtectiveTail
 import SquareIce.Components.RawCumulativeMeanCellCorrection
-import SquareIce.Analysis.CumulativeQaddUpper
+import SquareIce.Analysis.HeightSpectrum.CumulativeQaddUpper
 
 set_option maxHeartbeats 800000
 set_option autoImplicit false

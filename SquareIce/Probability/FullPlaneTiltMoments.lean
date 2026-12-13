@@ -7,7 +7,7 @@ in `Probability/FullPlaneWalk`. Dominated differentiation takes place on that
 product space, with integrable clock dominants `N` and `N^2`; it does not use a
 finite-torus limit or a contraction-semigroup assertion.
 -/
-import SquareIce.Analysis.PathCalculus
+import SquareIce.Analysis.Resolvent.PathCalculus
 import SquareIce.Probability.FullPlaneWalk
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 

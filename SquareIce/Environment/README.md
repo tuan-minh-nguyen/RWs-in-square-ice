@@ -10,7 +10,7 @@ We work with the environment viewed from the particle in
    square-ice law on a square torus.
 2. In [TorusGreenKubo.lean](TorusGreenKubo.lean) we prove invertibility of
    the resolvent at positive mass and the finite Green–Kubo formula.
-   In [FiniteVolumeBridge.lean](../Analysis/FiniteVolumeBridge.lean) we
+   In [FiniteVolumeBridge.lean](../Analysis/Resolvent/FiniteVolumeBridge.lean) we
    identify the tilted generator with the one for the
    [torus walk](../Probability/TorusWalk.lean).
 

@@ -1,6 +1,6 @@
 import SquareIce.Components.ActualContinuousCircuitDefect
 import SquareIce.Components.CoherentComponentSigns
-import SquareIce.Analysis.O2NativeCelwideFixedRatioProbability
+import SquareIce.Analysis.Circuits.FixedRatioProbability
 
 /-! # Measurability of the protective event with respect to the selected spins -/
 

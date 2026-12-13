@@ -1,7 +1,7 @@
 import SquareIce.Probability.FullPlaneLaplaceResolvent
 import SquareIce.Probability.FullPlaneTiltMoments
 import SquareIce.Probability.FullPlaneContinuousMoments
-import SquareIce.Analysis.LaplaceMoments
+import SquareIce.Analysis.Resolvent.LaplaceMoments
 import SquareIce.Probability.FullPlaneTauberianAssembly
 
 /-!

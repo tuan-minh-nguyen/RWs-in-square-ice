@@ -1,4 +1,4 @@
-import SquareIce.Analysis.GeneralPActionTransference
+import SquareIce.Analysis.Multipliers.GeneralPActionTransference
 import SquareIce.InfiniteVolume.PhaseTwoIndexTransference
 
 /-!

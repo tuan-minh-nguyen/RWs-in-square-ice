@@ -3,7 +3,7 @@ import SquareIce.Components.CoherentComponentSigns
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import SquareIce.Components.ExternalBoundaryNesting
 import SquareIce.Components.ActualFullPlaneComponentStatistics
-import SquareIce.Analysis.CumulativeNormalizedGeneration
+import SquareIce.Analysis.HeightSpectrum.CumulativeNormalizedGeneration
 
 /-!
 # Unsigned physical-component covariance on one compatible square-ice law

@@ -2,7 +2,7 @@ import SquareIce.Components.RadiusCutoffCellData
 import SquareIce.Components.AEPhaseCellReversal
 import SquareIce.Components.DihedralCellAveraging
 import SquareIce.Components.NativeMeanCellDuality
-import SquareIce.Analysis.CellChangedCutoffComparison
+import SquareIce.Analysis.FiniteCell.CellChangedCutoffComparison
 
 /-! # Square symmetry of the mean matrix at a real radius cutoff -/
 

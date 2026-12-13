@@ -1,5 +1,5 @@
 import SquareIce.Components.ActualBandReflection
-import SquareIce.Analysis.GridReflection
+import SquareIce.Analysis.FiniteCell.GridReflection
 import SquareIce.Components.ActualBandRealization
 import SquareIce.Components.PhaseSwitchedActualBand
 

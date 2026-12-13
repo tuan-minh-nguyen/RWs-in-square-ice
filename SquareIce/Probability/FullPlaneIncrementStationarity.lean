@@ -1,5 +1,5 @@
 import SquareIce.Probability.FullPlaneStationaryResponse
-import SquareIce.Analysis.PathCalculus
+import SquareIce.Analysis.Resolvent.PathCalculus
 
 /-!
 # Annealed stationarity of full-plane skeleton increments

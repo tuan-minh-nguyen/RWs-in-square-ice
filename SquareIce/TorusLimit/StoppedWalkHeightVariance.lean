@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.E1BothWindingHeightVariance
-import SquareIce.Analysis.ReversibleGeometricBridge
+import SquareIce.Analysis.Reversible.ReversibleGeometricBridge
 
 /-!
 # Euclidean stopped-walk form of the balanced-plane height estimate

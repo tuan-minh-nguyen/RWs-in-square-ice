@@ -1,0 +1,1559 @@
+import SquareIce.Analysis.Occupation.DiscreteEighthMoment
+import SquareIce.Analysis.Occupation.DyadicPathMaximum
+import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# Eighth moment of the forward current
+
+Using the martingale at jump times and the holding times, we bound the
+eighth moment of the maximum of the compensated current up to time T.
+For bounded currents we prove the estimate with time factor T⁴ for T ≥ 1
+in `exists_forward_path_eighth_moment_le`.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped BigOperators ENNReal NNReal ProbabilityTheory
+
+namespace SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
+
+open SquareIce SquareIce.InfiniteVolume SquareIce.InfiniteVolume.StationaryModel
+open SquareIce.FullPlaneWalk
+open SquareIce.FullPlaneWalk.RealTimeStrongMarkov
+open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
+open SquareIce.FullPlaneWalk.TiledCorrectorQbrsumDivergenceProbability
+open SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent
+open SquareIce.InfiniteVolume.StationaryCellTrial
+open CellGrid
+open SquareIce.Analysis.O2DiscreteEighthMoment
+open SquareIce.Analysis.O2DyadicPathMaximum
+
+noncomputable section
+
+/-- Sum of the four absolute incident current values. -/
+def currentBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) : ℝ :=
+  ∑ i : Axis, (‖V i a‖ + ‖qfbCurrentTranslate V (-step i) i a‖)
+
+theorem currentBudget_nonneg {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) : 0 ≤ currentBudget V a :=
+  Finset.sum_nonneg (fun _i _ => add_nonneg (norm_nonneg (V _i a))
+    (norm_nonneg (qfbCurrentTranslate V (-step _i) _i a)))
+
+theorem norm_signedJump_le_currentBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (c : Choice) :
+    ‖qfbSignedJump V a c‖ ≤ currentBudget V a := by
+  rcases c with ⟨i,b⟩
+  have h : ‖V i a‖ + ‖qfbCurrentTranslate V (-step i) i a‖ ≤
+      currentBudget V a := by
+    unfold currentBudget
+    exact Finset.single_le_sum
+      (fun j _ => add_nonneg (norm_nonneg (V j a))
+        (norm_nonneg (qfbCurrentTranslate V (-step j) j a))) (Finset.mem_univ i)
+  cases b
+  · simp only [qfbSignedJump,norm_neg]
+    exact (le_add_of_nonneg_left (norm_nonneg _)).trans h
+  · simp only [qfbSignedJump]
+    exact (le_add_of_nonneg_right (norm_nonneg _)).trans h
+
+theorem norm_forwardCompensator_le_currentBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) :
+    ‖qfbForwardCompensator U V a‖ ≤ currentBudget V a := by
+  unfold qfbForwardCompensator currentBudget
+  apply (norm_sum_le _ _).trans
+  apply Finset.sum_le_sum
+  intro i hi
+  have hf : ‖currentForwardRate a.1 0 i‖ ≤ 1 := by
+    rw [Real.norm_eq_abs,abs_of_nonneg (currentForwardRate_nonneg a.1 0 i)]
+    exact currentRate_le_one a.1 0 (i,true)
+  have hb : ‖currentBackwardRate a.1 0 i‖ ≤ 1 := by
+    rw [Real.norm_eq_abs,abs_of_nonneg (currentBackwardRate_nonneg a.1 0 i)]
+    exact currentRate_le_one a.1 0 (i,false)
+  calc
+    _ ≤ ‖currentForwardRate a.1 0 i*V i a‖ +
+        ‖currentBackwardRate a.1 0 i*qfbCurrentTranslate V (-step i) i a‖ :=
+      norm_sub_le _ _
+    _ ≤ _ := by
+      rw [norm_mul,norm_mul]
+      have hf' : ‖currentForwardRate a.1 0 i‖ * ‖V i a‖ ≤ ‖V i a‖ := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hf (norm_nonneg (V i a))
+      have hb' : ‖currentBackwardRate a.1 0 i‖ *
+          ‖qfbCurrentTranslate V (-step i) i a‖ ≤
+          ‖qfbCurrentTranslate V (-step i) i a‖ := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hb
+          (norm_nonneg (qfbCurrentTranslate V (-step i) i a))
+      exact add_le_add hf' hb'
+
+/-- Absolute innovation bound before taking moments. This is also useful
+on the event of an unusually large completed-arrival count. -/
+theorem norm_rawInnovation_le_weightedBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (k : ℕ) :
+    ‖qfbRawCompletedInnovation V a start z k‖ ≤
+      (1 + |z.1 k|) * currentBudget V
+        (tiledSkeletonState U a start z.2 k) := by
+  let b := tiledSkeletonState U a start z.2 k
+  let B := currentBudget V b
+  unfold qfbRawCompletedInnovation
+  calc
+    _ ≤ ‖qfbSignedJump V b (z.2 k)‖ +
+        ‖z.1 k * qfbForwardCompensator U V b‖ := norm_sub_le _ _
+    _ ≤ B + |z.1 k| * B := by
+      rw [norm_mul, Real.norm_eq_abs (z.1 k)]
+      exact add_le_add (norm_signedJump_le_currentBudget V b _)
+        (mul_le_mul_of_nonneg_left (norm_forwardCompensator_le_currentBudget V b)
+          (abs_nonneg _))
+    _ = _ := by dsimp [B,b]; ring
+
+/-- The eighth moment of a completed innovation is dominated by a product
+of an eighth power of the local current and a function of the new holding time.
+There is no independence assumption in this pointwise inequality. -/
+theorem rawInnovation_eight_le_localBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (k : ℕ) :
+    qfbRawCompletedInnovation V a start z k ^8 ≤
+      (6+390625*(z.1 k)^8)*
+        currentBudget V (tiledSkeletonState U a start z.2 k)^8 := by
+  let b := tiledSkeletonState U a start z.2 k
+  let B := currentBudget V b
+  have hB : 0 ≤ B := currentBudget_nonneg V b
+  have h := norm_rawInnovation_le_weightedBudget V a start z k
+  rw [add_mul, one_mul] at h
+  calc
+    _ = ‖qfbRawCompletedInnovation V a start z k‖^8 := by
+      rw [Real.norm_eq_abs,abs_pow_eight]
+    _ ≤ (B+|z.1 k| *B)^8 := pow_le_pow_left₀ (norm_nonneg _) h _
+    _ ≤ 6*B^8+390625*(|z.1 k| *B)^8 :=
+      add_pow_eight_le _ _ hB (mul_nonneg (abs_nonneg _) hB)
+    _ = _ := by rw [mul_pow,abs_pow_eight]; ring
+
+/-- The actual rate-two gap belongs to L8 on the original product law. -/
+theorem memLp_gap_eight (ω : Environment) (start : Lattice) (k : ℕ) :
+    MemLp (fun z : QuenchedSpace => z.1 k) 8
+      (dynkinQuenchedClockSkeletonLaw ω start) := by
+  have hid : MemLp id 8 (expMeasure (2 : ℝ)) := by
+    apply (integrable_norm_rpow_iff (p := (8 : ℝ≥0∞))
+      (by fun_prop : AEStronglyMeasurable (id : ℝ → ℝ) (expMeasure (2:ℝ)))
+      (by norm_num) (by simp)).1
+    have h := SquareIce.Probability.integrable_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2) 8
+    have hp : (8:ℝ≥0∞).toReal = ((8:ℕ):ℝ) := by norm_num
+    rw [hp]
+    simpa only [id_eq,Real.norm_eq_abs,Real.rpow_natCast,abs_pow_eight] using h
+  have hk := hid.comp_measurePreserving
+    ((hasLaw_dynkinRateTwoGapLaw_apply k).measurePreserving (measurable_pi_apply k))
+  change MemLp (fun z : QuenchedSpace => z.1 k) 8
+    (dynkinRateTwoGapLaw.prod (skeletonLaw ω start))
+  exact hk.comp_fst (skeletonLaw ω start)
+
+/-- L8 membership of a bounded-current innovation, using the same gap
+and choice laws as in the second-moment estimate. -/
+theorem memLp_rawInnovation_eight {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (k : ℕ) :
+    MemLp (fun z => qfbRawCompletedInnovation V a start z k) 8
+      (dynkinQuenchedClockSkeletonLaw a.1 start) := by
+  let P := dynkinQuenchedClockSkeletonLaw a.1 start
+  have hJm : StronglyMeasurable (fun z : QuenchedSpace =>
+      qfbSkeletonJump V a start z.2 k) := by
+    exact (stronglyMeasurable_qfbSkeletonJump V a start k).comp_measurable
+      (measurable_snd.mono (completedJumpFiltration.le (k + 1)) le_rfl)
+  have hqm : StronglyMeasurable (fun z : QuenchedSpace =>
+      qfbSkeletonDrift V a start z.2 k) := by
+    exact (stronglyMeasurable_qfbSkeletonDrift V a start k).comp_measurable
+      (measurable_snd.mono (completedJumpFiltration.le (k + 1)) le_rfl)
+  have hJ : MemLp (fun z : QuenchedSpace => qfbSkeletonJump V a start z.2 k) 8 P :=
+    MemLp.of_bound hJm.aestronglyMeasurable B
+      (ae_of_all _ (fun z => norm_qfbSkeletonJump_le V hB a start z.2 k))
+  have hprod : MemLp (fun z : QuenchedSpace =>
+      z.1 k * qfbSkeletonDrift V a start z.2 k) 8 P := by
+    apply (memLp_gap_eight a.1 start k).of_le_mul (c := 4*B)
+      (Measurable.mul (measurable_pi_apply k |>.comp measurable_fst)
+        hqm.measurable |>.aestronglyMeasurable)
+    filter_upwards with z
+    calc
+      ‖z.1 k*qfbSkeletonDrift V a start z.2 k‖ =
+          ‖z.1 k‖*‖qfbSkeletonDrift V a start z.2 k‖ := norm_mul _ _
+      _ ≤ ‖z.1 k‖*(4*B) := mul_le_mul_of_nonneg_left
+        (norm_qfbForwardCompensator_le V hB _) (norm_nonneg _)
+      _ = (4*B)*‖z.1 k‖ := mul_comm _ _
+  exact hJ.sub hprod
+
+theorem memLp_rawCompletedProcess_eight {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (N : ℕ) :
+    MemLp (qfbRawCompletedProcess V a start N) 8
+      (dynkinQuenchedClockSkeletonLaw a.1 start) := by
+  unfold qfbRawCompletedProcess
+  apply memLp_finsetSum (Finset.range N) (p := 8)
+  intro k hk
+  exact memLp_rawInnovation_eight V hB a start k
+
+/-- A direct client of the discrete martingale estimate on the original
+completed-arrival filtration. The eighth-moment premise concerns only
+the individual innovations, not the accumulated process. -/
+theorem integral_rawCompletedProcess_eight_le {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (K : ℝ) (hK : 0 ≤ K)
+    (hbound : ∀ k, (∫ z, qfbRawCompletedInnovation V a start z k ^8
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) ≤ K) (n : ℕ) :
+    (∫ z, qfbRawCompletedProcess V a start n z ^8
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) ≤ 4294967296*K*(n:ℝ)^4 := by
+  apply terminal_eighth_moment_martingale
+    (dynkinQuenchedClockSkeletonLaw a.1 start) completedJumpFiltration
+    (qfbRawCompletedProcess V a start) (martingale_qfbRawCompletedProcess V hB a start)
+    (memLp_rawCompletedProcess_eight V hB a start)
+    (by intro z; simp [qfbRawCompletedProcess]) K hK
+  intro k
+  have he (z : QuenchedSpace) : qfbRawCompletedProcess V a start (k+1) z -
+      qfbRawCompletedProcess V a start k z =
+        qfbRawCompletedInnovation V a start z k := by
+    simp only [qfbRawCompletedProcess,Finset.sum_range_succ]
+    ring
+  simpa only [he] using hbound k
+
+
+/-- A deterministic completed prefix estimate. On the event that the
+first N arrivals occur by t, the sum of the nonnegative gaps is at most t.
+The bound is not a uniform quenched estimate on the local current. -/
+theorem norm_rawCompletedProcess_le_count_add_time {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (N : ℕ) (t B : ℝ) (hB : 0 ≤ B)
+    (hgap : ∀ k ∈ Finset.range N, 0 ≤ z.1 k)
+    (htime : (∑ k ∈ Finset.range N, z.1 k) ≤ t)
+    (hcurrent : ∀ k ∈ Finset.range N,
+      currentBudget V (tiledSkeletonState U a start z.2 k) ≤ B) :
+    ‖qfbRawCompletedProcess V a start N z‖ ≤ ((N : ℝ) + t) * B := by
+  unfold qfbRawCompletedProcess
+  calc
+    _ ≤ ∑ k ∈ Finset.range N, ‖qfbRawCompletedInnovation V a start z k‖ :=
+      norm_sum_le _ _
+    _ ≤ ∑ k ∈ Finset.range N, (1 + z.1 k) * B := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have h := norm_rawInnovation_le_weightedBudget V a start z k
+      rw [abs_of_nonneg (hgap k hk)] at h
+      exact h.trans (mul_le_mul_of_nonneg_left (hcurrent k hk)
+        (by linarith only [hgap k hk]))
+    _ = ((N : ℝ) + ∑ k ∈ Finset.range N, z.1 k) * B := by
+      rw [← Finset.sum_mul, Finset.sum_add_distrib]
+      simp
+    _ ≤ _ := mul_le_mul_of_nonneg_right (add_le_add_right htime _) hB
+
+
+/-- Measurability of the incident-current budget on the actual joint state. -/
+theorem measurable_currentBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) : Measurable (currentBudget V) := by
+  unfold currentBudget
+  apply Finset.measurable_sum
+  intro i hi
+  exact (hV i).norm.add
+    ((hV i).comp (measurable_qfbJointTranslate U (-step i))).norm
+
+theorem currentBudget_le_four {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U) :
+    currentBudget V a ≤ 4 * B := by
+  unfold currentBudget
+  calc
+    _ ≤ ∑ i : Axis, (B+B) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact add_le_add (hB i a) (hB i _)
+    _ = _ := by simp only [Fin.sum_univ_two]; ring
+
+private theorem norm_currentBudget_eight_le {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U) :
+    ‖currentBudget V a ^ 8‖ ≤ (4 * B) ^ 8 := by
+  rw [Real.norm_of_nonneg (pow_nonneg (currentBudget_nonneg V a) _)]
+  exact pow_le_pow_left₀ (currentBudget_nonneg V a) (currentBudget_le_four V hB a) 8
+
+/-- Real-valued bounded observables inherit the already verified exact
+stationarity on the original environment and offset skeleton. -/
+theorem integral_skeleton_real_stationary (D : StationaryModel) (U : Rect)
+    (f : Environment × GridOffset U → ℝ) (hf : Measurable f)
+    {B : ℝ} (hB : ∀ a, ‖f a‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫ a, ∫ C, f (tiledSkeletonState U a start C k)
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ∫ a, f a ∂jointLaw D U := by
+  let fc : Environment × GridOffset U → ℂ := fun a => (f a : ℂ)
+  have hfc : Measurable fc := Complex.measurable_ofReal.comp hf
+  have hBc : ∀ a, ‖fc a‖ ≤ B := by
+    intro a
+    simpa only [fc, Complex.norm_real] using hB a
+  have he (a : Environment × GridOffset U) :
+      tiledSkeletonExpectation U fc a start k =
+        ((∫ C, f (tiledSkeletonState U a start C k)
+          ∂skeletonLaw a.1 start : ℝ) : ℂ) := by
+    unfold tiledSkeletonExpectation fc
+    exact integral_complex_ofReal
+  have h := annealed_tiledSkeletonExpectation_stationarity D U fc hfc hBc start k
+  simp_rw [he] at h
+  change (∫ a, ((∫ C, f (tiledSkeletonState U a start C k)
+    ∂skeletonLaw a.1 start : ℝ) : ℂ) ∂jointLaw D U) =
+    ∫ a, (f a : ℂ) ∂jointLaw D U at h
+  rw [integral_complex_ofReal, integral_complex_ofReal] at h
+  exact_mod_cast h
+
+/-- Stationary integration of the local eighth-power budget. This is the
+actual offset law, not a bound uniform in the initial quenched state. -/
+theorem integral_skeleton_currentBudget_eight_stationary
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫ a, ∫ C, currentBudget V (tiledSkeletonState U a start C k)^8
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ∫ a, currentBudget V a ^8 ∂jointLaw D U := by
+  exact integral_skeleton_real_stationary D U (fun a => currentBudget V a ^ 8)
+    ((measurable_currentBudget V hV).pow_const 8) (norm_currentBudget_eight_le V hB) start k
+
+/-- The bound on the actual residual retains the unfinished holding interval.
+The inequality holds at each time on the same good clock/choice path. -/
+theorem norm_forwardResidual_le_completed_add_elapsed {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    {t : ℝ} (ht : 0 ≤ t) :
+    ‖qfbForwardResidual U V a start t z‖ ≤
+      ‖qfbRawCompletedProcess V a start ((realizedJumpClock z.1).count t) z‖ +
+      |t - (realizedJumpClock z.1).holdingStart ((realizedJumpClock z.1).count t)| *
+        currentBudget V (tiledSkeletonState U a start z.2
+          ((realizedJumpClock z.1).count t)) := by
+  rw [qfbForwardResidual_eq_rawCompletedProcess_sub_unfinished V a start ht z hg]
+  apply (norm_sub_le _ _).trans
+  rw [norm_mul,Real.norm_eq_abs (t - _)]
+  exact add_le_add_right (mul_le_mul_of_nonneg_left
+    (norm_forwardCompensator_le_currentBudget V _) (abs_nonneg _)) _
+
+
+/-- The unfinished part of the actual holding interval is bounded by
+the corresponding full gap, not by the length of the time horizon. -/
+theorem abs_elapsed_le_current_gap (z : QuenchedSpace)
+    (hg : GoodRateTwoGaps z.1) {t : ℝ} (ht : 0 ≤ t) :
+    |t - (realizedJumpClock z.1).holdingStart ((realizedJumpClock z.1).count t)| ≤
+      z.1 ((realizedJumpClock z.1).count t) := by
+  let c := realizedJumpClock z.1
+  have hstart := SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_count_le c ht
+  have hgap : c.holdingTime (c.count t) = z.1 (c.count t) := by
+    dsimp only [c]
+    rw [realizedJumpClock_of_good z.1 hg]
+    exact DeterministicTime.goodJumpClock_holdingTime_eq_quenchedGap z hg _
+  change |t-c.holdingStart (c.count t)| ≤ z.1 (c.count t)
+  rw [abs_of_nonneg (sub_nonneg.mpr hstart),← hgap,JumpClock.holdingTime]
+  exact sub_le_sub_right (c.lt_jumpTime_count t).le _
+
+/-- Simultaneous bound for all times up to T on the event that the
+actual count is at most 2^n. The unfinished term includes every
+holding interval encountered by that horizon. -/
+theorem forwardResidual_eight_le_dyadic_and_holdingSum {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    (n : ℕ) {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
+    (hcount : (realizedJumpClock z.1).count T ≤ 2^n) :
+    (qfbForwardResidual U V a start t z)^8 ≤
+      6*(blockBound (qfbRawCompletedProcess V a start) 0 n z)^8 +
+        390625*∑ k ∈ Finset.range ((realizedJumpClock z.1).count T+1),
+          (z.1 k)^8*currentBudget V (tiledSkeletonState U a start z.2 k)^8 := by
+  let c := realizedJumpClock z.1
+  let k := c.count t
+  let S := qfbRawCompletedProcess V a start
+  let B := fun j => currentBudget V (tiledSkeletonState U a start z.2 j)
+  have hkT : k ≤ c.count T := c.monotone_count htT
+  have hk : k ≤ 2^n := hkT.trans hcount
+  have hzero : S 0 z = 0 := by simp [S,qfbRawCompletedProcess]
+  have hblock : ‖S k z‖ ≤ blockBound S 0 n z := by
+    have h := abs_increment_le_blockBound S n 0 k z hk
+    simpa only [Nat.zero_add,hzero,sub_zero,Real.norm_eq_abs] using h
+  have helapsed : |t-c.holdingStart k| ≤ z.1 k :=
+    abs_elapsed_le_current_gap z hg ht
+  have hB : 0 ≤ B k := currentBudget_nonneg V _
+  have hpoint : ‖qfbForwardResidual U V a start t z‖ ≤
+      blockBound S 0 n z + z.1 k*B k := by
+    apply (norm_forwardResidual_le_completed_add_elapsed V a start z hg ht).trans
+    exact add_le_add hblock (mul_le_mul_of_nonneg_right helapsed hB)
+  have hsum : (z.1 k)^8*(B k)^8 ≤
+      ∑ j ∈ Finset.range (c.count T+1), (z.1 j)^8*(B j)^8 := by
+    exact Finset.single_le_sum (f := fun j => (z.1 j)^8*(B j)^8)
+      (fun j _ => mul_nonneg (pow_nonneg (hg.positive j).le _) (pow_nonneg (currentBudget_nonneg V _) _))
+      (Finset.mem_range.mpr (by omega))
+  calc
+    _ = ‖qfbForwardResidual U V a start t z‖^8 := by
+      rw [Real.norm_eq_abs,abs_pow_eight]
+    _ ≤ (blockBound S 0 n z+z.1 k*B k)^8 :=
+      pow_le_pow_left₀ (norm_nonneg _) hpoint _
+    _ ≤ 6*(blockBound S 0 n z)^8+390625*(z.1 k*B k)^8 :=
+      add_pow_eight_le _ _ (blockBound_nonneg S n 0 z)
+        (mul_nonneg (hg.positive k).le hB)
+    _ ≤ _ := by
+      rw [mul_pow]
+      exact add_le_add_right (mul_le_mul_of_nonneg_left hsum (by norm_num)) _
+
+
+/-- The eighth-moment constant for the actual independent rate-two gap. -/
+def gapWeightMoment : ℝ :=
+  6 + 390625 * ((Nat.factorial 8 : ℕ) : ℝ) / (2:ℝ)^8
+
+theorem gapWeightMoment_nonneg : 0 ≤ gapWeightMoment := by
+  unfold gapWeightMoment
+  positivity
+
+/-- The exact moment of the weight used in the raw innovation bound.
+It does not depend on the arrival index. -/
+theorem integral_gapWeight (k : ℕ) :
+    (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) =
+      gapWeightMoment := by
+  have hm : AEStronglyMeasurable (fun r : ℝ => 6+390625*r^8)
+      (expMeasure (2:ℝ)) := (by fun_prop)
+  have h := (hasLaw_dynkinRateTwoGapLaw_apply k).integral_comp
+    (f := fun r : ℝ => 6+390625*r^8) hm
+  change (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) =
+    ∫ r : ℝ, 6+390625*r^8 ∂expMeasure (2:ℝ) at h
+  rw [h,integral_add (integrable_const _)
+    ((SquareIce.Probability.integrable_pow_expMeasure_of_pos
+      (by norm_num : (0:ℝ)<2) 8).const_mul 390625),
+    integral_const,probReal_univ,one_smul,integral_const_mul,
+    SquareIce.Probability.integral_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2)]
+  unfold gapWeightMoment
+  ring
+
+/-- At each fixed initial state, integrate the local innovation bound
+against the original product law. The bound depends on the expected
+local eighth power at that arrival, not on a supremum of the current. -/
+theorem integral_rawInnovation_eight_le_skeletonBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (k : ℕ) :
+    (∫ z, qfbRawCompletedInnovation V a start z k ^8
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) ≤
+      gapWeightMoment * ∫ C,
+        currentBudget V (tiledSkeletonState U a start C k)^8
+          ∂skeletonLaw a.1 start := by
+  let P := dynkinQuenchedClockSkeletonLaw a.1 start
+  let g : QuenchedSpace → ℝ := fun z => 6+390625*(z.1 k)^8
+  let b : QuenchedSpace → ℝ := fun z =>
+    currentBudget V (tiledSkeletonState U a start z.2 k)^8
+  have hg : Integrable g P :=
+    (integrable_const 6).add
+      ((integrable_eighth_power (memLp_gap_eight a.1 start k)).const_mul 390625)
+  have hb : Measurable b := by
+    exact ((measurable_currentBudget V hV).comp
+      ((measurable_tiledSkeletonProcess_at U a start k).comp measurable_snd)).pow_const 8
+  have hgmeas : Measurable g := by dsimp [g]; fun_prop
+  have hgb : Integrable (fun z => g z*b z) P := by
+    apply (hg.mul_const ((4*B)^8)).mono_nonneg
+      (hgmeas.mul hb).aestronglyMeasurable
+    · exact ae_of_all _ (fun z => by dsimp [g,b]; positivity)
+    · filter_upwards with z
+      apply mul_le_mul_of_nonneg_left _ (by dsimp [g]; positivity)
+      exact pow_le_pow_left₀ (currentBudget_nonneg V _)
+        (currentBudget_le_four V hB _) 8
+  calc
+    _ ≤ ∫ z, g z*b z ∂P :=
+      integral_mono_ae (integrable_eighth_power
+        (memLp_rawInnovation_eight V hB a start k)) hgb
+        (ae_of_all _ fun z => rawInnovation_eight_le_localBudget V a start z k)
+    _ = (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) *
+        ∫ C, currentBudget V (tiledSkeletonState U a start C k)^8
+          ∂skeletonLaw a.1 start := by
+      exact integral_prod_mul (fun g : ℕ → ℝ => 6+390625*(g k)^8)
+        (fun C => currentBudget V (tiledSkeletonState U a start C k)^8)
+    _ = _ := by rw [integral_gapWeight]
+
+
+/-- Joint measurability of the actual completed-arrival innovation,
+with the initial environment and offset included. -/
+theorem measurable_rawInnovation_joint {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (k : ℕ) :
+    Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k) := by
+  have hp : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      (q.1,q.2.2)) := measurable_fst.prodMk
+        (measurable_snd.comp measurable_snd)
+  have hstate := (measurable_tiledSkeletonState_uncurry U start k).comp hp
+  have hchoice : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.2 k) := (measurable_pi_apply k).comp
+        (measurable_snd.comp measurable_snd)
+  have hgap : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.1 k) := (measurable_pi_apply k).comp
+        (measurable_fst.comp measurable_snd)
+  unfold qfbRawCompletedInnovation
+  exact ((residualIntegrability_measurable_signedJump_uncurried V hV).comp
+    (hstate.prodMk hchoice)).sub
+      (hgap.mul ((measurable_qfbForwardCompensator V hV).comp hstate))
+
+private theorem skeletonBudget_integrable
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    let f := fun a => currentBudget V a ^ 8
+    let J := fun a : Environment × GridOffset U =>
+      ∫ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start
+    Integrable J (jointLaw D U) ∧ ∀ a, ‖J a‖ ≤ (4 * B) ^ 8 := by
+  intro f J
+  have hf : Measurable f := (measurable_currentBudget V hV).pow_const 8
+  have hfB (a) : ‖f a‖ ≤ (4 * B) ^ 8 := norm_currentBudget_eight_le V hB a
+  have hJm : Measurable J := by
+    let fc : Environment × GridOffset U → ℂ := fun a => (f a : ℂ)
+    have hm := measurable_tiledSkeletonExpectation U fc
+      (Complex.measurable_ofReal.comp hf) start k
+    have he : J = fun a => (tiledSkeletonExpectation U fc a start k).re := by
+      funext a
+      unfold J tiledSkeletonExpectation fc
+      rw [integral_complex_ofReal,Complex.ofReal_re]
+    rw [he]
+    exact Complex.measurable_re.comp hm
+  have hJB (a : Environment × GridOffset U) : ‖J a‖ ≤ (4*B)^8 := by
+    simpa only [J,probReal_univ,mul_one] using
+      (norm_integral_le_of_norm_le_const (μ := skeletonLaw a.1 start)
+        (ae_of_all _ fun C => hfB (tiledSkeletonState U a start C k)))
+  exact ⟨Integrable.of_bound hJm.aestronglyMeasurable _ (ae_of_all _ hJB), hJB⟩
+
+/-- Eighth powers of the literal innovations are integrable under the
+annealed offset law and have a bound independent of the arrival index.
+The final right-hand side contains the stationary current moment,
+not the uniform bound used to prove integrability. -/
+theorem integral_rawInnovation_eight_le_stationaryBudget
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    let F := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k ^8
+    Integrable F (tiledAugmentedQuenchedLaw D U start) ∧
+      (∫ q, F q ∂tiledAugmentedQuenchedLaw D U start) ≤
+        gapWeightMoment * ∫ a, currentBudget V a^8 ∂jointLaw D U := by
+  dsimp only
+  let F := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    qfbRawCompletedInnovation V q.1 start q.2 k ^8
+  let f : Environment × GridOffset U → ℝ := fun a => currentBudget V a^8
+  let J : Environment × GridOffset U → ℝ := fun a =>
+    ∫ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start
+  let κ := tiledAugmentedQuenchedKernel U start
+  have hF : Measurable F := (measurable_rawInnovation_joint V hV start k).pow_const 8
+  obtain ⟨hJi, hJB⟩ := skeletonBudget_integrable D U V hV hB start k
+  have hinner (a : Environment × GridOffset U) :
+      Integrable (fun z => F (a,z)) (κ a) := by
+    dsimp [κ,F]
+    rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    exact integrable_eighth_power (memLp_rawInnovation_eight V hB a start k)
+  have hle (a : Environment × GridOffset U) :
+      (∫ z, F (a,z) ∂κ a) ≤ gapWeightMoment*J a := by
+    dsimp [κ,F,J,f]
+    rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    exact integral_rawInnovation_eight_le_skeletonBudget V hV hB a start k
+  have houter : Integrable (fun a => ∫ z, ‖F (a,z)‖ ∂κ a) (jointLaw D U) := by
+    apply Integrable.of_bound
+      (hF.norm.stronglyMeasurable.integral_kernel_prod_right'.aestronglyMeasurable)
+      (gapWeightMoment*(4*B)^8)
+    filter_upwards with a
+    rw [Real.norm_of_nonneg (integral_nonneg fun z => norm_nonneg _)]
+    have he : (∫ z, ‖F (a,z)‖ ∂κ a) = ∫ z, F (a,z) ∂κ a := by
+      apply integral_congr_ae
+      exact ae_of_all _ fun z => Real.norm_of_nonneg (by dsimp [F]; positivity)
+    rw [he]
+    exact (hle a).trans (mul_le_mul_of_nonneg_left
+      ((le_abs_self _).trans (hJB a)) gapWeightMoment_nonneg)
+  have hi : Integrable F (tiledAugmentedQuenchedLaw D U start) := by
+    change Integrable F ((jointLaw D U).compProd κ)
+    exact (Measure.integrable_compProd_iff hF.aestronglyMeasurable).2
+      ⟨ae_of_all _ hinner,houter⟩
+  refine ⟨hi,?_⟩
+  change (∫ q, F q ∂tiledAugmentedQuenchedLaw D U start) ≤ _
+  rw [tiledAugmentedQuenchedLaw,Measure.integral_compProd hi]
+  calc
+    _ ≤ ∫ a, gapWeightMoment*J a ∂jointLaw D U :=
+      integral_mono_of_nonneg
+        (ae_of_all _ fun _ => integral_nonneg fun _ => by dsimp [F]; positivity)
+        (hJi.const_mul gapWeightMoment) (ae_of_all _ hle)
+    _ = _ := by
+      rw [integral_const_mul]
+      congr 1
+      exact integral_skeleton_currentBudget_eight_stationary D U V hV hB start k
+
+
+/-- Membership in L8 from the annealed eighth moment just proved. -/
+theorem memLp_rawInnovation_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    MemLp (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedInnovation V q.1 start q.2 k) 8
+      (tiledAugmentedQuenchedLaw D U start) := by
+  apply (integrable_norm_rpow_iff (p := (8 : ℝ≥0∞))
+    (measurable_rawInnovation_joint V hV start k).aestronglyMeasurable
+    (by norm_num) (by simp)).1
+  have h := (integral_rawInnovation_eight_le_stationaryBudget D U V hV hB start k).1
+  have hp : (8:ℝ≥0∞).toReal = ((8:ℕ):ℝ) := by norm_num
+  rw [hp]
+  simpa only [Real.norm_eq_abs,Real.rpow_natCast,abs_pow_eight] using h
+
+theorem measurable_rawCompletedProcess_joint {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (n : ℕ) :
+    Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedProcess V q.1 start n q.2) := by
+  unfold qfbRawCompletedProcess
+  exact Finset.measurable_sum _ (fun k _ => measurable_rawInnovation_joint V hV start k)
+
+theorem memLp_rawCompletedProcess_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (n : ℕ) :
+    MemLp (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      qfbRawCompletedProcess V q.1 start n q.2) 8
+      (tiledAugmentedQuenchedLaw D U start) := by
+  unfold qfbRawCompletedProcess
+  apply memLp_finsetSum (Finset.range n) (p := 8)
+  intro k hk
+  exact memLp_rawInnovation_eight_annealed D U V hV hB start k
+
+/-- The mixed Taylor term is integrable for two L8 functions. -/
+private theorem integrable_mixed_eight {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} {f d : α → ℝ} (hf : MemLp f 8 μ) (hd : MemLp d 8 μ) :
+    Integrable (fun x => f x^7*d x) μ := by
+  apply ((integrable_eighth_power hf).add (integrable_eighth_power hd)).mono'
+    ((hf.aestronglyMeasurable.pow 7).mul hd.aestronglyMeasurable)
+  exact ae_of_all _ fun x => by
+    rw [Real.norm_eq_abs]
+    exact abs_mixed_linear_le _ _
+
+/-- Cancellation of the actual mixed term after any deterministic
+arrival index l. We first prove it on each quenched fibre with its
+original completed-arrival filtration. -/
+theorem integral_shifted_rawCompleted_linearTerm_zero {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    {B : ℝ} (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (l n : ℕ) :
+    (∫ z, (qfbRawCompletedProcess V a start (l+n) z -
+        qfbRawCompletedProcess V a start l z)^7 *
+        qfbRawCompletedInnovation V a start z (l+n)
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) = 0 := by
+  let P := dynkinQuenchedClockSkeletonLaw a.1 start
+  let F := completedJumpFiltration
+  let M := qfbRawCompletedProcess V a start
+  let d := fun z => qfbRawCompletedInnovation V a start z (l+n)
+  let f := fun z => M (l+n) z-M l z
+  have hM := martingale_qfbRawCompletedProcess V hB a start
+  have hmeas : StronglyMeasurable[F (l+n)] f :=
+    (hM.stronglyMeasurable (l+n)).sub
+      ((hM.stronglyMeasurable l).mono (F.mono (Nat.le_add_right l n)))
+  have hf : MemLp f 8 P := (memLp_rawCompletedProcess_eight V hB a start (l+n)).sub
+    (memLp_rawCompletedProcess_eight V hB a start l)
+  have hd : MemLp d 8 P := memLp_rawInnovation_eight V hB a start (l+n)
+  have he : d = M (l+n+1)-M (l+n) := by
+    funext z
+    simp only [d,M,Pi.sub_apply,qfbRawCompletedProcess,Finset.sum_range_succ]
+    ring
+  have hc : P[d | F (l+n)] =ᵐ[P] 0 := by
+    rw [he]
+    filter_upwards [condExp_sub (hM.integrable (l+n+1))
+      (hM.integrable (l+n)) (F (l+n)),
+      hM.condExp_ae_eq (Nat.le_succ (l+n)),
+      hM.condExp_ae_eq (le_refl (l+n))] with z h₀ h₁ h₂
+    calc
+      _ = P[M (l+n+1) | F (l+n)] z-P[M (l+n) | F (l+n)] z := h₀
+      _ = 0 := by rw [h₁,h₂,sub_self]
+  exact integral_linear_term_eq_zero P (F (l+n)) (F.le (l+n))
+    f d hmeas (hd.integrable (by norm_num)) (integrable_mixed_eight hf hd) hc
+
+/-- Genuine annealed eighth-moment estimate for each deterministic
+completed-arrival block. The increment moment is annealed; no uniform
+quenched moment bound is substituted for it. -/
+theorem integral_rawCompleted_block_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (l n : ℕ) :
+    (∫ q : (Environment × GridOffset U) × QuenchedSpace,
+      (qfbRawCompletedProcess V q.1 start (l+n) q.2 -
+        qfbRawCompletedProcess V q.1 start l q.2)^8
+          ∂tiledAugmentedQuenchedLaw D U start) ≤
+      4294967296*(gapWeightMoment *
+        ∫ a, currentBudget V a^8 ∂jointLaw D U)*(n:ℝ)^4 := by
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start (l+k) q.2 -
+      qfbRawCompletedProcess V q.1 start l q.2
+  let d := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedInnovation V q.1 start q.2 (l+k)
+  let K := gapWeightMoment * ∫ a, currentBudget V a^8 ∂jointLaw D U
+  have hK : 0 ≤ K := mul_nonneg gapWeightMoment_nonneg
+    (integral_nonneg (fun a => by positivity))
+  have hM (k : ℕ) : MemLp (M k) 8 μ :=
+    (memLp_rawCompletedProcess_eight_annealed D U V hV hB start (l+k)).sub
+      (memLp_rawCompletedProcess_eight_annealed D U V hV hB start l)
+  have hd (k : ℕ) : MemLp (d k) 8 μ :=
+    memLp_rawInnovation_eight_annealed D U V hV hB start (l+k)
+  have hstep (k : ℕ) (q : (Environment × GridOffset U) × QuenchedSpace) :
+      M (k+1) q = M k q+d k q := by
+    dsimp only [M,d,qfbRawCompletedProcess]
+    rw [show l+(k+1) = (l+k)+1 by omega,Finset.sum_range_succ]
+    ring
+  have hcancel (k : ℕ) : (∫ q, M k q^7*d k q ∂μ) = 0 := by
+    have hi := integrable_mixed_eight (hM k) (hd k)
+    change (∫ q, M k q^7*d k q ∂tiledAugmentedQuenchedLaw D U start) = 0
+    rw [tiledAugmentedQuenchedLaw,Measure.integral_compProd hi]
+    simp_rw [tiledAugmentedQuenchedKernel_apply,DeterministicTime.independentQuenchedLaw_eq_dynkin]
+    have he : (fun a => ∫ z, M k (a,z)^7*d k (a,z)
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) = fun _ => (0:ℝ) := by
+      funext a
+      exact integral_shifted_rawCompleted_linearTerm_zero V hB a start l k
+    rw [he,integral_zero]
+  have hb (k : ℕ) : (∫ q, d k q^8 ∂μ) ≤ K :=
+    (integral_rawInnovation_eight_le_stationaryBudget D U V hV hB start (l+k)).2
+  exact terminal_eighth_moment_of_cancellation μ M d K hK
+    (fun q => by simp [M]) hstep
+    (fun k => integrable_eighth_power (hM k)) (fun k => integrable_eighth_power (hd k))
+    (fun k => integrable_mixed_eight (hM k) (hd k)) hcancel hb n
+
+/-- Apply the dyadic pathwise majorant on the actual annealed offset law.
+Every deterministic block is controlled, not only the block at index zero. -/
+theorem integral_rawCompleted_blockBound_eight_annealed
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (n l : ℕ) :
+    let μ := tiledAugmentedQuenchedLaw D U start
+    let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2
+    let C := 4294967296*(gapWeightMoment *
+      ∫ a, currentBudget V a^8 ∂jointLaw D U)
+    Integrable (fun q => blockBound M l n q^8) μ ∧
+      (∫ q, blockBound M l n q^8 ∂μ) ≤ 100000*C*(2:ℝ)^(4*n) := by
+  dsimp only
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start k q.2
+  let C := 4294967296*(gapWeightMoment *
+    ∫ a, currentBudget V a^8 ∂jointLaw D U)
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    exact mul_nonneg (by norm_num) (mul_nonneg gapWeightMoment_nonneg
+      (integral_nonneg fun a => by positivity))
+  apply integral_blockBound_eight_le μ M
+    (measurable_rawCompletedProcess_joint V hV start) C hC
+  · intro j k
+    have h := integrable_eighth_power
+      ((memLp_rawCompletedProcess_eight_annealed D U V hV hB start (j+2^k)).sub
+        (memLp_rawCompletedProcess_eight_annealed D U V hV hB start j))
+    simpa only [M,Pi.sub_apply,abs_pow_eight] using h
+  · intro j k
+    have h := integral_rawCompleted_block_eight_annealed D U V hV hB start j (2^k)
+    change (∫ q, |M (j+2^k) q-M j q|^8 ∂μ) ≤ C*(2:ℝ)^(4*k)
+    simp only [abs_pow_eight]
+    calc
+      _ ≤ C*((2^k : ℕ):ℝ)^4 := h
+      _ = _ := by rw [Nat.cast_pow,Nat.cast_ofNat,←pow_mul,Nat.mul_comm]
+
+
+/-- The actual start of each holding interval is the sum of all
+previous gaps on the good fibre. -/
+theorem holdingStart_eq_gapSum (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    (k : ℕ) :
+    (realizedJumpClock z.1).holdingStart k = ∑ j ∈ Finset.range k, z.1 j := by
+  rw [realizedJumpClock_of_good z.1 hg,
+    DeterministicTime.goodJumpClock_holdingStart_eq_poissonArrival z hg k]
+  rfl
+
+/-- A second simultaneous pathwise estimate, suitable on the event of
+a large Poisson count. It uses the sum of local eighth powers and retains
+the actual unfinished holding interval. No higher current moment is used. -/
+theorem forwardResidual_eight_le_countBudgetSum {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) (start : Lattice)
+    (z : QuenchedSpace) (hg : GoodRateTwoGaps z.1)
+    {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T) :
+    (qfbForwardResidual U V a start t z)^8 ≤
+      (((realizedJumpClock z.1).count T : ℝ)+T)^8 *
+      ∑ j ∈ Finset.range ((realizedJumpClock z.1).count T+1),
+        currentBudget V (tiledSkeletonState U a start z.2 j)^8 := by
+  let c := realizedJumpClock z.1
+  let k := c.count t
+  let N := c.count T
+  let B := fun j => currentBudget V (tiledSkeletonState U a start z.2 j)
+  obtain ⟨j,hj,hmax⟩ := (Finset.range (N+1)).exists_max_image B
+    ⟨0,Finset.mem_range.mpr (by omega)⟩
+  have hB : 0 ≤ B j := currentBudget_nonneg V _
+  have hkN : k ≤ N := c.monotone_count htT
+  have hk : k ∈ Finset.range (N+1) := Finset.mem_range.mpr (by omega)
+  have hstart := SquareIce.FullPlaneWalk.RealizedClockRandomCountOccupation.holdingStart_count_le c ht
+  have hprefix : ‖qfbRawCompletedProcess V a start k z‖ ≤
+      ((k:ℝ)+c.holdingStart k)*B j := by
+    apply norm_rawCompletedProcess_le_count_add_time V a start z k _ _ hB
+    · intro i hi
+      exact (hg.positive i).le
+    · exact le_of_eq (holdingStart_eq_gapSum z hg k).symm
+    · intro i hi
+      exact hmax i (Finset.mem_range.mpr (by
+        have hi' := Finset.mem_range.mp hi
+        omega))
+  have hres : ‖qfbForwardResidual U V a start t z‖ ≤ ((N:ℝ)+T)*B j := by
+    calc
+      _ ≤ ((k:ℝ)+c.holdingStart k)*B j +
+          |t-c.holdingStart k| *B j := by
+        apply (norm_forwardResidual_le_completed_add_elapsed V a start z hg ht).trans
+        exact add_le_add hprefix
+          (mul_le_mul_of_nonneg_left (hmax k hk) (abs_nonneg _))
+      _ = ((k:ℝ)+t)*B j := by
+        rw [abs_of_nonneg (sub_nonneg.mpr hstart)]
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right
+        (add_le_add (by exact_mod_cast hkN) htT) hB
+  have hsum : (B j)^8 ≤ ∑ i ∈ Finset.range (N+1), (B i)^8 := by
+    exact Finset.single_le_sum (f := fun i => (B i)^8)
+      (fun i _ => pow_nonneg (currentBudget_nonneg V _) _) hj
+  calc
+    _ = ‖qfbForwardResidual U V a start t z‖^8 := by
+      rw [Real.norm_eq_abs,abs_pow_eight]
+    _ ≤ (((N:ℝ)+T)*B j)^8 := pow_le_pow_left₀ (norm_nonneg _) hres _
+    _ = ((N:ℝ)+T)^8*(B j)^8 := mul_pow _ _ _
+    _ ≤ _ := mul_le_mul_of_nonneg_left hsum (by positivity)
+
+
+/-- Use the existing finite-offset construction to realize the actual
+fair checkerboard phase. The extra independent bit is discarded by
+a measure-preserving map, not fixed to a deterministic value. -/
+abbrev phaseRect : Rect where
+  m := 2
+  n := 2
+  hm := by decide
+  hn := by decide
+
+def phaseOfOffset (a : GridOffset phaseRect) :
+    PhaseAugmented.Phase := a.1+a.2
+
+def phaseStateOfOffset (a : Environment × GridOffset phaseRect) :
+    PhaseAugmented.Ω := (a.1,phaseOfOffset a.2)
+
+theorem phaseOfOffset_translate (z : Lattice) (a : GridOffset phaseRect) :
+    phaseOfOffset (a-offsetCast phaseRect z) =
+      PhaseAugmented.phaseIncrement z+phaseOfOffset a := by
+  change (a.1-(z.1:ZMod 2))+(a.2-(z.2:ZMod 2)) =
+    (z.1:ZMod 2)+(z.2:ZMod 2)+(a.1+a.2)
+  have h (b : ZMod 2) : -b = b := by
+    exact CharTwo.neg_eq b
+  simp only [sub_eq_add_neg,h]
+  ac_rfl
+
+theorem phaseStateOfOffset_translate (z : Lattice)
+    (a : Environment × GridOffset phaseRect) :
+    phaseStateOfOffset (jointTranslate phaseRect z a) =
+      PhaseAugmented.augTranslate z (phaseStateOfOffset a) := by
+  apply Prod.ext
+  · rfl
+  · exact phaseOfOffset_translate z a.2
+
+/-- Each fibre of the phase map has exactly two elements. -/
+def phaseOffsetFiberEquiv (σ : PhaseAugmented.Phase) :
+    (phaseOfOffset ⁻¹' ({σ} : Set PhaseAugmented.Phase)) ≃
+      PhaseAugmented.Phase where
+  toFun a := a.1.1
+  invFun b := ⟨(b,σ-b),by
+    change b+(σ-b) = σ
+    abel⟩
+  left_inv a := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · have h : a.1.1+a.1.2 = σ := a.2
+      change σ-a.1.1 = a.1.2
+      calc
+        _ = (a.1.1+a.1.2)-a.1.1 := congrArg (fun x : PhaseAugmented.Phase => x-a.1.1) h.symm
+        _ = _ := by abel
+  right_inv _ := rfl
+
+theorem measurePreserving_phaseOfOffset :
+    MeasurePreserving phaseOfOffset (offsetLaw phaseRect) PhaseAugmented.phaseLaw := by
+  classical
+  have hm : Measurable phaseOfOffset := measurable_of_finite _
+  refine ⟨hm,?_⟩
+  apply Measure.ext_of_singleton
+  intro σ
+  let _ := Fintype.ofFinite (phaseOfOffset ⁻¹' ({σ} : Set PhaseAugmented.Phase))
+  let _ := Fintype.ofFinite ({σ} : Set PhaseAugmented.Phase)
+  rw [Measure.map_apply hm (measurableSet_singleton σ)]
+  unfold offsetLaw PhaseAugmented.phaseLaw
+  rw [PMF.toMeasure_uniformOfFintype_apply _ ((measurableSet_singleton σ).preimage hm),
+    PMF.toMeasure_uniformOfFintype_apply _ (measurableSet_singleton σ),
+    Fintype.card_congr (phaseOffsetFiberEquiv σ)]
+  change (Fintype.card (ZMod 2) : ℝ≥0∞) / Fintype.card (ZMod 2 × ZMod 2) =
+    (Fintype.card ({σ} : Set PhaseAugmented.Phase) : ℝ≥0∞) / Fintype.card (ZMod 2)
+  simp only [Fintype.card_prod,ZMod.card]
+  norm_num [ENNReal.div_eq_inv_mul]
+  apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by norm_num)).mp
+  norm_num [ENNReal.toReal_mul]
+
+theorem measurePreserving_phaseStateOfOffset (D : StationaryModel) :
+    MeasurePreserving phaseStateOfOffset (jointLaw D phaseRect) (PhaseAugmented.law D) := by
+  exact (MeasurePreserving.id D.π).prod measurePreserving_phaseOfOffset
+
+/-- A phase-dependent current can be evaluated on the actual offset path
+without losing its phase dependence or changing its initial law. -/
+def liftPhaseCurrent (V : Axis → PhaseAugmented.Ω → ℝ) :
+    Axis → (Environment × GridOffset phaseRect) → ℝ :=
+  fun i a => V i (phaseStateOfOffset a)
+
+theorem liftPhaseCurrent_translate (V : Axis → PhaseAugmented.Ω → ℝ)
+    (z : Lattice) (i : Axis) (a : Environment × GridOffset phaseRect) :
+    qfbCurrentTranslate (liftPhaseCurrent V) z i a =
+      V i (PhaseAugmented.augTranslate z (phaseStateOfOffset a)) := by
+  change V i (phaseStateOfOffset (jointTranslate phaseRect z a)) = _
+  rw [phaseStateOfOffset_translate]
+
+theorem phaseStateOfOffset_skeleton (a : Environment × GridOffset phaseRect)
+    (start : Lattice) (C : ℕ → Choice) (k : ℕ) :
+    phaseStateOfOffset (tiledSkeletonState phaseRect a start C k) =
+      PhaseAugmented.augTranslate (walkState start C k) (phaseStateOfOffset a) :=
+  phaseStateOfOffset_translate _ _
+
+
+/-- Exponential tilting of the exact rate-two Poisson mass.
+No probabilistic exponential-moment theorem is needed. -/
+theorem rateTwoPoissonWeight_double_time (T : ℝ) (n : ℕ) :
+    rateTwoPoissonWeight T n =
+      Real.exp (2*T)*(1/2:ℝ)^n*rateTwoPoissonWeight (2*T) n := by
+  unfold rateTwoPoissonWeight
+  have he : Real.exp (-(2*T)) =
+      Real.exp (2*T)*Real.exp (-(2*(2*T))) := by
+    rw [←Real.exp_add]
+    congr 1
+    ring
+  have hp : (2*T)^n = (1/2:ℝ)^n*(2*(2*T))^n := by
+    rw [←mul_pow]
+    congr 1
+    ring
+  rw [he,hp]
+  ring
+
+/-- On the large-count event, exponential tilting absorbs the degree-nine
+polynomial, using only eighth powers of the spatial current. -/
+theorem exists_uniform_largeCount_weight :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ T ≥ (0:ℝ), ∀ n : ℕ,
+      (if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0) *
+        rateTwoPoissonWeight T n ≤ K*rateTwoPoissonWeight (2*T) n := by
+  let f : ℕ → ℝ := fun n => ((n:ℝ)+1)^9*(3/4:ℝ)^n
+  have hf : Summable f := by
+    have hs : Summable (fun n : ℕ => (n:ℝ)^9*(3/4:ℝ)^n) :=
+      summable_pow_mul_geometric_of_norm_lt_one 9 (by norm_num)
+    have hs' := (summable_nat_add_iff
+      (f := fun n : ℕ => (n:ℝ)^9*(3/4:ℝ)^n) 1).2 hs
+    apply (hs'.mul_left (4/3:ℝ)).congr
+    intro n
+    dsimp [f]
+    rw [Nat.cast_add,Nat.cast_one,pow_succ]
+    ring
+  have hfn (n : ℕ) : 0 ≤ f n := by dsimp [f]; positivity
+  let K := 256 * ∑' n, f n
+  have hK : 0 ≤ K := mul_nonneg (by norm_num) (tsum_nonneg hfn)
+  refine ⟨K,hK,fun T hT n => ?_⟩
+  split_ifs with hn
+  · have hlog : (1/3:ℝ) ≤ Real.log (3/2) := by
+      have h := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2/3)
+      rw [show (2/3:ℝ) = (3/2:ℝ)⁻¹ by norm_num,Real.log_inv] at h
+      linarith
+    have hexp : Real.exp (2*T) ≤ (3/2:ℝ)^n := by
+      rw [←Real.exp_log (by norm_num : (0:ℝ)<3/2),←Real.exp_nat_mul]
+      apply Real.exp_le_exp.mpr
+      nlinarith only [hn,mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg n : (0:ℝ) ≤ (n:ℝ))]
+    have hpow : ((n:ℝ)+T)^8*((n:ℝ)+1) ≤ 256*((n:ℝ)+1)^9 := by
+      have hp := pow_le_pow_left₀ (show 0 ≤ (n:ℝ)+T by positivity)
+        (show (n:ℝ)+T ≤ 2*((n:ℝ)+1) by linarith [(Nat.cast_nonneg n : (0:ℝ) ≤ (n:ℝ))]) 8
+      calc
+        _ ≤ (2*((n:ℝ)+1))^8*((n:ℝ)+1) :=
+          mul_le_mul_of_nonneg_right hp (by positivity)
+        _ = _ := by ring
+    rw [rateTwoPoissonWeight_double_time T n]
+    have he : Real.exp (2*T)*(1/2:ℝ)^n ≤ (3/4:ℝ)^n := by
+      calc
+        _ ≤ (3/2:ℝ)^n*(1/2:ℝ)^n :=
+          mul_le_mul_of_nonneg_right hexp (by positivity)
+        _ = _ := by rw [←mul_pow]; norm_num
+    have hterm : ((n:ℝ)+T)^8*((n:ℝ)+1)*
+        (Real.exp (2*T)*(1/2:ℝ)^n) ≤ K := by
+      calc
+        _ ≤ (256*((n:ℝ)+1)^9)*(3/4:ℝ)^n :=
+          mul_le_mul hpow he (by positivity) (by positivity)
+        _ = 256*f n := by dsimp [f]; ring
+        _ ≤ K := mul_le_mul_of_nonneg_left (hf.le_tsum n (fun j _ => hfn j))
+          (by norm_num)
+    rw [←mul_assoc]
+    exact mul_le_mul_of_nonneg_right hterm
+      (rateTwoPoissonWeight_nonneg (by positivity) n)
+  · rw [zero_mul]
+    exact mul_nonneg hK (rateTwoPoissonWeight_nonneg (by positivity) n)
+
+/-- The tail polynomial is integrable under the original Poisson law,
+with a bound uniform in the continuous-time horizon. -/
+theorem exists_uniform_largeCount_integral :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (T : ℝ) (hT : 0 ≤ T),
+      let F := fun n : ℕ =>
+        if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+      Integrable F (ProbabilityTheory.poissonMeasure (clockRate T hT)) ∧
+        (∫ n, F n ∂ProbabilityTheory.poissonMeasure (clockRate T hT)) ≤ K := by
+  obtain ⟨K,hK,hbound⟩ := exists_uniform_largeCount_weight
+  refine ⟨K,hK,fun T hT => ?_⟩
+  dsimp only
+  let F := fun n : ℕ => if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+  have hF (n : ℕ) : 0 ≤ F n := by dsimp [F]; split_ifs <;> positivity
+  have hs : Summable (fun n => F n*rateTwoPoissonWeight T n) :=
+    Summable.of_nonneg_of_le
+      (fun n => mul_nonneg (hF n) (rateTwoPoissonWeight_nonneg hT n))
+      (hbound T hT) ((summable_rateTwoPoissonWeight (2*T)).mul_left K)
+  have hi : Integrable F (ProbabilityTheory.poissonMeasure (clockRate T hT)) := by
+    rw [ProbabilityTheory.integrable_poissonMeasure_iff]
+    apply hs.congr
+    intro n
+    rw [Real.norm_of_nonneg (hF n)]
+    simp only [rateTwoPoissonWeight,coe_clockRate]
+    ring
+  refine ⟨hi,?_⟩
+  rw [ProbabilityTheory.integral_poissonMeasure' hi]
+  calc
+    _ = ∑' n, F n*rateTwoPoissonWeight T n := by
+      apply tsum_congr
+      intro n
+      simp only [rateTwoPoissonWeight,coe_clockRate,smul_eq_mul]
+      ring
+    _ ≤ ∑' n, K*rateTwoPoissonWeight (2*T) n :=
+      Summable.tsum_le_tsum (hbound T hT) hs
+        ((summable_rateTwoPoissonWeight (2*T)).mul_left K)
+    _ = K := by rw [tsum_mul_left,tsum_rateTwoPoissonWeight,mul_one]
+
+
+/-- Stationarity for the nonnegative eighth-power budget, before
+conversion from the extended nonnegative integral. -/
+theorem lintegral_skeletonBudget_eight_stationary
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ) :
+    (∫⁻ a, ∫⁻ C, ENNReal.ofReal
+      (currentBudget V (tiledSkeletonState U a start C k)^8)
+      ∂skeletonLaw a.1 start ∂jointLaw D U) =
+      ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  let f : Environment × GridOffset U → ℝ := fun a => currentBudget V a^8
+  let J : Environment × GridOffset U → ℝ := fun a =>
+    ∫ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start
+  have hf : Measurable f := (measurable_currentBudget V hV).pow_const 8
+  have hf0 (a : Environment × GridOffset U) : 0 ≤ f a := by dsimp [f]; positivity
+  have hinner (a : Environment × GridOffset U) :
+      Integrable (fun C => f (tiledSkeletonState U a start C k)) (skeletonLaw a.1 start) :=
+    Integrable.of_bound (hf.comp
+      (measurable_tiledSkeletonProcess_at U a start k)).aestronglyMeasurable _
+      (ae_of_all _ fun C => norm_currentBudget_eight_le V hB _)
+  have hJi := (skeletonBudget_integrable D U V hV hB start k).1
+  have hJ0 (a : Environment × GridOffset U) : 0 ≤ J a :=
+    integral_nonneg fun C => hf0 _
+  calc
+    _ = ∫⁻ a, ENNReal.ofReal (J a) ∂jointLaw D U := by
+      apply lintegral_congr
+      intro a
+      exact (ofReal_integral_eq_lintegral_ofReal (hinner a)
+        (ae_of_all _ fun C => hf0 _)).symm
+    _ = ENNReal.ofReal (∫ a, J a ∂jointLaw D U) :=
+      (ofReal_integral_eq_lintegral_ofReal hJi (ae_of_all _ hJ0)).symm
+    _ = _ := by
+      congr 1
+      exact integral_skeleton_currentBudget_eight_stationary D U V hV hB start k
+
+/-- Exact separation of any nonnegative measurable clock weight from
+the actual stationary spatial eighth moment. The clock weight may
+depend on the whole holding-time sequence and its random count. -/
+theorem lintegral_clockWeight_mul_budget_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (k : ℕ)
+    (g : RateTwoClockSpace → ℝ≥0∞) (hg : Measurable g) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      g q.2.1 * ENNReal.ofReal
+        (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (∫⁻ x, g x ∂rateTwoGapLaw) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  let f : Environment × GridOffset U → ℝ≥0∞ := fun a =>
+    ENNReal.ofReal (currentBudget V a^8)
+  have hf : Measurable f := ((measurable_currentBudget V hV).pow_const 8).ennreal_ofReal
+  have hstate : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      tiledSkeletonState U q.1 start q.2.2 k) :=
+    (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd))
+  have hm : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      g q.2.1*f (tiledSkeletonState U q.1 start q.2.2 k)) :=
+    (hg.comp (measurable_fst.comp measurable_snd)).mul (hf.comp hstate)
+  change (∫⁻ q, g q.2.1*f (tiledSkeletonState U q.1 start q.2.2 k)
+    ∂tiledAugmentedQuenchedLaw D U start) = _
+  rw [tiledAugmentedQuenchedLaw,Measure.lintegral_compProd hm]
+  simp only [tiledAugmentedQuenchedKernel_apply]
+  calc
+    _ = ∫⁻ a, (∫⁻ x, g x ∂rateTwoGapLaw) *
+        (∫⁻ C, f (tiledSkeletonState U a start C k) ∂skeletonLaw a.1 start)
+        ∂jointLaw D U := by
+      apply lintegral_congr
+      intro a
+      rw [independentQuenchedLaw]
+      exact lintegral_prod_mul hg.aemeasurable
+        (hf.comp (measurable_tiledSkeletonProcess_at U a start k)).aemeasurable
+    _ = _ := by
+      rw [lintegral_const_mul]
+      · congr 1
+        exact lintegral_skeletonBudget_eight_stationary D U V hV hB start k
+      · let κ : Kernel (Environment × GridOffset U) (ℕ → Choice) :=
+          (skeletonKernel start).comap
+            (Prod.fst : Environment × GridOffset U → Environment) measurable_fst
+        change Measurable (fun a => ∫⁻ C,
+          f (tiledSkeletonState U a start C k) ∂κ a)
+        apply Measurable.lintegral_kernel_prod_right
+        exact hf.comp (measurable_tiledSkeletonState_uncurry U start k)
+
+
+/-- Tonelli extends the exact clock/spatial separation to an arbitrary
+sequence of nonnegative clock weights. -/
+theorem lintegral_tsum_clockWeight_mul_budget_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice)
+    (g : ℕ → RateTwoClockSpace → ℝ≥0∞) (hg : ∀ k, Measurable (g k)) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      ∑' k, g k q.2.1 * ENNReal.ofReal
+        (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (∫⁻ x, ∑' k, g k x ∂rateTwoGapLaw) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  have hm (k : ℕ) : Measurable
+      (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+        g k q.2.1 * ENNReal.ofReal
+          (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)) := by
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact ((hg k).comp (measurable_fst.comp measurable_snd)).mul
+      ((((measurable_currentBudget V hV).comp hs).pow_const 8).ennreal_ofReal)
+  rw [lintegral_tsum (fun k => (hm k).aemeasurable),
+    lintegral_tsum (fun k => (hg k).aemeasurable)]
+  simp_rw [lintegral_clockWeight_mul_budget_eight D U V hV hB start _ _ (hg _)]
+  exact ENNReal.tsum_mul_right
+
+/-- A finite deterministic holding sum has expected value exactly its
+number of terms times the stationary eighth moment and the eighth gap moment.
+This also bounds the unfinished contribution on the small-count event. -/
+theorem lintegral_holdingSum_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (N : ℕ) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      ∑ k ∈ Finset.range N, ENNReal.ofReal
+        ((q.2.1 k)^8*currentBudget V
+          (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (N:ℝ≥0∞)*ENNReal.ofReal ((Nat.factorial 8:ℝ)/(2:ℝ)^8) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  have hg (k : ℕ) : Measurable
+      (fun g : RateTwoClockSpace => ENNReal.ofReal ((g k)^8)) :=
+    ((measurable_pi_apply k).pow_const 8).ennreal_ofReal
+  have hm (k : ℕ) : Measurable
+      (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+        ENNReal.ofReal ((q.2.1 k)^8*currentBudget V
+          (tiledSkeletonState U q.1 start q.2.2 k)^8)) := by
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact (((measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)).pow_const 8 |>.mul
+      (((measurable_currentBudget V hV).comp hs).pow_const 8)).ennreal_ofReal
+  have hgap (k : ℕ) :
+      (∫⁻ g : RateTwoClockSpace, ENNReal.ofReal ((g k)^8) ∂rateTwoGapLaw) =
+        ENNReal.ofReal ((Nat.factorial 8:ℝ)/(2:ℝ)^8) := by
+    have hmap := (hasLaw_rateTwoGap k).map_eq
+    have h := lintegral_map (μ := rateTwoGapLaw)
+      (f := fun r : ℝ => ENNReal.ofReal (r^8)) (by fun_prop)
+      (measurable_pi_apply k)
+    rw [hmap] at h
+    rw [← h,← ofReal_integral_eq_lintegral_ofReal
+      (SquareIce.Probability.integrable_pow_expMeasure_of_pos
+        (by norm_num : (0:ℝ)<2) 8)
+      (ae_of_all _ fun r => by positivity),
+      SquareIce.Probability.integral_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2)]
+  rw [lintegral_finsetSum]
+  · calc
+      _ = ∑ k ∈ Finset.range N,
+          (∫⁻ g : RateTwoClockSpace, ENNReal.ofReal ((g k)^8) ∂rateTwoGapLaw) *
+            ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        simp_rw [ENNReal.ofReal_mul (by positivity : 0 ≤ (_:ℝ)^8)]
+        exact lintegral_clockWeight_mul_budget_eight D U V hV hB start k _ (hg k)
+      _ = _ := by simp_rw [hgap]; simp [nsmul_eq_mul,mul_assoc]
+  · intro k hk
+    exact hm k
+
+/-- Clock weight used on the event of more than eight times the time horizon
+arrivals. Every index through the current unfinished interval is included. -/
+def largeCountWeight (T : ℝ) (k : ℕ) (g : RateTwoClockSpace) : ℝ≥0∞ :=
+  let N := (realizedJumpClock g).count T
+  if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0
+
+theorem measurable_largeCountWeight (T : ℝ) (k : ℕ) :
+    Measurable (largeCountWeight T k) := by
+  have hc : Measurable (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) := by
+    have he : (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) =
+        fun g => ClockBridge.realizedCount g (Real.toNNReal T) :=
+      funext fun g => ClockBridge.realizedRealCount_eq_toNNReal g T
+    rw [he]
+    exact ContinuousNaturalFiltration.measurable_realizedCount _
+  let F : ℕ → ℝ≥0∞ := fun N =>
+    if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0
+  exact (measurable_of_countable F).comp hc
+
+theorem tsum_largeCountWeight (T : ℝ) (g : RateTwoClockSpace) :
+    (∑' k, largeCountWeight T k g) =
+      ENNReal.ofReal (if 8*T < ((realizedJumpClock g).count T:ℝ) then
+        (((realizedJumpClock g).count T:ℝ)+T)^8 *
+          (((realizedJumpClock g).count T:ℝ)+1) else 0) := by
+  let N := (realizedJumpClock g).count T
+  change (∑' k, (if 8*T < (N:ℝ) ∧ k ≤ N then
+    ENNReal.ofReal (((N:ℝ)+T)^8) else 0)) =
+      ENNReal.ofReal (if 8*T < (N:ℝ) then ((N:ℝ)+T)^8*((N:ℝ)+1) else 0)
+  rw [tsum_eq_sum (s := Finset.range (N+1))]
+  · by_cases h : 8*T < (N:ℝ)
+    · rw [if_pos h,ENNReal.ofReal_mul (by positivity)]
+      have he (k : ℕ) (hk : k ∈ Finset.range (N+1)) :
+          (if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0) =
+            ENNReal.ofReal (((N:ℝ)+T)^8) :=
+        if_pos ⟨h,by have := Finset.mem_range.mp hk; omega⟩
+      rw [Finset.sum_congr rfl he]
+      simp [nsmul_eq_mul,ENNReal.ofReal_add,Nat.cast_nonneg,mul_comm]
+    · simp [h]
+  · intro k hk
+    have hnk : ¬k ≤ N := by
+      intro h
+      exact hk (Finset.mem_range.mpr (by omega))
+    simp [hnk]
+
+/-- Exact actual-clock integral of the tail weight, bounded by the scalar
+Poisson estimate above. -/
+theorem exists_uniform_largeCountWeight_lintegral :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ T ≥ (0:ℝ),
+      (∫⁻ g, ∑' k, largeCountWeight T k g ∂rateTwoGapLaw) ≤ ENNReal.ofReal K := by
+  obtain ⟨K,hK,hbound⟩ := exists_uniform_largeCount_integral
+  refine ⟨K,hK,fun T hT => ?_⟩
+  let F : ℕ → ℝ := fun n =>
+    if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+  have hF (n : ℕ) : 0 ≤ F n := by dsimp [F]; split_ifs <;> positivity
+  have h := hbound T hT
+  let t : ℝ≥0 := ⟨T,hT⟩
+  have he : (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) =
+      fun g => ClockBridge.realizedCount g t := by
+    funext g
+    have ht : t = Real.toNNReal T := by
+      apply NNReal.eq
+      change T = (Real.toNNReal T : ℝ)
+      exact (Real.coe_toNNReal T hT).symm
+    have h := ClockBridge.realizedRealCount_eq_toNNReal g T
+    dsimp only [ClockBridge.realizedRealCount] at h
+    exact h.trans (congrArg (ClockBridge.realizedCount g) ht.symm)
+  have he' (g : RateTwoClockSpace) : (realizedJumpClock g).count T =
+      ClockBridge.realizedCount g t := congrFun he g
+  simp_rw [tsum_largeCountWeight]
+  change (∫⁻ g, ENNReal.ofReal (F ((realizedJumpClock g).count T)) ∂rateTwoGapLaw) ≤ _
+  simp_rw [he']
+  have hm := lintegral_map (μ := rateTwoGapLaw)
+    (f := fun n => ENNReal.ofReal (F n)) (measurable_of_countable _)
+      (ContinuousNaturalFiltration.measurable_realizedCount t)
+  rw [(ClockBridge.hasLaw_realizedCount t).map_eq] at hm
+  rw [← hm]
+  have hr : (2:ℝ≥0)*t = clockRate T hT := by
+    apply NNReal.eq
+    change (2:ℝ)*T = 2*T
+    rfl
+  rw [hr,← ofReal_integral_eq_lintegral_ofReal h.1 (ae_of_all _ hF)]
+  exact ENNReal.ofReal_le_ofReal h.2
+
+
+/-- Evaluation of the recursive dyadic bound commutes with holding the
+initial augmented environment fixed. -/
+theorem blockBound_joint_eq {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (q : (Environment × GridOffset U) × QuenchedSpace) (n : ℕ) :
+    ∀ l, blockBound (fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2) l n q =
+        blockBound (qfbRawCompletedProcess V q.1 start) l n q.2 := by
+  induction n with
+  | zero => intro l; rfl
+  | succ n ih =>
+    intro l
+    simp only [blockBound,ih]
+
+/-- A single measurable nonnegative random variable controls the eighth
+power of the actual forward residual simultaneously at every time in [0,T].
+The third term is supported only on the large-count event. -/
+def forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (T : ℝ) (n : ℕ) (q : (Environment × GridOffset U) × QuenchedSpace) : ℝ≥0∞ :=
+  6 * ENNReal.ofReal ((blockBound
+    (fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+      qfbRawCompletedProcess V q.1 start k q.2) 0 n q)^8) +
+  390625 * (∑ k ∈ Finset.range (2^n+1), ENNReal.ofReal
+    ((q.2.1 k)^8*currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)) +
+  ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal
+    (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+
+theorem measurable_forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) (start : Lattice) (T : ℝ) (n : ℕ) :
+    Measurable (forwardMaxMajorant V start T n) := by
+  have hs (k : ℕ) : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)) :=
+    (measurable_currentBudget V hV).comp
+      ((measurable_tiledSkeletonState_uncurry U start k).comp
+        (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
+  have hgap (k : ℕ) : Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+      q.2.1 k) :=
+    (measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)
+  have hd := (measurable_blockBound _
+    (measurable_rawCompletedProcess_joint V hV start) n 0).pow_const 8
+  unfold forwardMaxMajorant
+  exact ((hd.ennreal_ofReal.const_mul 6).add
+    ((Finset.measurable_sum _ fun k _ =>
+      (((hgap k).pow_const 8).mul ((hs k).pow_const 8)).ennreal_ofReal).const_mul 390625)).add
+      (Measurable.tsum fun k => ((measurable_largeCountWeight T k).comp
+        (measurable_fst.comp measurable_snd)).mul ((hs k).pow_const 8).ennreal_ofReal)
+
+theorem forwardResidual_eight_le_forwardMaxMajorant {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ) (start : Lattice)
+    (q : (Environment × GridOffset U) × QuenchedSpace)
+    (hg : GoodRateTwoGaps q.2.1) (n : ℕ) {T t : ℝ}
+    (ht : 0 ≤ t) (htT : t ≤ T) (hn : 8*T ≤ (2:ℝ)^n) :
+
+    ENNReal.ofReal ((qfbForwardResidual U V q.1 start t q.2)^8) ≤
+      forwardMaxMajorant V start T n q := by
+  let N := (realizedJumpClock q.2.1).count T
+  let B := fun k => currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)
+  by_cases hN : N ≤ 2^n
+  · have h := forwardResidual_eight_le_dyadic_and_holdingSum V q.1 start q.2 hg
+      n ht htT hN
+    have hsum : (∑ k ∈ Finset.range (N+1), (q.2.1 k)^8*(B k)^8) ≤
+        ∑ k ∈ Finset.range (2^n+1), (q.2.1 k)^8*(B k)^8 := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · exact Finset.range_mono (Nat.succ_le_succ hN)
+      · intro k hk hnot
+        positivity
+    have hh := h.trans (add_le_add_right
+      (mul_le_mul_of_nonneg_left hsum (by norm_num : (0:ℝ)≤390625)) _)
+    apply (ENNReal.ofReal_le_ofReal hh).trans
+    rw [ENNReal.ofReal_add (by positivity) (by positivity),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤6),
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤390625),
+      ENNReal.ofReal_sum_of_nonneg (fun k _ => by positivity)]
+    unfold forwardMaxMajorant
+    rw [blockBound_joint_eq V start q n 0]
+    norm_num only [ENNReal.ofReal_ofNat]
+    exact le_add_of_nonneg_right zero_le
+  · have hN' : 8*T < (N:ℝ) := by
+      apply lt_of_le_of_lt hn
+      exact_mod_cast (lt_of_not_ge hN)
+    have h := forwardResidual_eight_le_countBudgetSum V q.1 start q.2 hg ht htT
+    have htail : ENNReal.ofReal (((N:ℝ)+T)^8 *
+        ∑ k ∈ Finset.range (N+1), (B k)^8) =
+        ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal ((B k)^8) := by
+      rw [ENNReal.ofReal_mul (by positivity),
+        ENNReal.ofReal_sum_of_nonneg (fun k _ => by positivity),Finset.mul_sum]
+      rw [tsum_eq_sum (s := Finset.range (N+1))]
+      · apply Finset.sum_congr rfl
+        intro k hk
+        have hk' : k ≤ N := by have := Finset.mem_range.mp hk; omega
+        simp only [largeCountWeight]
+        rw [if_pos (show 8*T < ((realizedJumpClock q.2.1).count T : ℝ) ∧
+          k ≤ (realizedJumpClock q.2.1).count T from ⟨hN',hk'⟩)]
+      · intro k hk
+        have hk' : ¬k ≤ N := by intro hh; exact hk (Finset.mem_range.mpr (by omega))
+        simp [largeCountWeight,show ¬k ≤ (realizedJumpClock q.2.1).count T from hk']
+    apply (ENNReal.ofReal_le_ofReal h).trans
+    change ENNReal.ofReal (((N:ℝ)+T)^8 *
+        ∑ k ∈ Finset.range (N+1), (B k)^8) ≤ _
+    rw [htail]
+    exact le_add_of_nonneg_left zero_le
+
+
+/-- A dyadic integer within a factor two of the deterministic time cutoff. -/
+theorem exists_dyadic_count_cutoff (T : ℝ) (hT : 1 ≤ T) :
+    ∃ n : ℕ, 8*T ≤ (2:ℝ)^n ∧ (2:ℝ)^n ≤ 16*T := by
+  have hle (n : ℕ) : (n:ℝ)+1 ≤ (2:ℝ)^n := by
+    induction n with
+    | zero => norm_num
+    | succ n ih =>
+      rw [Nat.cast_succ,pow_succ]
+      linarith [show 0 ≤ (n:ℝ) by positivity]
+  obtain ⟨j,hj⟩ := exists_nat_gt (8*T)
+  have hex : ∃ n : ℕ, 8*T ≤ (2:ℝ)^n :=
+    ⟨j,by linarith [hle j]⟩
+  let n := Nat.find hex
+  have hn : 8*T ≤ (2:ℝ)^n := Nat.find_spec hex
+  refine ⟨n,hn,?_⟩
+  cases he : n with
+  | zero => simp only [pow_zero]; linarith
+  | succ k =>
+    have hk : (2:ℝ)^k < 8*T := by
+      apply lt_of_not_ge
+      intro h
+      have hmin := Nat.find_min' hex h
+      change n ≤ k at hmin
+      omega
+    rw [pow_succ]
+    linarith
+
+/-- Integrate the common maximal majorant on the original annealed law.
+All three terms have finite expectation. The estimate is uniform in
+the bounded-current cap, which is used only for integrability. -/
+theorem exists_integral_forwardMaxMajorant_le
+    (D : StationaryModel) (U : Rect) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (_hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (_hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (T : ℝ),
+      1 ≤ T → ∃ n : ℕ, 8*T ≤ (2:ℝ)^n ∧
+        (∫⁻ q, forwardMaxMajorant V start T n q
+          ∂tiledAugmentedQuenchedLaw D U start) ≤
+        ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨K,hK,htail⟩ := exists_uniform_largeCountWeight_lintegral
+  let d : ℝ := (Nat.factorial 8:ℝ)/(2:ℝ)^8
+  let A : ℝ := 100000*4294967296*gapWeightMoment
+  let C : ℝ := 6*A*16^4+390625*17*d+K
+  have hd : 0 ≤ d := by dsimp [d]; positivity
+  have hA : 0 ≤ A := by dsimp [A]; exact mul_nonneg (by norm_num) gapWeightMoment_nonneg
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  refine ⟨C,hC,?_⟩
+  intro V _hV B _hB start T hT
+  obtain ⟨n,hn,hn'⟩ := exists_dyadic_count_cutoff T hT
+  refine ⟨n,hn,?_⟩
+  let μ := tiledAugmentedQuenchedLaw D U start
+  let b : ℝ := ∫ a, currentBudget V a^8 ∂jointLaw D U
+  have hb : 0 ≤ b := integral_nonneg (fun a => by positivity)
+  let M := fun k (q : (Environment × GridOffset U) × QuenchedSpace) =>
+    qfbRawCompletedProcess V q.1 start k q.2
+  let F := fun q => ENNReal.ofReal (blockBound M 0 n q^8)
+  let G := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    ∑ k ∈ Finset.range (2^n+1), ENNReal.ofReal
+      ((q.2.1 k)^8*currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+  let H := fun q : (Environment × GridOffset U) × QuenchedSpace =>
+    ∑' k, largeCountWeight T k q.2.1 * ENNReal.ofReal
+      (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+  have hFm : Measurable F := ((measurable_blockBound M
+    (measurable_rawCompletedProcess_joint V _hV start) n 0).pow_const 8).ennreal_ofReal
+  have hGm : Measurable G := by
+    unfold G
+    apply Finset.measurable_sum
+    intro k hk
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact ((((measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)).pow_const 8).mul
+      (((measurable_currentBudget V _hV).comp hs).pow_const 8)).ennreal_ofReal
+  have hblock := integral_rawCompleted_blockBound_eight_annealed D U V _hV _hB start n 0
+  have hF : (∫⁻ q, F q ∂μ) ≤ ENNReal.ofReal (A*(16*T)^4*b) := by
+    unfold F
+    rw [← ofReal_integral_eq_lintegral_ofReal hblock.1 (ae_of_all _ fun q => by positivity)]
+    apply ENNReal.ofReal_le_ofReal
+    have h := hblock.2
+    change (∫ q, blockBound M 0 n q^8 ∂μ) ≤
+      100000*(4294967296*(gapWeightMoment*b))*(2:ℝ)^(4*n) at h
+    have hp : (2:ℝ)^(4*n) ≤ (16*T)^4 := by
+      rw [Nat.mul_comm, pow_mul]
+      exact pow_le_pow_left₀ (by positivity) hn' 4
+    calc
+      _ ≤ A*b*(2:ℝ)^(4*n) := by
+        dsimp [A]
+        ring_nf at h ⊢
+        exact h
+      _ ≤ A*b*(16*T)^4 := mul_le_mul_of_nonneg_left hp (mul_nonneg hA hb)
+      _ = _ := by ring
+  have hG : (∫⁻ q, G q ∂μ) ≤ ENNReal.ofReal (17*T*d*b) := by
+    unfold G
+    rw [lintegral_holdingSum_eight D U V _hV _hB start (2^n+1)]
+    change ((2^n+1:ℕ):ℝ≥0∞)*ENNReal.ofReal d*ENNReal.ofReal b ≤ _
+    have hnum : ((2^n+1:ℕ):ℝ) ≤ 17*T := by
+      push_cast
+      linarith
+    rw [← ENNReal.ofReal_natCast,← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hnum hd) hb)
+  have hH : (∫⁻ q, H q ∂μ) ≤ ENNReal.ofReal (K*b) := by
+    unfold H
+    rw [lintegral_tsum_clockWeight_mul_budget_eight D U V _hV _hB start
+      (largeCountWeight T) (measurable_largeCountWeight T),
+      ENNReal.ofReal_mul hK]
+    exact mul_le_mul_left (htail T (by linarith)) _
+  change (∫⁻ q, 6*F q+390625*G q+H q ∂μ) ≤ _
+  calc
+    _ = (∫⁻ q, 6*F q+390625*G q ∂μ) + ∫⁻ q, H q ∂μ :=
+      lintegral_add_left ((hFm.const_mul 6).add (hGm.const_mul 390625)) _
+    _ = 6*(∫⁻ q, F q ∂μ) + 390625*(∫⁻ q, G q ∂μ) + ∫⁻ q, H q ∂μ := by
+      rw [lintegral_add_left (hFm.const_mul 6),
+        lintegral_const_mul _ hFm,lintegral_const_mul _ hGm]
+    _ ≤ 6*ENNReal.ofReal (A*(16*T)^4*b) +
+        390625*ENNReal.ofReal (17*T*d*b) + ENNReal.ofReal (K*b) := by
+      gcongr
+    _ = ENNReal.ofReal (6*(A*(16*T)^4*b)+390625*(17*T*d*b)+K*b) := by
+      rw [ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤6),
+        ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤390625)]
+      norm_num
+    _ ≤ _ := by
+      apply ENNReal.ofReal_le_ofReal
+      have hT4 : T ≤ T^4 := by
+        simpa only [pow_one] using pow_le_pow_right₀ hT (by decide : 1 ≤ 4)
+      have hT4' : 1 ≤ T^4 := hT.trans hT4
+      change _ ≤ C*T^4*b
+      dsimp [C]
+      nlinarith only [mul_le_mul_of_nonneg_right hT4
+        (show 0 ≤ 390625*17*d*b by positivity),
+        mul_le_mul_of_nonneg_right hT4' (mul_nonneg hK hb)]
+
+/-- Bounded real currents: the eighth moment of the forward path supremum
+on the actual augmented law, with the required fourth power in time.
+The extended integral also bounds every measurable version of the maximum. -/
+theorem exists_forward_path_eighth_moment_le
+    (D : StationaryModel) (U : Rect) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (_hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (_hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (T : ℝ),
+      1 ≤ T →
+      (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+        ⨆ t : Set.Icc (0:ℝ) T, ENNReal.ofReal
+          ((qfbForwardResidual U V q.1 start t.1 q.2)^8)
+        ∂tiledAugmentedQuenchedLaw D U start) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C,hC,hbound⟩ := exists_integral_forwardMaxMajorant_le D U
+  refine ⟨C,hC,?_⟩
+  intro V _hV B _hB start T hT
+  obtain ⟨n,hn,hi⟩ := hbound V _hV B _hB start T hT
+  refine (lintegral_mono_ae ?_).trans hi
+  filter_upwards [ae_goodRateTwoGaps_tiledAugmentedQuenchedLaw D U start] with q hg
+  apply iSup_le
+  intro t
+  exact forwardResidual_eight_le_forwardMaxMajorant V start q hg n t.2.1 t.2.2 hn
+
+end
+end SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments

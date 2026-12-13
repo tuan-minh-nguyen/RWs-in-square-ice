@@ -1,4 +1,4 @@
-import SquareIce.Analysis.RawConvolutionYoung
+import SquareIce.Analysis.Multipliers.RawConvolutionYoung
 import SquareIce.InfiniteVolume.PhaseTwoIndexTransference
 import SquareIce.InfiniteVolume.MassiveB1A2PhaseRepresentation
 

@@ -1,6 +1,6 @@
 import SquareIce.InfiniteVolume.PhaseStreamDictionary
 import SquareIce.InfiniteVolume.ActualMassiveResponse
-import SquareIce.Analysis.MassiveResponseComparison
+import SquareIce.Analysis.MassiveResponse.MassiveResponseComparison
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Mathlib.Analysis.InnerProductSpace.StarOrder

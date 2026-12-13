@@ -1,4 +1,4 @@
-import SquareIce.Analysis.FirstFamilyFullRangeLp
+import SquareIce.Analysis.Multipliers.FirstFamilyFullRangeLp
 import SquareIce.InfiniteVolume.MassiveSourceFaceL2
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 

@@ -12,7 +12,7 @@ proof of the resolvent equation. Coercivity of the actual generator then
 identifies the Laplace vector with `StationaryModel.resolventEquiv`.
 
 Provenance: the single-orbit FTC lemmas adapt the proof pattern of the local
-`SquareIce/Analysis/OperatorSemigroup.lean`; that file records its
+`SquareIce/Analysis/Resolvent/OperatorSemigroup.lean`; that file records its
 Lattice-Probability/Apache-2.0 upstream provenance. The Poisson-norm argument
 similarly generalizes the local `FinitePoisson.norm_poissonOrbit_le` proof.
 The full-plane assembly and raw annealed-response consequences are new here;

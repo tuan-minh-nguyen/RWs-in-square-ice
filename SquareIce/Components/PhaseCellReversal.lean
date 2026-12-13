@@ -1,5 +1,5 @@
 import SquareIce.Components.PhaseSquareOrbitScalarity
-import SquareIce.Analysis.CellSignSymmetry
+import SquareIce.Analysis.FiniteCell.CellSignSymmetry
 
 set_option maxHeartbeats 400000
 

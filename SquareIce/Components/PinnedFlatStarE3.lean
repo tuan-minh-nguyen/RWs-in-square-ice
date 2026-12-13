@@ -1,6 +1,6 @@
 import SquareIce.Components.E3NonvacuousSignLaw
 import SquareIce.TorusLimit.FlatStarRemoteIndependence
-import SquareIce.Analysis.AugmentedCutoffSpectral
+import SquareIce.Analysis.HeightSpectrum.AugmentedCutoffSpectral
 
 /-!
 # Pinned finite sign laws and an E3 input-integrity obstruction

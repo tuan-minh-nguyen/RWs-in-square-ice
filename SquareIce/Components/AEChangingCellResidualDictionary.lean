@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SquareIce.Components.AEFourfoldChangingCellTransport
 import SquareIce.InfiniteVolume.CelenerLift
 import SquareIce.InfiniteVolume.Celmass2LocalStatistics
-import SquareIce.Analysis.FiniteCellNormalizedFluxRateDerivative
+import SquareIce.Analysis.FiniteCell.NormalizedFluxRateDerivative
 
 set_option maxHeartbeats 800000
 

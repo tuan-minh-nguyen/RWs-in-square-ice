@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.Components.AEChangingCellResidualDihedralFourBlock
 import SquareIce.Components.AEMeanCellDuality
-import SquareIce.Analysis.CellGlobalAverage
+import SquareIce.Analysis.FiniteCell.CellGlobalAverage
 
 /-!
 # Fixed-band normalized mean-cell blocks and cross-datum fair transport

@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.StationaryCellFlux
-import SquareIce.Analysis.CellEnergyResidual
+import SquareIce.Analysis.FiniteCell.CellEnergyResidual
 
 /-!
 # Uniform-offset conversion for finite-range cell observables

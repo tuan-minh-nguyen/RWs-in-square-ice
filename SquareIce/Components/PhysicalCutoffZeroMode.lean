@@ -1,4 +1,4 @@
-import SquareIce.Analysis.WideInterval
+import SquareIce.Analysis.Comparison.WideInterval
 import SquareIce.Probability.PaperTransverseScaleBridge
 
 /-!

@@ -1,4 +1,4 @@
-import SquareIce.Analysis.GridRealCellIdentification
+import SquareIce.Analysis.FiniteCell.GridRealCellIdentification
 import SquareIce.InfiniteVolume.StationaryCellTrial
 
 /-!

@@ -1,6 +1,6 @@
 import Carleson.TwoSidedCarleson.WeakCalderonZygmund
 import Carleson.ToMathlib.RealInterpolation.Main
-import SquareIce.Analysis.SingularReciprocalDuality
+import SquareIce.Analysis.Multipliers.SingularReciprocalDuality
 
 /-!
 # Weak (1,1) bound for the literal discrete reciprocal convolution

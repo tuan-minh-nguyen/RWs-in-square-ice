@@ -1,6 +1,6 @@
 import SquareIce.RaySpinka.Coupling.AdaptiveCommonInteriorCoupling
 import SquareIce.RaySpinka.Finite.FiniteNativeLawBridge
-import SquareIce.Analysis.O3ActualCellMixingAverage
+import SquareIce.Analysis.Contraction.ActualCellMixingAverage
 
 /-!
 # Native square-ice locality from finite proper-colouring restrictions

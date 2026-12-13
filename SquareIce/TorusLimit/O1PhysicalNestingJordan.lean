@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.O1PhysicalNesting
-import SquareIce.Analysis.O2NativeCelwideTwoCircuitLocalization
+import SquareIce.Analysis.Circuits.TwoCircuitLocalization
 import SquareIce.TorusLimit.PlanarComponentPotentials
 
 /-!

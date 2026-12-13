@@ -1,5 +1,5 @@
-import SquareIce.Analysis.PlanarCellAdjacent
-import SquareIce.Analysis.CellCanonicalResidual
+import SquareIce.Analysis.Occupation.CellAdjacent
+import SquareIce.Analysis.JoinedCell.CanonicalResidual
 
 /-! # Lemma 6.11. Maximum estimate for the two cell potentials -/
 
