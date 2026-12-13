@@ -12,25 +12,25 @@ torus side lengths tend independently to infinity. [Rectangular limit](../TorusL
 
 ## DKKLM inputs to Theorem 1.1 and Corollary 1.2
 
-**Alternating crossings.** For a rectangle of full width $w$ and length $\ell$
-with $2\le w\le\ell\le48w$, we assume that the probability of at least $2m$
-[ordered alternating crossings](../Analysis/PlanarLocalLimit.lean#L33-L36)
-is at most $(1-p^{\ell/w})^m$ for some uniform $0<p<1$. We start with a
-positive crossing, as in [Definition 16.3, p. 67](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3).
-We take the whole
-space as the conditioning event in [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1),
-[(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76.
-The width parameter in [(278)](https://arxiv.org/html/2603.06268v1#S16.E278), p. 65, is $w/2$.
+**Alternating crossings.** For rectangles of full integer width $w\ge2$
+and length $48w$, we assume the bound $(1-p^{48})^m$ for a uniform
+$0<p<1$. The event counts at least $2m$ ordered alternating crossings
+starting with a positive crossing. We condition on events of positive
+probability determined by the even spins at distance at least $w/5$ from
+the rectangle. The width parameter in the source is $w/2$.
+[Lean](Annulus/TailFromCircuits.lean#L371) ·
+[Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3) ·
+[Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1)
 
 **Alternating arms.** As in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334),
 p. 78, we define [the count](../Components/Annuli/ActualContinuousCircuitDefect.lean#L77-L80)
 $K_{R,r,x}$ as the maximum of the alternating arm count between radii $r+1$
 and $R-1$ about $x$ and the indicator that there is no pair of nested circuits
 with a positive outer circuit and a negative inner circuit between radii $r$ and $R$. For $r\ge4$, $R\ge2r$ and
-every event $E$ measurable with respect to the exterior even spins, we assume
-[Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7),
+every event $E$ measurable with respect to the exterior even spins, we derive
+the bound of [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7),
 [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79,
-in [intersection form](../Analysis/PlanarLocalLimit.lean#L37-L43),
+in [intersection form](Annulus/TailFromCircuits.lean#L382).
 
 $$
 \mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)
@@ -49,7 +49,7 @@ probability by $2q^m$ with $q=\max\lbrace 1-p^{48},47/48\rbrace$.
 Taking $R=2r$ and $m=1$, we obtain a
 [conditional lower bound](Annulus/CircuitTail.lean#L33-L47)
 of $1-2^{-\beta}$ for a circuit of either prescribed sign. We apply this bound both to
-[opposite circuits in Section 6](../Analysis/Normalization/RateLimit.lean#L56-L77)
+[opposite circuits in Section 6](../Analysis/Normalization/RateLimit.lean#L47)
 and to [a surrounding loop for the zero-boundary height law](../RaySpinka/Estimates/FourCircuits.lean#L110)
 in the proof of Proposition 3.12.
 
@@ -70,7 +70,7 @@ exterior-conditional single-circuit bound for either sign and every inner
 radius $r\ge4$. At large radii we fit the annulus strictly inside the flat
 square, transfer the homogeneous-boundary estimate to the full E8 law, and
 use association to remove the positive boundary condition. At bounded radii
-we use finite energy. [Lean](Annulus/TailFromCircuits.lean#L409) ·
+we use finite energy. [Lean](Annulus/TailFromCircuits.lean#L414) ·
 [DCKMO, Theorem 1.4](https://doi.org/10.4171/jems/1436) ·
 [DKKLM, Corollary 16.6](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault6)
 
@@ -86,8 +86,7 @@ both unpinned tails. For a rectangle of full width $n$, we read the even
 spins outside the wider buffer from those at distance at least $n/5$
 from the rectangle. We use finite energy for the remaining width.
 [Exterior comparison](Crossings/DoublingAnnulusRectangleTail.lean#L56) ·
-[Unpinned tails](Annulus/TailFromCircuits.lean#L372)
+[Unpinned tails](Annulus/TailFromCircuits.lean#L382)
 
-The main rectangular-torus declarations still take the two unpinned tails
-as premises. Applying the reduction to the inputs of Section 6 remains
-to be done. [Section 6 inputs](../Analysis/Normalization/RateLimit.lean#L55)
+We apply this reduction to supply the two estimates in the proofs of
+Theorem 1.1 and Corollary 1.2. [Section 6 inputs](../Analysis/Normalization/RateLimit.lean#L47)

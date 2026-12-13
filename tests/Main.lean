@@ -36,6 +36,7 @@ open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
 open SquareIce.OrderedRectangleCrossings
+open SquareIce.RaySpinka.DCKMOBoundaryPushing.GeneratedApplication (DCKMOGeneratedDomainCircuitInput)
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.Analysis.RealPlanarTransverseScale SquareIce.Analysis.RealPlanarSourceNormalization
@@ -46,20 +47,11 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
 
 variable
-    {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
-    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
-      ∀ m : ℕ, (planeSpinLaw (of_maxEntropyColoringUniqueness U).law : Measure PlaneSpinState)
-        {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
-        ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ m))
-    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
-      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
-        (planeSpinLaw (of_maxEntropyColoringUniqueness U).law : Measure PlaneSpinState)
-          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
-        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
-          (planeSpinLaw (of_maxEntropyColoringUniqueness U).law : Measure PlaneSpinState) E)
+    (hDCKMO : DCKMOGeneratedDomainCircuitInput)
+    {p₀ : ℝ} (hp₀ : p₀ ∈ Ioo (0 : ℝ) 1)
+    (hDKKLM : ConditionalRectangleCrossingBound (of_maxEntropyColoringUniqueness U).law p₀)
 
-include U hp hβ hcross harm
+include U hDCKMO hp₀ hDKKLM
 
 -- Theorem 1.1 and the covariance limit under the same hypotheses and normalisation.
 example :
@@ -81,7 +73,7 @@ example :
         atTop (𝓝 (if i = j then 1 else 0)) := by
   intro H D
   obtain ⟨T₀, C, _, hC, hbnd, ⟨M, hq, ha⟩, ⟨_, _, _, hcov⟩⟩ :=
-    rectangular_quenched_invariance_principle H U hp hβ hcross harm
+    rectangular_quenched_invariance_principle H U hDCKMO hp₀ hDKKLM
   refine ⟨planarSpatialScale D T₀, C, M, hC, hbnd, hq, ha, ?_⟩
   intro i j
   simpa only [paperSpatialScale_planarAmplitude] using hcov i j
@@ -95,6 +87,6 @@ example :
       Tendsto (fun T : ℝ≥0 => (planarSpatialScale D T₀ T)⁻¹ ^ 2 *
         fullPlaneAnnealedSecondMoment D 0 (T : ℝ)) atTop (𝓝 2) :=
   (rectangular_annealed_second_moments (of_maxEntropyColoringUniqueness U)
-    U hp hβ hcross harm).1
+    U hDCKMO hp₀ hDKKLM).1
 
 end SquareIce.FiniteCell.ShortInterval

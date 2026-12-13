@@ -58,11 +58,12 @@ orders of opposite signs in [UnpinnedCircuit.lean](Circuits/UnpinnedCircuit.lean
 
 ## [Section 6](../../paper/main.tex#L2261)
 
-In [`rectangular_section_six_inputs`](Normalization/RateLimit.lean) we collect the sign, circuit,
-crossing, arm and mixing estimates for the same law. See the [external assumptions](../../README.md#external-assumptions) for the rectangular
-limit, uniqueness of the colouring law, stationarity of the diamond limit
-and the two bounds on the unpinned spin law. From the conditional arm bound
-we [derive the loop estimate for one annulus](../RaySpinka/Estimates/FourCircuits.lean#L110).
+In [`rectangular_section_six_inputs`](Normalization/RateLimit.lean#L47) we collect the sign,
+circuit, crossing, arm and mixing estimates for the same law. Using the cited
+crossing and height-circuit estimates, we derive the two tails on the unpinned
+spin law. Using the conditional arm bound, we
+[derive the loop estimate for one annulus](../RaySpinka/Estimates/FourCircuits.lean#L110).
+[External assumptions](../../README.md#external-assumptions)
 
 | Result | Where to read the proof |
 | --- | --- |

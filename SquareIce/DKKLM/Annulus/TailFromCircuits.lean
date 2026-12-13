@@ -366,6 +366,16 @@ theorem exists_rectangularLimit_unpinned_tails_of_dckmo
   obtain ⟨N, δ, hδ, hcircuits⟩ := exists_measure_planeAnnularCircuitEvent_lower_of_dckmo H U hDCKMO
   exact exists_rectangularLimit_unpinned_tails_of_doubling_circuits H U W N hq hq₁ hδ.1 hδ.2 hcross hcircuits
 
+/-- DKKLM, arXiv:2603.06268v1, Lemma 19.1 for the square-ice rectangles of
+aspect ratio `48` and full width at least two. -/
+abbrev ConditionalRectangleCrossingBound (π : ProbabilityMeasure Environment) (p : ℝ) : Prop :=
+  ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 2 ≤ n →
+    ∀ (E : Set PlaneSpinState), MeasurableSet[rectangleExteriorSigma planeHeight v n d] E →
+      let μ : Measure PlaneSpinState := planeSpinLaw π
+      0 < μ E →
+        μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) / μ E ≤
+          ENNReal.ofReal (rectangleRate p ^ k)
+
 /-- Using DKKLM, arXiv:2603.06268v1, Lemma 19.1 for the aspect-ratio
 `48` rectangles of full width at least two, and the cited DCKMO height
 estimate, we obtain both unpinned tails. -/
@@ -373,12 +383,7 @@ theorem exists_rectangularLimit_unpinned_tails_of_dckmo_and_dkklm_crossings
     (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (hDCKMO : RaySpinka.DCKMOBoundaryPushing.GeneratedApplication.DCKMOGeneratedDomainCircuitInput)
     {p₀ : ℝ} (hp₀ : p₀ ∈ Ioo (0 : ℝ) 1)
-    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 2 ≤ n →
-      ∀ (E : Set PlaneSpinState), MeasurableSet[rectangleExteriorSigma planeHeight v n d] E →
-        let μ : Measure PlaneSpinState := planeSpinLaw H.law
-        0 < μ E →
-          μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) / μ E ≤
-            ENNReal.ofReal (rectangleRate p₀ ^ k)) :
+    (hcross : ConditionalRectangleCrossingBound H.law p₀) :
     ∃ p β : ℝ, p ∈ Ioo (0 : ℝ) 1 ∧ 0 < β ∧
       (∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w → ∀ k : ℕ,
         (planeSpinLaw H.law : Measure PlaneSpinState)

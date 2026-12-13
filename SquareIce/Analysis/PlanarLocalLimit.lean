@@ -18,6 +18,7 @@ open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
 open SquareIce.OrderedRectangleCrossings
+open SquareIce.RaySpinka.DCKMOBoundaryPushing.GeneratedApplication (DCKMOGeneratedDomainCircuitInput)
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.Analysis.RealPlanarTransverseScale SquareIce.Analysis.RealPlanarSourceNormalization
@@ -28,20 +29,11 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
-    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
-      ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
-        {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
-        ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ m))
-    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
-      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
-        (planeSpinLaw H.law : Measure PlaneSpinState)
-          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
-        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
-          (planeSpinLaw H.law : Measure PlaneSpinState) E)
+    (hDCKMO : DCKMOGeneratedDomainCircuitInput)
+    {p₀ : ℝ} (hp₀ : p₀ ∈ Ioo (0 : ℝ) 1)
+    (hDKKLM : ConditionalRectangleCrossingBound H.law p₀)
 
-include U hp hβ hcross harm
+include U hDCKMO hp₀ hDKKLM
 
 /-- We use the same DKKLM and Ray–Spinka inputs as in Proposition 6.9.
 We derive the local bounds on the rectangular limit without assuming
@@ -64,7 +56,7 @@ theorem exists_rectangular_local_estimates :
             PlanarLocalEstimates D (r := r) (by positivity) R s C (Real.log r ^ (-a)) p := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   exact exists_planar_local_estimates plane S hS P hmix
 
@@ -75,7 +67,7 @@ theorem exists_rectangular_occupation_and_drift :
     PlanarOccupationAndDrift D := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   exact planar_occupation_and_drift plane S hS P hmix
 
@@ -98,7 +90,7 @@ theorem exists_rectangular_normalization :
           (c * 2 ^ n * occupationScale D A n)) (fun _ => 1) atTop (Icc 1 2) := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
   exact ⟨T₀, C, hT, hC, h, fun _ => tendstoUniformlyOn_planarSpatialScale_ratio plane S hS P hmix T₀,
@@ -117,7 +109,7 @@ theorem rectangular_annealed_second_moments :
       MainMomentStatement (fullPlaneAnnealedSecondMoment D 0) := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   have hcov := planar_normalized_identity_covariance plane S hS P hmix
   constructor
@@ -154,7 +146,7 @@ theorem rectangular_quenched_invariance_principle :
       qip D (planarAmplitude D T₀) := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   obtain ⟨T₀, C, hT, hC, h⟩ := exists_planar_spatial_scale plane S hS P hmix
   obtain ⟨M⟩ := SquareIce.Whitt.exists_standardPlanarBrownianModel

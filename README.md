@@ -88,15 +88,15 @@ proofs of the Bethe estimates and cylinder crossings.
 | [Proposition 3.1 · Component signs](paper/main.tex#L825) | **Formalised from cited inputs.** We prove almost-sure boundedness of all planar complementary components and the conditional joint fair sign law. The proof uses the unrestricted rectangular limit defining $\pi$ and uniqueness of the stationary proper three-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/RectangularLimitOddComponentFiniteness.lean) · [Ray–Spinka, §1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5) |
 | [Proposition 3.2 · Component potentials](paper/main.tex#L974) | **Formalised.** For every bounded component we prove the unique finitely supported potential with values in $\lbrace 0,1,2\rbrace$, support in the filled planar region, and the exterior sign and edge reconstruction identities. [Lean](SquareIce/TorusLimit/PlanarComponentPotentials.lean) |
 | [Lemma 3.3 · Interface structure](paper/main.tex#L1038) | **Formalised for every bounded component.** We prove support in the bounded side, strict nesting of the planar fills, and opposite exterior signs for consecutive active components. [Lean](SquareIce/TorusLimit/O1PhysicalNestingAlternation.lean) |
-| [Proposition 3.4 · Crossing and arm tails](paper/main.tex#L1109) | **Formalised from cited inputs.** Using the log-linear crossing bound and the quadratic arm bound, we prove both estimates for the arrow law with the height anchored at the origin. For $1\le w<2$ we bound the number of starting vertices directly. Using the DCKMO finite-volume height-circuit estimate, we prove the exterior-conditional single-circuit bound. Using the DCKMO height estimate and the exterior-conditional crossing estimate of DKKLM, Lemma 19.1, we also derive both unpinned tails for the rectangular torus limit. [Circuit bound](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L409) · [Unpinned tails](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L372) · [Lean](SquareIce/Probability/Section3CrossingArmTails.lean) · [Component estimates](SquareIce/Probability/Section3ComponentEstimates.lean) · [DCKMO, Theorem 1.4](https://doi.org/10.4171/jems/1436) · DKKLM, [Corollary 16.6](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault6), [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1) and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7) |
+| [Proposition 3.4 · Crossing and arm tails](paper/main.tex#L1109) | **Formalised from cited inputs.** Using the conditional crossing estimate of DKKLM and the finite-volume height-circuit estimate of DCKMO, we derive both unpinned tails for the rectangular torus limit. We transfer them to the height anchored at the origin and bound the number of starting vertices directly for $1\le w<2$. We use these tails in [Section 6](SquareIce/Analysis/Normalization/RateLimit.lean#L47). [Circuit bound](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L414) · [Unpinned tails](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L382) · [Anchored tails](SquareIce/Probability/Section3CrossingArmTails.lean) · [Component estimates](SquareIce/Probability/Section3ComponentEstimates.lean) · [DKKLM, Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1) · [DCKMO, Theorem 1.4](https://doi.org/10.4171/jems/1436) |
 | [Lemma 3.5 · Radius tail](paper/main.tex#L1131) | **Proof from Proposition 3.4 formalised.** Using the annulus with radii $4$ and $L/8$, we obtain $2(32/L)^\beta$ for the tail of the filled planar radius. [Lean](SquareIce/Components/Annuli/ContinuousArmSourceProbability.lean#L181) |
 | [Lemma 3.6 · Interface crossings](paper/main.tex#L1157) | **Formalised.** We bound the real planar-radius count by the ordered crossing count of one of the four rectangles and by the sum over all four. [Lean](SquareIce/Components/RealPlanarSameScaleCount.lean) |
 | [Corollary 3.7 · Same-scale count](paper/main.tex#L1221) | **Formalised from the same-scale crossing bound.** We prove the exponential tail and uniform moments for the count using the radius of the filled planar region. [Lean](SquareIce/Components/RealPlanarSameScaleCount.lean) |
 | [Corollary 3.8 · Conditional independence and masking](paper/main.tex#L1259) | **Formalised for the square-ice limit.** Using the even-torus limit, we prove joint conditional independence of the whole planar-radius fields and conditional mean zero given the even spins. We also prove the exact masked height increment and its unit bound on the finite components of Proposition 3.1. [Independence and centering](SquareIce/Components/Radius/EvenTorusPlanarRadiusIndependence.lean) · [Masking](SquareIce/Components/Radius/RealPlanarRadiusMasking.lean) |
 | [Proposition 3.9 · Band moments](paper/main.tex#L1294) | **Formalised from cited inputs.** We prove the $2p$-moment bounds for real bands and cumulative cutoffs of the filled planar region, with constants uniform over all faces. [Lean](SquareIce/Components/Radius/RealPlanarRadiusMoments.lean) |
 | [Corollary 3.10 · Cutoff covariance range](paper/main.tex#L1327) | **Formalised for the square-ice limit.** Using invariance under bounded-component flips, we prove that the conditional and unconditional mean of the product vanish at separations greater than the planar-radius cutoff. [Lean](SquareIce/Components/Radius/EvenTorusPlanarRadiusIndependence.lean) |
-| [Proposition 3.11 · Local reconstruction](paper/main.tex#L1460) | **Formalised from cited inputs.** We recover the real-annulus event and, on that event, the planar component, its fill, its radius and its potential from the phase and the arrows in the observation box. We obtain the conditional failure bound at either phase from the cited continuous arm estimate. [Lean](SquareIce/Components/PhaseLocalReconstruction.lean) |
-| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from cited inputs.** Using the conditional arm bound of DKKLM, we [prove the finite height estimate](SquareIce/RaySpinka/Estimates/FourCircuits.lean#L110) needed for [Ray–Spinka, Proposition 4.1](SquareIce/RaySpinka/Estimates/Proposition41.lean#L85), construct one exploration satisfying both conditional bounds and prove the [translation invariance of the diamond limit](SquareIce/RaySpinka/Section3ColoringLimit.lean#L141). We obtain the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L153) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
+| [Proposition 3.11 · Local reconstruction](paper/main.tex#L1460) | **Formalised from cited inputs.** We recover the real-annulus event and, on that event, the planar component, its fill, its radius and its potential from the phase and the arrows in the observation box. We obtain the conditional failure bound at either phase from the continuous arm estimate. [Lean](SquareIce/Components/PhaseLocalReconstruction.lean) |
+| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from cited inputs.** Using the conditional arm bound, we [prove the finite height estimate](SquareIce/RaySpinka/Estimates/FourCircuits.lean#L110) needed for [Ray–Spinka, Proposition 4.1](SquareIce/RaySpinka/Estimates/Proposition41.lean#L85), construct one exploration satisfying both conditional bounds and prove the [translation invariance of the diamond limit](SquareIce/RaySpinka/Section3ColoringLimit.lean#L141). We obtain the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L153) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
 | [Proposition 4.1 · Resolvent representation of the massive response](paper/main.tex#L1692) | **Formalised for a stationary arrow law with almost surely finite components.** We identify the full corrector on the checkerboard-phase law with the lift of the resolvent corrector and obtain the factor of two in the response. [Lean](SquareIce/InfiniteVolume/PhaseFullMassiveResponse.lean) |
 | [Proposition 4.2 · Massive response](paper/main.tex#L1716) | **Formalised on the checkerboard-phase law.** We prove the variational formula and inverse-square-root bound for the bounded skew-adjoint operators in the proposition. From the masked height increments of Section 3, we obtain strong convergence of the planar-radius stream operators and convergence of the forcing and response at fixed positive mass. [Response](SquareIce/InfiniteVolume/PhaseMassiveStreamResponse.lean) · [Planar-radius limit](SquareIce/InfiniteVolume/PlanarRadiusMassiveStreamLimit.lean) |
 | [Lemma 4.3 · Two stream estimates](paper/main.tex#L1752) | **Formalised on the checkerboard-phase law.** We prove the centered-height and height-increment bounds for fourth-integrable inputs. The operator agrees with the bounded-stream definition on their common domain. [Lean](SquareIce/InfiniteVolume/PhaseStreamEstimates.lean) |
@@ -172,13 +172,13 @@ infinity, for all parities. In Theorem 1.1 and Corollary 1.2 we use this
 construction of $\pi$. [Lean](SquareIce/TorusLimit/RectangularLimit.lean) ·
 [Main.lean](tests/Main.lean)
 
-We use the following external results.
+We use the following external results in the two main theorems.
 
 | Assumption | Reference | Form used in Lean |
 | --- | --- | --- |
 | [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws of maximal entropy, with the entropy criterion stated in [Lean](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). |
-| [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L33-L36) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
-| [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L37-L43) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
+| [Conditional rectangle crossing bound](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L371) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | For rectangles of full integer width $w\ge2$ and length $48w$, we assume a uniform bound $(1-p^{48})^m$, with $0<p<1$, for at least $2m$ ordered alternating crossings starting with a positive crossing. We condition on events of positive probability determined by the even spins at distance at least $w/5$ from the rectangle. |
+| [Finite-volume height-circuit bound](SquareIce/DCKMO/Circuit/GeneratedDomainApplication.lean#L90) | DCKMO, [Theorem 1.4](https://doi.org/10.4171/jems/1436). | For fixed positive integer height threshold and boundary bound, we assume a uniform positive lower bound for a surrounding circuit above the height threshold at sufficiently large scales. We use the unit-weight law on generated domains with bounded nonnegative boundary heights. |
 
 **Uniqueness for colourings.** Ray and Spinka specify that the passage from heights
 and gradients to uniqueness for colourings requires additional arguments.
@@ -188,8 +188,7 @@ For the underlying results, see Sheffield, *Random Surfaces*,
 and Chandgotia, Peled, Sheffield and Tassy,
 [Theorem 1.2, p. 4](https://arxiv.org/html/1810.10124v4#S1.Thmthm2).
 
-**Finite exploration.** Using the conditional arm bound of
-[DKKLM, Theorem 19.7, (342)](https://arxiv.org/html/2603.06268v1#S19.E342),
+**Finite exploration.** Using the [conditional arm bound](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L382),
 we [prove the surrounding loop estimate](SquareIce/RaySpinka/Estimates/FourCircuits.lean#L110)
 used in the proof of [Ray–Spinka, Lemma 4.7](https://arxiv.org/html/2004.00028v1#S4.Thmthm7).
 The [lower bound](SquareIce/RaySpinka/README.md#one-surrounding-loop)
@@ -201,7 +200,7 @@ Using both bounds in [Proposition 4.1](SquareIce/RaySpinka/README.md#the-two-ann
 we [construct one exploration](SquareIce/RaySpinka/Section3ColoringLimit.lean#L123)
 and prove the [bound on the decrease of the dyadic scale](SquareIce/RaySpinka/Estimates/RestartLoss.lean#L126)
 and the [lower bound for success within two iterations](SquareIce/RaySpinka/Estimates/RestartSuccess.lean#L212).
-We apply [Proposition 3.12](SquareIce/Analysis/Normalization/RateLimit.lean#L76)
+We apply [Proposition 3.12](SquareIce/Analysis/Normalization/RateLimit.lean#L69)
 with this construction in both main results.
 See Ray–Spinka, [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7)
 and the [argument following (4.8)](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2).
@@ -217,18 +216,20 @@ and [Lemma 18.7(iii)](https://arxiv.org/html/2603.06268v1#S18.counterEnvDefault7
 
 In Proposition 3.4 we use the full width $w$ of a rectangle.
 In [DKKLM, (278), p. 65](https://arxiv.org/html/2603.06268v1#S16.E278)
-the width parameter is $w/2$. We apply Lemma 19.1 for $w\ge2$ with aspect
-ratio $\ell/w$. In both estimates we take $m$ to be a nonnegative integer.
+the width parameter is $w/2$. Using the conditional estimate at aspect
+ratio $48$, we obtain the real-rectangle estimate for $2\le w\le\ell\le48w$.
+In both estimates we take $m$ to be a nonnegative integer.
 For $1\le w<2$, we have at most $48$ starting vertices in an alternating
-family of even length. Taking $q=\max\lbrace 1-p^{48},47/48\rbrace$, we have
+family of even length. For the constant $p$ in the real-rectangle bound, taking $q=\max\lbrace 1-p^{48},47/48\rbrace$, we have
 $2q^m\ge1$ for $m\le24$. For $m>24$ the event is empty.
 
 Following [DKKLM, (334)](https://arxiv.org/html/2603.06268v1#S19.E334), we define $K_{R,r,x}$
 as the maximum of the alternating arm count between radii $r+1$ and $R-1$
 and the indicator that the prescribed pair of circuits is absent between radii $r$ and $R$.
-We take the exterior event to be the entire space in [(342)](https://arxiv.org/html/2603.06268v1#S19.E342) for the
-unconditional arm estimate. For the signed circuit estimate
-we take $R=2r$ and $m=1$ in the same inequality. On the event $K_{2r,r,x}=0$
+We [derive the conditional estimate of (342)](SquareIce/DKKLM/Annulus/TailFromCircuits.lean#L382)
+for the rectangular torus limit. We take the exterior event to be the entire
+space for the unconditional arm estimate. For the signed circuit estimate
+we take $R=2r$ and $m=1$. On the event $K_{2r,r,x}=0$
 we have a positive outer circuit and a negative inner circuit. Hence, for
 either sign and every event $E$ measurable with respect to the exterior even
 spins, we have

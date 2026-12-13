@@ -3,14 +3,14 @@ import SquareIce.Analysis.Circuits.UnpinnedCircuit
 import SquareIce.Components.Radius.EvenTorusPlanarRadiusIndependence
 import SquareIce.RaySpinka.Section3ColoringLimit
 import SquareIce.Probability.Section3ComponentEstimates
+import SquareIce.DKKLM.Annulus.TailFromCircuits
 
 /-! # Proposition 6.9 for the unrestricted rectangular torus limit
 
-We apply the crossing and arm estimates of DKKLM, Lemma 19.1 and
-Theorem 19.7, on the same unpinned spin law. Taking the first threshold
-in equation (342), we prove the signed circuit bound. In Proposition 3.12
-we apply the same estimate to the positive boundary event and prove
-the required loop estimate for the zero-boundary height law.
+Using the crossing estimate of DKKLM, Lemma 19.1, and the circuit
+estimate of DCKMO, Theorem 1.4, we obtain both tails on the same unpinned
+spin law. Taking the first arm threshold, we prove the signed circuit
+bound used in Section 6 and the loop estimate of Proposition 3.12.
 -/
 
 set_option autoImplicit false
@@ -27,6 +27,7 @@ open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
 open SquareIce.OrderedRectangleCrossings
+open SquareIce.RaySpinka.DCKMOBoundaryPushing.GeneratedApplication (DCKMOGeneratedDomainCircuitInput)
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.Analysis.RealPlanarTransverseScale
@@ -36,20 +37,11 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
-    (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
-      ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
-        {s | 2 * m ≤ realOrderedCrossingCount (planeHeight s) d a b w ℓ} ≤
-        ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ m))
-    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
-      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
-        (planeSpinLaw H.law : Measure PlaneSpinState)
-          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
-        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
-          (planeSpinLaw H.law : Measure PlaneSpinState) E)
+    (hDCKMO : DCKMOGeneratedDomainCircuitInput)
+    {p₀ : ℝ} (hp₀ : p₀ ∈ Ioo (0 : ℝ) 1)
+    (hDKKLM : ConditionalRectangleCrossingBound H.law p₀)
 
-include U hp hβ hcross harm
+include U hDCKMO hp₀ hDKKLM
 
 /-- The four inputs to the planar comparisons hold for the same rectangular limit. -/
 theorem rectangular_section_six_inputs :
@@ -60,6 +52,8 @@ theorem rectangular_section_six_inputs :
       CoherentE3Input plane.model ∧ Nonempty (OppositeCircuitBound plane.model) ∧
       RaySpinka.ConditionalLocalMixing plane.model := by
   intro D
+  obtain ⟨p, β, hp, hβ, hcross, harm⟩ :=
+    exists_rectangularLimit_unpinned_tails_of_dckmo_and_dkklm_crossings H U hDCKMO hp₀ hDKKLM
   have hbal := (balanced_zeroWinding_tendsto_of_evenTorus H.evenTorus_tendsto U).1
   have ht := measurePreserving_transpose_of_torus_cluster (φ := id) (π := H.law)
     (by simpa only [Function.comp_id] using H.torus_tendsto)
@@ -83,7 +77,7 @@ theorem exists_rectangular_rate_one :
       PlanarRateOne D x C C₀ a := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
-    hp hβ hcross harm
+    hDCKMO hp₀ hDKKLM
   rw [show D = plane.model from he.symm]
   exact exists_planar_rate_one plane S hS P hmix
 

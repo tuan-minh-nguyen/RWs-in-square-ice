@@ -188,7 +188,7 @@ theorem flat_inter_le (H : RectangularTorusLimitInput)
   have hb : IsClopen (flatBoundary k) := isClopen_planePatternCell _ _
   refine le_of_tendsto_of_tendsto (LimitCoupling.tendsto_measureReal_of_isClopen h (hb.inter hA))
     ((LimitCoupling.tendsto_measureReal_of_isClopen h hb).const_mul _) ?_
-  filter_upwards [eventually_vertexMod_injOn (evenBox k)] with n hinj
+  filter_upwards [FiniteHeight.eventually_vertexMod_injOn (evenBox k)] with n hinj
   rw [zeroWindingPlaneSequence_eq_planeSpinLaw, zeroWindingProbability,
     plane_probability _ (hb.inter hA).1.measurableSet, plane_probability _ hb.1.measurableSet]
   exact exchange_flat hk ha hinj A C hC
