@@ -9,7 +9,6 @@ here.
 -/
 
 set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 open Set Filter Topology
 namespace SquareIce.TorusLimit
@@ -103,135 +102,48 @@ lemma exists_agreementCircuitPolygon_edge_of_consecutivePair
     simp only [List.length_dropLast] at hlast
     omega
 
-/-- The point of intersection of a transverse even/odd pair of unit
-diagonals is their common real midpoint. This strengthens the endpoint-sum
-statement in `AgreementDiagonalGeometry`. -/
-lemma eq_real_midpoint_of_even_odd_segment_intersection {u z v w : Lattice}
-    (huz : DiagonalAdjacent u z) (hu : EvenFace u)
-    (hvw : DiagonalAdjacent v w) (hv : OddFace v)
-    {p : ℝ × ℝ}
-    (hp : p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z) ∩
-      segment ℝ (Pick.toReal v) (Pick.toReal w)) :
-    p = (1 / 2 : ℝ) • Pick.toReal u + (1 / 2 : ℝ) • Pick.toReal z := by
-  rw [segment_eq_image, segment_eq_image] at hp
-  obtain ⟨⟨s, hs, rfl⟩, t, ht, heq⟩ := hp
-  have hx := congrArg Prod.fst heq
-  have hy := congrArg Prod.snd heq
-  simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
-    Prod.smul_snd, smul_eq_mul] at hx hy
-  rw [diagonalAdjacent_iff_coords] at huz hvw
-  obtain ⟨a, ha⟩ := hu
-  obtain ⟨b, hb⟩ := hv
-  have hos : Odd (v.1 + v.2 - (u.1 + u.2)) := ⟨b - a, by omega⟩
-  have hos' : Odd (u.1 + u.2 - (v.1 + v.2)) := ⟨a - b - 1, by omega⟩
-  have hod : Odd ((v.1 - v.2) - (u.1 - u.2)) :=
-    ⟨b - a - (v.2 - u.2), by omega⟩
-  have hod' : Odd ((u.1 - u.2) - (v.1 - v.2)) :=
-    ⟨a - b - 1 + (v.2 - u.2), by omega⟩
-  rcases huz with ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ | ⟨huz1, huz2⟩ <;>
-    rcases hvw with ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩ | ⟨hvw1, hvw2⟩
-  all_goals
-    have huz1R := congrArg (fun q : ℤ => (q : ℝ)) huz1
-    have huz2R := congrArg (fun q : ℤ => (q : ℝ)) huz2
-    have hvw1R := congrArg (fun q : ℤ => (q : ℝ)) hvw1
-    have hvw2R := congrArg (fun q : ℤ => (q : ℝ)) hvw2
-    push_cast at huz1R huz2R hvw1R hvw2R
-    rw [huz1, hvw1] at hx
-    rw [huz2, hvw2] at hy
-    push_cast at hx hy
-    first
-    | (exfalso
-       first
-       | (have hinvR : (v.1 : ℝ) - (v.2 : ℝ) = (u.1 : ℝ) - (u.2 : ℝ) := by
-             nlinarith
-          have hinv : v.1 - v.2 = u.1 - u.2 := by exact_mod_cast hinvR
-          omega)
-       | (have hinvR : (v.1 : ℝ) + (v.2 : ℝ) = (u.1 : ℝ) + (u.2 : ℝ) := by
-             nlinarith
-          have hinv : v.1 + v.2 = u.1 + u.2 := by exact_mod_cast hinvR
-          omega))
-    | (have hsHalf : s = 1 / 2 := by
-          first
-          | exact eq_half_of_two_mul_eq_odd_source hos hs (by push_cast; nlinarith :
-              2 * s = ((v.1 + v.2 - (u.1 + u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hos' hs (by push_cast; nlinarith :
-              2 * s = ((u.1 + u.2 - (v.1 + v.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod hs (by push_cast; nlinarith :
-              2 * s = (((v.1 - v.2) - (u.1 - u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod' hs (by push_cast; nlinarith :
-              2 * s = (((u.1 - u.2) - (v.1 - v.2) : ℤ) : ℝ))
-       have htHalf : t = 1 / 2 := by
-          first
-          | exact eq_half_of_two_mul_eq_odd_source hos ht (by push_cast; nlinarith :
-              2 * t = ((v.1 + v.2 - (u.1 + u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hos' ht (by push_cast; nlinarith :
-              2 * t = ((u.1 + u.2 - (v.1 + v.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod ht (by push_cast; nlinarith :
-              2 * t = (((v.1 - v.2) - (u.1 - u.2) : ℤ) : ℝ))
-          | exact eq_half_of_two_mul_eq_odd_source hod' ht (by push_cast; nlinarith :
-              2 * t = (((u.1 - u.2) - (v.1 - v.2) : ℤ) : ℝ))
-       rw [hsHalf]
-       norm_num)
-
-end SquareIce.TorusLimit
-
-namespace SquareIce.TorusLimit
-
-open InfiniteVolume
-
 private lemma diagonal_height_ne {u z : Lattice} (h : DiagonalAdjacent u z) :
     (Pick.toReal u).2 ≠ (Pick.toReal z).2 := by
   rw [diagonalAdjacent_iff_coords] at h
   intro heq
   change (u.2 : ℝ) = (z.2 : ℝ) at heq
   have heq' : u.2 = z.2 := by exact_mod_cast heq
-  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+  omega
 
 private lemma diagonal_side_height_cases {u z v w : Lattice}
     (huz : DiagonalAdjacent u z) (hvw : DiagonalAdjacent v w)
     (hmid : u + z = v + w) :
     (u.2 = v.2 ∧ z.2 = w.2) ∨ (u.2 = w.2 ∧ z.2 = v.2) := by
   rw [diagonalAdjacent_iff_coords] at huz hvw
-  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add] at hmid
-  rcases hmid with ⟨hmid1, hmid2⟩
-  rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-    rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
+  have hs : u.2 + z.2 = v.2 + w.2 := congrArg Prod.snd hmid
+  omega
 
 private lemma transverse_diagonal_cross_ne_zero {u z v w : Lattice}
     (huz : DiagonalAdjacent u z) (hu : EvenFace u)
     (hvw : DiagonalAdjacent v w) (hv : OddFace v)
     (hmid : u + z = v + w) :
     Pick.cross (Pick.toReal z - Pick.toReal u) (Pick.toReal w - Pick.toReal v) ≠ 0 := by
-  obtain ⟨a, ha⟩ := hu
-  obtain ⟨b, hb⟩ := hv
-  have hos : Odd (v.1 + v.2 - (u.1 + u.2)) := ⟨b - a, by omega⟩
-  have hos' : Odd (u.1 + u.2 - (v.1 + v.2)) := ⟨a - b - 1, by omega⟩
-  have hod : Odd ((v.1 - v.2) - (u.1 - u.2)) :=
-    ⟨b - a - (v.2 - u.2), by omega⟩
-  have hod' : Odd ((u.1 - u.2) - (v.1 - v.2)) :=
-    ⟨a - b - 1 + (v.2 - u.2), by omega⟩
-  rcases hos with ⟨o, ho⟩
-  rcases hos' with ⟨o', ho'⟩
-  rcases hod with ⟨d, hd⟩
-  rcases hod' with ⟨d', hd'⟩
-  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add] at hmid
-  rcases hmid with ⟨hmid1, hmid2⟩
-  rw [diagonalAdjacent_iff_coords] at huz hvw
-  rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-    rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;>
+  have hstep := diagonalAdjacent_iff_coords.mp hvw
+  have he : EvenFace (v.1, w.2) := by
+    obtain ⟨k, hk⟩ := hv
+    change Even (v.1 + w.2)
+    rcases (show w.2 = v.2 + 1 ∨ w.2 = v.2 - 1 by omega) with hy | hy
+    · exact ⟨k + 1, by omega⟩
+    · exact ⟨k, by omega⟩
+  have hd : DiagonalAdjacent (v.1, w.2) (w.1, v.2) := by
+    rw [diagonalAdjacent_iff_coords]
+    dsimp
+    omega
+  have hs : (v.1, w.2) + (w.1, v.2) = v + w := Prod.ext rfl (add_comm _ _)
+  have hne : ((w.1 : ℝ) - v.1) * ((w.2 : ℝ) - v.2) ≠ 0 :=
+    mul_ne_zero (sub_ne_zero.mpr (by exact_mod_cast (show w.1 ≠ v.1 by omega)))
+      (sub_ne_zero.mpr (by exact_mod_cast (show w.2 ≠ v.2 by omega)))
+  rcases eq_or_swap_of_diagonal_midpoint huz hd hu he (hmid.trans hs.symm) with
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp only [Pick.cross, Pick.toReal, Prod.fst_sub, Prod.snd_sub] <;>
-    have h1R := congrArg (fun x : ℤ => (x : ℝ)) h1 <;>
-    have h2R := congrArg (fun x : ℤ => (x : ℝ)) h2 <;>
-    have k1R := congrArg (fun x : ℤ => (x : ℝ)) k1 <;>
-    have k2R := congrArg (fun x : ℤ => (x : ℝ)) k2 <;>
-    push_cast at h1R h2R k1R k2R <;> norm_num at h1R h2R k1R k2R ⊢ <;>
-    first | omega | nlinarith
-
-end SquareIce.TorusLimit
-
-namespace SquareIce.TorusLimit
-
-open InfiniteVolume
+    intro hzero <;> apply hne
+  · linear_combination hzero / 2
+  · linear_combination -hzero / 2
 
 private lemma real_midpoint_eq_of_diagonal_midpoint {u z v w : Lattice}
     (hmid : u + z = v + w) :
@@ -277,10 +189,6 @@ private lemma agreementCircuit_boundary_bisects_oddSegment
   exact eq_real_midpoint_of_even_odd_segment_intersection huz hue hvw hv
     ⟨hEven, hxOdd⟩
 
-end SquareIce.TorusLimit
-
-namespace SquareIce.TorusLimit
-
 private lemma midpoint_notMem_segment_left_of_height_ne {c d : ℝ × ℝ}
     (hcd : c.2 ≠ d.2) {t : ℝ} (ht0 : 0 < t) (ht : t < 1 / 2) :
     (1 / 2 : ℝ) • c + (1 / 2 : ℝ) • d ∉
@@ -291,7 +199,7 @@ private lemma midpoint_notMem_segment_left_of_height_ne {c d : ℝ × ℝ}
   simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at hy
   have hα : 0 ≤ 1 / 2 - t := by linarith
   have hcoef : s * (1 / 2 - t) ≤ 1 / 2 - t := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hs.2) hα]
+    exact mul_le_of_le_one_left hα hs.2
   have hcoeflt : s * (1 / 2 - t) < 1 / 2 :=
     lt_of_le_of_lt hcoef (by linarith)
   have hfactor : (d.2 - c.2) * (s * (1 / 2 - t) - 1 / 2) = 0 := by
@@ -304,24 +212,8 @@ private lemma midpoint_notMem_segment_right_of_height_ne {c d : ℝ × ℝ}
     (hcd : c.2 ≠ d.2) {t : ℝ} (ht0 : 0 < t) (ht : t < 1 / 2) :
     (1 / 2 : ℝ) • c + (1 / 2 : ℝ) • d ∉
       segment ℝ ((1 / 2 - t) • c + (1 / 2 + t) • d) d := by
-  rw [segment_eq_image]
-  rintro ⟨s, hs, heq⟩
-  have hy := congrArg Prod.snd heq
-  simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at hy
-  have hβ : 0 ≤ 1 / 2 - t := by linarith
-  have hcoef : 1 / 2 + t ≤ (1 - s) * (1 / 2 + t) + s := by
-    nlinarith [mul_nonneg hs.1 hβ]
-  have hfactor : (d.2 - c.2) * ((1 - s) * (1 / 2 + t) + s - 1 / 2) = 0 := by
-    linear_combination hy
-  have hz : (1 - s) * (1 / 2 + t) + s - 1 / 2 = 0 := by
-    exact (mul_eq_zero.mp hfactor).resolve_left (sub_ne_zero.mpr (Ne.symm hcd))
-  linarith
-
-end SquareIce.TorusLimit
-
-namespace SquareIce.TorusLimit
-
-open InfiniteVolume
+  rw [segment_symm, add_comm ((1 / 2 : ℝ) • c), add_comm ((1 / 2 - t) • c)]
+  exact midpoint_notMem_segment_left_of_height_ne hcd.symm ht0 ht
 
 private lemma diagonal_side_min_eq {u z v w : Lattice}
     (huz : DiagonalAdjacent u z) (hvw : DiagonalAdjacent v w)
@@ -448,38 +340,24 @@ theorem winding_ne_of_agreementCircuitPolygon_edge
   change P.winding qp - Pick.LatticePolygon.edgeWind a b qp =
     P.winding m - Pick.LatticePolygon.edgeWind a b m at hlocalp
   have hcd : c.2 ≠ d.2 := diagonal_height_ne hvw
-  have hqmBounds : min a.2 b.2 < qm.2 ∧ qm.2 < max a.2 b.2 := by
+  have hminus := sub_pos.mpr ht
+  have hplus : 0 < 1 / 2 + t := by positivity
+  have hsum : 1 / 2 + t + (1 / 2 - t) = 1 := by ring
+  have bounds {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ c d) :
+      min a.2 b.2 < x.2 ∧ x.2 < max a.2 b.2 := by
     rw [show min a.2 b.2 = min c.2 d.2 from diagonal_side_min_eq huz hvw hmid,
       show max a.2 b.2 = max c.2 d.2 from diagonal_side_max_eq huz hvw hmid]
-    have hym : qm.2 = (1 / 2 + t) * c.2 + (1 / 2 - t) * d.2 := by
-      rw [hqmOdd]
-      rfl
-    rcases lt_or_gt_of_ne hcd with hlt | hgt
-    · rw [min_eq_left hlt.le, max_eq_right hlt.le, hym]
-      constructor <;> nlinarith
-    · rw [min_eq_right hgt.le, max_eq_left hgt.le, hym]
-      constructor <;> nlinarith
-  have hqpBounds : min a.2 b.2 < qp.2 ∧ qp.2 < max a.2 b.2 := by
-    rw [show min a.2 b.2 = min c.2 d.2 from diagonal_side_min_eq huz hvw hmid,
-      show max a.2 b.2 = max c.2 d.2 from diagonal_side_max_eq huz hvw hmid]
-    have hyp : qp.2 = (1 / 2 - t) * c.2 + (1 / 2 + t) * d.2 := by
-      rw [hqpOdd]
-      rfl
-    rcases lt_or_gt_of_ne hcd with hlt | hgt
-    · rw [min_eq_left hlt.le, max_eq_right hlt.le, hyp]
-      constructor <;> nlinarith
-    · rw [min_eq_right hgt.le, max_eq_left hgt.le, hyp]
-      constructor <;> nlinarith
-  have hqmSeg : qm ∈ segment ℝ c d := by
-    rw [segment_eq_image]
-    refine ⟨1 / 2 - t, ⟨by linarith, by linarith⟩, ?_⟩
-    rw [hqmOdd]
-    module
-  have hqpSeg : qp ∈ segment ℝ c d := by
-    rw [segment_eq_image]
-    refine ⟨1 / 2 + t, ⟨by linarith, by linarith⟩, ?_⟩
-    rw [hqpOdd]
-    module
+    change x.2 ∈ Ioo (min c.2 d.2) (max c.2 d.2)
+    rw [← openSegment_eq_Ioo' hcd]
+    obtain ⟨i, j, hi, hj, hij, rfl⟩ := hx
+    exact ⟨i, j, hi, hj, hij, rfl⟩
+  have hm : qm ∈ openSegment ℝ c d := ⟨_, _, hplus, hminus, hsum, hqmOdd.symm⟩
+  have hp : qp ∈ openSegment ℝ c d :=
+    ⟨_, _, hminus, hplus, (add_comm _ _).trans hsum, hqpOdd.symm⟩
+  have hqmBounds := bounds hm
+  have hqpBounds := bounds hp
+  have hqmSeg := openSegment_subset_segment ℝ c d hm
+  have hqpSeg := openSegment_subset_segment ℝ c d hp
   have hbisect {x : ℝ × ℝ} (hxP : x ∈ P.boundary) (hxOdd : x ∈ segment ℝ c d) :
       x = m := by
     exact agreementCircuit_boundary_bisects_oddSegment C e hu hz huz hue hvw hv hmid
@@ -517,12 +395,12 @@ theorem winding_ne_of_agreementCircuitPolygon_edge
   · have hright : Pick.cross (b - a) (qp - a) < 0 := by
       rw [hqpCross]
       rw [hqmCross] at hleft
-      nlinarith
+      rwa [neg_mul, neg_pos] at hleft
     have hjump := Pick.edgeWind_jump_one a b qm qp hne
       hqmBounds.1 hqmBounds.2 hqpBounds.1 hqpBounds.2 hleft hright
     intro heq
     have heq' : P.winding qm = P.winding qp := hwm.symm.trans (heq.trans hwp.symm)
-    have hdiff : P.winding qm - P.winding qp = 1 := by linarith
+    have hdiff : P.winding qm - P.winding qp = 1 := by linarith only [hlocalm, hlocalp, hjump]
     rw [heq'] at hdiff
     norm_num at hdiff
   · have hqmNeg : Pick.cross (b - a) (qm - a) < 0 :=
@@ -530,12 +408,12 @@ theorem winding_ne_of_agreementCircuitPolygon_edge
     have hleft' : 0 < Pick.cross (b - a) (qp - a) := by
       rw [hqpCross]
       rw [hqmCross] at hqmNeg
-      nlinarith
+      rwa [neg_mul, neg_neg_iff_pos] at hqmNeg
     have hjump := Pick.edgeWind_jump_one a b qp qm hne
       hqpBounds.1 hqpBounds.2 hqmBounds.1 hqmBounds.2 hleft' hqmNeg
     intro heq
     have heq' : P.winding qp = P.winding qm := hwp.trans (heq.symm.trans hwm)
-    have hdiff : P.winding qp - P.winding qm = 1 := by linarith
+    have hdiff : P.winding qp - P.winding qm = 1 := by linarith only [hlocalm, hlocalp, hjump]
     rw [heq'] at hdiff
     norm_num at hdiff
 

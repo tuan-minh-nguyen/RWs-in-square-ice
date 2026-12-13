@@ -30,7 +30,7 @@ theorem diagonalPlus_eq_faceCombination (D : StationaryModel) (v : phaseH D) :
   have hc : (SquareIce.Stream.faceScale : ℂ) ≠ 0 := by
     exact Complex.ofReal_ne_zero.mpr (by unfold SquareIce.Stream.faceScale; positivity)
   simp only [diagonalPlus, phaseFaceMap_apply, phaseComponent, phaseDifference,
-    ContinuousLinearMap.sub_apply, smul_apply, ContinuousLinearMap.comp_apply,
+    sub_apply, smul_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply, smul_add, smul_smul, Matrix.cons_val_zero,
     Matrix.cons_val_one]
   rw [inv_mul_cancel₀ hc]
@@ -50,8 +50,7 @@ theorem diagonalMinus_eq_faceCombination (D : StationaryModel) (v : phaseH D) :
   have hc : (SquareIce.Stream.faceScale : ℂ) ≠ 0 := by
     exact Complex.ofReal_ne_zero.mpr (by unfold SquareIce.Stream.faceScale; positivity)
   simp only [diagonalMinus, phaseFaceMap_apply, phaseComponent, phaseDifference,
-    ContinuousLinearMap.sub_apply, smul_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.id_apply, smul_add, smul_smul, Matrix.cons_val_zero,
+    sub_apply, smul_apply, ContinuousLinearMap.id_apply, smul_add, smul_smul, Matrix.cons_val_zero,
     Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
   simp only [neg_mul, mul_neg, inv_mul_cancel₀ hc, neg_smul, one_smul]
   change phaseTranslate D (step 1) v - phaseTranslate D (step 0) v =

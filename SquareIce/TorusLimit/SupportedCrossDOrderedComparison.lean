@@ -28,7 +28,7 @@ variable {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
 
 /-- A fibre based at a supported state has positive normalization, by its own
 positive diagonal weight. -/
-lemma fiberNorm_pos_of_support (μ : SupportedFiniteLaw Ω)
+lemma fiberNorm_pos_of_support {Ω : Type*} [Fintype Ω] [LE Ω] (μ : SupportedFiniteLaw Ω)
     {outside : Ω → Ω → Prop} (hrefl : ∀ x, outside x x)
     (x : Ω) (hx : μ.support x) : 0 < fiberNorm μ.weight outside x := by
   apply Finset.sum_pos'
@@ -190,7 +190,9 @@ def coupledRun (C : ∀ v, RawOrderedCoupledUpdate μ ν (outsideSchedule v))
 def SupportedOrderedSupport (μ ν : SupportedFiniteLaw Ω) (ρ : (Ω × Ω) → ℝ) : Prop :=
   ∀ p, ρ p ≠ 0 → SupportedPair μ ν p ∧ p.1 ≤ p.2
 
-lemma coupledStep_orderedSupport {v : ι}
+lemma coupledStep_orderedSupport {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : SupportedFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
+    {v : ι}
     (C : RawOrderedCoupledUpdate μ ν (outsideSchedule v))
     {ρ : (Ω × Ω) → ℝ} (hρ : SupportedOrderedSupport μ ν ρ) :
     SupportedOrderedSupport μ ν (coupledStep C ρ) := by
@@ -219,7 +221,8 @@ lemma coupledStep_orderedSupport {v : ι}
       exact hp'.2 (le_antisymm hle (C.nonneg p q))
   · exact ho
 
-lemma coupledRun_nonneg
+lemma coupledRun_nonneg {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : SupportedFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
     (C : ∀ v, RawOrderedCoupledUpdate μ ν (outsideSchedule v))
     (schedule : ℕ → ι) {ρ : (Ω × Ω) → ℝ} (hρ : ∀ p, 0 ≤ ρ p) :
     ∀ n p, 0 ≤ coupledRun C schedule ρ n p := by

@@ -15,15 +15,15 @@ def skellamEquiv : ℕ × ℤ ≃ ℕ × ℕ where
     rcases q with ⟨j, k⟩
     cases k with
     | ofNat n => simp
-    | negSucc n => simp <;> omega
+    | negSucc n => simp; omega
   right_inv q := by
     rcases q with ⟨R, L⟩
     simp only
     by_cases h : R ≤ L
     · have hZ : (R : ℤ) - (L : ℤ) ≤ 0 := by omega
-      simp [min_eq_left h, Int.toNat_of_nonpos hZ] <;> omega
+      simp [min_eq_left h, Int.toNat_of_nonpos hZ]; omega
     · have hZ : 0 ≤ (R : ℤ) - (L : ℤ) := by omega
-      simp [min_eq_right (Nat.le_of_not_ge h)] <;> omega
+      simp [min_eq_right (Nat.le_of_not_ge h)]; omega
 
 /-- One summand of `I_n(2s)`, in the paper's normalization. -/
 def modifiedBesselTerm (s : ℝ) (j n : ℕ) : ℝ :=

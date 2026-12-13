@@ -505,7 +505,7 @@ lemma b1A2LocalDenominator_ge_sine_y_sq {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   unfold b1A2LocalDenominator b1A2LocalSine
   nlinarith [sq_nonneg (Real.sin (2 * Real.pi * x))]
 
-lemma b1A2LocalDenominator_ge_transverse {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
+lemma b1A2LocalDenominator_ge_transverse {μ : ℝ} (_hμ : 0 < μ) (x y : ℝ) :
     μ + Real.sin (2 * Real.pi * y) ^ 2 ≤ b1A2LocalDenominator μ x y := by
   unfold b1A2LocalDenominator b1A2LocalSine
   nlinarith [sq_nonneg (Real.sin (2 * Real.pi * x))]
@@ -1401,13 +1401,13 @@ lemma partialX_zero_congr_phase {f : ℝ → ℝ → ℂ} {x y : ℝ}
     (h : Function.uncurry f =ᶠ[𝓝 (x, y)] 0) : partialX f x y = 0 := by
   unfold partialX
   rw [h.fderiv_eq]
-  simp [Function.uncurry]
+  simp
 
 lemma partialY_zero_congr_phase {f : ℝ → ℝ → ℂ} {x y : ℝ}
     (h : Function.uncurry f =ᶠ[𝓝 (x, y)] 0) : partialY f x y = 0 := by
   unfold partialY
   rw [h.fderiv_eq]
-  simp [Function.uncurry]
+  simp
 
 lemma b1A2LowPhaseCutoffError_eq_of_core {x y : ℝ}
     (hρ : b1A2LowCutoffRho x y < (1 / 16 : ℝ)) :

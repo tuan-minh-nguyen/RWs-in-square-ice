@@ -31,8 +31,8 @@ lemma abs_max_min_sub_eq_one {a b c d : ℤ}
   rcases (abs_eq (by omega : (0 : ℤ) ≤ 1)).mp hab with hab | hab
   <;> rcases (abs_eq (by omega : (0 : ℤ) ≤ 1)).mp hcd with hcd | hcd
   <;> rcases le_total a c with h | h <;> rcases le_total b d with k | k
-  <;> simp [max_eq_left, max_eq_right, min_eq_left, min_eq_right, h, k,
-    not_le.mpr, abs_eq (by omega : (0 : ℤ) ≤ 1)]
+  <;> simp [h, k,
+    abs_eq (by omega : (0 : ℤ) ≤ 1)]
   all_goals omega
 
 /-- Normalized one-Lipschitz heights are a sublattice of all integer
@@ -150,7 +150,7 @@ lemma periodicHeight_horizontal_int (n : ℕ) {h : NormalizedHeight}
         h.1 (x + (((k + 1 : ℕ) : ℤ) * (n : ℕ), 0)) =
             h.1 ((x + ((k : ℤ) * (n : ℤ), 0)) + ((n : ℤ), 0)) := by
               apply congrArg (fun z : Lattice => h.1 z)
-              ext <;> simp <;> ring
+              ext <;> simp; ring
         _ = h.1 (x + ((k : ℤ) * (n : ℤ), 0)) := (hh _).1
         _ = h.1 x := ih
   | pred k ih =>
@@ -158,7 +158,7 @@ lemma periodicHeight_horizontal_int (n : ℕ) {h : NormalizedHeight}
         h.1 (x + ((-((k : ℤ)) - 1) * (n : ℕ), 0)) =
             h.1 (x + ((-(k : ℤ)) * (n : ℤ), 0) - ((n : ℤ), 0)) := by
               apply congrArg (fun z : Lattice => h.1 z)
-              ext <;> simp <;> ring
+              ext <;> simp; ring
         _ = h.1 (x + ((-(k : ℤ)) * (n : ℤ), 0)) := by
           have hk := (hh (x + ((-(k : ℤ)) * (n : ℕ), 0) - ((n : ℤ), 0))).1
           rw [show x + ((-(k : ℤ)) * (n : ℕ), 0) - ((n : ℤ), 0) + ((n : ℤ), 0) =
@@ -177,7 +177,7 @@ lemma periodicHeight_vertical_int (n : ℕ) {h : NormalizedHeight}
         h.1 (x + (0, ((k + 1 : ℕ) : ℤ) * (n : ℕ))) =
             h.1 ((x + (0, (k : ℤ) * (n : ℤ))) + (0, (n : ℤ))) := by
               apply congrArg (fun z : Lattice => h.1 z)
-              ext <;> simp <;> ring
+              ext <;> simp; ring
         _ = h.1 (x + (0, (k : ℤ) * (n : ℤ))) := (hh _).2
         _ = h.1 x := ih
   | pred k ih =>
@@ -185,7 +185,7 @@ lemma periodicHeight_vertical_int (n : ℕ) {h : NormalizedHeight}
         h.1 (x + (0, (-((k : ℤ)) - 1) * (n : ℕ))) =
             h.1 (x + (0, (-(k : ℤ)) * (n : ℤ)) - (0, (n : ℤ))) := by
               apply congrArg (fun z : Lattice => h.1 z)
-              ext <;> simp <;> ring
+              ext <;> simp; ring
         _ = h.1 (x + (0, (-(k : ℤ)) * (n : ℤ))) := by
           have hk := (hh (x + (0, (-(k : ℤ)) * (n : ℕ)) - (0, (n : ℤ)))).2
           rw [show x + (0, (-(k : ℤ)) * (n : ℕ)) - (0, (n : ℤ)) + (0, (n : ℤ)) =
@@ -423,7 +423,7 @@ theorem zeroWindingMeasure_fkg (n : ℕ) [NeZero n]
           Fintype.card (ZeroWindingEnvironment n)) := h'
     _ = (∑ x, f (zeroWindingHeight x) * g (zeroWindingHeight x)) /
         Fintype.card (ZeroWindingEnvironment n) := by
-      field_simp [ne_of_gt hN] <;> ring
+      field_simp [ne_of_gt hN]
 
 end
 end SquareIce.TorusLimit

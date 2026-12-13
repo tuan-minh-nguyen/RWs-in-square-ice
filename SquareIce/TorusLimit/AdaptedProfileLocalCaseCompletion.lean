@@ -54,7 +54,7 @@ lemma sum_twoPointSouthEastWeight {Ω : Type*} [Fintype Ω]
     intro r _
     by_cases hr : r = (x, x') ∨ r = (y, x') ∨ r = (y, y')
     · simp [hr]
-    · push_neg at hr
+    · push Not at hr
       simp [hr]
   rw [heq, ← Finset.sum_filter, hf]
   have h00 : (x, x') ≠ (y, x') := by
@@ -68,7 +68,7 @@ lemma sum_twoPointSouthEastWeight {Ω : Type*} [Fintype Ω]
     exact hx'y' (congrArg Prod.snd h)
   rw [Finset.sum_insert (by simp [h00, h01]),
     Finset.sum_insert (by simp [h10]), Finset.sum_singleton]
-  simp [hxy, Ne.symm hxy, hx'y', Ne.symm hx'y']
+  simp [Ne.symm hxy, Ne.symm hx'y']
 
 /-- Exact south-east finite coupling. -/
 def twoPointSouthEastCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
@@ -95,11 +95,11 @@ def twoPointSouthEastCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     by_cases hzx : z = x
     · subst z
       rw [hμ x]
-      simp [twoPointSouthEastWeight, hxy, hx'y']
+      simp [twoPointSouthEastWeight, hxy]
     · by_cases hzy : z = y
       · subst z
         rw [hμ y]
-        simp [twoPointSouthEastWeight, hxy, Ne.symm hxy, hx'y']
+        simp [twoPointSouthEastWeight, Ne.symm hxy]
         rw [sum_twoPoint_nested x' y' hx'y']
         ring
       · rw [hμ z]
@@ -109,13 +109,13 @@ def twoPointSouthEastCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     by_cases hzx : z = x'
     · subst z
       rw [hν x']
-      simp [twoPointSouthEastWeight, hxy, hx'y']
+      simp [twoPointSouthEastWeight, hx'y']
       rw [sum_twoPoint_nested x y hxy]
       ring
     · by_cases hzy : z = y'
       · subst z
         rw [hν y']
-        simp [twoPointSouthEastWeight, hxy, Ne.symm hxy, hx'y', Ne.symm hx'y']
+        simp [twoPointSouthEastWeight, Ne.symm hx'y']
       · rw [hν z]
         simp [twoPointSouthEastWeight, hzx, hzy]
   source_ordered := hxx'
@@ -160,7 +160,7 @@ theorem not_nonempty_twoPointCoupling_of_lt_of_not_le
     {Ω : Type*} [Fintype Ω] [LE Ω]
     {wμ wν : Ω → ℝ} {outsideμ outsideν : Ω → Ω → Prop}
     {x y x' y' : Ω} {p q : ℝ}
-    (hxy : x ≠ y) (hx'y' : x' ≠ y') (hpq : p < q) (hyx' : ¬ y ≤ x')
+    (_hxy : x ≠ y) (_hx'y' : x' ≠ y') (hpq : p < q) (hyx' : ¬ y ≤ x')
     (hμ : ∀ z, fiberKernel wμ outsideμ x z =
       if z = x then p else if z = y then 1 - p else 0)
     (hν : ∀ z, fiberKernel wν outsideν x' z =
@@ -172,7 +172,7 @@ theorem not_nonempty_twoPointCoupling_of_lt_of_not_le
     exact hyx' (C.ordered (y, x') hne)
   have hprow : (∑ t, C.weight (x, t)) = p := by
     rw [C.fst_margin, hμ x]
-    simp [hxy]
+    simp
   have hqcol : (∑ s, C.weight (s, x')) = q := by
     rw [C.snd_margin, hν x']
     simp
@@ -349,7 +349,7 @@ theorem nonempty_adaptedRaw_orderedCoupling_commonNeighbours_iff
   · rintro ⟨C⟩
     by_cases hcase : q ≤ p ∨ m + 2 ≤ r
     · exact hcase
-    · push_neg at hcase
+    · push Not at hcase
       have hpq : p < q := hcase.1
       have hgap : r < m + 2 := hcase.2
       have hyx' : ¬ η ≤ ρ := by
@@ -372,7 +372,7 @@ theorem fourTen_southEast_support {Ω : Type*} (x y x' y' : Ω)
     twoPointSouthEastWeight x y x' y' 0 (1 / 2 : ℝ) (x, x') = 0 ∧
     twoPointSouthEastWeight x y x' y' 0 (1 / 2 : ℝ) (y, x') = 1 / 2 ∧
     twoPointSouthEastWeight x y x' y' 0 (1 / 2 : ℝ) (y, y') = 1 / 2 := by
-  simp [twoPointSouthEastWeight, hxy, Ne.symm hxy, hx'y', Ne.symm hx'y']
+  simp [twoPointSouthEastWeight, Ne.symm hxy, Ne.symm hx'y']
   norm_num
 
 end

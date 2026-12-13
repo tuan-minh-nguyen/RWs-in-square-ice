@@ -90,7 +90,7 @@ lemma summable_intQuadraticTail (N : ℕ) : Summable (intQuadraticTail N) := by
     rw [intQuadraticTail]
     split_ifs <;> positivity
   rw [Real.norm_of_nonneg hnonneg, intQuadraticTail]
-  split_ifs <;> simp [one_div] <;> positivity
+  split_ifs <;> simp [one_div]; positivity
 
 /-- The two-sided quadratic tail has at most twice the one-sided mass. -/
 lemma tsum_intQuadraticTail_le {N : ℕ} (hN : 2 ≤ N) :
@@ -334,7 +334,7 @@ lemma abs_inv_sub_inv_le {R S : ℝ} (hR : R ≠ 0) (hRS : R - S ≠ 0)
     nlinarith
   have hid : (R - S)⁻¹ - R⁻¹ = S / ((R - S) * R) := by
     field_simp
-    <;> ring
+    ring
   rw [hid, abs_div, abs_mul]
   calc
     |S| / (|R - S| * |R|) ≤ |S| / (|R| ^ 2 / 2) :=
@@ -342,7 +342,6 @@ lemma abs_inv_sub_inv_le {R S : ℝ} (hR : R ≠ 0) (hRS : R - S ≠ 0)
     _ = 2 * |S| * (R ^ 2)⁻¹ := by
       rw [sq_abs]
       field_simp
-      <;> ring
 
 /-- The Hörmander tail of the genuine reciprocal kernel, with the range
 `2 |s| ≤ |r|` expressed using natural absolute values. -/
@@ -480,7 +479,7 @@ theorem tsum_reciprocalKernel_hoermander (s : ℤ) :
   let f : ℤ → ℝ := fun z => |reciprocalKernel (z - s) - reciprocalKernel z|
   have hi : (hoermanderSites s).indicator f = hoermanderTail s := by
     funext r
-    simp only [Set.indicator, hoermanderSites, Set.mem_setOf_eq, hoermanderTail, f]
+    by_cases h : 2 * s.natAbs ≤ r.natAbs <;> simp [Set.indicator, hoermanderSites, hoermanderTail, h, f]
   change (∑' r : hoermanderSites s, f r) ≤ 4
   calc
     (∑' r : hoermanderSites s, f r) = ∑' z : ℤ, (hoermanderSites s).indicator f z :=

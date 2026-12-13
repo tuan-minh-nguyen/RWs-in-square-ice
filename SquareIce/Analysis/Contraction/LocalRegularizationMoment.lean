@@ -81,7 +81,7 @@ theorem norm_Lp_le_of_zero_on
     (hfM : (∫ ω, ‖f ω‖ ^ (2 * p) ∂μ) ≤ M)
     (hP : μ.real Gᶜ ≤ P) (hzero : ∀ᵐ ω ∂μ, ω ∈ G → f ω = 0) :
     ‖f‖ ≤ (Real.sqrt M * Real.sqrt P) ^ (p : ℝ)⁻¹ := by
-  letI : Fact (1 ≤ (p : ℝ≥0∞)) := ⟨by exact_mod_cast hp⟩
+  let : Fact (1 ≤ (p : ℝ≥0∞)) := ⟨by exact_mod_cast hp⟩
   have hpℝ : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
   apply (pow_le_pow_iff_left₀ (norm_nonneg f) (by positivity) hp.ne').mp
   rw [norm_Lp_pow_eq_integral hp, ← Real.rpow_natCast, ← Real.rpow_mul (by positivity),

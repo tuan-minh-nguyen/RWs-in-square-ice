@@ -23,8 +23,6 @@ open SquareIce.FullPlaneWalk.CorrectedArrivalJumpDictionary
 
 noncomputable section
 
-set_option maxHeartbeats 1200000
-
 private abbrev QuenchedSample := RateTwoClockSpace × (ℕ → Choice)
 
 /-- Accelerate a nonexplosive clock by a positive scalar. -/
@@ -46,10 +44,13 @@ private lemma acceleratedClock_count (c : JumpClock) (T : ℝ) (hT : 0 < T)
   apply (Nat.find_eq_iff ((acceleratedClock c T hT).unbounded t)).2
   constructor
   · apply (lt_div_iff₀ hT).2
-    nlinarith [c.lt_jumpTime_count (T * t)]
+    rw [mul_comm t]
+    exact c.lt_jumpTime_count _
   · intro m hm
-    have hle := c.jumpTime_le_of_lt_count (t := T * t) hm
-    exact not_lt.mpr ((div_le_iff₀ hT).2 (by nlinarith [hle]))
+    apply not_lt.mpr
+    apply (div_le_iff₀ hT).2
+    rw [mul_comm t]
+    exact c.jumpTime_le_of_lt_count hm
 
 /-- The literal clock of the scaled path, with its fallback retained. -/
 private noncomputable def scaledArrivalClock (T : ℝ≥0) (hT : 0 < (T : ℝ))
@@ -163,27 +164,16 @@ topology and in the supplied terminal value. -/
 private theorem continuous_withRightValue {U : ℝ≥0} {E : Type*}
     [PseudoEMetricSpace E] :
     Continuous (fun q : CadlagInterval U E × E => withRightValue q.1 q.2) := by
-  rw [continuous_iff_continuousAt]
-  rintro ⟨x, w⟩
-  rw [EMetric.continuousAt_iff']
+  apply UniformContinuous.continuous
+  rw [EMetric.uniformContinuous_iff]
   intro ε hε
-  obtain ⟨η, hη, hηε⟩ := exists_between hε
-  have hx : ∀ᶠ q : CadlagInterval U E × E in 𝓝 (x, w), edist q.1 x < η :=
-    EMetric.tendsto_nhds.mp continuous_fst.continuousAt η hη
-  have hw : ∀ᶠ q : CadlagInterval U E × E in 𝓝 (x, w), edist q.2 w < η :=
-    EMetric.tendsto_nhds.mp continuous_snd.continuousAt η hη
-  filter_upwards [hx, hw] with q hq hqw
-  obtain ⟨e, he⟩ : ∃ e : TimeChange U, distortion q.1 x e < η := by
-    apply iInf_lt_iff.mp
-    exact hq
-  calc
-    edist (withRightValue q.1 q.2) (withRightValue x w) =
-        j1EDist (withRightValue q.1 q.2) (withRightValue x w) := rfl
-    _ ≤ distortion (withRightValue q.1 q.2) (withRightValue x w) e := iInf_le _ _
-    _ ≤ max (distortion q.1 x e) (boundedEDist q.2 w) :=
-      distortion_withRightValue_le _ _ _ _ _
-    _ < η := max_lt he ((min_le_right _ _).trans_lt hqw)
-    _ < ε := hηε
+  refine ⟨ε, hε, fun {p q} hpq => ?_⟩
+  rw [Prod.edist_eq, max_lt_iff] at hpq
+  obtain ⟨e, he⟩ : ∃ e : TimeChange U, distortion p.1 q.1 e < ε :=
+    iInf_lt_iff.mp hpq.1
+  change j1EDist (withRightValue p.1 p.2) (withRightValue q.1 q.2) < ε
+  exact (iInf_le _ e).trans_lt ((distortion_withRightValue_le p.1 q.1 p.2 q.2 e).trans_lt
+    (max_lt he ((min_le_right _ _).trans_lt hpq.2)))
 
 /-- The data vector consisting of two endpoints and `K` scaled arrivals. -/
 private def rawArrivalKnots (U T : ℝ≥0) (hT : 0 < (T : ℝ)) (K : ℕ)
@@ -234,7 +224,6 @@ private lemma measurableSet_arrivalKnotsOK (U T : ℝ≥0) (hT : 0 < (T : ℝ))
   exact MeasurableSet.iInter fun i => measurableSet_lt
     (measurable_rawArrivalKnots U T hT K i.castSucc)
     (measurable_rawArrivalKnots U T hT K i.succ)
-
 
 /-- A deterministic ordered reference knot vector on a positive horizon. -/
 private noncomputable def regularKnots (U : ℝ≥0) (hU : 0 < (U : ℝ)) (K : ℕ) :
@@ -313,7 +302,6 @@ private lemma jumpTime_pos {c : JumpClock} (n : ℕ) : 0 < c.jumpTime n := by
   calc
     0 < c.jumpTime 0 := c.first_pos
     _ ≤ c.jumpTime n := c.strictMono.monotone (Nat.zero_le n)
-
 
 /-- The bounded path subordinated to the actual accelerated realized clock,
 with arbitrary holding values. -/
@@ -429,7 +417,6 @@ private lemma jumpCount_eq_of_threshold_iff {c d : JumpClock} {t u : ℝ} {K : �
     have hleft : t < c.jumpTime (d.count u) := (h _ hn).2 hright
     exact False.elim ((not_lt_of_ge (c.jumpTime_le_of_lt_count hgt)) hleft)
 
-
 /-- On a no-terminal-arrival fibre, the selected finite step path is literally
 the clock-subordinated path. -/
 private lemma scaledSubordinatedPath_eq_finiteArrivalStep_of_nonterminal
@@ -470,9 +457,8 @@ private noncomputable def trimmedClock (c : JumpClock) (U : ℝ) (hU : 0 < U)
     by_cases hM : 0 < M
     · simp only [hM, ↓reduceDIte]
       exact c.first_pos
-    · have hn : ¬0 < M := hM
-      simp only [hn, ↓reduceDIte]
-      linarith
+    · simp only [hM, ↓reduceDIte]
+      positivity
   strictMono := by
     intro m n hmn
     by_cases hn : n < M
@@ -481,23 +467,18 @@ private noncomputable def trimmedClock (c : JumpClock) (U : ℝ) (hU : 0 < U)
       exact c.strictMono hmn
     · by_cases hm : m < M
       · simp only [hm, hn, ↓reduceDIte]
-        have h := hlast m hm
-        have hnonneg : 0 ≤ ((n - M : ℕ) : ℝ) := Nat.cast_nonneg _
-        linarith
+        exact (hlast m hm).trans_le ((le_add_of_nonneg_right (Nat.cast_nonneg _)).trans
+          (le_add_of_nonneg_right zero_le_one))
       · simp only [hm, hn, ↓reduceDIte]
         have hsub : m - M < n - M := by omega
-        have hcast : ((m - M : ℕ) : ℝ) < ((n - M : ℕ) : ℝ) := by exact_mod_cast hsub
-        linarith
+        exact add_lt_add_left (add_lt_add_right (Nat.cast_lt.mpr hsub) _) _
   unbounded t := by
     obtain ⟨n : ℕ, hn⟩ := exists_nat_gt (t - U - 1)
     refine ⟨M + n, ?_⟩
     have hnot : ¬ M + n < M := by omega
     simp only [hnot, ↓reduceDIte]
-    have hcast : ((M + n - M : ℕ) : ℝ) = (n : ℝ) := by
-      congr 1
-      omega
-    rw [hcast]
-    linarith
+    rw [Nat.add_sub_cancel_left, ← sub_lt_iff_lt_add, add_comm U, ← sub_lt_iff_lt_add]
+    rwa [sub_right_comm]
 
 private lemma trimmedClock_jumpTime_of_lt (c : JumpClock) (U : ℝ) (hU : 0 < U)
     (M : ℕ) (hlast : ∀ n < M, c.jumpTime n < U) {n : ℕ} (hn : n < M) :
@@ -508,7 +489,6 @@ private lemma trimmedClock_jumpTime_boundary (c : JumpClock) (U : ℝ) (hU : 0 <
     (M : ℕ) (hlast : ∀ n < M, c.jumpTime n < U) :
     (trimmedClock c U hU M hlast).jumpTime M = U + 1 := by
   simp [trimmedClock]
-
 
 /-- The terminal-arrival identity for arbitrary holding values. -/
 private lemma scaledSubordinatedPath_eq_finiteArrivalStep_of_terminal
@@ -549,7 +529,7 @@ private lemma scaledSubordinatedPath_eq_finiteArrivalStep_of_terminal
       selectedArrivalKnots_of_ok U T hU hT M z hOK, rawArrivalKnots_internal]
   have hnext : (U : ℝ) < d.jumpTime M := by
     rw [trimmedClock_jumpTime_boundary]
-    linarith
+    exact lt_add_one _
   have hbase := finiteJumpPath_eq_restrictRealPath d (V z) s hknots hnext
   change scaledSubordinatedPath U T hT V z = withRightValue (finiteJumpPath s
     (fun k => V z k.1)) (V z (M + 1))
@@ -568,10 +548,7 @@ private lemma scaledSubordinatedPath_eq_finiteArrivalStep_of_terminal
     have hc : c.count t.1 ≤ M := by
       apply c.count_le_of_lt
       exact htU.trans_eq hn.symm
-    have hd : d.count t.1 ≤ M := by
-      apply d.count_le_of_lt
-      rw [trimmedClock_jumpTime_boundary]
-      linarith
+    have hd : d.count t.1 ≤ M := d.count_le_of_lt (htU.trans hnext)
     have hcounts : d.count t.1 = c.count t.1 := by
       apply jumpCount_eq_of_threshold_iff hd hc
       intro k hk
@@ -619,13 +596,12 @@ private lemma pairwise_disjoint_arrivalCell (U T : ℝ≥0) (hT : 0 < (T : ℝ))
   rw [Function.onFun, Set.disjoint_left]
   intro z hzK hzL
   apply hne
-  have hK := hzK.1
-  have hL := hzL.1
-  change (scaledArrivalClock T hT z).count (U : ℝ) = K at hK
-  change (scaledArrivalClock T hT z).count (U : ℝ) = L at hL
-  have hKL : K = L := hK.symm.trans hL
-  subst L
-  cases b <;> cases c <;> simp_all [arrivalCell]
+  refine Prod.ext (hzK.1.symm.trans hzL.1) ?_
+  cases b <;> cases c
+  · rfl
+  · exact (hzK.2 hzL.2).elim
+  · exact (hzL.2 hzK.2).elim
+  · rfl
 
 private lemma not_hasTerminalArrival_of_count_zero (U T : ℝ≥0) (hT : 0 < (T : ℝ))
     (z : QuenchedSample) (hcount : (scaledArrivalClock T hT z).count (U : ℝ) = 0) :
@@ -634,7 +610,6 @@ private lemma not_hasTerminalArrival_of_count_zero (U T : ℝ≥0) (hT : 0 < (T 
   have hnlt := (scaledArrivalClock T hT z).lt_count_of_jumpTime_le hn.le
   rw [hcount] at hnlt
   exact Nat.not_lt_zero n hnlt
-
 
 /-- Positive-horizon strong `J₁` measurability of a clock-subordinated path
 with its fixed continuous drift retained on every interval. -/

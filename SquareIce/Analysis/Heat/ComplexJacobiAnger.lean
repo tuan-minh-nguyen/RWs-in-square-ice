@@ -156,7 +156,6 @@ theorem summable_norm_oneDimHeatKernel_mul_zpow_complex
   have hreal := summable_oneDimHeatKernel_mul_zpow hs hr
   apply hreal.congr
   intro k
-  change oneDimHeatKernel s k * ‖z‖ ^ k = ‖(oneDimHeatKernel s k : ℂ) * z ^ k‖
   rw [norm_mul, norm_zpow, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (oneDimHeatKernel_nonneg hs k)]
 

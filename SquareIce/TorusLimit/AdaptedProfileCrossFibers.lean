@@ -76,7 +76,7 @@ lemma adaptedRawWeight_toSubtype {n : ℕ} [NeZero n]
 lemma fiberKernel_twoPoint_ratio {Ω : Type*} [Fintype Ω]
     (w : Ω → ℝ) (outside : Ω → Ω → Prop) (x y z : Ω)
     (hxy : x ≠ y) (hclass : ∀ t, outside x t ↔ t = x ∨ t = y)
-    (hnorm : w x + w y ≠ 0) :
+    (_hnorm : w x + w y ≠ 0) :
     fiberKernel w outside x z =
       if z = x ∨ z = y then w z / (w x + w y) else 0 := by
   have hsum : fiberNorm w outside x = w x + w y := by
@@ -105,7 +105,7 @@ lemma optionalLowerMass_nonneg {lower upper : Prop} :
 lemma optionalLowerMass_le_one {lower upper : Prop} :
     optionalLowerMass lower upper ≤ 1 := by
   unfold optionalLowerMass
-  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu] <;> norm_num
+  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu]; norm_num
 
 lemma optionalLowerMass_target_le_source {lower upper lower' upper' : Prop}
     (hsource : lower ∨ upper) (htarget : lower' ∨ upper')
@@ -114,13 +114,13 @@ lemma optionalLowerMass_target_le_source {lower upper lower' upper' : Prop}
   unfold optionalLowerMass
   by_cases hl : lower <;> by_cases hu : upper <;>
     by_cases hl' : lower' <;> by_cases hu' : upper' <;>
-    simp_all <;> norm_num
+    simp_all; norm_num
 
 lemma optionalLowerMass_add_swap {lower upper : Prop}
     (hne : lower ∨ upper) :
     optionalLowerMass lower upper + optionalLowerMass upper lower = 1 := by
   unfold optionalLowerMass
-  by_cases hl : lower <;> by_cases hu : upper <;> simp_all <;> norm_num
+  by_cases hl : lower <;> by_cases hu : upper <;> simp_all; norm_num
 
 lemma sum_twoPoint_nested {Ω : Type*} [Fintype Ω]
     (a b : Ω) (hab : a ≠ b) (c d : ℝ) :
@@ -167,7 +167,7 @@ lemma sum_twoPointNorthWestWeight {Ω : Type*} [Fintype Ω]
     intro r _
     by_cases hr : r = (x, x') ∨ r = (x, y') ∨ r = (y, y')
     · simp [hr]
-    · push_neg at hr
+    · push Not at hr
       simp [hr]
   rw [heq, ← Finset.sum_filter, hf]
   have h00 : (x, x') ≠ (x, y') := by
@@ -181,7 +181,7 @@ lemma sum_twoPointNorthWestWeight {Ω : Type*} [Fintype Ω]
     exact hxy (congrArg Prod.fst h)
   rw [Finset.sum_insert (by simp [h00, h01]),
     Finset.sum_insert (by simp [h10]), Finset.sum_singleton]
-  simp [hxy, Ne.symm hxy, hx'y', Ne.symm hx'y']
+  simp [Ne.symm hxy, Ne.symm hx'y']
 
 /-- Exact finite coupling for arbitrary two-point normalized kernels. The
 hypothesis `q ≤ p` is the lower-tail comparison that removes the reversed
@@ -190,7 +190,7 @@ def twoPointNorthWestCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     (wμ wν : Ω → ℝ) (outsideμ outsideν : Ω → Ω → Prop)
     (x y x' y' : Ω) (p q : ℝ)
     (hxy : x ≠ y) (hx'y' : x' ≠ y')
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hqp : q ≤ p)
+    (_hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hqp : q ≤ p)
     (hxx' : x ≤ x') (hxy' : x ≤ y') (hyy' : y ≤ y')
     (hμ : ∀ z, fiberKernel wμ outsideμ x z =
       if z = x then p else if z = y then 1 - p else 0)
@@ -210,13 +210,13 @@ def twoPointNorthWestCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     by_cases hzx : z = x
     · subst z
       rw [hμ x]
-      simp [twoPointNorthWestWeight, hxy, hx'y']
+      simp [twoPointNorthWestWeight, hxy]
       rw [sum_twoPoint_nested x' y' hx'y']
       ring
     · by_cases hzy : z = y
       · subst z
         rw [hμ y]
-        simp [twoPointNorthWestWeight, hxy, Ne.symm hxy, hx'y']
+        simp [twoPointNorthWestWeight, Ne.symm hxy]
       · rw [hμ z]
         simp [twoPointNorthWestWeight, hzx, hzy]
   snd_margin z := by
@@ -224,11 +224,11 @@ def twoPointNorthWestCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     by_cases hzx : z = x'
     · subst z
       rw [hν x']
-      simp [twoPointNorthWestWeight, hxy, hx'y']
+      simp [twoPointNorthWestWeight, hx'y']
     · by_cases hzy : z = y'
       · subst z
         rw [hν y']
-        simp [twoPointNorthWestWeight, hxy, hx'y', Ne.symm hx'y']
+        simp [twoPointNorthWestWeight, Ne.symm hx'y']
         rw [sum_twoPoint_nested x y hxy]
         ring
       · rw [hν z]
@@ -252,8 +252,8 @@ lemma adaptedRawWeight_eq_of_commonNeighbours_ge_two
     {n : ℕ} [NeZero n] {ξ η : NonnegativeTorusHeight n}
     {v u : Vertex n} {m : ℤ} (D : AdaptedBoundaryData n)
     (hm : 2 ≤ m)
-    (hnbr : ∀ w : Vertex n, (torusGraph n).Adj w v → torusHeightAt ξ.1 w = m)
-    (huv : (torusGraph n).Adj u v)
+    (_hnbr : ∀ w : Vertex n, (torusGraph n).Adj w v → torusHeightAt ξ.1 w = m)
+    (_huv : (torusGraph n).Adj u v)
     (hξv : torusHeightAt ξ.1 v = m - 1)
     (hηv : torusHeightAt η.1 v = m + 1)
     (hη : ∀ w : Vertex n, w ≠ v → torusHeightAt η.1 w = torusHeightAt ξ.1 w)
@@ -322,7 +322,7 @@ theorem adaptedRaw_fiberKernel_commonNeighbours_ge_two
     ξ η ζ hne hclass (ne_of_gt hsumpos)]
   by_cases hζξ : ζ = ξ
   · subst ζ
-    simp only [Or.inl, if_pos, ↓reduceIte]
+    simp only [Or.inl, ↓reduceIte]
     by_cases hcondξ : AbsoluteAdaptedCondition D ξ <;>
       by_cases hcondη : AbsoluteAdaptedCondition D η
     · have heq := adaptedRawWeight_eq_of_commonNeighbours_ge_two D hm hnbr huv
@@ -334,13 +334,13 @@ theorem adaptedRaw_fiberKernel_commonNeighbours_ge_two
       field_simp
       ring
     · have hp := (adaptedRawWeight_pos_iff D ξ).mpr hcondξ
-      simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη, ne_of_gt hp]
+      simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη]
     · have hp := (adaptedRawWeight_pos_iff D η).mpr hcondη
-      simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη, ne_of_gt hp]
+      simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη]
     · exact (hsource.elim hcondξ hcondη).elim
   · by_cases hζη : ζ = η
     · subst ζ
-      simp only [Or.inr, if_pos, if_neg hζξ, ↓reduceIte]
+      simp only [Or.inr, if_neg hζξ, ↓reduceIte]
       by_cases hcondξ : AbsoluteAdaptedCondition D ξ <;>
         by_cases hcondη : AbsoluteAdaptedCondition D η
       · have heq := adaptedRawWeight_eq_of_commonNeighbours_ge_two D hm hnbr huv
@@ -352,9 +352,9 @@ theorem adaptedRaw_fiberKernel_commonNeighbours_ge_two
         field_simp
         ring
       · have hp := (adaptedRawWeight_pos_iff D ξ).mpr hcondξ
-        simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη, ne_of_gt hp]
+        simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη]
       · have hp := (adaptedRawWeight_pos_iff D η).mpr hcondη
-        simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη, ne_of_gt hp]
+        simp [adaptedRawWeight, optionalLowerMass, hcondξ, hcondη]
       · exact (hsource.elim hcondξ hcondη).elim
     · simp [hζξ, hζη]
 
@@ -443,7 +443,7 @@ theorem sum_adaptedRawWeight {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
       ∑ ξ : AdaptedProfile n D, adaptedProfileWeight ξ * F ξ.1 := by
   classical
   let P : NonnegativeTorusHeight n → Prop := fun ξ => AbsoluteAdaptedCondition D ξ
-  letI : Fintype (Subtype P) := adaptedProfileFintype n D
+  let : Fintype (Subtype P) := adaptedProfileFintype n D
   have hsub := Finset.sum_subtype (p := P) (F := adaptedProfileFintype n D) (Finset.univ.filter P)
     (fun ξ => by simp only [Finset.mem_filter, Finset.mem_univ, true_and, P])
     (fun ξ => adaptedRawWeight D ξ * F ξ)

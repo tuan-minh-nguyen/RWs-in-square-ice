@@ -153,7 +153,7 @@ theorem integral_capped_pow_le_sum (seed : Lattice) (hseed : OddFace seed)
   have hright : Integrable (fun ω => 1 + ∑ n ∈ Finset.range N,
       (2 : ℝ) ^ ((n + 1) * p) *
         (componentRadiusTail seed ((2 : ℝ) ^ n)).indicator (1 : Environment → ℝ) ω) μ :=
-    (integrable_const 1).add (integrable_finset_sum _ (fun n _hn => hcoef n))
+    (integrable_const 1).add (integrable_finsetSum _ (fun n _hn => hcoef n))
   have hpoint (ω : Environment) :
       (cappedComponentRadius seed ((2 : ℝ) ^ N) ω) ^ p ≤
         1 + ∑ n ∈ Finset.range N,
@@ -218,11 +218,11 @@ theorem integral_capped_pow_le_sum (seed : Lattice) (hseed : OddFace seed)
     _ = 1 + ∑ n ∈ Finset.range N,
         (2 : ℝ) ^ ((n + 1) * p) * μ.real (componentRadiusTail seed ((2 : ℝ) ^ n)) := by
       rw [integral_add (integrable_const 1)
-        (integrable_finset_sum _ (fun n _hn => hcoef n))]
+        (integrable_finsetSum _ (fun n _hn => hcoef n))]
       have huniv : μ.real Set.univ = 1 := by simp
       rw [integral_const, huniv]
       simp only [smul_eq_mul, mul_one,
-        integral_finset_sum _ (fun n _hn => hcoef n), integral_const_mul]
+        integral_finsetSum _ (fun n _hn => hcoef n), integral_const_mul]
       apply congrArg (fun z : ℝ => 1 + z)
       apply Finset.sum_congr rfl
       intro n _hn

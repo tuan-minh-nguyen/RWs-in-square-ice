@@ -11,7 +11,6 @@ first edge. We then apply this result to the root cycle to prove reachability.
 -/
 
 set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 open Set Metric Filter Topology
 namespace SquareIce.TorusLimit
@@ -58,24 +57,30 @@ lemma exists_component_exterior_sides
 lemma exists_common_neighbor_of_dualBoundaryAdj {F : Set Lattice} {u z : Lattice}
     (hd : dualBoundaryAdj F u z) :
     ∃ v ∈ F, OddFace v ∧ Adjacent u v ∧ Adjacent z v := by
-  obtain ⟨huz, hue, _, v, w, hv, hw, hcut, hmid⟩ := hd
-  have hvodd : OddFace v := hv
-  have hwodd : OddFace w := hw
-  obtain ⟨a, ha⟩ := hue
-  obtain ⟨b, hb⟩ := hv
-  have hvw := hcut.1
-  rw [diagonalAdjacent_iff_coords] at huz hvw
-  have hs1 : u.1 + z.1 = v.1 + w.1 := congrArg Prod.fst hmid
-  have hs2 : u.2 + z.2 = v.2 + w.2 := congrArg Prod.snd hmid
-  have hadj : Adjacent u v ∧ Adjacent u w ∧ Adjacent z v ∧ Adjacent z w := by
-    refine ⟨?_, ?_, ?_, ?_⟩
-    all_goals
-      rw [adjacent_iff_coords]
-      rcases huz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-        rcases hvw with ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ | ⟨k1, k2⟩ <;> omega
+  obtain ⟨huz, hue, hze, v, w, hv, hw, hcut, hmid⟩ := hd
+  have adjacent {a b c d : Lattice} (ha : EvenFace a) (hc : OddFace c)
+      (hab : DiagonalAdjacent a b) (hcd : DiagonalAdjacent c d)
+      (hs : a + b = c + d) : Adjacent a c := by
+    have bound {x y u v : ℤ} (hy : y = x + 1 ∨ y = x - 1)
+        (hv : v = u + 1 ∨ v = u - 1) (he : x + y = u + v) :
+        x - 1 ≤ u ∧ u ≤ x + 1 := by omega
+    have hx : a.1 - 1 ≤ c.1 ∧ c.1 ≤ a.1 + 1 := by
+      rw [diagonalAdjacent_iff_coords] at hab hcd
+      exact bound (y := b.1) (v := d.1) (by omega) (by omega) (congrArg Prod.fst hs)
+    have hy : a.2 - 1 ≤ c.2 ∧ c.2 ≤ a.2 + 1 := by
+      rw [diagonalAdjacent_iff_coords] at hab hcd
+      exact bound (y := b.2) (v := d.2) (by omega) (by omega) (congrArg Prod.snd hs)
+    obtain ⟨i, hi⟩ := ha
+    obtain ⟨j, hj⟩ := hc
+    rw [adjacent_iff_coords]
+    omega
   rcases hcut.2 with hvF | hwF
-  · exact ⟨v, hvF.1, hvodd, hadj.1, hadj.2.2.1⟩
-  · exact ⟨w, hwF.1, hwodd, hadj.2.1, hadj.2.2.2⟩
+  · exact ⟨v, hvF.1, hv, adjacent hue hv huz hcut.1 hmid,
+      adjacent hze hv (diagonalAdjacent_symm huz) hcut.1 ((add_comm z u).trans hmid)⟩
+  · have hmid' := hmid.trans (add_comm v w)
+    exact ⟨w, hwF.1, hw, adjacent hue hw huz (diagonalAdjacent_symm hcut.1) hmid',
+      adjacent hze hw (diagonalAdjacent_symm huz) (diagonalAdjacent_symm hcut.1)
+        ((add_comm z u).trans hmid')⟩
 
 namespace PlanarExternalNoncrossing
 

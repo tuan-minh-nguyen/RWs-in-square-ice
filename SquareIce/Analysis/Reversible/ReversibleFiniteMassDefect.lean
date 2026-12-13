@@ -107,7 +107,6 @@ theorem dualEnergy_sub_eq_mass_mul_norm_sq_add_defect {lambda mu : ℝ}
       P.hEnergy mu (x - y) =
           re ⟪((lambda - mu : ℝ) : ℂ) • y, x - y⟫_ℂ := by
         rw [hEnergy]
-        change re ⟪P.H mu (x - y), x - y⟫_ℂ = _
         rw [hdiff]
       _ = re ((starRingEnd ℂ) ((lambda - mu : ℝ) : ℂ) * ⟪y, x - y⟫_ℂ) := by
         rw [inner_smul_left]

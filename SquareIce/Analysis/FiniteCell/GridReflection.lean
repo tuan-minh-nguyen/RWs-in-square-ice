@@ -68,7 +68,7 @@ def reflectEdge : Rect.EdgeField U ≃ₗ[ℝ] Rect.EdgeField U where
     cases e <;> simp [reflectEdgeFunction]
   map_add' F G := by
     funext e
-    cases e <;> simp [reflectEdgeFunction, Rect.edgeField_add_apply] <;> ring
+    cases e <;> simp [reflectEdgeFunction, Rect.edgeField_add_apply]; ring
   map_smul' c F := by
     funext e
     cases e <;> simp [reflectEdgeFunction, Rect.edgeField_smul_apply]
@@ -233,19 +233,19 @@ def reflectDatumAxis : EuclideanSpace ℝ (Fin 2) ≃ₗ[ℝ] EuclideanSpace ℝ
   left_inv p := by
     apply (WithLp.ext_iff 2).mpr
     funext i
-    fin_cases i <;> simp <;> ring
+    fin_cases i <;> simp
   right_inv p := by
     apply (WithLp.ext_iff 2).mpr
     funext i
-    fin_cases i <;> simp <;> ring
+    fin_cases i <;> simp
   map_add' p q := by
     apply (WithLp.ext_iff 2).mpr
     funext i
-    fin_cases i <;> simp <;> ring
+    fin_cases i <;> simp; ring
   map_smul' c p := by
     apply (WithLp.ext_iff 2).mpr
     funext i
-    fin_cases i <;> simp <;> ring
+    fin_cases i <;> simp
 
 @[simp] lemma reflectDatumAxis_zero (p : EuclideanSpace ℝ (Fin 2)) :
     (reflectDatumAxis p).ofLp 0 = -p.ofLp 0 := rfl

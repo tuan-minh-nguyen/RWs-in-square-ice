@@ -22,7 +22,7 @@ lemma sym2_map_injective' {α β : Type*} {f : α → β} (hf : Function.Injecti
   | _ x y =>
     induction t using Sym2.inductionOn with
     | _ z w =>
-      simp only [Sym2.map_pair_eq, Sym2.eq_iff]
+      simp only [Sym2.map_mk, Sym2.eq_iff]
       intro h
       rcases h with h | h
       · exact Or.inl ⟨hf h.1, hf h.2⟩
@@ -81,8 +81,8 @@ theorem card_vertices_le_edges_add_components {V : Type*} [Finite V]
     (G : SimpleGraph V) :
     Nat.card V ≤ Nat.card G.edgeSet + Nat.card G.ConnectedComponent := by
   classical
-  letI := Fintype.ofFinite V
-  letI := Fintype.ofFinite G.ConnectedComponent
+  let := Fintype.ofFinite V
+  let := Fintype.ofFinite G.ConnectedComponent
   calc
     Nat.card V = ∑ c : G.ConnectedComponent, Nat.card c := by
       rw [← Nat.card_sigma]
@@ -124,7 +124,7 @@ def componentBridge (A B : SimpleGraph V) :
     | _, _ => False
   symm := ⟨by
     intro x y h
-    cases x <;> cases y <;> simpa using h⟩
+    cases x <;> cases y <;> exact h⟩
   loopless := ⟨by
     intro x
     cases x <;> simp⟩
@@ -273,14 +273,14 @@ theorem card_components_add_le_card_inter_add_card_union [Finite V] (A B : Simpl
     Nat.card A.ConnectedComponent + Nat.card B.ConnectedComponent ≤
       Nat.card (A ⊓ B).ConnectedComponent + Nat.card (A ⊔ B).ConnectedComponent := by
   classical
-  letI := Fintype.ofFinite V
-  letI : Finite A.ConnectedComponent := finite_connectedComponent A
-  letI : Finite B.ConnectedComponent := finite_connectedComponent B
-  letI : Finite (A ⊓ B).ConnectedComponent := finite_connectedComponent (A ⊓ B)
-  letI : Finite (A ⊔ B).ConnectedComponent := finite_connectedComponent (A ⊔ B)
-  letI : Finite (A.ConnectedComponent ⊕ B.ConnectedComponent) := Finite.instSum
+  let := Fintype.ofFinite V
+  let : Finite A.ConnectedComponent := finite_connectedComponent A
+  let : Finite B.ConnectedComponent := finite_connectedComponent B
+  let : Finite (A ⊓ B).ConnectedComponent := finite_connectedComponent (A ⊓ B)
+  let : Finite (A ⊔ B).ConnectedComponent := finite_connectedComponent (A ⊔ B)
+  let : Finite (A.ConnectedComponent ⊕ B.ConnectedComponent) := Finite.instSum
   let G := componentBridge A B
-  letI : Finite G.ConnectedComponent := finite_connectedComponent G
+  let : Finite G.ConnectedComponent := finite_connectedComponent G
   have hcard := card_vertices_le_edges_add_components G
   have hedge : Nat.card G.edgeSet ≤ Nat.card (A ⊓ B).ConnectedComponent :=
     Nat.card_le_card_of_surjective (interComponentToBridgeEdge A B)

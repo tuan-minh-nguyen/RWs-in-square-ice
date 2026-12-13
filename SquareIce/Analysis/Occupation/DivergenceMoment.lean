@@ -5,7 +5,6 @@ import SquareIce.Analysis.Occupation.OccupationMeasurable
 /-! # Divergence estimates on the common sequence of grids -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 950000
 
 open MeasureTheory Set Filter
 open scoped ENNReal
@@ -56,8 +55,9 @@ theorem common_divergence_second_moment {u : ℝ} (hu : 0 ≤ u) :
       measurable_fst.prodMk (measurable_pi_lambda _ (fun _ => measurable_snd))
     have hG : Measurable G := Finset.measurable_sum _ fun i _ =>
       ((hm i).comp (measurePreserving_augmentedCellJointTranslate D (U n) _).measurable).sub (hm i)
-    exact (measurable_commonOccupation L (hG.comp (measurable_commonProjection L n)) 0 u).comp
-      (hι.prodMap measurable_id)
+    have h := (measurable_commonOccupation L (hG.comp (measurable_commonProjection L n)) 0 u).comp
+      (hι.prodMap (measurable_id (α := QuenchedSpace)))
+    exact h
   have hπ := measurePreserving_commonProjectionPath D U n 0
   have hρ := measurePreserving_phaseOffsetPath D (U n) ho ho' 0
   have hT : (∫⁻ q, ENNReal.ofReal (commonOccupation U (commonDivergence U F) q.1 0 u q.2 ^ 2)

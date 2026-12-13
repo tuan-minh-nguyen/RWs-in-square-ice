@@ -91,9 +91,9 @@ theorem cellPotentialMaxSq_le (U : Rect) (hU : U.m = U.n)
     apply (sq_le_sq₀ (abs_nonneg _) hH).mp
     rw [sq_abs,hH2]
     exact Finset.le_sup' (fun z : Face U => g z^2) (Finset.mem_univ z)
-  have hs0 : 0 ≤ s := by linarith
+  have hs0 : 0 ≤ s := zero_le_one.trans hs
   have hsrc : (2*s+2*H*2)^2 ≤ 32*(s^2+H^2) := by
-    nlinarith [sq_nonneg (2*s-4*H)]
+    linarith only [sq_nonneg (2*s-4*H), sq_nonneg s]
   have hE := localCellEnergy_nonneg U g P
   obtain ⟨x,_,hx⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ)
     Finset.univ_nonempty (fun x : Vertex U =>
@@ -153,7 +153,7 @@ theorem exists_nativeCellPotentialMaxSq_four_bound
   have hB : 0 ≤ B := by
     change 0 ≤ K * (U.m : ℝ)^8
     exact mul_nonneg hK.le (by positivity)
-  have hs0 : 0 ≤ s := by linarith
+  have hs0 : 0 ≤ s := zero_le_one.trans hs
   have hgood := ae_nativeCellFace_adjacent_abs_le_one D hfinite N U
   have hjoint : ∀ᵐ a ∂μ, ∀ θ : GridOffset U, ∀ z w : Face U,
       (z.1 = w.1 ∧ z.2.val+1 = w.2.val) ∨
@@ -249,7 +249,7 @@ theorem exists_nativeCellBaseDensities_sq_bound
       vertexInner U (cellBaseResidualDensity U g P s) (cellBaseResidualDensity U g P s)
   let e : (Face U → ℝ) → ℝ := fun g => localCellEnergy U g P ^ 2
   let h : (Face U → ℝ) → ℝ := fun g => cellFaceMaxSq U g ^ 2
-  have hspos : 0 < s := by linarith
+  have hspos : 0 < s := zero_lt_one.trans_le hs
   have hs4 : 0 < s^4 := pow_pos hspos _
   have hpoint (g : Face U → ℝ) :
       f g ≤ 1024*(1+(s^4)⁻¹*h g+s^4*e g) := by
@@ -275,7 +275,8 @@ theorem exists_nativeCellBaseDensities_sq_bound
         rw [he] at hsq
         linarith only [hsq]
       have h2 : (s^2+H^2)^2 ≤ 2*(s^4+(H^2)^2) := by
-        nlinarith [sq_nonneg (s^2-H^2)]
+        rw [show s ^ 4 = (s ^ 2) ^ 2 by ring]
+        exact add_sq_le
       have h3 := div_le_div_of_nonneg_right h2 hs4.le
       have h4 : 2*(s^4+(H^2)^2)/s^4 = 2*(1+(s^4)⁻¹*(H^2)^2) := by
         field_simp [hspos.ne']
@@ -395,10 +396,10 @@ theorem nonnegative_triple_le_fourth_second {a b c : ℝ}
     (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hc : 0 ≤ c) :
     a*b*c ≤ (a^4+b^4+2*c^2)/4 := by
   have h1 : 2*(a*b)*c ≤ (a*b)^2+c^2 :=
-    by nlinarith only [sq_nonneg (a*b-c)]
+    by linarith only [sq_nonneg (a*b-c)]
   have h2 : 2*(a*b)^2 ≤ a^4+b^4 :=
-    by nlinarith only [sq_nonneg (a^2-b^2)]
-  nlinarith only [h1,h2]
+    by linarith only [sq_nonneg (a^2-b^2)]
+  linarith only [h1,h2]
 
 /-- The actual two physical currents, with the second divided by s. -/
 def nativeCellCurrentSq (U : Rect) (g : Face U → ℝ) (P : Datum2) (s : ℝ) : ℝ :=
@@ -440,8 +441,8 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
   let b := (1+V^2)/(r^2*s^6)
   let c := X/s^2
   have hr : 1 ≤ r := by dsimp [r]; exact_mod_cast U.hm
-  have hrpos : 0 < r := by linarith
-  have hspos : 0 < s := by linarith
+  have hrpos : 0 < r := zero_lt_one.trans_le hr
+  have hspos : 0 < s := zero_lt_one.trans_le hs
   have hH : 0 ≤ H := Real.sqrt_nonneg _
   have hV : 0 ≤ V := Real.sqrt_nonneg _
   have hH2 : H^2 = cellFaceMaxSq U g := Real.sq_sqrt (cellFaceMaxSq_nonneg U g)
@@ -456,29 +457,29 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
     (by positivity : 0 ≤ 160*(1+H)*(1+V)*(‖F‖+‖R‖)+4*s*V)).mpr h
   have h1 : ‖D‖^2+‖G‖^2 ≤
       2*(160*(1+H)*(1+V)*(‖F‖+‖R‖))^2+2*(4*s*V)^2 := by
-    nlinarith only [hsq,mul_nonneg (norm_nonneg D) (norm_nonneg G),
+    linarith only [hsq,mul_nonneg (norm_nonneg D) (norm_nonneg G),
       sq_nonneg (160*(1+H)*(1+V)*(‖F‖+‖R‖)-4*s*V)]
-  have h2 : (1+H)^2 ≤ 2*(1+H^2) := by nlinarith [sq_nonneg (H-1)]
-  have h3 : (1+V)^2 ≤ 2*(1+V^2) := by nlinarith [sq_nonneg (V-1)]
-  have h4 : (‖F‖+‖R‖)^2 ≤ 2*X := by
-    change _ ≤ 2*(‖F‖^2+‖R‖^2)
-    nlinarith [sq_nonneg (‖F‖-‖R‖)]
+  have h2 : (1+H)^2 ≤ 2*(1+H^2) := by
+    simpa only [one_pow] using (add_sq_le (a := (1 : ℝ)) (b := H))
+  have h3 : (1+V)^2 ≤ 2*(1+V^2) := by
+    simpa only [one_pow] using (add_sq_le (a := (1 : ℝ)) (b := V))
+  have h4 : (‖F‖+‖R‖)^2 ≤ 2*X := add_sq_le
   have hprod := mul_le_mul
     (mul_le_mul h2 h3 (sq_nonneg _) (by positivity))
     h4 (sq_nonneg _) (by positivity)
   have h5 : ‖D‖^2+‖G‖^2 ≤
       409600*(1+H^2)*(1+V^2)*X+32*s^2*V^2 := by
-    nlinarith only [h1,hprod]
+    linarith only [h1,hprod]
   have habc := nonnegative_triple_le_fourth_second ha hb hc
   have hnorm : (1+H^2)*(1+V^2)*X = r^2*s^14*(a*b*c) := by
     dsimp [a,b,c]
     field_simp [hrpos.ne',hspos.ne']
   have hb4 : b ≤ 1+b^4 := by
     by_cases hle : b ≤ 1
-    · linarith [pow_nonneg hb 4]
+    · exact le_add_of_le_of_nonneg hle (pow_nonneg hb 4)
     · have hh : b^1 ≤ b^4 := pow_le_pow_right₀ (le_of_lt (lt_of_not_ge hle)) (by decide)
       rw [pow_one] at hh
-      linarith
+      exact le_add_of_nonneg_of_le zero_le_one hh
   have hscale : s^8 ≤ s^14 := pow_le_pow_right₀ hs (by decide)
   have hv : s^2*V^2 ≤ r^2*s^14*(1+b^4) := by
     have hbase : s^2*V^2 ≤ r^2*s^8*b := by
@@ -486,7 +487,7 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
       have he : r^2*s^8*((1+V^2)/(r^2*s^6)) = s^2*(1+V^2) := by
         field_simp [hrpos.ne',hspos.ne']
       rw [he]
-      nlinarith only [sq_nonneg s]
+      linarith only [sq_nonneg s]
     calc
       _ ≤ r^2*s^8*b := hbase
       _ ≤ r^2*s^14*b := mul_le_mul_of_nonneg_right
@@ -496,13 +497,13 @@ theorem nativeCellCurrentSq_le_normalized (U : Rect) (g : Face U → ℝ)
   have hmain := mul_le_mul_of_nonneg_left habc hmul
   have h5' : ‖D‖^2+‖G‖^2 ≤ 409600*(r^2*s^14*(a*b*c))+32*s^2*V^2 := by
     rw [← hnorm]
-    nlinarith only [h5]
+    linarith only [h5]
   have hres : ‖D‖^2+‖G‖^2 ≤
       524288*r^2*s^14*(1+a^4+b^4+c^2) := by
     have hnonA := mul_nonneg hmul (pow_nonneg ha 4)
     have hnonB := mul_nonneg hmul (pow_nonneg hb 4)
     have hnonC := mul_nonneg hmul (sq_nonneg c)
-    nlinarith only [h5',hmain,hv,hmul,hnonA,hnonB,hnonC]
+    linarith only [h5',hmain,hv,hmul,hnonA,hnonB,hnonC]
   change nativeCellCurrentSq U g P s ≤ _
   change ‖D‖^2+‖G‖^2 ≤ _
   dsimp only [a,b,c] at hres
@@ -547,8 +548,8 @@ theorem exists_nativeCellCurrentSq_bound
   let b : (Face U → ℝ) → ℝ := fun g => ((1+cellPotentialMaxSq U g P)/(r^2*s^6))^4
   let c : (Face U → ℝ) → ℝ := fun g => (localCellEnergy U g P/s^2)^2
   have hr : 1 ≤ r := by dsimp [r]; exact_mod_cast U.hm
-  have hrpos : 0 < r := by linarith
-  have hspos : 0 < s := by linarith
+  have hrpos : 0 < r := zero_lt_one.trans_le hr
+  have hspos : 0 < s := zero_lt_one.trans_le hs
   have hE : (∫ ω, X (A.toFun ω) ∂μ) ≤ CE*s^4 :=
     henergy N U P s hs hN hp hq
   have hH : (∫ ω, H (A.toFun ω) ∂μ) ≤ CH*(N+1:ℝ)^12 :=

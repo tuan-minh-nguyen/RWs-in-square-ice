@@ -63,7 +63,7 @@ lemma heatBathStep_nonneg (μ : PositiveFiniteLaw Ω) {outside : Ω → Ω → P
   intro x _
   exact mul_nonneg (hsource x) (fiberKernel_nonneg μ hrefl x y)
 
-lemma iterateUpdates_nonneg (μ : PositiveFiniteLaw Ω)
+lemma iterateUpdates_nonneg {ι Ω : Type*} [Fintype ι] [Fintype Ω] (μ : PositiveFiniteLaw Ω)
     {outside : ι → Ω → Ω → Prop} (hrefl : ∀ v x, outside v x x)
     (schedule : ℕ → ι) {source : Ω → ℝ} (hsource : ∀ x, 0 ≤ source x) :
     ∀ n y, 0 ≤ iterateUpdates μ.weight outside schedule source n y := by
@@ -86,7 +86,7 @@ lemma sum_heatBathStep (μ : PositiveFiniteLaw Ω) {outside : Ω → Ω → Prop
       rw [Finset.mul_sum]
     _ = ∑ x, source x := by simp [sum_fiberKernel μ hrefl]
 
-lemma sum_iterateUpdates (μ : PositiveFiniteLaw Ω)
+lemma sum_iterateUpdates {ι Ω : Type*} [Fintype ι] [Fintype Ω] (μ : PositiveFiniteLaw Ω)
     {outside : ι → Ω → Ω → Prop} (hrefl : ∀ v x, outside v x x)
     (schedule : ℕ → ι) (source : Ω → ℝ) (n : ℕ) :
     (∑ y, iterateUpdates μ.weight outside schedule source n y) = ∑ x, source x := by
@@ -164,7 +164,7 @@ theorem iterateUpdates_pointMass_pos_iff_reachable
 
 /-- A reachable state remains reachable at every later time, by taking a
 one-site heat-bath self-loop. -/
-lemma UpdateReachable.of_le
+lemma UpdateReachable.of_le {ι Ω : Type*} [Fintype ι] [Fintype Ω]
     {outside : ι → Ω → Ω → Prop} (hrefl : ∀ v x, outside v x x)
     {schedule : ℕ → ι} {n m : ℕ} {x y : Ω}
     (h : UpdateReachable schedule outside n x y) (hnm : n ≤ m) :
@@ -330,7 +330,8 @@ lemma heatBathStep_l1Dist_le (μ : PositiveFiniteLaw Ω)
 
 /-- Distance to the stationary law is nonincreasing in actual time, so it
 suffices to prove convergence along a cofinal sequence of blocks. -/
-lemma iterateUpdates_l1Dist_antitone (μ : PositiveFiniteLaw Ω)
+lemma iterateUpdates_l1Dist_antitone {ι Ω : Type*} [Fintype ι] [Fintype Ω]
+    (μ : PositiveFiniteLaw Ω)
     {outside : ι → Ω → Ω → Prop}
     (hrefl : ∀ v x, outside v x x)
     (hsymm : ∀ v {x y}, outside v x y → outside v y x)
@@ -353,7 +354,7 @@ lemma iterateUpdates_l1Dist_antitone (μ : PositiveFiniteLaw Ω)
 /-- Linearity of the finite-time law in its source.  The row for coordinate
 `x` is precisely the chain started at `pointMass x`. -/
 lemma iterateUpdates_eq_sum_pointMass (μ : PositiveFiniteLaw Ω)
-    {outside : ι → Ω → Ω → Prop} (hrefl : ∀ v x, outside v x x)
+    {outside : ι → Ω → Ω → Prop} (_hrefl : ∀ v x, outside v x x)
     (schedule : ℕ → ι) (source : Ω → ℝ) (n : ℕ) (y : Ω) :
     iterateUpdates μ.weight outside schedule source n y =
       ∑ x, source x * iterateUpdates μ.weight outside schedule (pointMass x) n y := by
@@ -403,7 +404,7 @@ lemma iterateUpdates_add (μ : PositiveFiniteLaw Ω)
 
 /-- A period also holds at every multiple of that period, with an arbitrary
 offset. -/
-lemma schedule_mul_add_of_period {schedule : ℕ → ι} {T : ℕ}
+lemma schedule_mul_add_of_period {ι : Type*} [Fintype ι] {schedule : ℕ → ι} {T : ℕ}
     (hperiod : ∀ k, schedule (k + T) = schedule k) :
     ∀ m k, schedule (m * T + k) = schedule k := by
   intro m
@@ -487,7 +488,7 @@ lemma l1Dist_pointMass_mul_period_le (μ : PositiveFiniteLaw Ω)
     l1Dist (iterateUpdates μ.weight outside schedule (pointMass x) (k * L))
       μ.weight ≤ (1 - (Fintype.card Ω : ℝ) * δ) ^ k *
         l1Dist (pointMass x) μ.weight := by
-  letI : Nonempty Ω := ⟨x⟩
+  let : Nonempty Ω := ⟨x⟩
   let c : ℝ := 1 - (Fintype.card Ω : ℝ) * δ
   have hc : 0 ≤ c := one_sub_card_mul_nonneg
     (finiteStochasticKernel_iterateUpdates_pointMass μ hrefl schedule L) hδ
@@ -539,7 +540,7 @@ theorem tendsto_l1Dist_pointMass_of_period_of_minorization
     Tendsto (fun n => l1Dist
       (iterateUpdates μ.weight outside schedule (pointMass x) n) μ.weight)
       atTop (𝓝 0) := by
-  letI : Nonempty Ω := ⟨x⟩
+  let : Nonempty Ω := ⟨x⟩
   let c : ℝ := 1 - (Fintype.card Ω : ℝ) * δ
   have hc : 0 ≤ c := one_sub_card_mul_nonneg
     (finiteStochasticKernel_iterateUpdates_pointMass μ hrefl schedule L) hδ
@@ -575,7 +576,7 @@ theorem tendsto_l1Dist_pointMass_of_period_of_blockPos
     Tendsto (fun n => l1Dist
       (iterateUpdates μ.weight outside schedule (pointMass x) n) μ.weight)
       atTop (𝓝 0) := by
-  letI : Nonempty Ω := ⟨x⟩
+  let : Nonempty Ω := ⟨x⟩
   obtain ⟨δ, hδpos, hδ⟩ := exists_uniform_lowerBound hblock
   exact tendsto_l1Dist_pointMass_of_period_of_minorization
     μ hrefl hsymm htrans hL hperiod x hδpos hδ

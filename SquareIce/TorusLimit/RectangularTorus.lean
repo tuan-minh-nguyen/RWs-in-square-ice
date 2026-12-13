@@ -323,7 +323,7 @@ lemma rectUniformMeasure_map_equiv (M L : ℕ) [NeZero M] [NeZero L]
     Measure.map e (rectUniformMeasure M L) = rectUniformMeasure M L := by
   classical
   ext s hs
-  letI := Fintype.ofFinite s
+  let := Fintype.ofFinite s
   rw [Measure.map_apply Measurable.of_discrete hs]
   simp only [rectUniformMeasure_apply]
   have he : (e ⁻¹' s : Set (RectIceEnvironment M L)) ≃ s :=
@@ -436,7 +436,7 @@ theorem rectUniformMeasure_square (n : ℕ) [NeZero n] :
       uniformMeasure n := by
   classical
   ext s hs
-  letI := Fintype.ofFinite s
+  let := Fintype.ofFinite s
   rw [Measure.map_apply Measurable.of_discrete hs]
   simp only [rectUniformMeasure_apply, uniformMeasure_apply]
   have he : ((squareIceEnvironmentEquiv n) ⁻¹' s : Set (RectIceEnvironment n n)) ≃ s :=

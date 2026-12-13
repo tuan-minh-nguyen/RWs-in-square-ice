@@ -96,7 +96,7 @@ lemma hasDerivAt_cos_pi_mul (x : ℝ) :
     first | rfl | ring
 
 /-- Exact second radial derivative in the first coordinate. -/
-lemma hasDerivAt_b1A2LowCutoffRho_xx (x y : ℝ) :
+lemma hasDerivAt_b1A2LowCutoffRho_xx (x _y : ℝ) :
     HasDerivAt
       (fun t : ℝ => 2 * Real.pi * Real.sin (Real.pi * t) *
         Real.cos (Real.pi * t))
@@ -108,7 +108,7 @@ lemma hasDerivAt_b1A2LowCutoffRho_xx (x y : ℝ) :
     first | rfl | (funext t; simp only [Pi.mul_apply]; ring) | ring
 
 /-- Exact third radial derivative in the first coordinate. -/
-lemma hasDerivAt_b1A2LowCutoffRho_xxx (x y : ℝ) :
+lemma hasDerivAt_b1A2LowCutoffRho_xxx (x _y : ℝ) :
     HasDerivAt
       (fun t : ℝ => 2 * Real.pi ^ 2 *
         (Real.cos (Real.pi * t) ^ 2 - Real.sin (Real.pi * t) ^ 2))
@@ -117,7 +117,7 @@ lemma hasDerivAt_b1A2LowCutoffRho_xxx (x y : ℝ) :
     ((hasDerivAt_sin_pi_mul x).pow 2)).const_mul (2 * Real.pi ^ 2)
   simp only [pow_one, Nat.cast_ofNat, Nat.reduceSub] at h
   convert h using 1 <;>
-    first | rfl | (funext t; simp only [Pi.pow_apply, Pi.sub_apply]; ring) | ring
+    first | rfl | ring
 
 lemma b1A2LowCutoffRho_xxx_eq (x : ℝ) :
     -8 * Real.pi ^ 3 * Real.sin (Real.pi * x) * Real.cos (Real.pi * x) =
@@ -262,7 +262,7 @@ lemma partialXX_b1A2LowDyadicCutoff_eq_zero_of_outer (j : ℕ) {x y : ℝ}
     rw [← iteratedDeriv_one]
     exact h1
   rw [partialXX_b1A2LowDyadicCutoff_formula]
-  simp only [h2, h1', zero_mul, mul_zero, add_zero, neg_zero, Complex.ofReal_zero]
+  simp only [h2, h1', zero_mul, add_zero, neg_zero, Complex.ofReal_zero]
 
 /-- Pointwise second cutoff derivative bound, with arbitrary proved majorants
 for the first two scalar transition derivatives. -/
@@ -405,7 +405,7 @@ lemma norm_partialXX_b1A2LowDyadicCutoff_sub_le_of_mem_annulus {C1 C2 : ℝ}
     · have h := norm_partialXX_b1A2LowDyadicCutoff_le_of_shell
         hC10 hC20 hC1 hC2 (j + 1) hn
       rw [show (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialXX_b1A2LowDyadicCutoff_eq_zero_of_outer (j + 1)
         (lt_of_not_ge hn)
       rw [hzero, norm_zero]
@@ -549,7 +549,7 @@ lemma norm_partialXXX_b1A2LowDyadicCutoff_sub_le_of_mem_annulus {C1 C2 C3 : ℝ}
     · have h := norm_partialXXX_b1A2LowDyadicCutoff_le_of_shell
         hC10 hC20 hC30 hC1 hC2 hC3 (j + 1) hn
       rw [show (2 : ℝ) ^ (j + 1) = 2 * (2 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialXXX_b1A2LowDyadicCutoff_eq_zero_of_outer (j + 1)
         (lt_of_not_ge hn)
       rw [hzero, norm_zero]
@@ -818,7 +818,7 @@ lemma b1A2ThirdCutoffCorrectionXXXDyadicResidual_eq_zero_of_not_mem_annulus
     partialXXX_b1A2LowDyadicCutoff_sub_eq_zero_of_not_mem_annulus j hx, mul_zero]
 
 lemma smoothPeriodicLow_b1A2ThirdCutoffCorrectionXXXDyadicResidual_periodic
-    {μ : ℝ} (hμ : 0 < μ) (j : ℕ) :
+    {μ : ℝ} (_hμ : 0 < μ) (j : ℕ) :
     (∀ y, Function.Periodic
       (fun x => b1A2ThirdCutoffCorrectionXXXDyadicResidual μ j x y) 1) ∧
     (∀ x, Function.Periodic
@@ -866,7 +866,7 @@ theorem norm_b1A2ThirdCutoffCorrectionXXXDyadicResidual_le {C1 C2 C3 μ : ℝ}
     (hC2 : ∀ t, |iteratedDeriv 2 Real.smoothTransition t| ≤ C2)
     (hC3 : ∀ t, |iteratedDeriv 3 Real.smoothTransition t| ≤ C3)
     (hμ : 0 < μ) (j : ℕ) {x y : ℝ}
-    (hx : |x| ≤ b1A2LowCoreAreaRadius j) (hy : |y| ≤ b1A2LowCoreAreaRadius j) :
+    (_hx : |x| ≤ b1A2LowCoreAreaRadius j) (_hy : |y| ≤ b1A2LowCoreAreaRadius j) :
     ‖b1A2ThirdCutoffCorrectionXXXDyadicResidual μ j x y‖ ≤
       18 * (192 * C3 + 192 * C2 + 16 * C1) * Real.sqrt 3 * Real.pi ^ 3 *
         ((2 : ℝ) ^ j) ^ 3 := by

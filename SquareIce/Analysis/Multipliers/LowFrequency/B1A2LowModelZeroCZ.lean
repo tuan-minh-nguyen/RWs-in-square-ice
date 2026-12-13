@@ -162,7 +162,7 @@ lemma twoIndex_realVol_pos {x y : TwoIndex} (hxy : x ≠ y) : 0 < Real.vol x y :
 
 /-- Numerical off-diagonal decay supplies Carleson's fixed size estimate. -/
 theorem norm_convolutionCZKernel_le_cK_div_vol_of_decay
-    (K : TwoIndex → ℂ) {A : ℝ} (hA : 0 ≤ A) (hAcap : 9 * A ≤ (C_K 4 : ℝ))
+    (K : TwoIndex → ℂ) {A : ℝ} (_hA : 0 ≤ A) (hAcap : 9 * A ≤ (C_K 4 : ℝ))
     (hK : ∀ n ≠ 0, ‖K n‖ * dist n 0 ^ 2 ≤ A) (x y : TwoIndex) :
     ‖convolutionCZKernel K x y‖ ≤ C_K 4 / Real.vol x y := by
   by_cases hxy : x = y

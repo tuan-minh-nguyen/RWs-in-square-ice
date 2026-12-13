@@ -505,7 +505,7 @@ theorem hasStrongType_one_one_kernelConvolution_of_summable
     {K : TwoIndex → ℂ} (hK : Summable K) :
     HasStrongType (kernelConvolution K) 1 1 Measure.count Measure.count
       (ENNReal.ofReal (∑' n : TwoIndex, ‖K n‖)) := by
-  letI : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨le_rfl⟩
+  let : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨le_rfl⟩
   exact SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_of_summable 1 hK
 
 

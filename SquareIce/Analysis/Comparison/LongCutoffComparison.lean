@@ -72,7 +72,7 @@ theorem exists_integral_cutoffComparison_errors_le :
           C * ((3 * a + 3 : ℕ) : ℝ) * ((U.m : ℝ) + U.n + 1) / area U *
             (1 + ((a : ℝ)⁻¹) ^ 2 * μ⁻¹) * ‖ψ‖ ^ 2 + 2 * M := by
   let A := ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ * streamGradientMassUniformConstant (2 : ℝ≥0)
-  letI : Fact (1 ≤ ((2 : ℝ≥0) : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : Fact (1 ≤ ((2 : ℝ≥0) : ℝ≥0∞)) := ⟨by norm_num⟩
   let B := 4 + A
   let C := (8 * Real.sqrt Real.pi) ^ 2
   let K := A ^ 2 + B ^ 2 + 2 * C + 1

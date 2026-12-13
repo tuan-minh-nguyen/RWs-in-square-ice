@@ -72,7 +72,7 @@ lemma horizontal_gradient_single_sum (U : Rect) (J : Rect.EdgeField U) (v : Rect
             exact h1.trans h2.symm
         · simp [fA, hp]
       rw [hsum]
-      simp only [h0, ↓reduceIte]
+      simp only [h0]
       rw [show fA a = Rect.coordWeight U.n v.2 * J (Sum.inl a) from by
         simp only [fA, ha, if_pos]
         ring]
@@ -112,7 +112,7 @@ lemma horizontal_gradient_single_sum (U : Rect) (J : Rect.EdgeField U) (v : Rect
             exact h1.trans h2.symm
         · simp [fB, hp]
       rw [hsum]
-      simp only [h1, ↓reduceIte]
+      simp only [h1]
       rw [show fB b = Rect.coordWeight U.n v.2 * J (Sum.inl b) from by
         simp only [fB, hb, if_pos]
         ring]
@@ -326,12 +326,10 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
           datumConstant U (WithLp.snd P) (Sum.inl e) = (WithLp.snd P).ofLp 0 := rfl
       have datum_v (e : Rect.VEdge U) :
           datumConstant U (WithLp.snd P) (Sum.inr e) = (WithLp.snd P).ofLp 1 := rfl
-      simp [gridVertex, localVertexCoordinate, localFaceCoordinate, hb0, hb1,
-        U.hm, U.hn, localCoordinate_lt] at hc
-      simp [vw, localVertexCoordinate, localFaceCoordinate, hb0, hb1, U.hm, U.hn,
-        localCoordinate_sub_one_of_zero] at hw
-      simp [vs, localVertexCoordinate, localFaceCoordinate, hb0, hb1, U.hm, U.hn,
-        localCoordinate_sub_one_of_zero] at hs
+      simp [gridVertex, localVertexCoordinate, hb0, hb1,
+        U.hm, U.hn] at hc
+      simp [vw, localVertexCoordinate, hb1, U.hm, U.hn] at hw
+      simp [vs, localVertexCoordinate, hb0, U.hm, U.hn] at hs
       simp [vsw, U.hm, U.hn] at hsw
       simp only [edge_sub, datum_h, datum_v, J] at hc hw hs hsw
       unfold currentDivergenceData tiledFluxData tiledHorizontalFluxData tiledVerticalFluxData
@@ -362,15 +360,15 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
           datumConstant U (WithLp.snd P) (Sum.inl e) = (WithLp.snd P).ofLp 0 := rfl
       have datum_v (e : Rect.VEdge U) :
           datumConstant U (WithLp.snd P) (Sum.inr e) = (WithLp.snd P).ofLp 1 := rfl
-      simp [gridVertex, localVertexCoordinate, localFaceCoordinate, hb0, hb1, hk1,
-        hlt0, hlt1, U.hm, localCoordinate_sub_one_of_ne_zero] at hc
-      simp [vw, localVertexCoordinate, localFaceCoordinate, hb0, hb1, hk1, hlt0, hlt1,
-        U.hm, localCoordinate_sub_one_of_ne_zero, localCoordinate_sub_one_of_zero] at hw
+      simp [gridVertex, localVertexCoordinate, hb0, hk1,
+        hlt1, U.hm] at hc
+      simp [vw, localVertexCoordinate, hk1, hlt1,
+        U.hm] at hw
       simp only [edge_sub, datum_h, datum_v, J] at hc hw
       unfold currentDivergenceData tiledFluxData tiledHorizontalFluxData tiledVerticalFluxData
       simp only [hd1, hdW]
       simp [step, hb0, hb1, gridHEdge, gridVEdge, localVertexCoordinate,
-        localFaceCoordinate, cellTopHEdge, cellRightVEdge,
+        localFaceCoordinate, cellRightVEdge,
         localCoordinate_sub_one_of_ne_zero, localCoordinate_sub_one_of_zero]
       linear_combination -hc - hw
 
@@ -397,16 +395,14 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
           datumConstant U (WithLp.snd P) (Sum.inl e) = (WithLp.snd P).ofLp 0 := rfl
       have datum_v (e : Rect.VEdge U) :
           datumConstant U (WithLp.snd P) (Sum.inr e) = (WithLp.snd P).ofLp 1 := rfl
-      simp [gridVertex, localVertexCoordinate, localFaceCoordinate, hb0, hb1, hk0,
-        hlt0, hlt1, U.hn, localCoordinate_sub_one_of_ne_zero] at hc
-      simp [vs, localVertexCoordinate, localFaceCoordinate, hb0, hb1, hk0, hlt0, hlt1,
-        U.hn, localCoordinate_sub_one_of_ne_zero, localCoordinate_sub_one_of_zero] at hs
+      simp [gridVertex, localVertexCoordinate, hb1, hk0,
+        hlt0, U.hn] at hc
+      simp [vs, localVertexCoordinate, hk0, hlt0, U.hn] at hs
       simp only [edge_sub, datum_h, datum_v, J] at hc hs
       unfold currentDivergenceData tiledFluxData tiledHorizontalFluxData tiledVerticalFluxData
       simp only [hd0, hdS]
       simp [step, hb0, hb1, gridHEdge, gridVEdge, localVertexCoordinate,
-        localFaceCoordinate, cellTopHEdge, cellRightVEdge,
-        localCoordinate_sub_one_of_ne_zero, localCoordinate_sub_one_of_zero]
+        localFaceCoordinate, cellTopHEdge, localCoordinate_sub_one_of_ne_zero, localCoordinate_sub_one_of_zero]
       linear_combination -hc - hs
     · have hc := solZero_balance U (datumConstant U (WithLp.snd P) - J x)
         (hmem x) (gridVertex U θ x)
@@ -424,9 +420,8 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
       have hk1 : 0 < localCoordinate θ.2 x.2 := Nat.pos_of_ne_zero hb1
       have hlt0 := localCoordinate_lt θ.1 x.1
       have hlt1 := localCoordinate_lt θ.2 x.2
-      simp [gridVertex, gridHEdge, gridVEdge, localVertexCoordinate,
-        localFaceCoordinate, hb0, hb1, hk0, hk1, hlt0, hlt1,
-        localCoordinate_sub_one_of_ne_zero] at hc
+      simp [gridVertex, localVertexCoordinate,
+        hk0, hk1, hlt0, hlt1] at hc
       have edge_sub (F G : Rect.EdgeField U) (e : Rect.Edge U) :
           (F - G) e = F e - G e := rfl
       have datum_h (e : Rect.HEdge U) :
@@ -437,8 +432,7 @@ theorem tiledFluxData_divergence (U : Rect) (ν : ℝ) (hν : 0 < ν)
       unfold currentDivergenceData tiledFluxData tiledHorizontalFluxData tiledVerticalFluxData
       simp only [hd0, hd1, hd01]
       simp [step, hb0, hb1, gridHEdge, gridVEdge,
-        localVertexCoordinate, localFaceCoordinate, cellTopHEdge, cellRightVEdge,
-        localCoordinate_sub_one_of_ne_zero]
+        localVertexCoordinate, localFaceCoordinate, localCoordinate_sub_one_of_ne_zero]
       linear_combination -hc
 
 end

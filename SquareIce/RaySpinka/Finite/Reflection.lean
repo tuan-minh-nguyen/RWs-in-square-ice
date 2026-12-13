@@ -30,11 +30,11 @@ variable {V K : Type*} [Fintype V] [Fintype K]
 def regionNeg (R : Finset V) (c : V → ZMod 3) : V → ZMod 3 :=
   fun v => if v ∈ R then -c v else c v
 
-@[simp] lemma regionNeg_of_mem {R : Finset V} {c : V → ZMod 3} {v : V}
+@[simp] lemma regionNeg_of_mem {V : Type*} [Fintype V] {R : Finset V} {c : V → ZMod 3} {v : V}
     (hv : v ∈ R) : regionNeg R c v = -c v := by
   simp [regionNeg, hv]
 
-@[simp] lemma regionNeg_of_not_mem {R : Finset V} {c : V → ZMod 3} {v : V}
+@[simp] lemma regionNeg_of_not_mem {V : Type*} [Fintype V] {R : Finset V} {c : V → ZMod 3} {v : V}
     (hv : v ∉ R) : regionNeg R c v = c v := by
   simp [regionNeg, hv]
 
@@ -144,7 +144,7 @@ def pathHeightFrom (c : V → ZMod 3) (v : V) : List V → ℤ
   | [] => 0
   | w :: p => SquareIce.colorIncrement (c v) (c w) + pathHeightFrom c w p
 
-@[simp] lemma pathHeightFrom_nil (c : V → ZMod 3) (v : V) :
+@[simp] lemma pathHeightFrom_nil {V : Type*} [Fintype V] (c : V → ZMod 3) (v : V) :
     pathHeightFrom c v [] = 0 := rfl
 
 /-- The path lift has exactly the endpoint color difference modulo three. -/
@@ -234,7 +234,8 @@ def regionReflection (M : FiniteColoringModel V) (R : Finset V) (ι : K → V)
     apply Subtype.ext
     exact regionNeg_regionNeg R c.1.1
 
-@[simp] lemma regionReflection_apply_val (M : FiniteColoringModel V)
+@[simp] lemma regionReflection_apply_val {V K : Type*} [Fintype V] [Fintype K]
+    (M : FiniteColoringModel V)
     (R : Finset V) (ι : K → V) (f : FeasiblePattern M ι)
     (hcompatible : ∀ c : Extension M ι f.1, ReflectionCompatible M R c.1)
     (houtside : ∀ k, ι k ∉ R) (c : Extension M ι f.1) :
@@ -270,7 +271,7 @@ theorem fair_sign_average {α : Type*} [Fintype α] [Nonempty α]
     intro x _hx
     rw [hflip]
   have hpoint (x : α) : F (sign x) + F (!sign x) = F false + F true := by
-    cases hx : sign x <;> simp [hx, add_comm]
+    cases hx : sign x <;> simp [add_comm]
   have hsum : (𝔼 x : α, F (sign x)) + (𝔼 x : α, F (!sign x)) =
       F false + F true := by
     calc
@@ -304,7 +305,7 @@ theorem pathHeightSign_fiber_average_true (M : FiniteColoringModel V)
       pathHeightFrom c.1.1 v p ≠ 0) (f : FeasiblePattern M ι) :
     (𝔼 c : Extension M ι f.1,
       if pathHeightSign v p c.1 then (1 : ℝ) else 0) = 1 / 2 := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   exact fair_sign_average_true
     (fun c : Extension M ι f.1 => pathHeightSign v p c.1)
     (regionReflection M R ι f (hcompatible f) houtside)
@@ -328,7 +329,7 @@ namespace ExplorationSign
 theorem fiber_average {M : FiniteColoringModel V} {ι : K → V}
     (R : ExplorationSign M ι) (f : FeasiblePattern M ι) (F : Bool → ℝ) :
     (𝔼 c : Extension M ι f.1, F (R.sign c.1)) = (F false + F true) / 2 := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   exact fair_sign_average (fun c : Extension M ι f.1 => R.sign c.1)
     (R.reflect f) (R.sign_reflect f) F
 
@@ -338,7 +339,7 @@ theorem fiber_expect {M : FiniteColoringModel V} {ι : K → V}
     (R : ExplorationSign M ι) (f : FeasiblePattern M ι) (F : Bool → ℝ) :
     Coupling.expect (fiberResamplingLaw M ι f) (fun c => F (R.sign c)) =
       (F false + F true) / 2 := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   have hcomp := Coupling.expect_comp_of_map
     (PMF.uniformOfFintype (Extension M ι f.1)) (fiberResamplingLaw M ι f)
     (fun e : Extension M ι f.1 => (e.1 : Coloring M)) (by rfl)
@@ -364,7 +365,7 @@ theorem pathHeightSign_fiber_probability_true (M : FiniteColoringModel V)
       pathHeightFrom c.1.1 v p ≠ 0) (f : FeasiblePattern M ι) :
     Coupling.expect (fiberResamplingLaw M ι f)
         (fun c => if pathHeightSign v p c then (1 : ℝ) else 0) = 1 / 2 := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   have hcomp := Coupling.expect_comp_of_map
     (PMF.uniformOfFintype (Extension M ι f.1)) (fiberResamplingLaw M ι f)
     (fun e : Extension M ι f.1 => (e.1 : Coloring M)) (by rfl)
@@ -439,7 +440,7 @@ lemma expect_observedPattern_mul_sign_eq_fiber_sum {M : FiniteColoringModel V}
           (G f * ((F false + F true) / 2)) := by
       apply Finset.sum_congr rfl
       intro f _hf
-      letI : Nonempty (Extension M ι f.1) := f.2
+      let : Nonempty (Extension M ι f.1) := f.2
       have havg := R.fiber_average f F
       rw [Fintype.expect_eq_sum_div_card] at havg
       have hcard : (Fintype.card (Extension M ι f.1) : ℝ) ≠ 0 := by

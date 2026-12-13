@@ -1,5 +1,5 @@
 module
-
+-- SquareIce changes to jordan_pick include narrower imports and shared proofs for both orientations.
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import PicksTheorem.Pick.EarClip
 
@@ -64,29 +64,15 @@ lemma segment_toward_nearest_off_boundary {q p : ℝ × ℝ} (_ : p ∈ P.bounda
     rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht0, dist_eq_norm, ← norm_neg]
     congr 1
     rw [neg_sub]
-  have hxp : dist x p = (1 - t) * dist q p := by
-    rw [hx, dist_eq_norm]
-    have : (1 - t) • q + t • p - p = (1 - t) • (q - p) := by
-      module
-    rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), dist_eq_norm]
   -- q is at positive distance from boundary
   have hqpos : 0 < dist q p := by
     rw [hnear]
     rw [(boundary_isClosed P).notMem_iff_infDist_pos (boundary_nonempty P)] at hqb
     exact hqb
   intro hxbdry
-  -- contradiction: x would be a boundary point, but it is strictly closer than p* allows
-  have hxp_pos : 0 < dist x p := by rw [hxp]; positivity
-  -- for any boundary point b, dist q b ≥ dist q p
-  have hfar : ∀ b ∈ P.boundary, dist q p ≤ dist q b := by
-    intro b hb
-    rw [hnear]
-    exact Metric.infDist_le_dist_of_mem hb
-  -- in particular for b = x
-  have hqx_far : dist q p ≤ dist q x := hfar x hxbdry
-  rw [dist_comm q x, hxq] at hqx_far
-  -- dist q p ≤ t * dist q p, impossible since t < 1 and dist q p > 0
-  nlinarith [hqpos]
+  have hfar : dist q p ≤ dist q x := hnear.trans_le (Metric.infDist_le_dist_of_mem hxbdry)
+  rw [dist_comm q x, hxq] at hfar
+  exact (mul_lt_of_lt_one_left hqpos ht1).not_ge hfar
 
 /-- **Feature size** `δ`: the minimum, over all vertex/non-incident-edge pairs, of
 `infDist (vert m) (edgeSeg j)`. Implemented as a finite `inf'` over *all* index pairs,
@@ -155,7 +141,7 @@ lemma reach_tube {ε : ℝ} (hε : 0 < ε) (q : ℝ × ℝ) (hqb : q ∉ P.bound
     set t : ℝ := 1 - ε / (2 * D) with ht
     have hDε : ε ≤ D := hsmall
     have ht0 : 0 ≤ t := by
-      rw [ht]; rw [sub_nonneg, div_le_one (by positivity)]; nlinarith
+      rw [ht]; rw [sub_nonneg, div_le_one (by positivity)]; linarith only [hDε, hDpos]
     have ht1 : t < 1 := by
       rw [ht]; have : 0 < ε / (2 * D) := by positivity
       linarith
@@ -188,7 +174,7 @@ lemma reach_tube {ε : ℝ} (hε : 0 < ε) (q : ℝ × ℝ) (hqb : q ∉ P.bound
     obtain ⟨s, hs, rfl⟩ := hy
     simp only [hx]
     have hst0 : 0 ≤ s * t := mul_nonneg hs.1 ht0
-    have hst1 : s * t < 1 := by nlinarith [hs.2, ht1, ht0]
+    have hst1 : s * t < 1 := (mul_le_of_le_one_left ht0 hs.2).trans_lt ht1
     have hrw : (1 - s) • q + s • ((1 - t) • q + t • p) = (1 - s * t) • q + (s * t) • p := by
       module
     rw [hrw]
@@ -208,7 +194,7 @@ lemma convex_pos_cross (a b : ℝ × ℝ) :
       = {q : ℝ × ℝ | cross (b - a) a < cross (b - a) q} := by
     ext q
     simp only [Set.mem_ofPred_eq, cross, Prod.fst_sub, Prod.snd_sub]
-    constructor <;> intro h <;> nlinarith [h]
+    constructor <;> intro h <;> linarith only [h]
   rw [hset]
   exact convex_halfSpace_gt (isLinearMap_cross (b - a)) (cross (b - a) a)
 
@@ -219,7 +205,7 @@ lemma convex_neg_cross (a b : ℝ × ℝ) :
       = {q : ℝ × ℝ | cross (b - a) q < cross (b - a) a} := by
     ext q
     simp only [Set.mem_ofPred_eq, cross, Prod.fst_sub, Prod.snd_sub]
-    constructor <;> intro h <;> nlinarith [h]
+    constructor <;> intro h <;> linarith only [h]
   rw [hset]
   exact convex_halfSpace_lt (isLinearMap_cross (b - a)) (cross (b - a) a)
 
@@ -310,18 +296,16 @@ lemma edgeDir_ne_zero (hsimple : P.IsSimple) (i : ZMod P.n) : P.edgeDir i ≠ 0 
   rw [LatticePolygon.edgeDir, sub_ne_zero]
   exact fun h => hsimple.1 i (toReal_injective h.symm)
 
+private lemma normSq_pair_pos {v : ℝ × ℝ} (hv : v ≠ 0) : 0 < v.1 ^ 2 + v.2 ^ 2 := by
+  by_cases h : v.1 = 0
+  · have h' : v.2 ≠ 0 := fun h' => hv (Prod.ext h h')
+    exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero h')
+  · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero h) (sq_nonneg _)
+
 /-- The squared coordinate norm of a nonzero edge direction is positive. -/
 lemma normSq_edgeDir_pos (hsimple : P.IsSimple) (i : ZMod P.n) :
     0 < (P.edgeDir i).1 ^ 2 + (P.edgeDir i).2 ^ 2 := by
-  have h : (P.edgeDir i).1 ≠ 0 ∨ (P.edgeDir i).2 ≠ 0 := by
-    by_contra hc
-    push Not at hc
-    exact edgeDir_ne_zero P hsimple i (Prod.ext hc.1 hc.2)
-  rcases h with h | h
-  · have : (P.edgeDir i).1 ^ 2 > 0 := by positivity
-    nlinarith [sq_nonneg (P.edgeDir i).2]
-  · have : (P.edgeDir i).2 ^ 2 > 0 := by positivity
-    nlinarith [sq_nonneg (P.edgeDir i).1]
+  exact normSq_pair_pos (edgeDir_ne_zero P hsimple i)
 
 /-- **Consecutive edges are not antiparallel.** There is no `μ > 0` with
 `edgeDir (i+1) = (-μ) • edgeDir i`. If there were, then a point `p = b + λ•(a - b)`
@@ -395,59 +379,24 @@ lemma eNorm_mul_add_inner_pos {d₁ d₂ : ℝ × ℝ} (hd₁ : d₁ ≠ 0) (hd�
   set N₁ : ℝ := d₁.1 ^ 2 + d₁.2 ^ 2 with hN₁
   set N₂ : ℝ := d₂.1 ^ 2 + d₂.2 ^ 2 with hN₂
   set ip : ℝ := d₁.1 * d₂.1 + d₁.2 * d₂.2 with hip
-  have hor₁ : d₁.1 ≠ 0 ∨ d₁.2 ≠ 0 := by
-    by_contra hc; push Not at hc; exact hd₁ (Prod.ext hc.1 hc.2)
-  have hor₂ : d₂.1 ≠ 0 ∨ d₂.2 ≠ 0 := by
-    by_contra hc; push Not at hc; exact hd₂ (Prod.ext hc.1 hc.2)
-  have hN₁pos : 0 < N₁ := by
-    rcases hor₁ with h | h
-    · have : d₁.1 ^ 2 > 0 := by positivity
-      simp only [hN₁]; nlinarith [sq_nonneg d₁.2]
-    · have : d₁.2 ^ 2 > 0 := by positivity
-      simp only [hN₁]; nlinarith [sq_nonneg d₁.1]
-  have hN₂pos : 0 < N₂ := by
-    rcases hor₂ with h | h
-    · have : d₂.1 ^ 2 > 0 := by positivity
-      simp only [hN₂]; nlinarith [sq_nonneg d₂.2]
-    · have : d₂.2 ^ 2 > 0 := by positivity
-      simp only [hN₂]; nlinarith [sq_nonneg d₂.1]
-  set e₁ : ℝ := Real.sqrt N₁ with he₁
-  set e₂ : ℝ := Real.sqrt N₂ with he₂
-  have he₁sq : e₁ ^ 2 = N₁ := by rw [he₁, sq, Real.mul_self_sqrt hN₁pos.le]
-  have he₂sq : e₂ ^ 2 = N₂ := by rw [he₂, sq, Real.mul_self_sqrt hN₂pos.le]
-  have he₁pos : 0 < e₁ := Real.sqrt_pos.mpr hN₁pos
-  have he₂pos : 0 < e₂ := Real.sqrt_pos.mpr hN₂pos
-  by_contra hle
-  push Not at hle
-  -- hle : e₁ * e₂ + ip ≤ 0, so ip ≤ -e₁e₂ ≤ 0 and ip² ≥ e₁²e₂² = N₁N₂
-  have hip_nonpos : ip ≤ - (e₁ * e₂) := by linarith
-  have hee_nonneg : 0 ≤ e₁ * e₂ := by positivity
-  have hip2 : N₁ * N₂ ≤ ip ^ 2 := by nlinarith [he₁sq, he₂sq, hip_nonpos, hee_nonneg]
-  -- Cauchy-Schwarz: N₁ N₂ - ip² = cross² ≥ 0
+  have hN₁pos : 0 < N₁ := normSq_pair_pos hd₁
+  have hN₂pos : 0 < N₂ := normSq_pair_pos hd₂
+  by_contra! hle
+  have hp : 0 < Real.sqrt N₁ * Real.sqrt N₂ :=
+    mul_pos (Real.sqrt_pos.mpr hN₁pos) (Real.sqrt_pos.mpr hN₂pos)
+  have hip_neg : ip < 0 := by linarith only [hp, hle]
+  have hip2 : N₁ * N₂ ≤ ip ^ 2 := by
+    have h := (sq_le_sq₀ hp.le (neg_nonneg.mpr hip_neg.le)).mpr
+      (show Real.sqrt N₁ * Real.sqrt N₂ ≤ -ip by linarith only [hle])
+    rwa [mul_pow, Real.sq_sqrt hN₁pos.le, Real.sq_sqrt hN₂pos.le, neg_sq] at h
   have hcross_sq : N₁ * N₂ - ip ^ 2 = (d₁.1 * d₂.2 - d₁.2 * d₂.1) ^ 2 := by
     simp only [hN₁, hN₂, hip]; ring
-  have hcross0 : d₁.1 * d₂.2 - d₁.2 * d₂.1 = 0 := by
-    nlinarith [sq_nonneg (d₁.1 * d₂.2 - d₁.2 * d₂.1), hip2, hcross_sq]
-  -- parallel decomposition from cross = 0
-  have hpar1 : N₁ * d₂.1 = ip * d₁.1 := by simp only [hN₁, hip]; nlinarith [hcross0]
-  have hpar2 : N₁ * d₂.2 = ip * d₁.2 := by simp only [hN₁, hip]; nlinarith [hcross0]
-  have hip_neg : ip < 0 := by
-    have hip_nonpos' : ip ≤ 0 := le_trans hip_nonpos (by linarith [hee_nonneg])
-    rcases lt_or_eq_of_le hip_nonpos' with h | h
-    · exact h
-    · -- ip = 0 with cross = 0 and d₁ ≠ 0 ⟹ d₂ = 0, contradiction
-      exfalso; apply hd₂
-      have hd2_1 : d₂.1 = 0 := by
-        have hh := hpar1; rw [h, zero_mul] at hh
-        rcases mul_eq_zero.mp hh with h' | h'
-        · exact absurd h' (ne_of_gt hN₁pos)
-        · exact h'
-      have hd2_2 : d₂.2 = 0 := by
-        have hh := hpar2; rw [h, zero_mul] at hh
-        rcases mul_eq_zero.mp hh with h' | h'
-        · exact absurd h' (ne_of_gt hN₁pos)
-        · exact h'
-      exact Prod.ext hd2_1 hd2_2
+  have hcross0 : d₁.1 * d₂.2 - d₁.2 * d₂.1 = 0 :=
+    sq_eq_zero_iff.mp (le_antisymm (hcross_sq ▸ sub_nonpos.mpr hip2) (sq_nonneg _))
+  have hpar1 : N₁ * d₂.1 = ip * d₁.1 := by
+    simp only [hN₁, hip]; linear_combination -d₁.2 * hcross0
+  have hpar2 : N₁ * d₂.2 = ip * d₁.2 := by
+    simp only [hN₁, hip]; linear_combination d₁.1 * hcross0
   -- antiparallel: d₂ = (ip/N₁) • d₁ with ip/N₁ < 0
   apply hanti
   refine ⟨- (ip / N₁), neg_pos.mpr (div_neg_of_neg_of_pos hip_neg hN₁pos), ?_⟩
@@ -477,8 +426,6 @@ lemma exists_dir_left_of_both (hsimple : P.IsSimple) (i : ZMod P.n) :
   set e₂ : ℝ := Real.sqrt (d₂.1 ^ 2 + d₂.2 ^ 2) with he₂
   have hkey : 0 < e₁ * e₂ + (d₁.1 * d₂.1 + d₁.2 * d₂.2) :=
     eNorm_mul_add_inner_pos hd₁ hd₂ hanti
-  have he₁nn : 0 ≤ e₁ := Real.sqrt_nonneg _
-  have he₂nn : 0 ≤ e₂ := Real.sqrt_nonneg _
   have he₁sq : e₁ ^ 2 = d₁.1 ^ 2 + d₁.2 ^ 2 := by
     rw [he₁, sq, Real.mul_self_sqrt (by positivity)]
   have he₂sq : e₂ ^ 2 = d₂.1 ^ 2 + d₂.2 ^ 2 := by
@@ -487,25 +434,15 @@ lemma exists_dir_left_of_both (hsimple : P.IsSimple) (i : ZMod P.n) :
   · have : cross d₁ (e₂ • (-d₁.2, d₁.1) + e₁ • (-d₂.2, d₂.1))
         = e₁ * (e₁ * e₂ + (d₁.1 * d₂.1 + d₁.2 * d₂.2)) := by
       simp only [cross, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-      nlinarith [he₁sq]
+      linear_combination -e₂ * he₁sq
     rw [this]
-    have he₁pos : 0 < e₁ := Real.sqrt_pos.mpr (by
-      rcases (by by_contra hc; push Not at hc; exact hd₁ (Prod.ext hc.1 hc.2) :
-        d₁.1 ≠ 0 ∨ d₁.2 ≠ 0) with h | h
-      · nlinarith [sq_nonneg d₁.2, sq_pos_of_ne_zero h]
-      · nlinarith [sq_nonneg d₁.1, sq_pos_of_ne_zero h])
-    positivity
+    exact mul_pos (Real.sqrt_pos.mpr (normSq_pair_pos hd₁)) hkey
   · have : cross d₂ (e₂ • (-d₁.2, d₁.1) + e₁ • (-d₂.2, d₂.1))
         = e₂ * (e₁ * e₂ + (d₁.1 * d₂.1 + d₁.2 * d₂.2)) := by
       simp only [cross, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-      nlinarith [he₂sq]
+      linear_combination -e₁ * he₂sq
     rw [this]
-    have he₂pos : 0 < e₂ := Real.sqrt_pos.mpr (by
-      rcases (by by_contra hc; push Not at hc; exact hd₂ (Prod.ext hc.1 hc.2) :
-        d₂.1 ≠ 0 ∨ d₂.2 ≠ 0) with h | h
-      · nlinarith [sq_nonneg d₂.2, sq_pos_of_ne_zero h]
-      · nlinarith [sq_nonneg d₂.1, sq_pos_of_ne_zero h])
-    positivity
+    exact mul_pos (Real.sqrt_pos.mpr (normSq_pair_pos hd₂)) hkey
 
 /-- **The common right-cone of two consecutive edges is nonempty.** Mirror of
 `exists_dir_left_of_both`: a direction `u` strictly to the right of both edges
@@ -662,14 +599,10 @@ lemma isPathConnected_graphParamRegion {X : Type*} [TopologicalSpace X]
     refine JoinedIn.ofLine (f := fun t => (b, (1 - t) * h₀ + t * h₁)) ?_ (by simp) (by simp) ?_
     · fun_prop
     · rintro _ ⟨t, ht, rfl⟩
-      simp only [hR, Set.mem_ofPred_eq]
-      refine ⟨hb, ?_, ?_⟩
-      · nlinarith [ht.1, ht.2, mul_nonneg (by linarith [ht.2] : (0:ℝ) ≤ 1 - t) hh₀0.le,
-          mul_nonneg ht.1 hh₁0.le]
-      · rcases eq_or_lt_of_le ht.2 with ht1 | ht1
-        · subst ht1; simpa using hh₁1
-        · nlinarith [mul_pos (by linarith [ht.2] : (0:ℝ) < 1 - t) (by linarith : (0:ℝ) < f b - h₀),
-            mul_nonneg ht.1 (by linarith : (0:ℝ) ≤ f b - h₁)]
+      have hI : Convex ℝ (Set.Ioo (0:ℝ) (f b)) := convex_Ioo _ _
+      exact ⟨hb, hI (show h₀ ∈ Set.Ioo (0:ℝ) (f b) from ⟨hh₀0, hh₀1⟩)
+        (show h₁ ∈ Set.Ioo (0:ℝ) (f b) from ⟨hh₁0, hh₁1⟩)
+        (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel _ _)⟩
   obtain ⟨b₀, hb₀⟩ := hB.nonempty
   refine ⟨(b₀, f b₀ / 2),
     ⟨hb₀, by have := hfpos b₀ hb₀; linarith, by have := hfpos b₀ hb₀; linarith⟩, ?_⟩
@@ -863,7 +796,7 @@ lemma foot_ne_vert (hsimple : P.IsSimple) (i : ZMod P.n) {s : ℝ} (hs : s ∈ S
         = s • (toReal (P.vert (i + 1)) - toReal (P.vert i)) from by module,
     norm_smul, Real.norm_eq_abs] at hd
   have hs0 : (0:ℝ) < |s| := by rw [abs_pos]; exact ne_of_gt hs.1
-  nlinarith [hd, hs0, hnorm]
+  exact (mul_pos hs0 hnorm).ne' hd
 
 /-- The foot of an interior parameter is distinct from the end vertex. -/
 lemma foot_ne_vert_succ (hsimple : P.IsSimple) (i : ZMod P.n) {s : ℝ}
@@ -878,8 +811,8 @@ lemma foot_ne_vert_succ (hsimple : P.IsSimple) (i : ZMod P.n) {s : ℝ}
         = (1 - s) • (toReal (P.vert i) - toReal (P.vert (i + 1))) from by module,
     norm_smul, Real.norm_eq_abs,
     ← norm_neg (toReal (P.vert i) - toReal (P.vert (i + 1))), neg_sub] at hd
-  have hs1 : (0:ℝ) < |1 - s| := by rw [abs_pos]; have := hs.2; intro hc; nlinarith
-  nlinarith [hd, hs1, hnorm]
+  have hs1 : (0:ℝ) < |1 - s| := abs_pos.mpr (sub_pos.mpr hs.2).ne'
+  exact (mul_pos hs1 hnorm).ne' hd
 
 /-- **The interior foot of edge `i` lies off every other edge `j ≠ i`.** Non-adjacent
 edges are disjoint from edge `i` (`IsSimple` clause 2); adjacent edges meet edge `i` only
@@ -1289,6 +1222,10 @@ noncomputable def eDist (v : ℝ × ℝ) : ℝ := Real.sqrt (v.1 ^ 2 + v.2 ^ 2)
 
 lemma eDist_nonneg (v : ℝ × ℝ) : 0 ≤ eDist v := Real.sqrt_nonneg _
 
+/-- `eDist` of a nonzero vector is positive. -/
+lemma eDist_pos {v : ℝ × ℝ} (hv : v ≠ 0) : 0 < eDist v :=
+  Real.sqrt_pos.mpr (normSq_pair_pos hv)
+
 /-- **Lower bridge**: the sup-norm is `≤` the Euclidean norm. -/
 lemma norm_le_eDist (v : ℝ × ℝ) : ‖v‖ ≤ eDist v := by
   rw [eDist, Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs,
@@ -1296,7 +1233,7 @@ lemma norm_le_eDist (v : ℝ × ℝ) : ‖v‖ ≤ eDist v := by
       (Real.sqrt_sq (le_max_of_le_left (abs_nonneg _))).symm]
   apply Real.sqrt_le_sqrt
   rcases le_total |v.1| |v.2| with h | h <;> [rw [max_eq_right h]; rw [max_eq_left h]] <;>
-    nlinarith [sq_abs v.1, sq_abs v.2, sq_nonneg v.1, sq_nonneg v.2]
+    linarith only [sq_abs v.1, sq_abs v.2, sq_nonneg v.1, sq_nonneg v.2]
 
 /-- **Upper bridge**: the Euclidean norm is `≤ √2 ·` the sup-norm. -/
 lemma eDist_le_sqrt2_norm (v : ℝ × ℝ) : eDist v ≤ Real.sqrt 2 * ‖v‖ := by
@@ -1306,8 +1243,8 @@ lemma eDist_le_sqrt2_norm (v : ℝ × ℝ) : eDist v ≤ Real.sqrt 2 * ‖v‖ :
     ← Real.sqrt_mul (by norm_num)]
   apply Real.sqrt_le_sqrt
   rcases le_total |v.1| |v.2| with h | h
-  · rw [max_eq_right h]; nlinarith [sq_abs v.1, sq_abs v.2, mul_self_le_mul_self (abs_nonneg v.1) h]
-  · rw [max_eq_left h]; nlinarith [sq_abs v.1, sq_abs v.2, mul_self_le_mul_self (abs_nonneg v.2) h]
+  · rw [max_eq_right h]; linarith only [sq_abs v.1, sq_abs v.2, mul_self_le_mul_self (abs_nonneg v.1) h]
+  · rw [max_eq_left h]; linarith only [sq_abs v.1, sq_abs v.2, mul_self_le_mul_self (abs_nonneg v.2) h]
 
 /-- `eDist` is absolutely homogeneous. -/
 lemma eDist_smul (t : ℝ) (v : ℝ × ℝ) : eDist (t • v) = |t| * eDist v := by
@@ -1363,7 +1300,7 @@ lemma eDist_perp_foot_le_left (i : ZMod P.n) {sE t s' : ℝ} {q : ℝ × ℝ}
   rw [eDist, eDist, hperp, hsplit]
   apply Real.sqrt_le_sqrt
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  nlinarith [sq_nonneg ((sE - s') * (P.edgeDir i).1), sq_nonneg ((sE - s') * (P.edgeDir i).2),
+  linarith only [sq_nonneg ((sE - s') * (P.edgeDir i).1), sq_nonneg ((sE - s') * (P.edgeDir i).2),
     mul_eq_zero_of_right (2 * t * (sE - s')) horth]
 
 /-- **Perpendicular-foot inequality (right).** -/
@@ -1379,7 +1316,7 @@ lemma eDist_perp_foot_le_right (i : ZMod P.n) {sE t s' : ℝ} {q : ℝ × ℝ}
   rw [eDist, eDist, hperp, hsplit]
   apply Real.sqrt_le_sqrt
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  nlinarith [sq_nonneg ((sE - s') * (P.edgeDir i).1), sq_nonneg ((sE - s') * (P.edgeDir i).2),
+  linarith only [sq_nonneg ((sE - s') * (P.edgeDir i).1), sq_nonneg ((sE - s') * (P.edgeDir i).2),
     mul_eq_zero_of_right (2 * t * (sE - s')) horth]
 
 /-- **The sup-distance to the perpendicular foot is the normal coordinate.** For
@@ -1450,14 +1387,14 @@ lemma dirOf_argOf {d : ℝ × ℝ} (h : d ≠ 0) : dirOf (argOf d) = (eDist d)�
 /-- `dirOf θ` is Euclidean-unit. -/
 lemma eDist_dirOf (θ : ℝ) : eDist (dirOf θ) = 1 := by
   simp only [eDist, dirOf]
-  rw [← Real.sqrt_one]; congr 1; nlinarith [Real.sin_sq_add_cos_sq θ]
+  rw [← Real.sqrt_one]; congr 1; linarith only [Real.sin_sq_add_cos_sq θ]
 
 /-- `dirOf θ ≠ 0`. -/
 lemma dirOf_ne_zero (θ : ℝ) : dirOf θ ≠ 0 := by
   intro h
-  have h1 := congrArg Prod.fst h; have h2 := congrArg Prod.snd h
-  simp only [dirOf, Prod.fst_zero, Prod.snd_zero] at h1 h2
-  nlinarith [Real.sin_sq_add_cos_sq θ]
+  have hunit := eDist_dirOf θ
+  rw [h] at hunit
+  norm_num [eDist] at hunit
 
 /-- **Scaling by a positive constant preserves `argOf`.** -/
 lemma argOf_smul_pos {r : ℝ} (hr : 0 < r) (w : ℝ × ℝ) : argOf (r • w) = argOf w := by
@@ -1651,14 +1588,7 @@ forces `s = (eDist d)⁻¹ > 0`, so `dirOf θ = dirOf (argOf d)`; then `cos_sin_
 theorem dirOf_pos_parallel {θ : ℝ} {d : ℝ × ℝ} (hd : d ≠ 0) {s : ℝ} (hs : 0 ≤ s)
     (heq : dirOf θ = s • d) : (↑θ : Real.Angle) = ↑(argOf d) := by
   have hdir : dirOf (argOf d) = (eDist d)⁻¹ • d := dirOf_argOf hd
-  have hedpos : 0 < eDist d := by
-    rcases lt_or_eq_of_le (eDist_nonneg d) with h | h
-    · exact h
-    · exfalso; apply hd
-      have : d.1 ^ 2 + d.2 ^ 2 = 0 := by
-        have := h.symm; rw [eDist, Real.sqrt_eq_zero (by positivity)] at this; exact this
-      exact Prod.ext (show d.1 = 0 by nlinarith [sq_nonneg d.1, sq_nonneg d.2])
-        (show d.2 = 0 by nlinarith [sq_nonneg d.1, sq_nonneg d.2])
+  have hedpos := eDist_pos hd
   have hed1 : eDist (dirOf θ) = 1 := by
     unfold eDist dirOf
     rw [show (Real.cos θ, Real.sin θ).1 ^ 2 + (Real.cos θ, Real.sin θ).2 ^ 2 = 1 from by
@@ -1681,22 +1611,8 @@ theorem angle_eq_pos_parallel {a b : ℝ × ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
   have hda : dirOf (argOf a) = (eDist a)⁻¹ • a := dirOf_argOf ha
   have hdb : dirOf (argOf b) = (eDist b)⁻¹ • b := dirOf_argOf hb
   have hdeq : dirOf (argOf a) = dirOf (argOf b) := dirOf_eq_of_angle_eq h
-  have hedapos : 0 < eDist a := by
-    rcases lt_or_eq_of_le (eDist_nonneg a) with h2 | h2
-    · exact h2
-    · exfalso; apply ha
-      have : a.1 ^ 2 + a.2 ^ 2 = 0 := by
-        have := h2.symm; rw [eDist, Real.sqrt_eq_zero (by positivity)] at this; exact this
-      exact Prod.ext (show a.1 = 0 by nlinarith [sq_nonneg a.1, sq_nonneg a.2])
-        (show a.2 = 0 by nlinarith [sq_nonneg a.1, sq_nonneg a.2])
-  have hedbpos : 0 < eDist b := by
-    rcases lt_or_eq_of_le (eDist_nonneg b) with h2 | h2
-    · exact h2
-    · exfalso; apply hb
-      have : b.1 ^ 2 + b.2 ^ 2 = 0 := by
-        have := h2.symm; rw [eDist, Real.sqrt_eq_zero (by positivity)] at this; exact this
-      exact Prod.ext (show b.1 = 0 by nlinarith [sq_nonneg b.1, sq_nonneg b.2])
-        (show b.2 = 0 by nlinarith [sq_nonneg b.1, sq_nonneg b.2])
+  have hedapos := eDist_pos ha
+  have hedbpos := eDist_pos hb
   refine ⟨eDist b / eDist a, by positivity, ?_⟩
   have hcancel : (eDist a)⁻¹ • a = (eDist b)⁻¹ • b := by rw [← hda, ← hdb, hdeq]
   have h2 : b = (eDist b) • ((eDist a)⁻¹ • a) := by
@@ -1821,10 +1737,10 @@ theorem angle_ne_of_lt_period {lo θ φ : ℝ} (hθlo : lo ≤ θ) (hθhi : θ <
   have hkz : k = 0 := by
     rcases lt_trichotomy k 0 with hk0 | hk0 | hk0
     · exfalso; have : (k:ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_iff.mpr hk0
-      nlinarith [hk, this]
+      linarith only [hk, hθlo, hφhi, mul_le_mul_of_nonneg_left this hpi.le]
     · exact hk0
     · exfalso; have : (1:ℝ) ≤ (k:ℝ) := by exact_mod_cast hk0
-      nlinarith [hk, this]
+      linarith only [hk, hφlo, hθhi, mul_le_mul_of_nonneg_left this hpi.le]
   rw [hkz] at hk; push_cast at hk; exact hne (by linarith [hk])
 
 /-- **Off-ray, incoming side.** For an angle `θ` within the period `[α i, α i + 2π)` with
@@ -1949,14 +1865,7 @@ lemma mem_sectorCap_of_repr (i : ZMod P.n) {lo hi capR θ : ℝ} {q : ℝ × ℝ
   set v := toReal (P.vert (i + 1)) with hv
   set w := q - v with hw
   have hwne : w ≠ 0 := sub_ne_zero.mpr hne
-  have hepos : 0 < eDist w := by
-    rcases lt_or_eq_of_le (eDist_nonneg w) with h | h
-    · exact h
-    · exfalso; apply hwne
-      have : w.1 ^ 2 + w.2 ^ 2 = 0 := by
-        have := h.symm; rw [eDist, Real.sqrt_eq_zero (by positivity)] at this; exact this
-      exact Prod.ext (show w.1 = 0 by nlinarith [sq_nonneg w.1, sq_nonneg w.2])
-        (show w.2 = 0 by nlinarith [sq_nonneg w.1, sq_nonneg w.2])
+  have hepos := eDist_pos hwne
   have hdir : dirOf θ = (eDist w)⁻¹ • w := by
     rw [dirOf_eq_of_angle_eq hθeq, dirOf_argOf hwne]
   refine ⟨(θ, eDist w), ⟨hθmem, hepos, hball⟩, ?_⟩
@@ -1988,6 +1897,14 @@ lands in a corner cap). The quantitative engine is the perpendicular-distance lo
 the signed distance to the *line* of edge `j` is `≤` the distance to the segment, and it is
 a `1`-Lipschitz (after dividing by `|d.1|+|d.2|`) linear functional vanishing on edge `j`. -/
 
+private lemma abs_cross_le_norm (u w : ℝ × ℝ) :
+    |cross u w| ≤ (|u.1| + |u.2|) * ‖w‖ := by
+  rw [cross, add_mul]
+  refine (abs_sub _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  exact add_le_add (mul_le_mul_of_nonneg_left (norm_snd_le w) (abs_nonneg _))
+    (mul_le_mul_of_nonneg_left (norm_fst_le w) (abs_nonneg _))
+
 /-- **Perpendicular-distance lower bound.** For every point `p`, the cross product
 `cross (edgeDir j) (p − vert j)` (signed distance to the line of edge `j`, up to scale) is
 bounded by `(|d.1|+|d.2|)·infDist p (edgeSeg j)`. Every `y ∈ edgeSeg j` is on the edge line
@@ -1996,17 +1913,7 @@ bounded by `(|d.1|+|d.2|)·infDist p (edgeSeg j)`. Every `y ∈ edgeSeg j` is on
 lemma abs_cross_le_infDist (j : ZMod P.n) (p : ℝ × ℝ) :
     |cross (P.edgeDir j) (p - toReal (P.vert j))|
       ≤ (|(P.edgeDir j).1| + |(P.edgeDir j).2|) * Metric.infDist p (P.edgeSeg j) := by
-  have hcross_bd : ∀ w : ℝ × ℝ,
-      |cross (P.edgeDir j) w| ≤ (|(P.edgeDir j).1| + |(P.edgeDir j).2|) * ‖w‖ := by
-    intro w
-    rw [cross, Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]
-    have h1 : |w.1| ≤ max |w.1| |w.2| := le_max_left _ _
-    have h2 : |w.2| ≤ max |w.1| |w.2| := le_max_right _ _
-    calc |(P.edgeDir j).1 * w.2 - (P.edgeDir j).2 * w.1|
-          ≤ |(P.edgeDir j).1 * w.2| + |(P.edgeDir j).2 * w.1| := abs_sub _ _
-      _ = |(P.edgeDir j).1| * |w.2| + |(P.edgeDir j).2| * |w.1| := by rw [abs_mul, abs_mul]
-      _ ≤ (|(P.edgeDir j).1| + |(P.edgeDir j).2|) * max |w.1| |w.2| := by
-          nlinarith [abs_nonneg (P.edgeDir j).1, abs_nonneg (P.edgeDir j).2, h1, h2]
+  have hcross_bd := abs_cross_le_norm (P.edgeDir j)
   set C := |(P.edgeDir j).1| + |(P.edgeDir j).2| with hC
   have hCnn : 0 ≤ C := by positivity
   have hne : (P.edgeSeg j).Nonempty :=
@@ -2391,16 +2298,6 @@ offset direction is *not* on either boundary ray. A short Euclidean-length argum
 (`eDist < edge length`), then `q` would lie on the incident edge, contradicting
 off-boundary. -/
 
-/-- `eDist` of a nonzero vector is positive. -/
-lemma eDist_pos {v : ℝ × ℝ} (hv : v ≠ 0) : 0 < eDist v := by
-  rcases lt_or_eq_of_le (eDist_nonneg v) with h | h
-  · exact h
-  · exfalso; apply hv
-    have hz : v.1 ^ 2 + v.2 ^ 2 = 0 := by
-      have := h.symm; rw [eDist, Real.sqrt_eq_zero (by positivity)] at this; exact this
-    exact Prod.ext (show v.1 = 0 by nlinarith [sq_nonneg v.1, sq_nonneg v.2])
-      (show v.2 = 0 by nlinarith [sq_nonneg v.1, sq_nonneg v.2])
-
 /-- **Off the incoming ray (length form).** An off-boundary point `q` within Euclidean
 distance `eDist (edgeDir i)` of the shared vertex `vert (i+1)` has `q − vert (i+1)` not a
 nonnegative multiple of `−edgeDir i` (else `q` would lie on edge `i`). -/
@@ -2417,7 +2314,7 @@ lemma offRay_incoming_of_offBoundary (hsimple : P.IsSimple) (i : ZMod P.n) {q : 
       simp only [Prod.fst_neg, Prod.snd_neg, neg_sq]
     rw [hee] at hlt
     have hed : 0 < eDist (P.edgeDir i) := eDist_pos (edgeDir_ne_zero P hsimple i)
-    nlinarith [hlt, hed]
+    exact (mul_lt_mul_iff_left₀ hed).mp (by rwa [one_mul])
   rw [LatticePolygon.edgeSeg, segment_eq_image]
   refine ⟨1 - c, ⟨by linarith, by linarith⟩, ?_⟩
   have hq : q = toReal (P.vert (i + 1)) + c • (-(P.edgeDir i)) := by rw [← heq]; abel
@@ -2439,7 +2336,7 @@ lemma offRay_outgoing_of_offBoundary (hsimple : P.IsSimple) (i : ZMod P.n) {q : 
       rw [heq, eDist_smul, abs_of_nonneg hc]
     rw [hee] at hlt
     have hed : 0 < eDist (P.edgeDir (i + 1)) := eDist_pos (edgeDir_ne_zero P hsimple (i + 1))
-    nlinarith [hlt, hed]
+    exact (mul_lt_mul_iff_left₀ hed).mp (by rwa [one_mul])
   rw [LatticePolygon.edgeSeg, segment_eq_image]
   refine ⟨c, ⟨hc, by linarith⟩, ?_⟩
   have hq : q = toReal (P.vert (i + 1)) + c • P.edgeDir (i + 1) := by rw [← heq]; abel
@@ -2521,12 +2418,12 @@ lemma one_le_eDist_edgeDir (hsimple : P.IsSimple) (i : ZMod P.n) :
   rw [hd, eDist, show (1:ℝ) = Real.sqrt 1 from (Real.sqrt_one).symm]
   apply Real.sqrt_le_sqrt
   rcases hab with hne | hne
-  · have h1 : (1:ℤ) ≤ a^2 := by nlinarith [Int.one_le_abs hne, sq_abs a]
+  · have h1 : (1:ℤ) ≤ a^2 := (one_le_sq_iff_one_le_abs _).mpr (Int.one_le_abs hne)
     have h2 : (1:ℝ) ≤ (a:ℝ)^2 := by exact_mod_cast h1
-    nlinarith [sq_nonneg (b:ℝ)]
-  · have h1 : (1:ℤ) ≤ b^2 := by nlinarith [Int.one_le_abs hne, sq_abs b]
+    exact h2.trans (le_add_of_nonneg_right (sq_nonneg _))
+  · have h1 : (1:ℤ) ≤ b^2 := (one_le_sq_iff_one_le_abs _).mpr (Int.one_le_abs hne)
     have h2 : (1:ℝ) ≤ (b:ℝ)^2 := by exact_mod_cast h1
-    nlinarith [sq_nonneg (a:ℝ)]
+    exact h2.trans (le_add_of_nonneg_left (sq_nonneg _))
 
 /-- **Distance between two feet on the same edge** equals `|s−s'|·‖edgeDir‖`. -/
 lemma dist_foot_foot_eq (i : ZMod P.n) (s s' : ℝ) :
@@ -2555,7 +2452,7 @@ lemma eDist_edge_comp_le_left (i : ZMod P.n) {sE t s' : ℝ} {q : ℝ × ℝ}
   rw [← eDist_smul, eDist, eDist, hsplit]
   apply Real.sqrt_le_sqrt
   simp only [Prod.smul_fst, Prod.smul_snd, Prod.add_def, smul_eq_mul]
-  nlinarith [sq_nonneg (t * (P.leftNormal i).1), sq_nonneg (t * (P.leftNormal i).2),
+  linarith only [sq_nonneg (t * (P.leftNormal i).1), sq_nonneg (t * (P.leftNormal i).2),
     mul_eq_zero_of_right (2 * t * (sE - s')) horth]
 
 /-- **Edge-component bound (right).** -/
@@ -2569,8 +2466,67 @@ lemma eDist_edge_comp_le_right (i : ZMod P.n) {sE t s' : ℝ} {q : ℝ × ℝ}
   rw [← eDist_smul, eDist, eDist, hsplit]
   apply Real.sqrt_le_sqrt
   simp only [Prod.smul_fst, Prod.smul_snd, Prod.add_def, smul_eq_mul]
-  nlinarith [sq_nonneg (t * (P.rightNormal i).1), sq_nonneg (t * (P.rightNormal i).2),
+  linarith only [sq_nonneg (t * (P.rightNormal i).1), sq_nonneg (t * (P.rightNormal i).2),
     mul_eq_zero_of_right (2 * t * (sE - s')) horth]
+
+private lemma nearFoot_cap (hsimple : P.IsSimple) (i : ZMod P.n) {s s' t δ ε : ℝ}
+    (hs : s ∈ Set.Ioo (0:ℝ) 1) (hδ : 0 < δ)
+    (heps : Real.sqrt 2 * δ < ε)
+    (hadj : ∀ j, j ≠ i → 3 * δ < Metric.infDist (P.foot i s) (P.edgeSeg j))
+    (hcompδ : |s' - s| * eDist (P.edgeDir i) ≤ Real.sqrt 2 * δ)
+    (htle : t ≤ Real.sqrt 2 * δ) :
+    s' ∈ Set.Ioo (0:ℝ) 1 ∧ t < P.capHeight i ε s' := by
+  have hffle : dist (P.foot i s) (P.foot i s') ≤ Real.sqrt 2 * δ := by
+    refine le_trans (dist_foot_foot_le P i s s') ?_
+    rw [abs_sub_comm]; exact hcompδ
+  have hsq2lt : Real.sqrt 2 < 3/2 := by
+    rw [show (3/2:ℝ) = Real.sqrt ((3/2)^2) from (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hi1 : i + 1 ≠ i := fun h => edgeDir_ne_zero P hsimple i (by rw [LatticePolygon.edgeDir, h]; simp)
+  have him1 : i - 1 ≠ i := by
+    intro h; apply hi1; have h2 : (i - 1) + 1 = i + 1 := by rw [h]
+    rw [sub_add_cancel] at h2; exact h2.symm
+  have hMpos : 0 < ‖P.edgeDir i‖ := norm_pos_iff.mpr (edgeDir_ne_zero P hsimple i)
+  have hv1 : dist (P.foot i s) (toReal (P.vert (i+1))) = (1 - s) * ‖P.edgeDir i‖ := by
+    rw [dist_eq_norm, show P.foot i s - toReal (P.vert (i+1)) = (1-s) • (-(P.edgeDir i)) from by
+      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
+      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.2]), norm_neg]
+  have hv0 : dist (P.foot i s) (toReal (P.vert i)) = s * ‖P.edgeDir i‖ := by
+    rw [dist_eq_norm, show P.foot i s - toReal (P.vert i) = s • (P.edgeDir i) from by
+      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
+      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.1])]
+  have hd1 : 3 * δ < (1 - s) * ‖P.edgeDir i‖ := by
+    refine lt_of_lt_of_le (hadj (i+1) hi1) ?_
+    rw [← hv1]
+    exact Metric.infDist_le_dist_of_mem (by rw [LatticePolygon.edgeSeg]; exact left_mem_segment ℝ _ _)
+  have hd0 : 3 * δ < s * ‖P.edgeDir i‖ := by
+    refine lt_of_lt_of_le (hadj (i-1) him1) ?_
+    rw [← hv0]
+    refine Metric.infDist_le_dist_of_mem ?_
+    rw [LatticePolygon.edgeSeg, show toReal (P.vert i) = toReal (P.vert ((i-1)+1)) from by
+      rw [sub_add_cancel]]
+    exact right_mem_segment ℝ _ _
+  have hMle : ‖P.edgeDir i‖ ≤ eDist (P.edgeDir i) := norm_le_eDist _
+  have hss'M : |s' - s| * ‖P.edgeDir i‖ ≤ Real.sqrt 2 * δ :=
+    le_trans (mul_le_mul_of_nonneg_left hMle (abs_nonneg _)) hcompδ
+  have hsmall := mul_lt_mul_of_pos_right hsq2lt hδ
+  have hdist : |s' - s| * ‖P.edgeDir i‖ < 3 * δ :=
+    hss'M.trans_lt (by linarith only [hsmall, hδ])
+  constructor
+  · have h0 := (mul_lt_mul_iff_left₀ hMpos).mp (hdist.trans hd0)
+    have h1 := (mul_lt_mul_iff_left₀ hMpos).mp (hdist.trans hd1)
+    exact ⟨by linarith only [h0, neg_abs_le (s' - s)],
+      by linarith only [h1, le_abs_self (s' - s)]⟩
+  · rw [LatticePolygon.capHeight, Finset.lt_inf'_iff]
+    intro j _
+    unfold LatticePolygon.capTerm
+    by_cases hj : j = i
+    · rw [if_pos hj]; exact htle.trans_lt heps
+    · rw [if_neg hj]
+      have htri : Metric.infDist (P.foot i s) (P.edgeSeg j)
+          ≤ Metric.infDist (P.foot i s') (P.edgeSeg j) + dist (P.foot i s) (P.foot i s') :=
+        Metric.infDist_le_infDist_add_dist
+      linarith only [htle, hffle, htri, hadj j hj, hsmall]
 
 /-- **Region branch (left).** An off-boundary point `q` whose nearest boundary point is the
 interior foot `foot i s` (`s ∈ (0,1)`, `dist q (foot i s) = δ > 0`), on the **left** of edge
@@ -2591,64 +2547,13 @@ theorem mem_leftRegion_of_nearFoot (hsimple : P.IsSimple) (i : ZMod P.n) {s : �
     by_contra hc; push Not at hc
     exact absurd (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hc hNpos.le)
       hdnpos.le) (by linarith)
-  have hE : (1:ℝ) ≤ eDist (P.edgeDir i) := one_le_eDist_edgeDir P hsimple i
   have hcomp : |s' - s| * eDist (P.edgeDir i) ≤ eDist (q - P.foot i s) :=
     eDist_edge_comp_le_left P i hqeq
   have hed : eDist (q - P.foot i s) ≤ Real.sqrt 2 * δ := by rw [← hδeq]; exact eDist_sub_le_sqrt2_dist _ _
   have hcompδ : |s' - s| * eDist (P.edgeDir i) ≤ Real.sqrt 2 * δ := le_trans hcomp hed
-  have hss' : |s' - s| ≤ Real.sqrt 2 * δ := by nlinarith [abs_nonneg (s' - s), hE, hcompδ]
-  have hffle : dist (P.foot i s) (P.foot i s') ≤ Real.sqrt 2 * δ := by
-    refine le_trans (dist_foot_foot_le P i s s') ?_
-    rw [abs_sub_comm]; exact hcompδ
-  have hsq2lt : Real.sqrt 2 < 3/2 := by
-    rw [show (3/2:ℝ) = Real.sqrt ((3/2)^2) from (Real.sqrt_sq (by norm_num)).symm]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hi1 : i + 1 ≠ i := fun h => edgeDir_ne_zero P hsimple i (by rw [LatticePolygon.edgeDir, h]; simp)
-  have him1 : i - 1 ≠ i := by
-    intro h; apply hi1; have h2 : (i - 1) + 1 = i + 1 := by rw [h]
-    rw [sub_add_cancel] at h2; exact h2.symm
-  have hMpos : 0 < ‖P.edgeDir i‖ := hdnpos
-  have hv1 : dist (P.foot i s) (toReal (P.vert (i+1))) = (1 - s) * ‖P.edgeDir i‖ := by
-    rw [dist_eq_norm, show P.foot i s - toReal (P.vert (i+1)) = (1-s) • (-(P.edgeDir i)) from by
-      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
-      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.2]), norm_neg]
-  have hv0 : dist (P.foot i s) (toReal (P.vert i)) = s * ‖P.edgeDir i‖ := by
-    rw [dist_eq_norm, show P.foot i s - toReal (P.vert i) = s • (P.edgeDir i) from by
-      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
-      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.1])]
-  have hd1 : 3 * δ < (1 - s) * ‖P.edgeDir i‖ := by
-    refine lt_of_lt_of_le (hadj (i+1) hi1) ?_
-    rw [← hv1]
-    exact Metric.infDist_le_dist_of_mem (by rw [LatticePolygon.edgeSeg]; exact left_mem_segment ℝ _ _)
-  have hd0 : 3 * δ < s * ‖P.edgeDir i‖ := by
-    refine lt_of_lt_of_le (hadj (i-1) him1) ?_
-    rw [← hv0]
-    refine Metric.infDist_le_dist_of_mem ?_
-    rw [LatticePolygon.edgeSeg, show toReal (P.vert i) = toReal (P.vert ((i-1)+1)) from by
-      rw [sub_add_cancel]]
-    exact right_mem_segment ℝ _ _
-  have hMle : ‖P.edgeDir i‖ ≤ eDist (P.edgeDir i) := norm_le_eDist _
-  have hss'M : |s' - s| * ‖P.edgeDir i‖ ≤ Real.sqrt 2 * δ :=
-    le_trans (mul_le_mul_of_nonneg_left hMle (abs_nonneg _)) hcompδ
-  have hs'Ioo : s' ∈ Set.Ioo (0:ℝ) 1 := by
-    have hb : |s' - s| ≤ Real.sqrt 2 * δ / ‖P.edgeDir i‖ := by rw [le_div_iff₀ hMpos]; exact hss'M
-    constructor
-    · nlinarith [hd0, hMpos, hb, neg_abs_le (s'-s)]
-    · nlinarith [hd1, hMpos, hb, le_abs_self (s'-s)]
   have htle : t ≤ Real.sqrt 2 * δ := by
     rw [← hδeq]; exact coord_le_sqrt2_dist_left P hsimple i htpos.le hqeq
-  have htcap : t < P.capHeight i ε s' := by
-    rw [LatticePolygon.capHeight, Finset.lt_inf'_iff]
-    intro j _
-    unfold LatticePolygon.capTerm
-    by_cases hj : j = i
-    · simp only [ite_eq_left hj]; linarith [htle, heps]
-    · simp only [ite_eq_right hj]
-      have htri : Metric.infDist (P.foot i s) (P.edgeSeg j)
-          ≤ Metric.infDist (P.foot i s') (P.edgeSeg j) + dist (P.foot i s) (P.foot i s') :=
-        Metric.infDist_le_infDist_add_dist
-      have hadjj := hadj j hj
-      nlinarith [htle, hffle, htri, hadjj, hsq2lt, hδ]
+  obtain ⟨hs'Ioo, htcap⟩ := nearFoot_cap P hsimple i hs hδ heps hadj hcompδ htle
   exact ⟨(s', t), ⟨hs'Ioo, htpos, htcap⟩, hqeq.symm⟩
 
 /-- **Region branch (right).** Mirror of `mem_leftRegion_of_nearFoot` for `cross < 0`. -/
@@ -2662,64 +2567,13 @@ theorem mem_rightRegion_of_nearFoot (hsimple : P.IsSimple) (i : ZMod P.n) {s : �
       + (q - toReal (P.vert i)).2 * (P.edgeDir i).2)
       / ((P.edgeDir i).1 ^ 2 + (P.edgeDir i).2 ^ 2) with hs'def
   obtain ⟨t, htpos, hqeq⟩ := exists_mem_rightRect_of_cross_neg P hsimple i hcross hs'def
-  have hdnpos : 0 < ‖P.edgeDir i‖ := by rw [norm_pos_iff]; exact edgeDir_ne_zero P hsimple i
-  have hE : (1:ℝ) ≤ eDist (P.edgeDir i) := one_le_eDist_edgeDir P hsimple i
   have hcomp : |s' - s| * eDist (P.edgeDir i) ≤ eDist (q - P.foot i s) :=
     eDist_edge_comp_le_right P i hqeq
   have hed : eDist (q - P.foot i s) ≤ Real.sqrt 2 * δ := by rw [← hδeq]; exact eDist_sub_le_sqrt2_dist _ _
   have hcompδ : |s' - s| * eDist (P.edgeDir i) ≤ Real.sqrt 2 * δ := le_trans hcomp hed
-  have hffle : dist (P.foot i s) (P.foot i s') ≤ Real.sqrt 2 * δ := by
-    refine le_trans (dist_foot_foot_le P i s s') ?_
-    rw [abs_sub_comm]; exact hcompδ
-  have hsq2lt : Real.sqrt 2 < 3/2 := by
-    rw [show (3/2:ℝ) = Real.sqrt ((3/2)^2) from (Real.sqrt_sq (by norm_num)).symm]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hi1 : i + 1 ≠ i := fun h => edgeDir_ne_zero P hsimple i (by rw [LatticePolygon.edgeDir, h]; simp)
-  have him1 : i - 1 ≠ i := by
-    intro h; apply hi1; have h2 : (i - 1) + 1 = i + 1 := by rw [h]
-    rw [sub_add_cancel] at h2; exact h2.symm
-  have hMpos : 0 < ‖P.edgeDir i‖ := hdnpos
-  have hv1 : dist (P.foot i s) (toReal (P.vert (i+1))) = (1 - s) * ‖P.edgeDir i‖ := by
-    rw [dist_eq_norm, show P.foot i s - toReal (P.vert (i+1)) = (1-s) • (-(P.edgeDir i)) from by
-      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
-      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.2]), norm_neg]
-  have hv0 : dist (P.foot i s) (toReal (P.vert i)) = s * ‖P.edgeDir i‖ := by
-    rw [dist_eq_norm, show P.foot i s - toReal (P.vert i) = s • (P.edgeDir i) from by
-      rw [LatticePolygon.foot, LatticePolygon.edgeDir]; module,
-      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.1])]
-  have hd1 : 3 * δ < (1 - s) * ‖P.edgeDir i‖ := by
-    refine lt_of_lt_of_le (hadj (i+1) hi1) ?_
-    rw [← hv1]
-    exact Metric.infDist_le_dist_of_mem (by rw [LatticePolygon.edgeSeg]; exact left_mem_segment ℝ _ _)
-  have hd0 : 3 * δ < s * ‖P.edgeDir i‖ := by
-    refine lt_of_lt_of_le (hadj (i-1) him1) ?_
-    rw [← hv0]
-    refine Metric.infDist_le_dist_of_mem ?_
-    rw [LatticePolygon.edgeSeg, show toReal (P.vert i) = toReal (P.vert ((i-1)+1)) from by
-      rw [sub_add_cancel]]
-    exact right_mem_segment ℝ _ _
-  have hMle : ‖P.edgeDir i‖ ≤ eDist (P.edgeDir i) := norm_le_eDist _
-  have hss'M : |s' - s| * ‖P.edgeDir i‖ ≤ Real.sqrt 2 * δ :=
-    le_trans (mul_le_mul_of_nonneg_left hMle (abs_nonneg _)) hcompδ
-  have hs'Ioo : s' ∈ Set.Ioo (0:ℝ) 1 := by
-    have hb : |s' - s| ≤ Real.sqrt 2 * δ / ‖P.edgeDir i‖ := by rw [le_div_iff₀ hMpos]; exact hss'M
-    constructor
-    · nlinarith [hd0, hMpos, hb, neg_abs_le (s'-s)]
-    · nlinarith [hd1, hMpos, hb, le_abs_self (s'-s)]
   have htle : t ≤ Real.sqrt 2 * δ := by
     rw [← hδeq]; exact coord_le_sqrt2_dist_right P hsimple i htpos.le hqeq
-  have htcap : t < P.capHeight i ε s' := by
-    rw [LatticePolygon.capHeight, Finset.lt_inf'_iff]
-    intro j _
-    unfold LatticePolygon.capTerm
-    by_cases hj : j = i
-    · simp only [ite_eq_left hj]; linarith [htle, heps]
-    · simp only [ite_eq_right hj]
-      have htri : Metric.infDist (P.foot i s) (P.edgeSeg j)
-          ≤ Metric.infDist (P.foot i s') (P.edgeSeg j) + dist (P.foot i s) (P.foot i s') :=
-        Metric.infDist_le_infDist_add_dist
-      have hadjj := hadj j hj
-      nlinarith [htle, hffle, htri, hadjj, hsq2lt, hδ]
+  obtain ⟨hs'Ioo, htcap⟩ := nearFoot_cap P hsimple i hs hδ heps hadj hcompδ htle
   exact ⟨(s', t), ⟨hs'Ioo, htpos, htcap⟩, hqeq.symm⟩
 
 /-- **Euclidean-length triangle inequality.** -/
@@ -2728,14 +2582,14 @@ theorem eDist_add_le (u v : ℝ × ℝ) : eDist (u + v) ≤ eDist u + eDist v :=
     rw [← Real.sqrt_mul (by positivity)]
     rcases le_or_gt (u.1*v.1+u.2*v.2) 0 with h | h
     · exact le_trans h (Real.sqrt_nonneg _)
-    · rw [Real.le_sqrt (le_of_lt h) (by positivity)]; nlinarith [sq_nonneg (u.1*v.2 - u.2*v.1)]
+    · rw [Real.le_sqrt (le_of_lt h) (by positivity)]; linarith only [sq_nonneg (u.1*v.2 - u.2*v.1)]
   simp only [eDist, Prod.fst_add, Prod.snd_add]
   rw [show Real.sqrt (u.1^2+u.2^2) + Real.sqrt (v.1^2+v.2^2)
       = |Real.sqrt (u.1^2+u.2^2) + Real.sqrt (v.1^2+v.2^2)| from (abs_of_nonneg (by positivity)).symm,
     ← Real.sqrt_sq (abs_nonneg _)]
   apply Real.sqrt_le_sqrt
   rw [sq_abs]
-  nlinarith [hab, Real.sq_sqrt (show (0:ℝ) ≤ u.1^2+u.2^2 by positivity),
+  linarith only [hab, Real.sq_sqrt (show (0:ℝ) ≤ u.1^2+u.2^2 by positivity),
     Real.sq_sqrt (show (0:ℝ) ≤ v.1^2+v.2^2 by positivity),
     Real.sqrt_nonneg (u.1^2+u.2^2), Real.sqrt_nonneg (v.1^2+v.2^2)]
 
@@ -2785,8 +2639,8 @@ theorem cross_ne_zero_of_interior_nearest (hsimple : P.IsSimple) (i : ZMod P.n) 
       (by rw [LatticePolygon.edgeSeg, LatticePolygon.foot]; simp; exact right_mem_segment ℝ _ _)
   rw [hdistgen s, hdistgen 0] at hle0
   rw [hdistgen s, hdistgen 1] at hle1
-  have h0 : |s'' - s| ≤ |s'' - 0| := by nlinarith [hle0, hdnpos, abs_nonneg (s''-s), abs_nonneg (s''-0)]
-  have h1 : |s'' - s| ≤ |s'' - 1| := by nlinarith [hle1, hdnpos, abs_nonneg (s''-s), abs_nonneg (s''-1)]
+  have h0 := (mul_le_mul_iff_left₀ hdnpos).mp hle0
+  have h1 := (mul_le_mul_iff_left₀ hdnpos).mp hle1
   have hs''mem : s'' ∈ Set.Icc (0:ℝ) 1 := by
     refine ⟨?_, ?_⟩
     · by_contra hc; push Not at hc
@@ -2850,6 +2704,10 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
   have hqfoot_eDist : eDist (q - P.foot i s) ≤ Real.sqrt 2 * δ := by
     rw [hδdef]; exact eDist_sub_le_sqrt2_dist _ _
   have hsqrt2pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hδε := mul_lt_mul_of_pos_left hδlt hsqrt2pos
+  have hfoot : eDist (q - P.foot i s) < capR :=
+    (hqfoot_eDist.trans_lt hδε).trans_le
+      ((le_add_of_nonneg_right (mul_nonneg hCmax_nn (by positivity))).trans hcapbnd.le)
   -- cap from a vertex achieved by foot when eDist(q-vert) < capR via foot bound
   -- VERTEX CASE: s = 0 or s = 1
   rcases eq_or_lt_of_le hsIcc.1 with hs0 | hs0pos
@@ -2858,9 +2716,7 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
       rw [← hs0, LatticePolygon.foot]; simp
     have hkv : eDist (q - toReal (P.vert ((i-1)+1))) < capR := by
       rw [show (i-1)+1 = i from by rw [sub_add_cancel], ← hfoot0]
-      calc eDist (q - P.foot i s) ≤ Real.sqrt 2 * δ := hqfoot_eDist
-        _ < Real.sqrt 2 * εt := by nlinarith [hsqrt2pos, hδlt]
-        _ ≤ capR := by nlinarith [hCmax_nn, hεt, hcapbnd]
+      exact hfoot
     rcases capvert (i-1) hkv with h | h
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr (Or.inr h))
@@ -2870,9 +2726,7 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
       rw [hs1, LatticePolygon.foot]; simp
     have hkv : eDist (q - toReal (P.vert (i+1))) < capR := by
       rw [← hfoot1]
-      calc eDist (q - P.foot i s) ≤ Real.sqrt 2 * δ := hqfoot_eDist
-        _ < Real.sqrt 2 * εt := by nlinarith [hsqrt2pos, hδlt]
-        _ ≤ capR := by nlinarith [hCmax_nn, hεt, hcapbnd]
+      exact hfoot
     rcases capvert i hkv with h | h
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr (Or.inr h))
@@ -2914,7 +2768,7 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
           ≤ eDist (q - P.foot i s) + eDist (P.foot i s - toReal (P.vert (i+1))) := htri
         _ ≤ Real.sqrt 2 * δ + Cmax * (3 * εt) := by
             apply add_le_add hqfoot_eDist hbnd
-        _ < Real.sqrt 2 * εt + Cmax * (3 * εt) := by nlinarith [hsqrt2pos, hδlt]
+        _ < Real.sqrt 2 * εt + Cmax * (3 * εt) := add_lt_add_of_lt_of_le hδε le_rfl
         _ < capR := hcapbnd
     rcases capvert i hkv with h | h
     · exact Or.inr (Or.inl h)
@@ -2931,7 +2785,7 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
       calc eDist (q - toReal (P.vert i))
           ≤ eDist (q - P.foot i s) + eDist (P.foot i s - toReal (P.vert i)) := htri
         _ ≤ Real.sqrt 2 * δ + Cmax * (3 * εt) := by apply add_le_add hqfoot_eDist hbnd
-        _ < Real.sqrt 2 * εt + Cmax * (3 * εt) := by nlinarith [hsqrt2pos, hδlt]
+        _ < Real.sqrt 2 * εt + Cmax * (3 * εt) := add_lt_add_of_lt_of_le hδε le_rfl
         _ < capR := hcapbnd
     rcases capvert (i-1) hkv with h | h
     · exact Or.inr (Or.inl h)
@@ -2949,11 +2803,11 @@ theorem tube_cover_mem (hsimple : P.IsSimple) {εt εreg capR r Cmax : ℝ}
   have hcrne := cross_ne_zero_of_interior_nearest P hsimple i hqb hsegeq hsIoo
   rcases lt_trichotomy (cross (P.edgeDir i) (q - toReal (P.vert i))) 0 with hcr | hcr | hcr
   · -- right region
-    have hheps : Real.sqrt 2 * δ < εreg := by nlinarith [hsqrt2pos, hδlt, hsqreg]
+    have hheps : Real.sqrt 2 * δ < εreg := hδε.trans hsqreg
     exact Or.inr (Or.inr (Or.inl ⟨i, mem_rightRegion_of_nearFoot P hsimple i hsIoo hδpos hδdef.symm hcr hheps hadj⟩))
   · exact absurd hcr hcrne
   · -- left region
-    have hheps : Real.sqrt 2 * δ < εreg := by nlinarith [hsqrt2pos, hδlt, hsqreg]
+    have hheps : Real.sqrt 2 * δ < εreg := hδε.trans hsqreg
     exact Or.inl ⟨i, mem_leftRegion_of_nearFoot P hsimple i hsIoo hδpos hδdef.symm hcr hheps hadj⟩
 
 /-! ### Assembly: path-connectivity of the two cover halves from the meet families
@@ -3071,20 +2925,19 @@ theorem exists_tube_cover (hsimple : P.IsSimple) :
   have h3r : 3 * εt < r := by
     rw [hεtdef]
     have h1 : B / (16 * (Cmax + 1)) ≤ B / 16 :=
-      div_le_div_of_nonneg_left hBpos.le (by norm_num) (by nlinarith [hCmax_nn])
-    nlinarith [h1, hBr, hBpos]
-  have hsqreg : Real.sqrt 2 * εt < 2 * εt := by nlinarith [hεtpos, hsqrt2lt]
+      div_le_div_of_nonneg_left hBpos.le (by norm_num) (by linarith only [hCmax_nn])
+    linarith only [h1, hBr, hBpos]
+  have hsqreg : Real.sqrt 2 * εt < 2 * εt := mul_lt_mul_of_pos_right hsqrt2lt hεtpos
   have hcapbnd : Real.sqrt 2 * εt + Cmax * (3 * εt) < capR := by
     rw [hεtdef, hcapRdef]
     set εt' := B / (16 * (Cmax + 1)) with hε
-    have hεval : εt' * (16 * (Cmax + 1)) = B := by rw [hε]; field_simp
     have hεpos : 0 < εt' := by rw [hε]; positivity
     have hkey : Real.sqrt 2 * εt' + Cmax * (3 * εt') ≤ εt' * (4 * (Cmax + 1)) := by
-      nlinarith [hεpos, hCmax_nn, hsqrt2lt]
+      linarith only [mul_lt_mul_of_pos_right hsqrt2lt hεpos, hεpos, mul_nonneg hCmax_nn hεpos.le]
     have h4 : εt' * (4 * (Cmax + 1)) = B / 4 := by rw [hε]; field_simp; ring
     rw [h4] at hkey
-    have : B / 4 < min P.featureSize 1 / 2 := by nlinarith [hBle, hBpos]
-    linarith
+    have : B / 4 < min P.featureSize 1 / 2 := by linarith only [hBle, hBpos]
+    exact hkey.trans_lt this
   -- the cap constants for tube_cover_mem
   have hCs : ∀ i : ZMod P.n, ∀ s ∈ Set.Ioo (0:ℝ) 1, ∀ ρ : ℝ,
       Metric.infDist (P.foot i s) (P.edgeSeg (i+1)) ≤ ρ →
@@ -5146,7 +4999,7 @@ lemma exists_convex_min (P : LatticePolygon) (hS : P.IsSimple) (hO : P.Positivel
     linP_cornerCross P c d m
   rw [htrans] at hposQ
   refine ⟨m, ?_, ?_⟩
-  · nlinarith [hposQ, hpos]
+  · exact (mul_pos_iff_of_pos_left hpos).mp hposQ
   · intro j
     have hZ : (Q.vert m).2 ≤ (Q.vert j).2 := by
       rcases Prod.Lex.le_iff.mp (hlex j) with hlt | ⟨heq, _⟩
@@ -5288,9 +5141,10 @@ private lemma exists_perturbed_functional (P : LatticePolygon) (hS : P.IsSimple)
       s * (PL t - PL a) < 0 := by
   classical
   have hsqpos : 0 < d1 ^ 2 + d2 ^ 2 := by
-    have hne0 : d1 ^ 2 + d2 ^ 2 ≠ 0 := by
-      intro h; apply hd0; constructor <;> nlinarith [sq_nonneg d1, sq_nonneg d2]
-    exact lt_of_le_of_ne (by positivity) (Ne.symm hne0)
+    by_cases h : d1 = 0
+    · have h' : d2 ≠ 0 := fun h' => hd0 ⟨h, h'⟩
+      exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero h')
+    · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero h) (sq_nonneg _)
   -- the sign `s` and the spread bound `N`, kept fully opaque: the defining terms (an
   -- `if` and a `Finset.sum` over `ZMod P.n × ZMod P.n`) must not leak into the context,
   -- or every later tactic pays for attempts to evaluate them (~50× heartbeat blowup).
@@ -5489,11 +5343,10 @@ lemma first_exit_affine_three (α β : Fin 3 → ℝ) (hα : ∀ i, 0 < α i) (h
     · have hule : u ≤ α j / (α j - β j) := by
         have := hmin j (Finset.mem_univ j); rw [hr] at this; simp only at this; rwa [ite_eq_left hbj] at this
       have hden : 0 < α j - β j := by linarith [hα j]
-      rw [le_div_iff₀ hden] at hule; nlinarith
+      rw [le_div_iff₀ hden] at hule; linarith only [hule]
     · push Not at hbj
-      have : 0 ≤ (1 - u) * α j := mul_nonneg (by linarith [hri0_lt]) (hα j).le
-      have : 0 ≤ u * β j := mul_nonneg hupos.le hbj
-      nlinarith [mul_nonneg (by linarith [hri0_lt] : (0:ℝ) ≤ 1 - u) (hα j).le]
+      exact add_nonneg (mul_nonneg (sub_nonneg.mpr hri0_lt.le) (hα j).le)
+        (mul_nonneg hupos.le hbj)
   · rw [hu, hr]; simp only; rw [ite_eq_left hbi0]
     have hden : α i₀ - β i₀ ≠ 0 := ne_of_gt (by have := hα i₀; linarith)
     field_simp; ring
@@ -5521,7 +5374,7 @@ lemma mem_seg_ab_pk (a b c z : ℝ × ℝ)
   have hr0 : 0 ≤ r := div_nonneg hf3 hD.le
   have hsum := cross_bary_sum_pk a b c z
   rw [hf1] at hsum
-  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; nlinarith [hf2]
+  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; linarith only [hsum, hf2]
   refine ⟨1 - r, r, by linarith, hr0, by ring, ?_⟩
   have heq1 : (z.1 - a.1) * D = cross (a - c) (z - c) * (b.1 - a.1) := by
     have := hf1; simp only [cross, Prod.fst_sub, Prod.snd_sub] at this hDdef ⊢
@@ -5546,7 +5399,7 @@ lemma mem_seg_bc_pk (a b c z : ℝ × ℝ)
   have hr0 : 0 ≤ r := div_nonneg hf1 hD.le
   have hsum := cross_bary_sum_pk a b c z
   rw [hf2] at hsum
-  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; nlinarith [hf3]
+  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; linarith only [hsum, hf3]
   refine ⟨1 - r, r, by linarith, hr0, by ring, ?_⟩
   have heq1 : (z.1 - b.1) * D = cross (b - a) (z - a) * (c.1 - b.1) := by
     have := hf2; simp only [cross, Prod.fst_sub, Prod.snd_sub] at this hDdef ⊢
@@ -5571,7 +5424,7 @@ lemma mem_seg_ca_pk (a b c z : ℝ × ℝ)
   have hr0 : 0 ≤ r := div_nonneg hf2 hD.le
   have hsum := cross_bary_sum_pk a b c z
   rw [hf3] at hsum
-  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; nlinarith [hf1]
+  have hr1 : r ≤ 1 := by rw [hrdef, div_le_one hD]; linarith only [hsum, hf1]
   refine ⟨1 - r, r, by linarith, hr0, by ring, ?_⟩
   have heq1 : (z.1 - c.1) * D = cross (c - b) (z - b) * (a.1 - c.1) := by
     have := hf3; simp only [cross, Prod.fst_sub, Prod.snd_sub] at this hDdef ⊢
@@ -5663,7 +5516,7 @@ lemma corner_notMem_segment {x y p : ℝ × ℝ} (hp : p ∈ openSegment ℝ x y
       simpa [Prod.snd_add, Prod.smul_snd, smul_eq_mul] using this.symm
     rw [h2] at h1; linear_combination h1
   -- coefficient of x is s1*t1, which sums with the y-coefficient to 1
-  have hsum : s1 * t1 + (s1 * t2 + s2) = 1 := by nlinarith [hs12, ht12]
+  have hsum : s1 * t1 + (s1 * t2 + s2) = 1 := by rw [← add_assoc, ← mul_add, ht12, mul_one, hs12]
   -- (1 - s1 t1) (x - y) = 0 in each coordinate
   have hc1 : (1 - s1 * t1) * (x.1 - y.1) = 0 := by linear_combination hx1 + y.1 * hsum
   have hc2 : (1 - s1 * t1) * (x.2 - y.2) = 0 := by linear_combination hx2 + y.2 * hsum
@@ -5685,7 +5538,7 @@ lemma corner_notMem_segment {x y p : ℝ × ℝ} (hp : p ∈ openSegment ℝ x y
   -- but s1 ≤ 1 and t1 < 1, so s1 t1 < 1
   have ht1lt : t1 < 1 := by linarith
   have hs1le : s1 ≤ 1 := by linarith
-  nlinarith [hlam, ht1, ht2, hs1, hs2, ht1lt, hs1le]
+  exact ((mul_le_of_le_one_left ht1.le hs1le).trans_lt ht1lt).ne hlam
 
 /-- A point of a closed segment distinct from both endpoints lies in the open segment. -/
 lemma mem_openSegment_of_ne_ends {a c p : ℝ × ℝ}
@@ -6086,7 +5939,7 @@ lemma exists_leftRegion_winding_one (hS : P.IsSimple) {εreg : ℝ} (hεregpos :
           have := min_le_right (1:ℝ) (1/(2*(D+1))); linarith
         linarith [lt_of_lt_of_le hhiaux this])
     have hkey : D * (1/(2*(D+1))) < 1/2 := by
-      rw [mul_one_div, div_lt_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+      rw [mul_one_div, div_lt_div_iff₀ (by positivity) (by norm_num)]; linarith only
     calc D * (y - ym) ≤ D * (1/(2*(D+1))) :=
             mul_le_mul_of_nonneg_left (le_of_lt hyb) hDnn
       _ < 1/2 := hkey
@@ -6202,7 +6055,7 @@ lemma exists_leftRegion_winding_one (hS : P.IsSimple) {εreg : ℝ} (hεregpos :
       have hedge2 : (P.edgeDir (m - 1)).2 = (toReal (P.vert m)).2 - (toReal (P.vert (m - 1))).2 := by
         rw [LatticePolygon.edgeDir]; simp only [Prod.snd_sub, sub_add_cancel]
       rw [hedge2]
-      nlinarith [mul_pos hAym hδpos]
+      rw [neg_sub]; exact mul_pos hAym hδpos
     · -- `√2·δ < εreg`
       have hsqrt2lt : Real.sqrt 2 < 2 := by
         rw [show (2:ℝ) = Real.sqrt 4 from by
@@ -6373,7 +6226,7 @@ lemma exists_leftRegion_winding_one_general (hS : P.IsSimple) (hO : P.Positively
       rw [hcr]
       have hedge2 : (P.edgeDir iL).2 = (toReal (P.vert (iL + 1))).2 - (toReal (P.vert iL)).2 := by
         rw [LatticePolygon.edgeDir]; simp only [Prod.snd_sub]
-      rw [hedge2]; nlinarith [mul_pos hAym hδpos]
+      rw [hedge2]; rw [neg_sub]; exact mul_pos hAym hδpos
     · have hsqrt2lt : Real.sqrt 2 < 2 := by
         rw [show (2:ℝ) = Real.sqrt 4 from by
           rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
@@ -6468,7 +6321,7 @@ lemma exists_openEar_mem_leftRegion (hS : P.IsSimple) {εreg : ℝ} (hεregpos :
   have hdcm : 0 < dist cen mid := by
     rw [dist_pos]; intro h
     have hcontra : cross (b - a) (cen - a) = cross (b - a) (mid - a) := by rw [h]
-    rw [hg1cen, hg1mid] at hcontra; nlinarith [hCC]
+    rw [hg1cen, hg1mid] at hcontra; linarith only [hcontra, hCC]
   set cap := P.capHeight (m : ZMod P.n) εreg (1 / 2) with hcapdef
   have hs12 : (1 / 2 : ℝ) ∈ Set.Ioo (0:ℝ) 1 := ⟨by norm_num, by norm_num⟩
   have hcappos : 0 < cap := capHeight_pos P hS (m : ZMod P.n) hεregpos hs12
@@ -6493,11 +6346,12 @@ lemma exists_openEar_mem_leftRegion (hS : P.IsSimple) {εreg : ℝ} (hεregpos :
   have hq3_3 : cross (a - c) (q3 - c) = (1 - ε) * cross (a - c) (mid - c)
       + ε * cross (a - c) (cen - c) := by rw [hq3def]; exact cross_affine_seg_pk (a - c) c mid cen ε
   have hpos1 : 0 < cross (b - a) (q3 - a) := by
-    rw [hq3_1, hg1mid, hg1cen]; nlinarith [hCC, hεpos]
+    rw [hq3_1, hg1mid, hg1cen]; rw [mul_zero, zero_add]; positivity
+  have hε' := sub_pos.mpr hεlt1
   have hpos2 : 0 < cross (c - b) (q3 - b) := by
-    rw [hq3_2, hg2mid, hg2cen]; nlinarith [hCC, hεpos, hεlt1]
+    rw [hq3_2, hg2mid, hg2cen]; positivity
   have hpos3 : 0 < cross (a - c) (q3 - c) := by
-    rw [hq3_3, hg3mid, hg3cen]; nlinarith [hCC, hBASE, hεpos, hεlt1]
+    rw [hq3_3, hg3mid, hg3cen]; positivity
   refine ⟨q3, ⟨?_, ?_, ?_⟩, ?_⟩
   · rw [← ha, ← hb]; exact hpos1
   · rw [← hb, ← hc]; exact hpos2
@@ -6559,7 +6413,7 @@ lemma convex_nonneg_cross (u w : ℝ × ℝ) :
     Convex ℝ {p : ℝ × ℝ | 0 ≤ cross u (p - w)} := by
   have hset : {p : ℝ × ℝ | 0 ≤ cross u (p - w)} = {p : ℝ × ℝ | cross u w ≤ cross u p} := by
     ext p; simp only [Set.mem_ofPred_eq, cross, Prod.fst_sub, Prod.snd_sub]
-    constructor <;> intro h <;> nlinarith
+    constructor <;> intro h <;> linarith only [h]
   rw [hset]; exact convex_halfSpace_ge (isLinearMap_cross u) (cross u w)
 
 /-- **Winding `0` strictly off a half-plane that contains the whole boundary.** If the
@@ -6575,14 +6429,7 @@ lemma winding_zero_of_neg_halfplane (T : LatticePolygon) (w u q : ℝ × ℝ)
   classical
   set dir : ℝ × ℝ := (u.2, -u.1) with hdir
   have hcu : cross u dir = -(u.1 ^ 2 + u.2 ^ 2) := by simp only [hdir, cross]; ring
-  have hunorm : 0 < u.1 ^ 2 + u.2 ^ 2 := by
-    rcases eq_or_ne u.1 0 with h1 | h1
-    · rcases eq_or_ne u.2 0 with h2 | h2
-      · exact absurd (Prod.ext h1 h2) hu
-      · have : 0 < u.2 ^ 2 := (sq_nonneg u.2).lt_of_ne (Ne.symm (pow_ne_zero 2 h2))
-        nlinarith [sq_nonneg u.1]
-    · have : 0 < u.1 ^ 2 := (sq_nonneg u.1).lt_of_ne (Ne.symm (pow_ne_zero 2 h1))
-      nlinarith [sq_nonneg u.2]
+  have hunorm := normSq_pair_pos hu
   have hcross_t : ∀ t : ℝ, cross u ((q + t • dir) - w) = cross u (q - w) + t * cross u dir := by
     intro t
     simp only [cross, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
@@ -6591,7 +6438,7 @@ lemma winding_zero_of_neg_halfplane (T : LatticePolygon) (w u q : ℝ × ℝ)
     intro t ht hmem
     have hge := hbd hmem
     rw [Set.mem_ofPred_eq, hcross_t, hcu] at hge
-    nlinarith [mul_nonneg ht hunorm.le]
+    linarith only [hq, hge, mul_nonneg ht hunorm.le]
   set s : Set (ℝ × ℝ) := (fun t : ℝ => q + t • dir) '' Set.Ici 0 with hsdef
   have hcont : Continuous (fun t : ℝ => q + t • dir) := by fun_prop
   have hspre : IsPreconnected s := isPreconnected_Ici.image _ hcont.continuousOn
@@ -6615,7 +6462,7 @@ lemma winding_zero_of_neg_halfplane (T : LatticePolygon) (w u q : ℝ × ℝ)
   have ht0d : t₀ * ‖dir‖ = |Rc| + ‖q‖ + 1 := by
     rw [ht₀]; field_simp
   rw [hnt, ht0d] at htri
-  have hfar : Rc < ‖q₀‖ := by nlinarith [le_abs_self Rc]
+  have hfar : Rc < ‖q₀‖ := by linarith only [htri, le_abs_self Rc]
   exact winding_zero_of_joinedIn_far T ⟨s, hssub, hspre, hqs, hq₀s⟩ ⟨Rc, hRc, hfar⟩
 
 /-- **Off the closed ear triangle, the ear-triangle winding vanishes.** A point `q`
@@ -7326,17 +7173,19 @@ private lemma first_exit_two_affine' (α1 β1 α2 β2 : ℝ)
   have hval1 : ∀ u, 0 ≤ u → u ≤ u1 → 0 ≤ (1 - u) * α1 + u * β1 := by
     intro u hu0 huu
     rcases le_or_gt (0:ℝ) β1 with hb | hb
-    · nlinarith [hu0]
+    · exact add_nonneg (mul_nonneg (sub_nonneg.mpr (huu.trans hu1le)) hα1.le)
+        (mul_nonneg hu0 hb)
     · rw [hu1, ite_eq_left hb] at huu
       have hden : 0 < α1 - β1 := by linarith
-      rw [le_div_iff₀ hden] at huu; nlinarith
+      rw [le_div_iff₀ hden] at huu; linarith only [huu]
   have hval2 : ∀ u, 0 ≤ u → u ≤ u2 → 0 ≤ (1 - u) * α2 + u * β2 := by
     intro u hu0 huu
     rcases le_or_gt (0:ℝ) β2 with hb | hb
-    · nlinarith [hu0]
+    · exact add_nonneg (mul_nonneg (sub_nonneg.mpr (huu.trans hu2le)) hα2.le)
+        (mul_nonneg hu0 hb)
     · rw [hu2, ite_eq_left hb] at huu
       have hden : 0 < α2 - β2 := by linarith
-      rw [le_div_iff₀ hden] at huu; nlinarith
+      rw [le_div_iff₀ hden] at huu; linarith only [huu]
   have hz1 : β1 < 0 → (1 - u1) * α1 + u1 * β1 = 0 := by
     intro hb; rw [hu1, ite_eq_left hb]
     have hden : α1 - β1 ≠ 0 := ne_of_gt (by linarith)
@@ -7390,7 +7239,7 @@ private lemma deep_seg_meets_leg (a b c : ℝ × ℝ) (d : ℝ) (hd : 0 ≤ d)
     by_contra hc; push Not at hc
     have hle : f3 p ≤ d := by
       rw [hf3s]
-      nlinarith [mul_le_mul_of_nonneg_left hc.1 (by linarith : (0:ℝ) ≤ 1 - s),
+      linarith only [mul_le_mul_of_nonneg_left hc.1 (by linarith : (0:ℝ) ≤ 1 - s),
         mul_le_mul_of_nonneg_left hc.2 hs0]
     have hp3 : d < f3 p := hf3p
     linarith
@@ -7421,7 +7270,7 @@ private lemma deep_seg_meets_leg (a b c : ℝ × ℝ) (d : ℝ) (hd : 0 ≤ d)
       have hf3zd : d < f3 z := by
         have hp3 : d < f3 p := hf3p
         rw [hf3z]
-        nlinarith [mul_pos hu0 (by linarith : (0:ℝ) < f3 e - d),
+        linarith only [mul_pos hu0 (by linarith : (0:ℝ) < f3 e - d),
           mul_nonneg (by linarith : (0:ℝ) ≤ 1 - u) (by linarith : (0:ℝ) ≤ f3 p - d)]
       have hzT : inTriangle a b c z :=
         (hinTri z).mpr ⟨by rw [hf1z]; exact hv1, by rw [hf2z]; exact hv2, le_trans hd hf3zd.le⟩
@@ -7538,7 +7387,7 @@ lemma deepest_contained_isDiagonal (P : LatticePolygon) (hS : P.IsSimple) (i w :
   have hf2p : 0 < cross (c - b) (p - b) := by rw [hf2pe]; exact mul_pos ht0 hf2w
   have hf3p : d < cross (a - c) (p - c) := by
     rw [hf3pe, hf3b, ← hd]
-    nlinarith [mul_pos (by linarith : (0:ℝ) < 1 - t) (by linarith : (0:ℝ) < cross (b - a) (c - a) - d)]
+    linarith only [mul_pos (by linarith : (0:ℝ) < 1 - t) (by linarith : (0:ℝ) < cross (b - a) (c - a) - d)]
   -- dispatch on k
   by_cases hki1 : k = i - 1
   · -- leg [a,b]: p on it ⟹ f1 p = 0, contra
@@ -8218,73 +8067,59 @@ lemma splitPoly_boundary_subset (P : LatticePolygon) (i j : ZMod P.n) :
     exact Set.mem_iUnion.mpr ⟨_, hk⟩
   · exact Or.inr (by rwa [splitPoly_edgeSeg_diag P i j k heq] at hk)
 
-/-- **The exterior winding-`0` region reaches infinity (effective exterior connectivity).**
-For a simple polygon, any off-boundary point `q` with `winding q = 0` lies in a single
-preconnected subset `S ⊆ P.boundaryᶜ` that also contains an arbitrarily-far point (with
-winding `0`). This is exactly the package `winding_zero_of_joinedIn_far` consumes, and it
-turns "`winding q = 0`" into a concrete far-field witness — the orientation-free version of
-"the unbounded component is the exterior". The two-piece decomposition
-`compl_boundary_atMost_two` (winding constant on each piece by
-`winding_const_of_isPreconnected`) has one winding-`0` piece and one winding-`±1` piece
-(`exists_abs_winding_eq_one_of_isSimple` pins the latter `≠ 0`); both `q` and the far point
-(`winding_zero_on_cobounded`) land in the winding-`0` piece. -/
-lemma exterior_reaches_far (P : LatticePolygon) (hS : P.IsSimple) {q : ℝ × ℝ}
-    (hqb : q ∉ P.boundary) (hqw : P.winding q = 0) :
+/-- Given any radius, we join a point of winding zero to a point beyond that
+radius in the complement of the boundary. By `compl_boundary_atMost_two`, the
+winding is constant on each of two pieces. A point of winding `±1` distinguishes
+the piece of nonzero winding from the one containing both exterior points. -/
+lemma exterior_reaches_far_beyond (P : LatticePolygon) (hS : P.IsSimple) {q : ℝ × ℝ}
+    (hqb : q ∉ P.boundary) (hqw : P.winding q = 0) (R₀ : ℝ) :
     ∃ S : Set (ℝ × ℝ), S ⊆ P.boundaryᶜ ∧ IsPreconnected S ∧ q ∈ S ∧
-      ∃ R : ℝ, (∀ p : ℝ × ℝ, R < ‖p‖ → P.winding p = 0) ∧ ∃ q₀ ∈ S, R < ‖q₀‖ := by
+      ∃ q₀ ∈ S, R₀ < ‖q₀‖ := by
   classical
   obtain ⟨A, B, hAB, hApc, hBpc⟩ := compl_boundary_atMost_two P hS
   have hAsub : A ⊆ P.boundaryᶜ := by rw [← hAB]; exact Set.subset_union_left
   have hBsub : B ⊆ P.boundaryᶜ := by rw [← hAB]; exact Set.subset_union_right
-  -- a far point with winding 0
   obtain ⟨Rw, hRw⟩ := winding_zero_on_cobounded P
-  have hbd : Bornology.IsBounded P.boundary := by
-    unfold LatticePolygon.boundary
-    rw [Bornology.isBounded_iUnion]
-    intro i
-    unfold LatticePolygon.edgeSeg
-    rw [segment_eq_image]
-    exact (isCompact_Icc.image (by fun_prop)).isBounded
-  obtain ⟨Rb, hRb⟩ := (Metric.isBounded_iff_subset_closedBall 0).mp hbd
-  set c : ℝ := |Rw| + |Rb| + 1 with hc
-  have hcnn : (0 : ℝ) ≤ c := by positivity
-  have hcnorm : ‖((c : ℝ), (0 : ℝ))‖ = c := by
-    rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs, abs_zero,
-      max_eq_left (abs_nonneg _), abs_of_nonneg hcnn]
-  have hcR : Rw < c := by rw [hc]; have := le_abs_self Rw; have := abs_nonneg Rb; linarith
-  have hcRb : Rb < c := by rw [hc]; have := le_abs_self Rb; have := abs_nonneg Rw; linarith
-  set qf : ℝ × ℝ := (c, 0) with hqf
+  obtain ⟨Rb, hRb⟩ :=
+    (Metric.isBounded_iff_subset_closedBall 0).mp (boundary_isCompact P).isBounded
+  obtain ⟨qf, hfar⟩ := NormedSpace.exists_lt_norm ℝ (ℝ × ℝ) (max R₀ (max Rb Rw))
+  obtain ⟨hqfnorm, hfar'⟩ := max_lt_iff.mp hfar
+  obtain ⟨hfb, hfw⟩ := max_lt_iff.mp hfar'
   have hqfb : qf ∉ P.boundary := by
     intro hmem
-    have hmem2 := hRb hmem
-    rw [Metric.mem_closedBall, dist_zero_right, hqf, hcnorm] at hmem2
-    linarith
-  have hqfw : P.winding qf = 0 := hRw qf (by rw [hqf, hcnorm]; exact hcR)
-  have hqfnorm : Rw < ‖qf‖ := by rw [hqf, hcnorm]; exact hcR
-  -- a winding ≠ 0 point (orientation-free)
+    have hle := Metric.mem_closedBall.mp (hRb hmem)
+    rw [dist_zero_right] at hle
+    exact hfb.not_ge hle
+  have hqfw := hRw qf hfw
   obtain ⟨p1, hp1b, hp1w⟩ := exists_abs_winding_eq_one_of_isSimple P hS
   have hp1ne : P.winding p1 ≠ 0 := by rcases hp1w with h | h <;> rw [h] <;> norm_num
-  -- memberships in A ∪ B
   have hqAB : q ∈ A ∪ B := by rw [hAB]; exact hqb
   have hqfAB : qf ∈ A ∪ B := by rw [hAB]; exact hqfb
   have hp1AB : p1 ∈ A ∪ B := by rw [hAB]; exact hp1b
   rcases hp1AB with hp1A | hp1B
-  · -- p1 ∈ A, so A is the winding-(≠0) piece; q, qf ∈ B
-    refine ⟨B, hBsub, hBpc, ?_, Rw, hRw, qf, ?_, hqfnorm⟩
+  · refine ⟨B, hBsub, hBpc, ?_, qf, ?_, hqfnorm⟩
     · rcases hqAB with hqA | hqB
       · exact absurd ((winding_const_of_isPreconnected P hAsub hApc hp1A hqA).trans hqw) hp1ne
       · exact hqB
     · rcases hqfAB with hqfA | hqfB
       · exact absurd ((winding_const_of_isPreconnected P hAsub hApc hp1A hqfA).trans hqfw) hp1ne
       · exact hqfB
-  · -- p1 ∈ B, so B is the winding-(≠0) piece; q, qf ∈ A
-    refine ⟨A, hAsub, hApc, ?_, Rw, hRw, qf, ?_, hqfnorm⟩
+  · refine ⟨A, hAsub, hApc, ?_, qf, ?_, hqfnorm⟩
     · rcases hqAB with hqA | hqB
       · exact hqA
       · exact absurd ((winding_const_of_isPreconnected P hBsub hBpc hp1B hqB).trans hqw) hp1ne
     · rcases hqfAB with hqfA | hqfB
       · exact hqfA
       · exact absurd ((winding_const_of_isPreconnected P hBsub hBpc hp1B hqfB).trans hqfw) hp1ne
+
+/-- The exterior contains a point beyond the radius where the winding vanishes. -/
+lemma exterior_reaches_far (P : LatticePolygon) (hS : P.IsSimple) {q : ℝ × ℝ}
+    (hqb : q ∉ P.boundary) (hqw : P.winding q = 0) :
+    ∃ S : Set (ℝ × ℝ), S ⊆ P.boundaryᶜ ∧ IsPreconnected S ∧ q ∈ S ∧
+      ∃ R : ℝ, (∀ p : ℝ × ℝ, R < ‖p‖ → P.winding p = 0) ∧ ∃ q₀ ∈ S, R < ‖q₀‖ := by
+  obtain ⟨R, hR⟩ := winding_zero_on_cobounded P
+  obtain ⟨S, hSsub, hSconn, hq, hfar⟩ := exterior_reaches_far_beyond P hS hqb hqw R
+  exact ⟨S, hSsub, hSconn, hq, R, hR, hfar⟩
 
 /-- **Task 2 reduced to interior disjointness.** Given that the two split sub-polygons'
 filled regions `{winding ≠ 0}` are a.e. disjoint, both are positively oriented. The filled
@@ -8931,6 +8766,19 @@ lemma edgeWind_jump_one (a b pL pR : ℝ × ℝ) (hne : a.2 ≠ b.2)
           ite_eq_left ⟨hRlo.le, hRhi, hRcross⟩]
     rw [hL, hR]; ring
 
+private lemma affine_mem_Ioo_min_max {a b s : ℝ} (hne : a ≠ b) (hs : s ∈ Set.Ioo (0:ℝ) 1) :
+    min a b < (1 - s) * a + s * b ∧ (1 - s) * a + s * b < max a b := by
+  have ht := sub_pos.mpr hs.2
+  rcases lt_or_gt_of_ne hne with hab | hab
+  · rw [min_eq_left hab.le, max_eq_right hab.le]
+    constructor
+    · linarith only [mul_pos hs.1 (sub_pos.mpr hab)]
+    · linarith only [mul_pos ht (sub_pos.mpr hab)]
+  · rw [min_eq_right hab.le, max_eq_left hab.le]
+    constructor
+    · linarith only [mul_pos ht (sub_pos.mpr hab)]
+    · linarith only [mul_pos hs.1 (sub_pos.mpr hab)]
+
 /-- **Tasks 2–3 packaged — a foot-matched left/right pair pins the windings.** For a
 simple positively-oriented polygon `P`, a non-horizontal edge `e`, an interior foot
 parameter `s ∈ (0,1)`, and `ε > 0`, there is a left-region point `pL` and a right-region
@@ -8954,11 +8802,7 @@ lemma exists_foot_pair_windings (hS : P.IsSimple) (hO : P.PositivelyOriented) (e
   set M := max a.2 b.2 with hM
   have hmM : m < (P.foot e s).2 ∧ (P.foot e s).2 < M := by
     rw [hf2, hm, hM]
-    rcases lt_or_gt_of_ne hne with hab | hab
-    · rw [min_eq_left hab.le, max_eq_right hab.le]
-      constructor <;> nlinarith [hs.1, hs.2]
-    · rw [min_eq_right hab.le, max_eq_left hab.le]
-      constructor <;> nlinarith [hs.1, hs.2]
+    exact affine_mem_Ioo_min_max hne hs
   obtain ⟨hmlt, hMlt⟩ := hmM
   -- the constancy radius near the foot
   obtain ⟨ρ, hρ, hball⟩ := winding_sub_edge_const_near_foot P hS e hne hs
@@ -9137,16 +8981,6 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
     · have h1 : 0 < u * A := mul_pos h hA
       have h2 : 0 ≤ v * B := mul_nonneg hv hB.le
       linarith
-  have habs_cross : ∀ u w : ℝ × ℝ, |cross u w| ≤ (|u.1| + |u.2|) * ‖w‖ := by
-    intro u w
-    rw [cross, Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]
-    have h1 : |w.1| ≤ max |w.1| |w.2| := le_max_left _ _
-    have h2 : |w.2| ≤ max |w.1| |w.2| := le_max_right _ _
-    calc |u.1 * w.2 - u.2 * w.1|
-          ≤ |u.1 * w.2| + |u.2 * w.1| := abs_sub _ _
-      _ = |u.1| * |w.2| + |u.2| * |w.1| := by rw [abs_mul, abs_mul]
-      _ ≤ (|u.1| + |u.2|) * max |w.1| |w.2| := by
-          nlinarith [abs_nonneg u.1, abs_nonneg u.2, h1, h2]
   have hfs : 0 < P.featureSize := featureSize_pos P hS
   -- the diagonal witness p₀ near vᵢ
   set σ := min (1 / 2 : ℝ) (P.featureSize / (2 * (‖vj - b‖ + 1))) with hσdef
@@ -9155,7 +8989,7 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
   have hσfs : σ * ‖vj - b‖ < P.featureSize := by
     have h1 : σ ≤ P.featureSize / (2 * (‖vj - b‖ + 1)) := min_le_right _ _
     rw [le_div_iff₀ (by positivity)] at h1
-    nlinarith [h1, hσpos, norm_nonneg (vj - b), hfs]
+    linarith only [h1, hσpos, hfs]
   set p₀ := (1 - σ) • b + σ • vj with hp₀def
   have hp₀mem : p₀ ∈ openSegment ℝ b vj :=
     ⟨1 - σ, σ, by linarith, hσpos, by ring, rfl⟩
@@ -9183,7 +9017,7 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
   have hs'mem : s' ∈ Set.Ioo (0 : ℝ) 1 := ⟨hs'pos, hs'lt1⟩
   have hs'cb : s' * (‖c - b‖ + 1) ≤ P.featureSize / 2 := by
     have h1 : s' ≤ P.featureSize / (2 * (‖c - b‖ + 1)) := min_le_right _ _
-    rw [le_div_iff₀ (by positivity)] at h1; nlinarith [h1]
+    rw [le_div_iff₀ (by positivity)] at h1; linarith only [h1]
   set cap := P.capHeight i P.featureSize s' with hcapdef
   have hcappos : 0 < cap := capHeight_pos P hS i hfs hs'mem
   have hnum : 0 < s' * cross (b - a) (c - b) / (2 * (M + 1)) :=
@@ -9208,7 +9042,7 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
     rw [hedgeDir, ← hb] at h
     exact h
   have hKbd : |cross (b - a) nL| ≤ M := by
-    have := habs_cross (b - a) nL
+    have := abs_cross_le_norm (b - a) nL
     rw [hnLunit, mul_one] at this
     rw [hMdef]; exact this
   have hw1pL : 0 < cross (b - a) (pL - b) := by
@@ -9221,7 +9055,7 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
     have hK : -M ≤ cross (b - a) nL := neg_le_of_abs_le hKbd
     have ht'mul : t' * (2 * (M + 1)) ≤ s' * cross (b - a) (c - b) := by
       have h := ht'A; rwa [le_div_iff₀ (by positivity)] at h
-    nlinarith [hK, ht'mul, ht'pos, hMnn, hs'pos, hcc,
+    linarith only [ht'mul, ht'pos, mul_nonneg ht'pos.le hMnn,
       mul_le_mul_of_nonneg_left hK ht'pos.le]
   have hpLb : dist pL b < P.featureSize := by
     rw [dist_eq_norm, hpLsub]
@@ -9229,7 +9063,7 @@ lemma diag_interior_winding_one (P : LatticePolygon) (hS : P.IsSimple) (hO : P.P
       _ = s' * ‖c - b‖ + t' * 1 := by
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
             abs_of_pos hs'pos, abs_of_pos ht'pos, hnLunit]
-      _ < P.featureSize := by nlinarith [hs'cb, ht'fs4, hfs, hs'pos, norm_nonneg (c - b)]
+      _ < P.featureSize := by linarith only [hs'cb, ht'fs4, hfs, hs'pos]
   -- connect pL to p₀ inside the off-boundary wedge ball
   have hseg : ∀ z ∈ segment ℝ pL p₀, z ∉ P.boundary := by
     intro z hzmem
@@ -9349,66 +9183,6 @@ lemma exists_nonhoriz_arc_edge (P : LatticePolygon) (hS : P.IsSimple) (h2 : 2 �
     · have hcast : ((p : ZMod L.n) + 1) = ((p + 1 : ℕ) : ZMod L.n) := by push_cast; ring
       rw [hcast]; exact hpne
 
-/-- **A far winding-`0` exterior witness beyond any radius `R₀`.** Variant of
-`exterior_reaches_far` whose far point can be required arbitrarily far out (needed to match a
-*second* polygon's cobounded radius). -/
-lemma exterior_reaches_far_beyond (P : LatticePolygon) (hS : P.IsSimple) {q : ℝ × ℝ}
-    (hqb : q ∉ P.boundary) (hqw : P.winding q = 0) (R₀ : ℝ) :
-    ∃ S : Set (ℝ × ℝ), S ⊆ P.boundaryᶜ ∧ IsPreconnected S ∧ q ∈ S ∧
-      ∃ q₀ ∈ S, R₀ < ‖q₀‖ := by
-  classical
-  obtain ⟨A, B, hAB, hApc, hBpc⟩ := compl_boundary_atMost_two P hS
-  have hAsub : A ⊆ P.boundaryᶜ := by rw [← hAB]; exact Set.subset_union_left
-  have hBsub : B ⊆ P.boundaryᶜ := by rw [← hAB]; exact Set.subset_union_right
-  obtain ⟨Rw, hRw⟩ := winding_zero_on_cobounded P
-  have hbd : Bornology.IsBounded P.boundary := by
-    unfold LatticePolygon.boundary
-    rw [Bornology.isBounded_iUnion]
-    intro i
-    unfold LatticePolygon.edgeSeg
-    rw [segment_eq_image]
-    exact (isCompact_Icc.image (by fun_prop)).isBounded
-  obtain ⟨Rb, hRb⟩ := (Metric.isBounded_iff_subset_closedBall 0).mp hbd
-  set c : ℝ := |Rw| + |Rb| + |R₀| + 1 with hc
-  have hcnn : (0 : ℝ) ≤ c := by positivity
-  have hcnorm : ‖((c : ℝ), (0 : ℝ))‖ = c := by
-    rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs, abs_zero,
-      max_eq_left (abs_nonneg _), abs_of_nonneg hcnn]
-  have hcR : Rw < c := by
-    rw [hc]; have := le_abs_self Rw; have := abs_nonneg Rb; have := abs_nonneg R₀; linarith
-  have hcRb : Rb < c := by
-    rw [hc]; have := le_abs_self Rb; have := abs_nonneg Rw; have := abs_nonneg R₀; linarith
-  have hcR0 : R₀ < c := by
-    rw [hc]; have := le_abs_self R₀; have := abs_nonneg Rw; have := abs_nonneg Rb; linarith
-  set qf : ℝ × ℝ := (c, 0) with hqf
-  have hqfb : qf ∉ P.boundary := by
-    intro hmem
-    have hmem2 := hRb hmem
-    rw [Metric.mem_closedBall, dist_zero_right, hqf, hcnorm] at hmem2
-    linarith
-  have hqfw : P.winding qf = 0 := hRw qf (by rw [hqf, hcnorm]; exact hcR)
-  have hqfnorm : R₀ < ‖qf‖ := by rw [hqf, hcnorm]; exact hcR0
-  obtain ⟨p1, hp1b, hp1w⟩ := exists_abs_winding_eq_one_of_isSimple P hS
-  have hp1ne : P.winding p1 ≠ 0 := by rcases hp1w with h | h <;> rw [h] <;> norm_num
-  have hqAB : q ∈ A ∪ B := by rw [hAB]; exact hqb
-  have hqfAB : qf ∈ A ∪ B := by rw [hAB]; exact hqfb
-  have hp1AB : p1 ∈ A ∪ B := by rw [hAB]; exact hp1b
-  rcases hp1AB with hp1A | hp1B
-  · refine ⟨B, hBsub, hBpc, ?_, qf, ?_, hqfnorm⟩
-    · rcases hqAB with hqA | hqB
-      · exact absurd ((winding_const_of_isPreconnected P hAsub hApc hp1A hqA).trans hqw) hp1ne
-      · exact hqB
-    · rcases hqfAB with hqfA | hqfB
-      · exact absurd ((winding_const_of_isPreconnected P hAsub hApc hp1A hqfA).trans hqfw) hp1ne
-      · exact hqfB
-  · refine ⟨A, hAsub, hApc, ?_, qf, ?_, hqfnorm⟩
-    · rcases hqAB with hqA | hqB
-      · exact hqA
-      · exact absurd ((winding_const_of_isPreconnected P hBsub hBpc hp1B hqB).trans hqw) hp1ne
-    · rcases hqfAB with hqfA | hqfB
-      · exact hqfA
-      · exact absurd ((winding_const_of_isPreconnected P hBsub hBpc hp1B hqfB).trans hqfw) hp1ne
-
 /-- **A `P`-exterior point is `splitPoly`-exterior.** Given Task 4 (`hDwind`: the open
 diagonal has winding `1`), any off-boundary `q` with `P.winding q = 0` has
 `(splitPoly P i j).winding q = 0`: the `P`-exterior set reaching infinity stays off
@@ -9509,9 +9283,7 @@ lemma split_half_witness (P : LatticePolygon) (hS : P.IsSimple) (hO : P.Positive
   set Mhi := max a.2 b.2 with hMhi
   have hmM : mlo < (P.foot e s).2 ∧ (P.foot e s).2 < Mhi := by
     rw [hf2, hmlo, hMhi]
-    rcases lt_or_gt_of_ne hne with hab | hab
-    · rw [min_eq_left hab.le, max_eq_right hab.le]; constructor <;> nlinarith [hs.1, hs.2]
-    · rw [min_eq_right hab.le, max_eq_left hab.le]; constructor <;> nlinarith [hs.1, hs.2]
+    exact affine_mem_Ioo_min_max hne hs
   obtain ⟨hmlt, hMlt⟩ := hmM
   set η := min ((P.foot e s).2 - mlo) (Mhi - (P.foot e s).2) with hη
   have hηpos : 0 < η := lt_min (by linarith) (by linarith)
@@ -9604,6 +9376,9 @@ lemma split_half_witness (P : LatticePolygon) (hS : P.IsSimple) (hO : P.Positive
     rw [hLL1, hwLwind] at hadd; linarith
   exact ⟨pL, hpLL, hpLP, by rw [hLL1]; norm_num, hsplitR⟩
 
+private lemma reverse_diagonal {i j : ZMod P.n} (h : IsDiagonal P i j) : IsDiagonal P j i :=
+  ⟨h.1.symm, h.2.2.1, h.2.1, fun k => by rw [openSegment_symm]; exact h.2.2.2 k⟩
+
 /-- **Task 5 — both split-half separation witnesses.** For a diagonal `(i, j)` with the far
 endpoint inside the convex corner at `i`, the two arc polygons have the separation witnesses
 required by `splitPoly_hdisj_of_witnesses` / `splitPoly_positivelyOriented_of_witnesses`: each
@@ -9619,42 +9394,42 @@ lemma exists_split_separation_witness (P : LatticePolygon) (hS : P.IsSimple)
         (splitPoly P i j).winding pL ≠ 0 ∧ (splitPoly P j i).winding pL = 0) ∧
     (∃ pR, pR ∉ (splitPoly P j i).boundary ∧ pR ∉ P.boundary ∧
         (splitPoly P j i).winding pR ≠ 0 ∧ (splitPoly P i j).winding pR = 0) := by
-  obtain ⟨hij, hij1, hji1, hdisj⟩ := hdiag
   have hDwind : ∀ p ∈ openSegment ℝ (toReal (P.vert i)) (toReal (P.vert j)), P.winding p = 1 :=
-    fun p hp => diag_interior_winding_one P hS hO i j ⟨hij, hij1, hji1, hdisj⟩ hconv hwT p hp
-  have hdiag' : IsDiagonal P j i := by
-    refine ⟨fun h => hij h.symm, hji1, hij1, fun k => ?_⟩
-    rw [openSegment_symm]; exact hdisj k
+    fun p hp => diag_interior_winding_one P hS hO i j hdiag hconv hwT p hp
   have hDwind' : ∀ p ∈ openSegment ℝ (toReal (P.vert j)) (toReal (P.vert i)), P.winding p = 1 := by
     intro p hp; rw [openSegment_symm] at hp; exact hDwind p hp
-  exact ⟨split_half_witness P hS hO h2 i j ⟨hij, hij1, hji1, hdisj⟩ hDwind,
-    split_half_witness P hS hO h2 j i hdiag' hDwind'⟩
+  exact ⟨split_half_witness P hS hO h2 i j hdiag hDwind,
+    split_half_witness P hS hO h2 j i (reverse_diagonal P hdiag) hDwind'⟩
 
-/-! ### Step A — both split halves are positively oriented
+private lemma splitPoly_ae_disjoint (hS : P.IsSimple) (hO : P.PositivelyOriented)
+    (h2 : 2 ≤ P.n) (i j : ZMod P.n) (hdiag : IsDiagonal P i j)
+    (hconv : 0 < cornerCross P i)
+    (hwT : inTriangle (toReal (P.vert (i - 1))) (toReal (P.vert i)) (toReal (P.vert (i + 1)))
+            (toReal (P.vert j))) :
+    ∀ᵐ q ∂MeasureTheory.volume,
+      ¬((splitPoly P i j).winding q ≠ 0 ∧ (splitPoly P j i).winding q ≠ 0) := by
+  have hSL := splitPoly_isSimple_of_diagonal P hS h2 i j hdiag
+  have hSR := splitPoly_isSimple_of_diagonal P hS h2 j i (reverse_diagonal P hdiag)
+  obtain ⟨⟨pL, hpLL, hpLP, hpLwL, hpLwR⟩, ⟨pR, hpRR, hpRP, hpRwR, hpRwL⟩⟩ :=
+    exists_split_separation_witness P hS hO h2 i j hdiag hconv hwT
+  exact splitPoly_hdisj_of_witnesses P hS hO i j hdiag.1 hSL hSR
+    pL hpLL hpLP hpLwL hpLwR pR hpRR hpRP hpRwR hpRwL
 
-Assembling `splitPoly_positivelyOriented_of_witnesses` (Step's positive-orientation packaging,
-given simplicity of both halves and the two separation witnesses) with the simplicity
-(`splitPoly_isSimple_of_diagonal`) and the separation witnesses
-(`exists_split_separation_witness`). The witness lemma needs the convex apex (`0 < cornerCross`)
-and the far endpoint inside the corner triangle (`inTriangle … (vert j)`), both available from
-the deepest-contained selection that produced the diagonal. -/
+/-! ### Positive orientation of both halves
+
+Using the separation witnesses for the diagonal, we prove that the two open
+interiors are disjoint up to a null set. We then apply
+`splitPoly_positivelyOriented_of_disjoint`. -/
 lemma splitPoly_positivelyOriented (P : LatticePolygon) (hS : P.IsSimple)
     (hO : P.PositivelyOriented) (h2 : 2 ≤ P.n) (i j : ZMod P.n)
     (hdiag : IsDiagonal P i j) (hconv : 0 < cornerCross P i)
     (hwT : inTriangle (toReal (P.vert (i - 1))) (toReal (P.vert i)) (toReal (P.vert (i + 1)))
             (toReal (P.vert j))) :
     (splitPoly P i j).PositivelyOriented ∧ (splitPoly P j i).PositivelyOriented := by
-  obtain ⟨hij, hij1, hji1, hdisj⟩ := hdiag
-  have hdiagD : IsDiagonal P i j := ⟨hij, hij1, hji1, hdisj⟩
-  have hdiag' : IsDiagonal P j i := by
-    refine ⟨fun h => hij h.symm, hji1, hij1, fun k => ?_⟩
-    rw [openSegment_symm]; exact hdisj k
-  have hSL := splitPoly_isSimple_of_diagonal P hS h2 i j hdiagD
-  have hSR := splitPoly_isSimple_of_diagonal P hS h2 j i hdiag'
-  obtain ⟨⟨pL, hpLL, hpLP, hpLwL, hpLwR⟩, ⟨pR, hpRR, hpRP, hpRwR, hpRwL⟩⟩ :=
-    exists_split_separation_witness P hS hO h2 i j hdiagD hconv hwT
-  exact splitPoly_positivelyOriented_of_witnesses P hS hO i j hij hSL hSR
-    pL hpLL hpLP hpLwL hpLwR pR hpRR hpRP hpRwR hpRwL
+  exact splitPoly_positivelyOriented_of_disjoint P hS hO i j hdiag.1
+    (splitPoly_isSimple_of_diagonal P hS h2 i j hdiag)
+    (splitPoly_isSimple_of_diagonal P hS h2 j i (reverse_diagonal P hdiag))
+    (splitPoly_ae_disjoint P hS hO h2 i j hdiag hconv hwT)
 
 /-- **Open corner triangle of an ear has winding `1`** (rotation bridge). For a simple
 positively-oriented `L` with `L.n = m + 2`, `m ≥ 2`, and an ear vertex `i`, any point `q`
@@ -9844,9 +9619,7 @@ lemma exists_winding_zero_near_vertex (hS : P.IsSimple) (hO : P.PositivelyOrient
   set M := max a.2 b.2 with hM
   have hmM : m < (P.foot e s).2 ∧ (P.foot e s).2 < M := by
     rw [hf2, hm, hM]
-    rcases lt_or_gt_of_ne hne with hab | hab
-    · rw [min_eq_left hab.le, max_eq_right hab.le]; constructor <;> nlinarith [hs.1, hs.2]
-    · rw [min_eq_right hab.le, max_eq_left hab.le]; constructor <;> nlinarith [hs.1, hs.2]
+    exact affine_mem_Ioo_min_max hne hs
   obtain ⟨hmlt, hMlt⟩ := hmM
   obtain ⟨ρ, hρ, hball⟩ := winding_sub_edge_const_near_foot P hS e hne hs
   set η := min ρ (min ((P.foot e s).2 - m) (M - (P.foot e s).2)) with hη
@@ -9919,8 +9692,7 @@ lemma exists_winding_zero_near_vertex (hS : P.IsSimple) (hO : P.PositivelyOrient
   have hdistbound : dist pR a < r := by
     have htri : dist pR a ≤ dist pR (P.foot e s) + dist (P.foot e s) a := dist_triangle _ _ _
     rw [hdR, hfv] at htri
-    nlinarith [htri, htΔ, hle, hspos, hDnn, hΔpos, mul_nonneg hspos.le hDnn,
-      mul_pos hspos hΔpos]
+    linarith only [htri, htΔ, hle, hspos, mul_nonneg hspos.le hDnn, mul_pos hspos hΔpos]
   exact hdistbound
 
 /-! ### Lifting an interior-arc ear of a split half back to the parent
@@ -10025,43 +9797,69 @@ lemma exists_winding_one_near_vertex (Q : LatticePolygon) (hS : Q.IsSimple)
     have h1 : s * (D + 1) ≤ (r / (2 * (D + 1))) * (D + 1) :=
       mul_le_mul_of_nonneg_right hsle (by positivity)
     have h2 : (r / (2 * (D + 1))) * (D + 1) = r / 2 := by field_simp
-    nlinarith [h1, h2, hspos, hDnn]
+    linarith only [h1, h2, hspos]
   have htr4 : t ≤ r / 4 := min_le_right _ _
   linarith
 
-/-- **Lifting an interior arc-ear to a parent ear.** For a diagonal `(a, b)` with the
-positive-orientation data (`hconv` at `a`, `hwT`), if `i` is an *interior* ear vertex of the
-arc `L = splitPoly P a b` (`0 < i.val`, `i.val + 1 < L.n`) then the parent vertex
-`a + i.val` is an ear vertex of `P`. Convexity transfers verbatim
-(`cornerCross_splitPoly_interior`); for emptiness, an offending parent vertex `v_k` in the
-closed corner triangle is either an `L`-arc vertex (contradicting `isEarVertex L i` via
-`inTriangle_splitPoly_interior`) or an `R`-only vertex, in which case the double-winding
-contradiction (`L.winding = 1` near `v_k` by local constancy off `L.boundary`, an `R`-inside
-point near `v_k` with `R.winding = 1`, both nonzero on an open set) contradicts the a.e.
-disjointness `splitPoly_hdisj_of_witnesses`. -/
-lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
+/-- At a point of the closed triangle off the boundary, we can approach from the
+interior along a segment and apply local constancy of the winding number. -/
+private lemma winding_one_near_triangle (Q : LatticePolygon) {a b c v : ℝ × ℝ}
+    (hcc : 0 < cross (b - a) (c - b)) (hv : inTriangle a b c v) (hvb : v ∉ Q.boundary)
+    (hw : ∀ p : ℝ × ℝ, 0 < cross (b - a) (p - a) ∧ 0 < cross (c - b) (p - b) ∧
+      0 < cross (a - c) (p - c) → Q.winding p = 1) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ x, dist x v < ε → Q.winding x = 1 := by
+  let cen := (3:ℝ)⁻¹ • (a + b + c)
+  have hc1 : cross (b - a) (cen - a) = cross (b - a) (c - b) / 3 := by
+    simp only [cen, cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
+      Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
+  have hc2 : cross (c - b) (cen - b) = cross (b - a) (c - b) / 3 := by
+    simp only [cen, cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
+      Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
+  have hc3 : cross (a - c) (cen - c) = cross (b - a) (c - b) / 3 := by
+    simp only [cen, cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
+      Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
+  obtain ⟨ε, hε, hsub⟩ := Metric.mem_nhds_iff.1 (winding_eventually_eq_full Q v hvb)
+  have hball (x) (hx : dist x v < ε) : Q.winding x = Q.winding v :=
+    hsub (Metric.mem_ball.2 hx)
+  let t := min (1/2 : ℝ) (ε / (2 * (dist cen v + 1)))
+  have ht : 0 < t := lt_min (by norm_num) (by positivity)
+  have ht1 : t ≤ 1 := (min_le_left _ _).trans (by norm_num)
+  let p := (1 - t) • v + t • cen
+  have hint (u w : ℝ × ℝ) (h : 0 ≤ cross u (v - w))
+      (hc : cross u (cen - w) = cross (b - a) (c - b) / 3) : 0 < cross u (p - w) := by
+    unfold p
+    rw [cross_affine_seg_pk, hc]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht1) h)
+      (mul_pos ht (div_pos hcc (by norm_num)))
+  have hp := hw p ⟨hint _ _ hv.1 hc1, hint _ _ hv.2.1 hc2, hint _ _ hv.2.2 hc3⟩
+  have hd : dist p v < ε := by
+    rw [dist_eq_norm, show p - v = t • (cen - v) by unfold p; module,
+      norm_smul, Real.norm_eq_abs, abs_of_pos ht, ← dist_eq_norm]
+    have hle : t ≤ ε / (2 * (dist cen v + 1)) := min_le_right _ _
+    rw [le_div_iff₀ (by positivity)] at hle
+    linarith only [hle, ht, hε]
+  exact ⟨ε, hε, fun x hx => (hball x hx).trans ((hball p hd).symm.trans hp)⟩
+
+private lemma lift_interior_ear (hS : P.IsSimple) (hO : P.PositivelyOriented)
     (h2 : 2 ≤ P.n) (a b : ZMod P.n) (hdiag : IsDiagonal P a b)
-    (hconv : 0 < cornerCross P a)
-    (hwT : inTriangle (toReal (P.vert (a - 1))) (toReal (P.vert a)) (toReal (P.vert (a + 1)))
-            (toReal (P.vert b)))
+    (hdisj : ∀ᵐ q ∂MeasureTheory.volume,
+      ¬((splitPoly P a b).winding q ≠ 0 ∧ (splitPoly P b a).winding q ≠ 0))
     (i : ZMod (splitPoly P a b).n) (hlo : 0 < i.val)
     (hhi : i.val + 1 < (splitPoly P a b).n) (hear : isEarVertex (splitPoly P a b) i) :
     isEarVertex P (a + ((i.val : ℕ) : ZMod P.n)) := by
   classical
   have : NeZero P.n := ⟨by omega⟩
-  obtain ⟨hab, hab1, hba1, hdisjE⟩ := hdiag
-  have hdiagD : IsDiagonal P a b := ⟨hab, hab1, hba1, hdisjE⟩
-  have hdiag' : IsDiagonal P b a :=
-    ⟨fun h => hab h.symm, hba1, hab1, fun k => by rw [openSegment_symm]; exact hdisjE k⟩
-  have hSL : (splitPoly P a b).IsSimple := splitPoly_isSimple_of_diagonal P hS h2 a b hdiagD
-  have hSR : (splitPoly P b a).IsSimple := splitPoly_isSimple_of_diagonal P hS h2 b a hdiag'
-  obtain ⟨hOL, hOR⟩ := splitPoly_positivelyOriented P hS hO h2 a b hdiagD hconv hwT
+  have hSL := splitPoly_isSimple_of_diagonal P hS h2 a b hdiag
+  have hSR := splitPoly_isSimple_of_diagonal P hS h2 b a (reverse_diagonal P hdiag)
+  obtain ⟨hOL, hOR⟩ :=
+    splitPoly_positivelyOriented_of_disjoint P hS hO a b hdiag.1 hSL hSR hdisj
+  have hab := hdiag.1
+  have hdisjE := hdiag.2.2.2
   -- corner abbreviations
   set a' : ℝ × ℝ := toReal ((splitPoly P a b).vert (i - 1)) with ha'
   set b' : ℝ × ℝ := toReal ((splitPoly P a b).vert i) with hb'
   set c' : ℝ × ℝ := toReal ((splitPoly P a b).vert (i + 1)) with hc'
   have hcc : 0 < cornerCross (splitPoly P a b) i := hear.1
-  have hKeq : cornerCross (splitPoly P a b) i = cross (b' - a') (c' - b') := rfl
   set U : Set (ℝ × ℝ) :=
     {x | 0 < cross (b' - a') (x - a') ∧ 0 < cross (c' - b') (x - b') ∧
       0 < cross (a' - c') (x - c')} with hUdef
@@ -10069,25 +9867,6 @@ lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
     intro p hp
     obtain ⟨hp1, hp2, hp3⟩ := hp
     exact openCorner_winding_one' (splitPoly P a b) hSL hOL i hlo hhi hear hp1 hp2 hp3
-  set cen : ℝ × ℝ := (3:ℝ)⁻¹ • (a' + b' + c') with hcen
-  have hcenU : cen ∈ U := by
-    refine ⟨?_, ?_, ?_⟩
-    · have h1 : cross (b' - a') (cen - a') = cornerCross (splitPoly P a b) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-    · have h1 : cross (c' - b') (cen - b') = cornerCross (splitPoly P a b) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-    · have h1 : cross (a' - c') (cen - c') = cornerCross (splitPoly P a b) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-  obtain ⟨hcen1, hcen2, hcen3⟩ := hcenU
   refine ⟨?_, ?_⟩
   · rw [← cornerCross_splitPoly_interior P a b i hlo hhi]; exact hear.1
   · set c : ZMod P.n := a + ((i.val : ℕ) : ZMod P.n) with hc
@@ -10095,7 +9874,6 @@ lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
     set vk : ℝ × ℝ := toReal (P.vert j) with hvk
     have hjT_L : inTriangle a' b' c' vk :=
       (inTriangle_splitPoly_interior P a b i hlo hhi vk).mpr hjT
-    obtain ⟨hv1, hv2, hv3⟩ := hjT_L
     -- interior index facts
     have hi1v : (i - 1).val = i.val - 1 := by
       have e : i - 1 = (((i.val - 1 : ℕ)) : ZMod (splitPoly P a b).n) := by
@@ -10131,15 +9909,10 @@ lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
         have e1 : c - 1 = a + (((i.val - 1 : ℕ)) : ZMod P.n) := by
           rw [hc, Nat.cast_sub (by omega), Nat.cast_one]; ring
         rw [e1, ← hval, ZMod.natCast_zmod_val]; ring
-      have hcon : inTriangle a' b' c' (toReal ((splitPoly P a b).vert t)) := by rw [hLvt]; exact ⟨hv1, hv2, hv3⟩
+      have hcon : inTriangle a' b' c' (toReal ((splitPoly P a b).vert t)) := by rw [hLvt]; exact hjT_L
       exact hear.2 t ht_im1 ht_i ht_i1 hcon
     · -- CASE B: `j` is an R-only vertex; the double-winding contradiction
       push Not at hcase
-      -- separation witnesses + a.e. disjointness
-      obtain ⟨⟨pL, hpLL, hpLP, hpLwL, hpLwR⟩, ⟨pR, hpRR, hpRP, hpRwR, hpRwL⟩⟩ :=
-        exists_split_separation_witness P hS hO h2 a b hdiagD hconv hwT
-      have hdisj := splitPoly_hdisj_of_witnesses P hS hO a b hab hSL hSR
-        pL hpLL hpLP hpLwL hpLwR pR hpRR hpRP hpRwR hpRwL
       have hja : j ≠ a := by intro h; rw [h, sub_self, ZMod.val_zero] at hcase; omega
       have hjb : j ≠ b := by intro h; rw [h] at hcase; omega
       -- (a) `v_k ∉ (splitPoly P a b).boundary`
@@ -10175,52 +9948,9 @@ lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
             rw [LatticePolygon.edgeSeg]; exact left_mem_segment ℝ _ _
           exact Set.disjoint_left.mp (hdisjE j) hopen hmemedge
       -- (b) `(splitPoly P a b).winding v_k = 1`
-      have hev0 : {q | (splitPoly P a b).winding q = (splitPoly P a b).winding vk} ∈ nhds vk :=
-        winding_eventually_eq_full (splitPoly P a b) vk hvkL
-      obtain ⟨ε0, hε0pos, hsub0⟩ := Metric.mem_nhds_iff.1 hev0
-      have hball0 : ∀ x, dist x vk < ε0 → (splitPoly P a b).winding x = (splitPoly P a b).winding vk :=
-        fun x hx => hsub0 (Metric.mem_ball.2 hx)
-      set lam : ℝ := min (1/2) (ε0 / (2 * (dist cen vk + 1))) with hlam
-      have hlampos : 0 < lam := lt_min (by norm_num) (by positivity)
-      have hlamle : lam ≤ 1/2 := min_le_left _ _
-      set p : ℝ × ℝ := lam • cen + (1 - lam) • vk with hp
-      have hf1p : 0 < cross (b' - a') (p - a') := by
-        have hid : cross (b' - a') (p - a')
-            = lam * cross (b' - a') (cen - a') + (1 - lam) * cross (b' - a') (vk - a') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen1, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv1]
-      have hf2p : 0 < cross (c' - b') (p - b') := by
-        have hid : cross (c' - b') (p - b')
-            = lam * cross (c' - b') (cen - b') + (1 - lam) * cross (c' - b') (vk - b') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen2, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv2]
-      have hf3p : 0 < cross (a' - c') (p - c') := by
-        have hid : cross (a' - c') (p - c')
-            = lam * cross (a' - c') (cen - c') + (1 - lam) * cross (a' - c') (vk - c') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen3, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv3]
-      have hpU : p ∈ U := ⟨hf1p, hf2p, hf3p⟩
-      have hpw : (splitPoly P a b).winding p = 1 := hUwind p hpU
-      have hpdist : dist p vk < ε0 := by
-        have heq : dist p vk = lam * dist cen vk := by
-          rw [hp, dist_eq_norm,
-            show lam • cen + (1 - lam) • vk - vk = lam • (cen - vk) from by module,
-            norm_smul, Real.norm_eq_abs, abs_of_pos hlampos, ← dist_eq_norm]
-        rw [heq]
-        have hle : lam ≤ ε0 / (2 * (dist cen vk + 1)) := min_le_right _ _
-        have hden : 0 < 2 * (dist cen vk + 1) := by positivity
-        have h2' : lam * (2 * (dist cen vk + 1)) ≤ ε0 := (le_div_iff₀ hden).1 hle
-        nlinarith [h2', hlampos, dist_nonneg (x := cen) (y := vk)]
-      have hLwvk : (splitPoly P a b).winding vk = 1 := by
-        have h := hball0 p hpdist; rw [hpw] at h; exact h.symm
-      have hball1 : ∀ x, dist x vk < ε0 → (splitPoly P a b).winding x = 1 := by
-        intro x hx; have h := hball0 x hx; rw [hLwvk] at h; exact h
+      obtain ⟨ε0, hε0pos, hball1⟩ :=
+        winding_one_near_triangle (splitPoly P a b) (a := a') (b := b') (c := c')
+          hcc hjT_L hvkL hUwind
       have hDLpos : 0 < Metric.infDist vk (splitPoly P a b).boundary := by
         rw [← (boundary_isClosed (splitPoly P a b)).notMem_iff_infDist_pos (boundary_nonempty (splitPoly P a b))]; exact hvkL
       -- (c) an `R`-inside point `g` near `v_k`
@@ -10278,6 +10008,27 @@ lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
       rw [hnull] at hmono
       exact absurd hmono (not_le.2 hVpos)
 
+/-- **Lifting an interior arc-ear to a parent ear.** For a diagonal `(a, b)` with the
+positive-orientation data (`hconv` at `a`, `hwT`), if `i` is an *interior* ear vertex of the
+arc `L = splitPoly P a b` (`0 < i.val`, `i.val + 1 < L.n`) then the parent vertex
+`a + i.val` is an ear vertex of `P`. Convexity transfers verbatim
+(`cornerCross_splitPoly_interior`); for emptiness, an offending parent vertex `v_k` in the
+closed corner triangle is either an `L`-arc vertex (contradicting `isEarVertex L i` via
+`inTriangle_splitPoly_interior`) or an `R`-only vertex, in which case the double-winding
+contradiction (`L.winding = 1` near `v_k` by local constancy off `L.boundary`, an `R`-inside
+point near `v_k` with `R.winding = 1`, both nonzero on an open set) contradicts the a.e.
+disjointness `splitPoly_hdisj_of_witnesses`. -/
+lemma corner_triangle_subset_half (hS : P.IsSimple) (hO : P.PositivelyOriented)
+    (h2 : 2 ≤ P.n) (a b : ZMod P.n) (hdiag : IsDiagonal P a b)
+    (hconv : 0 < cornerCross P a)
+    (hwT : inTriangle (toReal (P.vert (a - 1))) (toReal (P.vert a)) (toReal (P.vert (a + 1)))
+            (toReal (P.vert b)))
+    (i : ZMod (splitPoly P a b).n) (hlo : 0 < i.val)
+    (hhi : i.val + 1 < (splitPoly P a b).n) (hear : isEarVertex (splitPoly P a b) i) :
+    isEarVertex P (a + ((i.val : ℕ) : ZMod P.n)) := by
+  exact lift_interior_ear P hS hO h2 a b hdiag
+    (splitPoly_ae_disjoint P hS hO h2 a b hdiag hconv hwT) i hlo hhi hear
+
 /-- **Mirror of `corner_triangle_subset_half` for the reverse arc.** Same diagonal data
 `(a, b)` (with convexity/witness at `a`), but lifts an interior ear of the *complementary*
 arc `R = splitPoly P b a` to the parent vertex `b + i.val`. Both halves are positively
@@ -10291,240 +10042,9 @@ lemma corner_triangle_subset_half_R (hS : P.IsSimple) (hO : P.PositivelyOriented
     (i : ZMod (splitPoly P b a).n) (hlo : 0 < i.val)
     (hhi : i.val + 1 < (splitPoly P b a).n) (hear : isEarVertex (splitPoly P b a) i) :
     isEarVertex P (b + ((i.val : ℕ) : ZMod P.n)) := by
-  classical
-  have : NeZero P.n := ⟨by omega⟩
-  obtain ⟨hab, hab1, hba1, hdisjE⟩ := hdiag
-  have hdiagD : IsDiagonal P a b := ⟨hab, hab1, hba1, hdisjE⟩
-  have hdiag' : IsDiagonal P b a :=
-    ⟨fun h => hab h.symm, hba1, hab1, fun k => by rw [openSegment_symm]; exact hdisjE k⟩
-  obtain ⟨hba, hba1', hab1', hdisjE'⟩ := hdiag'
-  have hdiag'' : IsDiagonal P b a := ⟨hba, hba1', hab1', hdisjE'⟩
-  have hSL : (splitPoly P a b).IsSimple := splitPoly_isSimple_of_diagonal P hS h2 a b hdiagD
-  have hSR : (splitPoly P b a).IsSimple := splitPoly_isSimple_of_diagonal P hS h2 b a hdiag''
-  obtain ⟨hOL, hOR⟩ := splitPoly_positivelyOriented P hS hO h2 a b hdiagD hconv hwT
-  -- corner abbreviations (on the reverse arc `R`)
-  set a' : ℝ × ℝ := toReal ((splitPoly P b a).vert (i - 1)) with ha'
-  set b' : ℝ × ℝ := toReal ((splitPoly P b a).vert i) with hb'
-  set c' : ℝ × ℝ := toReal ((splitPoly P b a).vert (i + 1)) with hc'
-  have hcc : 0 < cornerCross (splitPoly P b a) i := hear.1
-  have hKeq : cornerCross (splitPoly P b a) i = cross (b' - a') (c' - b') := rfl
-  set U : Set (ℝ × ℝ) :=
-    {x | 0 < cross (b' - a') (x - a') ∧ 0 < cross (c' - b') (x - b') ∧
-      0 < cross (a' - c') (x - c')} with hUdef
-  have hUwind : ∀ p ∈ U, (splitPoly P b a).winding p = 1 := by
-    intro p hp
-    obtain ⟨hp1, hp2, hp3⟩ := hp
-    exact openCorner_winding_one' (splitPoly P b a) hSR hOR i hlo hhi hear hp1 hp2 hp3
-  set cen : ℝ × ℝ := (3:ℝ)⁻¹ • (a' + b' + c') with hcen
-  have hcenU : cen ∈ U := by
-    refine ⟨?_, ?_, ?_⟩
-    · have h1 : cross (b' - a') (cen - a') = cornerCross (splitPoly P b a) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-    · have h1 : cross (c' - b') (cen - b') = cornerCross (splitPoly P b a) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-    · have h1 : cross (a' - c') (cen - c') = cornerCross (splitPoly P b a) i / 3 := by
-        rw [hKeq, hcen]
-        simp only [cross, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-      rw [h1]; linarith
-  obtain ⟨hcen1, hcen2, hcen3⟩ := hcenU
-  refine ⟨?_, ?_⟩
-  · rw [← cornerCross_splitPoly_interior P b a i hlo hhi]; exact hear.1
-  · set c : ZMod P.n := b + ((i.val : ℕ) : ZMod P.n) with hc
-    intro j hj1 hj2 hj3 hjT
-    set vk : ℝ × ℝ := toReal (P.vert j) with hvk
-    have hjT_R : inTriangle a' b' c' vk :=
-      (inTriangle_splitPoly_interior P b a i hlo hhi vk).mpr hjT
-    obtain ⟨hv1, hv2, hv3⟩ := hjT_R
-    have hi1v : (i - 1).val = i.val - 1 := by
-      have e : i - 1 = (((i.val - 1 : ℕ)) : ZMod (splitPoly P b a).n) := by
-        rw [Nat.cast_sub (by omega), Nat.cast_one, ZMod.natCast_zmod_val]
-      rw [e, ZMod.val_natCast, Nat.mod_eq_of_lt (by omega)]
-    have hi2v : (i + 1).val = i.val + 1 := by
-      have e : i + 1 = (((i.val + 1 : ℕ)) : ZMod (splitPoly P b a).n) := by
-        rw [Nat.cast_add, Nat.cast_one, ZMod.natCast_zmod_val]
-      rw [e, ZMod.val_natCast, Nat.mod_eq_of_lt hhi]
-    by_cases hcase : (j - b).val ≤ (a - b).val
-    · -- CASE A: `j` is a vertex of the reverse arc `R`
-      set t : ZMod (splitPoly P b a).n := (((j - b).val : ℕ) : ZMod (splitPoly P b a).n) with htdef
-      have htval : t.val = (j - b).val := by
-        rw [htdef, ZMod.val_natCast, Nat.mod_eq_of_lt (by simp only [splitPoly_n]; omega)]
-      have hidx : b + (j - b) = j := by ring
-      have hRvt : toReal ((splitPoly P b a).vert t) = vk := by
-        rw [hvk, splitPoly_vert, htval, ZMod.natCast_zmod_val, hidx]
-      have ht_i : t ≠ i := by
-        intro h
-        apply hj2
-        have hval : (j - b).val = i.val := by rw [← htval, h]
-        rw [hc, ← hval, ZMod.natCast_zmod_val]; ring
-      have ht_i1 : t ≠ i + 1 := by
-        intro h
-        apply hj3
-        have hval : (j - b).val = i.val + 1 := by rw [← htval, h, hi2v]
-        have e1 : c + 1 = b + (((i.val + 1 : ℕ)) : ZMod P.n) := by rw [hc]; push_cast; ring
-        rw [e1, ← hval, ZMod.natCast_zmod_val]; ring
-      have ht_im1 : t ≠ i - 1 := by
-        intro h
-        apply hj1
-        have hval : (j - b).val = i.val - 1 := by rw [← htval, h, hi1v]
-        have e1 : c - 1 = b + (((i.val - 1 : ℕ)) : ZMod P.n) := by
-          rw [hc, Nat.cast_sub (by omega), Nat.cast_one]; ring
-        rw [e1, ← hval, ZMod.natCast_zmod_val]; ring
-      have hcon : inTriangle a' b' c' (toReal ((splitPoly P b a).vert t)) := by
-        rw [hRvt]; exact ⟨hv1, hv2, hv3⟩
-      exact hear.2 t ht_im1 ht_i ht_i1 hcon
-    · -- CASE B: `j` is an `L`-only vertex; the double-winding contradiction
-      push Not at hcase
-      obtain ⟨⟨pL, hpLL, hpLP, hpLwL, hpLwR⟩, ⟨pR, hpRR, hpRP, hpRwR, hpRwL⟩⟩ :=
-        exists_split_separation_witness P hS hO h2 a b hdiagD hconv hwT
-      have hdisj := splitPoly_hdisj_of_witnesses P hS hO a b hab hSL hSR
-        pL hpLL hpLP hpLwL hpLwR pR hpRR hpRP hpRwR hpRwL
-      have hja : j ≠ a := by intro h; rw [h] at hcase; omega
-      have hjb : j ≠ b := by intro h; rw [h, sub_self, ZMod.val_zero] at hcase; omega
-      -- (a) `v_k ∉ (splitPoly P b a).boundary`
-      have hvkR : vk ∉ (splitPoly P b a).boundary := by
-        intro hmem
-        rw [LatticePolygon.boundary, Set.mem_iUnion] at hmem
-        obtain ⟨k, hk⟩ := hmem
-        have hjne : ∀ m : ZMod P.n, (m - b).val ≤ (a - b).val → j ≠ m := by
-          intro m hm heq'; rw [heq'] at hcase; omega
-        rcases splitPoly_idx_dichotomy P b a k with hlt | heq
-        · rw [splitPoly_edgeSeg_kept P b a k hlt, hvk] at hk
-          have hpos_e : ((b + ((k.val : ℕ) : ZMod P.n)) - b).val ≤ (a - b).val := by
-            rw [add_sub_cancel_left, ZMod.val_natCast,
-              Nat.mod_eq_of_lt (lt_trans hlt (ZMod.val_lt _))]
-            exact le_of_lt hlt
-          have hpos_e1 : ((b + ((k.val : ℕ) : ZMod P.n) + 1) - b).val ≤ (a - b).val := by
-            have he : b + ((k.val : ℕ) : ZMod P.n) + 1 - b = (((k.val + 1 : ℕ)) : ZMod P.n) := by
-              push_cast; ring
-            rw [he, ZMod.val_natCast, Nat.mod_eq_of_lt (by have := ZMod.val_lt (a - b); omega)]
-            omega
-          exact vert_notMem_edgeSeg P hS j (b + ((k.val : ℕ) : ZMod P.n))
-            (Ne.symm (hjne _ hpos_e)) (fun he => (hjne _ hpos_e1) (by rw [he]; ring)) hk
-        · rw [splitPoly_edgeSeg_diag P b a k heq, hvk] at hk
-          have hvane : toReal (P.vert j) ≠ toReal (P.vert a) :=
-            fun he => hja (vert_injective P hS (toReal_injective he))
-          have hvbne : toReal (P.vert j) ≠ toReal (P.vert b) :=
-            fun he => hjb (vert_injective P hS (toReal_injective he))
-          have hopen : toReal (P.vert j) ∈
-              openSegment ℝ (toReal (P.vert a)) (toReal (P.vert b)) :=
-            mem_openSegment_of_ne_ends hk hvane hvbne
-          rw [openSegment_symm] at hopen
-          have hmemedge : toReal (P.vert j) ∈ P.edgeSeg j := by
-            rw [LatticePolygon.edgeSeg]; exact left_mem_segment ℝ _ _
-          exact Set.disjoint_left.mp (hdisjE' j) hopen hmemedge
-      -- (b) `(splitPoly P b a).winding v_k = 1`
-      have hev0 : {q | (splitPoly P b a).winding q = (splitPoly P b a).winding vk} ∈ nhds vk :=
-        winding_eventually_eq_full (splitPoly P b a) vk hvkR
-      obtain ⟨ε0, hε0pos, hsub0⟩ := Metric.mem_nhds_iff.1 hev0
-      have hball0 : ∀ x, dist x vk < ε0 → (splitPoly P b a).winding x = (splitPoly P b a).winding vk :=
-        fun x hx => hsub0 (Metric.mem_ball.2 hx)
-      set lam : ℝ := min (1/2) (ε0 / (2 * (dist cen vk + 1))) with hlam
-      have hlampos : 0 < lam := lt_min (by norm_num) (by positivity)
-      have hlamle : lam ≤ 1/2 := min_le_left _ _
-      set p : ℝ × ℝ := lam • cen + (1 - lam) • vk with hp
-      have hf1p : 0 < cross (b' - a') (p - a') := by
-        have hid : cross (b' - a') (p - a')
-            = lam * cross (b' - a') (cen - a') + (1 - lam) * cross (b' - a') (vk - a') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen1, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv1]
-      have hf2p : 0 < cross (c' - b') (p - b') := by
-        have hid : cross (c' - b') (p - b')
-            = lam * cross (c' - b') (cen - b') + (1 - lam) * cross (c' - b') (vk - b') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen2, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv2]
-      have hf3p : 0 < cross (a' - c') (p - c') := by
-        have hid : cross (a' - c') (p - c')
-            = lam * cross (a' - c') (cen - c') + (1 - lam) * cross (a' - c') (vk - c') := by
-          rw [hp]; simp only [cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,
-            Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
-        rw [hid]
-        nlinarith [mul_pos hlampos hcen3, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - lam) hv3]
-      have hpU : p ∈ U := ⟨hf1p, hf2p, hf3p⟩
-      have hpw : (splitPoly P b a).winding p = 1 := hUwind p hpU
-      have hpdist : dist p vk < ε0 := by
-        have heq : dist p vk = lam * dist cen vk := by
-          rw [hp, dist_eq_norm,
-            show lam • cen + (1 - lam) • vk - vk = lam • (cen - vk) from by module,
-            norm_smul, Real.norm_eq_abs, abs_of_pos hlampos, ← dist_eq_norm]
-        rw [heq]
-        have hle : lam ≤ ε0 / (2 * (dist cen vk + 1)) := min_le_right _ _
-        have hden : 0 < 2 * (dist cen vk + 1) := by positivity
-        have h2' : lam * (2 * (dist cen vk + 1)) ≤ ε0 := (le_div_iff₀ hden).1 hle
-        nlinarith [h2', hlampos, dist_nonneg (x := cen) (y := vk)]
-      have hRwvk : (splitPoly P b a).winding vk = 1 := by
-        have h := hball0 p hpdist; rw [hpw] at h; exact h.symm
-      have hball1 : ∀ x, dist x vk < ε0 → (splitPoly P b a).winding x = 1 := by
-        intro x hx; have h := hball0 x hx; rw [hRwvk] at h; exact h
-      have hDRpos : 0 < Metric.infDist vk (splitPoly P b a).boundary := by
-        rw [← (boundary_isClosed (splitPoly P b a)).notMem_iff_infDist_pos
-          (boundary_nonempty (splitPoly P b a))]; exact hvkR
-      -- (c) an `L`-inside point `g` near `v_k`
-      have hjan : (j - a).val < (splitPoly P a b).n := by
-        have hsum : (j - a) + (a - b) = j - b := by ring
-        have hva : ((j - a) + (a - b)).val = ((j - a).val + (a - b).val) % P.n := ZMod.val_add _ _
-        rw [hsum] at hva
-        have hb1 : (a - b).val < P.n := ZMod.val_lt _
-        have hb2 : (j - a).val < P.n := ZMod.val_lt _
-        have hb3 : (j - b).val < P.n := ZMod.val_lt _
-        have hnd : (a - b).val + (b - a).val = P.n := by
-          have h := val_add_val_neg P.n (a - b) (sub_ne_zero.2 (Ne.symm hba)); rwa [neg_sub] at h
-        have hdisjsum : (j - a).val + (a - b).val = (j - b).val ∨
-            (j - a).val + (a - b).val = (j - b).val + P.n := by
-          rcases Nat.lt_or_ge ((j - a).val + (a - b).val) P.n with hlt | hge
-          · left; rw [hva, Nat.mod_eq_of_lt hlt]
-          · right
-            rw [hva, Nat.mod_eq_sub_mod hge,
-              Nat.mod_eq_of_lt (by omega : (j - a).val + (a - b).val - P.n < P.n)]
-            omega
-        simp only [splitPoly_n]; omega
-      set iL : ZMod (splitPoly P a b).n := (((j - a).val : ℕ) : ZMod (splitPoly P a b).n) with hiL
-      have hiLval : iL.val = (j - a).val := by
-        rw [hiL, ZMod.val_natCast, Nat.mod_eq_of_lt hjan]
-      have hLvk : toReal ((splitPoly P a b).vert iL) = vk := by
-        rw [hvk, splitPoly_vert, hiLval, ZMod.natCast_zmod_val]
-        have haa : a + (j - a) = j := by ring
-        rw [haa]
-      set smallr : ℝ := min ε0 (Metric.infDist vk (splitPoly P b a).boundary) with hsmallr
-      have hsmallpos : 0 < smallr := lt_min hε0pos hDRpos
-      obtain ⟨g, hgdist, hgLb, hgLw⟩ :=
-        exists_winding_one_near_vertex (splitPoly P a b) hSL hOL iL (r := smallr) hsmallpos
-      have hgvk : dist g vk < smallr := by rw [← hLvk]; exact hgdist
-      have hgRw : (splitPoly P b a).winding g = 1 := hball1 g (lt_of_lt_of_le hgvk (min_le_left _ _))
-      have hgRb : g ∉ (splitPoly P b a).boundary := by
-        intro hmem
-        have hle : Metric.infDist vk (splitPoly P b a).boundary ≤ dist vk g :=
-          Metric.infDist_le_dist_of_mem hmem
-        rw [dist_comm] at hle
-        exact absurd (lt_of_lt_of_le hgvk (min_le_right _ _)) (not_lt.2 hle)
-      -- (d) both windings nonzero on an open nbhd of `g`
-      have hevL : ∀ᶠ q in nhds g, (splitPoly P a b).winding q = (splitPoly P a b).winding g :=
-        winding_eventually_eq_full (splitPoly P a b) g hgLb
-      have hevR : ∀ᶠ q in nhds g, (splitPoly P b a).winding q = (splitPoly P b a).winding g :=
-        winding_eventually_eq_full (splitPoly P b a) g hgRb
-      have hboth : {q | (splitPoly P a b).winding q ≠ 0 ∧ (splitPoly P b a).winding q ≠ 0} ∈ nhds g := by
-        filter_upwards [hevL, hevR] with q hqL hqR
-        rw [hgLw] at hqL; rw [hgRw] at hqR
-        exact ⟨by rw [hqL]; norm_num, by rw [hqR]; norm_num⟩
-      obtain ⟨V, hVsub, hVopen, hgV⟩ := _root_.mem_nhds_iff.1 hboth
-      have hVpos : 0 < MeasureTheory.volume V :=
-        hVopen.measure_pos (μ := MeasureTheory.volume) ⟨g, hgV⟩
-      have hnull : MeasureTheory.volume
-          {q | (splitPoly P a b).winding q ≠ 0 ∧ (splitPoly P b a).winding q ≠ 0} = 0 := by
-        have h := MeasureTheory.ae_iff.1 hdisj; simpa only [not_not] using h
-      have hmono := MeasureTheory.measure_mono (μ := MeasureTheory.volume) hVsub
-      rw [hnull] at hmono
-      exact absurd hmono (not_le.2 hVpos)
+  have hdisj := splitPoly_ae_disjoint P hS hO h2 a b hdiag hconv hwT
+  exact lift_interior_ear P hS hO h2 b a (reverse_diagonal P hdiag)
+    (hdisj.mono fun _ h hx => h hx.symm) i hlo hhi hear
 
 /-- **Ear/diagonal dichotomy anchored at a given convex vertex `w`.** Either `w` is already an
 ear, or its corner triangle's deepest contained vertex `v` spans a diagonal `[w, v]`. Unlike

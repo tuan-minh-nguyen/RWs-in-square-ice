@@ -128,7 +128,7 @@ theorem positiveBoundaryZeroWinding_abs_fkg_integral {n : ℕ} [NeZero n]
   let ω := Classical.arbitrary (PositiveBoundaryZeroWindingEnvironment n B)
   let h := zeroWindingPositiveBoundaryEquiv n B ω
   let ξ := (positiveBoundaryHeightEquiv n B h).1
-  letI : Nonempty (PositiveBoundaryProfile n B) := ⟨ξ⟩
+  let : Nonempty (PositiveBoundaryProfile n B) := ⟨ξ⟩
   rw [integral_positiveBoundaryZeroWinding_abs n B F,
     integral_positiveBoundaryZeroWinding_abs n B G,
     integral_positiveBoundaryZeroWinding_abs n B (fun ξ => F ξ * G ξ)]

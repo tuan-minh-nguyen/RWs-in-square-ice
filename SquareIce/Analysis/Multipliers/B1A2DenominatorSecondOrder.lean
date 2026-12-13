@@ -30,10 +30,10 @@ lemma hasDerivAt_cos_half_phase (x : ℝ) :
 def b1A2QuarticNumerator (a x y : ℝ) : ℝ :=
   4 * (Real.sin (Real.pi * x) ^ 4 + a * Real.sin (Real.pi * y) ^ 4)
 
-def b1A2QuarticNumeratorDx (x y : ℝ) : ℝ :=
+def b1A2QuarticNumeratorDx (x _y : ℝ) : ℝ :=
   16 * Real.pi * Real.sin (Real.pi * x) ^ 3 * Real.cos (Real.pi * x)
 
-def b1A2QuarticNumeratorDy (a x y : ℝ) : ℝ :=
+def b1A2QuarticNumeratorDy (a _x y : ℝ) : ℝ :=
   16 * Real.pi * a * Real.sin (Real.pi * y) ^ 3 * Real.cos (Real.pi * y)
 
 def b1A2QuarticNumeratorDxx (x : ℝ) : ℝ :=

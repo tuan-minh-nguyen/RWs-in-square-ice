@@ -1,7 +1,6 @@
 import SquareIce.TorusLimit.PlanarOddComponent
 
 set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 open Set Filter Topology
 namespace SquareIce.TorusLimit
@@ -186,61 +185,35 @@ lemma interfaceMidpoint_mem_northeastDiamond (v : Lattice) :
   norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
     abs_of_nonneg, abs_of_nonpos]
 
+/-- In the open ball of radius one half about the midpoint, every odd diamond
+that meets the ball has one of the two adjacent odd faces as centre. -/
+private lemma oddDiamond_near_interfaceMidpoint {v a : Lattice} {q : ℝ × ℝ}
+    (hvodd : OddFace v) (haodd : OddFace a) (ha : q ∈ closedOddDiamond a)
+    (hq : dist q (interfaceMidpoint v) < 1 / 2) :
+    a = v ∨ a = v + (1, 1) := by
+  have bound {x y : ℤ} {r : ℝ} (hr : |r - ((x : ℝ) + 1 / 2)| < 1 / 2)
+      (hy : |r - y| ≤ 1) : x ≤ y ∧ y ≤ x + 1 := by
+    obtain ⟨hl, hu⟩ := abs_le.mp hy
+    obtain ⟨hrl, hru⟩ := abs_lt.mp hr
+    have h₁ : (x : ℝ) - 1 < y := by linarith only [hu, hrl]
+    have h₂ : (y : ℝ) < x + 2 := by linarith only [hl, hru]
+    have h₁' : x - 1 < y := by exact_mod_cast h₁
+    have h₂' : y < x + 2 := by exact_mod_cast h₂
+    omega
+  rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_lt_iff] at hq
+  change |q.1 - a.1| + |q.2 - a.2| ≤ 1 at ha
+  have hx := bound (x := v.1) hq.1 ((le_add_of_nonneg_right (abs_nonneg _)).trans ha)
+  have hy := bound (x := v.2) hq.2 ((le_add_of_nonneg_left (abs_nonneg _)).trans ha)
+  obtain ⟨k, hk⟩ := hvodd
+  obtain ⟨j, hj⟩ := haodd
+  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add]
+  omega
+
 /-- Exactly the two side diamonds contain the northeast interface midpoint. -/
 theorem oddDiamond_interfaceMidpoint_eq_or_eq {v a : Lattice} (hvodd : OddFace v)
     (haodd : OddFace a) (ha : interfaceMidpoint v ∈ closedOddDiamond a) :
     a = v ∨ a = v + (1, 1) := by
-  have ht := l1Dist_triangle (Pick.toReal v) (interfaceMidpoint v) (Pick.toReal a)
-  rw [l1Dist_comm (Pick.toReal v) (interfaceMidpoint v)] at ht
-  have hv := interfaceMidpoint_mem_diamond v
-  have hva : l1Dist (interfaceMidpoint v) (Pick.toReal a) ≤ 1 := ha
-  have hvc : l1Dist (interfaceMidpoint v) (Pick.toReal v) ≤ 1 := hv
-  have hcenter : l1Dist (Pick.toReal v) (Pick.toReal a) ≤ 2 := by linarith
-  rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
-  have hcenter' : |v.1 - a.1| + |v.2 - a.2| ≤ 2 := by exact_mod_cast hcenter
-  rw [abs_sub_comm v.1 a.1, abs_sub_comm v.2 a.2] at hcenter'
-  obtain ⟨k, hk⟩ := hvodd
-  obtain ⟨j, hj⟩ := haodd
-  have hshape :
-      (a.1 = v.1 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 + 1 ∧ a.2 = v.2 + 1) ∨
-      (a.1 = v.1 - 1 ∧ a.2 = v.2 - 1) ∨
-      (a.1 = v.1 + 1 ∧ a.2 = v.2 - 1) ∨
-      (a.1 = v.1 - 1 ∧ a.2 = v.2 + 1) ∨
-      (a.1 = v.1 + 2 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 - 2 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 ∧ a.2 = v.2 + 2) ∨
-      (a.1 = v.1 ∧ a.2 = v.2 - 2) := by
-    have hpar : Even (v.1 + v.2 - (a.1 + a.2)) := ⟨k - j, by omega⟩
-    obtain ⟨c, hc⟩ := hpar
-    rcases abs_cases (a.1 - v.1) with hx | hx <;>
-      rcases abs_cases (a.2 - v.2) with hy | hy <;>
-      simp only [hx, hy] at hcenter' <;> omega
-  rcases hshape with he | hne | hsw | hse | hnw | he | hw | hn | hs
-  · exact Or.inl (Prod.ext he.1 he.2)
-  · exact Or.inr (Prod.ext hne.1 hne.2)
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hsw.1, hsw.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hse.1, hse.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hnw.1, hnw.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      he.1, he.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hw.1, hw.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hn.1, hn.2] at ha
-  · exfalso
-    norm_num [interfaceMidpoint, closedOddDiamond, l1Dist, Pick.toReal,
-      hs.1, hs.2] at ha
-
+  exact oddDiamond_near_interfaceMidpoint hvodd haodd ha (by simp)
 
 /-- An odd centre belongs to the same planar component as any point of its
 closed diamond which is already in that component. -/
@@ -305,57 +278,13 @@ theorem sideCenter_mem_of_segment_subset_closure_planarComponent
       (interfaceMidpoint_mem_northeastDiamond v)
   have hpcl : p ∈ closure
       (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r)) := he hmSeg
-  by_cases hfirst : v ∈ complementComponent h r
-  · exact Or.inl hfirst
-  by_cases hsecond : v + (1, 1) ∈ complementComponent h r
-  · exact Or.inr hsecond
-  exfalso
-  let W : Set Lattice := {a | |v.1 - a.1| + |v.2 - a.2| ≤ 4}
-  have hW : W.Finite := (Set.finite_Icc (v - (4, 4)) (v + (4, 4))).subset (by
-    intro a ha
-    rw [Set.mem_Icc]
-    change |v.1 - a.1| + |v.2 - a.2| ≤ 4 at ha
-    change (v.1 - 4 ≤ a.1 ∧ v.2 - 4 ≤ a.2) ∧
-      a.1 ≤ v.1 + 4 ∧ a.2 ≤ v.2 + 4
-    rcases abs_cases (v.1 - a.1) with hx | hx <;>
-      rcases abs_cases (v.2 - a.2) with hy | hy <;>
-      simp only [hx, hy] at ha <;> omega)
-  have hlocal : ∀ᶠ q in nhds p, ∀ a ∈ W, p ∉ closedOddDiamond a →
-      q ∉ closedOddDiamond a :=
-    hW.eventually_all.mpr fun a _ => by
-      by_cases hpa : p ∈ closedOddDiamond a
-      · exact Filter.Eventually.of_forall (fun q hn => (hn hpa).elim)
-      · filter_upwards [(isClosed_closedOddDiamond a).compl_mem_nhds hpa] with q hq
-        exact fun _ => hq
-  have hball : ∀ᶠ q in nhds p, q ∈ Metric.ball p 1 := Metric.ball_mem_nhds p zero_lt_one
-  have hno : ∀ᶠ q in nhds p, q ∉
-      connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal r) := by
-    filter_upwards [hball, hlocal] with q hq hloc hqC
-    obtain ⟨a, haodd, haD⟩ := exists_oddFace_mem_closedOddDiamond q
-    have haC := sideCenter_mem_complementComponent hs haodd hqC haD
-    have hpnot : p ∉ closedOddDiamond a := by
-      intro hpD
-      rcases oddDiamond_interfaceMidpoint_eq_or_eq hv haodd hpD with rfl | rfl
-      · exact hfirst haC
-      · exact hsecond haC
-    have hvp : l1Dist p (Pick.toReal v) ≤ 1 := interfaceMidpoint_mem_diamond v
-    have haq : l1Dist q (Pick.toReal a) ≤ 1 := haD
-    have hpq : l1Dist p q ≤ 2 * dist p q := l1Dist_le_two_mul_dist p q
-    have hqp : dist p q < 1 := by rw [dist_comm]; simpa [Metric.mem_ball] using hq
-    have ht1 := l1Dist_triangle (Pick.toReal v) p q
-    rw [l1Dist_comm (Pick.toReal v) p] at ht1
-    have ht2 := l1Dist_triangle (Pick.toReal v) q (Pick.toReal a)
-    have hcenter : l1Dist (Pick.toReal v) (Pick.toReal a) ≤ 4 := by linarith
-    have haW : a ∈ W := by
-      change |v.1 - a.1| + |v.2 - a.2| ≤ 4
-      rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
-      exact_mod_cast hcenter
-    exact hloc a haW hpnot haD
-  have hfreq := mem_closure_iff_frequently.mp hpcl
-  obtain ⟨q, hqC, hqno⟩ := hfreq.and_eventually hno |>.exists
-  exact hqno hqC
-
-
+  obtain ⟨q, hqC, hq⟩ := Metric.mem_closure_iff.mp hpcl (1 / 2) (by norm_num)
+  obtain ⟨a, haodd, haD⟩ := exists_oddFace_mem_closedOddDiamond q
+  have haC := sideCenter_mem_complementComponent hs haodd hqC haD
+  rw [dist_comm] at hq
+  rcases oddDiamond_near_interfaceMidpoint hv haodd haD hq with rfl | rfl
+  · exact Or.inl haC
+  · exact Or.inr haC
 
 /-- Unit lattice diagonals have distance one in the product sup metric. -/
 lemma dist_toReal_unitDiagonal {a b : Lattice} (hd : DiagonalAdjacent a b) :
@@ -442,26 +371,10 @@ theorem not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast
       · exact Filter.Eventually.of_forall (fun q hn => (hn hps).elim)
       · filter_upwards [hc.compl_mem_nhds hps] with q hq
         exact fun _ => hq
-  let W : Set Lattice := {a | |v.1 - a.1| + |v.2 - a.2| ≤ 4}
-  have hW : W.Finite := (Set.finite_Icc (v - (4, 4)) (v + (4, 4))).subset (by
-    intro a ha
-    rw [Set.mem_Icc]
-    change |v.1 - a.1| + |v.2 - a.2| ≤ 4 at ha
-    change (v.1 - 4 ≤ a.1 ∧ v.2 - 4 ≤ a.2) ∧
-      a.1 ≤ v.1 + 4 ∧ a.2 ≤ v.2 + 4
-    rcases abs_cases (v.1 - a.1) with hx | hx <;>
-      rcases abs_cases (v.2 - a.2) with hy | hy <;>
-      simp only [hx, hy] at ha <;> omega)
-  have hdiamonds : ∀ᶠ q in nhds p, ∀ a ∈ W, p ∉ closedOddDiamond a →
-      q ∉ closedOddDiamond a :=
-    hW.eventually_all.mpr fun a _ => by
-      by_cases hpa : p ∈ closedOddDiamond a
-      · exact Filter.Eventually.of_forall (fun q hn => (hn hpa).elim)
-      · filter_upwards [(isClosed_closedOddDiamond a).compl_mem_nhds hpa] with q hq
-        exact fun _ => hq
-  have hball : ∀ᶠ q in nhds p, q ∈ Metric.ball p 1 := Metric.ball_mem_nhds p zero_lt_one
+  have hball : ∀ᶠ q in nhds p, dist q p < 1 / 2 :=
+    Metric.ball_mem_nhds p (by norm_num)
   have hno : ∀ᶠ q in nhds p, q ∉ (filledPlanarRegion C)ᶜ := by
-    filter_upwards [hball, hsegments, hdiamonds] with q hq hsegLocal hdiaLocal hqU
+    filter_upwards [hball, hsegments] with q hq hsegLocal hqU
     have hqXi : q ∉ embeddedAgreementEdges h := by
       intro hmem
       obtain ⟨a, b, ha, hseg⟩ := hmem
@@ -479,7 +392,7 @@ theorem not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast
             le_add_of_nonneg_left dist_nonneg
           _ = 1 := (dist_add_dist_of_mem_segment hseg).trans
             (dist_toReal_unitDiagonal ha.1)
-      have hqp : dist q p < 1 := by simpa [Metric.mem_ball, dist_comm] using hq
+      have hqp : dist q p < 1 := hq.trans (by norm_num)
       have huq : dist (Pick.toReal a) q ≤ 1 := by simpa [dist_comm] using hqu
       have haK : a ∈ K := by
         change dist (Pick.toReal a) p ≤ 4
@@ -499,22 +412,7 @@ theorem not_both_sideDiamonds_filled_of_mem_planarExternalBoundary_northeast
           (Pick.toReal (v + (1, 0)))] at hseg
         exact hqU (closure_subset_filledPlanarRegion ((he.2 hseg).1))
     obtain ⟨a, haodd, haD⟩ := exists_oddFace_mem_closedOddDiamond q
-    have hvp : l1Dist p (Pick.toReal v) ≤ 1 := interfaceMidpoint_mem_diamond v
-    have hqp : dist p q < 1 := by rw [dist_comm]; simpa [Metric.mem_ball] using hq
-    have haq : l1Dist q (Pick.toReal a) ≤ 1 := haD
-    have hpq : l1Dist p q ≤ 2 * dist p q := l1Dist_le_two_mul_dist p q
-    have ht1 := l1Dist_triangle (Pick.toReal v) p q
-    rw [l1Dist_comm (Pick.toReal v) p] at ht1
-    have ht2 := l1Dist_triangle (Pick.toReal v) q (Pick.toReal a)
-    have hcenter : l1Dist (Pick.toReal v) (Pick.toReal a) ≤ 4 := by linarith
-    have haW : a ∈ W := by
-      change |v.1 - a.1| + |v.2 - a.2| ≤ 4
-      rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
-      exact_mod_cast hcenter
-    have hpD : p ∈ closedOddDiamond a := by
-      by_contra hn
-      exact hdiaLocal a haW hn haD
-    rcases oddDiamond_interfaceMidpoint_eq_or_eq hv haodd hpD with rfl | rfl
+    rcases oddDiamond_near_interfaceMidpoint hv haodd haD hq with rfl | rfl
     · exact hqU (hvFill q hqXi haD)
     · exact hqU (hwFill q hqXi haD)
   have hfreq := mem_closure_iff_frequently.mp hpcl

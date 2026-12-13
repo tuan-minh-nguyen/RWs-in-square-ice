@@ -133,9 +133,9 @@ theorem adaptedZeroWinding_abs_fkg_integral {n : ℕ} [NeZero n]
         ∂adaptedZeroWindingMeasure n D) ≤
     ∫ ω, F (adaptedEnvironmentAbsoluteHeight ω) *
       G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D := by
-  letI : Nonempty (AdaptedHeight n D) :=
+  let : Nonempty (AdaptedHeight n D) :=
     (zeroWindingAdaptedEquiv n D).nonempty_congr.mp inferInstance
-  letI : Nonempty (AdaptedProfile n D) :=
+  let : Nonempty (AdaptedProfile n D) :=
     (nonempty_adaptedHeight_iff n D).mp inferInstance
   rw [integral_adaptedZeroWinding_abs n D F,
     integral_adaptedZeroWinding_abs n D G,
@@ -193,9 +193,9 @@ theorem adaptedZeroWinding_abs_fkg_integral_of_monotone {n : ℕ} [NeZero n]
         ∂adaptedZeroWindingMeasure n D) ≤
     ∫ ω, F (adaptedEnvironmentAbsoluteHeight ω) *
       G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D := by
-  letI : Nonempty (AdaptedHeight n D) :=
+  let : Nonempty (AdaptedHeight n D) :=
     (zeroWindingAdaptedEquiv n D).nonempty_congr.mp inferInstance
-  letI : Nonempty (AdaptedProfile n D) :=
+  let : Nonempty (AdaptedProfile n D) :=
     (nonempty_adaptedHeight_iff n D).mp inferInstance
   rw [integral_adaptedZeroWinding_abs n D F,
     integral_adaptedZeroWinding_abs n D G,

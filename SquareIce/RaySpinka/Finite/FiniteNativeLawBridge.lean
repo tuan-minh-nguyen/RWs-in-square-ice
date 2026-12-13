@@ -235,7 +235,7 @@ theorem anchoredEnvironmentLaw_extendedColoringProbability
 finite volume.  No intersection-of-cylinder or limiting argument is hidden. -/
 theorem finite_anchored_height_cylinders (D : Finset (ℤ × ℤ))
     (hD : ExteriorConnected D) (a : ℤ × ℤ) (ha : a ∉ D)
-    (C : Set Environment) (hC : C ∈ finiteHeightCylinders) :
+    (C : Set Environment) (_hC : C ∈ finiteHeightCylinders) :
     (anchoredEnvironmentLaw (extendedColoringProbability D) :
         Measure Environment).real C =
       (nativeEnvironmentProbability D hD a ha : Measure Environment).real C := by

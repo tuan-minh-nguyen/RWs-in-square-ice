@@ -3,8 +3,6 @@ import SquareIce.Analysis.Comparison.ShortCellEnergy
 /-! # The fixed-cutoff contraction for the short planar comparison -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 800000
-set_option maxRecDepth 2000
 
 open scoped Matrix Matrix.Norms.L2Operator BigOperators InnerProductSpace ENNReal
 open MeasureTheory Set
@@ -167,8 +165,12 @@ theorem exists_planar_fixedCutoff_energy_contraction :
     exact (MeasurePreserving.integral_comp' (f := augTranslateEquiv z) (measurePreserving_augTranslate D z)
       (fun ω => ‖normalizedCellCoarse Q ((g Q).toFun ω) ν hν t - ContinuousLinearMap.id ℝ Datum2‖ ^ 2)).trans_le
       (hnormalized Q (by simp))
-  have hcontraction := hcon D I K hI N M k hN hM hk ν hν s hs hNbig hMbig ε p G hG
-    (fun ω hω q j X => raw_cell_quadratic_le_four_of_matrix V _ hν ht hts (hgood ω hω q j) X) herror
+  have hcontraction := hcon D (Iic (L - 2)) K (Iic_subset_Iic.mpr hK) N M k
+    hN hM hk ν hν s hs hNbig hMbig ε p G hG
+  dsimp only [g, U, V] at hgood
+  dsimp only [g, U, Q, t, hMk] at herror
+  specialize hcontraction (fun ω hω q j X =>
+    raw_cell_quadratic_le_four_of_matrix (smallSquare k hk) _ hν ht hts (hgood ω hω q j) X) herror
   let A (ω : Ω) := normalizedCellCoarse U ((g U).toFun ω) ν hν t
   have hMnorm : Real.sqrt (∫ ω, ‖A ω‖ ^ 2 ∂law D) ≤ ε + 1 := by
     let J := ContinuousLinearMap.id ℝ Datum2

@@ -80,7 +80,8 @@ private lemma star_dot_conjTranspose_mul_mul {m n : Type*}
   rw [Matrix.mul_assoc, dotProduct_mulVec, ← vecMul_vecMul, ← star_mulVec,
     dotProduct_mulVec, ← vecMul_vecMul, ← dotProduct_mulVec]
 
-private lemma variation_quadratic (B : Matrix n k ℝ)
+omit [DecidableEq k] in
+private lemma variation_quadratic [DecidableEq k] (B : Matrix n k ℝ)
     (C₁ : Matrix r₁ n ℂ) (C₂ : Matrix r₂ n ℂ) (z : ℂ) (x : k → ℂ) :
     star x ⬝ᵥ (variationMatrix B C₁ C₂ z *ᵥ x) =
       z * (star (C₁ *ᵥ (ofRealMatrix B *ᵥ x)) ⬝ᵥ
@@ -143,7 +144,7 @@ lemma variation_quadratic_re_pos (B : Matrix n k ℝ)
   rw [variation_quadratic]
   change 0 < (z * q₁ + z⁻¹ * q₂).re
   rw [Complex.add_re, Complex.mul_re, Complex.mul_re, hq₁im, hq₂im]
-  simp only [mul_zero, sub_zero, zero_mul]
+  simp only [mul_zero, sub_zero]
   exact hqpos
 
 /-- The literal normal matrix is invertible throughout the right half-plane. -/
@@ -272,7 +273,8 @@ private lemma energyMatrix_differentiableOn (C₁ : Matrix r₁ n ℂ)
       subst z
       simp [rightHalfPlane] at hz)
 
-private lemma variationMatrix_differentiableOn (B : Matrix n k ℝ)
+omit [DecidableEq k] in
+private lemma variationMatrix_differentiableOn [DecidableEq k] (B : Matrix n k ℝ)
     (C₁ : Matrix r₁ n ℂ) (C₂ : Matrix r₂ n ℂ) :
     DifferentiableOn ℂ (variationMatrix B C₁ C₂) rightHalfPlane := by
   unfold variationMatrix
@@ -281,8 +283,9 @@ private lemma variationMatrix_differentiableOn (B : Matrix n k ℝ)
       (energyMatrix_differentiableOn C₁ C₂))
     (matrix_const_differentiableOn _ _)
 
+omit [DecidableEq d] in
 /-- The response is built from the holomorphic matrix inverse. -/
-theorem responseMatrix_differentiableOn (B : Matrix n k ℝ)
+theorem responseMatrix_differentiableOn [DecidableEq d] (B : Matrix n k ℝ)
     (D : Matrix n d ℝ) (C₁ : Matrix r₁ n ℂ) (C₂ : Matrix r₂ n ℂ)
     (hB : Function.Injective (ofRealMatrix B).mulVec)
     (hKill : ∀ v : n → ℂ, C₁ *ᵥ v = 0 → C₂ *ᵥ v = 0 → v = 0) :
@@ -315,7 +318,10 @@ theorem coarseMatrix_differentiableOn (B : Matrix n k ℝ)
     (responseMatrix_differentiableOn B D C₁ C₂ hB hKill)
 
 /-- Exact complex Euler equation for the response formula. -/
-theorem normal_equation (B : Matrix n k ℝ) (D : Matrix n d ℝ)
+theorem normal_equation {r₁ r₂ n k d : Type*}
+    [Fintype r₁] [Fintype r₂] [Fintype n] [Fintype k] [Fintype d]
+    [DecidableEq k] [DecidableEq d]
+    (B : Matrix n k ℝ) (D : Matrix n d ℝ)
     (C₁ : Matrix r₁ n ℂ) (C₂ : Matrix r₂ n ℂ)
     (hB : Function.Injective (ofRealMatrix B).mulVec)
     (hKill : ∀ v : n → ℂ, C₁ *ᵥ v = 0 → C₂ *ᵥ v = 0 → v = 0)

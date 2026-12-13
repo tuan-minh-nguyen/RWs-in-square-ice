@@ -54,7 +54,7 @@ lemma one_le_twoIndex_dist {x y : TwoIndex} (hxy : x ≠ y) :
     1 ≤ dist x y := by
   have hi : ∃ i, x i ≠ y i := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     exact hxy (funext hn)
   obtain ⟨i, hi⟩ := hi
   have h1 : 1 ≤ dist (x i) (y i) := by
@@ -125,7 +125,7 @@ theorem czOperator_half_eq_offDiagonal_kernelConvolution
     intro y hy
     simp only [Finset.coe_erase, Set.mem_sdiff, mem_singleton_iff] at hy
     exact mem_compl_twoIndex_ball_half.mpr hy.2
-  letI : DoublingMeasure TwoIndex (defaultA 4) := {
+  let : DoublingMeasure TwoIndex (defaultA 4) := {
     toCompleteSpace := inferInstance
     toLocallyCompactSpace := inferInstance
     toMeasureSpace := twoIndexCountMeasureSpace
@@ -158,8 +158,8 @@ theorem czOperator_half_eq_offDiagonal_kernelConvolution
         exact hyS (mem_boundedTwoIndexSupport.mpr hfy)
       simp [hfy]
     _ = ∑ y ∈ s.erase x, convolutionCZKernel K x y * f y := by
-      rw [MeasureTheory.integral_finset _ hint]
-      simp [Measure.real, twoIndex_volume_eq_count, Measure.count_singleton]
+      rw [MeasureTheory.setIntegral_finset _ hint]
+      simp [Measure.real, twoIndex_volume_eq_count]
     _ = ∑ y ∈ s.erase x, offDiagonalKernel K (x - y) * f y := by
       apply Finset.sum_congr rfl
       intro y hy
@@ -169,7 +169,7 @@ theorem czOperator_half_eq_offDiagonal_kernelConvolution
       symm
       apply tsum_eq_sum (s := s.erase x)
       intro y hy
-      simp only [Finset.mem_erase, not_and, not_not] at hy
+      simp only [Finset.mem_erase, not_and] at hy
       by_cases hyx : y = x
       · subst y
         simp [offDiagonalKernel]
@@ -264,7 +264,7 @@ theorem hasBoundedWeakType_one_one_add_twoIndex
     apply le_trans _ hV
     simp [wnorm, wnorm']
   rw [wnorm_ne_top (by norm_num : (1 : ℝ≥0∞) ≠ ⊤)]
-  simp only [ENNReal.toReal_one, inv_one, ENNReal.rpow_one]
+  simp only [ENNReal.toReal_one]
   apply iSup_le
   intro q
   have hdist : distribution (fun n => T f n + S f n) (q : ℝ≥0∞) Measure.count ≤
@@ -314,7 +314,7 @@ theorem hasBoundedWeakType_one_one_kernelConvolution_of_cz
       (czOperator (convolutionCZKernel K) 2⁻¹) 2 2 volume volume (C_Ts 4)) :
     HasBoundedWeakType (kernelConvolution K) 1 1 Measure.count Measure.count
       (2 * ((C10_0_3 4 : ℝ≥0∞) + ‖K 0‖ₑ)) := by
-  letI : DoublingMeasure TwoIndex (defaultA 4) := {
+  let : DoublingMeasure TwoIndex (defaultA 4) := {
     toCompleteSpace := inferInstance
     toLocallyCompactSpace := inferInstance
     toMeasureSpace := twoIndexCountMeasureSpace
@@ -445,7 +445,7 @@ theorem hasWeakType_one_one_kernelConvolution_of_bounded
       _ ≤ c * eLpNorm f 1 Measure.count := by
         exact mul_le_mul_of_nonneg_left (eLpNorm_finsetTruncate_le s f) (by positivity)
   rw [wnorm_ne_top (by norm_num : (1 : ℝ≥0∞) ≠ ⊤)]
-  simp only [ENNReal.toReal_one, inv_one, ENNReal.rpow_one]
+  simp only [ENNReal.toReal_one]
   apply iSup_le
   intro q
   let U : Set TwoIndex := {n | (q : ℝ≥0∞) < ‖kernelConvolution K f n‖ₑ}

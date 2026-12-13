@@ -265,7 +265,7 @@ lemma abs_lt_b1A2LowCoreAreaRadius_of_four_pow_sin_sq_le {N : ℕ} {x : ℝ}
   have hone : (1 : ℝ) ≤ 3 / 16 := by
     calc
       (1 : ℝ) = 4 * q ^ 2 * (1 / (2 * q)) ^ 2 := by
-        field_simp [hq.ne'] <;> norm_num
+        field_simp [hq.ne']; norm_num
       _ ≤ 4 * q ^ 2 * |x| ^ 2 := by
         apply mul_le_mul_of_nonneg_left hxrsq (by positivity)
       _ = 4 * q ^ 2 * x ^ 2 := by rw [sq_abs]

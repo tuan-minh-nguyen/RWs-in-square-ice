@@ -140,7 +140,7 @@ lemma hasDerivAt_firstMassiveSymbol_y {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   convert (hasDerivAt_massiveNumerator_y x y).div hQ hQ0 using 1
   all_goals try { with_unfolding_all rfl }
   simp only [firstMassiveSymbolY1]
-  field_simp [hQ0] <;> ring
+  field_simp [hQ0]
 
 lemma hasDerivAt_firstMassiveSymbolY1 {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
     HasDerivAt (fun t => firstMassiveSymbolY1 μ x t)
@@ -154,7 +154,7 @@ lemma hasDerivAt_firstMassiveSymbolY1 {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   all_goals try { with_unfolding_all rfl }
   simp only [firstMassiveSymbolY2, Pi.pow_apply, Pi.mul_apply, Nat.reduceSub,
     Nat.cast_ofNat, pow_one]
-  field_simp [hQ0] <;> ring
+  field_simp [hQ0]; ring
 
 lemma hasDerivAt_firstMassiveSymbolY2 {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
     HasDerivAt (fun t => firstMassiveSymbolY2 μ x t)
@@ -174,11 +174,11 @@ lemma hasDerivAt_firstMassiveSymbolY2 {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   all_goals try { with_unfolding_all rfl }
   · funext t
     simp only [firstMassiveSymbolY2, Pi.sub_apply, Pi.add_apply, Pi.div_apply,
-      Pi.mul_apply, Pi.pow_apply, Pi.ofNat_apply]
+      Pi.mul_apply, Pi.pow_apply]
     ring
   · simp only [firstMassiveSymbolY3, Pi.pow_apply, Pi.mul_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma iteratedDeriv_zero_firstMassiveSymbol_y (μ x : ℝ) :
     iteratedDeriv 0 (fun y => firstMassiveSymbol μ x y) =

@@ -351,7 +351,7 @@ private lemma heightToColor_colorToHeight (D : Finset (ℤ × ℤ))
   funext v
   change (liftedHeight D c v.1 : ZMod 3) = c.1 v
   rw [liftedHeight_color]
-  simpa using extendColor_of_mem c v.2
+  simp
 
 /-- Extend an exact finite height by the parity height outside `D`. -/
 private noncomputable def extendHeight (D : Finset (ℤ × ℤ)) (h : Height01 D)
@@ -500,9 +500,9 @@ theorem uniformHeight01Law_map_mod_three (D : Finset (ℤ × ℤ))
     (hD : FiniteSimplyConnected D) :
     (uniformHeight01Law D hD).map (heightToColor D) =
       squareLatticeUniformLaw D (by decide : (0 : ZMod 3) ≠ 1) := by
-  letI := height01Fintype D hD
-  letI := height01Nonempty D hD
-  letI := squareLatticeColoringNonempty D (by decide : (0 : ZMod 3) ≠ 1)
+  let := height01Fintype D hD
+  let := height01Nonempty D hD
+  let := squareLatticeColoringNonempty D (by decide : (0 : ZMod 3) ≠ 1)
   change (PMF.uniformOfFintype (Height01 D)).map (heightColorEquiv D hD) =
     PMF.uniformOfFintype (Coloring (squareLatticeModel D 0 1))
   exact uniformOfFintype_map_equiv (heightColorEquiv D hD)
@@ -516,8 +516,8 @@ noncomputable def height01Card (D : Finset (ℤ × ℤ))
 theorem uniformHeight01Law_apply (D : Finset (ℤ × ℤ))
     (hD : FiniteSimplyConnected D) (h : Height01 D) :
     uniformHeight01Law D hD h = (height01Card D hD : ℝ≥0∞)⁻¹ := by
-  letI := height01Fintype D hD
-  letI := height01Nonempty D hD
+  let := height01Fintype D hD
+  let := height01Nonempty D hD
   exact PMF.uniformOfFintype_apply h
 
 end SquareIce.RaySpinka.FiniteAlternating

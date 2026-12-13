@@ -305,7 +305,7 @@ theorem exists_planarSameScaleCount_tail
         apply ENNReal.ofReal_le_ofReal
         apply mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr _) (by positivity) hC.le
         dsimp [c]
-        nlinarith
+        linarith only [mul_le_mul_of_nonneg_left hk hc₀.le]
   · by_cases hm : m ≤ 121
     · have hmR : (m : ℝ) ≤ 121 := by exact_mod_cast hm
       have hbound : 1 ≤ C * Real.exp (-c * (m : ℝ)) := by
@@ -343,6 +343,11 @@ theorem exists_uniform_planarSameScaleCount_momentBound
     tail := htail x t ht }
   refine ⟨(T 0 1 le_rfl).momentBound p, (T 0 1 le_rfl).momentBound_pos p, ?_⟩
   intro x t ht
+  have hbound : (T x t ht).momentBound p = (T 0 1 le_rfl).momentBound p := by
+    simp only [NatExponentialTail.momentBound, NatExponentialTail.polynomialFactor,
+      NatExponentialTail.exponentialMomentBound, NatExponentialTail.weightedTailSum,
+      NatExponentialTail.rho, T]
+  rw [← hbound]
   exact (T x t ht).integral_moment_le p
 
 end

@@ -78,7 +78,7 @@ lemma hasDerivAt_firstMassiveSymbolD1_y {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   all_goals try { with_unfolding_all rfl }
   simp only [firstMassiveSymbolXY, Pi.pow_apply, Nat.reduceSub,
     Nat.cast_ofNat, pow_one]
-  field_simp [hQ0] <;> ring
+  field_simp [hQ0]; ring
 
 lemma mixedDeriv_one_one_firstMassiveSymbol {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
     iteratedDeriv 1
@@ -140,7 +140,7 @@ lemma hasDerivAt_firstMassiveSymbolD2_y {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   case e'_9 =>
     simp only [firstMassiveSymbolX2Y, Pi.pow_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma mixedDeriv_two_one_firstMassiveSymbol {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
     iteratedDeriv 1
@@ -195,7 +195,7 @@ lemma hasDerivAt_firstMassiveSymbolXY_y {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
   case e'_9 =>
     simp only [firstMassiveSymbolXY2, Pi.pow_apply, Pi.mul_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma mixedDeriv_one_two_firstMassiveSymbol {μ : ℝ} (hμ : 0 < μ) (x y : ℝ) :
     iteratedDeriv 2

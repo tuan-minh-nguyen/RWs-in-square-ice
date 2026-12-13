@@ -30,10 +30,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup D] [InnerProductSpace ℝ D]
   [FiniteDimensional ℝ D]
 
+omit [FiniteDimensional ℝ D] in
 /-- At zero stream, constants orthogonal to both variation spaces are already
 the affine minimizers.  The proof identifies the transported projection, not
 merely the variational upper bound. -/
-lemma primalMinimizer_zero_of_constant_orthogonal
+lemma primalMinimizer_zero_of_constant_orthogonal [FiniteDimensional ℝ D]
     (ν : ℝ) (hν : 0 < ν) (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E)
     (hcU : ∀ d u, u ∈ U → inner ℝ (c d) u = 0)
     (hcS : ∀ d j, j ∈ S → inner ℝ (c d) j = 0) (Q : PairSpace D) :
@@ -139,7 +140,7 @@ lemma grid_coarseOperator_zero (U : Rect) (ν : ℝ) (hν : 0 < ν) (Q : Datum2)
   rw [real_inner_smul_right, real_inner_smul_right,
     datum_constant_inner, datum_constant_inner,
     datum_mean_constant, datum_mean_constant]
-  simp [real_inner_smul_right, mul_comm]
+  simp [real_inner_smul_right]
 
 /-- Exact zero-stream quadratic on every nondegenerate weighted rectangle. -/
 lemma grid_coarseQuadratic_zero (U : Rect) (ν : ℝ) (hν : 0 < ν) (Q : Datum2) :
@@ -164,7 +165,7 @@ theorem zeroStream_celiso_quadratic (U : Rect) (ν : ℝ) (hν : 0 < ν)
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos hν, hp]
   field_simp
   rw [hp]
-  <;> ring
+  ring
 
 /-- The constant zero field is a legal bounded finite-range covariant field.
 It is an explicit comparison trial, not an assertion that a square-ice height

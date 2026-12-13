@@ -66,8 +66,7 @@ theorem sum_bool_trueOn {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Finset �
     (∑ τ : ι → Bool, if (∀ i ∈ S, τ i = true) then (1 : ℝ) else 0) =
         (Fintype.card {τ : ι → Bool // ∀ i ∈ S, τ i = true} : ℝ) := by
       rw [Fintype.card_subtype]
-      simpa using (Finset.sum_boole (R := ℝ)
-        (fun τ : ι → Bool => ∀ i ∈ S, τ i = true) Finset.univ)
+      simp
     _ = (2 : ℝ) ^ Sᶜ.card := by rw [card_boolTrueOn, Nat.cast_pow, Nat.cast_ofNat]
 
 /-- Under the uniform Boolean product law, `r` distinct coordinates are

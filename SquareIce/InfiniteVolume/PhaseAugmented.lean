@@ -106,8 +106,8 @@ lemma phaseLaw_map_equiv (e : Phase ≃ Phase) : Measure.map e phaseLaw = phaseL
   classical
   unfold phaseLaw
   ext s hs
-  letI := Fintype.ofFinite s
-  letI := Fintype.ofFinite (e ⁻¹' s)
+  let := Fintype.ofFinite s
+  let := Fintype.ofFinite (e ⁻¹' s)
   rw [Measure.map_apply Measurable.of_discrete hs]
   rw [PMF.toMeasure_uniformOfFintype_apply _ hs,
     PMF.toMeasure_uniformOfFintype_apply _ (hs.preimage Measurable.of_discrete)]

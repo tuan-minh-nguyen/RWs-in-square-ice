@@ -43,7 +43,7 @@ theorem integral_streamEnergy_purePrimal_le
     (hp : ‖p‖ ^ 2 = 1) {s : ℝ} (hs : 0 < s)
     (hR : MemLp (fun ω => j ω - streamOperator U (g ω) p) 2 μ)
     (B T : Lp (EdgeField U) 2 μ) (hBT : inner ℝ B T = 0)
-    {V H ε : ℝ} (hV : ‖B‖ ^ 2 = V) (hH : ‖T‖ ^ 2 ≤ H) (hε : 0 ≤ ε)
+    {V H ε : ℝ} (hV : ‖B‖ ^ 2 = V) (hH : ‖T‖ ^ 2 ≤ H) (_hε : 0 ≤ ε)
     (hcut : ‖hR.toLp _ + (B + T)‖ ≤ ε) :
     (∫ ω, streamEnergy s (streamOperator U (g ω))
         ((Real.sqrt s)⁻¹ • p) ((Real.sqrt s)⁻¹ • j ω) ∂μ) ≤
@@ -82,7 +82,7 @@ theorem integral_streamEnergy_pureFlux_le
     (hf : MemLp f 2 μ) (hY : MemLp (fun ω => streamOperator U (g ω) q) 2 μ)
     (hK : MemLp (fun ω => streamOperator U (g ω) (f ω)) 2 μ)
     (B : Lp (EdgeField U) 2 μ)
-    {V H ε Q : ℝ} (hV : ‖B‖ ^ 2 = V) (hH : 0 ≤ H) (hε : 0 ≤ ε)
+    {V H ε Q : ℝ} (hV : ‖B‖ ^ 2 = V) (_hH : 0 ≤ H) (hε : 0 ≤ ε)
     (hcut : ‖hf.toLp f + B‖ ≤ ε) (hsize : ‖hY.toLp _ - B‖ ≤ H)
     (horth : |inner ℝ B (hY.toLp _ - B)| ≤ ε * ‖B‖)
     (hQ : (∫ ω, ‖streamOperator U (g ω) (f ω)‖ ^ 2 ∂μ) ≤ Q) :

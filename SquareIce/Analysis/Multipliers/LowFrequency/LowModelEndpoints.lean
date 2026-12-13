@@ -104,7 +104,7 @@ theorem hasBoundedStrongType_czOperator_of_full_l2
     (hc : c + ‖K 0‖ₑ ≤ (C_Ts 4 : ℝ≥0∞)) :
     HasBoundedStrongType (czOperator (convolutionCZKernel K) 2⁻¹)
       2 2 volume volume (C_Ts 4) := by
-  letI : DoublingMeasure TwoIndex (defaultA 4) := {
+  let : DoublingMeasure TwoIndex (defaultA 4) := {
     toCompleteSpace := inferInstance
     toLocallyCompactSpace := inferInstance
     toMeasureSpace := twoIndexCountMeasureSpace

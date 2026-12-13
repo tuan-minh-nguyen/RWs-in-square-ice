@@ -168,7 +168,7 @@ private lemma eastSteps (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1 + 1, z.2)
       have hend : ((z.1 + 1 : ℤ) + (n : ℤ), z.2) =
           (z.1 + ((n + 1 : ℕ) : ℤ), z.2) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one]; ring
       rw [← hend]
       exact .head hstep q
 
@@ -182,7 +182,7 @@ private lemma westSteps (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1 - 1, z.2)
       have hend : ((z.1 - 1 : ℤ) - (n : ℤ), z.2) =
           (z.1 - ((n + 1 : ℕ) : ℤ), z.2) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one]; ring
       rw [← hend]
       exact .head hstep q
 
@@ -196,7 +196,7 @@ private lemma northSteps (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1, z.2 + 1)
       have hend : (z.1, (z.2 + 1 : ℤ) + (n : ℤ)) =
           (z.1, z.2 + ((n + 1 : ℕ) : ℤ)) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one]; ring
       rw [← hend]
       exact .head hstep q
 
@@ -210,7 +210,7 @@ private lemma southSteps (z : ℤ × ℤ) (n : ℕ) :
       have q := ih (z.1, z.2 - 1)
       have hend : (z.1, (z.2 - 1 : ℤ) - (n : ℤ)) =
           (z.1, z.2 - ((n + 1 : ℕ) : ℤ)) := by
-        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one] <;> ring
+        apply Prod.ext <;> simp [Nat.cast_add, Nat.cast_one]; ring
       rw [← hend]
       exact .head hstep q
 
@@ -332,15 +332,13 @@ private lemma diagonalAdjacent_symm {z w : ℤ × ℤ}
 private lemma not_even_add_one_zero {z : ℤ × ℤ} (hz : EvenVertex z) :
     ¬ EvenVertex (z + (1, 0)) := by
   rw [EvenVertex, Int.even_iff] at hz ⊢
-  simp only [Prod.fst_add, Prod.snd_add, Prod.fst_one, Prod.snd_one,
-    Prod.fst_zero, Prod.snd_zero]
+  simp only [Prod.fst_add, Prod.snd_add]
   omega
 
 private lemma not_even_sub_one_zero {z : ℤ × ℤ} (hz : EvenVertex z) :
     ¬ EvenVertex (z - (1, 0)) := by
   rw [EvenVertex, Int.even_iff] at hz ⊢
-  simp only [Prod.fst_sub, Prod.snd_sub, Prod.fst_one, Prod.snd_one,
-    Prod.fst_zero, Prod.snd_zero]
+  simp only [Prod.fst_sub, Prod.snd_sub]
   omega
 
 private lemma diagonalStep_avoiding {D : List (ℤ × ℤ)} {z w : ℤ × ℤ}
@@ -513,7 +511,7 @@ private lemma exists_circuit_path_avoiding {C D : List (ℤ × ℤ)} {z e : ℤ 
 
 private lemma circuit_outside_of_not_inside {h : ℤ × ℤ → ℤ}
     {parent : EssentialLoopDatum h v} {γ δ : LoopGeometry v}
-    (hγ : EssentialChildGeometry γ parent) (hδ : EssentialChildGeometry δ parent)
+    (_hγ : EssentialChildGeometry γ parent) (hδ : EssentialChildGeometry δ parent)
     (hγs : SimpleDiagonalLoop γ) (hδs : SimpleDiagonalLoop δ)
     (hdis : γ.circuit.Disjoint δ.circuit)
     (hnot : ¬ ∀ z ∈ γ.circuit, z ∈ δ.enclosed) :
@@ -594,7 +592,7 @@ theorem simpleDiagonalChildHeightUnique {h : ℤ × ℤ → ℤ}
   by_cases hdis : γ.circuit.Disjoint δ.circuit
   · exact (circuits_not_disjoint_of_same_enclosed hγ.1 hδ.1 hdom hdis).elim
   · rw [List.disjoint_left] at hdis
-    push_neg at hdis
+    push Not at hdis
     obtain ⟨z, hzγ, hzδ⟩ := hdis
     calc
       circuitHeight γ h = h z := (hγ.1.2.2 z hzγ).symm
@@ -669,7 +667,7 @@ private def childFillGeometry {h : ℤ × ℤ → ℤ}
 
 private lemma childFill_enclosed_subset {h : ℤ × ℤ → ℤ}
     (parent : EssentialLoopDatum h v) (C : List (ℤ × ℤ))
-    (hC : ∀ z ∈ C, z ∈ parent.certificate.enclosed) :
+    (_hC : ∀ z ∈ C, z ∈ parent.certificate.enclosed) :
     childFill parent C ⊆ parent.certificate.enclosed := by
   intro z hz
   exact (Finset.mem_filter.mp hz).1

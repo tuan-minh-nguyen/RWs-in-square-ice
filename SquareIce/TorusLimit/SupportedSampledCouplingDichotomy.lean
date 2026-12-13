@@ -137,7 +137,7 @@ lemma optionalLowerMass_target_le_source_of_lower_upper
     {lower upper lower' upper' : Prop} (hl : lower) (hu' : upper') :
     optionalLowerMass lower' upper' ≤ optionalLowerMass lower upper := by
   by_cases hu : upper <;> by_cases hl' : lower' <;>
-    simp [optionalLowerMass, hl, hl', hu, hu'] <;> norm_num
+    simp [optionalLowerMass, hl, hl', hu, hu']; norm_num
 
 /-- With both sampled upper candidates admissible, the lower-tail comparison
 is exactly the reverse optional-lower implication. -/
@@ -146,7 +146,7 @@ lemma optionalLowerMass_target_le_source_iff_of_upper_upper
     optionalLowerMass lower' upper' ≤ optionalLowerMass lower upper ↔
       (lower' → lower) := by
   by_cases hl : lower <;> by_cases hl' : lower' <;>
-    simp [optionalLowerMass, hl, hl', hu, hu'] <;> norm_num
+    simp [optionalLowerMass, hl, hl', hu, hu']
 
 end
 end SquareIce.TorusLimit

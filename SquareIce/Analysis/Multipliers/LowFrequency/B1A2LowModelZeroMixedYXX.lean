@@ -161,7 +161,7 @@ lemma partialYX_b1A2LowDyadicCutoff_eq_zero_of_outer (j : ℕ) {x y : ℝ}
 /-- Pointwise mixed second cutoff derivative bound. -/
 lemma norm_partialYX_b1A2LowDyadicCutoff_le_of_shell {C1 C2 : ℝ}
     (hC10 : 0 ≤ C1) (hC20 : 0 ≤ C2)
-    (hC1 : ∀ t, |deriv Real.smoothTransition t| ≤ C1)
+    (_hC1 : ∀ t, |deriv Real.smoothTransition t| ≤ C1)
     (hC2 : ∀ t, |iteratedDeriv 2 Real.smoothTransition t| ≤ C2)
     (j : ℕ) {x y : ℝ}
     (hρ : (4 : ℝ) ^ j * b1A2LowCutoffRho x y ≤ (3 / 16 : ℝ)) :
@@ -252,7 +252,7 @@ lemma partialYXX_b1A2LowDyadicCutoff_eq_zero_of_outer (j : ℕ) {x y : ℝ}
 /-- Pointwise mixed third cutoff derivative bound. -/
 lemma norm_partialYXX_b1A2LowDyadicCutoff_le_of_shell {C1 C2 C3 : ℝ}
     (hC10 : 0 ≤ C1) (hC20 : 0 ≤ C2) (hC30 : 0 ≤ C3)
-    (hC1 : ∀ t, |deriv Real.smoothTransition t| ≤ C1)
+    (_hC1 : ∀ t, |deriv Real.smoothTransition t| ≤ C1)
     (hC2 : ∀ t, |iteratedDeriv 2 Real.smoothTransition t| ≤ C2)
     (hC3 : ∀ t, |iteratedDeriv 3 Real.smoothTransition t| ≤ C3)
     (j : ℕ) {x y : ℝ}
@@ -391,7 +391,7 @@ lemma norm_partialYX_b1A2LowDyadicCutoff_sub_le_of_mem_annulus {C1 C2 : ℝ}
     · have h := norm_partialYX_b1A2LowDyadicCutoff_le_of_shell
         hC10 hC20 hC1 hC2 (j + 1) hn
       rw [show (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialYX_b1A2LowDyadicCutoff_eq_zero_of_outer (j + 1)
         (lt_of_not_ge hn)
       rw [hzero, norm_zero]
@@ -422,7 +422,7 @@ lemma norm_partialYXX_b1A2LowDyadicCutoff_sub_le_of_mem_annulus {C1 C2 C3 : ℝ}
     · have h := norm_partialYXX_b1A2LowDyadicCutoff_le_of_shell
         hC10 hC20 hC30 hC1 hC2 hC3 (j + 1) hn
       rw [show (2 : ℝ) ^ (j + 1) = 2 * (2 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialYXX_b1A2LowDyadicCutoff_eq_zero_of_outer (j + 1)
         (lt_of_not_ge hn)
       rw [hzero, norm_zero]
@@ -742,7 +742,7 @@ theorem norm_partialYXX_b1A2LowModelZeroDyadicShell_le {C1 C2 C3 μ : ℝ}
         (by positivity) hD) j hx hy
     change ‖(2 * b1A2LocalRieszDxxy μ x y) *
       (b1A2LowDyadicCutoff j x y - b1A2LowDyadicCutoff (j + 1) x y)‖ ≤ _
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hC := norm_b1A2CutoffCorrectionYXXDyadicResidual_le
     hC10 hC20 hC30 hC1 hC2 hC3 hμ j hx hy
   rw [b1A2LowModelZeroDyadicShell_third_YXX_eq_uncut_add_correction hμ j]

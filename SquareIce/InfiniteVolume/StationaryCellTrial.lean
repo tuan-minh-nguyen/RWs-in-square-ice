@@ -32,14 +32,15 @@ variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 lemma measurable_comp (F : FiniteRangeMap α β) (g : β → γ) :
     Measurable (fun a => g (F.toFun a)) := by
-  letI := F.finite_range.fintype
+  let := F.finite_range.fintype
   have hg : Measurable (fun b : Set.range F.toFun => g b.1) :=
     measurable_of_finite _
   exact hg.comp F.measurable_toFun.rangeFactorization
 
-lemma bound_comp (F : FiniteRangeMap α β) [NormedAddCommGroup γ] (g : β → γ) :
+omit [MeasurableSpace γ] in
+lemma bound_comp [MeasurableSpace γ] (F : FiniteRangeMap α β) [NormedAddCommGroup γ] (g : β → γ) :
     ∃ C : ℝ, ∀ a, ‖g (F.toFun a)‖ ≤ C := by
-  letI := F.finite_range.fintype
+  let := F.finite_range.fintype
   obtain ⟨C, hC⟩ := Finite.exists_le (fun b : Set.range F.toFun => ‖g b.1‖)
   exact ⟨C, fun a => hC ⟨F.toFun a, ⟨a, rfl⟩⟩⟩
 
@@ -108,15 +109,15 @@ lemma jointTranslate_add (U : Rect) (z w : Lattice) (x : Environment × GridOffs
     jointTranslate U (z + w) x = jointTranslate U z (jointTranslate U w x) := by
   rcases x with ⟨ω, θ⟩
   simp [jointTranslate, offsetCast, translate_translate, sub_eq_add_neg,
-    add_comm, add_left_comm, add_assoc]
+    add_comm, add_left_comm]
 
 lemma map_offsetLaw_equiv (U : Rect) (e : GridOffset U ≃ GridOffset U) :
     Measure.map e (offsetLaw U) = offsetLaw U := by
   classical
   unfold offsetLaw
   ext s hs
-  letI := Fintype.ofFinite s
-  letI := Fintype.ofFinite (e ⁻¹' s)
+  let := Fintype.ofFinite s
+  let := Fintype.ofFinite (e ⁻¹' s)
   rw [Measure.map_apply (measurable_of_finite e) hs,
     PMF.toMeasure_uniformOfFintype_apply _ hs,
     PMF.toMeasure_uniformOfFintype_apply _ (hs.preimage (measurable_of_finite e))]

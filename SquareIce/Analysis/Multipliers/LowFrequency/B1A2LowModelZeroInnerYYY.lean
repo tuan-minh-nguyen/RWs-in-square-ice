@@ -292,7 +292,7 @@ theorem norm_b1A2ThirdCutoffCorrectionYYYDyadicResidual_le {C1 C2 C3 μ : ℝ}
     (hC2 : ∀ t, |iteratedDeriv 2 Real.smoothTransition t| ≤ C2)
     (hC3 : ∀ t, |iteratedDeriv 3 Real.smoothTransition t| ≤ C3)
     (hμ : 0 < μ) (j : ℕ) {x y : ℝ}
-    (hx : |x| ≤ b1A2LowCoreAreaRadius j) (hy : |y| ≤ b1A2LowCoreAreaRadius j) :
+    (_hx : |x| ≤ b1A2LowCoreAreaRadius j) (_hy : |y| ≤ b1A2LowCoreAreaRadius j) :
     ‖b1A2ThirdCutoffCorrectionYYYDyadicResidual μ j x y‖ ≤
       18 * (192 * C3 + 192 * C2 + 16 * C1) * Real.sqrt 3 * Real.pi ^ 3 *
         ((2 : ℝ) ^ j) ^ 3 := by
@@ -423,7 +423,7 @@ lemma contDiff_b1A2SecondCutoffCorrectionYYYDyadicResidual {μ : ℝ}
       (contDiff_partialY (contDiff_partialY (contDiff_b1A2LowDyadicCutoffSub j)))
 
 lemma smoothPeriodicLow_b1A2ThirdCutoffCorrectionYYYDyadicResidual_periodic
-    {μ : ℝ} (hμ : 0 < μ) (j : ℕ) :
+    {μ : ℝ} (_hμ : 0 < μ) (j : ℕ) :
     (∀ y, Function.Periodic
       (fun x => b1A2ThirdCutoffCorrectionYYYDyadicResidual μ j x y) 1) ∧
     (∀ x, Function.Periodic
@@ -589,7 +589,7 @@ theorem norm_b1A2UncutRieszYYYDyadicResidual_le {μ : ℝ} (hμ : 0 < μ)
       (by positivity) hq1 hD) j hx hy
   change ‖(2 * b1A2LocalRieszDyyy μ x y) *
     (b1A2LowDyadicCutoff j x y - b1A2LowDyadicCutoff (j + 1) x y)‖ ≤ _
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 /-- Pointwise control of the complete literal pure-inner third residual. -/
 theorem norm_partialYYY_b1A2LowModelZeroDyadicShell_le {C1 C2 C3 μ : ℝ}

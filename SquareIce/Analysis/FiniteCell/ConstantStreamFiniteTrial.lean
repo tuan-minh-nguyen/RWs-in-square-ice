@@ -163,7 +163,7 @@ theorem symmetricConstantStream_celiso_quadratic
       abs_of_pos hν, mul_pow, hp, mul_one]
   rw [hp', hνp]
   field_simp
-  <;> ring
+  ring
 
 end
 

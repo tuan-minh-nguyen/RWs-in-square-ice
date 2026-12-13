@@ -56,9 +56,9 @@ theorem balanced_shiftedColoringLaw_unique
     {ν : ProbabilityMeasure ProperColoring}
     (hlim : Tendsto (fun k => shiftedColoringLaw (balancedProbability k)) atTop (𝓝 ν)) :
     ν = shiftedColoringLaw E.law := by
-  letI : SecondCountableTopology ProperColoring :=
+  let : SecondCountableTopology ProperColoring :=
     TopologicalSpace.secondCountableTopology_induced _ _ (Subtype.val : ProperColoring → _)
-  letI : PseudoMetrizableSpace ProperColoring := inferInstance
+  let : PseudoMetrizableSpace ProperColoring := inferInstance
   exact tendsto_nhds_unique hlim (balanced_shiftedColoring_tendsto E)
 
 /-- Global colour-shift symmetry of the balanced limiting colouring law. -/

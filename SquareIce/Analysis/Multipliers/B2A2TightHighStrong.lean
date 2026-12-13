@@ -239,7 +239,7 @@ lemma norm_periodicB2A2CoefficientDx_le_of_cutoff {μ : ℝ} (hμ : 0 < μ)
       mul_le_mul_of_nonneg_left hsym (by positivity)
     _ = 16 * firstFamilyB2A2C1 := by
       dsimp [a]
-      field_simp [Real.pi_ne_zero] <;> ring
+      field_simp [Real.pi_ne_zero]; ring
 
 lemma norm_periodicB2A2CoefficientDy_le_of_cutoff {μ : ℝ} (hμ : 0 < μ)
     {x y : ℝ} (hx : |x| ≤ (1 / 2 : ℝ)) (hy : |y| ≤ (1 / 2 : ℝ))
@@ -269,7 +269,7 @@ lemma norm_periodicB2A2CoefficientDy_le_of_cutoff {μ : ℝ} (hμ : 0 < μ)
       mul_le_mul_of_nonneg_left hsym (by positivity)
     _ = 16 * firstFamilyB2A2C1 := by
       dsimp [a]
-      field_simp [Real.pi_ne_zero] <;> ring
+      field_simp [Real.pi_ne_zero]; ring
 
 end
 end SquareIce.MassiveMultiplier
@@ -312,7 +312,7 @@ lemma norm_two_pi_sq_mul_le_of_cutoff {F : ℝ → ℝ → ℂ} {C : ℝ} (hC : 
       mul_le_mul_of_nonneg_left hsym (by positivity)
     _ = 256 * C := by
       dsimp [a]
-      field_simp [Real.pi_ne_zero] <;> ring
+      field_simp [Real.pi_ne_zero]; ring
 
 lemma norm_periodicB2A2CoefficientDxx_le_of_cutoff {μ : ℝ} (hμ : 0 < μ)
     {x y : ℝ} (hx : |x| ≤ (1 / 2 : ℝ)) (hy : |y| ≤ (1 / 2 : ℝ))

@@ -149,7 +149,8 @@ lemma levelReflectionCompatible_reflected {M : FiniteColoringModel V}
   apply Subtype.ext
   exact regionLevelReflect_regionLevelReflect R p c.1
 
-lemma regionLevelReflect_comp_of_outside {R : Finset V} {p : ZMod 3} {ι : Type*}
+lemma regionLevelReflect_comp_of_outside {V : Type*} [Fintype V]
+    {R : Finset V} {p : ZMod 3} {ι : Type*}
     (f : ι → V) (hf : ∀ i, f i ∉ R) (c : V → ZMod 3) :
     regionLevelReflect R p c ∘ f = c ∘ f := by
   funext i
@@ -367,7 +368,8 @@ theorem levelFiberLaw_map_reflection (M : FiniteColoringModel V)
 
 /-- Reflection flips an inside path sign on every member of the compatible
 fiber; no nonzero path lift is changed to zero. -/
-lemma levelExtensionReflection_sign (M : FiniteColoringModel V)
+lemma levelExtensionReflection_sign {V K : Type*} [Fintype V] [Fintype K]
+    (M : FiniteColoringModel V)
     (R : Finset V) (p : ZMod 3) (ι : K → V) (f : K → ZMod 3)
     (houtside : ∀ k, ι k ∉ R) (v : V) (q : List V)
     (hp : AdjacentFrom M v q) (hinside : ∀ x ∈ v :: q, x ∈ R)
@@ -429,7 +431,8 @@ def levelRegionReflection (M : FiniteColoringModel V) (R : Finset V)
     apply Subtype.ext
     exact regionLevelReflect_regionLevelReflect R p c.1.1
 
-@[simp] lemma levelRegionReflection_apply_val (M : FiniteColoringModel V)
+@[simp] lemma levelRegionReflection_apply_val {V K : Type*} [Fintype V] [Fintype K]
+    (M : FiniteColoringModel V)
     (R : Finset V) (p : ZMod 3) (ι : K → V) (f : FeasiblePattern M ι)
     (hcompatible : ∀ c : Extension M ι f.1, LevelReflectionCompatible M R p c.1)
     (houtside : ∀ k, ι k ∉ R) (c : Extension M ι f.1) :
@@ -463,7 +466,7 @@ theorem levelRegion_pathSign_fiber_probability_true (M : FiniteColoringModel V)
       pathHeightFrom c.1.1 v q ≠ 0) (f : FeasiblePattern M ι) :
     Coupling.expect (fiberResamplingLaw M ι f)
       (fun c => if pathHeightSign v q c then (1 : ℝ) else 0) = 1 / 2 := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   have hcomp := Coupling.expect_comp_of_map
     (PMF.uniformOfFintype (Extension M ι f.1)) (fiberResamplingLaw M ι f)
     (fun e : Extension M ι f.1 => (e.1 : Coloring M)) (by rfl)
@@ -534,7 +537,7 @@ theorem levelRegion_essential_history_factorization (M : FiniteColoringModel V)
         G ((levelRegionEssentialExplorationSign M R p ι B v q hcompatible houtside
           hp hinside hincrement trace trace_nested trace_reflect).history c.1)) *
         ((F false + F true) / 2) := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   exact (levelRegionEssentialExplorationSign M R p ι B v q hcompatible houtside
     hp hinside hincrement trace trace_nested trace_reflect).fiber_expect_history_mul_sign
       f G F

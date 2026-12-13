@@ -28,7 +28,7 @@ lemma eq_primalMinimizer_of_euler
   have hv : M - X ∈ pairSubspace U S := by
     have h := (pairSubspace U S).sub_mem hM hmem
     have h' := (pairSubspace U S).neg_mem h
-    convert h' using 1 <;> module
+    convert h' using 1; module
   have hMe := primalMinimizer_euler ν hν K c U S Q (M - X) hv
   change inner ℝ (residualTransform ν hν K M)
     (residualTransform ν hν K (M - X)) = 0 at hMe

@@ -173,7 +173,7 @@ private lemma measurable_natLineSum_family {α : Type*} [MeasurableSpace α]
     (a : ℤ → α → ℤ) (ha : ∀ z, Measurable (a z)) (n : ℕ) :
     Measurable (fun x => natLineSum (fun z => a z x) n) := by
   induction n with
-  | zero => simpa [natLineSum] using (measurable_const : Measurable (fun _ : α => (0 : ℤ)))
+  | zero => simp [natLineSum]
   | succ n ih =>
       change Measurable ((fun x => natLineSum (fun z => a z x) n) + a (n : ℤ))
       exact ih.add (ha n)

@@ -78,7 +78,7 @@ lemma latticeRadius_adjacent {z w : ℤ × ℤ} (h : ColoringAdjacent z w) :
   · have hw : w = (x - 1, y) := by
       apply Prod.ext <;> simp [east, Prod.ext_iff] at h ⊢ <;> omega
     subst w
-    simp only [latticeRadius, east]
+    simp only [latticeRadius]
     by_cases hx : 0 < x
     · left
       omega
@@ -99,7 +99,7 @@ lemma latticeRadius_adjacent {z w : ℤ × ℤ} (h : ColoringAdjacent z w) :
   · have hw : w = (x, y - 1) := by
       apply Prod.ext <;> simp [north, Prod.ext_iff] at h ⊢ <;> omega
     subst w
-    simp only [latticeRadius, north]
+    simp only [latticeRadius]
     by_cases hy : 0 < y
     · left
       omega

@@ -26,7 +26,7 @@ theorem hasStrongType_one_one_kernelConvolution_of_tsum_norm_le
     (hC : (∑' n : TwoIndex, ‖K n‖) ≤ C) :
     HasStrongType (kernelConvolution K) 1 1 Measure.count Measure.count
       (ENNReal.ofReal C) := by
-  letI : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨le_rfl⟩
+  let : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨le_rfl⟩
   intro f hf
   obtain ⟨hmeas, hnorm⟩ :=
     SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_of_summable 1 hK f hf

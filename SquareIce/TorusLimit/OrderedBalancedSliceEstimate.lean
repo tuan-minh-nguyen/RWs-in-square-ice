@@ -29,11 +29,12 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 def sliceUnion (S : ℕ → Set Ω) (n : ℕ) : Set Ω :=
   ⋃ k, ⋃ (_ : k < n), S k
 
-@[simp] theorem sliceUnion_zero (S : ℕ → Set Ω) : sliceUnion S 0 = ∅ := by
+@[simp] theorem sliceUnion_zero {Ω : Type*} [MeasurableSpace Ω]
+    (S : ℕ → Set Ω) : sliceUnion S 0 = ∅ := by
   ext x
   simp [sliceUnion]
 
-theorem sliceUnion_succ (S : ℕ → Set Ω) (n : ℕ) :
+theorem sliceUnion_succ {Ω : Type*} [MeasurableSpace Ω] (S : ℕ → Set Ω) (n : ℕ) :
     sliceUnion S (n + 1) = sliceUnion S n ∪ S n := by
   ext x
   constructor
@@ -51,11 +52,11 @@ theorem sliceUnion_succ (S : ℕ → Set Ω) (n : ℕ) :
     · simp only [sliceUnion, Set.mem_iUnion]
       exact ⟨n, Nat.lt_succ_self n, hx⟩
 
-theorem mem_sliceUnion_of_lt {S : ℕ → Set Ω} {n k : ℕ} {x : Ω}
+theorem mem_sliceUnion_of_lt {Ω : Type*} [MeasurableSpace Ω] {S : ℕ → Set Ω} {n k : ℕ} {x : Ω}
     (hk : k < n) (hx : x ∈ S k) : x ∈ sliceUnion S n :=
   Set.mem_iUnion.2 ⟨k, Set.mem_iUnion.2 ⟨hk, hx⟩⟩
 
-theorem sliceUnion_subset {S : ℕ → Set Ω} {B : Set Ω}
+theorem sliceUnion_subset {Ω : Type*} [MeasurableSpace Ω] {S : ℕ → Set Ω} {B : Set Ω}
     (hsub : ∀ n, S n ⊆ B) (n : ℕ) : sliceUnion S n ⊆ B := by
   intro x hx
   simp only [sliceUnion, Set.mem_iUnion] at hx
@@ -334,7 +335,7 @@ theorem rectBalancedFiniteVolumeMeasure_isProbability
     (M L : ℕ) [NeZero M] [NeZero L]
     (hq : (rectUniformMeasure M L) {ω | RectBalanced ω} ≠ 0) :
     IsProbabilityMeasure (rectBalancedFiniteVolumeMeasure M L) := by
-  letI := ProbabilityTheory.cond_isProbabilityMeasure hq
+  let := ProbabilityTheory.cond_isProbabilityMeasure hq
   unfold rectBalancedFiniteVolumeMeasure
   exact Measure.isProbabilityMeasure_map (measurable_rectPeriodicLift M L).aemeasurable
 

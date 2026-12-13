@@ -173,7 +173,7 @@ lemma norm_periodicB1A2Dy_le_of_cutoff {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
     _ = 16 * firstFamilyB1A2C1 := by
       dsimp [a]
       field_simp [Real.pi_ne_zero]
-      <;> ring
+      ring
 
 /-- The fixed mass-independent second-derivative bound for the high symbol. -/
 noncomputable def b1A2HighSecondDerivativeBound : ℝ :=

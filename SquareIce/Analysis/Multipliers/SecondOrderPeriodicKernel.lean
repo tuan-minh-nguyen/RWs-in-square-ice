@@ -33,7 +33,7 @@ theorem periodicKernel2_eq_first_outer_secondOrder
     (hm : Continuous (Function.uncurry m))
     (hm₁ : Continuous (Function.uncurry m₁))
     (hp : ∀ y, Function.Periodic (fun x => m x y) 1)
-    (hp₁ : ∀ y, Function.Periodic (fun x => m₁ x y) 1)
+    (_hp₁ : ∀ y, Function.Periodic (fun x => m₁ x y) 1)
     (hder : ∀ x y, HasDerivAt (fun x => m x y) (m₁ x y) x)
     (n : TwoIndex) (hn : n 0 ≠ 0) :
     periodicKernel2 m n = periodicKernel2 m₁ n /

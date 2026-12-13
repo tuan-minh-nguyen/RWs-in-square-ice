@@ -50,7 +50,7 @@ lemma hasDerivAt_secondSymbolOfD1_y {N N1 Ny Nxy : ℝ → ℝ → ℂ} {μ : �
     ring
   · simp only [secondSymbolOfXY, Pi.pow_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma mixedDeriv_one_one_secondSymbolOf {N N1 Ny Nxy : ℝ → ℝ → ℂ} {μ : ℝ}
     (hμ : 0 < μ)
@@ -110,7 +110,7 @@ lemma hasDerivAt_secondSymbolOfD2_y {N N1 N2 Ny Nxy Nx2y : ℝ → ℝ → ℂ} 
     ring
   · simp only [secondSymbolOfX2Y, Pi.pow_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma mixedDeriv_two_one_secondSymbolOf
     {N N1 N2 Ny Nxy Nx2y : ℝ → ℝ → ℂ} {μ : ℝ} (hμ : 0 < μ)
@@ -175,7 +175,7 @@ lemma hasDerivAt_secondSymbolOfXY_y {N N1 Ny Nxy Ny2 Nxy2 : ℝ → ℝ → ℂ}
     ring
   · simp only [secondSymbolOfXY2, Pi.pow_apply, Pi.mul_apply, Nat.reduceSub,
       Nat.cast_ofNat, pow_one]
-    field_simp [hQ0] <;> ring
+    field_simp [hQ0]; ring
 
 lemma mixedDeriv_one_two_secondSymbolOf
     {N N1 Ny Nxy Ny2 Nxy2 : ℝ → ℝ → ℂ} {μ : ℝ} (hμ : 0 < μ)

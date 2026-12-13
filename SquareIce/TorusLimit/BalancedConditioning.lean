@@ -154,8 +154,8 @@ lemma uniformPmfMeasure_map_subtype
       (PMF.uniformOfFintype α).toMeasure[|{x | p x}] := by
   classical
   ext s hs
-  letI := Fintype.ofFinite (Subtype.val ⁻¹' s : Set (Subtype p))
-  letI := Fintype.ofFinite (({x | p x} ∩ s : Set α))
+  let := Fintype.ofFinite (Subtype.val ⁻¹' s : Set (Subtype p))
+  let := Fintype.ofFinite (({x | p x} ∩ s : Set α))
   rw [Measure.map_apply hval hs]
   rw [PMF.toMeasure_uniformOfFintype_apply _ (hs.preimage hval)]
   rw [ProbabilityTheory.cond_apply hp]
@@ -192,12 +192,12 @@ theorem zeroWindingMeasure_map_val (n : ℕ) [NeZero n]
     [Nonempty (ZeroWindingEnvironment n)] :
     Measure.map (fun ω : ZeroWindingEnvironment n => ω.1) (zeroWindingMeasure n) =
       (uniformMeasure n)[|{ω | ZeroWinding ω}] := by
-  letI : Fintype {ω : IceEnvironment n // ZeroWinding ω} := zeroWindingFintype n
-  letI : Nonempty {ω : IceEnvironment n // ZeroWinding ω} :=
+  let : Fintype {ω : IceEnvironment n // ZeroWinding ω} := zeroWindingFintype n
+  let : Nonempty {ω : IceEnvironment n // ZeroWinding ω} :=
     ‹Nonempty (ZeroWindingEnvironment n)›
-  letI : MeasurableSpace {ω : IceEnvironment n // ZeroWinding ω} :=
+  let : MeasurableSpace {ω : IceEnvironment n // ZeroWinding ω} :=
     zeroWindingMeasurableSpace n
-  letI : MeasurableSingletonClass {ω : IceEnvironment n // ZeroWinding ω} :=
+  let : MeasurableSingletonClass {ω : IceEnvironment n // ZeroWinding ω} :=
     zeroWindingMeasurableSingletonClass n
   simpa only [zeroWindingMeasure, uniformMeasure, uniformPMF,
     ZeroWindingEnvironment] using
@@ -211,12 +211,12 @@ theorem balancedMeasure_map_val (n : ℕ) [NeZero n]
     [Nonempty (BalancedEnvironment n)] :
     Measure.map (fun ω : BalancedEnvironment n => ω.1) (balancedMeasure n) =
       (uniformMeasure n)[|{ω | Balanced ω}] := by
-  letI : Fintype {ω : IceEnvironment n // Balanced ω} := balancedFintype n
-  letI : Nonempty {ω : IceEnvironment n // Balanced ω} :=
+  let : Fintype {ω : IceEnvironment n // Balanced ω} := balancedFintype n
+  let : Nonempty {ω : IceEnvironment n // Balanced ω} :=
     ‹Nonempty (BalancedEnvironment n)›
-  letI : MeasurableSpace {ω : IceEnvironment n // Balanced ω} :=
+  let : MeasurableSpace {ω : IceEnvironment n // Balanced ω} :=
     balancedMeasurableSpace n
-  letI : MeasurableSingletonClass {ω : IceEnvironment n // Balanced ω} :=
+  let : MeasurableSingletonClass {ω : IceEnvironment n // Balanced ω} :=
     balancedMeasurableSingletonClass n
   simpa only [balancedMeasure, uniformMeasure, uniformPMF,
     BalancedEnvironment] using

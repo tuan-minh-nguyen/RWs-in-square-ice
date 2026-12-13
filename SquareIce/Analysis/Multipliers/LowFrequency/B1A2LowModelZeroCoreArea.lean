@@ -108,7 +108,7 @@ theorem norm_periodicKernel2_le_four_mul_of_centered_support
       rw [norm_mul, norm_periodicPhase, one_mul]
       rw [Set.uIoc_of_le (show -r ≤ r by linarith)] at hx
       exact hinner x (abs_le.mpr ⟨hx.1.le, hx.2⟩))
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 /-- The centered half-side of the small square covering the `N`-core. -/
 def b1A2LowCoreAreaRadius (N : ℕ) : ℝ := 1 / (2 * (2 : ℝ) ^ N)
@@ -166,7 +166,7 @@ lemma abs_lt_b1A2LowCoreAreaRadius_of_four_pow_sin_sq {N : ℕ} {x : ℝ}
   have hone : (1 : ℝ) < 3 / 16 := by
     calc
       (1 : ℝ) = 4 * q ^ 2 * (1 / (2 * q)) ^ 2 := by
-        field_simp [hq.ne'] <;> norm_num
+        field_simp [hq.ne']; norm_num
       _ ≤ 4 * q ^ 2 * |x| ^ 2 := by
         apply mul_le_mul_of_nonneg_left hxrsq (by positivity)
       _ = 4 * q ^ 2 * x ^ 2 := by rw [sq_abs]
@@ -263,7 +263,7 @@ theorem norm_periodicKernel2_b1A2LowModelZeroDyadicCore_le_two_div
     _ ≤ 4 * 2 * (b1A2LowCoreAreaRadius N) ^ 2 := h
     _ = 2 / ((2 : ℝ) ^ N) ^ 2 := by
       unfold b1A2LowCoreAreaRadius
-      field_simp [pow_ne_zero 2 (show (2 : ℝ) ≠ 0 by norm_num)] <;> ring
+      field_simp [pow_ne_zero 2 (show (2 : ℝ) ≠ 0 by norm_num)]; ring
 
 end
 end SquareIce.MassiveMultiplier

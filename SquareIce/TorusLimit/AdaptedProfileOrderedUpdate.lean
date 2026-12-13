@@ -149,7 +149,7 @@ theorem sum_adaptedProfile_of_eq_zero {n : ℕ} [NeZero n]
     (∑ ξ : AdaptedProfile n D, F ξ.1) = ∑ ξ : NonnegativeTorusHeight n, F ξ := by
   classical
   let P : NonnegativeTorusHeight n → Prop := fun ξ => AbsoluteAdaptedCondition D ξ
-  letI : Fintype (Subtype P) := adaptedProfileFintype n D
+  let : Fintype (Subtype P) := adaptedProfileFintype n D
   have hsub := Finset.sum_subtype (p := P) (F := adaptedProfileFintype n D)
     (Finset.univ.filter P) (fun ξ => by simp only [Finset.mem_filter,
       Finset.mem_univ, true_and, P]) F

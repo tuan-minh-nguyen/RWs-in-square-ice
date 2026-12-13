@@ -33,7 +33,7 @@ set_option maxHeartbeats 1200000
 noncomputable instance adaptedProfile_nonempty_of_zeroWinding
     {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
     [Nonempty (AdaptedZeroWindingEnvironment n D)] : Nonempty (AdaptedProfile n D) := by
-  letI : Nonempty (AdaptedHeight n D) :=
+  let : Nonempty (AdaptedHeight n D) :=
     (zeroWindingAdaptedEquiv n D).nonempty_congr.mp inferInstance
   exact (nonempty_adaptedHeight_iff n D).mp inferInstance
 

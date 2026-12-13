@@ -495,7 +495,7 @@ theorem fiber_sum_history_mul_sign (E : EssentialExplorationSign M ι B)
     (f : FeasiblePattern M ι) (G : EssentialHistory B → ℝ) (F : Bool → ℝ) :
     (∑ c : Extension M ι f.1, G (E.history c.1) * F (E.sign c.1)) =
       ((F false + F true) / 2) * ∑ c : Extension M ι f.1, G (E.history c.1) := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   let A := ∑ c : Extension M ι f.1, G (E.history c.1) * F (E.sign c.1)
   let A' := ∑ c : Extension M ι f.1, G (E.history c.1) * F (!(E.sign c.1))
   have hAA' : A = A' := by
@@ -533,7 +533,7 @@ theorem fiber_expect_history_mul_sign (E : EssentialExplorationSign M ι B)
     (f : FeasiblePattern M ι) (G : EssentialHistory B → ℝ) (F : Bool → ℝ) :
     (𝔼 c : Extension M ι f.1, G (E.history c.1) * F (E.sign c.1)) =
       (𝔼 c : Extension M ι f.1, G (E.history c.1)) * ((F false + F true) / 2) := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   rw [Fintype.expect_eq_sum_div_card, Fintype.expect_eq_sum_div_card,
     E.fiber_sum_history_mul_sign f G F]
   have hcard : (Fintype.card (Extension M ι f.1) : ℝ) ≠ 0 := by
@@ -548,7 +548,7 @@ theorem fiber_resampling_expect_history_mul_sign
         (fun c => G (E.history c) * F (E.sign c)) =
       Coupling.expect (fiberResamplingLaw M ι f) (fun c => G (E.history c)) *
         ((F false + F true) / 2) := by
-  letI : Nonempty (Extension M ι f.1) := f.2
+  let : Nonempty (Extension M ι f.1) := f.2
   have hprod := Coupling.expect_comp_of_map
     (PMF.uniformOfFintype (Extension M ι f.1)) (fiberResamplingLaw M ι f)
     (fun e : Extension M ι f.1 => (e.1 : Coloring M)) (by rfl)

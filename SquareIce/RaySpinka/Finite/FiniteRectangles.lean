@@ -27,8 +27,7 @@ private theorem horizontalReach_east {S : Set Pt} (y x : ℤ) (n : ℕ)
       (sp (x + (n : ℤ), y) (h n (by omega))) := by
   induction n with
   | zero =>
-      simpa using (SimpleGraph.Reachable.refl
-        (sp (x, y) (by simpa using h 0 (by omega))))
+      simp
   | succ n ih =>
       apply (ih (fun k hk => h k (by omega))).trans
       apply SimpleGraph.Adj.reachable
@@ -45,15 +44,15 @@ private theorem horizontalReach {S : Set Pt} (y x z : ℤ)
   · let n := (z - x).toNat
     have hn : (n : ℤ) = z - x := Int.toNat_of_nonneg (by omega)
     have hh := horizontalReach_east y x n (fun k hk => h (x + (k : ℤ))
-      (by simp only [min_eq_left hxz, max_eq_right hxz]; omega)
-      (by simp only [min_eq_left hxz, max_eq_right hxz]; omega))
-    convert hh using 1 <;> simp [sp, n, hn]
+      (by simp only [min_eq_left hxz]; omega)
+      (by simp only [max_eq_right hxz]; omega))
+    convert hh using 1; simp [sp, n, hn]
   · let n := (x - z).toNat
     have hn : (n : ℤ) = x - z := Int.toNat_of_nonneg (by omega)
     have hh := (horizontalReach_east y z n (fun k hk => h (z + (k : ℤ))
-      (by simp only [min_eq_right hzx, max_eq_left hzx]; omega)
-      (by simp only [min_eq_right hzx, max_eq_left hzx]; omega))).symm
-    convert hh using 1 <;> simp [sp, n, hn]
+      (by simp only [min_eq_right hzx]; omega)
+      (by simp only [max_eq_left hzx]; omega))).symm
+    convert hh using 1; simp [sp, n, hn]
 
 private theorem verticalReach_north {S : Set Pt} (x y : ℤ) (n : ℕ)
     (h : ∀ k ≤ n, (x, y + (k : ℤ)) ∈ S) :
@@ -62,8 +61,7 @@ private theorem verticalReach_north {S : Set Pt} (x y : ℤ) (n : ℕ)
       (sp (x, y + (n : ℤ)) (h n (by omega))) := by
   induction n with
   | zero =>
-      simpa using (SimpleGraph.Reachable.refl
-        (sp (x, y) (by simpa using h 0 (by omega))))
+      simp
   | succ n ih =>
       apply (ih (fun k hk => h k (by omega))).trans
       apply SimpleGraph.Adj.reachable
@@ -82,20 +80,20 @@ private theorem verticalReach {S : Set Pt} (x y z : ℤ)
   · let n := (z - y).toNat
     have hn : (n : ℤ) = z - y := Int.toNat_of_nonneg (by omega)
     have hh := verticalReach_north x y n (fun k hk => h (y + (k : ℤ))
-      (by simp only [min_eq_left hyz, max_eq_right hyz]; omega)
-      (by simp only [min_eq_left hyz, max_eq_right hyz]; omega))
-    convert hh using 1 <;> simp [sp, n, hn]
+      (by simp only [min_eq_left hyz]; omega)
+      (by simp only [max_eq_right hyz]; omega))
+    convert hh using 1; simp [sp, n, hn]
   · let n := (y - z).toNat
     have hn : (n : ℤ) = y - z := Int.toNat_of_nonneg (by omega)
     have hh := (verticalReach_north x z n (fun k hk => h (z + (k : ℤ))
-      (by simp only [min_eq_right hzy, max_eq_left hzy]; omega)
-      (by simp only [min_eq_right hzy, max_eq_left hzy]; omega))).symm
-    convert hh using 1 <;> simp [sp, n, hn]
+      (by simp only [min_eq_right hzy]; omega)
+      (by simp only [max_eq_left hzy]; omega))).symm
+    convert hh using 1; simp [sp, n, hn]
 
 /-- A nonempty closed coordinate rectangle in the square lattice. -/
 def Rectangle (X Y : ℤ) : Set Pt := Set.Icc (0, 0) (X, Y)
 
-private theorem rectangle_mem {X Y x y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y)
+private theorem rectangle_mem {X Y x y : ℤ} (_hX : 0 ≤ X) (_hY : 0 ≤ Y)
     (hx : 0 ≤ x) (hxX : x ≤ X) (hy : 0 ≤ y) (hyY : y ≤ Y) :
     (x, y) ∈ Rectangle X Y := by
   exact ⟨by simpa [Prod.le_def] using And.intro hx hy,
@@ -103,7 +101,7 @@ private theorem rectangle_mem {X Y x y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y)
 
 private theorem rectangle_mem_iff {X Y x y : ℤ} :
     (x, y) ∈ Rectangle X Y ↔ (0 ≤ x ∧ x ≤ X) ∧ (0 ≤ y ∧ y ≤ Y) := by
-  simp only [Rectangle, Set.mem_Icc, Prod.le_def, Prod.fst_zero, Prod.snd_zero]
+  simp only [Rectangle, Set.mem_Icc, Prod.le_def]
   constructor <;> rintro ⟨⟨hx, hy⟩, hxX, hyY⟩ <;> exact ⟨⟨hx, hxX⟩, hy, hyY⟩
 
 private theorem rectangle_preconnected {X Y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
@@ -130,45 +128,45 @@ private theorem rectangle_preconnected {X Y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y)
     exact hh.trans hv
   exact hu.trans hv.symm
 
-private theorem rectangle_complement_preconnected {X Y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
+private theorem rectangle_complement_preconnected {X Y : ℤ} (_hX : 0 ≤ X) (_hY : 0 ≤ Y) :
     (latticeGraph.induce (Rectangle X Y)ᶜ).Preconnected := by
   let a : ↥((Rectangle X Y)ᶜ) :=
     ⟨(X + 1, Y + 1), by
       simp only [Set.mem_compl_iff, rectangle_mem_iff]
-      push_neg
+      push Not
       omega⟩
   intro u v
   have to_a : ∀ u : ↥((Rectangle X Y)ᶜ), (latticeGraph.induce (Rectangle X Y)ᶜ).Reachable u a := by
     rintro ⟨⟨x, y⟩, hu⟩
     simp only [Set.mem_compl_iff, rectangle_mem_iff] at hu
-    push_neg at hu
+    push Not at hu
     by_cases hy : y < 0 ∨ Y < y
     · have hh := horizontalReach (S := (Rectangle X Y)ᶜ) y x (X + 1) (fun t _ _ => by
         simp only [Set.mem_compl_iff, rectangle_mem_iff]
-        push_neg
+        push Not
         intro ht hy0
         omega)
       have hv := verticalReach (S := (Rectangle X Y)ᶜ) (X + 1) y (Y + 1) (fun t _ _ => by
         simp only [Set.mem_compl_iff, rectangle_mem_iff]
-        push_neg
+        push Not
         intro ht hy0
         omega)
       exact hh.trans hv
     · have hx : x < 0 ∨ X < x := by
         by_contra hn
-        push_neg at hn
+        push Not at hn
         have hy0 : 0 ≤ y := by omega
         have hyY : y ≤ Y := by omega
         have hbad := hu hn hy0
         omega
       have hv := verticalReach (S := (Rectangle X Y)ᶜ) x y (Y + 1) (fun t _ _ => by
         simp only [Set.mem_compl_iff, rectangle_mem_iff]
-        push_neg
+        push Not
         intro ht hy0
         omega)
       have hh := horizontalReach (S := (Rectangle X Y)ᶜ) (Y + 1) x (X + 1) (fun t _ _ => by
         simp only [Set.mem_compl_iff, rectangle_mem_iff]
-        push_neg
+        push Not
         intro ht hy0
         omega)
       exact hv.trans hh
@@ -179,13 +177,13 @@ input predicate. -/
 theorem rectangle_isFiniteSimplyConnected {X Y : ℤ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
     IsFiniteSimplyConnected (Rectangle X Y) := by
   refine ⟨Set.finite_Icc _ _, ?_, ?_⟩
-  · letI : Nonempty (Rectangle X Y) :=
+  · let : Nonempty (Rectangle X Y) :=
       ⟨⟨(0, 0), rectangle_mem hX hY (by omega) (by omega) (by omega) (by omega)⟩⟩
     exact SimpleGraph.Connected.mk (rectangle_preconnected hX hY)
-  · letI : Nonempty ↥((Rectangle X Y)ᶜ) :=
+  · let : Nonempty ↥((Rectangle X Y)ᶜ) :=
       ⟨⟨(X + 1, Y + 1), by
         simp only [Set.mem_compl_iff, rectangle_mem_iff]
-        push_neg
+        push Not
         omega⟩⟩
     exact SimpleGraph.Connected.mk (rectangle_complement_preconnected hX hY)
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check the Lean sources and the two manuscript test files."""
 
+import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 import subprocess
@@ -93,22 +95,31 @@ def check_reports(source, output):
     return len(reports)
 
 
+def check_test(name):
+    return subprocess.run(
+        ["lean", "-DwarningAsError=true", name], cwd=ROOT, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, choices=(1, 2), default=2,
+                        help="number of simultaneous Lean tests (default 2)")
+    args = parser.parse_args()
     sources = [ROOT / "SquareIce.lean", *(ROOT / p for p in TESTS)]
     for directory in ("SquareIce", "Carleson", "PicksTheorem"):
         sources.extend((ROOT / directory).rglob("*.lean"))
     for path in sources:
         check_source(path)
     print(f"Scanned {len(sources)} Lean files.", flush=True)
-    for name in TESTS:
-        result = subprocess.run(
-            ["lean", "-DwarningAsError=true", name], cwd=ROOT, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        print(result.stdout, end="", flush=True)
-        if result.returncode:
-            sys.exit(result.returncode)
-        count = check_reports((ROOT / name).read_text(encoding="utf-8"), result.stdout)
-        print(f"{name}: {count} axiom checks passed.", flush=True)
+    # Both tests read the compiled library. Keep diagnostics in manuscript order.
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for name, result in zip(TESTS, pool.map(check_test, TESTS)):
+            print(result.stdout, end="", flush=True)
+            if result.returncode:
+                sys.exit(result.returncode)
+            count = check_reports((ROOT / name).read_text(encoding="utf-8"), result.stdout)
+            print(f"{name}: {count} axiom checks passed.", flush=True)
 
 
 if __name__ == "__main__":

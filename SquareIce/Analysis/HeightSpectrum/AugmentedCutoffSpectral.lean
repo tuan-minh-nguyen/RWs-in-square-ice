@@ -307,7 +307,6 @@ lemma evenFace_of_vertexMod_eq_zero_of_even {n : ℕ} (hn : Even n)
   obtain ⟨b, hb⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd z.2 n).mp hz2
   obtain ⟨k, hk⟩ := hn
   refine ⟨k * (a + b), ?_⟩
-  change z.1 + z.2 = k * (a + b) + k * (a + b)
   rw [ha, hb, hk]
   push_cast
   ring
@@ -511,7 +510,6 @@ theorem frequencyCharacter_step_one {n : ℕ} [NeZero n] (q : Freq n) :
     Int.cast_zero, mul_zero, ZMod.stdAddChar_apply,
     AddChar.map_zero_eq_one, Int.cast_one, mul_one,
     ZMod.toCircle_apply]
-  congr 1
   push_cast
   ring
 

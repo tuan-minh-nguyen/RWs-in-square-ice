@@ -53,7 +53,7 @@ lemma uniformRelationFiberLaw_apply_of_related {α : Type*} [Fintype α]
     uniformRelationFiberLaw r hrefl x z =
       (Fintype.card (RelationFiber r x) : ℝ≥0∞)⁻¹ := by
   classical
-  letI : Nonempty (RelationFiber r x) := ⟨⟨x, hrefl x⟩⟩
+  let : Nonempty (RelationFiber r x) := ⟨⟨x, hrefl x⟩⟩
   let zz : RelationFiber r x := ⟨z, hxz⟩
   rw [uniformRelationFiberLaw]
   change (PMF.map Subtype.val (PMF.uniformOfFintype (RelationFiber r x))) z = _
@@ -72,7 +72,7 @@ lemma uniformRelationFiberLaw_apply_of_not_related {α : Type*} [Fintype α]
     {r : α → α → Prop} (hrefl : ∀ x, r x x) {x z : α} (hxz : ¬ r x z) :
     uniformRelationFiberLaw r hrefl x z = 0 := by
   classical
-  letI : Nonempty (RelationFiber r x) := ⟨⟨x, hrefl x⟩⟩
+  let : Nonempty (RelationFiber r x) := ⟨⟨x, hrefl x⟩⟩
   rw [uniformRelationFiberLaw]
   change (PMF.map Subtype.val (PMF.uniformOfFintype (RelationFiber r x))) z = 0
   rw [PMF.map_apply]
@@ -83,7 +83,7 @@ lemma uniformRelationFiberLaw_apply_of_not_related {α : Type*} [Fintype α]
 def relationFiberEquiv {α : Type*} {r : α → α → Prop}
     (hsymm : ∀ {x y}, r x y → r y x) (htrans : ∀ {x y z}, r x y → r y z → r x z)
     {x z : α} (hxz : r x z) : RelationFiber r x ≃ RelationFiber r z :=
-  Equiv.subtypeEquivRight fun y =>
+  Equiv.subtypeEquivRight fun _y =>
     ⟨fun hxy => htrans (hsymm hxz) hxy, fun hzy => htrans hxz hzy⟩
 
 /-- Exact point mass of a fibre kernel, normalized at the target fibre. -/

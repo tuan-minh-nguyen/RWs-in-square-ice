@@ -196,7 +196,7 @@ theorem periodicLift_vertical_period {n : ℕ} [NeZero n] (ω : IceEnvironment n
       intro k hk
       simp only [verticalForm, periodicLift, Prod.mk_add_mk, zero_add, vertexMod]
       exact congrArg (fun v : Vertex n => arrowIntValue (ω.1.arrow v 0))
-        (by simp [vertexMod])
+        (by simp)
     _ = ∑ k : Fin n, arrowIntValue (ω.1.arrow (0, ((k.val + 1 : ℕ) : ZMod n)) 0) :=
       (Fin.sum_univ_eq_sum_range
         (fun k => arrowIntValue (ω.1.arrow (0, ((k + 1 : ℕ) : ZMod n)) 0)) n).symm
@@ -233,7 +233,7 @@ theorem periodicLift_horizontal_period {n : ℕ} [NeZero n] (ω : IceEnvironment
       intro k hk
       simp only [horizontalForm, periodicLift, Prod.mk_add_mk, add_zero, vertexMod]
       exact congrArg (fun v : Vertex n => -arrowIntValue (ω.1.arrow v 1))
-        (by simp [vertexMod])
+        (by simp)
     _ = ∑ k : Fin n, -arrowIntValue (ω.1.arrow (((k.val + 1 : ℕ) : ZMod n), 0) 1) :=
       (Fin.sum_univ_eq_sum_range
         (fun k => -arrowIntValue (ω.1.arrow (((k + 1 : ℕ) : ZMod n), 0) 1)) n).symm

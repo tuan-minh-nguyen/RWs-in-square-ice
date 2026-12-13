@@ -36,7 +36,7 @@ lemma quadraticWeightSecondOrder_nonneg (n : ℤ) :
   unfold quadraticWeightSecondOrder
   positivity
 
-lemma quadraticWeightSecondOrder_of_ne_zero {n : ℤ} (hn : n ≠ 0) :
+lemma quadraticWeightSecondOrder_of_ne_zero {n : ℤ} (_hn : n ≠ 0) :
     quadraticWeightSecondOrder n = |(n : ℝ)|⁻¹ ^ 2 := by
   simp [quadraticWeightSecondOrder, div_eq_mul_inv]
 

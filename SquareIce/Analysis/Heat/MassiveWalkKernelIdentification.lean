@@ -49,7 +49,7 @@ lemma dampedComplexHeatCharacteristic_eq_frequencyIntegrand
   simp only [massiveWalkFrequencyIntegrand, Complex.norm_exp, Complex.ofReal_re]
 
 lemma norm_massiveWalkFrequencyIntegrand_le {μ s x y : ℝ}
-    (hμ : 0 < μ) (hs : 0 ≤ s) :
+    (_hμ : 0 < μ) (hs : 0 ≤ s) :
     ‖massiveWalkFrequencyIntegrand μ s x y‖ ≤ Real.exp (-μ * s) := by
   rw [norm_massiveWalkFrequencyIntegrand]
   apply Real.exp_le_exp.mpr

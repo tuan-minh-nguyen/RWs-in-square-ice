@@ -257,11 +257,9 @@ private lemma one_le_lInfinityDist_zero_of_ne_zero {z : Lattice} (hz : z ≠ 0) 
     · exact Or.inl h₁
   rcases hz' with h₁ | h₂
   · have habs : (1 : ℝ) ≤ |(z.1 : ℝ)| := by exact_mod_cast Int.one_le_abs h₁
-    exact habs.trans (by simpa [lInfinityDist] using
-      (le_max_left (|(z.1 : ℝ)|) (|(z.2 : ℝ)|)))
+    exact habs.trans (by simp [lInfinityDist])
   · have habs : (1 : ℝ) ≤ |(z.2 : ℝ)| := by exact_mod_cast Int.one_le_abs h₂
-    exact habs.trans (by simpa [lInfinityDist] using
-      (le_max_right (|(z.1 : ℝ)|) (|(z.2 : ℝ)|)))
+    exact habs.trans (by simp [lInfinityDist])
 
 /-- Exact finite-period zero atom of the zeroth cumulative cutoff. Only the
 zero residue contributes; a large-period/nonperiodic Cesàro step remains. -/

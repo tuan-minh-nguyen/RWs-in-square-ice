@@ -403,10 +403,9 @@ private lemma columnTotal_zero {u : ℤ × ℤ} (p : latticeGraph.Walk u u) (x :
     exact hzp ⟨(z, y), hne, rfl⟩
   have hper : Function.Periodic k 1 := by
     intro z
-    change k (z + 1) = k z
     have h := columnTotal_pred p (z + 1)
     change k (z + 1 - 1) = k (z + 1) at h
-    convert h.symm using 1 <;> ring
+    convert h.symm using 1; ring
   obtain ⟨a, ha⟩ := hkfin.bddAbove
   have htop : k (a + 1) = 0 := by
     by_contra hne
@@ -434,7 +433,7 @@ private lemma faceChain_vertical {u : ℤ × ℤ} (p : latticeGraph.Walk u u) (x
     have hr := faceChain_horizontal (horizontalChain_finiteSupport p) (x - 1) t
     have hl := faceChain_horizontal (horizontalChain_finiteSupport p) x t
     have hd := chain_divergence p (x, t + 1)
-    simp only [Prod.fst, Prod.snd, add_sub_cancel_right] at hd
+    simp only [add_sub_cancel_right] at hd
     change F (x - 1, t + 1) - F (x, t + 1) - V (x, t + 1) =
       F (x - 1, t) - F (x, t) - V (x, t)
     change F (x - 1, t + 1) = F (x - 1, t) + H (x - 1, t + 1) at hr
@@ -497,7 +496,7 @@ private lemma hasFiniteSupport_list_sum {α β : Type*} (l : List α) (f : α �
       intro b hb
       simp only [Set.mem_union]
       by_contra hn
-      push_neg at hn
+      push Not at hn
       apply Function.mem_support.mp hb
       have hf0 : f a b = 0 := by
         by_contra hne

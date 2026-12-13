@@ -59,7 +59,7 @@ private lemma fiberShift_preimage_rectangle {α : Type*} (A : Set α)
   simp [fiberShift]
 
 private lemma sum_fiber_rectangle {α : Type*} [MeasurableSpace α]
-    (ν : Measure (α × ZMod 3)) (A : Set α) (hA : MeasurableSet A)
+    (ν : Measure (α × ZMod 3)) (A : Set α) (_hA : MeasurableSet A)
     (T : Finset (ZMod 3)) :
     (∑ g ∈ T, ν (A ×ˢ ({g} : Set (ZMod 3)))) = ν (A ×ˢ (↑T : Set (ZMod 3))) := by
   have hTm : MeasurableSet (↑T : Set (ZMod 3)) := T.finite_toSet.measurableSet
@@ -118,7 +118,7 @@ theorem eq_prod_uniformShift_of_fiberShift_invariant
   have hcard : (∑ _g : ZMod 3,
       (ν : Measure (α × ZMod 3)) (A ×ˢ ({0} : Set (ZMod 3)))) =
       3 * (ν : Measure (α × ZMod 3)) (A ×ˢ ({0} : Set (ZMod 3))) := by
-    simp [Finset.sum_const, mul_comm]
+    simp [Finset.sum_const]
   rw [hcard, ← hfst] at hsum
   have hzero :
       (ν : Measure (α × ZMod 3)) (A ×ˢ ({0} : Set (ZMod 3))) =

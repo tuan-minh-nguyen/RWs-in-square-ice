@@ -257,16 +257,21 @@ def residualTransform (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E) :
     apply pair_ext <;> simp [pair, map_smul, smul_smul, mul_comm]
     module
 
-@[simp] lemma residualTransform_apply_fst (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma residualTransform_apply_fst [FiniteDimensional ℝ E]
+    (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (x : PairSpace E) :
     WithLp.fst (residualTransform ν hν K x) = Real.sqrt ν • WithLp.fst x := rfl
 
-@[simp] lemma residualTransform_apply_snd (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma residualTransform_apply_snd [FiniteDimensional ℝ E]
+    (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (x : PairSpace E) :
     WithLp.snd (residualTransform ν hν K x) =
       Real.sqrt ν⁻¹ • (WithLp.snd x - K (WithLp.fst x)) := rfl
 
-lemma norm_residualTransform_sq (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ E] in
+lemma norm_residualTransform_sq [FiniteDimensional ℝ E] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (x : PairSpace E) :
     ‖residualTransform ν hν K x‖ ^ 2 = streamEnergy ν K x := by
   rw [show residualTransform ν hν K x =
@@ -303,13 +308,18 @@ def exchange (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
   map_add' x y := by apply pair_ext <;> rfl
   map_smul' c x := by apply pair_ext <;> rfl
 
-@[simp] lemma exchange_apply_fst (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma exchange_apply_fst [FiniteDimensional ℝ E] (x : PairSpace E) :
     WithLp.fst (exchange E x) = WithLp.snd x := rfl
-@[simp] lemma exchange_apply_snd (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma exchange_apply_snd [FiniteDimensional ℝ E] (x : PairSpace E) :
     WithLp.snd (exchange E x) = WithLp.fst x := rfl
-@[simp] lemma exchange_exchange (x : PairSpace E) : exchange E (exchange E x) = x := rfl
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma exchange_exchange [FiniteDimensional ℝ E]
+    (x : PairSpace E) : exchange E (exchange E x) = x := rfl
 
-@[simp] lemma inner_exchange (x y : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma inner_exchange [FiniteDimensional ℝ E] (x y : PairSpace E) :
     inner ℝ (exchange E x) (exchange E y) = inner ℝ x y := by
   change inner ℝ (WithLp.snd x) (WithLp.snd y) +
     inner ℝ (WithLp.fst x) (WithLp.fst y) =
@@ -417,13 +427,25 @@ def meanMap (m : E →ₗ[ℝ] D) : PairSpace E →ₗ[ℝ] PairSpace D where
   map_add' x y := by apply pair_ext <;> simp
   map_smul' a x := by apply pair_ext <;> simp
 
-@[simp] lemma constantMap_fst (c : D →ₗ[ℝ] E) (P : PairSpace D) :
+@[simp] lemma constantMap_fst {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (c : D →ₗ[ℝ] E) (P : PairSpace D) :
     WithLp.fst (constantMap c P) = c (WithLp.fst P) := rfl
-@[simp] lemma constantMap_snd (c : D →ₗ[ℝ] E) (P : PairSpace D) :
+@[simp] lemma constantMap_snd {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (c : D →ₗ[ℝ] E) (P : PairSpace D) :
     WithLp.snd (constantMap c P) = c (WithLp.snd P) := rfl
-@[simp] lemma meanMap_fst (m : E →ₗ[ℝ] D) (x : PairSpace E) :
+@[simp] lemma meanMap_fst {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (m : E →ₗ[ℝ] D) (x : PairSpace E) :
     WithLp.fst (meanMap m x) = m (WithLp.fst x) := rfl
-@[simp] lemma meanMap_snd (m : E →ₗ[ℝ] D) (x : PairSpace E) :
+@[simp] lemma meanMap_snd {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (m : E →ₗ[ℝ] D) (x : PairSpace E) :
     WithLp.snd (meanMap m x) = m (WithLp.snd x) := rfl
 
 /-- Adjointness of constant extension and weighted averaging. This is the only
@@ -443,9 +465,10 @@ lemma constantMap_eq_adjoint_meanMap (c : D →ₗ[ℝ] E) (m : E →ₗ[ℝ] D)
 def freeVariation (Pot Sol : Submodule ℝ E) (m : E →ₗ[ℝ] D) :
     Submodule ℝ (PairSpace E) := pairSubspace Pot Sol ⊓ (meanMap m).ker
 
+omit [FiniteDimensional ℝ D] in
 /-- Generic finite-dimensional orthogonal-complement formula for an
 intersection with a kernel. -/
-lemma inf_ker_orthogonal (B : Submodule ℝ (PairSpace E)) (m : E →ₗ[ℝ] D) :
+lemma inf_ker_orthogonal [FiniteDimensional ℝ D] (B : Submodule ℝ (PairSpace E)) (m : E →ₗ[ℝ] D) :
     (B ⊓ (meanMap m).ker)ᗮ = Bᗮ ⊔ (meanMap m).kerᗮ := by
   calc
     (B ⊓ (meanMap m).ker)ᗮ =
@@ -463,7 +486,10 @@ lemma map_exchange_pairSubspace (U S : Submodule ℝ E) :
   · intro hx
     exact ⟨exchange E x, ⟨hx.2, hx.1⟩, exchange_exchange x⟩
 
-lemma exchange_constantMap (c : D →ₗ[ℝ] E) (P : PairSpace D) :
+lemma exchange_constantMap {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (c : D →ₗ[ℝ] E) (P : PairSpace D) :
     exchange E (constantMap c P) = constantMap c (exchange D P) := rfl
 
 lemma map_exchange_constants (c : D →ₗ[ℝ] E) :
@@ -523,16 +549,19 @@ def primalMinimizerMap (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E) (c : D �
   (transportedMinimizerMap (residualTransform ν hν K) (pairSubspace U S)).comp
     (constantMap c)
 
-@[simp] lemma primalMinimizerMap_apply (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ D] in
+@[simp] lemma primalMinimizerMap_apply [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E) (Q : PairSpace D) :
     primalMinimizerMap ν hν K c U S Q = primalMinimizer ν hν K c U S Q := rfl
 
-lemma constant_sub_primalMinimizer_mem (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ D] in
+lemma constant_sub_primalMinimizer_mem [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E) (Q : PairSpace D) :
     constantMap c Q - primalMinimizer ν hν K c U S Q ∈ pairSubspace U S :=
   transportedMinimizer_sub_mem _ _ _
 
-lemma primalMinimizer_euler (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ D] in
+lemma primalMinimizer_euler [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E) (Q : PairSpace D)
     (v : PairSpace E) (hv : v ∈ pairSubspace U S) :
     inner ℝ (residualTransform ν hν K (primalMinimizer ν hν K c U S Q))
@@ -546,7 +575,8 @@ lemma primalMinimizer_euler_operator (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ
   rw [← inner_cellOperator ν hν K, real_inner_comm]
   exact primalMinimizer_euler ν hν K c U S Q v hv
 
-lemma primalMinimizer_energy_le (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ D] in
+lemma primalMinimizer_energy_le [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E) (Q : PairSpace D)
     (v : PairSpace E) (hv : v ∈ pairSubspace U S) :
     streamEnergy ν K (primalMinimizer ν hν K c U S Q) ≤
@@ -622,12 +652,18 @@ lemma coarseOperator_inner_constant (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ]
   rw [inner_sub_left] at he
   linarith
 
-lemma meanMap_constantMap (c : D →ₗ[ℝ] E) (m : E →ₗ[ℝ] D)
+lemma meanMap_constantMap {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (c : D →ₗ[ℝ] E) (m : E →ₗ[ℝ] D)
     (hmc : ∀ d, m (c d) = d) (P : PairSpace D) :
     meanMap m (constantMap c P) = P := by
   apply pair_ext <;> simp [hmc]
 
-lemma meanMap_eq_zero_of_mem_zeroVariation (m : E →ₗ[ℝ] D)
+lemma meanMap_eq_zero_of_mem_zeroVariation {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (m : E →ₗ[ℝ] D)
     (U S : Submodule ℝ E) (hmU : ∀ u ∈ U, m u = 0) (hmS : ∀ j ∈ S, m j = 0)
     (x : PairSpace E) (hx : x ∈ pairSubspace U S) : meanMap m x = 0 := by
   apply pair_ext
@@ -774,7 +810,8 @@ lemma meanMap_dualRepresentative (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     _ = inner ℝ P (exchange D (coarseOperator ν hν K c U S Q)) :=
       inner_exchange_left _ _
 
-lemma cellOperator_dualRepresentative (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ D] in
+lemma cellOperator_dualRepresentative [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (hK : SkewAdjoint K) (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E)
     (Q : PairSpace D) :
     cellOperator ν K (dualRepresentative ν hν K c U S Q) =
@@ -1079,7 +1116,7 @@ def dualRuntimeObjective (ν : ℝ) (K : E →ₗ[ℝ] E) (m : E →ₗ[ℝ] D)
 
 lemma dual_pairing_identity (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (c : D →ₗ[ℝ] E) (m : E →ₗ[ℝ] D) (Pot U : Submodule ℝ E)
-    (hUP : U ≤ Pot) (hcm : ∀ d x, inner ℝ (c d) x = inner ℝ d (m x))
+    (_hUP : U ≤ Pot) (hcm : ∀ d x, inner ℝ (c d) x = inner ℝ d (m x))
     (Q : PairSpace D) (w : E) (hw : w ∈ adjointHarmonic ν K Pot U) :
     ν * inner ℝ w
       (residual ν K (primalMinimizer ν hν K c U Potᗮ Q) -

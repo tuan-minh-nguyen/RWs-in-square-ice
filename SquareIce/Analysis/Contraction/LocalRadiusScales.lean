@@ -34,7 +34,7 @@ theorem exists_averaging_exponent {β : ℝ} (hβ : 0 < β) :
 
 /-- The local circuit estimate applies at every sufficiently large dyadic
 level. Its fourth-root probability factor is bounded by an inverse square. -/
-theorem eventually_averaging_radii (a : ℕ) (ha : 1 ≤ a) {β : ℝ} (hβ : 0 < β)
+theorem eventually_averaging_radii (a : ℕ) (ha : 1 ≤ a) {β : ℝ} (_hβ : 0 < β)
     (hpower : 8 ≤ (a : ℝ) * β) :
     ∃ N : ℕ, ∀ j ≥ N,
       let r := (2 : ℝ) ^ j / ((j : ℝ) + 1) ^ a

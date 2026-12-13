@@ -68,7 +68,7 @@ def singletonTwoPointCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     · by_cases hzy : z = y'
       · subst z
         rw [hν y']
-        simp [singletonTwoPointWeight, hx'y', Ne.symm hx'y']
+        simp [singletonTwoPointWeight, Ne.symm hx'y']
       · rw [hν z]
         simp [singletonTwoPointWeight, hzx, hzy]
   source_ordered := hxx'
@@ -125,7 +125,7 @@ def twoPointSingletonCoupling {Ω : Type*} [Fintype Ω] [LE Ω]
     · by_cases hzy : z = y
       · subst z
         rw [hμ y]
-        simp [twoPointSingletonWeight, hxy, Ne.symm hxy]
+        simp [twoPointSingletonWeight, Ne.symm hxy]
       · rw [hμ z]
         simp [twoPointSingletonWeight, hzx, hzy]
   snd_margin z := by

@@ -285,7 +285,7 @@ private lemma finTwoArrowEquiv_sub_vec (n : TwoIndex) (a b : ℤ) :
 private lemma fourierIndex_ex_ey_ey (n : TwoIndex) :
     n - ![1, 0] - ![0, 1] - ![0, 1] = n - ![1, 2] := by
   ext i
-  fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
+  fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail]; ring
 
 private lemma fourierIndex_ex_ey (n : TwoIndex) :
     n - ![1, 0] - ![0, 1] = n - ![1, 1] := by
@@ -295,7 +295,7 @@ private lemma fourierIndex_ex_ey (n : TwoIndex) :
 private lemma fourierIndex_ey_ey (n : TwoIndex) :
     n - ![0, 1] - ![0, 1] = n - ![0, 2] := by
   ext i
-  fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
+  fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail]; ring
 
 /-- The exact real Green-coefficient expansion on the square lattice. -/
 theorem smoothPeriodicKernel2Lattice_periodicB2A1_eq_expansion
@@ -334,13 +334,13 @@ theorem smoothPeriodicKernel2Lattice_periodicB2A1_eq_combination
   unfold difference directionVector
   push_cast
   have h₁ : z - (1, 2) + (0, 1) = z - (1, 1) := by
-    apply Prod.ext <;> simp <;> ring
+    apply Prod.ext <;> simp; ring
   have h₂ : z - (1, 2) + (0, 1) + (0, 1) = z - (1, 0) := by
-    apply Prod.ext <;> simp <;> ring
+    apply Prod.ext <;> simp; ring
   have h₃ : z - (0, 2) + (0, 1) = z - (0, 1) := by
-    apply Prod.ext <;> simp <;> ring
+    apply Prod.ext <;> simp; ring
   have h₄ : z - (0, 2) + (0, 1) + (0, 1) = z := by
-    apply Prod.ext <;> simp <;> ring
+    apply Prod.ext <;> simp; ring
   rw [h₂, h₁, h₄, h₃]
   ring
 

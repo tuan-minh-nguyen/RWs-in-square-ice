@@ -139,6 +139,9 @@ build with two workers, we can replace the incremental build command with
 lake env python3 scripts/build_square_ice_parallel.py --jobs 2
 ```
 
+We run the two manuscript tests in parallel. To run them one at a time on
+a machine with limited memory, we can add `--jobs 1` to the proof check.
+
 In [Main.lean](tests/Main.lean) we check the two main statements with the same
 normalisation. We also check convergence of the diamond laws, the entropy bound,
 the construction of standard planar Brownian motion and the planar martingale

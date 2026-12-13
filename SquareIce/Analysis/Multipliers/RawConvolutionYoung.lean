@@ -269,7 +269,7 @@ theorem hasStrongType_cutoffCoefficient_add_tail
     change kernelConvolution (cutoffCoefficient s K) f n =
       kernelConvolution K f n - kernelConvolution (complementCoefficient s K) f n
     rw [hn]
-    simp only [Pi.add_apply, Pi.sub_apply]
+    simp only [Pi.add_apply]
     abel
   refine ⟨(measurable_of_countable _).aestronglyMeasurable, ?_⟩
   rw [hcutEq]

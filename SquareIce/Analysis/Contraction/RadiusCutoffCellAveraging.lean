@@ -90,7 +90,7 @@ cell means obeys the spatial variance bound of the manuscript. -/
 theorem exists_integral_radiusCutoff_centeredAverage_sq_le
     (D : StationaryModel) (hmix : ConditionalLocalMixing D) :
     ∃ η C : ℝ, 0 < η ∧ 0 < C ∧ ∀ {I : Set ℝ} {K : ℕ}
-      (hI : I ⊆ Iic ((K : ℝ) + 1)) (N r : ℕ) (hN : 0 < N) (hr : 0 < r)
+      (hI : I ⊆ Iic ((K : ℝ) + 1)) (N r : ℕ) (_hN : 0 < N) (hr : 0 < r)
       (σ : Phase) (F : (Face (smallSquare r hr) → ℝ) → ℝ) (M : ℝ), 0 ≤ M →
       let L := r + K + 3
       4 * L ≤ N * r →
@@ -249,7 +249,7 @@ side and odd grid size. The centering is the unconditional one-cell mean. -/
 theorem exists_integral_radiusCutoff_average_sub_mean_sq_le
     (D : StationaryModel) (hmix : ConditionalLocalMixing D) :
     ∃ η C : ℝ, 0 < η ∧ 0 < C ∧ ∀ {I : Set ℝ} {K : ℕ}
-      (hI : I ⊆ Iic ((K : ℝ) + 1)) (N r : ℕ) (hN : 0 < N) (hr : 0 < r),
+      (hI : I ⊆ Iic ((K : ℝ) + 1)) (N r : ℕ) (_hN : 0 < N) (hr : 0 < r),
       Odd N → Odd r →
       ∀ (F : (Face (smallSquare r hr) → ℝ) → ℝ) (M : ℝ), 0 ≤ M →
       let L := r + K + 3
@@ -276,7 +276,7 @@ theorem exists_integral_radiusCutoff_average_sub_mean_sq_le
     rw [phaseLaw, PMF.integral_eq_sum]
     rw [show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]
     simp [PMF.uniformOfFintype_apply, Finset.sum_insert, Finset.mem_singleton, phaseBase]
-    <;> ring
+    ring
   have hm (σ : Phase) : |m σ| ≤ M := by
     let X : Environment → ℝ := fun ω => f₀ (ω, σ)
     have h₂ : MemLp X 2 D.π := memLp_phase_section D ((cellData I K hI U 0).memLp_comp 2 F) σ

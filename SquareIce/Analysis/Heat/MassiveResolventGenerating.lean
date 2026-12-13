@@ -19,8 +19,6 @@ namespace SquareIce.MassiveHeat
 
 noncomputable section
 
-set_option maxHeartbeats 800000
-
 /-- The exponent occurring in the heat characteristic at two positive real
 multiplicative frequencies. -/
 def walkLaurentExponent (r₁ r₂ : ℝ) : ℝ :=
@@ -128,6 +126,7 @@ theorem summable_and_tsum_massiveGeneratingCoefficient {μ r₁ r₂ : ℝ}
       tsum_abs_dampedHeatGeneratingTerm_time μ r₁ r₂ hs.le hr₁ hr₂
   have hswap := hasSum_integral_of_dominated_convergence
     (μ := volume.restrict (Ioi 0)) (F := f)
+    (f := fun s => Real.exp ((walkLaurentExponent r₁ r₂ - μ) * s))
     (bound := fun z s => ‖f z s‖)
     (fun z => (hf z).1) (fun z => Filter.Eventually.of_forall (fun s => le_rfl))
     (by
@@ -136,44 +135,27 @@ theorem summable_and_tsum_massiveGeneratingCoefficient {μ r₁ r₂ : ℝ}
         (summable_abs_dampedHeatGeneratingTerm_time μ r₁ r₂ hs.le hr₁ hr₂))
     (by
       apply (integrableOn_exp_mul_Ioi (a := walkLaurentExponent r₁ r₂ - μ)
-        (by linarith) 0).congr
+        (sub_neg.mpr hconv) 0).congr
       filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
       exact (htime hs).symm)
     (by
       filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
-      exact (summable_dampedHeatGeneratingTerm_time
-        μ r₁ r₂ hs.le hr₁ hr₂).hasSum)
+      have hsum := (summable_dampedHeatGeneratingTerm_time μ r₁ r₂ hs.le hr₁ hr₂).hasSum
+      have he : (∑' z, f z s) = Real.exp ((walkLaurentExponent r₁ r₂ - μ) * s) := by
+        rw [← htime hs]
+        exact tsum_congr fun z =>
+          (Real.norm_of_nonneg (dampedHeatGeneratingTerm_nonneg hs.le hr₁ hr₂ z)).symm
+      rw [← he]
+      exact hsum)
   have hleft : (fun z => ∫ s in Ioi 0, f z s) =
       massiveGeneratingCoefficient μ r₁ r₂ := by
     funext z
     simp only [f, dampedHeatGeneratingTerm, twoDimHeatGeneratingTerm, productKernel,
       oneDimHeatKernel_eq_classicalWalkKernel, massiveGeneratingCoefficient,
-      massiveWalkKernel]
-    change (∫ s in Ioi 0, Real.exp (-(μ * s)) *
-      (productKernel (classicalWalkKernel s) z * r₁ ^ z.1 * r₂ ^ z.2)) = _
-    rw [show (fun s => Real.exp (-(μ * s)) *
-        (productKernel (classicalWalkKernel s) z * r₁ ^ z.1 * r₂ ^ z.2)) =
-      (fun s => (Real.exp (-(μ * s)) * productKernel (classicalWalkKernel s) z) *
-        r₁ ^ z.1 * r₂ ^ z.2) by
-      funext s
-      ring]
-    rw [integral_mul_const, integral_mul_const]
-    rfl
-  rw [hleft] at hswap
-  refine ⟨hswap.summable, hswap.tsum_eq.trans ?_⟩
-  have hright : (fun s => ∑' z, f z s) =ᵐ[volume.restrict (Ioi 0)]
-      fun s => Real.exp ((walkLaurentExponent r₁ r₂ - μ) * s) := by
-    filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
-    rw [← htime hs]
-    apply tsum_congr
-    intro z
-    exact (Real.norm_of_nonneg (dampedHeatGeneratingTerm_nonneg hs.le hr₁ hr₂ z)).symm
-  rw [integral_congr_ae hright, integral_exp_mul_Ioi (by linarith) 0]
-  simp only [mul_zero, Real.exp_zero]
-  have h₁ : walkLaurentExponent r₁ r₂ - μ ≠ 0 := sub_ne_zero.mpr hconv.ne
-  have h₂ : μ - walkLaurentExponent r₁ r₂ ≠ 0 := sub_ne_zero.mpr hconv.ne'
-  field_simp [h₁, h₂]
-  ring
+      massiveWalkKernel, ← mul_assoc, integral_mul_const]
+  rw [hleft, integral_exp_mul_Ioi (sub_neg.mpr hconv), mul_zero, Real.exp_zero,
+    neg_div, one_div, ← inv_neg, neg_sub] at hswap
+  exact ⟨hswap.summable, hswap.tsum_eq⟩
 
 /-- Absolute summability of the massive Green coefficients themselves. -/
 theorem summable_massiveWalkKernel {μ : ℝ} (hμ : 0 < μ) :
@@ -193,10 +175,8 @@ theorem tsum_massiveWalkKernel {μ : ℝ} (hμ : 0 < μ) :
     (μ := μ) (r₁ := 1) (r₂ := 1) zero_lt_one zero_lt_one (by
       norm_num [walkLaurentExponent]
       exact hμ)).2
-  simp only [massiveGeneratingCoefficient, one_zpow, mul_one, walkLaurentExponent,
-    inv_one] at h
-  convert h using 1
-  ring
+  norm_num [massiveGeneratingCoefficient, walkLaurentExponent] at h
+  exact h
 
 /-- Translation acts on a real Laurent generating function by an inverse
 frequency factor.  The only premise is summability of the weighted source
@@ -210,43 +190,22 @@ lemma summable_and_tsum_weightedDifference {f : (ℤ × ℤ) → ℝ} {a : ℤ �
         ((r₁ ^ a.1 * r₂ ^ a.2)⁻¹ - 1) *
           ∑' z, f z * r₁ ^ z.1 * r₂ ^ z.2 := by
   let g : (ℤ × ℤ) → ℝ := fun z => f z * r₁ ^ z.1 * r₂ ^ z.2
-  let gs : (ℤ × ℤ) → ℝ := fun z => f (z + a) * r₁ ^ z.1 * r₂ ^ z.2
-  let q : ℝ := r₁ ^ a.1 * r₂ ^ a.2
-  have hq : q ≠ 0 := by
-    exact mul_ne_zero (zpow_ne_zero _ hr₁.ne') (zpow_ne_zero _ hr₂.ne')
+  let q := r₁ ^ a.1 * r₂ ^ a.2
+  have hq : q ≠ 0 := mul_ne_zero (zpow_ne_zero _ hr₁.ne') (zpow_ne_zero _ hr₂.ne')
   change Summable g at hf
-  have hpoint (z : ℤ × ℤ) : q * gs z = g (z + a) := by
-    simp only [q, gs, g, Prod.fst_add, Prod.snd_add,
-      zpow_add₀ hr₁.ne', zpow_add₀ hr₂.ne']
-    ring
-  have hgshift : Summable (fun z => g (z + a)) :=
-    (Equiv.addRight a).summable_iff.mpr hf
-  have hmul : Summable (fun z => q * gs z) := by
-    apply hgshift.congr
-    intro z
-    exact (hpoint z).symm
-  have hgs : Summable gs := (summable_mul_left_iff (f := gs) hq).mp hmul
-  have hd : (fun z => difference a f z * r₁ ^ z.1 * r₂ ^ z.2) =
-      fun z => gs z - g z := by
+  have hshift := (Equiv.addRight a).hasSum_iff.mpr hf.hasSum
+  have hd := (hshift.mul_left q⁻¹).sub hf.hasSum
+  have he : (fun z => q⁻¹ * (g ∘ Equiv.addRight a) z - g z) =
+      fun z => difference a f z * r₁ ^ z.1 * r₂ ^ z.2 := by
     funext z
-    simp only [difference, gs, g]
-    ring
-  have hqsum : q * (∑' z, gs z) = ∑' z, g z := by
-    calc
-      q * (∑' z, gs z) = ∑' z, q * gs z := tsum_mul_left.symm
-      _ = ∑' z, g (z + a) := tsum_congr hpoint
-      _ = ∑' z, g z := (Equiv.addRight a).tsum_eq g
-  have hgsum : (∑' z, gs z) = q⁻¹ * ∑' z, g z := by
-    calc
-      (∑' z, gs z) = q⁻¹ * (q * ∑' z, gs z) := by
-        rw [← mul_assoc, inv_mul_cancel₀ hq, one_mul]
-      _ = q⁻¹ * ∑' z, g z := by rw [hqsum]
-  constructor
-  · rw [hd]
-    exact hgs.sub hf
-  · rw [hd, hgs.tsum_sub hf, hgsum]
-    dsimp only [q]
-    ring
+    have hz : g (z + a) = q * (f (z + a) * r₁ ^ z.1 * r₂ ^ z.2) := by
+      simp only [q, g, Prod.fst_add, Prod.snd_add, zpow_add₀ hr₁.ne', zpow_add₀ hr₂.ne']
+      ring
+    change q⁻¹ * g (z + a) - g z = _
+    rw [hz, inv_mul_cancel_left₀ hq, difference, sub_mul, sub_mul]
+  rw [he] at hd
+  rw [sub_mul, one_mul]
+  exact ⟨hd.summable, hd.tsum_eq⟩
 
 /-- The exact real-frequency multiplier of the actual integrated
 first-difference kernel.  The inverse direction factor is forced by the
@@ -260,28 +219,11 @@ theorem summable_and_tsum_massiveFirstDifferenceKernel_weighted
           (μ - walkLaurentExponent r₁ r₂)⁻¹ := by
   have hμ : 0 < μ := (walkLaurentExponent_nonneg hr₁ hr₂).trans_lt hconv
   have hbase := summable_and_tsum_massiveGeneratingCoefficient hr₁ hr₂ hconv
-  have hbaseS : Summable (fun z =>
-      massiveWalkKernel μ z * r₁ ^ z.1 * r₂ ^ z.2) := by
-    change Summable (massiveGeneratingCoefficient μ r₁ r₂)
-    exact hbase.1
-  have hbaseT : (∑' z, massiveWalkKernel μ z * r₁ ^ z.1 * r₂ ^ z.2) =
-      (μ - walkLaurentExponent r₁ r₂)⁻¹ := by
-    change (∑' z, massiveGeneratingCoefficient μ r₁ r₂ z) = _
-    exact hbase.2
-  have hbase' : Summable (fun z =>
-      massiveWalkKernel μ z * r₁ ^ z.1 * r₂ ^ z.2) ∧
-      (∑' z, massiveWalkKernel μ z * r₁ ^ z.1 * r₂ ^ z.2) =
-        (μ - walkLaurentExponent r₁ r₂)⁻¹ := ⟨hbaseS, hbaseT⟩
   have h := summable_and_tsum_weightedDifference
-    (f := massiveWalkKernel μ) (a := directionVector a) hr₁ hr₂ hbase'.1
-  rw [hbase'.2] at h
-  have hfun : (fun z => difference (directionVector a) (massiveWalkKernel μ) z *
-      r₁ ^ z.1 * r₂ ^ z.2) = fun z =>
-        massiveFirstDifferenceKernel μ a z * r₁ ^ z.1 * r₂ ^ z.2 := by
-    funext z
-    rw [massiveFirstDifferenceKernel_eq_difference hμ a z]
-  rw [hfun] at h
-  exact h
+    (f := massiveWalkKernel μ) (a := directionVector a) hr₁ hr₂ hbase.1
+  simp only [massiveGeneratingCoefficient] at hbase
+  rw [hbase.2] at h
+  simpa only [massiveFirstDifferenceKernel_eq_difference hμ] using h
 
 /-- The exact real-frequency multiplier of the actual integrated
 second-difference kernel, obtained by applying the translation theorem to the
@@ -301,16 +243,8 @@ theorem summable_and_tsum_massiveSecondDifferenceKernel_weighted
   have h := summable_and_tsum_weightedDifference
     (f := massiveFirstDifferenceKernel μ a) (a := directionVector b) hr₁ hr₂ hfirst.1
   rw [hfirst.2] at h
-  have hfa : massiveFirstDifferenceKernel μ a =
-      difference (directionVector a) (massiveWalkKernel μ) :=
-    funext (massiveFirstDifferenceKernel_eq_difference hμ a)
-  have hfun : (fun z => difference (directionVector b)
-      (massiveFirstDifferenceKernel μ a) z * r₁ ^ z.1 * r₂ ^ z.2) = fun z =>
-        massiveSecondDifferenceKernel μ a b z * r₁ ^ z.1 * r₂ ^ z.2 := by
-    funext z
-    rw [massiveSecondDifferenceKernel_eq_difference hμ a b z, hfa]
-  rw [hfun] at h
-  exact h
+  simpa only [massiveSecondDifferenceKernel_eq_difference hμ,
+    funext (massiveFirstDifferenceKernel_eq_difference hμ a)] using h
 
 end
 end SquareIce.MassiveHeat

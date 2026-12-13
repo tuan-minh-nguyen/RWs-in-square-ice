@@ -155,17 +155,20 @@ def iterateUpdates (w : Ω → ℝ) (outside : ι → Ω → Ω → Prop)
   | n + 1 => heatBathStep w (outside (schedule n))
       (iterateUpdates w outside schedule source n)
 
-@[simp] lemma iterateUpdates_zero (w : Ω → ℝ) (outside : ι → Ω → Ω → Prop)
+@[simp] lemma iterateUpdates_zero {ι Ω : Type*} [Fintype ι] [Fintype Ω]
+    (w : Ω → ℝ) (outside : ι → Ω → Ω → Prop)
     (schedule : ℕ → ι) (source : Ω → ℝ) :
     iterateUpdates w outside schedule source 0 = source := rfl
 
-@[simp] lemma iterateUpdates_succ (w : Ω → ℝ) (outside : ι → Ω → Ω → Prop)
+@[simp] lemma iterateUpdates_succ {ι Ω : Type*} [Fintype ι] [Fintype Ω]
+    (w : Ω → ℝ) (outside : ι → Ω → Ω → Prop)
     (schedule : ℕ → ι) (source : Ω → ℝ) (n : ℕ) :
     iterateUpdates w outside schedule source (n + 1) =
       heatBathStep w (outside (schedule n))
         (iterateUpdates w outside schedule source n) := rfl
 
-lemma iterateUpdates_self (μ : PositiveFiniteLaw Ω) {outside : ι → Ω → Ω → Prop}
+lemma iterateUpdates_self {ι Ω : Type*} [Fintype ι] [Fintype Ω]
+    (μ : PositiveFiniteLaw Ω) {outside : ι → Ω → Ω → Prop}
     (hrefl : ∀ v x, outside v x x)
     (hsymm : ∀ v {x y}, outside v x y → outside v y x)
     (htrans : ∀ v {x y z}, outside v x y → outside v y z → outside v x z)
@@ -281,7 +284,9 @@ lemma coupledStep_orderedSupport
   have hp' := mul_ne_zero_iff.mp hp
   exact C.ordered p q (hρ p hp'.1) hp'.2
 
-lemma coupledRun_nonneg (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
+lemma coupledRun_nonneg {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : PositiveFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
+    (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
     (schedule : ℕ → ι) {ρ : (Ω × Ω) → ℝ} (hρ : ∀ p, 0 ≤ ρ p) :
     ∀ n p, 0 ≤ coupledRun C schedule ρ n p := by
   intro n
@@ -289,7 +294,8 @@ lemma coupledRun_nonneg (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule 
   | zero => exact hρ
   | succ n ih => exact coupledStep_nonneg (C (schedule n)) ih
 
-lemma coupledRun_orderedSupport
+lemma coupledRun_orderedSupport {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : PositiveFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
     (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
     (schedule : ℕ → ι) {ρ : (Ω × Ω) → ℝ} (hρ : OrderedSupport ρ) :
     ∀ n, OrderedSupport (coupledRun C schedule ρ n) := by
@@ -299,7 +305,9 @@ lemma coupledRun_orderedSupport
   | succ n ih => exact coupledStep_orderedSupport (C (schedule n)) ih
 
 /-- Exact first-marginal identity for the whole finite run. -/
-lemma fst_coupledRun (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
+lemma fst_coupledRun {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : PositiveFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
+    (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
     (schedule : ℕ → ι) {ρ : (Ω × Ω) → ℝ} {source : Ω → ℝ}
     (hfst : ∀ x, (∑ y, ρ (x, y)) = source x) (n : ℕ) (x : Ω) :
     (∑ y, coupledRun C schedule ρ n (x, y)) =
@@ -316,7 +324,9 @@ lemma fst_coupledRun (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
     rw [ih]
 
 /-- Exact second-marginal identity for the whole finite run. -/
-lemma snd_coupledRun (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
+lemma snd_coupledRun {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : PositiveFiniteLaw Ω} {outsideSchedule : ι → Ω → Ω → Prop}
+    (C : ∀ v, OrderedCoupledUpdate μ ν (outsideSchedule v))
     (schedule : ℕ → ι) {ρ : (Ω × Ω) → ℝ} {source : Ω → ℝ}
     (hsnd : ∀ y, (∑ x, ρ (x, y)) = source y) (n : ℕ) (y : Ω) :
     (∑ x, coupledRun C schedule ρ n (x, y)) =
@@ -346,13 +356,13 @@ lemma sum_mul_fst_le_sum_mul_snd
 
 /-- Expand a first-coordinate expectation as an expectation on the joint
 space. -/
-lemma sum_joint_fst {ρ : (Ω × Ω) → ℝ} (F : Ω → ℝ) :
+lemma sum_joint_fst {Ω : Type*} [Fintype Ω] [LE Ω] {ρ : (Ω × Ω) → ℝ} (F : Ω → ℝ) :
     (∑ p, ρ p * F p.1) = ∑ x, (∑ y, ρ (x, y)) * F x := by
   simp only [Fintype.sum_prod_type, Finset.sum_mul]
 
 /-- Expand a second-coordinate expectation as an expectation on the joint
 space. -/
-lemma sum_joint_snd {ρ : (Ω × Ω) → ℝ} (F : Ω → ℝ) :
+lemma sum_joint_snd {Ω : Type*} [Fintype Ω] [LE Ω] {ρ : (Ω × Ω) → ℝ} (F : Ω → ℝ) :
     (∑ p, ρ p * F p.2) = ∑ y, (∑ x, ρ (x, y)) * F y := by
   calc
     (∑ p, ρ p * F p.2) = ∑ x, ∑ y, ρ (x, y) * F y :=
@@ -387,7 +397,8 @@ theorem iterateUpdates_sum_mul_le
 /-- The stationary comparison follows as soon as the two scalar expectation
 sequences are known to converge to the stationary expectations. No
 coupling-game or limiting assertion is hidden in this implication. -/
-theorem stationary_sum_mul_le_of_tendsto
+theorem stationary_sum_mul_le_of_tendsto {ι Ω : Type*} [Fintype ι] [Fintype Ω] [LE Ω]
+    {μ ν : PositiveFiniteLaw Ω}
     {F : Ω → ℝ}
     {outsideSchedule : ι → Ω → Ω → Prop} (schedule : ℕ → ι)
     (sourceμ sourceν : Ω → ℝ)
@@ -429,11 +440,12 @@ def pointMass (x : Ω) (z : Ω) : ℝ := if z = x then 1 else 0
 def pointJoint (x y : Ω) (p : Ω × Ω) : ℝ :=
   pointMass x p.1 * pointMass y p.2
 
-lemma pointJoint_nonneg (x y : Ω) (p : Ω × Ω) : 0 ≤ pointJoint x y p := by
+lemma pointJoint_nonneg {Ω : Type*} [Fintype Ω] [LE Ω]
+    (x y : Ω) (p : Ω × Ω) : 0 ≤ pointJoint x y p := by
   unfold pointJoint pointMass
   split_ifs <;> norm_num
 
-lemma pointJoint_orderedSupport {x y : Ω} (hxy : x ≤ y) :
+lemma pointJoint_orderedSupport {Ω : Type*} [Fintype Ω] [LE Ω] {x y : Ω} (hxy : x ≤ y) :
     OrderedSupport (pointJoint x y) := by
   intro p hp
   have hx : p.1 = x := by
@@ -446,15 +458,15 @@ lemma pointJoint_orderedSupport {x y : Ω} (hxy : x ≤ y) :
   rw [hp']
   exact hxy
 
-lemma fst_pointJoint (x y a : Ω) :
+lemma fst_pointJoint {Ω : Type*} [Fintype Ω] [LE Ω] (x y a : Ω) :
     (∑ b, pointJoint x y (a, b)) = pointMass x a := by
   classical
   simp [pointJoint, pointMass, mul_ite]
 
-lemma snd_pointJoint (x y b : Ω) :
+lemma snd_pointJoint {Ω : Type*} [Fintype Ω] [LE Ω] (x y b : Ω) :
     (∑ a, pointJoint x y (a, b)) = pointMass y b := by
   classical
-  simp [pointJoint, pointMass, ite_mul]
+  simp [pointJoint, pointMass]
 
 /-- Comparison from one ordered pair of initial configurations. The initial
 joint law is a point mass, not an ordered coupling of the two stationary laws.

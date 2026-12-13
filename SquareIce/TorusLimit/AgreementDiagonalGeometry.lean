@@ -5,8 +5,6 @@ import PicksTheorem.Defs
 
 namespace SquareIce
 
-set_option maxHeartbeats 2000000
-
 /-- Coordinate form of a diagonal step. -/
 lemma diagonalAdjacent_iff_coords {u v : ℤ × ℤ} :
     DiagonalAdjacent u v ↔
@@ -65,21 +63,21 @@ lemma eq_or_swap_of_diagonal_midpoint {u z u' z' : ℤ × ℤ}
     (hu : EvenFace u) (hu' : EvenFace u')
     (hmid : u + z = u' + z') :
     (u = u' ∧ z = z') ∨ (u = z' ∧ z = u') := by
+  have align {a b c d : ℤ} (h : a + b = c + d)
+      (hb : b = a + 1 ∨ b = a - 1) (hd : d = c + 1 ∨ d = c - 1) :
+      (a = c ∧ b = d) ∨ (a = d ∧ b = c) := by omega
   rw [diagonalAdjacent_iff_coords] at huz huz'
+  have hx := align (a := u.1) (b := z.1) (c := u'.1) (d := z'.1)
+    (congrArg Prod.fst hmid) (by omega) (by omega)
+  have hy := align (a := u.2) (b := z.2) (c := u'.2) (d := z'.2)
+    (congrArg Prod.snd hmid) (by omega) (by omega)
   obtain ⟨a, ha⟩ := hu
   obtain ⟨a', ha'⟩ := hu'
-  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add] at hmid
-  rcases hmid with ⟨hmid1, hmid2⟩
-  have hu1 : u.1 = u'.1 ∧ u.2 = u'.2 ∨ u.1 = z'.1 ∧ u.2 = z'.2 := by
-    omega
-  have hz1 : z.1 = z'.1 ∧ z.2 = z'.2 ∨ z.1 = u'.1 ∧ z.2 = u'.2 := by
-    omega
-  rcases hu1 with ⟨hu1, hu2⟩ | ⟨hu1, hu2⟩ <;>
-    rcases hz1 with ⟨hz1, hz2⟩ | ⟨hz1, hz2⟩
-  · exact Or.inl ⟨Prod.ext hu1 hu2, Prod.ext hz1 hz2⟩
-  · exfalso; omega
-  · exfalso; omega
-  · exact Or.inr ⟨Prod.ext hu1 hu2, Prod.ext hz1 hz2⟩
+  rcases hx with ⟨hx, hx'⟩ | ⟨hx, hx'⟩ <;> rcases hy with ⟨hy, hy'⟩ | ⟨hy, hy'⟩
+  · exact Or.inl ⟨Prod.ext hx hy, Prod.ext hx' hy'⟩
+  · omega
+  · omega
+  · exact Or.inr ⟨Prod.ext hx hy, Prod.ext hx' hy'⟩
 
 lemma eq_half_of_two_mul_eq_odd_source {s : ℝ} {m : ℤ}
     (hm : Odd m) (hs : s ∈ Set.Icc 0 1) (heq : 2 * s = (m : ℝ)) :
@@ -136,6 +134,33 @@ private lemma diagonal_parameter_eq_half {u z v w : ℤ × ℤ}
     push_cast
     linear_combination hx - hy + t * he
 
+private lemma intersection_eq_midpoint_of_odd_difference {u z v w : ℤ × ℤ}
+    (huz : DiagonalAdjacent u z) (hvw : DiagonalAdjacent v w)
+    (ho : Odd (v.1 + v.2 - (u.1 + u.2))) {p : ℝ × ℝ}
+    (hp : p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z) ∩
+      segment ℝ (Pick.toReal v) (Pick.toReal w)) :
+    p = (1 / 2 : ℝ) • Pick.toReal u + (1 / 2 : ℝ) • Pick.toReal z := by
+  rw [segment_eq_image, segment_eq_image] at hp
+  obtain ⟨⟨s, hs, rfl⟩, t, _, heq⟩ := hp
+  have hx := congrArg Prod.fst heq
+  have hy := congrArg Prod.snd heq
+  simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
+    Prod.smul_snd, smul_eq_mul] at hx hy
+  rw [diagonal_parameter_eq_half huz hvw ho hs hx hy]
+  norm_num
+
+/-- A transverse odd diagonal meets the even diagonal at its real midpoint. -/
+lemma TorusLimit.eq_real_midpoint_of_even_odd_segment_intersection {u z v w : ℤ × ℤ}
+    (huz : DiagonalAdjacent u z) (hu : EvenFace u)
+    (hvw : DiagonalAdjacent v w) (hv : OddFace v)
+    {p : ℝ × ℝ}
+    (hp : p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z) ∩
+      segment ℝ (Pick.toReal v) (Pick.toReal w)) :
+    p = (1 / 2 : ℝ) • Pick.toReal u + (1 / 2 : ℝ) • Pick.toReal z := by
+  obtain ⟨a, ha⟩ := hu
+  obtain ⟨b, hb⟩ := hv
+  exact intersection_eq_midpoint_of_odd_difference huz hvw ⟨b - a, by omega⟩ hp
+
 /-- Transverse intersection of an even and an odd unit diagonal is their common midpoint. -/
 lemma even_odd_segment_intersection_eq_midpoint {u z v w : ℤ × ℤ}
     (huz : DiagonalAdjacent u z) (hu : EvenFace u)
@@ -144,21 +169,19 @@ lemma even_odd_segment_intersection_eq_midpoint {u z v w : ℤ × ℤ}
     (hp : p ∈ segment ℝ (Pick.toReal u) (Pick.toReal z) ∩
       segment ℝ (Pick.toReal v) (Pick.toReal w)) :
     u + z = v + w := by
-  rw [segment_eq_image, segment_eq_image] at hp
-  obtain ⟨⟨s, hs, rfl⟩, t, ht, heq⟩ := hp
-  have hx := congrArg Prod.fst heq
-  have hy := congrArg Prod.snd heq
-  simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
-    Prod.smul_snd, smul_eq_mul] at hx hy
+  have he := TorusLimit.eq_real_midpoint_of_even_odd_segment_intersection huz hu hvw hv hp
   obtain ⟨a, ha⟩ := hu
   obtain ⟨b, hb⟩ := hv
-  have hs' := diagonal_parameter_eq_half huz hvw ⟨b - a, by omega⟩ hs hx hy
-  have ht' := diagonal_parameter_eq_half hvw huz ⟨a - b - 1, by omega⟩ ht hx.symm hy.symm
-  rw [hs', ht'] at hx hy
+  have ho := intersection_eq_midpoint_of_odd_difference hvw huz
+    ⟨a - b - 1, by omega⟩ (p := p) ⟨hp.2, hp.1⟩
+  have hx := congrArg Prod.fst (he.symm.trans ho)
+  have hy := congrArg Prod.snd (he.symm.trans ho)
+  simp only [Pick.toReal, Prod.fst_add, Prod.smul_fst, Prod.snd_add,
+    Prod.smul_snd, smul_eq_mul] at hx hy
   have hfst : (u.1 : ℝ) + z.1 = (v.1 : ℝ) + w.1 := by
-    linear_combination -2 * hx
+    linear_combination 2 * hx
   have hsnd : (u.2 : ℝ) + z.2 = (v.2 : ℝ) + w.2 := by
-    linear_combination -2 * hy
+    linear_combination 2 * hy
   exact Prod.ext (by exact_mod_cast hfst) (by exact_mod_cast hsnd)
 
 end SquareIce

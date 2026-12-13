@@ -38,7 +38,7 @@ lemma finiteRoundRobin_eq_of_mod_eq {α : Type*} [Fintype α] [Nonempty α]
 theorem finiteRoundRobin_period {α : Type*} [Fintype α] [Nonempty α] (j : ℕ) :
     finiteRoundRobin α (j + Fintype.card α) = finiteRoundRobin α j := by
   apply finiteRoundRobin_eq_of_mod_eq
-  simp [Nat.add_mod]
+  simp
 
 /-- Every value occurs in the round-robin schedule. -/
 theorem finiteRoundRobin_surjective {α : Type*} [Fintype α] [Nonempty α] :
@@ -46,10 +46,9 @@ theorem finiteRoundRobin_surjective {α : Type*} [Fintype α] [Nonempty α] :
   intro a
   let e := Fintype.equivFin α
   refine ⟨(e a).1, ?_⟩
-  change (finiteRoundRobin α) (e a).1 = a
   unfold finiteRoundRobin
   change e.symm ⟨_, _⟩ = a
-  simpa only [Nat.mod_eq_of_lt (e a).2, Fin.eta, e.symm_apply_apply]
+  simp only [Nat.mod_eq_of_lt (e a).2, Fin.eta, e.symm_apply_apply]
 
 /-- Occurrences can be chosen arbitrarily late by adding whole periods. -/
 theorem finiteRoundRobin_cofinal {α : Type*} [Fintype α] [Nonempty α] :
@@ -65,7 +64,7 @@ theorem finiteRoundRobin_cofinal {α : Type*} [Fintype α] [Nonempty α] :
       _ ≤ k + Fintype.card α * (n + 1) := Nat.le_add_left _ _
   · rw [← hk]
     apply finiteRoundRobin_eq_of_mod_eq
-    simp [Nat.add_mod, Nat.mul_mod]
+    simp [Nat.add_mod]
 
 /-- The concrete round-robin schedule on torus vertices. -/
 def vertexRoundRobin (n : ℕ) [NeZero n] : ℕ → Vertex n :=

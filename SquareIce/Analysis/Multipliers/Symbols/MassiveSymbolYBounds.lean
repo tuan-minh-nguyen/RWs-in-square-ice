@@ -187,7 +187,7 @@ theorem norm_firstMassiveSymbolY2_le {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
         (r ^ 2 * 2) / (c * r ^ 2) ^ 2 +
         (2 * r ^ 2 * (2 * r) ^ 2) / (c * r ^ 2) ^ 3 := by linarith
     _ = (2 * R * c⁻¹ + 10 * c⁻¹ ^ 2 + 8 * c⁻¹ ^ 3) / r ^ 2 := by
-      field_simp <;> ring
+      field_simp; ring
 
 set_option maxHeartbeats 800000 in
 /-- Third-order pure-`y` bound, uniformly in the mass. -/
@@ -268,7 +268,7 @@ theorem norm_firstMassiveSymbolY3_le {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
       (12 * R) / (c ^ 2 * r ^ 3) := by
     calc
       (3 * (2 * r) * (2 * r)) / (c * r ^ 2) ^ 2 = 12 / (c ^ 2 * r ^ 2) := by
-        field_simp <;> ring
+        field_simp; ring
       _ ≤ 12 * R / (c ^ 2 * r ^ 3) :=
         div_square_le_div_cube_mul_y (by norm_num) (by positivity) hr hrR
   have hb5 : (r ^ 2 * 2) / (c * r ^ 2) ^ 2 ≤ (2 * R) / (c ^ 2 * r ^ 3) := by
@@ -318,7 +318,7 @@ theorem norm_firstMassiveSymbolY3_le {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
       linarith
     _ = (2 * R ^ 2 * c⁻¹ + (14 * R + 12) * c⁻¹ ^ 2 +
       72 * c⁻¹ ^ 3 + 48 * c⁻¹ ^ 4) / r ^ 3 := by
-      field_simp <;> ring
+      field_simp; ring
 
 /-- The zeroth through third pure-`y` derivative estimates, stated for Lean's
 `iteratedDeriv` of the actual first-family symbol. -/

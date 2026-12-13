@@ -18,8 +18,8 @@ noncomputable section
 def colorAddEquiv (t : ZMod 3) : ZMod 3 ≃ ZMod 3 where
   toFun s := s + t
   invFun s := s - t
-  left_inv s := by simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
-  right_inv s := by simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
+  left_inv s := by simp [sub_eq_add_neg, add_assoc, add_comm]
+  right_inv s := by simp [sub_eq_add_neg, add_comm]
 
 lemma uniformShiftMeasure_map_add (t : ZMod 3) :
     Measure.map (fun s : ZMod 3 => s + t) uniformShiftMeasure = uniformShiftMeasure := by
@@ -67,11 +67,11 @@ def nativeColorTranslate (z : Lattice) (c : ProperColoring) : ProperColoring whe
     have he : east (v + z) = east v + z := by
       rcases v with ⟨a, b⟩
       rcases z with ⟨c, d⟩
-      apply Prod.ext <;> simp [east] <;> abel
+      apply Prod.ext <;> simp [east]; abel
     have hn : north (v + z) = north v + z := by
       rcases v with ⟨a, b⟩
       rcases z with ⟨c, d⟩
-      apply Prod.ext <;> simp [north] <;> abel
+      apply Prod.ext <;> simp [north]; abel
     constructor
     · change c.1 (east v + z) ≠ c.1 (v + z)
       rw [← he]

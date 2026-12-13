@@ -249,7 +249,7 @@ lemma interpolationParameterOneTwo_spec {p : ℝ≥0∞}
     interpolationParameterOneTwo, ENNReal.toReal_ofReal hu.le]
   norm_num only [ENNReal.toReal_one]
   field_simp
-  <;> ring
+  ring
 
 /-- Under the weak `(1,1)` hypothesis we prove the estimate for `1 < p < 2`
 with an explicit interpolation constant. -/

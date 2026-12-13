@@ -130,7 +130,8 @@ lemma heatBathStep_eq_zero_offSupport (μ : SupportedFiniteLaw Ω)
   simp [fiberKernel_eq_zero_offSupport μ outside x y hy]
 
 /-- Support is conserved by every finite scheduled raw run. -/
-theorem iterateUpdates_eq_zero_offSupport (μ : SupportedFiniteLaw Ω)
+theorem iterateUpdates_eq_zero_offSupport {ι Ω : Type*} [Fintype ι] [Fintype Ω]
+    (μ : SupportedFiniteLaw Ω)
     (outside : ι → Ω → Ω → Prop) (schedule : ℕ → ι) (source : Ω → ℝ)
     (hsource : ∀ x, ¬ μ.support x → source x = 0) (n : ℕ)
     (y : Ω) (hy : ¬ μ.support y) :

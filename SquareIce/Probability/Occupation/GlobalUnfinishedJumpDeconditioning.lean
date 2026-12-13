@@ -3,19 +3,13 @@ import SquareIce.Probability.Poisson.PostStraddleCount
 import SquareIce.Probability.Poisson.IncrementDeconditioning
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-set_option maxHeartbeats 400000
-
 /-!
 # Global integrability of the unfinished jump
 
-The fixed-straddle correction is evaluated at the actual canonical count and
-then deconditioned over the countable good-path straddle cover.  The key
-analytic input is a uniform bound for one corrected innovation; it follows
-from boundedness of the observable and does not assume any spatial corrector
-band.  Conditional exponential first moments control the overshoot.
-
-No optional-sampling statement, real-time filtration, PPP claim, `thm:main`,
-or `qip` is made here.
+We partition the good paths according to the number of jumps by a fixed
+time. On each event we bound the corrected innovation uniformly in the
+number of jumps. The conditional mean of the overshoot is one half. We
+then sum over the events to prove integrability and cancellation.
 -/
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
@@ -38,35 +32,15 @@ lemma norm_correctedSkeletonInnovation_le_uniform
     (C : ℕ → Choice) (k : ℕ) :
     ‖correctedSkeletonInnovation i F ω start C k‖ ≤
       1 + 2 * F.bound + (1 + 8 * F.bound) / 2 := by
-  have hdrift : ‖(drift i (environmentSeen ω start C k) +
-      complexEnvironmentGenerator F.toFun (environmentSeen ω start C k)) / 2‖ ≤
-      (1 + 8 * F.bound) / 2 := by
-    rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
-    apply div_le_div_of_nonneg_right _ (by norm_num)
-    exact (norm_add_le _ _).trans
-      (add_le_add (norm_drift i _)
-        (norm_complexEnvironmentGenerator_le_of_bound F.toFun F.norm_le _))
   unfold correctedSkeletonInnovation
-  calc
-    _ ≤ ‖latticeCoordinate i (spatialJump (C k)) +
-        F.toFun (environmentSeen ω start C (k + 1)) -
-        F.toFun (environmentSeen ω start C k)‖ +
-        ‖(drift i (environmentSeen ω start C k) +
-          complexEnvironmentGenerator F.toFun (environmentSeen ω start C k)) / 2‖ :=
-      norm_sub_le _ _
-    _ ≤ (‖latticeCoordinate i (spatialJump (C k)) +
-        F.toFun (environmentSeen ω start C (k + 1))‖ +
-        ‖F.toFun (environmentSeen ω start C k)‖) + _ :=
-      add_le_add (norm_sub_le _ _) le_rfl
-    _ ≤ ((‖latticeCoordinate i (spatialJump (C k))‖ +
-        ‖F.toFun (environmentSeen ω start C (k + 1))‖) +
-        ‖F.toFun (environmentSeen ω start C k)‖) + _ := by
-      exact add_le_add (add_le_add (norm_add_le _ _) le_rfl) le_rfl
-    _ ≤ 1 + 2 * F.bound + (1 + 8 * F.bound) / 2 := by
-      have h₁ := norm_latticeCoordinate_spatialJump i (C k)
-      have h₂ := F.norm_le (environmentSeen ω start C (k + 1))
-      have h₃ := F.norm_le (environmentSeen ω start C k)
-      linarith
+  refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+  · rw [two_mul, ← add_assoc]
+    refine (norm_sub_le _ _).trans (add_le_add ?_ (F.norm_le _))
+    exact (norm_add_le _ _).trans
+      (add_le_add (norm_latticeCoordinate_spatialJump i (C k)) (F.norm_le _))
+  · rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
+    exact div_le_div_of_nonneg_right
+      (norm_continuousCorrectedDrift_le i F ω start C k) (by norm_num)
 
 /-- Measurability of a fixed-straddle correction on the quenched product. -/
 lemma measurable_unfinishedStraddleCorrection
@@ -83,8 +57,7 @@ lemma measurable_unfinishedStraddleCorrection
       change correctedSkeletonInnovation i F ω start z.2 k =
         correctedSkeletonMartingale i F ω start z.2 (k + 1) -
           correctedSkeletonMartingale i F ω start z.2 k
-      rw [correctedSkeletonMartingale_succ_eq_add_innovation]
-      abel
+      rw [correctedSkeletonMartingale_succ_eq_add_innovation, add_sub_cancel_left]
     rw [heq]
     apply Measurable.sub
     · exact (((adapted_correctedSkeletonMartingale i F ω start (k + 1)).mono
@@ -107,14 +80,8 @@ lemma measurable_unfinishedStraddleCorrection_prod
     (s : ℝ) :
     Measurable (fun p : (RateTwoClockSpace × (ℕ → Choice)) × ℕ =>
       unfinishedStraddleCorrection i F ω start s p.2 p.1) := by
-  apply measurable_from_prod_countable_left'
-  · intro k
-    exact measurable_unfinishedStraddleCorrection i F ω start s k
-  · intro k k' z hk'
-    rw [measurableAtom_of_measurableSingletonClass] at hk'
-    have hkk : k' = k := by simpa only [mem_singleton_iff] using hk'
-    subst k'
-    rfl
+  exact measurable_from_prod_countable_left
+    (measurable_unfinishedStraddleCorrection i F ω start s)
 
 /-- The correction evaluated at the actual canonical fixed-time count.  This
 is total on all fibres; only on good fibres is it identified with the jump
@@ -254,8 +221,8 @@ theorem integral_norm_unfinishedStraddleCorrection_cond_le
     _ ≤ A + 1 * B := add_le_add le_rfl
       (mul_le_mul_of_nonneg_right hVnorm_le hB)
     _ = unfinishedJumpL1Bound F := by
-      dsimp [A, B, unfinishedJumpL1Bound]
-      ring
+      rw [one_mul]
+      rfl
 
 /-- Conditional integrability pulls back to the unnormalised restricted
 measure on a nonnull stratum. -/
@@ -388,10 +355,7 @@ lemma quenchedStraddle_aePartition
     have hcb := goodJumpClock_count_eq_of_quenchedStraddle z hg hb
     exact hab (hca.symm.trans hcb)
   · filter_upwards [ae_goodRateTwoGaps_quenched ω start] with z hg
-    have hg' : SquareIce.FullPlaneWalk.ArrivalCount.GoodPath quenchedGap z := by
-      constructor
-      · exact hg.positive
-      · exact hg.unbounded
+    have hg' : ArrivalCount.GoodPath quenchedGap z := ⟨hg.positive, hg.unbounded⟩
     exact SquareIce.FixedTimePoisson.IncrementDeconditioning.mem_iUnion_straddleEvent
       (T := quenchedGap) hg' s
 
@@ -413,11 +377,8 @@ lemma summable_setIntegral_norm_realizedUnfinishedCorrection
   have hmajor : Summable (fun k =>
       (independentQuenchedLaw ω start).real (quenchedStraddle (s : ℝ) k) *
         unfinishedJumpL1Bound F) := by
-    have h := (summable_rateTwoPoissonWeight (s : ℝ)).mul_right
-      (unfinishedJumpL1Bound F)
-    apply h.congr
-    intro k
-    rw [measureReal_quenchedStraddle]
+    simp_rw [measureReal_quenchedStraddle]
+    exact (summable_rateTwoPoissonWeight (s : ℝ)).mul_right _
   apply Summable.of_nonneg_of_le
     (fun k => integral_nonneg (fun z => norm_nonneg _))
     (fun k => setIntegral_norm_realizedUnfinishedCorrection_straddle_le
@@ -460,26 +421,18 @@ theorem integral_norm_realizedUnfinishedCorrection_pos_le
       (⋃ k, E k) P := (integrableOn_iUnion_realizedUnfinishedCorrection
     i F ω start hs).norm
   have hsum := summable_setIntegral_norm_realizedUnfinishedCorrection i F ω start hs
-  have hmajor : Summable (fun k => P.real (E k) * unfinishedJumpL1Bound F) := by
-    have h := (summable_rateTwoPoissonWeight (s : ℝ)).mul_right
-      (unfinishedJumpL1Bound F)
-    apply h.congr
-    intro k
-    rw [measureReal_quenchedStraddle]
   calc
     _ = ∫ z in ⋃ k, E k, ‖realizedUnfinishedCorrection i F ω start s z‖ ∂P := by
       rw [Measure.restrict_eq_self_of_ae_mem hcover]
     _ = ∑' k, ∫ z in E k, ‖realizedUnfinishedCorrection i F ω start s z‖ ∂P := by
       exact integral_iUnion_ae (fun k => (measurableSet_quenchedStraddle
         (s : ℝ) k).nullMeasurableSet) hdisj hnorm
-    _ ≤ ∑' k, P.real (E k) * unfinishedJumpL1Bound F := by
-      apply Summable.tsum_le_tsum
-        (fun k => setIntegral_norm_realizedUnfinishedCorrection_straddle_le
-          i F ω start hs k) hsum hmajor
+    _ ≤ ∑' k, rateTwoPoissonWeight (s : ℝ) k * unfinishedJumpL1Bound F := by
+      refine Summable.tsum_le_tsum (fun k => ?_) hsum
+        ((summable_rateTwoPoissonWeight (s : ℝ)).mul_right _)
+      rw [← measureReal_quenchedStraddle ω start s k]
+      exact setIntegral_norm_realizedUnfinishedCorrection_straddle_le i F ω start hs k
     _ = unfinishedJumpL1Bound F := by
-      have hreal (k : ℕ) : P.real (E k) = rateTwoPoissonWeight (s : ℝ) k :=
-        measureReal_quenchedStraddle ω start s k
-      simp_rw [hreal]
       rw [tsum_mul_right, tsum_rateTwoPoissonWeight, one_mul]
 
 /-- **Unconditional deconditioning of the centre cancellation at positive
@@ -517,10 +470,7 @@ theorem continuousCorrectedProcess_eq_completedJump_add_realizedCorrection
     continuousCorrectedProcess (goodJumpClock z.1 hg) i F ω start z.2 (s : ℝ) =
       completedJumpRawProcess i F ω start (count canonicalGap s z.1 + 1) z +
         realizedUnfinishedCorrection i F ω start s z := by
-  have hg' : SquareIce.FullPlaneWalk.ArrivalCount.GoodPath quenchedGap z := by
-    constructor
-    · exact hg.positive
-    · exact hg.unbounded
+  have hg' : ArrivalCount.GoodPath quenchedGap z := ⟨hg.positive, hg.unbounded⟩
   have hcount : ArrivalCount.arrivalNCardNN quenchedGap s z = count canonicalGap s z.1 := by
     change ArrivalCount.arrivalNCardNN canonicalGap s z.1 = count canonicalGap s z.1
     exact (ClockBridge.canonical_count_eq_arrivalNCardNN z.1 s).symm

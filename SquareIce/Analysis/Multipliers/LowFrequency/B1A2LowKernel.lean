@@ -69,7 +69,7 @@ theorem hasWeakType_one_one_add_low
     apply le_trans _ hV
     simp [wnorm, wnorm']
   rw [wnorm_ne_top (by norm_num : (1 : ℝ≥0∞) ≠ ⊤)]
-  simp only [ENNReal.toReal_one, inv_one, ENNReal.rpow_one]
+  simp only [ENNReal.toReal_one]
   apply iSup_le
   intro q
   have hdist : distribution (fun n => T f n + S f n) (q : ℝ≥0∞) Measure.count ≤

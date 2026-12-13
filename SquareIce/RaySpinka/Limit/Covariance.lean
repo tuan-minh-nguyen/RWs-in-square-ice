@@ -40,10 +40,10 @@ lemma expect_comp_of_map {Λ : Type*} [Fintype Λ] (γ : PMF Λ) (μ : PMF Ω)
     (g : Λ → Ω) (hmap : γ.map g = μ) (G : Ω → ℝ) :
     expect γ (fun x => G (g x)) = expect μ G := by
   classical
-  letI : MeasurableSpace Ω := ⊤
-  letI : MeasurableSpace Λ := ⊤
-  letI : MeasurableSingletonClass Ω := ⟨fun _ => MeasurableSet.of_discrete⟩
-  letI : MeasurableSingletonClass Λ := ⟨fun _ => MeasurableSet.of_discrete⟩
+  let : MeasurableSpace Ω := ⊤
+  let : MeasurableSpace Λ := ⊤
+  let : MeasurableSingletonClass Ω := ⟨fun _ => MeasurableSet.of_discrete⟩
+  let : MeasurableSingletonClass Λ := ⟨fun _ => MeasurableSet.of_discrete⟩
   have hγ := PMF.integral_eq_sum γ (fun x => G (g x))
   have hμ := PMF.integral_eq_sum μ G
   simp only [smul_eq_mul] at hγ hμ
@@ -83,13 +83,13 @@ lemma probability_add_compl (μ : PMF Ω) (S : Set Ω) :
   simp only [probability, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro ω _
-  by_cases hω : ω ∈ S <;> simp [Set.indicator_apply, hω]
+  by_cases hω : ω ∈ S <;> simp [hω]
 
 lemma probability_nonneg (μ : PMF Ω) (S : Set Ω) : 0 ≤ probability μ S := by
   classical
   apply Finset.sum_nonneg
   intro ω _
-  by_cases hω : ω ∈ S <;> simp [Set.indicator_apply, hω, ENNReal.toReal_nonneg]
+  by_cases hω : ω ∈ S <;> simp [hω, ENNReal.toReal_nonneg]
 
 lemma probability_mono {μ : PMF Ω} {S T : Set Ω} (hST : S ⊆ T) :
     probability μ S ≤ probability μ T := by
@@ -98,9 +98,9 @@ lemma probability_mono {μ : PMF Ω} {S T : Set Ω} (hST : S ⊆ T) :
   intro ω _
   by_cases hS : ω ∈ S
   · have hT : ω ∈ T := hST hS
-    simp [Set.indicator_apply, hS, hT]
+    simp [hS, hT]
   · by_cases hT : ω ∈ T <;>
-      simp [Set.indicator_apply, hS, hT, ENNReal.toReal_nonneg]
+      simp [hS, hT, ENNReal.toReal_nonneg]
 
 lemma probability_le_one (μ : PMF Ω) (S : Set Ω) : probability μ S ≤ 1 := by
   have h := probability_add_compl μ S
@@ -179,7 +179,7 @@ lemma covariance_eq_coupled_innerDifference (γ : PMF (Ω × Ω)) (μ : PMF Ω)
 /-- The coupling error on a successful inner-agreement event is at most
 `2 * A * B` times its failure probability. -/
 lemma coupled_innerDifference_abs_le (γ : PMF (Ω × Ω)) (F H : Ω → ℝ)
-    (S : Set (Ω × Ω)) (A B : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (S : Set (Ω × Ω)) (A B : ℝ) (hA : 0 ≤ A) (_hB : 0 ≤ B)
     (hF : ∀ ω, |F ω| ≤ A) (hH : ∀ ω, |H ω| ≤ B)
     (hagree : ∀ z ∈ S, F z.1 = F z.2) :
     |expect γ (fun z => (F z.1 - F z.2) * H z.1)| ≤
@@ -202,8 +202,8 @@ lemma coupled_innerDifference_abs_le (γ : PMF (Ω × Ω)) (F H : Ω → ℝ)
     intro z _
     by_cases hz : z ∈ S
     · have hFz : F z.1 = F z.2 := hagree z hz
-      simp [D, Set.indicator_apply, hz, hFz]
-    · simp [Set.indicator_apply, hz]
+      simp [D, hz, hFz]
+    · simp [hz]
   rw [hexpand]
   calc
     |∑ z, Sᶜ.indicator (fun z => (γ z).toReal * D z) z| ≤
@@ -213,7 +213,7 @@ lemma coupled_innerDifference_abs_le (γ : PMF (Ω × Ω)) (F H : Ω → ℝ)
       apply Finset.sum_le_sum
       intro z _
       by_cases hz : z ∈ S
-      · simp [Set.indicator_apply, hz]
+      · simp [hz]
       · have hzc : z ∈ Sᶜ := hz
         rw [Set.indicator_of_mem hzc, Set.indicator_of_mem hzc, abs_mul]
         calc

@@ -193,7 +193,7 @@ lemma memLp_finiteActionConvolution {G Ω : Type*} [Neg G] [VAdd G Ω]
     (τ : ∀ n : G, MeasurePreserving (n +ᵥ ·) μ μ)
     {K : G → ℂ} (S : Finset G) {f : Ω → ℂ} (hf : MemLp f p μ) :
     MemLp (finiteActionConvolution K S f) p μ := by
-  apply memLp_finset_sum
+  apply memLp_finsetSum
   intro z hz
   simpa only [Function.comp_apply] using
     (hf.comp_measurePreserving (τ (-z))).const_mul (K z)
@@ -236,7 +236,7 @@ theorem eLpNorm_finiteActionConvolution_sq_le_of_windows_tendsto
           (F N).card := by
         apply (le_div_iff₀ hpos).2
         simpa only [ENNReal.toReal_pow, mul_comm, mul_left_comm, mul_assoc] using hreal
-      _ = _ := by field_simp <;> ring
+      _ = _ := by field_simp
   have ht : Tendsto (fun N =>
       C.toReal ^ 2 * ((H N).card / (F N).card : ℝ) *
         (eLpNorm f 2 μ ^ 2).toReal) atTop
@@ -292,7 +292,6 @@ lemma mem_squareWindow_sub_of_mem {S : Finset MassiveMultiplier.TwoIndex}
   have hn1 := hn.1 1
   have hn1' := hn.2 1
   constructor <;> intro i <;> fin_cases i <;> dsimp at *
-  all_goals push_cast at *
   all_goals omega
 
 /-- The enlarged square window contains the whole raw support window. -/
@@ -329,7 +328,7 @@ lemma tendsto_squareWindow_card_div (R : ℕ) :
   push_cast
   have hd : (2 * (N : ℝ) + 1) ≠ 0 := by positivity
   field_simp [hd]
-  <;> ring
+  ring
 
 /-- The same limiting transference theorem in unsquared strong-`(2,2)` form. -/
 theorem eLpNorm_finiteActionConvolution_le_of_windows_tendsto

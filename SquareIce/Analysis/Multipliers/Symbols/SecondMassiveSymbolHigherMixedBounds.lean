@@ -170,7 +170,7 @@ theorem norm_secondSymbolOfX2Y_le
     calc
       ((2 * (2 * r)) / (Real.sqrt c * r)) / (c * r ^ 2) =
           4 / (Real.sqrt c * c * r ^ 2) := by
-        field_simp [hsc.ne', hc.ne', hr.ne'] <;> ring
+        field_simp [hsc.ne', hc.ne', hr.ne']; ring
       _ = (4 * r) / (Real.sqrt c * c * r ^ 3) := by
         field_simp [hsc.ne', hc.ne', hr.ne']
       _ ≤ (4 * R) / (Real.sqrt c * c * r ^ 3) := by gcongr
@@ -180,7 +180,7 @@ theorem norm_secondSymbolOfX2Y_le
     calc
       ((2 * 2 * (2 * r)) / (Real.sqrt c * r)) / (c * r ^ 2) =
           8 / (Real.sqrt c * c * r ^ 2) := by
-        field_simp [hsc.ne', hc.ne', hr.ne'] <;> ring
+        field_simp [hsc.ne', hc.ne', hr.ne']; ring
       _ = (8 * r) / (Real.sqrt c * c * r ^ 3) := by
         field_simp [hsc.ne', hc.ne', hr.ne']
       _ ≤ (8 * R) / (Real.sqrt c * c * r ^ 3) := by gcongr
@@ -218,7 +218,7 @@ theorem norm_secondSymbolOfX2Y_le
     _ = (2 * R ^ 2 / Real.sqrt c + (12 * R + 4) / (Real.sqrt c * c) +
         64 / (Real.sqrt c * c ^ 2) + 96 / (Real.sqrt c * c ^ 3)) / r ^ 3 := by
       rw [hsqrtB]
-      field_simp [hsc.ne', hc.ne', hr.ne'] <;> ring
+      field_simp [hsc.ne', hc.ne', hr.ne']; ring
 
 /-- Constants in the existing pure-first-coordinate package. -/
 noncomputable def pureXConstant0 : ℝ := 2 / Real.sqrt (4 / Real.pi ^ 2)

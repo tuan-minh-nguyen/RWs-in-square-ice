@@ -31,20 +31,25 @@ def fluxReflection (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] 
   map_add' x y := by apply pair_ext <;> simp [add_comm]
   map_smul' c x := by apply pair_ext <;> simp
 
-@[simp] lemma fluxReflection_apply (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma fluxReflection_apply [FiniteDimensional ℝ E] (x : PairSpace E) :
     fluxReflection E x = pair (WithLp.fst x) (-WithLp.snd x) := rfl
 
-@[simp] lemma fluxReflection_fst (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma fluxReflection_fst [FiniteDimensional ℝ E] (x : PairSpace E) :
     WithLp.fst (fluxReflection E x) = WithLp.fst x := rfl
 
-@[simp] lemma fluxReflection_snd (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma fluxReflection_snd [FiniteDimensional ℝ E] (x : PairSpace E) :
     WithLp.snd (fluxReflection E x) = -WithLp.snd x := rfl
 
-@[simp] lemma fluxReflection_fluxReflection (x : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma fluxReflection_fluxReflection [FiniteDimensional ℝ E] (x : PairSpace E) :
     fluxReflection E (fluxReflection E x) = x := by
   apply pair_ext <;> simp
 
-@[simp] lemma inner_fluxReflection (x y : PairSpace E) :
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma inner_fluxReflection [FiniteDimensional ℝ E] (x y : PairSpace E) :
     inner ℝ (fluxReflection E x) (fluxReflection E y) = inner ℝ x y := by
   change inner ℝ (WithLp.fst x) (WithLp.fst y) +
     inner ℝ (-WithLp.snd x) (-WithLp.snd y) = _
@@ -55,11 +60,15 @@ lemma inner_fluxReflection_left (x y : PairSpace E) :
     inner ℝ (fluxReflection E x) y = inner ℝ x (fluxReflection E y) := by
   rw [← inner_fluxReflection x (fluxReflection E y), fluxReflection_fluxReflection]
 
-@[simp] lemma fluxReflection_constantMap (c : D →ₗ[ℝ] E) (Q : PairSpace D) :
+@[simp] lemma fluxReflection_constantMap {E D : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
+    (c : D →ₗ[ℝ] E) (Q : PairSpace D) :
     fluxReflection E (constantMap c Q) = constantMap c (fluxReflection D Q) := by
   apply pair_ext <;> simp
 
-lemma fluxReflection_mem_pairSubspace {U S : Submodule ℝ E}
+omit [FiniteDimensional ℝ E] in
+lemma fluxReflection_mem_pairSubspace [FiniteDimensional ℝ E] {U S : Submodule ℝ E}
     {x : PairSpace E} (hx : x ∈ pairSubspace U S) :
     fluxReflection E x ∈ pairSubspace U S := by
   exact ⟨hx.1, S.neg_mem hx.2⟩
@@ -72,7 +81,8 @@ lemma pairSubspace_fluxReflection_iff {U S : Submodule ℝ E} {x : PairSpace E} 
     simpa only [fluxReflection_fluxReflection] using this
   · exact fluxReflection_mem_pairSubspace
 
-lemma residualTransform_neg_fluxReflection (ν : ℝ) (hν : 0 < ν)
+omit [FiniteDimensional ℝ E] in
+lemma residualTransform_neg_fluxReflection [FiniteDimensional ℝ E] (ν : ℝ) (hν : 0 < ν)
     (K : E →ₗ[ℝ] E) (x : PairSpace E) :
     residualTransform ν hν (-K) (fluxReflection E x) =
       fluxReflection E (residualTransform ν hν K x) := by
@@ -80,24 +90,26 @@ lemma residualTransform_neg_fluxReflection (ν : ℝ) (hν : 0 < ν)
   · rfl
   · change Real.sqrt ν⁻¹ • (-WithLp.snd x - (-K) (WithLp.fst x)) =
       -(Real.sqrt ν⁻¹ • (WithLp.snd x - K (WithLp.fst x)))
-    simp only [LinearMap.neg_apply, neg_neg]
+    simp only [LinearMap.neg_apply]
     module
 
-lemma streamEnergy_neg_fluxReflection (ν : ℝ) (K : E →ₗ[ℝ] E)
+omit [FiniteDimensional ℝ E] in
+lemma streamEnergy_neg_fluxReflection [FiniteDimensional ℝ E] (ν : ℝ) (K : E →ₗ[ℝ] E)
     (x : PairSpace E) :
     streamEnergy ν (-K) (fluxReflection E x) = streamEnergy ν K x := by
   change ν * ‖WithLp.fst x‖ ^ 2 +
       ν⁻¹ * ‖-WithLp.snd x - (-K) (WithLp.fst x)‖ ^ 2 = _
   have heq : -WithLp.snd x - (-K) (WithLp.fst x) =
       -(WithLp.snd x - K (WithLp.fst x)) := by
-    simp only [LinearMap.neg_apply, neg_neg]
+    simp only [LinearMap.neg_apply]
     abel
   rw [heq, norm_neg]
   rfl
 
+omit [FiniteDimensional ℝ D] in
 /-- A field in the same affine class and with the same minimum energy is the
 unique finite-cell minimizer. -/
-lemma eq_primalMinimizer_of_mem_of_energy (ν : ℝ) (hν : 0 < ν)
+lemma eq_primalMinimizer_of_mem_of_energy [FiniteDimensional ℝ D] (ν : ℝ) (hν : 0 < ν)
     (K : E →ₗ[ℝ] E) (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E)
     (Q : PairSpace D) (X : PairSpace E)
     (hX : constantMap c Q - X ∈ pairSubspace U S)
@@ -106,7 +118,7 @@ lemma eq_primalMinimizer_of_mem_of_energy (ν : ℝ) (hν : 0 < ν)
     X = primalMinimizer ν hν K c U S Q := by
   have hv : X - constantMap c Q ∈ pairSubspace U S := by
     have hn := (pairSubspace U S).neg_mem hX
-    convert hn using 1 <;> abel
+    convert hn using 1; abel
   have heq : ‖residualTransform ν hν K X‖ ^ 2 =
       ‖residualTransform ν hν K
         (primalMinimizer ν hν K c U S Q)‖ ^ 2 := by
@@ -142,7 +154,7 @@ lemma primalMinimizer_neg_fluxReflection (ν : ℝ) (hν : 0 < ν)
     have h := primalMinimizer_energy_le ν hν (-K) c U S (fluxReflection D Q)
       (fluxReflection E M - constantMap c (fluxReflection D Q)) (by
         have hn := (pairSubspace U S).neg_mem hMcand
-        convert hn using 1 <;> abel)
+        convert hn using 1; abel)
     have hX : constantMap c (fluxReflection D Q) +
         (fluxReflection E M - constantMap c (fluxReflection D Q)) =
         fluxReflection E M := by abel
@@ -152,7 +164,7 @@ lemma primalMinimizer_neg_fluxReflection (ν : ℝ) (hν : 0 < ν)
     have h := primalMinimizer_energy_le ν hν K c U S Q
       (fluxReflection E N - constantMap c Q) (by
         have hn := (pairSubspace U S).neg_mem hNcand
-        convert hn using 1 <;> abel)
+        convert hn using 1; abel)
     have hX : constantMap c Q + (fluxReflection E N - constantMap c Q) =
         fluxReflection E N := by abel
     rw [hX] at h
@@ -239,7 +251,8 @@ lemma coarseOperator_neg_pp (ν : ℝ) (hν : 0 < ν)
   simpa only [fluxReflection_apply, withLp_fst_pair, withLp_snd_pair, neg_zero] using
     coarseOperator_neg_inner ν hν K c U S (pair p 0) (pair p' 0)
 
-@[simp] lemma pair_zero_neg (q : E) : pair (0 : E) (-q) = -pair 0 q := by
+omit [FiniteDimensional ℝ E] in
+@[simp] lemma pair_zero_neg [FiniteDimensional ℝ E] (q : E) : pair (0 : E) (-q) = -pair 0 q := by
   apply pair_ext <;> simp
 
 lemma coarseOperator_neg_qq (ν : ℝ) (hν : 0 < ν)
@@ -402,7 +415,7 @@ def jointReverseEquiv (U : Rect) :
 lemma measurePreserving_jointReverse (D : StationaryModel) (U : Rect)
     (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
     MeasurePreserving (jointReverseEquiv U) (jointLaw D U) (jointLaw D U) := by
-  letI : IsProbabilityMeasure (offsetLaw U) := by
+  let : IsProbabilityMeasure (offsetLaw U) := by
     unfold offsetLaw
     infer_instance
   change MeasurePreserving (Prod.map SquareIce.reverse id)

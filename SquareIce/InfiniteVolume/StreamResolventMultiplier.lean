@@ -61,7 +61,7 @@ theorem forcingOneKernel_complexWalk_eq_reflectA1 {μ : ℝ} (hμ : 0 < μ) :
   simp [step, Prod.sub_def]
   have h01 : massiveWalkKernel μ (-z.1, -z.2 - 1) =
       massiveWalkKernel μ (z.1, z.2 + 1) := by
-    rw [show (-z.1, -z.2 - 1) = -(z + (0, 1)) by ext <;> simp <;> abel]
+    rw [show (-z.1, -z.2 - 1) = -(z + (0, 1)) by ext <;> simp; abel]
     exact (massiveWalkKernel_neg μ (z + (0, 1))).trans (congrArg (massiveWalkKernel μ)
       (show z + (0, 1) = (z.1, z.2 + 1) by ext <;> simp))
   have h00 : massiveWalkKernel μ (-z.1, -z.2) = massiveWalkKernel μ z := by
@@ -73,11 +73,10 @@ theorem forcingOneKernel_complexWalk_eq_reflectA1 {μ : ℝ} (hμ : 0 < μ) :
     exact massiveWalkKernel_neg μ (z + (1, 1))
   have h10 : massiveWalkKernel μ (-z.1 - 1, -z.2) =
       massiveWalkKernel μ (z.1 + 1, z.2) := by
-    rw [show (-z.1 - 1, -z.2) = -(z + (1, 0)) by ext <;> simp <;> abel]
+    rw [show (-z.1 - 1, -z.2) = -(z + (1, 0)) by ext <;> simp; abel]
     exact (massiveWalkKernel_neg μ (z + (1, 0))).trans (congrArg (massiveWalkKernel μ)
       (show z + (1, 0) = (z.1 + 1, z.2) by ext <;> simp))
   rw [h01, h00, h11, h10]
-  push_cast
   ring
 
 /-- The reflected unscaled `A₂/(μ+Λ)` kernel is exactly the Green coefficient
@@ -98,7 +97,7 @@ theorem forcingTwoKernel_complexWalk_eq_reflectA2 {μ : ℝ} (hμ : 0 < μ) :
   simp [step, Prod.sub_def]
   have h01 : massiveWalkKernel μ (-z.1, -z.2 - 1) =
       massiveWalkKernel μ (z.1, z.2 + 1) := by
-    rw [show (-z.1, -z.2 - 1) = -(z + (0, 1)) by ext <;> simp <;> abel]
+    rw [show (-z.1, -z.2 - 1) = -(z + (0, 1)) by ext <;> simp; abel]
     exact (massiveWalkKernel_neg μ (z + (0, 1))).trans (congrArg (massiveWalkKernel μ)
       (show z + (0, 1) = (z.1, z.2 + 1) by ext <;> simp))
   have h00 : massiveWalkKernel μ (-z.1, -z.2) = massiveWalkKernel μ z := by
@@ -110,11 +109,10 @@ theorem forcingTwoKernel_complexWalk_eq_reflectA2 {μ : ℝ} (hμ : 0 < μ) :
     exact massiveWalkKernel_neg μ (z + (1, 1))
   have h10 : massiveWalkKernel μ (-z.1 - 1, -z.2) =
       massiveWalkKernel μ (z.1 + 1, z.2) := by
-    rw [show (-z.1 - 1, -z.2) = -(z + (1, 0)) by ext <;> simp <;> abel]
+    rw [show (-z.1 - 1, -z.2) = -(z + (1, 0)) by ext <;> simp; abel]
     exact (massiveWalkKernel_neg μ (z + (1, 0))).trans (congrArg (massiveWalkKernel μ)
       (show z + (1, 0) = (z.1 + 1, z.2) by ext <;> simp))
   rw [h01, h00, h11, h10]
-  push_cast
   ring
 
 /-- Exact unscaled Fourier-kernel representation of the first actual corrector. -/
@@ -306,7 +304,7 @@ theorem norm_streamCorrectorOne_le_of_one_lt_lt_top (D : StationaryModel) (p : �
     letI : Fact (1 ≤ p) := ⟨hp.le⟩
     ‖streamCorrectorOne D p μ ψ‖ ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖ψ‖ := by
-  letI : Fact (1 ≤ p) := ⟨hp.le⟩
+  let : Fact (1 ≤ p) := ⟨hp.le⟩
   exact norm_streamCorrectorOne_le D p hμ ψ
 
 /-- Paper-range `1 < p < infinity` form of `eq:mul2`, second coordinate. -/
@@ -315,7 +313,7 @@ theorem norm_streamCorrectorTwo_le_of_one_lt_lt_top (D : StationaryModel) (p : �
     letI : Fact (1 ≤ p) := ⟨hp.le⟩
     ‖streamCorrectorTwo D p μ ψ‖ ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖ψ‖ := by
-  letI : Fact (1 ≤ p) := ⟨hp.le⟩
+  let : Fact (1 ≤ p) := ⟨hp.le⟩
   exact norm_streamCorrectorTwo_le D p hμ ψ
 
 end
@@ -401,7 +399,7 @@ theorem norm_streamCorrectorOne_boundedCylinder (D : StationaryModel) (p : ℝ�
     letI : Fact (1 ≤ p) := ⟨hp.le⟩
     ‖streamCorrectorOne D p μ (F.toLp D p)‖ ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖F.toLp D p‖ := by
-  letI : Fact (1 ≤ p) := ⟨hp.le⟩
+  let : Fact (1 ≤ p) := ⟨hp.le⟩
   exact norm_streamCorrectorOne_le D p hμ (F.toLp D p)
 
 /-- The corresponding bounded-cylinder statement for the second corrector. -/
@@ -411,7 +409,7 @@ theorem norm_streamCorrectorTwo_boundedCylinder (D : StationaryModel) (p : ℝ�
     letI : Fact (1 ≤ p) := ⟨hp.le⟩
     ‖streamCorrectorTwo D p μ (F.toLp D p)‖ ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * ‖F.toLp D p‖ := by
-  letI : Fact (1 ≤ p) := ⟨hp.le⟩
+  let : Fact (1 ≤ p) := ⟨hp.le⟩
   exact norm_streamCorrectorTwo_le D p hμ (F.toLp D p)
 
 end

@@ -541,7 +541,7 @@ theorem norm_periodicKernel2_zeroModel_sub_nonStraddling
   rw [hcoord] at htriangle
   have hfar' : R / 2 ≤ dist (n' i) ((0 : TwoIndex) i) := by
     have hdist : dist (n' i) ((0 : TwoIndex) i) = |(n' i : ℝ)| := by
-      simp [Int.dist_eq, Int.norm_eq_abs]
+      simp [Int.norm_eq_abs]
     rw [hdist]
     have habs' := habs
     rw [← habs'] at htriangle
@@ -553,7 +553,7 @@ theorem norm_periodicKernel2_zeroModel_sub_nonStraddling
     have : 0 < R / 2 := by positivity
     linarith
   have habs' : |(n' i : ℝ)| = dist (n' i) ((0 : TwoIndex) i) := by
-    simp [Int.dist_eq, Int.norm_eq_abs]
+    simp [Int.norm_eq_abs]
   have hscale : R / 2 ≤ |(n i : ℝ)| := by
     rw [habs]
     have : 0 ≤ R := hR0.le

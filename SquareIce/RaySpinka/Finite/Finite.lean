@@ -125,8 +125,8 @@ noncomputable def conditionalCouplingAt (M : FiniteColoringModel V)
     (f : JointlyFeasible M N ι κ) :
     (conditionalCouplingAt M N ι κ f).map Prod.fst = leftConditionalLawAt M N ι κ f := by
   classical
-  letI : Nonempty (Extension M ι f.1) := f.2.1
-  letI : Nonempty (Extension N κ f.1) := f.2.2
+  let : Nonempty (Extension M ι f.1) := f.2.1
+  let : Nonempty (Extension N κ f.1) := f.2.2
   simp only [conditionalCouplingAt, leftConditionalLawAt, PMF.map_bind, PMF.map_comp,
     Function.comp_def]
   have hconst (a : Extension M ι f.1) :
@@ -143,8 +143,8 @@ noncomputable def conditionalCouplingAt (M : FiniteColoringModel V)
     (f : JointlyFeasible M N ι κ) :
     (conditionalCouplingAt M N ι κ f).map Prod.snd = rightConditionalLawAt M N ι κ f := by
   classical
-  letI : Nonempty (Extension M ι f.1) := f.2.1
-  letI : Nonempty (Extension N κ f.1) := f.2.2
+  let : Nonempty (Extension M ι f.1) := f.2.1
+  let : Nonempty (Extension N κ f.1) := f.2.2
   simp [conditionalCouplingAt, rightConditionalLawAt, PMF.map_bind, PMF.map_comp,
     Function.comp_def]
   rfl
@@ -157,8 +157,8 @@ theorem mem_support_conditionalCouplingAt (M : FiniteColoringModel V)
     (hp : p ∈ (conditionalCouplingAt M N ι κ f).support) :
     restrict ι p.1.1 = restrict κ p.2.1 := by
   classical
-  letI : Nonempty (Extension M ι f.1) := f.2.1
-  letI : Nonempty (Extension N κ f.1) := f.2.2
+  let : Nonempty (Extension M ι f.1) := f.2.1
+  let : Nonempty (Extension N κ f.1) := f.2.2
   rw [conditionalCouplingAt, PMF.mem_support_bind_iff] at hp
   obtain ⟨c, hc, hp⟩ := hp
   rw [PMF.mem_support_map_iff] at hp
@@ -259,14 +259,14 @@ lemma evenVertex_iff_not_of_adjacent {v w : ℤ × ℤ} (h : ColoringAdjacent v 
   rcases h with h | h | h | h
   · subst w
     simp [EvenVertex, east, add_comm, add_left_comm, parity_simps,
-      ← Int.not_even_iff_odd] <;> tauto
+      ← Int.not_even_iff_odd]; tauto
   · subst v
     simp [EvenVertex, east, add_comm, add_left_comm, parity_simps,
-      ← Int.not_even_iff_odd] <;> tauto
+      ← Int.not_even_iff_odd]; tauto
   · subst w
-    simp [EvenVertex, north, parity_simps, ← Int.not_even_iff_odd] <;> tauto
+    simp [EvenVertex, north, parity_simps, ← Int.not_even_iff_odd]; tauto
   · subst v
-    simp [EvenVertex, north, parity_simps, ← Int.not_even_iff_odd] <;> tauto
+    simp [EvenVertex, north, parity_simps, ← Int.not_even_iff_odd]; tauto
 
 /-- Adjacent vertices receive different alternating colors whenever the two
 prescribed parity colors are distinct. -/
@@ -343,7 +343,7 @@ theorem squareLatticeUniformLaw_apply (D : Finset (ℤ × ℤ))
     {i j : ZMod 3} (hij : i ≠ j) (c : Coloring (squareLatticeModel D i j)) :
     squareLatticeUniformLaw D hij c =
       (Fintype.card (Coloring (squareLatticeModel D i j)) : ℝ≥0∞)⁻¹ := by
-  letI := squareLatticeColoringNonempty D hij
+  let := squareLatticeColoringNonempty D hij
   exact PMF.uniformOfFintype_apply c
 
 /-- Restriction of a full-plane proper coloring gives a finite proper

@@ -141,7 +141,7 @@ term in the constant-height comparison. -/
 theorem integral_normalized_cutoff_quadratic_change_le_of_oscillation
     {Ω : Type*} [m₀ : MeasurableSpace Ω] [_hΩ : @StandardBorelSpace Ω m₀]
     {m : MeasurableSpace Ω} (hm : m ≤ m₀) {μ : @Measure Ω m₀} [IsFiniteMeasure μ]
-    (A A' : Ω → Mat) (c e : Ω → ℝ) {ν s : ℝ} (hν : 0 < ν) (hs : 0 < s)
+    (A A' : Ω → Mat) (c e : Ω → ℝ) {ν s : ℝ} (_hν : 0 < ν) (hs : 0 < s)
     (p q : Plane) :
     let x := datumCoord (normalizedDatum s p q)
     let f (ω : Ω) := star x ⬝ᵥ ((shearGeneratorᴴ * A ω + A ω * shearGenerator) *ᵥ x)

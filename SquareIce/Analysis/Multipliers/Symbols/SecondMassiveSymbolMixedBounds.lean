@@ -24,7 +24,7 @@ namespace SecondFamily
 
 /-- One inverse denominator absorbs the square-root mass factor. -/
 lemma norm_sqrt_mul_div_pow_succ_le_aux {z : ℂ} {A μ q c r : ℝ}
-    (hμ : 0 ≤ μ) (hz : ‖z‖ ≤ A) (hc : 0 < c) (hr : 0 < r)
+    (_hμ : 0 ≤ μ) (hz : ‖z‖ ≤ A) (hc : 0 < c) (hr : 0 < r)
     (hμq : μ ≤ q) (hq : c * r ^ 2 ≤ q) (k : ℕ) :
     ‖(Real.sqrt μ : ℂ) * z / (q : ℂ) ^ (k + 1)‖ ≤
       (A / Real.sqrt (c * r ^ 2)) / (c * r ^ 2) ^ k := by
@@ -176,7 +176,7 @@ theorem norm_secondSymbolOfXY_le {N N1 Ny Nxy : ℝ → ℝ → ℂ} {μ : ℝ}
     _ = (2 * R / Real.sqrt c + 8 / (Real.sqrt c * c) +
         16 / (Real.sqrt c * c ^ 2)) / r ^ 2 := by
       rw [hsqrtB]
-      field_simp [hsc.ne', hc.ne', hr.ne'] <;> ring
+      field_simp [hsc.ne', hc.ne', hr.ne']; ring
 
 end SecondFamily
 

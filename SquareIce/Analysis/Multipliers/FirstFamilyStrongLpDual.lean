@@ -51,7 +51,7 @@ lemma finite_dual_bound_kernelConvolution {K Ka f : TwoIndex → ℂ}
     (hf : MemLp f p Measure.count) (s : Finset TwoIndex) :
     (∑ n ∈ s, ‖kernelConvolution K f n‖ₑ ^ p.toReal) ^ (1 / p.toReal) ≤
       C * eLpNorm f p Measure.count := by
-  letI : ENNReal.HolderConjugate p q := ⟨by simpa using hpq⟩
+  let : ENNReal.HolderConjugate p q := ⟨by simpa using hpq⟩
   have hp0 : p ≠ 0 := (zero_lt_one.trans hp).ne'
   have hpReal : 1 < p.toReal := by
     simpa using (ENNReal.toReal_lt_toReal ENNReal.one_ne_top hpTop).mpr hp

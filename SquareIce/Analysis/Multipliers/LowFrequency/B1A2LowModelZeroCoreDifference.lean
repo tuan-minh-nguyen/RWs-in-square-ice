@@ -82,7 +82,7 @@ lemma norm_periodicPhase_sub_le (a b : ℤ) (x : ℝ) :
 /-- On a square of half-side `r`, changing the two lattice indices from `n'`
 to `n` costs at most `4π r dist n n'` in the product phase. -/
 lemma norm_periodicPhasePair_sub_one_le (n n' : TwoIndex) {r x y : ℝ}
-    (hr : 0 ≤ r) (hx : |x| ≤ r) (hy : |y| ≤ r) :
+    (_hr : 0 ≤ r) (hx : |x| ≤ r) (hy : |y| ≤ r) :
     ‖periodicPhasePair (n - n') x y - 1‖ ≤ 4 * Real.pi * r * dist n n' := by
   have hd (i : Fin 2) : |((((n - n') i : ℤ)) : ℝ)| ≤ dist n n' := by
     calc
@@ -236,7 +236,7 @@ theorem norm_periodicKernel2_b1A2LowModelZeroDyadicCore_sub_le
     _ ≤ 4 * C * r ^ 2 := hbound
     _ = 4 * Real.pi * dist n n' / ((2 : ℝ) ^ N) ^ 3 := by
       dsimp [C, r, b1A2LowCoreAreaRadius]
-      field_simp [pow_ne_zero 3 (show (2 : ℝ) ≠ 0 by norm_num)] <;> ring
+      field_simp [pow_ne_zero 3 (show (2 : ℝ) ≠ 0 by norm_num)]; ring
 
 end
 end SquareIce.MassiveMultiplier

@@ -102,7 +102,6 @@ lemma periodic_y_b1A2HighCutoff (x : ℝ) :
     Function.Periodic (b1A2HighCutoff x) 1 := by
   intro y
   unfold b1A2HighCutoff
-  change (b1A2HighCutoffReal x (y + 1) : ℂ) = (b1A2HighCutoffReal x y : ℂ)
   exact congrArg (fun r : ℝ => (r : ℂ)) (periodic_y_b1A2HighCutoffReal x y)
 
 /-- The regular part of the literal period-one symbol. -/
@@ -128,8 +127,6 @@ lemma periodic_y_b1A2HighSymbol (μ : ℝ) (x : ℝ) :
     Function.Periodic (b1A2HighSymbol μ x) 1 := by
   intro y
   unfold b1A2HighSymbol
-  change b1A2HighCutoff x (y + 1) * periodicB1A2 μ x (y + 1) =
-    b1A2HighCutoff x y * periodicB1A2 μ x y
   have hc := periodic_y_b1A2HighCutoff x y
   have hm := periodic_y_periodicB1A2 μ x y
   try dsimp only at hc hm

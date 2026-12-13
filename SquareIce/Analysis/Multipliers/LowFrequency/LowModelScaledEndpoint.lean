@@ -302,9 +302,9 @@ theorem hasWeakType_one_one_b1A2LowModelZeroScaled {μ : ℝ} (hμ : 0 < μ) :
     HasWeakType (kernelConvolution (periodicKernel2 (b1A2LowModelZeroScaled μ))) 1 1
       Measure.count Measure.count
       (2 * ((C10_0_3 4 : ℝ≥0∞) + b1A2ZeroModelScaledSymbolBound)) := by
-  letI : Measure.IsDoubling (volume : Measure TwoIndex) (defaultA 4) :=
+  let : Measure.IsDoubling (volume : Measure TwoIndex) (defaultA 4) :=
     twoIndexCountIsDoubling
-  letI : IsTwoSidedKernel 4 (convolutionCZKernel
+  let : IsTwoSidedKernel 4 (convolutionCZKernel
     (periodicKernel2 (b1A2LowModelZeroScaled μ))) :=
     isTwoSidedKernel_b1A2LowModelZeroScaled hμ
   apply hasWeakType_one_one_periodicKernel2_of_cz _

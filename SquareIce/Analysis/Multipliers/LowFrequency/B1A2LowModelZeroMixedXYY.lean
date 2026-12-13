@@ -236,7 +236,7 @@ lemma norm_partialXY_cutoff_sub_le_of_mem_annulus {C2 : ℝ}
     by_cases hn : (4 : ℝ) ^ (j + 1) * b1A2LowCutoffRho x y ≤ (3 / 16 : ℝ)
     · have h := norm_partialXY_cutoff_le_of_shell hC20 hC2 (j + 1) hn
       rw [show (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialXY_cutoff_eq_zero_of_outer (j + 1) (lt_of_not_ge hn)
       rw [hzero, norm_zero]
       positivity
@@ -348,7 +348,7 @@ lemma norm_partialXYY_cutoff_sub_le_of_mem_annulus {C2 C3 : ℝ}
     by_cases hn : (4 : ℝ) ^ (j + 1) * b1A2LowCutoffRho x y ≤ (3 / 16 : ℝ)
     · have h := norm_partialXYY_cutoff_le_of_shell hC20 hC30 hC2 hC3 (j + 1) hn
       rw [show (2 : ℝ) ^ (j + 1) = 2 * (2 : ℝ) ^ j by rw [pow_succ]; ring] at h
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have hzero := partialXYY_cutoff_eq_zero_of_outer (j + 1) (lt_of_not_ge hn)
       rw [hzero, norm_zero]
       positivity
@@ -598,7 +598,7 @@ theorem norm_partialXYY_shell_le {C1 C2 C3 μ : ℝ}
         38 * (2 * Real.pi) ^ 3 / (b1A2UncutRieszSingularRadius j) ^ 3 := by
       change ‖(2 * b1A2LocalRieszDxyy μ x y) *
         (b1A2LowDyadicCutoff j x y - b1A2LowDyadicCutoff (j + 1) x y)‖ ≤ _
-      convert hU using 1 <;> ring
+      convert hU using 1; ring
     have h1 := norm_first_residual_le_of_mem_annulus hC10 hC1 hμ hxc hyc hm
     have h2 := norm_second_residual_le_of_mem_annulus hC10 hC1 hμ hxc hyc hm
     have h3 := norm_third_residual_le_of_mem_annulus hC20 hC2 hμ hxc hyc hm

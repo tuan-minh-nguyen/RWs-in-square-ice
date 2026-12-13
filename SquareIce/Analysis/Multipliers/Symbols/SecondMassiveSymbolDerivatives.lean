@@ -168,7 +168,7 @@ lemma iteratedDeriv_three_secondSymbolOf {N N1 N2 N3 : ℝ → ℝ → ℂ} {μ 
 /-- One inverse denominator factor absorbs just half of the mass factor.
 The remaining integer powers are estimated by `q >= c*r^2`. -/
 private lemma norm_sqrt_mul_div_pow_succ_le {z : ℂ} {A μ q c r : ℝ}
-    (hμ : 0 ≤ μ) (hz : ‖z‖ ≤ A) (hc : 0 < c) (hr : 0 < r)
+    (_hμ : 0 ≤ μ) (hz : ‖z‖ ≤ A) (hc : 0 < c) (hr : 0 < r)
     (hμq : μ ≤ q) (hq : c * r ^ 2 ≤ q) (k : ℕ) :
     ‖(Real.sqrt μ : ℂ) * z / (q : ℂ) ^ (k + 1)‖ ≤
       (A / Real.sqrt (c * r ^ 2)) / (c * r ^ 2) ^ k := by

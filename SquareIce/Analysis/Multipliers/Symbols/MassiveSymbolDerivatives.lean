@@ -81,7 +81,7 @@ lemma frequencyRadius_pos {x y : ℝ} (hxy : (x, y) ≠ 0) :
   rw [frequencyRadius, Real.sqrt_pos]
   have h : x ≠ 0 ∨ y ≠ 0 := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     apply hxy
     exact Prod.ext hn.1 hn.2
   rcases h with h | h
@@ -144,7 +144,7 @@ lemma hasDerivAt_unitExp (x : ℝ) :
   simpa [mul_comm] using h.cexp
 
 lemma norm_unitExp (x : ℝ) : ‖unitExp x‖ = 1 := by
-  simpa [unitExp] using Complex.norm_exp_ofReal_mul_I x
+  simp [unitExp]
 
 lemma norm_unitExp_sub_one_le (x : ℝ) : ‖unitExp x - 1‖ ≤ |x| := by
   rw [Complex.norm_def, normSq_unitExp_sub_one]

@@ -319,7 +319,7 @@ theorem card_free_add_card_zero_add_one_eq_card_rooted {n : ℕ} [NeZero n]
     (ξ : NonnegativeTorusHeight n) (B : Set (Vertex n)) :
     Nat.card (FreeComponent ξ B) + Nat.card (ZeroSupport ξ) + 1 =
       Nat.card (rootedPositiveGraph ξ B).ConnectedComponent := by
-  letI : Finite (PositiveComponent ξ) := finite_connectedComponent _
+  let : Finite (PositiveComponent ξ) := finite_connectedComponent _
   calc
     Nat.card (FreeComponent ξ B) + Nat.card (ZeroSupport ξ) + 1 =
         Nat.card (Option (FreeComponent ξ B ⊕ ZeroSupport ξ)) := by
