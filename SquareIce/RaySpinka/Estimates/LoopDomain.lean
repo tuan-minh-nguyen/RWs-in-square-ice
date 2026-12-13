@@ -140,18 +140,56 @@ def Surrounds (q : ℕ) {D : Finset Lattice} (y : Height01 D) : Prop :=
     vertexBox 0 (2 ^ q) ⊆ γ.enclosed ∧
     ∀ z ∈ γ.walk.support, extendHeight D y (corner z) = K
 
-/-- We fill the loop in $D$ and select an essential domain enclosing it. -/
-theorem Surrounds.first {y : Height01 D} (s : Surrounds q y) (hD : FiniteSimplyConnected D)
-    (he : EvenBoundary D) : HasEssentialBoundaries q y 1 D 0 := by
-  obtain ⟨γ, K, hk, hi, hb, hl⟩ := s
+/-- We fill the loop in $D$ and select an essential domain enclosing it.
+We require only a lower bound on the absolute height along the loop. -/
+private theorem next_of_loop {y : Height01 D} {γ : DiagonalLoop}
+    (hD : FiniteSimplyConnected D) (he : EvenBoundary D)
+    (hi : γ.enclosed ⊆ D) (ho : 0 ∈ γ.enclosed)
+    (hl : ∀ t ∈ γ.walk.support, 2 ≤ |extendHeight D y (corner t)|) :
+    ∃ B K, Next y D 0 B K ∧ γ.enclosed ⊆ B := by
   obtain ⟨a, ha⟩ := hD.complement.1
-  have hg := admissible_fill hD ha hi (hb (center_mem_vertexBox _ _)) (fill_subset _ _ _) hl
+  have hg : Admissible D 0 (fun v => 2 ≤ |extendHeight D y v - 0|) (fill D γ.enclosed a) := by
+    refine ⟨fill_subset _ _ _, subset_fill hi a ho, simplyConnected_fill hi hD (connected ho) ha, ?_⟩
+    intro v hv
+    obtain ⟨t, ht, rfl⟩ := γ.boundary (bd_fill_subset hi hD.complement ha hv)
+    exact ⟨corner_even t, by simpa only [sub_zero] using hl t ht⟩
   have hz (v : Lattice) (hv : v ∈ bd D) : extendHeight D y v = 0 := by
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
     rw [extendHeight, dif_pos w.2]
     exact height_boundary_zero he y w hw
-  obtain ⟨B, H, s, hs⟩ := next_enclosing hD (Finset.Subset.refl _) Even.zero hz hg
-    (by rw [sub_zero, hk])
-  exact ⟨B, H, s, hb.trans ((subset_fill hi a).trans hs)⟩
+  obtain ⟨B, K, s, hs⟩ := next_enclosing_of_abs hD (Finset.Subset.refl _) Even.zero hz hg
+  exact ⟨B, K, s, (subset_fill hi a).trans hs⟩
+
+/-- The first essential domain encloses the box surrounded by the level loop. -/
+theorem Surrounds.first {y : Height01 D} (s : Surrounds q y) (hD : FiniteSimplyConnected D)
+    (he : EvenBoundary D) : HasEssentialBoundaries q y 1 D 0 := by
+  obtain ⟨γ, K, hk, hi, hb, hl⟩ := s
+  obtain ⟨B, H, t, hs⟩ := next_of_loop (y := y) hD he hi (hb (center_mem_vertexBox _ _))
+    (fun z hz => by rw [hl z hz, hk])
+  exact ⟨B, H, t, hb.trans hs⟩
+
+/-- A simple diagonal loop of absolute height at least two strictly
+surrounds the box of radius $2^q$. -/
+def SurroundsAbs (q : ℕ) {D : Finset Lattice} (y : Height01 D) : Prop :=
+  ∃ γ : DiagonalLoop, γ.enclosed ⊆ D ∧ vertexBox 0 (2 ^ q) ⊆ γ.enclosed ∧
+    ∀ t ∈ γ.walk.support, corner t ∉ vertexBox 0 (2 ^ q) ∧ 2 ≤ |extendHeight D y (corner t)|
+
+/-- We extract a loop at level $2$ or $-2$ from the first essential
+boundary. Since the original loop avoids the box, so does this boundary. -/
+theorem SurroundsAbs.surrounds {y : Height01 D} (s : SurroundsAbs q y)
+    (hD : FiniteSimplyConnected D) (he : EvenBoundary D) : Surrounds q y := by
+  obtain ⟨γ, hi, hb, hl⟩ := s
+  obtain ⟨B, K, t, hs⟩ := next_of_loop (y := y) hD he hi (hb (center_mem_vertexBox _ _))
+    (fun z hz => (hl z hz).2)
+  obtain ⟨δ, hδ, _, hd⟩ := exists_outermost t t.level.1 (Finset.Subset.refl _)
+    ((vertexBox_subset_vertexBox 0 (Nat.succ_le_of_lt (by positivity : 0 < (2 : ℕ) ^ q))).trans
+      (hb.trans hs))
+  refine ⟨δ, K, by simpa only [sub_zero] using t.jump, hδ.1.sub, ?_, hδ.1.level⟩
+  intro v hv
+  by_contra hn
+  obtain ⟨w, hw, hw'⟩ := hit_boundary (box_connected _) (center_mem_vertexBox _ _) hv hδ.1.origin hn
+  obtain ⟨z, hz, rfl⟩ := δ.boundary hw
+  obtain ⟨u, hu, heq⟩ := γ.boundary (mem_bd_of_subset hs (hd z hz) (hb hw'))
+  exact (hl u hu).1 (heq ▸ hw')
 
 end SquareIce.RaySpinka.SelectedZero

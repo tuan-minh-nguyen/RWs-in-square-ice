@@ -130,7 +130,7 @@ first entrance. -/
 theorem upper_exponents_entry {d : ℝ} (hd : 0 < d) :
     ∃ (C c : ℝ) (K : ℕ), 0 < C ∧ 0 < c ∧ 1 ≤ K ∧ ∀ (k a n : ℕ),
       200 ≤ k → 1 ≤ a → C * a ≤ (n : ℝ) →
-        ∃ (r J : ℕ) (R : ℕ → ℕ), 2 ≤ n ∧ 1 ≤ r ∧ R 0 = K ∧ 2 ^ (a + 1) * k ≤ R J ∧
+        ∃ (r J : ℕ) (R : ℕ → ℕ), 2 ≤ n ∧ 6 ≤ r ∧ R 0 = K ∧ 2 ^ (a + 1) * k ≤ R J ∧
           (∀ j, ∃ b : ℕ, 100 ≤ b ∧ R (j + 1) ≤ R j + b ∧
             2 * (2 ^ r * (2 * b)) < max k (R j)) ∧
           (Real.exp (d * r)) ^ (J + 2 * K) * (3 * Real.exp (-d * r)) ^ (n - 2) ≤

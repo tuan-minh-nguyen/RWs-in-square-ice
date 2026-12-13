@@ -3,10 +3,10 @@ import SquareIce.RaySpinka.Finite.SourceDiamonds
 
 /-! # From finite exploration to the whole-box estimate
 
-We follow Ray–Spinka, §4.2, equations (4.7) and (4.8). We require both
-conditional estimates for the same finite exploration.
-We prove the power bound on disagreement and pass to the full-plane law
-whenever the larger diamond laws converge. -/
+We follow Ray–Spinka, §4.2, equations (4.7) and (4.8). In
+`Section3ColoringLimit` we construct the exploration from one annulus
+estimate. Here we prove the power bound on disagreement and pass to
+the full-plane law whenever the larger diamond laws converge. -/
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -22,8 +22,8 @@ open ProtectedIteration.ProcessInputs
 
 noncomputable section
 
-/-- For the two diamonds we require the conditional bounds on loss of
-scale and on success within two iterations for one exploration law. -/
+/-- We record both conditional bounds for one law. We prove the two
+fields together in `exists_exploration_of_level_loops`. -/
 structure RaySpinkaExploration (t n N C₀ : ℕ) (C c b : ℝ)
     extends ExplorationLaw (largeSourceDomain t n) (smallSourceDomain t) N where
   loss_bound : ∀ i, ∀ᵐ ω ∂(law.toMeasure.trim (history.le i)), ∀ u : ℕ,

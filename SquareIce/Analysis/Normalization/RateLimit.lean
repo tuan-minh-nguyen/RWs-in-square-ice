@@ -9,8 +9,8 @@ import SquareIce.Probability.Section3ComponentEstimates
 We apply the crossing and arm estimates of DKKLM, Lemma 19.1 and
 Theorem 19.7, on the same unpinned spin law. Taking the first threshold
 in equation (342), we prove the signed circuit bound. For local mixing we
-apply Proposition 3.12 with the finite exploration estimates and
-translation invariance of the colouring limit.
+derive both conditional exploration bounds from a single annulus
+estimate and apply Proposition 3.12.
 -/
 
 set_option autoImplicit false
@@ -27,7 +27,7 @@ open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
 open SquareIce.OrderedRectangleCrossings
-open SquareIce.RaySpinka.FiniteNativeLawBridge
+open SquareIce.RaySpinka.SelectedZero (OneAnnulusEstimate)
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.Analysis.RealPlanarTransverseScale
@@ -38,9 +38,7 @@ variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (hstat : DiamondLimitStationary)
-    {N₀ : ℕ} {B c b : ℝ} (hN₀ : 1 ≤ N₀) (hB : 1 ≤ B) (hc : 0 < c)
-    (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N N₀ B c b))
+    (hloop : OneAnnulusEstimate)
     {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
     (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
       ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
@@ -54,7 +52,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U hstat hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+include U hstat hloop hp hβ hcross harm
 
 /-- The four inputs to the planar comparisons hold for the same rectangular limit. -/
 theorem rectangular_section_six_inputs :
@@ -77,7 +75,7 @@ theorem rectangular_section_six_inputs :
   have hS := ComponentBandBridge.RealPlanarRadiusCutoff.coherentSigns_of_evenTorusLimit
     (D := D) H.evenTorus_tendsto
   let P := OppositeCircuitBound.of_unpinned (D := D) hδ hcircuit
-  have hmix := conditionalLocalMixing_rectangularLimit H U hstat hN₀ hB hc hb hb₁ hexplore
+  have hmix := conditionalLocalMixing_of_level_loops H U hstat hloop
   exact ⟨plane, rfl, ⟨S⟩, hS, ⟨P⟩, hmix⟩
 
 /-- We derive the balanced limit, conditional sign law, local mixing and
@@ -88,7 +86,7 @@ theorem exists_rectangular_rate_one :
       PlanarRateOne D x C C₀ a := by
   intro D
   obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
-    hN₀ hB hc hb hb₁ hexplore hp hβ hcross harm
+    hloop hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact exists_planar_rate_one plane S hS P hmix
 

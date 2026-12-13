@@ -60,8 +60,9 @@ orders of opposite signs in [UnpinnedCircuit.lean](Circuits/UnpinnedCircuit.lean
 
 In [`rectangular_section_six_inputs`](Normalization/RateLimit.lean) we collect the sign, circuit,
 crossing, arm and mixing estimates for the same law. See the [external assumptions](../../README.md#external-assumptions) for the rectangular
-limit, uniqueness of the colouring law, stationarity of the diamond limit, the finite
-exploration estimates and the two bounds on the unpinned spin law.
+limit, uniqueness of the colouring law, stationarity of the diamond limit, the
+[loop estimate for one annulus](../RaySpinka/Estimates/SurroundingLoop.lean#L52-L56)
+and the two bounds on the unpinned spin law.
 
 | Result | Where to read the proof |
 | --- | --- |

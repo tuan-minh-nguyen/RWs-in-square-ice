@@ -92,10 +92,10 @@ prescribed box and at most $2M$ steps after we reach the smallest box. -/
 theorem reaches_bound {d : ℝ} (hd : 0 < d)
     (hloop : ∀ (F : Finset Lattice) [Fintype (Height01 F)] [Nonempty (Height01 F)],
       FiniteSimplyConnected F → EvenBoundary F → ∀ (z : Lattice) (b r : ℕ),
-      100 ≤ b → 1 ≤ r →
+      100 ≤ b → 6 ≤ r →
       probability (PMF.uniformOfFintype (Height01 F)) {x | LongLoop x z b r} ≤
         2 * Real.exp (-d * r))
-    (hr : 1 ≤ r) {R : ℕ → ℕ} (hR : R 0 = M)
+    (hr : 6 ≤ r) {R : ℕ → ℕ} (hR : R 0 = M)
     (hgap : ∀ i, ∃ b : ℕ, 100 ≤ b ∧ R (i + 1) ≤ R i + b ∧
       2 * (2 ^ r * (2 * b)) < max k (R i))
     [Fintype (Height01 D)] [Nonempty (Height01 D)]

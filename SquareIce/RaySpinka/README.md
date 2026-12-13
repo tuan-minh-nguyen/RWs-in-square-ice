@@ -1,7 +1,7 @@
 # Local mixing of proper three-colourings
 
-We prove [Proposition 3.12](../../paper/main.tex#L1503) from two finite
-height estimates, translation invariance of the diamond limit,
+We prove [Proposition 3.12](../../paper/main.tex#L1503) from one finite
+height estimate, translation invariance of the diamond limit,
 uniqueness of the stationary colouring law of maximal entropy and the
 rectangular torus limit. We [construct one coupling satisfying both
 conditional estimates](Section3ColoringLimit.lean#L121) in the finite
@@ -9,26 +9,67 @@ exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
 The [manuscript check](../../tests/Manuscript.lean#L70) covers
-[the proof from the two height estimates](Section3ColoringLimit.lean#L136).
+[the local mixing proof](Section3ColoringLimit.lean#L135). We also check the
+[loop estimates and the exploration](../../tests/Main.lean#L8-L11) used in
+[Theorem 1.1 and Corollary 1.2](../Analysis/PlanarLocalLimit.lean#L29-L45).
 
-## The two annulus estimates
+## The finite height assumption
 
 Write $Q_b(z)=z+([-b,b]^2\cap\mathbb Z^2)$ and $Q_b=Q_b(0)$.
-We consider a uniform height $h$ on a finite simply connected domain $D$
-with even internal boundary and boundary height zero. We assume the
-following two cases of Ray–Spinka, [§4.1.2](https://arxiv.org/html/2004.00028v1#S4.SS1.SSS2).
-The positive constants $d_1,d_2$ are uniform in the domain and the radii.
+We remove the odd vertices of the internal boundary of $Q_b$ and denote
+the [remaining set](Estimates/SurroundingLoop.lean#L25) by $Q_b^e$.
+We call $(x,y)$ even if $x+y$ is even and odd otherwise. In a domain with
+even internal boundary we take a uniform integer height $h$ with zero
+boundary data and absolute difference one between neighbours.
 
-* In [Corollary 4.8](https://arxiv.org/html/2004.00028v1#S4.Thmthm8),
-  for $2^q\ge200$, $u\ge1$ and $Q_{2^{q+u}}\subseteq D$, we assume
-  that the probability of [no loop of height $2$ or $-2$ surrounding
-  $Q_{2^q}$](Estimates/Proposition41.lean#L27) is at most $e^{-d_1u}$.
-* In [Lemma 4.9](https://arxiv.org/html/2004.00028v1#S4.Thmthm9),
-  for $b\ge100$, $r\ge1$ and $z\in\mathbb Z^2$, we assume that the
-  probability of a [diagonal path at height two](Estimates/CloseLoop.lean#L111)
-  inside $D$ from $Q_b(z)$ to the complement of $Q_{2^r b}(z)$ is
-  [at most $e^{-d_2r}$](Estimates/Proposition41.lean#L36).
-  We allow $z$ outside $D$.
+For $R=2^q\ge 200$, let $H_q$ be the event that a [simple diagonal
+loop](Estimates/LoopDomain.lean#L173) in $Q_{2R}^e$ encloses $Q_R$,
+avoids $Q_R$ and satisfies $|h|\ge 2$ at each of its vertices.
+For some $d>0$ independent of $q$, we [assume](Estimates/SurroundingLoop.lean#L52-L56)
+
+$$
+\mathbb P_{Q_{2R}^e}(H_q)\ge 1-e^{-d}.
+$$
+
+This is the estimate for a single annulus in the proof of
+[Ray–Spinka, Lemma 4.7](https://arxiv.org/html/2004.00028v1#S4.Thmthm7).
+We derive the two finite height estimates used in their Proposition 4.1.
+
+* For [Corollary 4.8](https://arxiv.org/html/2004.00028v1#S4.Thmthm8),
+  let $D$ be simply connected with even boundary and $Q_{2^{q+u}}\subseteq D$.
+  We [condition on the exterior absolute heights](Coupling/PinComparison.lean#L439)
+  and compare the next annulus with the zero boundary law on $Q_{2R}^e$.
+  Iterating over $u$ annuli and [extracting a loop at level $2$ or $-2$](Estimates/LoopDomain.lean#L179),
+  we [bound the probability of no such loop surrounding $Q_R$](Estimates/SurroundingLoop.lean#L93)
+  by $e^{-du}$.
+* For [Lemma 4.9](https://arxiv.org/html/2004.00028v1#S4.Thmthm9), we consider
+  [one diagonal path at height two](Estimates/CloseLoop.lean#L112) in $D$
+  from $Q_b(z)$ to the complement of $Q_{2^r b}(z)$. We [prove](Estimates/HeightTwoPath.lean#L101)
+  an upper bound $e^{-c r}$ for some $c>0$, all $b\ge 100$, $r\ge 6$
+  and all $z\in\mathbb Z^2$. We allow $z$ outside $D$.
+  The proof of (4.1) [chooses $r\ge 6$](Estimates/UpperExponents.lean#L130-L135).
+  We only need one path through the annuli. Ray and Spinka also allow
+  different paths in successive annuli.
+
+For the second estimate, we cut the path at the [first and last visits](Estimates/DiagonalPath.lean#L112-L144)
+to the boundary of the even box. We keep the event of a path in the
+exterior. For the path inside the box, we first [compare $|2-h|$](Coupling/PinComparison.lean#L400)
+after prescribing height two at exterior even sites with no prescribed value.
+We then [compare $|h|$](Coupling/PinComparison.lean#L210) after removing the
+original zero boundary data and prescribing height two on the boundary
+of the box. By [uniformity inside this boundary](Coupling/PinnedHeight.lean#L132),
+we can work with a fresh height with zero boundary data.
+See the [joint probability bound](Estimates/CrossingComparison.lean#L73).
+
+Along a diagonal path with $|2-h|\ge 2$, successive heights differ by at
+most two. Since $h=0$ at the outer boundary, we have $h\le 0$ throughout
+any such path from the inner box to that boundary. A surrounding loop with $h\ge 2$ prevents
+such a path. By [sign symmetry](Estimates/BlockingLoop.lean#L67) we bound
+the probability by $(1+e^{-d})/2<1$. We [iterate](Estimates/HeightTwoPath.lean#L63)
+at an even centre and then move the centre by at most one step and round
+the radius. We lose at most three dyadic scales.
+
+## The two annulus estimates
 
 Starting at level zero, we take the [outermost simple diagonal
 loop](Geometry/OutermostDiagonal.lean#L78) around the origin in the
@@ -38,7 +79,7 @@ $A=Q_{2^a k}\setminus Q_k$, we [count the loops](Geometry/OutermostDiagonal.lean
 that meet $A$ and those contained in $A$. We denote these counts by
 $N'$ and $N$, respectively, starting after the initial boundary.
 
-We prove [both estimates in Proposition 4.1](Estimates/Proposition41.lean#L102)
+We prove [both estimates in Proposition 4.1](Estimates/Proposition41.lean#L85)
 with the same constants $C,c>0$ for all integers $k\ge200$ and $a\ge1$.
 
 * For [(4.1)](https://arxiv.org/html/2004.00028v1#S4.E1), for every $D$ and $n\ge Ca$,
@@ -53,8 +94,8 @@ in the lower bound.
 For (4.1), we [restart](Estimates/EssentialRestart.lean#L126) at the
 [first domain missing part of the next dyadic box](Estimates/UpperSteps.lean#L213).
 At a small decrease in the radius of the largest centred box, we
-[locate a crossing](Estimates/CloseLoop.lean#L99) about an exterior
-vertex fixed before the next step. By [sign symmetry](Estimates/CloseLoop.lean#L147)
+[locate a crossing](Estimates/CloseLoop.lean#L100) about an exterior
+vertex fixed before the next step. By [sign symmetry](Estimates/CloseLoop.lean#L134)
 we need only the estimate at height two. We [sum over successive
 steps](Estimates/UpperTail.lean#L92) and [choose the radii](Estimates/UpperExponents.lean#L130).
 
@@ -104,7 +145,7 @@ $$
 $$
 
 We fix $u$ so that $B e^{-du}\le1/4$. A boundary at level $6m$
-enclosing $Q_{2^q}$ requires [at least $3|m|$ essential steps](Estimates/EnclosingBoundaries.lean#L190).
+enclosing $Q_{2^q}$ requires [at least $3|m|$ essential steps](Estimates/EnclosingBoundaries.lean#L197).
 Using the upper estimate with $k=2^{q-1}$ and $a=3u+2$, we
 [choose $M$](Estimates/AnnulusCount.lean#L92) so that the probability of
 such a boundary with $|m|>M$ is at most $1/4$ whenever $q\ge9$,
@@ -158,6 +199,14 @@ See Ray–Spinka, [§1](https://arxiv.org/html/2004.00028v1#S1.p5),
 and the [paragraph after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4).
 
 ## Related finite-volume arguments
+
+For the remaining bound in one annulus, see
+[Duminil-Copin, Harel, Laslier, Raoufi and Ray](https://arxiv.org/abs/1911.00092v2),
+§§3–4. We prove a [crossing comparison under planar duality](Geometry/SymmetricQuadRSW.lean#L325),
+[selection of an arc](Geometry/AbsoluteCrossingSelection.lean) and
+[iteration of the renormalisation inequality](Estimates/RenormalizationIteration.lean).
+We still need to prove the uniform lower bound for a surrounding loop
+with zero boundary data.
 
 For resampling after an adaptive exploration, see
 [AdaptiveDomainMarkov.lean](Exploration/AdaptiveDomainMarkov.lean) and

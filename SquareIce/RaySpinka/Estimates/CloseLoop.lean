@@ -1,3 +1,4 @@
+import SquareIce.RaySpinka.Coupling.PinnedHeight
 import SquareIce.RaySpinka.Estimates.LoopDomain
 import SquareIce.RaySpinka.Estimates.EssentialSteps
 
@@ -127,20 +128,6 @@ private theorem crossing_of_loop {γ : DiagonalLoop} {y : Height01 D}
   intro t ht
   have ht' := (γ.walk.mem_support_rotate_iff i hi).mp (p.support_takeUntil_subset_support hm ht)
   exact ⟨hD (bd_subset _ ((γ.support_iff t).mp ht')), hl t ht'⟩
-
-private def negate (he : EvenBoundary D) (x : Height01 D) : Height01 D := by
-  refine ⟨fun v => -x.1 v, ?_, ?_⟩
-  · intro v w hvw
-    dsimp only
-    rw [neg_sub_neg, abs_sub_comm]
-    exact x.2.1 v w hvw
-  · intro v hv
-    dsimp only
-    rw [← x.2.2 v hv, height_boundary_zero he x v hv, neg_zero]
-
-private theorem negate_involutive (he : EvenBoundary D) : Function.Involutive (negate he) := by
-  intro x
-  exact Subtype.ext (funext fun v => neg_neg (x.1 v))
 
 /-- We bound the two possible signs by twice the probability of a
 crossing at height two under the same uniform law. -/

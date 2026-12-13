@@ -95,7 +95,7 @@ proofs of the Bethe estimates and cylinder crossings.
 | [Proposition 3.9 · Band moments](paper/main.tex#L1294) | **Formalised from cited inputs.** We prove the $2p$-moment bounds for real bands and cumulative cutoffs of the filled planar region, with constants uniform over all faces. [Lean](SquareIce/Components/Radius/RealPlanarRadiusMoments.lean) |
 | [Corollary 3.10 · Cutoff covariance range](paper/main.tex#L1327) | **Formalised for the square-ice limit.** Using invariance under bounded-component flips, we prove that the conditional and unconditional mean of the product vanish at separations greater than the planar-radius cutoff. [Lean](SquareIce/Components/Radius/EvenTorusPlanarRadiusIndependence.lean) |
 | [Proposition 3.11 · Local reconstruction](paper/main.tex#L1460) | **Formalised from cited inputs.** We recover the real-annulus event and, on that event, the planar component, its fill, its radius and its potential from the phase and the arrows in the observation box. We obtain the conditional failure bound at either phase from the cited continuous arm estimate. [Lean](SquareIce/Components/PhaseLocalReconstruction.lean) |
-| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from explicit inputs.** Using [two finite height estimates](SquareIce/RaySpinka/Estimates/Proposition41.lean#L27), we prove [Ray–Spinka, Proposition 4.1](SquareIce/RaySpinka/Estimates/Proposition41.lean#L102), construct one exploration satisfying both conditional bounds and prove the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L136) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
+| [Proposition 3.12 · Local mixing](paper/main.tex#L1503) | **Formalised from explicit inputs.** Using [one annulus estimate](SquareIce/RaySpinka/Estimates/SurroundingLoop.lean#L52-L56), we prove [Ray–Spinka, Proposition 4.1](SquareIce/RaySpinka/Estimates/Proposition41.lean#L85), construct one exploration satisfying both conditional bounds and prove the conditional covariance estimate for every $q>2$. [Lean](SquareIce/RaySpinka/Section3ColoringLimit.lean#L135) · [Ray–Spinka, §§4.1–4.2](https://arxiv.org/html/2004.00028v1#S4) |
 | [Proposition 4.1 · Resolvent representation of the massive response](paper/main.tex#L1692) | **Formalised for a stationary arrow law with almost surely finite components.** We identify the full corrector on the checkerboard-phase law with the lift of the resolvent corrector and obtain the factor of two in the response. [Lean](SquareIce/InfiniteVolume/PhaseFullMassiveResponse.lean) |
 | [Proposition 4.2 · Massive response](paper/main.tex#L1716) | **Formalised on the checkerboard-phase law.** We prove the variational formula and inverse-square-root bound for the bounded skew-adjoint operators in the proposition. From the masked height increments of Section 3, we obtain strong convergence of the planar-radius stream operators and convergence of the forcing and response at fixed positive mass. [Response](SquareIce/InfiniteVolume/PhaseMassiveStreamResponse.lean) · [Planar-radius limit](SquareIce/InfiniteVolume/PlanarRadiusMassiveStreamLimit.lean) |
 | [Lemma 4.3 · Two stream estimates](paper/main.tex#L1752) | **Formalised on the checkerboard-phase law.** We prove the centered-height and height-increment bounds for fourth-integrable inputs. The operator agrees with the bounded-stream definition on their common domain. [Lean](SquareIce/InfiniteVolume/PhaseStreamEstimates.lean) |
@@ -143,7 +143,8 @@ We run the two manuscript tests in parallel. To run them one at a time on
 a machine with limited memory, we can add `--jobs 1` to the proof check.
 
 In [Main.lean](tests/Main.lean) we check the two main statements with the same
-normalisation. We also check convergence of the diamond laws, the entropy bound,
+normalisation. We also check the two loop estimates, Proposition 4.1 of
+Ray and Spinka, the finite exploration, convergence of the diamond laws, the entropy bound,
 the construction of standard planar Brownian motion and the planar martingale
 functional central limit theorem.
 In [Manuscript.lean](tests/Manuscript.lean) we check the proofs of the numbered
@@ -169,10 +170,9 @@ and Corollary 1.2.
 | [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean#L476-L479) | Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), §2.1, [Definition 2.1](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault1), [(3)](https://arxiv.org/html/2603.06268v1#S2.E3), p. 7, and the [paragraph after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2), p. 8. | We assume weak convergence to $\pi$ of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
 | [Translation invariance of the colouring limit](SquareIce/RaySpinka/Section3ColoringLimit.lean#L30-L34) | Ray–Spinka, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [argument for lattice automorphisms following the theorem](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume that the weak limit of the uniform colourings on diamonds of radius $2(n+2)$ with boundary colour $0$ is invariant under lattice translations. |
 | [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws of maximal entropy, with the entropy criterion stated in [Lean](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). |
-| [Decrease of the dyadic scale](SquareIce/RaySpinka/CitedLocalMixing.lean#L29-L31) | Ray–Spinka, [Corollary 4.2](https://arxiv.org/html/2004.00028v1#S4.Thmthm2), p. 9, and §4.2, [proof](https://arxiv.org/html/2004.00028v1#S4.SS2.p11.2) of [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7), p. 17. | Given the exploration up to iteration $i$, we assume that the probability of a decrease of at least $2u+1$ in the next iteration is at most $B e^{-cu}$ for every integer $u\ge0$. |
-| [Success within two iterations](SquareIce/RaySpinka/CitedLocalMixing.lean#L32-L35) | Ray–Spinka, [Corollary 4.3](https://arxiv.org/html/2004.00028v1#S4.Thmthm3), p. 10, and [§4.2, two successive iterations](https://arxiv.org/html/2004.00028v1#S4.SS2.p12), pp. 17–18, especially [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8) and the [following paragraph](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2), p. 18. | At each even iteration before success, while the retained domain contains a dyadic box centred at the origin of radius at least $N_0$, we assume a conditional probability of success of at least $b$ within the next two iterations. |
-| [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L39-L43) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
-| [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L44-L50) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
+| [A surrounding loop in one annulus](SquareIce/RaySpinka/Estimates/SurroundingLoop.lean#L52-L56) | Ray–Spinka, [proof of Lemma 4.7](https://arxiv.org/html/2004.00028v1#S4.Thmthm7), p. 12, final paragraph. | For $R=2^q\ge 200$, we remove the odd boundary vertices of $[-2R,2R]^2\cap\mathbb Z^2$ and take a uniform height with zero boundary data. We assume a uniform positive lower bound for the probability of a simple diagonal loop strictly surrounding $[-R,R]^2\cap\mathbb Z^2$ with $\lvert h\rvert\ge 2$ at every vertex. |
+| [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L35-L38) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
+| [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L39-L45) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
 
 **Torus side lengths.** In [Theorem 2.2, p. 8](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault2),
 DKKLM condition on balance and take the limits successively. They state the
@@ -188,15 +188,17 @@ For the underlying results, see Sheffield, *Random Surfaces*,
 and Chandgotia, Peled, Sheffield and Tassy,
 [Theorem 1.2, p. 4](https://arxiv.org/html/1810.10124v4#S1.Thmthm2).
 
-**Finite exploration.** In the statements of Theorem 1.1 and Corollary 1.2
-we assume the two conditional bounds in the table for one exploration
-with uniform constants. We [construct such an exploration](SquareIce/RaySpinka/Section3ColoringLimit.lean#L121)
-from the [surrounding-loop estimate](SquareIce/RaySpinka/Estimates/Proposition41.lean#L27)
-in Ray–Spinka, [Corollary 4.8](https://arxiv.org/html/2004.00028v1#S4.Thmthm8),
-and the [height-two crossing estimate](SquareIce/RaySpinka/Estimates/Proposition41.lean#L36)
-in [Lemma 4.9](https://arxiv.org/html/2004.00028v1#S4.Thmthm9).
-For Proposition 3.12 we start from these two estimates and
-[prove both bounds in Ray–Spinka, Proposition 4.1](SquareIce/RaySpinka/README.md#the-two-annulus-estimates).
+**Finite exploration.** From the single annulus estimate we prove the
+[dyadic case of Corollary 4.8](SquareIce/RaySpinka/Estimates/SurroundingLoop.lean#L93)
+and the [single-path bound needed from Lemma 4.9](SquareIce/RaySpinka/Estimates/HeightTwoPath.lean#L101).
+Using both bounds in [Proposition 4.1](SquareIce/RaySpinka/README.md#the-two-annulus-estimates),
+we [construct one exploration](SquareIce/RaySpinka/Section3ColoringLimit.lean#L121)
+and prove the [bound on the decrease of the dyadic scale](SquareIce/RaySpinka/Estimates/RestartLoss.lean#L126)
+and the [lower bound for success within two iterations](SquareIce/RaySpinka/Estimates/RestartSuccess.lean#L212).
+We apply [Proposition 3.12](SquareIce/Analysis/Normalization/RateLimit.lean#L78)
+with this construction in both main results.
+See Ray–Spinka, [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7)
+and the [argument following (4.8)](https://arxiv.org/html/2004.00028v1#S4.SS2.p13.2).
 
 ### Crossing and arm estimates
 

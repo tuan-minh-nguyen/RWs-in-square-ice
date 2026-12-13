@@ -7,7 +7,7 @@ import SquareIce.RaySpinka.Limit.DiamondMass
 
 /-! # Identification of the limit in Proposition 3.12
 
-Using two estimates on finite height functions, we construct the exploration
+Using one estimate for a loop in a dyadic annulus, we construct the exploration
 and prove convergence on diamonds.
 We assume translation invariance of the limit as in Ray–Spinka, after
 Theorem 3.1, and uniqueness of the stationary law of maximal entropy as
@@ -116,13 +116,12 @@ end Annulus
 
 open SelectedZero
 
-/-- We derive both conditional estimates for one exploration from
-Ray–Spinka, Corollary 4.8 and Lemma 4.9, via Proposition 4.1. -/
-theorem exists_exploration_of_level_loops (hs : SurroundingLoopEstimate)
-    (hx : HeightTwoCrossingEstimate) :
+/-- From one estimate for an annulus we prove both conditional bounds for
+the same finite coupling via Ray–Spinka, Proposition 4.1. -/
+theorem exists_exploration_of_level_loops (hs : OneAnnulusEstimate) :
     ∃ (C₀ : ℕ) (B d b : ℝ), 1 ≤ C₀ ∧ 1 ≤ B ∧ 0 < d ∧ 0 < b ∧ b < 1 ∧
       ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ B d b) := by
-  obtain ⟨C, c, hC, hc, h⟩ := proposition41 hs hx
+  obtain ⟨C, c, hC, hc, h⟩ := proposition41 hs
   refine exists_exploration_of_annulus_estimates hC hc ?_ ?_
   · intro D _ _ hD he k a n hk ha hn _ _
     refine le_trans (probability_mono ?_) ((h D hD he k a hk ha).1 n hn)
@@ -131,17 +130,17 @@ theorem exists_exploration_of_level_loops (hs : SurroundingLoopEstimate)
     rw [pow_add, mul_comm ((2 : ℕ) ^ q)]
     exact (h D hD he _ _ hq hu).2
 
-/-- Proposition 3.12 for the rectangular limit from two estimates for
-a single uniform height with zero boundary data. -/
+/-- Proposition 3.12 for the rectangular limit from the probability of a
+surrounding loop in one annulus with zero boundary data. -/
 theorem conditionalLocalMixing_of_level_loops
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (hstat : DiamondLimitStationary)
-    (hs : SurroundingLoopEstimate) (hx : HeightTwoCrossingEstimate) :
+    (hs : OneAnnulusEstimate) :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     ConditionalLocalMixing D := by
   obtain ⟨_, _, _, _, hC₀, hB, hd, hb, hb₁, hexplore⟩ :=
-    exists_exploration_of_level_loops hs hx
+    exists_exploration_of_level_loops hs
   exact conditionalLocalMixing_rectangularLimit H U hstat hC₀ hB hd hb hb₁ hexplore
 
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

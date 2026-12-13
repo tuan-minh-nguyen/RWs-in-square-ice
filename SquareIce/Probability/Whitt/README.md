@@ -4,7 +4,7 @@ We [prove in Lean](../../Analysis/Martingale/MartingaleFCLT.lean#L72-L88) the
 [planar case](../../Analysis/Martingale/MartingaleFCLT.lean#L29-L57) of
 W. Whitt, *Proofs of the martingale FCLT*, Probability Surveys **4** (2007),
 §2, [Theorem 2.1(ii)](https://arxiv.org/html/0712.1929v2#S2.Thmtheorem1),
-pp. 270–271, used in [Theorem 1.1](../../Analysis/PlanarLocalLimit.lean#L152).
+pp. 270–271, used in [Theorem 1.1](../../Analysis/PlanarLocalLimit.lean#L150).
 
 Let $M_n$ be square-integrable planar càdlàg martingales starting at zero
 on a common probability space.
@@ -56,5 +56,5 @@ We then [remove the corrector](../../Analysis/InvariancePrinciple/CorrectorRemov
 pass from [dyadic to arbitrary times](../../Analysis/InvariancePrinciple/DyadicTransfer.lean#L66-L78)
 and prove the [quenched and annealed limits on the half-line](../../Analysis/InvariancePrinciple/InfiniteLimit.lean#L29-L51).
 
-See the [axiom checks](../../../tests/Main.lean#L10-L12) and
+See the [axiom checks](../../../tests/Main.lean#L14-L17) and
 [sources of the adapted Lean proofs](../../THIRD_PARTY_NOTICES.md#martingale-limit-theorems-and-brownian-motion).

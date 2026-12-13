@@ -95,8 +95,7 @@ its bounded complementary components. -/
 private theorem intermediate {a : Lattice} (hD : FiniteSimplyConnected D) (ha : a ∉ D)
     {y : Height01 E} (hDE : D ⊆ E) (hL : Even L)
     (hb : ∀ v ∈ bd D, extendHeight E y v = L)
-    (hg : Admissible D 0 (fun v => extendHeight E y v = R) G)
-    (hr : 2 ≤ |R - L|) :
+    (hg : Admissible D 0 (fun v => 2 ≤ |extendHeight E y v - L|) G) :
     ∃ J, Admissible D 0 (fun v => |extendHeight E y v - L| = 2) J ∧ G ⊆ J := by
   let h := extendHeight E y
   let U := D.filter (fun v => v ∈ G ∨ 2 ≤ |h v - L|)
@@ -120,9 +119,7 @@ private theorem intermediate {a : Lattice} (hD : FiniteSimplyConnected D) (ha : 
   obtain ⟨hvD, hor⟩ := Finset.mem_filter.mp hvU
   have hbig : 2 ≤ |h v - L| := by
     rcases hor with hvG | hbig
-    · have hvb := mem_bd_of_subset hGU hU hvG
-      rw [show h v = R from (hg.2.2.2 v hvb).2]
-      exact hr
+    · exact (hg.2.2.2 v (mem_bd_of_subset hGU hU hvG)).2
     · exact hbig
   have hwD : w ∈ D := by
     by_contra hw
@@ -142,14 +139,14 @@ private theorem intermediate {a : Lattice} (hD : FiniteSimplyConnected D) (ha : 
   rw [Int.even_iff] at hL ⊢
   omega
 
-/-- Given an admissible boundary whose level differs by at least two,
-we select a maximal essential boundary enclosing it. -/
-theorem next_enclosing (hD : FiniteSimplyConnected D) {y : Height01 E}
+/-- On the boundary of $G$ the height may vary. If it differs from $L$
+by at least two everywhere, we enclose $G$ by an essential boundary. -/
+theorem next_enclosing_of_abs (hD : FiniteSimplyConnected D) {y : Height01 E}
     (hDE : D ⊆ E) (hL : Even L) (hb : ∀ v ∈ bd D, extendHeight E y v = L)
-    (hg : Admissible D 0 (fun v => extendHeight E y v = R) G) (hr : 2 ≤ |R - L|) :
+    (hg : Admissible D 0 (fun v => 2 ≤ |extendHeight E y v - L|) G) :
     ∃ B K, Next y D L B K ∧ G ⊆ B := by
   obtain ⟨a, ha⟩ := hD.complement.1
-  obtain ⟨J, hJ, hGJ⟩ := intermediate hD ha hDE hL hb hg hr
+  obtain ⟨J, hJ, hGJ⟩ := intermediate hD ha hDE hL hb hg
   obtain ⟨B, hB, hm⟩ := exists_largest hD ha ⟨J, hJ⟩
   obtain ⟨K, hK, hbk⟩ := same_level hB.2.2.1 (extendHeight_isHeight E y) hB.2.2.2
   have hk : Even K := by
@@ -158,6 +155,16 @@ theorem next_enclosing (hD : FiniteSimplyConnected D) {y : Height01 E}
     omega
   exact ⟨B, K, ⟨hD, hk, hK, ⟨hB.1, hB.2.1, hB.2.2.1,
     fun v hv => ⟨(hB.2.2.2 v hv).1, hbk v hv⟩⟩, hm⟩, hGJ.trans (hm J hJ)⟩
+
+/-- We specialise to a constant boundary height $R$ on $G$. -/
+theorem next_enclosing (hD : FiniteSimplyConnected D) {y : Height01 E}
+    (hDE : D ⊆ E) (hL : Even L) (hb : ∀ v ∈ bd D, extendHeight E y v = L)
+    (hg : Admissible D 0 (fun v => extendHeight E y v = R) G) (hr : 2 ≤ |R - L|) :
+    ∃ B K, Next y D L B K ∧ G ⊆ B := by
+  refine next_enclosing_of_abs hD hDE hL hb ⟨hg.1, hg.2.1, hg.2.2.1, ?_⟩
+  intro v hv
+  obtain ⟨he, h⟩ := hg.2.2.2 v hv
+  exact ⟨he, by simpa only [h] using hr⟩
 
 /-- We can take $n$ essential steps from the boundary of $D$ at height $L$
 while still enclosing the box of radius $2^q$. Each next domain is the

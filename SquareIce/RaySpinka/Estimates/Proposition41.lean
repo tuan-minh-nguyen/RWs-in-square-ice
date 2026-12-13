@@ -1,5 +1,6 @@
 import SquareIce.RaySpinka.Estimates.AnnulusTail
 import SquareIce.RaySpinka.Estimates.EnclosingTail
+import SquareIce.RaySpinka.Estimates.HeightTwoPath
 import SquareIce.RaySpinka.Estimates.UpperExponents
 import SquareIce.RaySpinka.Estimates.UpperTail
 
@@ -12,10 +13,10 @@ set_option warningAsError true
 We count the essential level loops after the initial domain boundary.
 In the upper bound we allow one additional loop for this boundary,
 whether it intersects the annulus or not.
-We assume the dyadic case of Corollary 4.8 and the single-path case of
-Lemma 4.9. We allow any finite simply connected domain with even
-internal boundary in (4.1). In (4.2) we require that the outer box
-lies in the domain.
+We derive the dyadic case of Corollary 4.8 and the single-path case
+of Lemma 4.9 from one estimate for a loop surrounding a box. We allow
+any finite simply connected domain with even internal boundary in
+(4.1). In (4.2) we require that the outer box lies in the domain.
 -/
 
 open SquareIce InfiniteVolume ProbabilityTheory
@@ -23,28 +24,10 @@ namespace SquareIce.RaySpinka.SelectedZero
 open FiniteAlternating (FiniteSimplyConnected)
 open FiniteHeight EvenDomainPadding Coupling DiagonalLoop
 
-/-- Ray–Spinka, Corollary 4.8, at dyadic radii. -/
-def SurroundingLoopEstimate : Prop :=
-  ∃ d : ℝ, 0 < d ∧
-    ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
-      FiniteSimplyConnected D → EvenBoundary D → ∀ q u : ℕ, 200 ≤ 2 ^ q → 1 ≤ u →
-      vertexBox 0 (2 ^ (q + u)) ⊆ D →
-      probability (PMF.uniformOfFintype (Height01 D)) {y | ¬ Surrounds q y} ≤ Real.exp (-d * u)
-
-/-- Ray–Spinka, Lemma 4.9, for a single diagonal path crossing all
-$r$ successive annuli at height two. The centre can lie outside $D$. -/
-def HeightTwoCrossingEstimate : Prop :=
-  ∃ d : ℝ, 0 < d ∧
-    ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
-      FiniteSimplyConnected D → EvenBoundary D → ∀ (z : Lattice) (b r : ℕ),
-      100 ≤ b → 1 ≤ r →
-      probability (PMF.uniformOfFintype (Height01 D)) {y | CrossesAtTwo y z b r} ≤
-        Real.exp (-d * r)
-
 /-- Upper tail (4.1). We restart when the next dyadic box beyond the
 outer radius first fails to lie in the domain. We allow one loop for the
 initial boundary and one for the first entrance. -/
-theorem annulus_upper (hc : HeightTwoCrossingEstimate) :
+theorem annulus_upper (h : OneAnnulusEstimate) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
         FiniteSimplyConnected D → EvenBoundary D →
@@ -52,7 +35,7 @@ theorem annulus_upper (hc : HeightTwoCrossingEstimate) :
         probability (PMF.uniformOfFintype (Height01 D))
           {y | CountAtLeast (Intersects k (2 ^ a * k)) y (n - 1) D 0} ≤
           Real.exp (-c * n * Real.log (min ((n : ℝ) / a) (k : ℝ))) := by
-  obtain ⟨d, hd, hcross⟩ := hc
+  obtain ⟨d, hd, hcross⟩ := heightTwoCrossing h
   obtain ⟨C, c, M, hC, hc, _, hrates⟩ := upper_exponents_entry hd
   refine ⟨C, c, hC, hc, ?_⟩
   intro D _ _ hD he k a n hk ha hn
@@ -82,9 +65,9 @@ theorem annulus_upper (hc : HeightTwoCrossingEstimate) :
     · intro F _ _ _ _ hf hef hm
       refine reaches_bound hd ?_ hr hM hgap hf hef
         (fun h => hm ((vertexBox_subset_vertexBox 0 ht').trans h))
-      intro G _ _ hg heg z b i hb hi
+      intro G _ _ _ heg z b i hb hi
       exact (probability_longLoop_le heg z b i).trans
-        (mul_le_mul_of_nonneg_left (hcross G hg heg z b i hb hi) (by norm_num))
+        (mul_le_mul_of_nonneg_left (hcross G heg z b i hb hi) (by norm_num))
     · intro x F K hf _ hx y hy
       have hz (v) (hv : v ∈ F) : extendHeight F y v = -K + extendHeight D x v := by
         rw [hy v hv, neg_add_cancel_left]
@@ -99,7 +82,7 @@ theorem annulus_upper (hc : HeightTwoCrossingEstimate) :
 
 /-- Both conclusions with the same constants, for all integer inner
 radii $k ≥ 200$ and all positive dyadic widths $a$. -/
-theorem proposition41 (hs : SurroundingLoopEstimate) (hx : HeightTwoCrossingEstimate) :
+theorem proposition41 (hs : OneAnnulusEstimate) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (D : Finset Lattice) [Fintype (Height01 D)] [Nonempty (Height01 D)],
         FiniteSimplyConnected D → EvenBoundary D → ∀ k a : ℕ, 200 ≤ k → 1 ≤ a →
@@ -111,17 +94,12 @@ theorem proposition41 (hs : SurroundingLoopEstimate) (hx : HeightTwoCrossingEsti
           probability (PMF.uniformOfFintype (Height01 D))
             {y | ¬ CountAtLeast (Contained k (2 ^ a * k)) y (⌊c * (a : ℝ)⌋₊ + 1) D 0} ≤
             C * Real.exp (-c * a)) := by
-  obtain ⟨d, hd, hsur⟩ := hs
+  obtain ⟨d, hd, hsur⟩ := corollary48 hs
   obtain ⟨B, b, hB, hb, henc⟩ := enclosing_tail hd (by
     intro D _ _ hD he q u hq hbox
-    cases u with
-    | zero =>
-      simpa using probability_le_one (PMF.uniformOfFintype (Height01 D))
-        {y | ¬ HasEssentialBoundaries q y 1 D 0}
-    | succ u =>
-      refine le_trans (probability_mono ?_) (hsur D hD he q (u + 1) hq (Nat.succ_pos _) hbox)
-      exact fun _ h g => h (Surrounds.first g hD he))
-  obtain ⟨C, c, _, hc, hu⟩ := annulus_upper hx
+    refine le_trans (probability_mono ?_) (hsur D hD he q u hq hbox)
+    exact fun _ h g => h (Surrounds.first g hD he))
+  obtain ⟨C, c, _, hc, hu⟩ := annulus_upper hs
   obtain ⟨A, e, hA, he, hl⟩ := annulus_lower (C := C) hc hB hb
     (by
       intro D _ _ hD he k a n hk ha hn _ _
