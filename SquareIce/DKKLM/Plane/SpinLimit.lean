@@ -25,7 +25,7 @@ private instance e8Nonempty (L : ℕ) [NeZero L] [Nonempty (ZeroWindingEnvironme
     Nonempty (E8Environment L) :=
   Nonempty.map ofZeroWinding inferInstance
 
-private lemma uniform_prod {α β : Type*} [Fintype α] [Fintype β] [Nonempty α] [Nonempty β]
+lemma uniform_prod {α β : Type*} [Fintype α] [Fintype β] [Nonempty α] [Nonempty β]
     [MeasurableSpace α] [MeasurableSpace β]
     [MeasurableSingletonClass α] [MeasurableSingletonClass β] :
     (PMF.uniformOfFintype (α × β)).toMeasure =

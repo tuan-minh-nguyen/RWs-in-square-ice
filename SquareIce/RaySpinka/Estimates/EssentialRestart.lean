@@ -27,7 +27,9 @@ private theorem uniform_card {X : Type} [Fintype X] [Nonempty X] (A : Set X) :
   rw [probability_eq_toOuterMeasure_toReal, PMF.toOuterMeasure_uniformOfFintype_apply,
     ENNReal.toReal_div, ENNReal.toReal_natCast, ENNReal.toReal_natCast]
 
-private theorem probability_swap_le {X Y : Type} [Fintype X] [Nonempty X]
+/-- We exchange two finite samples by an injection and compare the
+cardinalities of the two product events. -/
+theorem probability_swap_le {X Y : Type} [Fintype X] [Nonempty X]
     [Fintype Y] [Nonempty Y] {A B : Set X} {C : Set Y} (f : A × Y → B × C)
     (hf : Function.Injective f) :
     probability (PMF.uniformOfFintype X) A ≤ probability (PMF.uniformOfFintype Y) C *

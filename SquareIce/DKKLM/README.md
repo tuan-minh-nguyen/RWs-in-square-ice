@@ -18,7 +18,7 @@ itself concerns the successive limits under conditioning on balance.
 
 **Alternating crossings.** For a rectangle of full width $w$ and length $\ell$
 with $2\le w\le\ell\le48w$, we assume that the probability of at least $2m$
-[ordered alternating crossings](../Analysis/PlanarLocalLimit.lean#L35-L38)
+[ordered alternating crossings](../Analysis/PlanarLocalLimit.lean#L33-L36)
 is at most $(1-p^{\ell/w})^m$ for some uniform $0<p<1$. We start with a
 positive crossing, as in [Definition 16.3, p. 67](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3).
 We take the whole
@@ -34,7 +34,7 @@ with a positive outer circuit and a negative inner circuit between radii $r$ and
 every event $E$ measurable with respect to the exterior even spins, we assume
 [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7),
 [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79,
-in [intersection form](../Analysis/PlanarLocalLimit.lean#L39-L45),
+in [intersection form](../Analysis/PlanarLocalLimit.lean#L37-L43),
 
 $$
 \mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)
@@ -51,9 +51,11 @@ We [transfer both tails to the anchored height](../Probability/Section3CrossingA
 with a factor of two. For $1\le w\le\ell\le48w$ we bound the crossing
 probability by $2q^m$ with $q=\max\lbrace 1-p^{48},47/48\rbrace$.
 Taking $R=2r$ and $m=1$, we obtain a
-[conditional lower bound](../Analysis/Circuits/UnpinnedCircuit.lean#L59-L76)
-of $1-2^{-\beta}$ for a circuit of either prescribed sign. We therefore
-need no separate circuit hypothesis in [Section 6](../Analysis/Normalization/RateLimit.lean#L58-L79).
+[conditional lower bound](Annulus/CircuitTail.lean#L33-L47)
+of $1-2^{-\beta}$ for a circuit of either prescribed sign. We apply this bound both to
+[opposite circuits in Section 6](../Analysis/Normalization/RateLimit.lean#L56-L77)
+and to [a surrounding loop for the zero-boundary height law](../RaySpinka/Estimates/FourCircuits.lean#L110)
+in the proof of Proposition 3.12.
 
 Under the torus limit and [uniqueness of the colouring law of maximal
 entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)

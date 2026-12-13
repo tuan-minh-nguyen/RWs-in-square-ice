@@ -128,7 +128,7 @@ private def cells (B : Finset Lattice) : Set Lattice := {i | cell i ∈ B}
 private theorem cells_finite (B : Finset Lattice) : (cells B).Finite := by
   exact B.finite_toSet.preimage cell_injective.injOn
 
-private theorem on_boundary [Fintype (cells B)] (s : Next x D L B K)
+private theorem on_boundary [Fintype (cells B)] (hEven : ∀ v ∈ bd B, EvenVertex v)
     {e : Sym2 Lattice} (he : e ∈ ambientGeneratedFaceBoundaryEdges (cells B))
     {z : Lattice} (hz : z ∈ e) : corner z ∈ bd B := by
   obtain ⟨i, hi, hB⟩ := mem_generatedFaceDomain_of_ambient_boundary he hz
@@ -136,7 +136,7 @@ private theorem on_boundary [Fintype (cells B)] (s : Next x D L B K)
     by_contra hn
     have hbd : cell i ∈ bd B :=
       mem_bd_iff.mpr ⟨hB, _, hn, coloringAdjacent_symm (corner_cell_adj hi)⟩
-    exact cell_odd i (s.level.2.2.2 _ hbd).1
+    exact cell_odd i (hEven _ hbd)
   obtain ⟨j, hj, hj'⟩ := Set.not_subset.mp (not_faceCorners_subset_of_ambient_boundary he hz)
   exact mem_bd_iff.mpr ⟨h, cell j, hj', corner_cell_adj hj⟩
 
@@ -188,12 +188,14 @@ theorem outside_inner_box {k : ℕ} {v : Lattice}
     Prod.ext_iff, Prod.fst_zero, Prod.snd_zero, Nat.cast_add, Nat.cast_one] at e h ⊢
   omega
 
-/-- We extract the outermost loop from the boundary of the maximal
-domain. We allow any intermediate set $B ⊆ A ⊆ D$. -/
-theorem exists_outermost (s : Next x D L B K) (hba : B ⊆ A)
-    (had : A ⊆ D) (hb : vertexBox 0 1 ⊆ B) :
-    ∃ γ : DiagonalLoop, Outermost x A L γ K ∧ γ.enclosed ⊆ B ∧
-      ∀ z ∈ γ.walk.support, corner z ∈ bd B := by
+/-- In any finite set with even internal boundary containing the unit
+box, we select a simple boundary loop around the origin. Its enclosure
+contains that of every loop surrounding the origin with enclosure in
+the set. -/
+theorem exists_boundary_loop (hEven : ∀ v ∈ bd B, EvenVertex v) (hb : vertexBox 0 1 ⊆ B) :
+    ∃ γ : DiagonalLoop, 0 ∈ γ.enclosed ∧ 0 ∉ γ.walk.support ∧
+      (∀ z ∈ γ.walk.support, corner z ∈ bd B) ∧
+      ∀ δ : DiagonalLoop, 0 ∈ δ.enclosed → δ.enclosed ⊆ B → δ.enclosed ⊆ γ.enclosed := by
   let _ := (cells_finite B).fintype
   have hv : 0 ∈ cells B := hb (by decide : cell 0 ∈ vertexBox 0 1)
   obtain ⟨a, p, hp, h0, hs⟩ := exists_boundary_cycle hv
@@ -201,8 +203,7 @@ theorem exists_outermost (s : Next x D L B K) (hba : B ⊆ A)
   have hs' (z) (hz : z ∈ γ.walk.support) : corner z ∈ bd B := by
     obtain ⟨e, he, hz'⟩ := (SimpleGraph.Walk.mem_support_iff_exists_mem_edges_of_not_nil
       hp.not_nil).mp hz
-    exact on_boundary s (hs e he) hz'
-  have hi := inside s.level.2.2.1 hs'
+    exact on_boundary hEven (hs e he) hz'
   have hgen : (0 : Lattice) ∈ generatedFaceDomain (latticeCycleInterior p) :=
     ⟨0, by simp [faceCorners], h0⟩
   have hor : 0 ∈ γ.enclosed := (γ.mem_enclosed _).mpr (Or.inr ⟨0, hgen, by simp [corner]⟩)
@@ -212,8 +213,19 @@ theorem exists_outermost (s : Next x D L B K) (hba : B ⊆ A)
     let _ := (latticeCycleInterior_finite p).fintype
     exact of_not_not fun hn => hstrict
       ((mem_generatedFaceBoundary_latticeCycleInterior_iff p hp ⟨0, hgen⟩).mp hn)
-  exact ⟨γ, ⟨⟨hi.trans hba, hor, hstrict, s.even, s.jump, fun z hz => (s.level.2.2.2 _ (hs' z hz)).2⟩,
-    fun δ _ hδ => covers hγ hs hδ.origin (eligible_subset s had hδ)⟩, hi, hs'⟩
+  exact ⟨γ, hor, hstrict, hs', fun _ => covers hγ hs⟩
+
+/-- We extract the outermost loop from the boundary of the maximal
+domain. We allow any intermediate set $B ⊆ A ⊆ D$. -/
+theorem exists_outermost (s : Next x D L B K) (hba : B ⊆ A)
+    (had : A ⊆ D) (hb : vertexBox 0 1 ⊆ B) :
+    ∃ γ : DiagonalLoop, Outermost x A L γ K ∧ γ.enclosed ⊆ B ∧
+      ∀ z ∈ γ.walk.support, corner z ∈ bd B := by
+  obtain ⟨γ, hor, hstrict, hs, hmax⟩ :=
+    exists_boundary_loop (fun v hv => (s.level.2.2.2 v hv).1) hb
+  have hi := inside s.level.2.2.1 hs
+  exact ⟨γ, ⟨⟨hi.trans hba, hor, hstrict, s.even, s.jump, fun z hz => (s.level.2.2.2 _ (hs z hz)).2⟩,
+    fun δ _ hδ => hmax δ hδ.origin (eligible_subset s had hδ)⟩, hi, hs⟩
 
 /-- We count successive essential loops after the initial boundary.
 At each step we may pass over the next loop. Only loops satisfying

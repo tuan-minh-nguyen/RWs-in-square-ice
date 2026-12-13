@@ -1,5 +1,6 @@
 import SquareIce.RaySpinka.Coupling.DiamondSearch
 import SquareIce.RaySpinka.Estimates.Proposition41
+import SquareIce.RaySpinka.Estimates.FourCircuits
 import SquareIce.RaySpinka.Estimates.AnnulusLower
 import SquareIce.RaySpinka.Section3LocalMixing
 import SquareIce.RaySpinka.Limit.DiamondLimit
@@ -7,7 +8,8 @@ import SquareIce.RaySpinka.Limit.DiamondMass
 
 /-! # Identification of the limit in Proposition 3.12
 
-Using one estimate for a loop in a dyadic annulus, we construct the exploration
+From the conditional arm estimate in DKKLM, Theorem 19.7, we derive the
+loop bound in a single annulus, construct the Ray–Spinka exploration
 and prove convergence on diamonds.
 We assume translation invariance of the limit as in Ray–Spinka, after
 Theorem 3.1, and uniqueness of the stationary law of maximal entropy as
@@ -130,17 +132,27 @@ theorem exists_exploration_of_level_loops (hs : OneAnnulusEstimate) :
     rw [pow_add, mul_comm ((2 : ℕ) ^ q)]
     exact (h D hD he _ _ hq hu).2
 
-/-- Proposition 3.12 for the rectangular limit from the probability of a
-surrounding loop in one annulus with zero boundary data. -/
-theorem conditionalLocalMixing_of_level_loops
+open TorusLimit.DKKLMAuxiliary.PlaneExterior TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
+
+/-- Proposition 3.12 for the rectangular limit. We derive the finite
+height estimate from the conditional arm bound of DKKLM, (342). -/
+theorem conditionalLocalMixing_of_arm_bound
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (hstat : DiamondLimitStationary)
-    (hs : OneAnnulusEstimate) :
+    {β : ℝ}
+    (hβ : 0 < β)
+    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
+        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
+          (planeSpinLaw H.law : Measure PlaneSpinState) E) :
     let D := stationaryModelOfCluster H.law id (by simpa only [Function.comp_id] using H.torus_tendsto)
     ConditionalLocalMixing D := by
   obtain ⟨_, _, _, _, hC₀, hB, hd, hb, hb₁, hexplore⟩ :=
-    exists_exploration_of_level_loops hs
+    exists_exploration_of_level_loops (oneAnnulusEstimate_of_arm_bound H U hβ harm)
   exact conditionalLocalMixing_rectangularLimit H U hstat hC₀ hB hd hb hb₁ hexplore
 
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

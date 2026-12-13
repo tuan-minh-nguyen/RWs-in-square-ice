@@ -5,6 +5,8 @@ import SquareIce.Analysis.PlanarLocalLimit
 set_option autoImplicit false
 set_option warningAsError true
 
+#print axioms SquareIce.RaySpinka.SelectedZero.flat_inter_le
+#print axioms SquareIce.RaySpinka.SelectedZero.oneAnnulusEstimate_of_arm_bound
 #print axioms SquareIce.RaySpinka.SelectedZero.corollary48
 #print axioms SquareIce.RaySpinka.SelectedZero.heightTwoCrossing
 #print axioms SquareIce.RaySpinka.SelectedZero.proposition41
@@ -27,7 +29,6 @@ open SquareIce.TorusLimit.CommonLimitConstruction
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 open SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior.Client
 open SquareIce.OrderedRectangleCrossings
-open SquareIce.RaySpinka.SelectedZero (OneAnnulusEstimate)
 open SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 open SquareIce.ComponentBandBridge.RealRadiusCutoff
 open SquareIce.Analysis.RealPlanarTransverseScale SquareIce.Analysis.RealPlanarSourceNormalization
@@ -39,7 +40,6 @@ variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
     (hstat : DiamondLimitStationary)
-    (hloop : OneAnnulusEstimate)
     {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
     (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
       ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
@@ -53,7 +53,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U hstat hloop hp hβ hcross harm
+include U hstat hp hβ hcross harm
 
 -- Theorem 1.1 and the covariance limit under the same hypotheses and normalisation.
 example :
@@ -73,7 +73,7 @@ example :
         atTop (𝓝 (if i = j then 1 else 0)) := by
   intro D
   obtain ⟨T₀, C, _, hC, hbnd, ⟨M, hq, ha⟩, ⟨_, _, _, hcov⟩⟩ :=
-    rectangular_quenched_invariance_principle H U hstat hloop hp hβ hcross harm
+    rectangular_quenched_invariance_principle H U hstat hp hβ hcross harm
   refine ⟨planarSpatialScale D T₀, C, M, hC, hbnd, hq, ha, ?_⟩
   intro i j
   simpa only [paperSpatialScale_planarAmplitude] using hcov i j
@@ -84,6 +84,6 @@ example :
     ∀ T₀ : ℝ, NormalizedIdentityCovariance D (planarAmplitude D T₀) 0 ∧
       Tendsto (fun T : ℝ≥0 => (planarSpatialScale D T₀ T)⁻¹ ^ 2 *
         fullPlaneAnnealedSecondMoment D 0 (T : ℝ)) atTop (𝓝 2) :=
-  (rectangular_annealed_second_moments H U hstat hloop hp hβ hcross harm).1
+  (rectangular_annealed_second_moments H U hstat hp hβ hcross harm).1
 
 end SquareIce.FiniteCell.ShortInterval

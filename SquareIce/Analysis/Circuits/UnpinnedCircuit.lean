@@ -55,53 +55,6 @@ private theorem ordered_subset_two_orientation (seed : Lattice) (A : ℕ) :
   rw [show 2 * (16 * A) = 32 * A by omega] at hout
   exact ⟨hin, hout⟩
 
-/-- With $R=2r$ and $m=1$ in DKKLM, Theorem 19.7, equation (342), we
-bound the probability that the two nested circuits fail to occur.
-The outer circuit is positive and the inner one is negative. -/
-theorem signed_circuit_of_arm_bound (π : ProbabilityMeasure Environment) {β : ℝ}
-    (hβ : 0 < β)
-    (harm : ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
-      ∀ (hshift : r + 1 ≤ R - 1) (m : ℕ) (E : Set PlaneSpinState),
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
-        (planeSpinLaw π : Measure PlaneSpinState)
-          (E ∩ {s | m ≤ continuousSignedK (planeHeight s) x r R hshift 1 (-1)}) ≤
-        ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
-          (planeSpinLaw π : Measure PlaneSpinState) E) :
-    0 < 1 - (1 / 2 : ℝ) ^ β ∧
-      ∀ (x : ℝ × ℝ) (a : ℝ), 4 ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
-        ∀ E : Set PlaneSpinState,
-          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
-          ENNReal.ofReal (1 - (1 / 2 : ℝ) ^ β) * (planeSpinLaw π : Measure PlaneSpinState) E ≤
-            (planeSpinLaw π : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ) := by
-  classical
-  refine ⟨sub_pos.mpr (Real.rpow_lt_one (by norm_num) (by norm_num) hβ), ?_⟩
-  intro x a ha κ hκ E hE
-  let μ : Measure PlaneSpinState := planeSpinLaw π
-  have hs : a + 1 ≤ 2 * a - 1 := by linarith
-  let F : Set PlaneSpinState := {s | 1 ≤ continuousSignedK (planeHeight s) x a (2 * a) hs 1 (-1)}
-  have hf := harm x a (2 * a) ha le_rfl hs 1 E hE
-  rw [show a / (2 * a) = (1 / 2 : ℝ) by
-        have h : 0 < a := by linarith
-        field_simp, Nat.cast_one, one_pow, mul_one] at hf
-  have hsub : E ⊆ (E ∩ planeAnnularCircuitEvent x a (2 * a) κ) ∪ (E ∩ F) := by
-    intro ω hω
-    by_cases h : continuousNestedCircuit (planeHeight ω) x a (2 * a) 1 (-1)
-    · obtain ⟨γ, η, _, _, ho, hi, hγ, hη, _, hx, hin⟩ := h
-      left
-      refine ⟨hω, ?_⟩
-      rcases hκ with rfl | rfl
-      · exact ⟨γ, ho, hγ, hin hx⟩
-      · exact ⟨η, hi, hη, hx⟩
-    · right
-      refine ⟨hω, ?_⟩
-      change 1 ≤ continuousSignedK (planeHeight ω) x a (2 * a) hs 1 (-1)
-      rw [continuousSignedK, if_neg h]
-      exact le_max_left _ _
-  rw [ENNReal.ofReal_sub _ (by positivity), ENNReal.ofReal_one,
-    ENNReal.sub_mul (fun _ _ => measure_ne_top _ _), one_mul, tsub_le_iff_right]
-  exact (measure_mono (μ := μ) hsub).trans
-    ((measure_union_le _ _).trans (add_le_add le_rfl hf))
-
 /-- Assume the conditional signed circuit bound of DKKLM, Corollary 16.6
 and Theorem 17.1(vi), in intersection form on the unpinned plane law.
 We first estimate the outer circuit and then condition on it at the

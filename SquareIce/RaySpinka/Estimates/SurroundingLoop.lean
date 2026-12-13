@@ -8,7 +8,7 @@ set_option warningAsError true
 /-!
 # Ray–Spinka, Lemma 4.7 and Corollary 4.8 at dyadic radii
 
-We assume a uniform lower bound for one annulus with zero boundary data.
+We start with the uniform bound proved in `oneAnnulusEstimate_of_arm_bound`.
 We condition on the absolute heights outside the next box. Using the
 comparison for absolute heights, we bound the probability of missing
 every loop without assuming independence between the annuli.

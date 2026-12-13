@@ -201,8 +201,62 @@ private theorem success_eval {X : Type} {V : Set Lattice} (f : X → PlanarProfi
     ⟨fun ⟨y, hy, h⟩ => hA y x h hy, fun hx => ⟨x, hx, le_rfl⟩⟩
   simp only [success, h]
 
+private def boundaryEquiv {D : Finset Lattice} [Nonempty (Height01 D)] (hD : EvenBoundary D) :
+    Height01 D ≃ SignedHom (data D (bd D) ∅) := by
+  let bdEquiv : Height01 D ≃ Pinned D (bd D) ∅ := {
+    toFun := fun x => ⟨x, by
+      intro v hv
+      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
+      rw [extendHeight, dif_pos w.2]
+      exact height_boundary_zero hD x w hw, by simp⟩
+    invFun := Subtype.val
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl }
+  let _ : Nonempty (Pinned D (bd D) ∅) := Nonempty.map bdEquiv inferInstance
+  exact bdEquiv.trans (equiv hD (Finset.Subset.refl _) (bd_subset D) (Finset.empty_subset _))
+
+private theorem fkg {V : Set Lattice} [Fintype V] (C : PlanarBoundaryData V)
+    [Admissible C] (F G : PlanarProfile V → ℝ) (hF : Monotone F) (hG : Monotone G) :
+    let p := PMF.uniformOfFintype (SignedHom C)
+    expect p (fun y => F (absoluteOfSignedHom C y).1) *
+      expect p (fun y => G (absoluteOfSignedHom C y).1) ≤
+      expect p (fun y => (F * G) (absoluteOfSignedHom C y).1) := by
+  dsimp only
+  rw [uniform_expect, uniform_expect, uniform_expect, sum_signedHom_absolute,
+    sum_signedHom_absolute, sum_signedHom_absolute, card_signedHom_cast]
+  exact absoluteHom_fkg C (fun x => F x.1) (fun x => G x.1)
+    (fun _ _ h => hF h) (fun _ _ h => hG h)
+
 end HeightPins
 open HeightPins
+
+/-- Ray–Spinka, Proposition 3.4, for events increasing in the absolute
+heights under the uniform law with zero boundary values. -/
+theorem probability_abs_inter {D : Finset Lattice} [Fintype (Height01 D)]
+    [Nonempty (Height01 D)] (he : EvenBoundary D) (A B : Set (Height01 D))
+    (hA : ∀ x y, (∀ v ∈ D, |extendHeight D x v| ≤ |extendHeight D y v|) → x ∈ A → y ∈ A)
+    (hB : ∀ x y, (∀ v ∈ D, |extendHeight D x v| ≤ |extendHeight D y v|) → x ∈ B → y ∈ B) :
+    let p := PMF.uniformOfFintype (Height01 D)
+    probability p A * probability p B ≤ probability p (A ∩ B) := by
+  let f (x : Height01 D) := planarProfileOfHeight (planarOfHeight01 x)
+  have mono (x y) (h : f x ≤ f y) (v) (hv : v ∈ D) :
+      |extendHeight D x v| ≤ |extendHeight D y v| := by
+    rw [extendHeight, dif_pos hv, extendHeight, dif_pos hv]
+    exact h ⟨v, hv⟩
+  let e := boundaryEquiv he
+  let := admissible_of_equiv e
+  have h₁ := success_eval f A (fun x y h => hA x y (mono x y h))
+  have h₂ := success_eval f B (fun x y h => hB x y (mono x y h))
+  have c := fkg (data D (bd D) ∅) (success f A) (success f B) (success_mono _ _) (success_mono _ _)
+  let g (y : SignedHom (data D (bd D) ∅)) := (absoluteOfSignedHom _ y).1
+  dsimp only
+  rw [transport e A (fun y => success f A (g y)) h₁,
+    transport e B (fun y => success f B (g y)) h₂]
+  refine c.trans (le_of_eq (transport e (A ∩ B) (fun y => (success f A * success f B) (g y)) ?_).symm)
+  intro x
+  change success f A (f x) * success f B (f x) = _
+  rw [h₁, h₂]
+  by_cases hx : x ∈ A <;> simp [hx]
 
 /-- We may release some zero values and raise others from zero to two.
 For an event increasing in the absolute heights, we compare the two
@@ -450,17 +504,7 @@ theorem probability_failure_le_of_exterior {D E : Finset Lattice}
     probability (PMF.uniformOfFintype (Height01 D)) (A ∩ T) ≤
       probability (PMF.uniformOfFintype (Height01 E)) B *
       probability (PMF.uniformOfFintype (Height01 D)) T := by
-  let bdEquiv : Height01 D ≃ Pinned D (bd D) ∅ := {
-    toFun := fun x => ⟨x, by
-      intro v hv
-      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
-      rw [extendHeight, dif_pos w.2]
-      exact height_boundary_zero hD x w hw, by simp⟩
-    invFun := Subtype.val
-    left_inv := fun _ => rfl
-    right_inv := fun _ => rfl }
-  let _ : Nonempty (Pinned D (bd D) ∅) := Nonempty.map bdEquiv inferInstance
-  let e := bdEquiv.trans (equiv hD (Finset.Subset.refl _) (bd_subset D) (Finset.empty_subset _))
+  let e := boundaryEquiv hD
   let := admissible_of_equiv e
   let S := D.filter fun v => EvenVertex v ∧ (v ∉ E ∨ v ∈ bd E)
   let R := {v : ↥(D : Set Lattice) | v.1 ∈ S}

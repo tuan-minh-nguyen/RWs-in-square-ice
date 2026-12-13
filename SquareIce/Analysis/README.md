@@ -36,8 +36,8 @@ moment in [NonzeroTiltTimeHessian.lean](../Probability/NonzeroTiltTimeHessian.le
 For the scale decomposition, see [component signs and potentials](../TorusLimit/README.md).
 We estimate band and cutoff moments in
 [`exists_planarBand_and_cutoff_moment_bounds_of_source`](../Components/Radius/RealPlanarRadiusMoments.lean)
-and prove local mixing under the [Ray–Spinka assumptions](../RaySpinka/README.md) in
-[`conditionalLocalMixing_of_level_loops`](../RaySpinka/Section3ColoringLimit.lean). In
+and prove [local mixing](../RaySpinka/README.md) in
+[`conditionalLocalMixing_of_arm_bound`](../RaySpinka/Section3ColoringLimit.lean). In
 [ShortCellAveraging.lean](Comparison/ShortCellAveraging.lean) we apply local mixing
 to bound the mean square deviation of the average cell matrix from its expectation.
 
@@ -60,9 +60,9 @@ orders of opposite signs in [UnpinnedCircuit.lean](Circuits/UnpinnedCircuit.lean
 
 In [`rectangular_section_six_inputs`](Normalization/RateLimit.lean) we collect the sign, circuit,
 crossing, arm and mixing estimates for the same law. See the [external assumptions](../../README.md#external-assumptions) for the rectangular
-limit, uniqueness of the colouring law, stationarity of the diamond limit, the
-[loop estimate for one annulus](../RaySpinka/Estimates/SurroundingLoop.lean#L52-L56)
-and the two bounds on the unpinned spin law.
+limit, uniqueness of the colouring law, stationarity of the diamond limit
+and the two bounds on the unpinned spin law. From the conditional arm bound
+we [derive the loop estimate for one annulus](../RaySpinka/Estimates/FourCircuits.lean#L110).
 
 | Result | Where to read the proof |
 | --- | --- |

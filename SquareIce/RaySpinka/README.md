@@ -1,43 +1,86 @@
 # Local mixing of proper three-colourings
 
-We prove [Proposition 3.12](../../paper/main.tex#L1503) from one finite
-height estimate, translation invariance of the diamond limit,
+We prove [Proposition 3.12](../../paper/main.tex#L1503) from the conditional
+arm estimate of DKKLM, translation invariance of the diamond limit,
 uniqueness of the stationary colouring law of maximal entropy and the
 rectangular torus limit. We [construct one coupling satisfying both
-conditional estimates](Section3ColoringLimit.lean#L121) in the finite
+conditional estimates](Section3ColoringLimit.lean#L123) in the finite
 exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
 The [manuscript check](../../tests/Manuscript.lean#L70) covers
-[the local mixing proof](Section3ColoringLimit.lean#L135). We also check the
-[loop estimates and the exploration](../../tests/Main.lean#L8-L11) used in
-[Theorem 1.1 and Corollary 1.2](../Analysis/PlanarLocalLimit.lean#L29-L45).
+[the local mixing proof](Section3ColoringLimit.lean#L139). We also check the
+[loop estimates and the exploration](../../tests/Main.lean#L8-L13) used in
+[Theorem 1.1 and Corollary 1.2](../Analysis/PlanarLocalLimit.lean#L29-L43).
 
-## The finite height assumption
+## One surrounding loop
 
 Write $Q_b(z)=z+([-b,b]^2\cap\mathbb Z^2)$ and $Q_b=Q_b(0)$.
 We remove the odd vertices of the internal boundary of $Q_b$ and denote
 the [remaining set](Estimates/SurroundingLoop.lean#L25) by $Q_b^e$.
-We call $(x,y)$ even if $x+y$ is even and odd otherwise. In a domain with
+We call a vertex $(x,y)$ even if $x+y$ is even and odd otherwise. In a domain with
 even internal boundary we take a uniform integer height $h$ with zero
 boundary data and absolute difference one between neighbours.
 
 For $R=2^q\ge 200$, let $H_q$ be the event that a [simple diagonal
 loop](Estimates/LoopDomain.lean#L173) in $Q_{2R}^e$ encloses $Q_R$,
 avoids $Q_R$ and satisfies $|h|\ge 2$ at each of its vertices.
-For some $d>0$ independent of $q$, we [assume](Estimates/SurroundingLoop.lean#L52-L56)
+For the exponent $\beta>0$ in the conditional arm estimate of
+[DKKLM, Theorem 19.7, (342)](https://arxiv.org/html/2603.06268v1#S19.E342),
+we [prove](Estimates/FourCircuits.lean#L110)
 
 $$
-\mathbb P_{Q_{2R}^e}(H_q)\ge 1-e^{-d}.
+\mathbb P_{Q_{2R}^e}(H_q)\ge (1-2^{-\beta})^4.
 $$
 
-This is the estimate for a single annulus in the proof of
-[Ray–Spinka, Lemma 4.7](https://arxiv.org/html/2004.00028v1#S4.Thmthm7).
-We derive the two finite height estimates used in their Proposition 4.1.
+Taking $d=-\log(1-(1-2^{-\beta})^4)>0$, we recover the
+[one-annulus bound](Estimates/SurroundingLoop.lean#L52-L56) used in
+[Ray–Spinka, proof of Lemma 4.7](https://arxiv.org/html/2004.00028v1#S4.Thmthm7).
+
+Write $R=2a$. We cover $Q_{2a}$ by the four squares $Q_a(z)$ with
+$z\in\{-a,a\}^2$. For each $z$ we consider a negative spin circuit
+surrounding $z$ between radii $a+1$ and $2(a+1)$. We denote by $E$ the
+event that every spin on the internal boundary of $Q_{4a}^e$ is positive.
+Since $3a+2\le 4a-2$, the event $E$ is
+[measurable with respect to the spins outside each outer square](Finite/FlatBoundary.lean#L58).
+Taking $m=1$ in (342), we [bound the conditional probability](../DKKLM/Annulus/CircuitTail.lean#L33)
+of each negative circuit from below by $1-2^{-\beta}$.
+
+On $E$ the [boundary height is constant](Finite/FlatBoundary.lean#L201).
+We subtract this value. At every vertex of a negative circuit the resulting
+height has absolute value at least two. Let $A_z$ be the event that there is a
+[finite set enclosing $Q_a(z)$](Geometry/CoveringLoops.lean#L29) inside
+$Q_{2(a+1)}(z)$ whose internal boundary consists of even vertices outside
+$Q_a(z)$ with absolute height at least two. We
+[construct such a set](Geometry/CoveringLoops.lean#L98) from the circuit.
+
+Write $\mathbf P$ for the unpinned plane spin law and $C_z$ for the
+negative circuit event. On a large torus of zero winding, we
+[replace the interior height](Finite/TorusPatch.lean#L69) by an arbitrary
+height with zero boundary data and retain the old centred height.
+From the modified configuration and the old centred height we recover
+the original configuration and the inserted height.
+By counting, then [passing to the limit](Finite/FlatConditional.lean#L178), we obtain
+
+$$
+(1-2^{-\beta})\mathbf P(E)\le\mathbf P(E\cap C_z)
+\le\mathbf P(E)\mathbb P_{Q_{4a}^e}(A_z).
+$$
+
+We [prove positivity of $\mathbf P(E)$](Finite/FlatBoundary.lean#L44) by finite energy.
+Each $A_z$ is increasing in the absolute heights. Using
+[positive association](Coupling/PinComparison.lean#L235) under the uniform
+zero-boundary law, we [bound the joint probability](Estimates/FourCircuits.lean#L56)
+from below by $(1-2^{-\beta})^4$. The boundary of the union of the
+four sets avoids $Q_{2a}$. On this boundary we
+[extract a simple diagonal loop](Geometry/CoveringLoops.lean#L48)
+surrounding $Q_{2a}$.
+
+## The two finite height estimates
 
 * For [Corollary 4.8](https://arxiv.org/html/2004.00028v1#S4.Thmthm8),
   let $D$ be simply connected with even boundary and $Q_{2^{q+u}}\subseteq D$.
-  We [condition on the exterior absolute heights](Coupling/PinComparison.lean#L439)
+  We [condition on the exterior absolute heights](Coupling/PinComparison.lean#L493)
   and compare the next annulus with the zero boundary law on $Q_{2R}^e$.
   Iterating over $u$ annuli and [extracting a loop at level $2$ or $-2$](Estimates/LoopDomain.lean#L179),
   we [bound the probability of no such loop surrounding $Q_R$](Estimates/SurroundingLoop.lean#L93)
@@ -53,9 +96,9 @@ We derive the two finite height estimates used in their Proposition 4.1.
 
 For the second estimate, we cut the path at the [first and last visits](Estimates/DiagonalPath.lean#L112-L144)
 to the boundary of the even box. We keep the event of a path in the
-exterior. For the path inside the box, we first [compare $|2-h|$](Coupling/PinComparison.lean#L400)
+exterior. For the path inside the box, we first [compare $|2-h|$](Coupling/PinComparison.lean#L454)
 after prescribing height two at exterior even sites with no prescribed value.
-We then [compare $|h|$](Coupling/PinComparison.lean#L210) after removing the
+We then [compare $|h|$](Coupling/PinComparison.lean#L264) after removing the
 original zero boundary data and prescribing height two on the boundary
 of the box. By [uniformity inside this boundary](Coupling/PinnedHeight.lean#L132),
 we can work with a fresh height with zero boundary data.
@@ -75,7 +118,7 @@ Starting at level zero, we take the [outermost simple diagonal
 loop](Geometry/OutermostDiagonal.lean#L78) around the origin in the
 current domain whose height differs by two in absolute value from the
 preceding level. We then continue inside this loop. In
-$A=Q_{2^a k}\setminus Q_k$, we [count the loops](Geometry/OutermostDiagonal.lean#L221)
+$A=Q_{2^a k}\setminus Q_k$, we [count the loops](Geometry/OutermostDiagonal.lean#L233)
 that meet $A$ and those contained in $A$. We denote these counts by
 $N'$ and $N$, respectively, starting after the initial boundary.
 
@@ -91,7 +134,7 @@ In the upper bound we allow one additional loop for the initial
 boundary. Counting that boundary can only decrease the probability
 in the lower bound.
 
-For (4.1), we [restart](Estimates/EssentialRestart.lean#L126) at the
+For (4.1), we [restart](Estimates/EssentialRestart.lean#L128) at the
 [first domain missing part of the next dyadic box](Estimates/UpperSteps.lean#L213).
 At a small decrease in the radius of the largest centred box, we
 [locate a crossing](Estimates/CloseLoop.lean#L100) about an exterior
@@ -119,7 +162,7 @@ We [rotate the grid](Geometry/DiagonalCells.lean#L19-L51) and
 [extract a simple cycle of exposed sides](../DCKMO/Geometry/BoundaryCycle.lean#L79)
 around a cell adjacent to the origin. Using [connectivity of the cells
 inside a simple cycle](../DCKMO/Geometry/CycleConnectivity.lean#L349),
-we prove that the extracted loop [encloses every competing loop](Geometry/OutermostDiagonal.lean#L193)
+we prove that the extracted loop [encloses every competing loop](Geometry/OutermostDiagonal.lean#L220)
 at either possible height. We prove [uniqueness of the enclosure, level
 and vertex set](Geometry/OutermostDiagonal.lean#L96). We [compare the successive choices](Estimates/AnnulusCount.lean#L71)
 with the count $N'$.
@@ -189,10 +232,10 @@ and the argument following [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8).
 Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L157),
 we prove the [power bound for disagreement on a box](CitedLocalMixing.lean#L105)
 and [weak convergence on diamonds](Limit/DiamondLimit.lean#L216).
-Assuming [translation invariance](Section3ColoringLimit.lean#L30-L34),
+Assuming [translation invariance](Section3ColoringLimit.lean#L32-L36),
 we prove [maximal entropy](Limit/DiamondMass.lean#L187-L221).
 Using [uniqueness](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35),
-we [identify the limiting colouring law](Section3ColoringLimit.lean#L38)
+we [identify the limiting colouring law](Section3ColoringLimit.lean#L40)
 and deduce local mixing for the rectangular torus limit.
 See Ray–Spinka, [§1](https://arxiv.org/html/2004.00028v1#S1.p5),
 [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2)
@@ -200,13 +243,12 @@ and the [paragraph after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4)
 
 ## Related finite-volume arguments
 
-For the remaining bound in one annulus, see
+For a separate approach to crossing probabilities, see
 [Duminil-Copin, Harel, Laslier, Raoufi and Ray](https://arxiv.org/abs/1911.00092v2),
 §§3–4. We prove a [crossing comparison under planar duality](Geometry/SymmetricQuadRSW.lean#L325),
 [selection of an arc](Geometry/AbsoluteCrossingSelection.lean) and
 [iteration of the renormalisation inequality](Estimates/RenormalizationIteration.lean).
-We still need to prove the uniform lower bound for a surrounding loop
-with zero boundary data.
+The proof above uses the conditional arm bound directly.
 
 For resampling after an adaptive exploration, see
 [AdaptiveDomainMarkov.lean](Exploration/AdaptiveDomainMarkov.lean) and
