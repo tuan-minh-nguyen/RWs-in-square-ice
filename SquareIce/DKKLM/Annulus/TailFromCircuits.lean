@@ -22,6 +22,7 @@ open SquareIce InfiniteVolume OrderedRectangleCrossings
 namespace SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 
 open UnpinnedDKKLM Client EnvironmentCompact Entropy M7
+open UnpinnedDKKLM.FullPlaneConditional
 
 /-- Steps for large arm counts and for the first threshold combine on
 the arrow law. The single-circuit input is on doubled annuli. -/
@@ -364,6 +365,44 @@ theorem exists_rectangularLimit_unpinned_tails_of_dckmo
             ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2)) * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
   obtain ⟨N, δ, hδ, hcircuits⟩ := exists_measure_planeAnnularCircuitEvent_lower_of_dckmo H U hDCKMO
   exact exists_rectangularLimit_unpinned_tails_of_doubling_circuits H U W N hq hq₁ hδ.1 hδ.2 hcross hcircuits
+
+/-- Using DKKLM, arXiv:2603.06268v1, Lemma 19.1 for the aspect-ratio
+`48` rectangles of full width at least two, and the cited DCKMO height
+estimate, we obtain both unpinned tails. -/
+theorem exists_rectangularLimit_unpinned_tails_of_dckmo_and_dkklm_crossings
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hDCKMO : RaySpinka.DCKMOBoundaryPushing.GeneratedApplication.DCKMOGeneratedDomainCircuitInput)
+    {p₀ : ℝ} (hp₀ : p₀ ∈ Ioo (0 : ℝ) 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 2 ≤ n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[rectangleExteriorSigma planeHeight v n d] E →
+        let μ : Measure PlaneSpinState := planeSpinLaw H.law
+        0 < μ E →
+          μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) / μ E ≤
+            ENNReal.ofReal (rectangleRate p₀ ^ k)) :
+    ∃ p β : ℝ, p ∈ Ioo (0 : ℝ) 1 ∧ 0 < β ∧
+      (∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w → ∀ k : ℕ,
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          {ω | 2 * k ≤ realOrderedCrossingCount (planeHeight ω) d a b w ℓ} ≤
+            ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ k)) ∧
+      ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+        ∀ (hshift : r + 1 ≤ R - 1) (k : ℕ) (E : Set PlaneSpinState),
+          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+            ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2)) * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
+  have hp : 0 < rectangleRate p₀ := rectangleRate_pos hp₀.1 hp₀.2
+  refine exists_rectangularLimit_unpinned_tails_of_dckmo H U hDCKMO 1
+    hp (rectangleRate_lt_one hp₀.1) ?_
+  intro v n d k hn E hE
+  let μ : Measure PlaneSpinState := planeSpinLaw H.law
+  change μ (E ∩ _) ≤ ENNReal.ofReal (rectangleRate p₀) ^ k * μ E
+  by_cases hzero : μ E = 0
+  · rw [hzero, mul_zero]
+    exact (measure_mono inter_subset_left).trans_eq hzero
+  · have hsource := hcross v n d k (by omega) E
+      (bufferedCrossingExterior_le_rectangleExterior v n d E hE) (pos_iff_ne_zero.mpr hzero)
+    have h := (ENNReal.div_le_iff hzero (measure_ne_top μ E)).mp hsource
+    simpa only [ENNReal.ofReal_pow hp.le] using h
 
 /-- The DCKMO height estimate and finite energy give one exterior-conditional
 lower bound for both signs at every inner radius at least four. -/

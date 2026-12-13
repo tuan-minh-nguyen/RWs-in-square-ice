@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Plane.EvenSpinFiniteEnergy
-import SquareIce.DKKLM.Spin.E8ArrowLimitClient
-import SquareIce.Components.Crossings.ActualOrderedCrossingStatistics
+import SquareIce.DKKLM.Plane.SpinLimit
 import Mathlib.Algebra.Order.Ring.Pow
 
 set_option autoImplicit false
@@ -209,17 +208,22 @@ theorem exists_rectangularLimit_boundedWidth_crossing_tail
         (H.law : Measure Environment)
             {ω | 2 * m ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ} ≤
           ENNReal.ofReal (q ^ m) := by
-  obtain ⟨P, φ, hφ, hP⟩ := SeqCompactSpace.tendsto_subseq e8Sequence
-  have hmap := map_fst_eq_of_e8Sequence_cluster H U hφ hP
+  let P := planeSpinLaw H.law
+  have hP : Tendsto (e8Sequence ∘ id) atTop (𝓝 P) := by
+    simpa only [Function.comp_id] using tendsto_e8Sequence_planeSpinLaw H U
   obtain ⟨q, hq, hqone, htail⟩ :=
-    exists_exterior_crossing_tail_of_constant_spin hφ.tendsto_atTop hP
+    exists_exterior_crossing_tail_of_constant_spin tendsto_id hP
       (fun s => normalizedHeight s.1) normalizedSpin_constant_of_planeAllPlus N
   refine ⟨q, hq, hqone, fun d a b w ℓ hw hwN hℓ m => ?_⟩
   let A := {ω : Environment | 2 * m ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ}
-  have hA : MeasurableSet A :=
-    measurableSet_le measurable_const (measurable_realOrderedCrossingCount d a b w ℓ)
+  have hproj : (P : Measure PlaneSpinState) (Prod.fst ⁻¹' A) = (H.law : Measure Environment) A := by
+    change (H.law : Measure Environment).prod (uniformGauge : Measure Bool) (Prod.fst ⁻¹' A) = _
+    have hprod : Prod.fst ⁻¹' A = A ×ˢ (univ : Set Bool) := by
+      ext s
+      simp
+    rw [hprod, Measure.prod_prod, measure_univ, mul_one]
   change (H.law : Measure Environment) A ≤ _
-  rw [← hmap, Measure.map_apply measurable_fst hA]
+  rw [← hproj]
   let n := ⌊w⌋₊
   let x := rectangleComparisonCenter d a b w
   have hn : n ≤ N := by

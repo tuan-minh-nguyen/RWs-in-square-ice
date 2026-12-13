@@ -57,7 +57,7 @@ Using the torus limit and [uniqueness of the colouring law of maximal
 entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)
 ([Ray–Spinka, §1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5)), we
 [identify the limiting spin law](Plane/SpinLimit.lean#L84-L97). By finite
-energy we prove [crossing bounds for bounded widths](Plane/BoundedWidthCrossing.lean#L201-L211)
+energy we prove [crossing bounds for bounded widths](Plane/BoundedWidthCrossing.lean#L203)
 and [circuit bounds for bounded radii](Plane/BoundedRadiusArms.lean#L176-L185).
 The constants depend on the cutoffs.
 
@@ -70,7 +70,7 @@ exterior-conditional single-circuit bound for either sign and every inner
 radius $r\ge4$. At large radii we fit the annulus strictly inside the flat
 square, transfer the homogeneous-boundary estimate to the full E8 law, and
 use association to remove the positive boundary condition. At bounded radii
-we use finite energy. [Lean](Annulus/TailFromCircuits.lean#L370) ·
+we use finite energy. [Lean](Annulus/TailFromCircuits.lean#L409) ·
 [DCKMO, Theorem 1.4](https://doi.org/10.4171/jems/1436) ·
 [DKKLM, Corollary 16.6](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault6)
 
@@ -80,7 +80,14 @@ Using two such annuli, we bound the probability of a nested pair with
 opposite signs between the two arm boundaries at $R=2r$.
 [Same-sign circuits](Annulus/AnnularGluing.lean) · [Opposite signs](Annulus/CircuitTail.lean)
 
-Using the cited DCKMO input, the exterior-conditional buffered crossing
-estimate for large widths, and finite energy at bounded scales, we derive
-both unpinned estimates in the form required by the main proofs.
-[Reduction](Annulus/TailFromCircuits.lean#L345)
+Using the cited DCKMO height estimate and [DKKLM, Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1)
+for rectangles of full width at least two and aspect ratio $48$, we derive
+both unpinned tails. For a rectangle of full width $n$, we read the even
+spins outside the wider buffer from those at distance at least $n/5$
+from the rectangle. We use finite energy for the remaining width.
+[Exterior comparison](Crossings/DoublingAnnulusRectangleTail.lean#L56) ·
+[Unpinned tails](Annulus/TailFromCircuits.lean#L372)
+
+The main rectangular-torus declarations still take the two unpinned tails
+as premises. Applying the reduction to the inputs of Section 6 remains
+to be done. [Section 6 inputs](../Analysis/Normalization/RateLimit.lean#L55)

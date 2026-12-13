@@ -17,6 +17,7 @@ the quadratic tail argument.
 open scoped ENNReal BigOperators Topology
 open Filter MeasureTheory Set
 open SquareIce InfiniteVolume OrderedRectangleCrossings DoublingAnnulus
+open SquareIce.UnpinnedDKKLM.FullPlaneConditional
 
 namespace SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
 
@@ -49,6 +50,39 @@ theorem crossingEvenFaces_subset_bufferedCrossingEvenFaces (X : Lattice) (n : �
   intro z hz
   obtain ⟨he, hzR⟩ := mem_crossingEvenFaces.mp hz
   exact mem_bufferedCrossingEvenFaces.mpr ⟨he, Pick.toReal z, hzR, by simp⟩
+
+/-- The exterior of the wider buffer can be read from the even spins
+at distance at least `n / 5` from the rectangle. -/
+theorem bufferedCrossingExterior_le_rectangleExterior (x : Lattice) (n : ℕ) (d : Fin 4) :
+    annulusExteriorSigma (bufferedCrossingEvenFaces x n d) ≤
+      rectangleExteriorSigma planeHeight x n d := by
+  have hne : (crossingRectangle x n d).Nonempty := by
+    have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+    fin_cases d <;>
+      simp only [crossingRectangle, crossingRectangleE, translatedRectangle, nonempty_Icc,
+        Prod.le_def, Prod.fst_add, Prod.snd_add] <;>
+      constructor <;> linarith
+  let S := bufferedCrossingEvenFaces x n d
+  let I := {z : Lattice // EvenFace z ∧ z ∉ S}
+  have hout (z : I) : z.1 ∈ rectangleExteriorSupport x n d := by
+    refine ⟨z.2.1, (Metric.le_infDist hne).mpr ?_⟩
+    intro p hp
+    have hdist : (n : ℝ) < dist (Pick.toReal z.1) p := by
+      refine lt_of_not_ge fun h => z.2.2 ?_
+      exact mem_bufferedCrossingEvenFaces.mpr ⟨z.2.1, p, hp, h⟩
+    exact (div_le_self (Nat.cast_nonneg n) (by norm_num : (1 : ℝ) ≤ 5)).trans hdist.le
+  let readSpin (g : Lattice → ℤ) (z : I) : Bool := decide (g z.1 = 1)
+  have hread : Measurable readSpin := measurable_pi_lambda _ fun z =>
+    (Measurable.of_discrete : Measurable (fun a : ℤ => decide (a = 1))).comp
+      (measurable_pi_apply z.1)
+  have hfactor : exteriorEvenSpinField S = readSpin ∘ rectangleExteriorSpinField planeHeight x n d := by
+    funext s z
+    simp only [Function.comp_apply, readSpin, rectangleExteriorSpinField, maskedEvenSpin,
+      if_pos (hout z), exteriorEvenSpinField, planeSpin]
+  change MeasurableSpace.comap (exteriorEvenSpinField S) _ ≤
+    MeasurableSpace.comap (rectangleExteriorSpinField planeHeight x n d) _
+  rw [hfactor, ← MeasurableSpace.comap_comp]
+  exact MeasurableSpace.comap_mono hread.comap_le
 
 /-- The rectangle and its exterior buffer lie in the outer annular square. -/
 theorem bufferedCrossingEvenFaces_subset_annulusEvenFaces
@@ -276,9 +310,8 @@ theorem exists_unpinned_real_crossing_tail_of_buffered_bound
       rw [← ENNReal.ofReal_pow hq.le]
       exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ hq.le hq' _)
 
-/-- The buffered lattice estimate gives the claimed tail in a real
-rectangle on the arrow marginal. The two source signs account for the
-factor of two. -/
+/-- Using the event with zero gauge, which retains half the arrow mass,
+we transfer the buffered lattice estimate to the anchored height. -/
 theorem measure_realOrderedCrossingCount_le_of_buffered_crossing_tail
     (π : ProbabilityMeasure Environment) {q : ℝ}
     (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
@@ -289,45 +322,23 @@ theorem measure_realOrderedCrossingCount_le_of_buffered_crossing_tail
     (d : Fin 4) {a b w ℓ : ℝ} (hw : 1 ≤ w) (hℓ : ℓ ≤ 48 * w) (k : ℕ) :
     (π : Measure Environment) {ω | 2 * k ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ} ≤
       2 * ENNReal.ofReal q ^ k := by
-  let μ : Measure PlaneSpinState := planeSpinLaw π
   let n := ⌊w⌋₊
   let v := rectangleComparisonCenter d a b w
-  let E := {ω : Environment | 2 * k ≤ realOrderedCrossingCount (normalizedHeight ω) d a b w ℓ}
-  let C (s : ℤ) := {ω : PlaneSpinState | HasOrderedCrossings (planeHeight ω) v n d s (2 * k)}
   have hn : 0 < n := Nat.succ_le_iff.mp (by
     simpa only [Nat.floor_one] using Nat.floor_mono hw : 1 ≤ n)
-  have hE : MeasurableSet E :=
-    measurableSet_le measurable_const (measurable_realOrderedCrossingCount d a b w ℓ)
-  have hsub : Prod.fst ⁻¹' E ⊆ C 1 ∪ C (-1) := by
-    rintro ⟨ω, g⟩ hω
-    have hw₀ : 0 ≤ w := zero_le_one.trans hw
-    have h := (le_realOrderedCrossingCount_iff (normalizedHeight ω) d hw₀ hℓ k).mp hω
-    have hπ := hasOrderedCrossings_of_realRectangle hw₀ hℓ h
-    cases g
-    · left
-      change HasOrderedCrossings (planeHeight (ω, false)) v n d 1 (2 * k)
-      have hh : planeHeight (ω, false) = normalizedHeight ω := by
-        funext z
-        simp [planeHeight, twoGaugeOffset]
-      rw [hh]
-      exact hπ
-    · right
-      have hs (z : Lattice) : evenSpin (planeHeight (ω, true)) z =
-          -evenSpin (normalizedHeight ω) z := evenSpin_add_two _ _
-      exact (hasOrderedCrossings_of_evenSpin_neg hs v n d (-1) (2 * k)).mpr (by rwa [neg_neg])
-  have hpos : μ (C 1) ≤ ENNReal.ofReal q ^ k := by
+  let C := {ω : PlaneSpinState | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}
+  have hpos : (planeSpinLaw π : Measure PlaneSpinState) C ≤ ENNReal.ofReal q ^ k := by
     simpa only [C, univ_inter, measure_univ, mul_one] using hcross v n d k hn univ MeasurableSet.univ
-  have hneg : μ (C (-1)) ≤ ENNReal.ofReal q ^ k := by
-    dsimp only [C]
-    rw [measure_hasOrderedCrossings_neg_one_eq_one_of_spinFlip planeGaugeFlip_involutive
-      (measurePreserving_planeGaugeFlip_planeSpinLaw π) planeHeight evenSpin_planeGaugeFlip]
-    exact hpos
-  change (π : Measure Environment) E ≤ _
-  rw [← map_fst_planeSpinLaw π, Measure.map_apply measurable_fst hE]
-  calc
-    μ (Prod.fst ⁻¹' E) ≤ μ (C 1 ∪ C (-1)) := measure_mono hsub
-    _ ≤ μ (C 1) + μ (C (-1)) := measure_union_le _ _
-    _ ≤ _ := by rw [two_mul]; exact add_le_add hpos hneg
+  refine (measure_le_two_mul_planeSpinLaw π (B := C) ?_).trans (mul_le_mul_right hpos 2)
+  intro ω hω
+  have hw₀ : 0 ≤ w := zero_le_one.trans hw
+  have h := (le_realOrderedCrossingCount_iff (normalizedHeight ω) d hw₀ hℓ k).mp hω
+  change HasOrderedCrossings (planeHeight (ω, false)) v n d 1 (2 * k)
+  have hh : planeHeight (ω, false) = normalizedHeight ω := by
+    funext z
+    simp [planeHeight]
+  rw [hh]
+  exact hasOrderedCrossings_of_realRectangle hw₀ hℓ h
 
 /-- Reduction of the quadratic estimate on the arrow law to a uniform
 crossing tail and a uniformly positive chance of a zero count on each

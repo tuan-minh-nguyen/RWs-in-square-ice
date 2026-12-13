@@ -499,13 +499,38 @@ private lemma squareEvenBoundaryVertex_adjacent_succ (a m i : ℤ)
   dsimp only [squareEvenBoundaryVertex]
   split_ifs <;> dsimp only <;> simp only [abs_eq (by decide : (0 : ℤ) ≤ 1)] <;> omega
 
-set_option maxHeartbeats 2000000 in
 private lemma squareEvenBoundaryVertex_inj (a m : ℤ)
     (hodd : m % 2 = 1) {i j : ℤ} (hi : 0 ≤ i) (hi' : i < 4 * m + 2)
     (hj : 0 ≤ j) (hj' : j < 4 * m + 2)
     (he : squareEvenBoundaryVertex a m i = squareEvenBoundaryVertex a m j) : i = j := by
-  dsimp only [squareEvenBoundaryVertex] at he
-  split_ifs at he <;> simp only [Prod.mk.injEq] at he <;> omega
+  -- The side and its varying entry determine the index.
+  let index (v : Lattice) : ℤ :=
+    if v.2 ≤ a ∧ v.1 ≤ a + m then v.1 - a
+    else if a + m ≤ v.1 ∧ v.2 < a + m then (m + 1) + (v.2 - a)
+    else if a + m ≤ v.2 ∧ a ≤ v.1 then (2 * m + 1) + (a + m - v.1)
+    else (3 * m + 2) + (a + m - v.2)
+  have index_vertex (k : ℤ) (hk : 0 ≤ k) (hk' : k < 4 * m + 2) :
+      index (squareEvenBoundaryVertex a m k) = k := by
+    have hm : 0 < m := by omega
+    dsimp only [squareEvenBoundaryVertex]
+    split
+    · simp only [index]
+      rw [if_pos (by split <;> omega)]
+      omega
+    · split
+      · simp only [index]
+        rw [if_neg (by split <;> omega), if_pos (by split <;> omega)]
+        omega
+      · split
+        · simp only [index]
+          rw [if_neg (by split <;> omega), if_neg (by split <;> omega),
+            if_pos (by split <;> omega)]
+          omega
+        · simp only [index]
+          rw [if_neg (by split <;> omega), if_neg (by split <;> omega),
+            if_neg (by split <;> omega)]
+          omega
+  simpa only [index_vertex i hi hi', index_vertex j hj hj'] using congrArg index he
 
 /-- The explicit closed even circuit with diagonal unit steps. -/
 def squareEvenBoundaryWalk (a : ℤ) (m : ℕ) : List Lattice :=
