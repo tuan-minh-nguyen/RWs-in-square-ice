@@ -3,6 +3,8 @@ Following Section 2 of the manuscript, we construct the quenched jump chain
 on the full plane. Each outgoing edge has rate one. We compute the laws of
 finite paths and the one-step transition of the environment seen from the walk.
 -/
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 import SquareIce.InfiniteVolume.LocalOperators
 import SquareIce.Probability.PoissonClock
 import Mathlib.Probability.ProbabilityMassFunction.Integrals

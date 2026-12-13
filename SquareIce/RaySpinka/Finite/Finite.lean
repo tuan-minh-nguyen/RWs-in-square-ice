@@ -1,3 +1,4 @@
+import Mathlib.Probability.Distributions.Uniform
 import SquareIce.HeightColoring
 
 /-!

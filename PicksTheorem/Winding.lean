@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Order.Monoid.Prod
 public import PicksTheorem.Defs
 
 @[expose] public section

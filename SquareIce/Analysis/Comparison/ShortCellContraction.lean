@@ -207,18 +207,18 @@ theorem exists_planar_fixedCutoff_energy_contraction :
   rw [hratio] at hcontraction
   change energy U ≤ θ * energy Q + C * ε ^ 2 * ‖p‖ ^ 2 + _ at hcontraction
   refine hcontraction.trans ?_
-  have hMnorm' : 1 + Real.sqrt (∫ ω, ‖A ω‖ ^ 2 ∂law D) ≤ 2 + ε := by linarith
+  have hMnorm' : 1 + Real.sqrt (∫ ω, ‖A ω‖ ^ 2 ∂law D) ≤ 2 + ε := by linarith only [hMnorm]
   gcongr
 
 private theorem log_pow_le {s : ℝ} (hs : 1 ≤ s) {k : ℕ} (hk : k ≠ 0) :
     Real.log s ^ k ≤ (k : ℝ) ^ k * s := by
   have hk₀ : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
-  have h := Real.log_le_rpow_div (by linarith : 0 ≤ s) (inv_pos.mpr hk₀)
+  have h := Real.log_le_rpow_div (zero_le_one.trans hs : 0 ≤ s) (inv_pos.mpr hk₀)
   calc
     _ ≤ (s ^ (k : ℝ)⁻¹ / (k : ℝ)⁻¹) ^ k := pow_le_pow_left₀ (Real.log_nonneg hs) h k
     _ = _ := by
       rw [div_inv_eq_mul, mul_pow, ← Real.rpow_natCast (s ^ (k : ℝ)⁻¹),
-        ← Real.rpow_mul (by linarith : 0 ≤ s), inv_mul_cancel₀ hk₀.ne', Real.rpow_one, mul_comm]
+        ← Real.rpow_mul (zero_le_one.trans hs : 0 ≤ s), inv_mul_cancel₀ hk₀.ne', Real.rpow_one, mul_comm]
 
 /-- The two conclusions of the short comparison follow from the initial
 energy, the new second moments and the simultaneous probability bound. -/
@@ -257,7 +257,7 @@ theorem exists_planar_short_comparison_of_bounds {A : ℝ} (hA : 0 < A) :
   let d₀ := min d₁ (1 / 4)
   let S := max S₁ (Real.exp 1)
   refine ⟨b₀, C, d₀, S, (1 + θ) / 2, hb₀, hC₀.trans_le (le_max_left _ _),
-    lt_min hd₁ (by norm_num), min_le_right _ _, le_max_right _ _, by linarith, by linarith, ?_⟩
+    lt_min hd₁ (by norm_num), min_le_right _ _, le_max_right _ _, by linarith only [hθ], by linarith only [hθ₁], ?_⟩
   intro D L K hK N M k r hN hM hk hr ν s d a b hν hνs hS hd hd₀ hNbig hMbig hdiv hNpow
     U Q V g hν₀ t G hG hprob hgood hnorm hheight hinit hmean
   have hs₀ := hν₀.trans_le hνs
@@ -296,14 +296,14 @@ theorem exists_planar_short_comparison_of_bounds {A : ℝ} (hA : 0 < A) :
       have h₃ : 1 ≤ s ^ 3 := one_le_pow₀ hs₁
       calc
         _ ≤ 1 + 1 * (A * s ^ 3) := by gcongr
-        _ ≤ _ := by nlinarith only [h₃]
+        _ ≤ _ := by linarith only [h₃]
     refine (mul_le_mul hNinv hH' (by positivity) (by positivity)).trans_eq ?_
     field_simp [hs₀.ne']
   have htail : Real.sqrt ((law D).real Gᶜ) ≤ (1 + A) * s⁻¹ ^ 2 := by
     apply (Real.sqrt_le_iff).2
     refine ⟨by positivity, hprob.trans ?_⟩
     rw [mul_pow, ← pow_mul]
-    have ha : A ≤ (1 + A) ^ 2 := by nlinarith only [hA.le, sq_nonneg A]
+    have ha : A ≤ (1 + A) ^ 2 := by linarith only [hA.le, sq_nonneg A]
     exact mul_le_mul ha (pow_le_pow_of_le_one (by positivity) hinv (by decide : 2 * 2 ≤ 12))
       (by positivity) (by positivity)
   have hεmax : ε ≤ 5 * A := by
@@ -313,7 +313,7 @@ theorem exists_planar_short_comparison_of_bounds {A : ℝ} (hA : 0 < A) :
       exact (div_le_iff₀ hs₀).2 h
     have hd₄ := hd₀.trans (min_le_right _ _)
     dsimp only [ε]
-    nlinarith only [mul_le_mul_of_nonneg_left (add_le_add hd₄ hl) hA.le, hA.le]
+    linarith only [mul_le_mul_of_nonneg_left (add_le_add hd₄ hl) hA.le, hA.le]
   have hεsq : ε ^ 2 ≤ (54 * A ^ 2) * (d ^ 2 + Real.log s / s) := by
     have hlog3 : Real.log s ^ 3 ≤ 27 * s := by
       have h := log_pow_le hs₁ (k := 3) (by decide)
@@ -323,12 +323,12 @@ theorem exists_planar_short_comparison_of_bounds {A : ℝ} (hA : 0 < A) :
       have h := mul_le_mul_of_nonneg_right ((div_le_iff₀ hs₀).2 hlog3)
         (show 0 ≤ Real.log s / s by positivity)
       exact (show (Real.log s ^ 2 / s) ^ 2 = (Real.log s ^ 3 / s) * (Real.log s / s) by ring).le.trans h
-    have h₀ : (d + Real.log s ^ 2 / s) ^ 2 ≤ 2 * (d ^ 2 + (Real.log s ^ 2 / s) ^ 2) := by
-      nlinarith [sq_nonneg (d - Real.log s ^ 2 / s)]
+    have h₀ : (d + Real.log s ^ 2 / s) ^ 2 ≤ 2 * (d ^ 2 + (Real.log s ^ 2 / s) ^ 2) :=
+      add_sq_le
     rw [show ε = A * (d + Real.log s ^ 2 / s) from rfl, mul_pow]
     refine (mul_le_mul_of_nonneg_left h₀ (sq_nonneg A)).trans ?_
     have h := mul_le_mul_of_nonneg_left hf (show 0 ≤ 2 * A ^ 2 by positivity)
-    nlinarith only [h, mul_nonneg (sq_nonneg A) (sq_nonneg d)]
+    linarith only [h, mul_nonneg (sq_nonneg A) (sq_nonneg d)]
   have hrem : (N : ℝ)⁻¹ * (1 + ν⁻¹ * H) + Real.sqrt ((law D).real Gᶜ) ≤
       (10 * (1 + A)) * (Real.log s / s) := by
     have hsinv : s⁻¹ ^ 2 ≤ Real.log s / s := by
@@ -346,13 +346,13 @@ theorem exists_planar_short_comparison_of_bounds {A : ℝ} (hA : 0 < A) :
     refine hex.trans ?_
     have h₁ := mul_le_mul_of_nonneg_left hi hθ.le
     have h₂ := mul_le_mul_of_nonneg_left hεsq hC₀.le
-    have h₃ := mul_le_mul (by linarith only [hεmax] : 2 + ε ≤ 2 + 5 * A) hrem
+    have h₃ := mul_le_mul (add_le_add_right hεmax 2) hrem
       (by positivity : 0 ≤ (N : ℝ)⁻¹ * (1 + ν⁻¹ * H) + Real.sqrt ((law D).real Gᶜ)) (by positivity)
     have h₄ := mul_le_mul_of_nonneg_left h₃ hC₀.le
     have h₅ := mul_le_mul_of_nonneg_right hθ₁.le (show 0 ≤ A * (Real.log s / s) by positivity)
     have h₆ : 0 ≤ (A + C₀ * (2 + 5 * A) * (10 * (1 + A))) * d ^ 2 := by positivity
     dsimp only [Ce]
-    nlinarith only [h₁, h₂, h₄, h₅, h₆]
+    linarith only [h₁, h₂, h₄, h₅, h₆]
   obtain ⟨hd', hs'⟩ := halg ((le_max_left _ _).trans hS) hd (hd₀.trans (min_le_left _ _)) hb hbal
   have hCd : 4 * Ce ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCs : 2 * A ≤ C := (le_max_right _ _).trans (le_max_right _ _)
@@ -414,7 +414,7 @@ theorem exists_planar_short_comparison_of_scales
   have hBh' : 0 < Bh := zero_lt_one.trans_le hBh
   have hconst : 0 ≤ (1 + Ah) * (16 * Bh * C₄) * C₄ ^ 2 := by positivity
   let A := 1 + Cₘ + Cg + Ci + (1 + Ah) * (16 * Bh * C₄) * C₄ ^ 2
-  have hA : 1 ≤ A := by dsimp only [A]; linarith
+  have hA : 1 ≤ A := by dsimp only [A]; linarith only [hCₘ, hCg, hCi, hconst]
   obtain ⟨b₀, C, d₀, s₁, θ, hb₀, hC, hd₀, hd₄, hs₁, hθ, hθ₁, hfinal⟩ :=
     exists_planar_short_comparison_of_bounds (zero_lt_one.trans_le hA)
   have hsmall := (isLittleO_log_rpow_rpow_atTop (s := 1) 3 (by norm_num)).def
@@ -447,7 +447,7 @@ theorem exists_planar_short_comparison_of_scales
   have hcap : (CH * Real.log s ^ 3) / s + (CH * Real.log s ^ 3) ^ 2 / s ^ 2 ≤ 1 / 1000 := by
     have hh := hs₂ s (((le_max_left _ _).trans (le_max_right _ _)).trans hs₀)
     have h3 : Real.log s ^ (3 : ℝ) = Real.log s ^ (3 : ℕ) := Real.rpow_natCast _ 3
-    have hnonneg : 0 ≤ Real.log s ^ (3 : ℕ) := pow_nonneg (by linarith) _
+    have hnonneg : 0 ≤ Real.log s ^ (3 : ℕ) := pow_nonneg (zero_le_one.trans hlog) _
     simp only [Real.rpow_one, h3, Real.norm_eq_abs, abs_of_pos hsp, abs_of_nonneg hnonneg] at hh
     have hbound : CH * Real.log s ^ 3 / s ≤ 1 / 2000 := by
       apply (div_le_iff₀ hsp).2
@@ -456,7 +456,7 @@ theorem exists_planar_short_comparison_of_scales
         _ = _ := by field_simp [hCH.ne']
     have hnon : 0 ≤ CH * Real.log s ^ 3 / s := by positivity
     rw [← div_pow]
-    nlinarith only [hbound, pow_le_pow_left₀ hnon hbound 2]
+    linarith only [hbound, pow_le_pow_left₀ hnon hbound 2]
   have hgrid {j : ℕ} (hj : j ≤ N * M * k) :
       9 + Real.logb 2 (2 + (j : ℝ) ^ 2) ≤ C₂ * Real.log s := by
     have h : Real.logb 2 (2 + (j : ℝ) ^ 2) ≤ Real.logb 2 (2 + ((N*M*k : ℕ) : ℝ) ^ 2) := by
@@ -482,9 +482,9 @@ theorem exists_planar_short_comparison_of_scales
     hRlog hr₄ hrR hJ (hgrid hgk) hrlog hLgrid hratio hβ hsize hobs hpow hcard hwidth hold
   have hGm (ω : Ω) (hω : ω ∈ G) :=
     planar_nested_restrict_matrix_le_four hN hM hk hr hRL hK' hν₀ hsp ht hts hd hdq hcap (ω := ω) hω
-  have hCmom : Cₘ ≤ A := by dsimp only [A]; linarith
-  have hCprob : Cg ≤ A := by dsimp only [A]; linarith
-  have hCinit : Ci ≤ A := by dsimp only [A]; linarith
+  have hCmom : Cₘ ≤ A := by dsimp only [A]; linarith only [hCₘ, hCg, hCi, hconst]
+  have hCprob : Cg ≤ A := by dsimp only [A]; linarith only [hCₘ, hCg, hCi, hconst]
+  have hCinit : Ci ≤ A := by dsimp only [A]; linarith only [hCₘ, hCg, hCi, hconst]
   have hAll (j : ℕ) (hj : 0 < j) (hjo : Odd j) (hjk : k ≤ j) (hjP : j ≤ P*k) :
       let W := largeSquare j r hj hr
       lpNorm (fun ω => normalizedCellMatrix4 W ((cellData I K' hI W 0).toFun ω) ν hν₀ t - 1) 2 (law D) ≤
@@ -494,7 +494,7 @@ theorem exists_planar_short_comparison_of_scales
     refine hh.trans ?_
     calc
       _ ≤ d / 2 + A * (Real.log s ^ 2 / s) := by gcongr
-      _ ≤ _ := by nlinarith only [mul_nonneg (show 0 ≤ A - 1 / 2 by linarith) hd]
+      _ ≤ _ := by linarith only [mul_nonneg (show 0 ≤ A - 1 / 2 by linarith only [hA]) hd]
   let Vmid := smallSquare (M * (k*r)) (Nat.mul_pos hM hkr)
   have hv : Vmid = largeSquare (M*k) r hMk hr := by
     dsimp only [Vmid, smallSquare, largeSquare]
@@ -516,7 +516,8 @@ theorem exists_planar_short_comparison_of_scales
         Ah * (Bh * (1 + Real.log (2 + L))) ^ p * ((2*p).factorial : ℝ) :=
     (hmomh p hp).2 L (hR.trans hRL) K' hK' w
   have hLlog₀ : 0 < 1 + Real.log (2 + L) := by
-    linarith [Real.log_nonneg (by linarith [hR.trans hRL] : 1 ≤ 2 + L)]
+    exact add_pos_of_pos_of_nonneg zero_lt_one
+      (Real.log_nonneg (by linarith only [hR.trans hRL] : 1 ≤ 2 + L))
   have hHm := integral_planarCellHeightMaximum_sq_le D U 0 hK' hAh.le
     (B := Bh * (1 + Real.log (2 + L))) (by positivity) (fun w p hp => hcumul p hp w)
   dsimp only at hHm
@@ -525,11 +526,11 @@ theorem exists_planar_short_comparison_of_scales
   rw [heu] at hHm
   have hheight : (∫ ω, cellHeightMaximum U ((cellData I K' hI U 0).toFun ω) ^ 2 ∂law D) ≤ (A * s ^ 3) ^ 2 := by
     have hl : 0 ≤ 2 + Real.logb 2 (2 + ((N * (M * (k*r)) : ℕ) : ℝ) ^ 2) := by
-      linarith [Real.logb_nonneg (by norm_num : (1 : ℝ) < 2)
-        (show 1 ≤ 2 + ((N * (M * (k*r)) : ℕ) : ℝ) ^ 2 by nlinarith)]
+      exact add_nonneg (by norm_num) (Real.logb_nonneg (by norm_num : (1 : ℝ) < 2)
+        (le_add_of_le_of_nonneg (by norm_num) (sq_nonneg _)))
     have hcoef : (1 + Ah) * (16 * Bh * C₄) * C₄ ^ 2 ≤ A ^ 2 := by
       refine le_trans ?_ (le_self_pow₀ hA (by decide : 2 ≠ 0))
-      dsimp only [A]; linarith
+      dsimp only [A]; linarith only [hCₘ, hCg, hCi]
     refine hHm.trans ?_
     calc
       _ ≤ (1 + Ah) * (16 * (Bh * (C₄ * s ^ 2))) * (C₄ * s ^ 2) ^ 2 := by gcongr

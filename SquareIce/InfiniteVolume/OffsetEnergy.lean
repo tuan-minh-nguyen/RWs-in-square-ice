@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import SquareIce.InfiniteVolume.StationaryCellFlux
 import SquareIce.Analysis.FiniteCell.CellEnergyResidual
 

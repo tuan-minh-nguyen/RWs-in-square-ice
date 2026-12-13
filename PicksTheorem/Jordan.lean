@@ -1,5 +1,10 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Topology.LocallyConstant.Basic
 public import PicksTheorem.Winding
 
 @[expose] public section

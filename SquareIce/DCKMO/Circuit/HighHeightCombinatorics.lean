@@ -1,4 +1,10 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Int.ConditionallyCompleteOrder
+import Mathlib.Data.Int.SuccPred
+import Mathlib.SetTheory.Cardinal.Finite
 
 set_option warningAsError true
 

@@ -106,12 +106,7 @@ lemma coeFn_streamTranslateLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (z : Lattice)
 
 lemma streamTranslateLp_two (z : Lattice) :
     (streamTranslateLp D 2 z).toContinuousLinearMap = D.translateL z := by
-  apply ContinuousLinearMap.ext
-  intro v
-  change streamTranslateLp D 2 z v = D.translateL z v
-  apply Lp.ext
-  filter_upwards [coeFn_streamTranslateLp D 2 z v, D.coeFn_translateL z v] with ω h₁ h₂
-  rw [h₁, h₂]
+  rfl
 
 lemma streamTranslateLp_comp (p : ℝ≥0∞) [Fact (1 ≤ p)] (z w : Lattice)
     (v : Lp ℂ p D.π) :
@@ -193,55 +188,40 @@ lemma sqrtTwo_mul_faceScale :
 lemma streamDplus_eq_components (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p D.π) :
     streamDplusLp D p v = (Real.sqrt 2 : ℂ) •
       (streamComponentLp D p 0 v + streamComponentLp D p 1 v) := by
-  simp only [streamDplusLp, streamComponentLp_zero, streamComponentLp_one,
-    sub_apply, smul_sub, smul_add, ContinuousLinearMap.id_apply,
-    LinearIsometry.coe_toContinuousLinearMap, smul_smul,
-    sqrtTwo_mul_faceScale, one_smul]
-  rw [← streamTranslateLp_comp D p (step 0) (step 1) v]
-  module
+  rw [streamComponentLp_zero, streamComponentLp_one, smul_add, smul_smul, smul_smul,
+    sqrtTwo_mul_faceScale, one_smul, one_smul, add_comm (_ - _) (_ - _), sub_add_sub_cancel]
+  rfl
 
 /-- The diagonal minus difference is a fixed sum of two signed face components. -/
 lemma streamDminus_eq_components (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p D.π) :
     streamDminusLp D p v = (Real.sqrt 2 : ℂ) •
       (streamComponentLp D p 2 v + streamComponentLp D p 1 v) := by
-  simp only [streamDminusLp, streamComponentLp_two, streamComponentLp_one,
-    sub_apply, smul_sub, smul_add,
-    LinearIsometry.coe_toContinuousLinearMap, smul_smul,
-    mul_neg, sqrtTwo_mul_faceScale, one_smul]
-  rw [← streamTranslateLp_comp D p (step 0) (step 1) v]
-  module
+  rw [streamComponentLp_two, streamComponentLp_one, smul_add, smul_smul, smul_smul,
+    mul_neg, sqrtTwo_mul_faceScale, neg_smul, one_smul, one_smul,
+    neg_sub, sub_add_sub_cancel]
+  rfl
+
+private lemma norm_streamComponent_pair_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p D.π)
+    (i j : Fin 4) (hij : i ≠ j) :
+    ‖(Real.sqrt 2 : ℂ) • (streamComponentLp D p i v + streamComponentLp D p j v)‖ ≤
+      Real.sqrt 2 * streamGradientNorm D p v := by
+  rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
+  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
+  refine (norm_add_le _ _).trans ?_
+  have h := Finset.sum_le_sum_of_subset_of_nonneg
+    (f := fun k => ‖streamComponentLp D p k v‖)
+    (Finset.subset_univ ({i, j} : Finset (Fin 4))) (fun _ _ _ => norm_nonneg _)
+  rwa [Finset.sum_pair hij] at h
 
 lemma norm_streamDplus_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p D.π) :
     ‖streamDplusLp D p v‖ ≤ Real.sqrt 2 * streamGradientNorm D p v := by
   rw [streamDplus_eq_components]
-  calc
-    _ ≤ ‖(Real.sqrt 2 : ℂ)‖ * ‖streamComponentLp D p 0 v + streamComponentLp D p 1 v‖ :=
-      norm_smul_le _ _
-    _ ≤ Real.sqrt 2 * (‖streamComponentLp D p 0 v‖ + ‖streamComponentLp D p 1 v‖) := by
-      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-      gcongr
-      exact norm_add_le _ _
-    _ ≤ Real.sqrt 2 * streamGradientNorm D p v := by
-      gcongr
-      rw [streamGradientNorm, Fin.sum_univ_four]
-      linarith [norm_nonneg (streamComponentLp D p 2 v),
-        norm_nonneg (streamComponentLp D p 3 v)]
+  exact norm_streamComponent_pair_le D p v 0 1 (by decide)
 
 lemma norm_streamDminus_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (v : Lp ℂ p D.π) :
     ‖streamDminusLp D p v‖ ≤ Real.sqrt 2 * streamGradientNorm D p v := by
   rw [streamDminus_eq_components]
-  calc
-    _ ≤ ‖(Real.sqrt 2 : ℂ)‖ * ‖streamComponentLp D p 2 v + streamComponentLp D p 1 v‖ :=
-      norm_smul_le _ _
-    _ ≤ Real.sqrt 2 * (‖streamComponentLp D p 2 v‖ + ‖streamComponentLp D p 1 v‖) := by
-      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-      gcongr
-      exact norm_add_le _ _
-    _ ≤ Real.sqrt 2 * streamGradientNorm D p v := by
-      gcongr
-      rw [streamGradientNorm, Fin.sum_univ_four]
-      linarith [norm_nonneg (streamComponentLp D p 0 v),
-        norm_nonneg (streamComponentLp D p 3 v)]
+  exact norm_streamComponent_pair_le D p v 2 1 (by decide)
 
 /-- The canonical `L²` representative of an `L⁴` observable on a probability space. -/
 noncomputable def fourToTwo (u : Lp ℂ 4 D.π) : D.H :=
@@ -335,7 +315,7 @@ theorem streamOperator_skewAdjoint (ψ : StreamBoundedFace D) :
   rw [IsSelfAdjoint, ContinuousLinearMap.star_eq_adjoint] at hM
   simp only [streamOperator, map_sub, ContinuousLinearMap.adjoint_comp,
     ContinuousLinearMap.adjoint_adjoint, hM, ContinuousLinearMap.comp_assoc]
-  abel
+  rw [neg_sub]
 
 lemma streamOperator_skew_inner (ψ : StreamBoundedFace D) (g u : D.H) :
     ⟪g, streamOperator D ψ u⟫_ℂ = -⟪streamOperator D ψ g, u⟫_ℂ := by
@@ -368,7 +348,7 @@ theorem streamOperator_shift (ψ : StreamBoundedFace D) (c : ℝ) :
     ContinuousLinearMap.smul_comp,
     ContinuousLinearMap.id_comp]
   rw [streamDiagonal_adjoint_comm]
-  module
+  rw [add_sub_add_right_eq_sub]
 
 end
 end SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
@@ -471,57 +451,40 @@ theorem abs_re_inner_streamOperator_le_raw (ψ : StreamBoundedFace D)
     |re ⟪g, streamOperator D ψ (fourToTwo D u)⟫_ℂ| ≤
       ‖streamDminusLp D 2 g‖ * (‖ψ.toLp 4‖ * ‖streamDplusLp D 4 u‖) +
       ‖streamDplusLp D 2 g‖ * (‖ψ.toLp 4‖ * ‖streamDminusLp D 4 u‖) := by
-  rw [inner_streamOperator]
-  have h₁ : ‖⟪streamDminusLp D 2 g,
-      streamProductFour D (ψ.toLp 4) (streamDplusLp D 4 u)⟫_ℂ‖ ≤
-      ‖streamDminusLp D 2 g‖ * (‖ψ.toLp 4‖ * ‖streamDplusLp D 4 u‖) := by
-    calc
-      _ ≤ ‖streamDminusLp D 2 g‖ *
-          ‖streamProductFour D (ψ.toLp 4) (streamDplusLp D 4 u)‖ := norm_inner_le_norm _ _
-      _ ≤ _ := by
-        gcongr
-        exact norm_streamProductFour_le D _ _
-  have h₂ : ‖⟪streamDplusLp D 2 g,
-      streamProductFour D (ψ.toLp 4) (streamDminusLp D 4 u)⟫_ℂ‖ ≤
-      ‖streamDplusLp D 2 g‖ * (‖ψ.toLp 4‖ * ‖streamDminusLp D 4 u‖) := by
-    calc
-      _ ≤ ‖streamDplusLp D 2 g‖ *
-          ‖streamProductFour D (ψ.toLp 4) (streamDminusLp D 4 u)‖ := norm_inner_le_norm _ _
-      _ ≤ _ := by
-        gcongr
-        exact norm_streamProductFour_le D _ _
-  rw [mulFace_Dplus_four, mulFace_Dminus_four]
-  calc
-    |re (⟪streamDminusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDplusLp D 4 u)⟫_ℂ -
-        ⟪streamDplusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDminusLp D 4 u)⟫_ℂ)|
-        ≤ ‖⟪streamDminusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDplusLp D 4 u)⟫_ℂ -
-        ⟪streamDplusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDminusLp D 4 u)⟫_ℂ‖ :=
-      RCLike.abs_re_le_norm _
-    _ ≤ ‖⟪streamDminusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDplusLp D 4 u)⟫_ℂ‖ +
-        ‖⟪streamDplusLp D 2 g,
-          streamProductFour D (ψ.toLp 4) (streamDminusLp D 4 u)⟫_ℂ‖ := norm_sub_le _ _
-    _ ≤ _ := add_le_add h₁ h₂
+  have h (w : D.H) (a : Lp ℂ 4 D.π) :
+      ‖⟪w, streamProductFour D (ψ.toLp 4) a⟫_ℂ‖ ≤ ‖w‖ * (‖ψ.toLp 4‖ * ‖a‖) :=
+    (norm_inner_le_norm _ _).trans
+      (mul_le_mul_of_nonneg_left (norm_streamProductFour_le D _ _) (norm_nonneg _))
+  rw [inner_streamOperator, mulFace_Dplus_four, mulFace_Dminus_four]
+  exact (RCLike.abs_re_le_norm _).trans
+    ((norm_sub_le _ _).trans (add_le_add (h _ _) (h _ _)))
 
 lemma streamComponentLp_eq_stationary_component (k : Fin 4) (v : D.H) :
     streamComponentLp D 2 k v = D.component k v := by
-  fin_cases k <;>
-    simp [streamComponentLp, StationaryModel.component, StationaryModel.difference,
-      streamTranslateLp_two, D.translateL_comp]
+  fin_cases k
+  · rfl
+  · change _ = (SquareIce.Stream.faceScale : ℂ) •
+      D.translateL (step 0) (D.translateL (step 1) v - v)
+    rw [map_sub, D.translateL_apply_translateL]
+    rfl
+  · change _ = (-(SquareIce.Stream.faceScale : ℂ)) •
+      D.translateL (step 1) (D.translateL (step 0) v - v)
+    rw [map_sub, D.translateL_apply_translateL, add_comm (step 1) (step 0)]
+    rfl
+  · rfl
 
 lemma faceMap_component_norm_le (k : Fin 4) (v : D.H) : ‖D.component k v‖ ≤ ‖D.faceMap v‖ := by
   simpa only [D.faceMap_apply] using PiLp.norm_apply_le (D.faceMap v) k
 
 lemma streamGradientNorm_two_le_four_faceMap (v : D.H) :
     streamGradientNorm D 2 v ≤ 4 * ‖D.faceMap v‖ := by
-  rw [streamGradientNorm, Fin.sum_univ_four]
-  simp_rw [streamComponentLp_eq_stationary_component]
-  linarith [faceMap_component_norm_le D 0 v, faceMap_component_norm_le D 1 v,
-    faceMap_component_norm_le D 2 v, faceMap_component_norm_le D 3 v]
+  calc
+    _ ≤ ∑ _ : Fin 4, ‖D.faceMap v‖ := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [streamComponentLp_eq_stationary_component]
+      exact faceMap_component_norm_le D i v
+    _ = _ := by simp [nsmul_eq_mul]
 
 /-- First weak stream estimate, with explicit constants and no independence premise. -/
 theorem abs_re_inner_streamOperator_le_first (ψ : StreamBoundedFace D)
@@ -534,22 +497,21 @@ theorem abs_re_inner_streamOperator_le_first (ψ : StreamBoundedFace D)
   have hp2 := norm_streamDplus_le D 2 g
   have hm2 := norm_streamDminus_le D 2 g
   have hgrad := streamGradientNorm_two_le_four_faceMap D g
-  have hψ : 0 ≤ ‖ψ.toLp 4‖ := norm_nonneg _
-  have hG4 : 0 ≤ streamGradientNorm D 4 u := streamGradientNorm_nonneg D 4 u
-  have hf : 0 ≤ ‖D.faceMap g‖ := norm_nonneg _
+  have hterm {x y : ℝ} (hx : x ≤ Real.sqrt 2 * streamGradientNorm D 2 g)
+      (hy : y ≤ Real.sqrt 2 * streamGradientNorm D 4 u)
+      (hy₀ : 0 ≤ y) :
+      x * (‖ψ.toLp 4‖ * y) ≤ (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) *
+        (‖ψ.toLp 4‖ * (Real.sqrt 2 * streamGradientNorm D 4 u)) :=
+    mul_le_mul (hx.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _)))
+      (mul_le_mul_of_nonneg_left hy (norm_nonneg _)) (mul_nonneg (norm_nonneg _) hy₀)
+      (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by norm_num) (norm_nonneg _)))
   calc
     _ ≤ _ := hraw
     _ ≤ (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) *
           (‖ψ.toLp 4‖ * (Real.sqrt 2 * streamGradientNorm D 4 u)) +
         (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) *
           (‖ψ.toLp 4‖ * (Real.sqrt 2 * streamGradientNorm D 4 u)) := by
-      have hpsqrt : ‖streamDplusLp D 4 u‖ ≤ Real.sqrt 2 * streamGradientNorm D 4 u := hp4
-      have hmsqrt : ‖streamDminusLp D 4 u‖ ≤ Real.sqrt 2 * streamGradientNorm D 4 u := hm4
-      have hpleft : ‖streamDplusLp D 2 g‖ ≤ Real.sqrt 2 * (4 * ‖D.faceMap g‖) :=
-        hp2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
-      have hmleft : ‖streamDminusLp D 2 g‖ ≤ Real.sqrt 2 * (4 * ‖D.faceMap g‖) :=
-        hm2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
-      gcongr
+      exact add_le_add (hterm hm2 hp4 (norm_nonneg _)) (hterm hp2 hm4 (norm_nonneg _))
     _ = 8 * (Real.sqrt 2 * Real.sqrt 2) *
           (‖ψ.toLp 4‖ * streamGradientNorm D 4 u * ‖D.faceMap g‖) := by ring
     _ = 16 * ‖ψ.toLp 4‖ * streamGradientNorm D 4 u * ‖D.faceMap g‖ := by
@@ -624,7 +586,7 @@ theorem streamOperator_eq_adjoint_commutators (ψ : StreamBoundedFace D) :
   simp only [streamOperator, ContinuousLinearMap.sub_comp,
     ContinuousLinearMap.comp_assoc]
   rw [streamDiagonal_adjoint_comm]
-  abel
+  rw [sub_sub_sub_cancel_right]
 
 /-- The exact strong three-term increment identity used in `eq:flx2`. -/
 theorem streamOperator_eq_increments (ψ : StreamBoundedFace D) :
@@ -679,7 +641,7 @@ lemma norm_increment_diagonal_le_two (ψ : StreamBoundedFace D) :
     simp only [StreamBoundedFace.complex_increment]
     have harg : -step 1 + -step 0 = -(step 0 + step 1) := by abel
     rw [SquareIce.translate_translate, harg]
-    ring
+    rw [sub_add_sub_cancel]
   have hnorm : ‖(ψ.increment (-(step 0 + step 1))).toLp 4‖ ≤ ‖a‖ + ‖b‖ := by
     rw [hid]
     calc
@@ -691,7 +653,8 @@ lemma norm_increment_diagonal_le_two (ψ : StreamBoundedFace D) :
   have hb' : ‖b‖ ≤ streamDFaceNorm D ψ := by
     dsimp [b]
     exact norm_increment_le_streamDFaceNorm D ψ 1 (by rfl)
-  linarith
+  rw [two_mul]
+  exact hnorm.trans (add_le_add ha hb')
 
 /-- One summand in the residual estimate after moving the real increment onto `u`. -/
 theorem abs_re_inner_incrementOperator_le (ψ : StreamBoundedFace D) (z : Lattice)
@@ -731,24 +694,8 @@ theorem abs_re_inner_streamOperator_le_second_raw (ψ : StreamBoundedFace D)
   have h3 := abs_re_inner_incrementOperator_le D ψ (-(step 0 + step 1)) u
     (streamDminusLp D 2 g)
   simp only [sub_apply, ContinuousLinearMap.comp_apply, inner_sub_right, map_sub]
-  have htri (x y : ℝ) : |x - y| ≤ |x| + |y| := by
-    simpa only [← Real.norm_eq_abs] using norm_sub_le x y
-  calc
-    _ ≤ |re ⟪fourToTwo D u,
-          streamIncrementOperator D (-step 1) ψ (streamDplusLp D 2 g)⟫_ℂ -
-        re ⟪fourToTwo D u,
-          streamIncrementOperator D (-step 0) ψ (streamDplusLp D 2 g)⟫_ℂ| +
-        |re ⟪fourToTwo D u,
-          streamIncrementOperator D (-(step 0 + step 1)) ψ
-            (streamDminusLp D 2 g)⟫_ℂ| := htri _ _
-    _ ≤ (|re ⟪fourToTwo D u,
-          streamIncrementOperator D (-step 1) ψ (streamDplusLp D 2 g)⟫_ℂ| +
-        |re ⟪fourToTwo D u,
-          streamIncrementOperator D (-step 0) ψ (streamDplusLp D 2 g)⟫_ℂ|) +
-        |re ⟪fourToTwo D u,
-          streamIncrementOperator D (-(step 0 + step 1)) ψ
-            (streamDminusLp D 2 g)⟫_ℂ| := add_le_add (htri _ _) le_rfl
-    _ ≤ _ := by linarith
+  exact (abs_sub _ _).trans
+    (add_le_add ((abs_sub _ _).trans (add_le_add h1 h2)) h3)
 
 /-- Second weak stream estimate, with the explicit nearest-neighbor increment norm. -/
 theorem abs_re_inner_streamOperator_le_second (ψ : StreamBoundedFace D)
@@ -768,15 +715,20 @@ theorem abs_re_inner_streamOperator_le_second (ψ : StreamBoundedFace D)
     hp2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
   have hm : ‖streamDminusLp D 2 g‖ ≤ Real.sqrt 2 * (4 * ‖D.faceMap g‖) :=
     hm2.trans (mul_le_mul_of_nonneg_left hgrad (Real.sqrt_nonneg _))
-  have hu : 0 ≤ ‖u‖ := norm_nonneg _
-  have hdψ : 0 ≤ streamDFaceNorm D ψ := streamDFaceNorm_nonneg D ψ
-  have hf : 0 ≤ ‖D.faceMap g‖ := norm_nonneg _
+  have hterm {a b c : ℝ} (ha : a ≤ b) (hc : c ≤ Real.sqrt 2 * (4 * ‖D.faceMap g‖))
+      (hc₀ : 0 ≤ c) (hb : 0 ≤ b) :
+      a * ‖u‖ * c ≤ b * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) :=
+    mul_le_mul (mul_le_mul_of_nonneg_right ha (norm_nonneg u)) hc hc₀
+      (mul_nonneg hb (norm_nonneg u))
+  have hdψ := streamDFaceNorm_nonneg D ψ
   calc
     _ ≤ _ := hraw
     _ ≤ streamDFaceNorm D ψ * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) +
         streamDFaceNorm D ψ * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) +
         (2 * streamDFaceNorm D ψ) * ‖u‖ * (Real.sqrt 2 * (4 * ‖D.faceMap g‖)) := by
-      gcongr
+      exact add_le_add
+        (add_le_add (hterm h1 hp (norm_nonneg _) hdψ) (hterm h0 hp (norm_nonneg _) hdψ))
+        (hterm hd hm (norm_nonneg _) (mul_nonneg zero_le_two hdψ))
     _ = 16 * Real.sqrt 2 * streamDFaceNorm D ψ * ‖u‖ * ‖D.faceMap g‖ := by ring
 
 end
@@ -813,7 +765,7 @@ lemma hEnergy_half_mass_face_lower {m : ℝ} (hm : 0 < m) (g : D.H) :
   have h := two_hEnergy_half_mass D m g
   have hm0 : 0 ≤ m * ‖g‖ ^ 2 := mul_nonneg hm.le (sq_nonneg _)
   unfold streamMassiveEnergy at h
-  nlinarith [sq_nonneg ‖D.faceMap g‖]
+  linarith only [h, hm0]
 
 lemma streamMassiveLaplace_eq_two_H (m : ℝ) :
     streamMassiveLaplace D m = (2 : ℂ) • D.dissipativeSkewPair.H (m / 2) := by
@@ -969,14 +921,21 @@ lemma streamMassiveInverse_nonneg {m : ℝ} (hm : 0 < m) :
 noncomputable def streamMassiveSqrtInverse {m : ℝ} (hm : 0 < m) : D.H →L[ℂ] D.H :=
   CFC.sqrt (streamMassiveInverse D hm)
 
+private lemma streamMassiveSqrtInverse_spec {m : ℝ} (hm : 0 < m) :
+    (streamMassiveSqrtInverse D hm)† = streamMassiveSqrtInverse D hm ∧
+    (streamMassiveSqrtInverse D hm).comp (streamMassiveSqrtInverse D hm) =
+      streamMassiveInverse D hm :=
+  ⟨(CFC.sqrt_nonneg (streamMassiveInverse D hm)).isSelfAdjoint.star_eq,
+    CFC.sqrt_mul_sqrt_self _ (streamMassiveInverse_nonneg D hm)⟩
+
 lemma streamMassiveSqrtInverse_adjoint {m : ℝ} (hm : 0 < m) :
     (streamMassiveSqrtInverse D hm)† = streamMassiveSqrtInverse D hm :=
-  (CFC.sqrt_nonneg (streamMassiveInverse D hm)).isSelfAdjoint.star_eq
+  (streamMassiveSqrtInverse_spec D hm).1
 
 lemma streamMassiveSqrtInverse_sq {m : ℝ} (hm : 0 < m) :
     (streamMassiveSqrtInverse D hm).comp (streamMassiveSqrtInverse D hm) =
-      streamMassiveInverse D hm := by
-  exact CFC.sqrt_mul_sqrt_self _ (streamMassiveInverse_nonneg D hm)
+      streamMassiveInverse D hm :=
+  (streamMassiveSqrtInverse_spec D hm).2
 
 /-- Exact Hilbert-norm identity for the functional-calculus inverse square root. -/
 theorem norm_streamMassiveSqrtInverse_sq {m : ℝ} (hm : 0 < m) (F : D.H) :

@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import SquareIce.Analysis.FiniteCell.CellDualityGrid
 import SquareIce.Analysis.FiniteCell.CellShearOperatorBounds
 

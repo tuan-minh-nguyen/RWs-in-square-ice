@@ -1,3 +1,4 @@
+import Mathlib.Topology.Metrizable.ContinuousMap
 import SquareIce.Probability.Whitt.Planar.Brownian
 import SquareIce.Probability.Whitt.Scalar.Approximation
 import SquareIce.Probability.J1.CorrectorRemoval

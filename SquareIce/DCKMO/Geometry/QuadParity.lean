@@ -1,6 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.Paths
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
 
 set_option warningAsError true
 

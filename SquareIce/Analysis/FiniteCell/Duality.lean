@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 set_option maxHeartbeats 800000
 
@@ -250,9 +251,11 @@ def residualTransform (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E) :
       rw [mul_inv_cancel₀ hsi, one_smul]
       module
   map_add' x y := by
-    apply pair_ext <;> simp [pair, map_add, smul_add] <;> module
+    apply pair_ext <;> simp [pair, map_add, smul_add]
+    module
   map_smul' c x := by
-    apply pair_ext <;> simp [pair, map_smul, smul_smul, mul_comm] <;> module
+    apply pair_ext <;> simp [pair, map_smul, smul_smul, mul_comm]
+    module
 
 @[simp] lemma residualTransform_apply_fst (ν : ℝ) (hν : 0 < ν) (K : E →ₗ[ℝ] E)
     (x : PairSpace E) :

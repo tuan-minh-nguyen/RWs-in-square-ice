@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Data.Rat.Star
+import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Finite cell averaging and checkerboard phases
@@ -102,7 +105,7 @@ lemma norm_average_le {ι E : Type*} [Fintype ι]
   change ‖q • x‖ = q • ‖x‖
   rw [← NNRat.cast_smul_eq_nnqsmul ℝ q x,
     ← NNRat.cast_smul_eq_nnqsmul ℝ q ‖x‖, norm_smul]
-  simp [Real.norm_eq_abs, q]
+  simp [q]
 
 lemma average_norm_le_of_forall {ι E : Type*} [Fintype ι] [Nonempty ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℚ≥0 E] (X : ι → E) {C : ℝ}
@@ -442,7 +445,7 @@ lemma phaseBase_add_sign_increment {E : Type*} [AddCommGroup E] [Module ℝ E]
     phaseBase M₀ M₁ + s • phaseIncrement M₀ M₁ =
       if s = 1 then M₀ else M₁ := by
   rcases hs with rfl | rfl
-  · simp only [one_smul, if_pos rfl]
+  · simp only [one_smul]
     dsimp [phaseBase, phaseIncrement]
     have h : (2 : ℝ)⁻¹ = 1 / 2 := by norm_num
     rw [h]

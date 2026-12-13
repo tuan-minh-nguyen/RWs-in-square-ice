@@ -1,5 +1,6 @@
 import SquareIce.Analysis.Occupation.ActualPhaseCurrent
 import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.Mul
 
 /-!
 # The scalar massive occupation on the actual phase-augmented path
@@ -215,7 +216,7 @@ private lemma qfbCurrentOccupation_pow_eight_le {U : Rect}
   have hgi : Integrable (fun u => Φ (path u) ^ 8) ν :=
     integrableOn_qfbCurrentOccupand U (fun a => Φ a ^ 8) a start z
   have hj : (⨍ u, Φ (path u) ∂ν) ^ 8 ≤ ⨍ u, Φ (path u) ^ 8 ∂ν :=
-    (by norm_num : Even 8).convexOn_pow.map_average_le (continuousOn_pow 8)
+    (Even.convexOn_pow (𝕜 := ℝ) (n := 8) ⟨4, rfl⟩).map_average_le (continuousOn_pow 8)
       isClosed_univ (ae_of_all _ fun u => Set.mem_univ _) hfi hgi
   have hreal : ν.real Set.univ = t := by
     simp [ν, Real.volume_real_Ioc_of_le ht]

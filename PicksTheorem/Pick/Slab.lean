@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import PicksTheorem.Pick.BoundaryArcs
 
 @[expose] public section

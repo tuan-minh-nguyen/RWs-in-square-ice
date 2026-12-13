@@ -18,7 +18,7 @@ In [Walk/](Walk/) we study its moments and resolvent. For the finite torus see
 For [Theorem 2.2](../../paper/main.tex#L486) we identify the
 [Laplace transform](Walk/LaplaceResolvent.lean) with the stationary resolvent.
 Differentiating twice along each axis at zero tilt, we obtain the
-[Green–Kubo formula](NonzeroTiltTimeHessian.lean#L1524) for the annealed
+[Green–Kubo formula](NonzeroTiltTimeHessian.lean#L1525) for the annealed
 second moment. In [FullPlaneMassiveCorrector.lean](FullPlaneMassiveCorrector.lean)
 we prove the [massive corrector equation](../../paper/main.tex#L548) at all
 vertices simultaneously for almost every environment. Assuming invariance

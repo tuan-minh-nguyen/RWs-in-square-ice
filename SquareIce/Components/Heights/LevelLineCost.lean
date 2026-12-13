@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Fin
 import SquareIce.Components.Geometry.ZeroEvenModel
 
 /-!

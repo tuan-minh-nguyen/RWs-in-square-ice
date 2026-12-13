@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Field.GeomSum
 import SquareIce.RaySpinka.Estimates.AnnulusCount
 
 set_option autoImplicit false

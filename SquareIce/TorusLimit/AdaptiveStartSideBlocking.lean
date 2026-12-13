@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Floor.Semifield
+import Mathlib.Data.List.GetD
 import SquareIce.TorusLimit.OrderedPairDecrement
 import SquareIce.TorusLimit.HighestOrderedExploration
 import SquareIce.TorusLimit.ZeroWindingAdaptiveExteriorDLR

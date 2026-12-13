@@ -1,3 +1,4 @@
+import Mathlib.Data.Int.Interval
 import SquareIce.Components.Core
 
 /-!

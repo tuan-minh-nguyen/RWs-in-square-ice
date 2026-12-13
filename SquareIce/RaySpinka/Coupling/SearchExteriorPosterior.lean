@@ -2,7 +2,6 @@ import SquareIce.RaySpinka.Coupling.SignedExteriorSplice
 import SquareIce.RaySpinka.Geometry.MaximalEvenDomain
 
 set_option warningAsError true
-set_option maxHeartbeats 1600000
 
 /-! The signed exterior is a finite observation of the already conditioned
 uniform absolute-height fibre. Its charged conditional law is exactly the
@@ -48,15 +47,14 @@ def observedExteriorEquiv (S : Set D) (b : D → ℤ)
       ExteriorFibre (E := E) h.1 where
   toFun g := ⟨g.1.1, by
     intro v hv
-    have h := congrArg Subtype.val g.2
-    simpa [revealExterior, exteriorValues] using congrFun h ⟨v,hv⟩⟩
+    exact congrFun (congrArg Subtype.val g.2) ⟨v, hv⟩⟩
   invFun g := ⟨⟨g.1,by
     intro v hv
     rw [g.2 v (hS v hv)]
     exact h.2 v hv⟩,by
       apply Subtype.ext
       funext v
-      simpa [revealExterior, exteriorValues] using g.2 v.1 v.2⟩
+      exact g.2 v.1 v.2⟩
   left_inv _ := Subtype.ext (Subtype.ext rfl)
   right_inv _ := Subtype.ext rfl
 
@@ -69,6 +67,19 @@ def normalizedObservedExteriorEquiv (hED : E ⊆ D) (hE : EvenBoundary E)
       {g : ObservedHeight S b // revealExterior E S b g = revealExterior E S b h} :=
   (exteriorFibreEquiv hED hE h.1 H hH).trans (observedExteriorEquiv S b h hS).symm
 
+private theorem map_posterior_of_equiv {X A Y Z : Type*}
+    [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y]
+    (f : X → A) (x : X) (g : X → Z) (e : Y ≃ {z // f z = f x}) :
+    (uniformPosterior f (f x)).map g =
+      (PMF.uniformOfFintype Y).map (fun k => g (e k).1) := by
+  let _ : Nonempty {z // f z = f x} := ⟨⟨x, rfl⟩⟩
+  rw [uniformPosterior, dif_pos (inferInstance : Nonempty {z // f z = f x}), PMF.map_comp]
+  calc
+    _ = ((PMF.uniformOfFintype Y).map e).map (fun z => g z.1) := by
+      rw [map_uniform_equiv e]
+      simp only [Function.comp_def]
+    _ = _ := PMF.map_comp _ _ _
+
 /-- This is an identity of actual conditional PMFs, rather than an equality
 of the supports of the two probability measures. -/
 theorem uniformPosterior_map_eq_splice (hED : E ⊆ D) (hE : EvenBoundary E)
@@ -78,23 +89,9 @@ theorem uniformPosterior_map_eq_splice (hED : E ⊆ D) (hE : EvenBoundary E)
     (hS : ∀ v ∈ S, Retained (E := E) v) :
     (uniformPosterior (revealExterior E S b) (revealExterior E S b h)).map Subtype.val =
       (PMF.uniformOfFintype (Height01 E)).map
-        (fun k => (splice hED hE h.1 H hH k).1) := by
-  let _ : Fintype {g : ObservedHeight S b //
-      revealExterior E S b g = revealExterior E S b h} := inferInstance
-  let _ : Nonempty {g : ObservedHeight S b //
-      revealExterior E S b g = revealExterior E S b h} := ⟨⟨h,rfl⟩⟩
-  let e := normalizedObservedExteriorEquiv hED hE S b h H hH hS
-  rw [uniformPosterior,dif_pos (inferInstance : Nonempty {g : ObservedHeight S b //
-    revealExterior E S b g = revealExterior E S b h}),PMF.map_comp]
-  calc
-    _ = ((PMF.uniformOfFintype (Height01 E)).map e).map (fun g => g.1.1) := by
-      rw [map_uniform_equiv e]
-      simp only [Function.comp_def]
-      congr
-      exact Subsingleton.elim _ _
-    _ = _ := by
-      rw [PMF.map_comp]
-      rfl
+        (fun k => (splice hED hE h.1 H hH k).1) :=
+  map_posterior_of_equiv (revealExterior E S b) h Subtype.val
+    (normalizedObservedExteriorEquiv hED hE S b h H hH hS)
 
 /-- Sampling the exterior and its exact conditional interior reconstructs
 precisely the original signed law conditioned on the absolute observations. -/
@@ -117,12 +114,11 @@ theorem uniformObserved_bind_splice (hED : E ⊆ D) (hE : EvenBoundary E)
       (fun h => (PMF.uniformOfFintype (Height01 E)).map
         (fun k => (splice hED hE h.1 (H h) (hH h) k).1)) =
       (PMF.uniformOfFintype (ObservedHeight S b)).map Subtype.val := by
-  have hsplice (h : ObservedHeight S b) :=
-    uniformPosterior_map_eq_splice hED hE S b h (H h) (hH h) hS
-  simp_rw [← hsplice]
   have hmix := congrArg (PMF.map (fun h : ObservedHeight S b => h.1))
     (revealExterior_bind_posterior E S b)
-  simpa only [PMF.map_bind, PMF.bind_map, Function.comp_def] using hmix
+  rw [PMF.bind_map, PMF.map_bind] at hmix
+  refine Eq.trans (congrArg (PMF.bind (PMF.uniformOfFintype (ObservedHeight S b))) ?_) hmix
+  exact funext fun h => (uniformPosterior_map_eq_splice hED hE S b h (H h) (hH h) hS).symm
 
 end
 end SquareIce.RaySpinka.SearchExteriorPosterior

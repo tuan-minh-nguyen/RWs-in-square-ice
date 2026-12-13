@@ -1,3 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import Mathlib.Analysis.Matrix.Hermitian
 import SquareIce.Analysis.FiniteCell.CellPerturbation
 import SquareIce.Probability.Estimates.Rademacher
 

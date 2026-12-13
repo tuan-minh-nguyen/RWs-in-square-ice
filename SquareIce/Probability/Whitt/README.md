@@ -43,7 +43,7 @@ in the Skorokhod $J_1$ topology on $[0,H]$, as in
    to linear combinations of both coordinates at finitely many times and obtain
    [joint finite-dimensional convergence](Planar/JointSums.lean#L170-L213).
 4. Using [tightness of the linear interpolations](Planar/Polygon.lean#L74-L85)
-   and the [approximation in probability](Planar/Approximation.lean#L56-L80),
+   and the [approximation in probability](Planar/Approximation.lean#L57-L81),
    we [return to the original time interval](Planar/Path.lean#L51-L65).
    We [construct the limit](PlanarBrownian.lean#L212-L217) from two independent
    copies of a [real Brownian motion](Brownian/Existence.lean#L112).
@@ -52,7 +52,7 @@ in the Skorokhod $J_1$ topology on $[0,H]$, as in
 
 For almost every augmented environment we [verify the hypotheses for the
 compensated walk](../../Analysis/InvariancePrinciple/InvariancePrinciple.lean#L35-L68).
-We then [remove the corrector](../../Analysis/InvariancePrinciple/CorrectorRemoval.lean#L71-L103),
+We then [remove the corrector](../../Analysis/InvariancePrinciple/CorrectorRemoval.lean#L129-L161),
 pass from [dyadic to arbitrary times](../../Analysis/InvariancePrinciple/DyadicTransfer.lean#L66-L78)
 and prove the [quenched and annealed limits on the half-line](../../Analysis/InvariancePrinciple/InfiniteLimit.lean#L29-L51).
 

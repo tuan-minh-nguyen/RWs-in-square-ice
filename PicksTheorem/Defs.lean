@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

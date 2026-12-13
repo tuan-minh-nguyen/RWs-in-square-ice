@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
 
 /-!
 # Conditional-weight induction for absolute-profile outer laws

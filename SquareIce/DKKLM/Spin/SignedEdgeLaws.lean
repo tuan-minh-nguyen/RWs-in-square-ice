@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 import SquareIce.DKKLM.Spin.OddSpinCompletionCount
 import SquareIce.DKKLM.Spin.TorusIsingFactors
 import SquareIce.DKKLM.Spin.Reveal

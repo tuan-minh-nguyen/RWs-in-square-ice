@@ -1,3 +1,5 @@
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import SquareIce.Analysis.FiniteCell.CellAveraging
 
 /-!

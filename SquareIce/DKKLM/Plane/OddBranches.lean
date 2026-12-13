@@ -1,3 +1,4 @@
+import Mathlib.Logic.Equiv.Bool
 import SquareIce.DKKLM.Plane.SpinOverwrite
 import SquareIce.DKKLM.Plane.SpinRecurrence
 import SquareIce.DKKLM.Spin.E8ArrowLimitClient

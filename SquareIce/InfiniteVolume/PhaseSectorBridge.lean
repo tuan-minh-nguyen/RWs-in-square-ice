@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import SquareIce.InfiniteVolume.PhaseStreamDictionary
 import SquareIce.InfiniteVolume.PhaseAugmented
 import SquareIce.InfiniteVolume.Auxiliary

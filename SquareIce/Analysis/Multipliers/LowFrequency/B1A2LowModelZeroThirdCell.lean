@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import SquareIce.Analysis.Multipliers.LowFrequency.B1A2LowModelZeroThirdAngular
 
 /-!

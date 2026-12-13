@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Function.Holder
+import Mathlib.MeasureTheory.Function.L2Space
 import SquareIce.Height
 
 /-!

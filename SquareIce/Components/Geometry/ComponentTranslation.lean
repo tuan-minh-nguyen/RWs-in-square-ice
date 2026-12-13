@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Ring.Lemmas
 import SquareIce.Components.Geometry.DualFill
 import SquareIce.Components.Signs.SpinReanchoring
 

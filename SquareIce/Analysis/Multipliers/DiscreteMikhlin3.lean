@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import SquareIce.Analysis.Multipliers.DiscreteMikhlin2
 
 /-!

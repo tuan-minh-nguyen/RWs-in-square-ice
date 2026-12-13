@@ -1,3 +1,5 @@
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Int
 import SquareIce.Components.SignLaw
 
 /-!

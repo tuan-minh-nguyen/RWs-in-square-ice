@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # Finite rectangular cells with their exact boundary weights

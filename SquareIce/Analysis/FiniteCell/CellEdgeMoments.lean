@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Function.L2Space
 import SquareIce.Analysis.FiniteCell.CellGrid
 
 /-! # Integrability on the weighted finite edge space -/

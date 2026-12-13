@@ -1,3 +1,5 @@
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Probability.Distributions.Uniform
 import SquareIce.InfiniteVolume.Basic
 
 /-!

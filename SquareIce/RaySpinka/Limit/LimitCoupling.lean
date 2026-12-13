@@ -1,5 +1,10 @@
 import SquareIce.RaySpinka.Coupling.ObservationDisagreement
-import Mathlib
+import Mathlib.MeasureTheory.Measure.Prokhorov
+import Mathlib.Probability.Independence.BoundedContinuousFunction
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.Separation.Lemmas
 
 /-!
 # Weak-limit mechanisms for asymmetric local-mixing couplings

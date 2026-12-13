@@ -59,7 +59,7 @@ we need only the estimate at height two. We [sum over successive
 steps](Estimates/UpperTail.lean#L92) and [choose the radii](Estimates/UpperExponents.lean#L130).
 
 For (4.2), we first [bound the probability of too few surrounding
-boundaries](Estimates/EnclosingTail.lean#L59). To count only loops
+boundaries](Estimates/EnclosingTail.lean#L60). To count only loops
 contained in $A$, we [separate the loops extending beyond the outer
 box](Estimates/FirstBelow.lean#L153), apply (4.1) over two dyadic
 scales, and [sum over the possible entrance scales](Estimates/AnnulusTail.lean#L106).

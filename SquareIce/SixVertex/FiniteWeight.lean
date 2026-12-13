@@ -1,5 +1,4 @@
 import SquareIce.SixVertex.Bridge
-import Mathlib.Tactic
 
 set_option warningAsError true
 

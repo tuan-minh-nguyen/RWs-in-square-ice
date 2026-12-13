@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Fourier.AddCircle
+import Mathlib.Analysis.PSeries
 
 set_option maxHeartbeats 800000
 

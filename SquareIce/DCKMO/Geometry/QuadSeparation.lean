@@ -1,3 +1,5 @@
+import Mathlib.Data.Int.ConditionallyCompleteOrder
+import Mathlib.Tactic.NormNum
 import SquareIce.DCKMO.Geometry.QuadParity
 
 set_option warningAsError true

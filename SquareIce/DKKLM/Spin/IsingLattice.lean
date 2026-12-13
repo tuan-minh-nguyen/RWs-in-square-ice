@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Field.ZMod
 import SquareIce.DKKLM.Spin.SpinLaw
 
 /-!

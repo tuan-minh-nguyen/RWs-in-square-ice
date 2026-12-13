@@ -1,3 +1,4 @@
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import SquareIce.Probability.Walk.LaplaceResolvent
 import SquareIce.Probability.Walk.TiltMoments
 import SquareIce.Analysis.Resolvent.LaplaceMoments

@@ -1,3 +1,4 @@
+import Mathlib.Topology.Metrizable.ContinuousMap
 import SquareIce.Probability.Whitt.Scalar.Endpoint
 import SquareIce.Probability.Whitt.Scalar.Approximation
 import SquareIce.Probability.Whitt.FunctionalCLT

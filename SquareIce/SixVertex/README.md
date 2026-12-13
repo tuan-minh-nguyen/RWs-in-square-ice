@@ -38,7 +38,7 @@ We follow [Duminil-Copin, Kozlowski, Krachun, Manolescu and Tikhonovskaia,
    Assigning mass $1/N$ to each root, we [compare the resulting distribution
    function with that of the continuum density](Bethe/Condensation.lean#L130)
    of mass $k/N$. The uniform error is at most $3/(4N)$.
-2. For even $k$ in this range, we construct a [positive eigenvector](Bethe/Perron.lean#L27)
+2. For even $k$ in this range, we construct a [positive eigenvector](Bethe/Perron.lean#L68)
    and [identify its eigenvalue](Bethe/Spectral.lean#L89) with the spectral
    radius of $T_k$. Combining the [logarithmic formula](Bethe/SpectralLog.lean#L137)
    and the [continuum estimate](Bethe/Quadratic.lean#L151), we prove a

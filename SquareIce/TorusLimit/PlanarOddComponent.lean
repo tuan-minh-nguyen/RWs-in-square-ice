@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Affine.Convex
 import SquareIce.Components.Geometry.OddOpenStepCorners
 import SquareIce.Components.Geometry.BoundedOddComponent
 import SquareIce.TorusLimit.DualBoundaryCycle

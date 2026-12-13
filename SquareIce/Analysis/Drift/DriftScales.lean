@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
 import SquareIce.Analysis.Drift.DriftTail
 
 /-! # A dyadic cutoff for estimating increments up to distance $\sqrt{T}$ -/

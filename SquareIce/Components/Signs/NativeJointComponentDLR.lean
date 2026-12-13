@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.BooleanRing
 import SquareIce.Components.Signs.NativeBoundedComponentDLR
 
 /-!

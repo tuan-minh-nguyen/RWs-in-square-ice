@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import SquareIce.Analysis.Multipliers.DiscreteMikhlin3
 import SquareIce.InfiniteVolume.PhaseAugmented
 

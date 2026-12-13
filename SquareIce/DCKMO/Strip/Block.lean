@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Data.Int.Interval
 import SquareIce.DCKMO.Strip.Boundary
 
 /-!

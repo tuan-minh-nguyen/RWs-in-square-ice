@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Order.Group.Lattice
 import SquareIce.Probability.Stopping.RealTimeSecondMomentResidue
 
 /-!

@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import SquareIce.HeightColoring
 
 /-!

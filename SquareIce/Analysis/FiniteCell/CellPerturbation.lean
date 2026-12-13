@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Exact finite-cell gauge and perturbation estimates

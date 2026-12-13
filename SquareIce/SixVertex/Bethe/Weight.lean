@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Algebra.Field
 import SquareIce.Probability.FiniteGrid.NormalizedMaximum
 import SquareIce.Probability.Martingale.JointNormalizedMeshCovariation
 import Mathlib.Probability.Martingale.Centering

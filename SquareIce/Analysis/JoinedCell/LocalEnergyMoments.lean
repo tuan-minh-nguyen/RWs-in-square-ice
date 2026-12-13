@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Chebyshev
 import SquareIce.Analysis.FiniteCell.CellMeanZeroPoincare
 import SquareIce.Analysis.JoinedCell.Qjoin
 import SquareIce.Components.CellSymmetry.NativeMeanCellDuality

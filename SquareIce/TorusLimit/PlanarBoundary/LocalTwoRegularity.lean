@@ -9,7 +9,6 @@ from this local topological argument.
 -/
 
 set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 open Set Filter Topology
 namespace SquareIce.TorusLimit
@@ -46,48 +45,20 @@ lemma oddInterfaceMidpoint_mem_right {v w : Lattice} (hvw : DiagonalAdjacent v w
 lemma odd_eq_or_eq_of_mem_sideMidpointDiamond {v w a : Lattice}
     (hvw : DiagonalAdjacent v w) (hv : OddFace v) (ha : OddFace a)
     (hp : oddInterfaceMidpoint v w ∈ closedOddDiamond a) : a = v ∨ a = w := by
-  have hvp : l1Dist (Pick.toReal v) (oddInterfaceMidpoint v w) ≤ 1 := by
-    rw [l1Dist_comm]
-    exact oddInterfaceMidpoint_mem_left hvw
-  have hpa : l1Dist (oddInterfaceMidpoint v w) (Pick.toReal a) ≤ 1 := hp
-  have ht := l1Dist_triangle (Pick.toReal v) (oddInterfaceMidpoint v w)
-    (Pick.toReal a)
-  have hcenter : l1Dist (Pick.toReal v) (Pick.toReal a) ≤ 2 := by linarith
-  rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
-  have hcenter' : |v.1 - a.1| + |v.2 - a.2| ≤ 2 := by exact_mod_cast hcenter
-  rw [abs_sub_comm v.1 a.1, abs_sub_comm v.2 a.2] at hcenter'
+  have bound {x y z : ℤ} (h : |((x : ℝ) + y) / 2 - z| ≤ 1) :
+      -2 ≤ x + y - 2 * z ∧ x + y - 2 * z ≤ 2 := by
+    obtain ⟨hl, hr⟩ := abs_le.mp h
+    have hm : -2 ≤ (x : ℝ) + y - 2 * z ∧ (x : ℝ) + y - 2 * z ≤ 2 :=
+      ⟨by linarith only [hl], by linarith only [hr]⟩
+    exact_mod_cast hm
+  change |((v.1 : ℝ) + w.1) / 2 - a.1| + |((v.2 : ℝ) + w.2) / 2 - a.2| ≤ 1 at hp
+  have hx := bound ((le_add_of_nonneg_right (abs_nonneg _)).trans hp)
+  have hy := bound ((le_add_of_nonneg_left (abs_nonneg _)).trans hp)
   obtain ⟨k, hk⟩ := hv
   obtain ⟨j, hj⟩ := ha
-  have hshape :
-      (a.1 = v.1 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 + 1 ∧ a.2 = v.2 + 1) ∨
-      (a.1 = v.1 - 1 ∧ a.2 = v.2 - 1) ∨
-      (a.1 = v.1 + 1 ∧ a.2 = v.2 - 1) ∨
-      (a.1 = v.1 - 1 ∧ a.2 = v.2 + 1) ∨
-      (a.1 = v.1 + 2 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 - 2 ∧ a.2 = v.2) ∨
-      (a.1 = v.1 ∧ a.2 = v.2 + 2) ∨
-      (a.1 = v.1 ∧ a.2 = v.2 - 2) := by
-    have hpar : Even (v.1 + v.2 - (a.1 + a.2)) := ⟨k - j, by omega⟩
-    obtain ⟨c, hc⟩ := hpar
-    rcases abs_cases (a.1 - v.1) with hx | hx <;>
-      rcases abs_cases (a.2 - v.2) with hy | hy <;>
-      simp only [hx, hy] at hcenter' <;> omega
-  rw [DiagonalAdjacent] at hvw
-  rcases hvw with rfl | rfl | rfl | rfl <;>
-    rcases hshape with h | h | h | h | h | h | h | h | h
-  all_goals first
-    | exact Or.inl (Prod.ext h.1 h.2)
-    | exact Or.inr (Prod.ext h.1 h.2)
-    | exfalso
-  all_goals
-    change |(_ : ℝ)| + |(_ : ℝ)| ≤ 1 at hp
-    simp [oddInterfaceMidpoint] at hp
-    rw [h.1, h.2] at hp
-  all_goals
-    conv at hp => lhs; lhs; arg 1; ring_nf
-    conv at hp => lhs; rhs; arg 1; ring_nf
-    norm_num at hp
+  rw [diagonalAdjacent_iff_coords] at hvw
+  simp only [Prod.ext_iff]
+  omega
 
 /-- The midpoint between two noncomponent side cells is outside the closure of
 an actual finite component. -/
@@ -372,28 +343,25 @@ lemma external_neighbor_ncard_eq_zero_or_two_or_four {h : Lattice → ℤ}
       (r := C.representative) C.2.2.choose_spec.1 C.finite_complementComponent_representative
       hab ha hb haC hbC
     simpa only [mem_compl_iff] using not_congr hc
-  have hEN := hcompat E N hdEN hE hN
-  have hWN := hcompat W N hdWN hW hN
-  have hSW := hcompat S W hdSW hS hW
-  have hES := hcompat E S hdES hE hS
+  have cut (a b : Lattice) (hab : DiagonalAdjacent a b)
+      (ha : OddFace a) (hb : OddFace b) :
+      planarExteriorSideCut h C.representative a b ↔
+        ¬ (Pick.toReal a ∈ Uᶜ ↔ Pick.toReal b ∈ Uᶜ) := by
+    have hca : a ∈ F → Pick.toReal a ∉ Uᶜ := fun h₁ h₂ => h₂ (hfill a h₁)
+    have hcb : b ∈ F → Pick.toReal b ∉ Uᶜ := fun h₁ h₂ => h₂ (hfill b h₁)
+    have hiff := hcompat a b hab ha hb
+    change ((a ∈ F ∧ b ∉ F ∧ Pick.toReal b ∈ Uᶜ) ∨
+      (b ∈ F ∧ a ∉ F ∧ Pick.toReal a ∈ Uᶜ)) ↔ _
+    tauto
   rw [neighborSet_eq_coe_planarExternalNeighborFinset, Set.ncard_coe_finset]
   unfold planarExternalNeighborFinset
   simp only [Finset.filter_insert, Finset.filter_singleton]
   rw [adj_northeast_iff C hu, adj_northwest_iff C hu,
-    adj_southwest_iff C hu, adj_southeast_iff C hu]
-  have eE : u + (1, 0) = E := rfl
-  have eN : u + (0, 1) = N := rfl
-  have eW : u + (-1, 0) = W := rfl
-  have eS : u + (0, -1) = S := rfl
-  have eF : complementComponent h C.representative = F := rfl
-  have eU : filledPlanarRegion
-      (connectedComponentIn (embeddedAgreementEdges h)ᶜ (Pick.toReal C.representative)) = U := rfl
-  simp only [eE, eN, eW, eS, eF, eU, planarExteriorSideCut] at *
-  by_cases hcE : E ∈ F <;> by_cases hcN : N ∈ F <;>
-    by_cases hcW : W ∈ F <;> by_cases hcS : S ∈ F <;>
-    by_cases hoE : Pick.toReal E ∈ Uᶜ <;> by_cases hoN : Pick.toReal N ∈ Uᶜ <;>
-    by_cases hoW : Pick.toReal W ∈ Uᶜ <;> by_cases hoS : Pick.toReal S ∈ Uᶜ
-  all_goals simp_all [Prod.ext_iff]
+    adj_southwest_iff C hu, adj_southeast_iff C hu,
+    cut E N hdEN hE hN, cut W N hdWN hW hN, cut S W hdSW hS hW, cut E S hdES hE hS]
+  by_cases he : Pick.toReal E ∈ Uᶜ <;> by_cases hn : Pick.toReal N ∈ Uᶜ <;>
+    by_cases hw : Pick.toReal W ∈ Uᶜ <;> by_cases hs : Pick.toReal S ∈ Uᶜ <;>
+    simp [he, hn, hw, hs, Prod.ext_iff]
 
 lemma evenFace_of_external_adj_left {h : Lattice → ℤ}
     {C : BoundedOddComponent h} {u z : Lattice}
@@ -428,38 +396,12 @@ lemma external_neighbor_ncard_eq_four_iff {h : Lattice → ℤ}
       (planarExternalBoundaryGraph C).Adj u (u + (-1, -1)) ∧
       (planarExternalBoundaryGraph C).Adj u (u + (1, -1)) := by
   classical
-  have hneNW : u + (1, 1) ≠ u + (-1, 1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
-  have hneSW : u + (1, 1) ≠ u + (-1, -1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
-  have hneSE : u + (1, 1) ≠ u + (1, -1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
-  have hnwSW : u + (-1, 1) ≠ u + (-1, -1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
-  have hnwSE : u + (-1, 1) ≠ u + (1, -1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
-  have hswSE : u + (-1, -1) ≠ u + (1, -1) := by
-    intro he
-    have he' := add_left_cancel he
-    norm_num [Prod.ext_iff] at he'
   rw [neighborSet_eq_coe_planarExternalNeighborFinset, Set.ncard_coe_finset]
+  have hcard : ({u + (1, 1), u + (-1, 1), u + (-1, -1), u + (1, -1)} :
+      Finset Lattice).card = 4 := by simp [Prod.ext_iff]
   unfold planarExternalNeighborFinset
-  simp only [Finset.filter_insert, Finset.filter_singleton]
-  by_cases hne : (planarExternalBoundaryGraph C).Adj u (u + (1, 1)) <;>
-    by_cases hnw : (planarExternalBoundaryGraph C).Adj u (u + (-1, 1)) <;>
-    by_cases hsw : (planarExternalBoundaryGraph C).Adj u (u + (-1, -1)) <;>
-    by_cases hse : (planarExternalBoundaryGraph C).Adj u (u + (1, -1))
-  all_goals simp_all [Prod.ext_iff]
+  rw [← hcard, Finset.card_filter_eq_iff]
+  simp
 
 /-- The ordered-circuit `IsCycles` input is equivalent to excluding the
 explicit four-ray exterior cross.  No replacement cycle or extra global

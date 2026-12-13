@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+import Mathlib.Probability.Distributions.Uniform
 import SquareIce.InfiniteVolume.Basic
 
 /-! The unpinned full-plane square-ice law used for the spin events of

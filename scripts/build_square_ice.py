@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile local Lean modules serially or as one part of the CI build."""
 import argparse
+import json
 import os
 from pathlib import Path
 import shutil
@@ -14,10 +15,32 @@ from square_ice_module_artifacts import (
 
 WAVES, WORKERS = 4, 4
 FINAL = WAVES + 1
+TIMINGS = "square-ice-build-times-ms.json"
+SCHEDULE = "square-ice-schedule.json"
 
 
-def partition(local, ordered):
-    """Assign each module once. Keep a shared prerequisite in an earlier wave."""
+def read_timings(folder):
+    """Durations are optional scheduling hints and never certify an artifact."""
+    try:
+        values = json.loads((folder / TIMINGS).read_text())
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(values, dict):
+        return {}
+    return {m: t for m, t in values.items() if type(t) is int and t > 0}
+
+
+def estimate_ms(source, previous):
+    # Earlier CI builds averaged about 3.5 s for a small file and another
+    # second per 8 KiB. Bound the effect of stale timings and stalled runners.
+    estimate = 3500 + source.stat().st_size // 8
+    if previous is None:
+        return estimate
+    return max(estimate // 2, min(previous, 8 * estimate))
+
+
+def _pack(local, ordered, costs, tail, load_weight):
+    """Pack in reverse dependency order, keeping common imports in earlier waves."""
     uses = {m: set() for m in ordered}
     imports = {}
     for m in ordered:
@@ -26,42 +49,78 @@ def partition(local, ordered):
             uses[dep].add(m)
             imports[m].update(imports[dep])
 
-    # Strict reverse dependency order. Reserve the top of the graph for the
-    # runner that imports the umbrella and checks the two manuscript files.
     remaining = sorted(ordered, key=lambda m: (-len(imports[m]), m))
-    tail = (len(ordered) + 25) // 26
-    limit = (len(ordered) + WAVES * WORKERS - 1) // (WAVES * WORKERS)
+    total = sum(costs[m] for m in ordered)
+    limit = (total + WAVES * WORKERS - 1) // (WAVES * WORKERS)
+    unit = total // max(1, len(ordered))
     plan = {m: (FINAL, 0) for m in remaining[:tail]}
     remaining = remaining[tail:]
     for stage in range(WAVES, 0, -1):
         coverage = [set() for _ in range(WORKERS)]
-        sizes = [0] * WORKERS
+        loads = [0] * WORKERS
         owner = {}
         earlier = []
         for m in remaining:
             consumers = {owner[d] for d in uses[m] if d in owner}
             if not consumers:
-                # Prefer a lightly loaded worker with common imports.
-                worker = min((i for i in range(WORKERS) if sizes[i] < limit),
-                             key=lambda i: (len(coverage[i]) + sizes[i] +
-                                            2 * len(imports[m] - coverage[i])),
+                # A smaller symmetric difference favours shared prerequisites.
+                worker = min((i for i in range(WORKERS) if loads[i] < limit),
+                             key=lambda i: (load_weight * loads[i] +
+                                            unit * len(imports[m] ^ coverage[i])),
                              default=None)
             else:
                 worker = next(iter(consumers)) if len(consumers) == 1 else None
-            if worker is None or sizes[worker] == limit:
+            if worker is None or loads[worker] >= limit:
                 owner[m] = None
                 earlier.append(m)
             else:
                 owner[m] = worker
                 plan[m] = stage, worker
-                sizes[worker] += 1
+                loads[worker] += costs[m]
                 coverage[worker].update(imports[m])
         remaining = earlier
     plan.update({m: (0, 0) for m in remaining})
-    for m in ordered:
-        for dep in local[m]:
+    return plan
+
+
+def check_plan(local, plan):
+    if plan.keys() != local.keys():
+        raise RuntimeError("incomplete build schedule")
+    for m, deps in local.items():
+        stage, worker = plan[m]
+        workers = 1 if stage in (0, FINAL) else WORKERS
+        if stage not in range(FINAL + 1) or worker not in range(workers):
+            raise RuntimeError(f"invalid assignment for {m}")
+        for dep in deps:
             if plan[dep] != plan[m] and plan[dep][0] >= plan[m][0]:
                 raise RuntimeError(f"invalid build order for {dep} and {m}")
+
+
+def partition(local, ordered, costs=None, cached=()):
+    """Compare candidate schedules by summing the slowest worker time in each wave."""
+    units = dict.fromkeys(ordered, 1)
+    if costs is None:
+        costs = units
+    fresh = [m for m in ordered if m not in cached]
+    deps = {m: [d for d in local[m] if d not in cached] for m in fresh}
+
+    def elapsed(plan):
+        loads = [[0] * WORKERS for _ in range(FINAL + 1)]
+        for m in fresh:
+            stage, worker = plan[m]
+            loads[stage][worker] += costs[m]
+        return sum(max(row) for row in loads)
+
+    # Keep the original module-count plan as a baseline. In the weighted
+    # alternatives, reserve either zero or half a worker's share for the
+    # final runner and favour balancing loads over grouping related imports.
+    plans = [_pack(local, ordered, units, (len(ordered) + 25) // 26, 1)]
+    for tail in (0, len(fresh) // (2 * WAVES * WORKERS)):
+        plan = _pack(deps, fresh, costs, tail, 4)
+        plan.update(dict.fromkeys(cached, (0, 0)))
+        plans.append(plan)
+    plan = min(plans, key=elapsed)
+    check_plan(local, plan)
     return plan
 
 
@@ -101,7 +160,7 @@ def main():
         for path in artifact_paths(paths[m], modular[m]):
             copy_file(src / path, dest / path)
 
-    valid = {}
+    valid, timings = {}, {}
 
     def restore(folder):
         matches = cache.matching(folder, required=folder != out)
@@ -109,6 +168,8 @@ def main():
             for m in matches:
                 transfer(m, folder, out)
         valid.update(matches)
+        if stage in (None, 0, FINAL):
+            timings.update({m: t for m, t in read_timings(folder).items() if m in files})
 
     with BuildLock(out / LOCK):
         if args.incremental or stage == 0:
@@ -126,6 +187,7 @@ def main():
         if args.collect_only:
             if valid:
                 write_state(state_path, valid)
+                JsonState(out / TIMINGS, timings).save()
             print(f"Recovered {len(valid)} successfully compiled modules.")
             return
 
@@ -136,7 +198,17 @@ def main():
         if complete:
             selected = ordered
         else:
-            plan = partition(local, ordered)
+            if stage == 0:
+                costs = {m: estimate_ms(files[m], timings.get(m)) for m in ordered}
+                plan = partition(local, ordered, costs, valid)
+                # Freeze the assignments before compiling. Later workers see
+                # different subsets of artifacts and must use this same plan.
+                JsonState(temp / "outgoing" / SCHEDULE, plan).save()
+            else:
+                base = incoming if (incoming / STATE).is_file() else incoming / "objects-0-0"
+                slots = json.loads((base / SCHEDULE).read_text())
+                plan = {m: tuple(slot) for m, slot in slots.items()}
+                check_plan(local, plan)
             selected = [m for m in ordered if plan[m] == (stage, args.worker)]
         fresh = [m for m in selected if m not in valid]
         print(f"{len(valid)} cached, {len(fresh)} to compile here, {len(ordered)} total.",
@@ -171,10 +243,14 @@ def main():
                 finally:
                     if setup is not None:
                         setup.unlink(missing_ok=True)
+                elapsed = time.monotonic() - start
+                timings[m] = max(1, round(1000 * elapsed))
                 valid[m] = hashes[m]
                 write_state(state_path, valid)
-                print(f"DONE {m} {time.monotonic() - start:.3f}s", flush=True)
+                print(f"DONE {m} {elapsed:.3f}s", flush=True)
         finally:
+            if stage in (None, 0, FINAL):
+                JsonState(out / TIMINGS, timings).save()
             if not complete:
                 # Upload only this worker's successful outputs. Stage zero also
                 # supplies reusable modules from the previous run to all workers.
@@ -183,9 +259,11 @@ def main():
                 for m in exported:
                     transfer(m, out, folder)
                 write_state(folder / STATE, exported)
+                JsonState(folder / TIMINGS, timings).save()
         if complete and len(valid) != len(ordered):
             raise RuntimeError("incomplete final build")
         print(f"Verified build state for {len(valid)} modules.", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

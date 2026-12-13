@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Deterministic stream identities on a square torus

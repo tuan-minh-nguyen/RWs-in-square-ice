@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import SquareIce.Analysis.Multipliers.FirstFamilyLpBridge
 
 /-!

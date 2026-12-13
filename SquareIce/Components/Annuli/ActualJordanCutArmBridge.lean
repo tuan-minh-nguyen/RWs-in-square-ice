@@ -1,3 +1,4 @@
+import Mathlib.Data.NNRat.Floor
 import SquareIce.Components.Annuli.ActualProtectiveCircuitOrientation
 
 /-!

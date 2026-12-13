@@ -1,3 +1,4 @@
+import Mathlib.Data.Finset.Functor
 import SquareIce.RaySpinka.Estimates.EssentialSteps
 import SquareIce.RaySpinka.Estimates.EssentialRestart
 

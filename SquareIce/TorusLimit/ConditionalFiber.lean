@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Integral.Prod
 import SquareIce.TorusLimit.CommonLimit.FiniteEntropy
 import SquareIce.TorusLimit.FiniteExpectation
 

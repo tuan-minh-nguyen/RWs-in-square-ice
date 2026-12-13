@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Topology.Instances.ZMod
 import SquareIce.Probability.Corrector.FullFieldQjump
 import SquareIce.Probability.Bracket.FourCell
 

@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Order.Group.Lattice
 import SquareIce.Components.Signs.FullPlaneActualSignStationarity
 import Mathlib.MeasureTheory.Function.UniformIntegrable
 

@@ -1,3 +1,5 @@
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 import SquareIce.Analysis.SpectralEstimates.FrequencyLattice
 import SquareIce.InfiniteVolume.PhaseStreamResolvent
 

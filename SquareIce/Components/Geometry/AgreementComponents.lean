@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Finiteness
 import SquareIce.Components.Representation
 
 /-!

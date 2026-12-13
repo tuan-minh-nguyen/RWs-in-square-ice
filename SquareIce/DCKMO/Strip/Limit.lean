@@ -1,3 +1,7 @@
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.MeasureTheory.Measure.Prokhorov

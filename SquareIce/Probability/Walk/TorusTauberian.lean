@@ -6,6 +6,9 @@ literally the uniform-environment expectation of the squared integer
 displacement constructed in `TorusWalk`.  This file proves finite-volume
 statements only.
 -/
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.Topology.UniformSpace.Uniformizable
 import SquareIce.Probability.TorusWalk
 import SquareIce.Analysis.Resolvent.Tauberian
 

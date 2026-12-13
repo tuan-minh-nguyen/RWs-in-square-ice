@@ -216,7 +216,7 @@ theorem lintegral_iSup_qfbCurrentOccupation_add_pow_eight_le
         _ ≤ ENNReal.ofReal (128 * (qfbCurrentOccupation U Φ q.1 start t.val q.2 ^ 8 +
             qfbCurrentOccupation U Ψ q.1 start t.val q.2 ^ 8)) := by
           apply ENNReal.ofReal_le_ofReal
-          have hpow := (show Even 8 by norm_num).add_pow_le
+          have hpow := (show Even (8 : ℕ) from ⟨4, rfl⟩).add_pow_le
             (a := qfbCurrentOccupation U Φ q.1 start t.val q.2)
             (b := qfbCurrentOccupation U Ψ q.1 start t.val q.2)
           norm_num at hpow

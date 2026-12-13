@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import SquareIce.Analysis.Multipliers.SecondOrderL1
 import SquareIce.Analysis.Multipliers.Symbols.FirstFamilyB1A2ReverseDerivatives
 

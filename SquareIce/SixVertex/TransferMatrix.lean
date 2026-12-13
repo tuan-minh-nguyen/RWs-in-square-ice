@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic
 
 set_option warningAsError true
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import PicksTheorem.Pick.EarClip
 
 @[expose] public section

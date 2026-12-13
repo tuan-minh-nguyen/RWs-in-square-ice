@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import SquareIce.Analysis.Multipliers.B1A2TightHighStrong
 import SquareIce.Analysis.Multipliers.B2A2RawL2
 

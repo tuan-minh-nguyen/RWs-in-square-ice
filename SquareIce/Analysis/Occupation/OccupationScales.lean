@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
 import SquareIce.Analysis.Occupation.OccupationScalesBase
 
 /-! # The scales in Proposition 6.13 and Lemma 6.14 -/

@@ -1,3 +1,4 @@
+import Mathlib.Probability.Independence.ZeroOne
 import SquareIce.RaySpinka.Limit.ProtectedHistoryTranslation
 import SquareIce.RaySpinka.Coupling.VisibleRestriction
 

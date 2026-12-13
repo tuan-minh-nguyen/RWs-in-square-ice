@@ -1,3 +1,8 @@
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Topology.Algebra.Module.ModuleTopology
 import SquareIce.Analysis.Heat.BesselNormalization
 
 /-!

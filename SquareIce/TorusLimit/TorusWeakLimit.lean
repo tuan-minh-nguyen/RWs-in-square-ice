@@ -1,3 +1,4 @@
+import Mathlib.Topology.Compactness.CountablyCompact
 import SquareIce.TorusLimit.TorusLimit
 import SquareIce.TorusLimit.EnvironmentCompact
 

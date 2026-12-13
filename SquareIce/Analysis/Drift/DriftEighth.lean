@@ -36,7 +36,7 @@ private theorem add_eighth {α : Type*} [MeasurableSpace α] {μ : Measure α} {
     Integrable (fun a => (f a + g a) ^ 8) μ ∧
     (∫ a, (f a + g a) ^ 8 ∂μ) ≤ 256 * X := by
   have h (a : α) : (f a + g a) ^ 8 ≤ 128 * (f a ^ 8 + g a ^ 8) := by
-    have hpow := (show Even 8 by norm_num).add_pow_le (a := f a) (b := g a)
+    have hpow := (show Even (8 : ℕ) from ⟨4, rfl⟩).add_pow_le (a := f a) (b := g a)
     norm_num at hpow
     exact hpow
   have hsum := (hfi.add hgi).const_mul (128 : ℝ)

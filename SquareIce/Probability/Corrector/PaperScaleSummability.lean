@@ -1,3 +1,4 @@
+import Mathlib.Analysis.PSeries
 import SquareIce.Probability.JumpMoments.ChangingFieldStatistics
 
 /-!

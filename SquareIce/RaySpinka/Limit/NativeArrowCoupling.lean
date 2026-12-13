@@ -2,6 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Tactic.NormNum.RealSqrt
 import SquareIce.RaySpinka.Limit.LimitCoupling
 import SquareIce.RaySpinka.Coupling.LocalMixing
 

@@ -1,3 +1,4 @@
+import Mathlib.Data.List.ChainOfFn
 import SquareIce.TorusLimit.SelfAvoidingCrossings
 
 set_option warningAsError true

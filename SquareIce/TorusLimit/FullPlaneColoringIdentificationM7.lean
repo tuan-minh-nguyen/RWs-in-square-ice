@@ -1,3 +1,4 @@
+import Mathlib.Topology.Instances.ZMod
 import SquareIce.TorusLimit.HeightCylinderIdentification
 import SquareIce.HeightColoring
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd

@@ -1,3 +1,6 @@
+import Mathlib.MeasureTheory.Measure.Prokhorov
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Separation.Lemmas
 import SquareIce.TorusLimit.CommonLimit.FiniteEntropy
 
 /-!

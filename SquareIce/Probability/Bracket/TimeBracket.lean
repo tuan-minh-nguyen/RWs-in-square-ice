@@ -1,3 +1,4 @@
+import Mathlib.Topology.Instances.ZMod
 import SquareIce.Probability.Bracket.FourCell
 
 /-!

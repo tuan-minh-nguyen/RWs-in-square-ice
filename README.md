@@ -81,7 +81,7 @@ proofs of the Bethe estimates and cylinder crossings.
 | [Corollary 1.2 · Annealed second moments](paper/main.tex#L329) | **Formalised from the cited inputs of Section 6.** We prove the [normalised covariance limit](SquareIce/Analysis/InvariancePrinciple/Covariance.lean) for all times, the trace limit $2$ and the time and Laplace bounds on the [rectangular torus limit](SquareIce/Analysis/PlanarLocalLimit.lean). [Axiom checks](tests/Main.lean) |
 | [Section 2.1 · Finite-volume Gibbs measure](paper/main.tex#L406) | **Formalised.** We construct the weighted law on a finite domain with admissible boundary arrows and prove that unit weights give the uniform law. [Lean](SquareIce/FiniteVolumeGibbs.lean) |
 | [Proposition 2.1 · Logarithmic height variance](paper/main.tex#L429) | **Formalised from cited inputs.** We transfer the zero-winding torus bounds to the manuscript’s unrestricted rectangular limit using uniqueness of the proper-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/CommonLimitConstruction.lean#L313) |
-| [Theorem 2.2 · Green–Kubo relation](paper/main.tex#L486) | **Formalised for a stationary arrow law.** We identify the Laplace transform of the full-plane walk’s second moment with the resolvent trace. [Lean](SquareIce/Probability/NonzeroTiltTimeHessian.lean#L1524) |
+| [Theorem 2.2 · Green–Kubo relation](paper/main.tex#L486) | **Formalised for a stationary arrow law.** We identify the Laplace transform of the full-plane walk’s second moment with the resolvent trace. [Lean](SquareIce/Probability/NonzeroTiltTimeHessian.lean#L1525) |
 | [Section 2.3 · Massive corrector](paper/main.tex#L548) | **Formalised for a stationary arrow law.** We prove the quenched equation simultaneously at all lattice vertices almost surely. Arrow-reversal invariance gives zero mean. [Lean](SquareIce/Probability/FullPlaneMassiveCorrector.lean) |
 | [Proposition 2.3 · Stream identity](paper/main.tex#L592) | **Formalised.** We prove the identity on the torus and on any finite union of plaquettes with the test function zero on its vertex boundary. [Torus](SquareIce/Stream.lean) · [Finite domain](SquareIce/FinitePlaquetteStream.lean) |
 | [Proposition 3.1 · Component signs](paper/main.tex#L825) | **Formalised from cited inputs.** We prove almost-sure boundedness of all planar complementary components and the conditional joint fair sign law. The proof uses the unrestricted rectangular limit defining $\pi$ and uniqueness of the stationary proper three-colouring law of maximal entropy. [Lean](SquareIce/TorusLimit/RectangularLimitOddComponentFiniteness.lean) · [Ray–Spinka, §1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5) |
@@ -125,9 +125,18 @@ With the pinned Lean toolchain installed, we run the following commands from the
 ```bash
 lake env true
 python3 scripts/check_pinned_dependencies.py
-lake exe cache get
+lake exe cache get $(python3 scripts/mathlib_imports.py)
 lake env python3 scripts/build_square_ice.py --incremental
 lake env python3 scripts/check_proofs.py
+```
+
+We download the compiled Mathlib modules required by the project and their
+dependencies. On subsequent runs the incremental build checks the source
+and dependency hashes before reusing a compiled module. For a parallel
+build with two workers, we can replace the incremental build command with
+
+```bash
+lake env python3 scripts/build_square_ice_parallel.py --jobs 2
 ```
 
 In [Main.lean](tests/Main.lean) we check the two main statements with the same

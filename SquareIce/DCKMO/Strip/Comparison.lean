@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import SquareIce.DCKMO.Strip.Exchange
 
 /-!

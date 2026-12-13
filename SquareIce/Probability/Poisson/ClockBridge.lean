@@ -11,6 +11,7 @@ increment, full Poisson-process, continuous-time martingale, FCLT, or qip
 statement.
 -/
 
+import Mathlib.Probability.StrongLaw
 import SquareIce.Probability.Poisson.ExactArrivalCount
 import SquareIce.Probability.Poisson.RateTwoFixedTime
 import SquareIce.Probability.Walk.IndependentClockSkeleton

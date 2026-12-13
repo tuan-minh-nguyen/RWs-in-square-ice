@@ -2,7 +2,7 @@
 
 We specialise the estimates of [Duminil-Copin, Kozlowski, Lammers and
 Manolescu (DKKLM)](https://arxiv.org/abs/2603.06268v1) to
-$\mathsf a=\mathsf b=\mathsf c=1$. For the [unpinned spin law](Plane/SpinLaw.lean#L23-L43),
+$\mathsf a=\mathsf b=\mathsf c=1$. For the [unpinned spin law](Plane/SpinLaw.lean#L25-L45),
 we add an independent uniform element of $\lbrace 0,2\rbrace$ to the height
 anchored at the origin. We write $\mathbf P$ for this law.
 

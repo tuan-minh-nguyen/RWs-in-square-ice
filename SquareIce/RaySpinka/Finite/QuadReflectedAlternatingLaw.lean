@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import SquareIce.RaySpinka.Finite.ReflectedAlternatingLaw
 
 set_option warningAsError true
